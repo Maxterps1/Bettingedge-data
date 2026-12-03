@@ -1,100 +1,100 @@
 {
-  "updated_at": "2026-12-03T12:00:58Z",
+  "updated_at": "2026-12-03T12:06:58Z",
   "sources": [
     {
       "name": "ESPN scoreboards and scores",
       "status": "ok",
-      "last_ok": "Dec 3, 3:49 AM PT",
+      "last_ok": "Dec 3, 4:06 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "ESPN injury reports (NBA, NHL)",
       "status": "ok",
-      "last_ok": "Dec 3, 3:49 AM PT",
+      "last_ok": "Dec 3, 4:06 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "ESPN box scores (player minutes)",
       "status": "ok",
-      "last_ok": "Dec 3, 3:49 AM PT",
+      "last_ok": "Dec 3, 4:06 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "ESPN game summaries (goalie stats, BPI)",
       "status": "ok",
-      "last_ok": "Dec 3, 3:49 AM PT",
+      "last_ok": "Dec 3, 4:06 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "Action Network odds, openers and public splits",
       "status": "ok",
-      "last_ok": "Dec 3, 4:00 AM PT",
+      "last_ok": "Dec 3, 4:06 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "Daily Faceoff starting goalies",
       "status": "ok",
-      "last_ok": "Dec 3, 3:49 AM PT",
+      "last_ok": "Dec 3, 4:06 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "NHL official API",
       "status": "ok",
-      "last_ok": "Dec 3, 3:49 AM PT",
+      "last_ok": "Dec 3, 4:06 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "MoneyPuck expected goals",
       "status": "ok",
-      "last_ok": "Dec 3, 3:49 AM PT",
+      "last_ok": "Dec 3, 4:06 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "BartTorvik T-Rank",
       "status": "ok",
-      "last_ok": "Dec 3, 3:49 AM PT",
+      "last_ok": "Dec 3, 4:06 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "bettingedge.grok.me public pages",
       "status": "ok",
-      "last_ok": "Dec 3, 3:49 AM PT",
+      "last_ok": "Dec 3, 4:06 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "FanDuel Sportsbook direct (lines and props)",
       "status": "ok",
-      "last_ok": "Dec 3, 3:49 AM PT",
+      "last_ok": "Dec 3, 4:06 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "NBA official injury report",
       "status": "ok",
-      "last_ok": "Dec 3, 3:49 AM PT",
+      "last_ok": "Dec 3, 4:06 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "stats.nba.com (NBA pace and efficiency)",
       "status": "ok",
-      "last_ok": "Dec 3, 3:49 AM PT",
+      "last_ok": "Dec 3, 4:06 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "ScoresAndOdds public splits (cross-check)",
       "status": "ok",
-      "last_ok": "Dec 3, 3:49 AM PT",
+      "last_ok": "Dec 3, 4:06 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "Open-Meteo weather and geocoding (football)",
       "status": "ok",
-      "last_ok": "Dec 3, 3:49 AM PT",
+      "last_ok": "Dec 3, 4:06 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "ESPN UFC fight cards and results",
       "status": "ok",
-      "last_ok": "Dec 3, 3:49 AM PT",
+      "last_ok": "Dec 3, 4:06 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
@@ -168,8 +168,13 @@
     },
     {
       "date": "2026-12-03",
-      "change": "Fix: results settle crashed on tracked rows with a blank Action Network id (NaN)",
-      "reason": "pandas turned None into NaN once football rows were added"
+      "change": "Fix: results settle crashed on tracked rows with a blank Action Network id",
+      "reason": "pandas stored the blank id as a float not-a-number once football rows were added"
+    },
+    {
+      "date": "2026-12-03",
+      "change": "Fix: backtest.py no longer wipes the adopted factors and injury sections of calibration.json",
+      "reason": "clearparams/saveparams now carry injury, factors and factorsasof over unchanged (test added); no parameter values changed"
     },
     {
       "date": "2026-12-03",
@@ -185,11 +190,6 @@
       "date": "2026-12-03",
       "change": "NBA injury availability adjustment NOT adopted (shown as information only)",
       "reason": "2026-27 out-of-sample, 322 games: log loss 0.6329 to 0.6369 (worse), MAE 11.32 to 11.30. Tuning season improved (0.595 to 0.583) but the test did not"
-    },
-    {
-      "date": "2026-12-03",
-      "change": "NCAAB injury availability adjustment NOT adopted (shown as information only)",
-      "reason": "2026-27 out-of-sample, 1416 games: log loss 0.4528 to 0.4523 (better) but margin MAE 9.750 to 9.766 (worse); rule needs both to improve"
     }
   ],
   "next_improvements": [
