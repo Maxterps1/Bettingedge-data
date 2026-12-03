@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T19:14:24Z",
+  "updated_at": "2026-12-03T19:58:52Z",
   "sources": [
     {
       "name": "ESPN scoreboards and scores",
@@ -123,11 +123,12 @@
     }
   ],
   "coverage": {
-    "games_total": 70,
+    "games_total": 69,
     "games_with_injury_data": 35,
-    "games_with_opening_line": 63,
-    "games_with_public_split": 49,
-    "games_with_goalie_or_lineup_info": 12
+    "games_with_opening_line": 58,
+    "games_with_public_split": 47,
+    "games_with_goalie_or_lineup_info": 12,
+    "note": "69 games in games.json (today and tomorrow, Pacific). The other counts are how many of those games have each kind of data."
   },
   "history": {
     "backtest_games": 12888,
@@ -143,17 +144,22 @@
   "changes": [
     {
       "date": "2026-12-03",
+      "change": "Feed hygiene: plain-English playbook labels, ignore puck-line side flips, coverage counted from games.json",
+      "reason": "Site audit found raw tokens in move notes, false 3-goal puck-line moves when books listed both sides of one line, and a coverage count that did not match the board"
+    },
+    {
+      "date": "2026-12-03",
       "change": "NFL and NCAAF added (ridge ratings + home field, walk-forward tuned on 2025-26, tested on 2026-27)",
       "reason": "Owner asked for football coverage. Market beats the model on every test measure (NFL log loss 0.631 vs 0.612, NCAAF 0.587 vs 0.498); blend weights floored at 0.10"
     },
     {
       "date": "2026-12-03",
-      "change": "NFL factors ADOPTED: restdiff, byediff, tzshift (margin); wind, cold, precip (total)",
-      "reason": "2026-27 test, 179 games: margin log loss 0.6311 to 0.6176, MAE 9.77 to 9.65; total MAE 12.48 to 12.41. travel and qbchange NOT adopted (worse on one test metric)"
+      "change": "NFL factors ADOPTED: rest_diff, bye_diff, tz_shift (margin); wind, cold, precip (total)",
+      "reason": "2026-27 test, 179 games: margin log loss 0.6311 to 0.6176, MAE 9.77 to 9.65; total MAE 12.48 to 12.41. travel and qb_change NOT adopted (worse on one test metric)"
     },
     {
       "date": "2026-12-03",
-      "change": "NCAAF factors ADOPTED: tzshift (margin), cold (total)",
+      "change": "NCAAF factors ADOPTED: tz_shift (margin), cold (total)",
       "reason": "2026-27 test, 891 games: small gains (log loss -0.0006, MAE -0.002; total MAE -0.014). rest, bye, travel (failed joint refit), wind, precip NOT adopted"
     },
     {
@@ -163,18 +169,18 @@
     },
     {
       "date": "2026-12-03",
-      "change": "footballweek.json added (NFL/NCAAF next 7 Pacific days)",
+      "change": "football_week.json added (NFL/NCAAF next 7 Pacific days)",
       "reason": "games.json stays today+tomorrow; the site needs code to show the week"
     },
     {
       "date": "2026-12-03",
       "change": "Fix: results settle crashed on tracked rows with a blank Action Network id",
-      "reason": "pandas stored the blank id as a float not-a-number once football rows were added"
+      "reason": "A blank id was stored as a missing number once football rows were added"
     },
     {
       "date": "2026-12-03",
       "change": "Fix: backtest.py no longer wipes the adopted factors and injury sections of calibration.json",
-      "reason": "clearparams/saveparams now carry injury, factors and factorsasof over unchanged (test added); no parameter values changed"
+      "reason": "Saving and clearing parameters now leave the injury and factor settings unchanged (test added); no parameter values changed"
     },
     {
       "date": "2026-12-03",
@@ -185,11 +191,6 @@
       "date": "2026-12-03",
       "change": "NHL injury and goalie availability adjustment ADOPTED (k 0.36 per skater unit, goalie k 2.64, replacement 0.5x league)",
       "reason": "2026-27 out-of-sample, 404 games: log loss 0.6697 to 0.6693, margin MAE 2.071 to 2.069. Small gain; market still better (0.656)"
-    },
-    {
-      "date": "2026-12-03",
-      "change": "NBA injury availability adjustment NOT adopted (shown as information only)",
-      "reason": "2026-27 out-of-sample, 322 games: log loss 0.6329 to 0.6369 (worse), MAE 11.32 to 11.30. Tuning season improved (0.595 to 0.583) but the test did not"
     }
   ],
   "next_improvements": [
