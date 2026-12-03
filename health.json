@@ -1,202 +1,202 @@
 {
-  "updated_at": "2026-12-03T17:10:33Z",
-  "sources": [
-    {
-      "name": "ESPN scoreboards and scores",
-      "status": "ok",
-      "last_ok": "Dec 3, 6:39 AM PT",
-      "note": "cached between runs; refreshed when stale"
-    },
-    {
-      "name": "ESPN injury reports (NBA, NHL)",
-      "status": "ok",
-      "last_ok": "Dec 3, 6:39 AM PT",
-      "note": "cached between runs; refreshed when stale"
-    },
-    {
-      "name": "ESPN box scores (player minutes)",
-      "status": "ok",
-      "last_ok": "Dec 3, 6:39 AM PT",
-      "note": "cached between runs; refreshed when stale"
-    },
-    {
-      "name": "ESPN game summaries (goalie stats, BPI)",
-      "status": "ok",
-      "last_ok": "Dec 3, 6:39 AM PT",
-      "note": "cached between runs; refreshed when stale"
-    },
-    {
-      "name": "Action Network odds, openers and public splits",
-      "status": "ok",
-      "last_ok": "Dec 3, 9:10 AM PT",
-      "note": "cached between runs; refreshed when stale"
-    },
-    {
-      "name": "Daily Faceoff starting goalies",
-      "status": "ok",
-      "last_ok": "Dec 3, 6:39 AM PT",
-      "note": "cached between runs; refreshed when stale"
-    },
-    {
-      "name": "NHL official API",
-      "status": "ok",
-      "last_ok": "Dec 3, 6:39 AM PT",
-      "note": "cached between runs; refreshed when stale"
-    },
-    {
-      "name": "MoneyPuck expected goals",
-      "status": "ok",
-      "last_ok": "Dec 3, 6:39 AM PT",
-      "note": "cached between runs; refreshed when stale"
-    },
-    {
-      "name": "BartTorvik T-Rank",
-      "status": "ok",
-      "last_ok": "Dec 3, 6:39 AM PT",
-      "note": "cached between runs; refreshed when stale"
-    },
-    {
-      "name": "bettingedge.grok.me public pages",
-      "status": "ok",
-      "last_ok": "Dec 3, 6:39 AM PT",
-      "note": "cached between runs; refreshed when stale"
-    },
-    {
-      "name": "FanDuel Sportsbook direct (lines and props)",
-      "status": "ok",
-      "last_ok": "Dec 3, 6:39 AM PT",
-      "note": "cached between runs; refreshed when stale"
-    },
-    {
-      "name": "NBA official injury report",
-      "status": "ok",
-      "last_ok": "Dec 3, 6:39 AM PT",
-      "note": "cached between runs; refreshed when stale"
-    },
-    {
-      "name": "stats.nba.com (NBA pace and efficiency)",
-      "status": "ok",
-      "last_ok": "Dec 3, 6:39 AM PT",
-      "note": "cached between runs; refreshed when stale"
-    },
-    {
-      "name": "ScoresAndOdds public splits (cross-check)",
-      "status": "ok",
-      "last_ok": "Dec 3, 6:39 AM PT",
-      "note": "cached between runs; refreshed when stale"
-    },
-    {
-      "name": "Open-Meteo weather and geocoding (football)",
-      "status": "ok",
-      "last_ok": "Dec 3, 6:39 AM PT",
-      "note": "cached between runs; refreshed when stale"
-    },
-    {
-      "name": "ESPN UFC fight cards and results",
-      "status": "ok",
-      "last_ok": "Dec 3, 6:39 AM PT",
-      "note": "cached between runs; refreshed when stale"
-    },
-    {
-      "name": "Caesars Sportsbook direct feed",
-      "status": "unavailable",
-      "last_ok": "",
-      "note": "blocks scripts (HTTP 403); Caesars game lines come via Action Network instead"
-    },
-    {
-      "name": "DraftKings Sportsbook direct feed",
-      "status": "unavailable",
-      "last_ok": "",
-      "note": "blocks scripts (HTTP 403); DraftKings lines come via Action Network and ESPN"
-    },
-    {
-      "name": "VSIN DraftKings betting splits",
-      "status": "unavailable",
-      "last_ok": "",
-      "note": "blocks scripts (HTTP 403); Action Network splits are used"
-    },
-    {
-      "name": "KenPom",
-      "status": "unavailable",
-      "last_ok": "",
-      "note": "paywalled; not used"
-    }
-  ],
-  "coverage": {
-    "games_total": 70,
-    "games_with_injury_data": 35,
-    "games_with_opening_line": 52,
-    "games_with_public_split": 47,
-    "games_with_goalie_or_lineup_info": 12
+ "updated_at": "2026-12-03T17:26:58Z",
+ "sources": [
+  {
+   "name": "ESPN scoreboards and scores",
+   "status": "ok",
+   "last_ok": "Dec 3, 9:26 AM PT",
+   "note": "cached between runs; refreshed when stale"
   },
-  "history": {
-    "backtest_games": 12888,
-    "seasons": "2025-26 (tuning) and 2026-27 to date (out-of-sample test)",
-    "settled_picks": 0,
-    "settled_moves": 0
+  {
+   "name": "ESPN injury reports (NBA, NHL)",
+   "status": "ok",
+   "last_ok": "Dec 3, 9:26 AM PT",
+   "note": "cached between runs; refreshed when stale"
   },
-  "clv": {
-    "avg": "",
-    "samples": 0,
-    "note": "No settled plays with a closing line yet."
+  {
+   "name": "ESPN box scores (player minutes)",
+   "status": "ok",
+   "last_ok": "Dec 3, 9:26 AM PT",
+   "note": "cached between runs; refreshed when stale"
   },
-  "changes": [
-    {
-      "date": "2026-12-03",
-      "change": "NFL and NCAAF added (ridge ratings + home field, walk-forward tuned on 2025-26, tested on 2026-27)",
-      "reason": "Owner asked for football coverage. Market beats the model on every test measure (NFL log loss 0.631 vs 0.612, NCAAF 0.587 vs 0.498); blend weights floored at 0.10"
-    },
-    {
-      "date": "2026-12-03",
-      "change": "NFL factors ADOPTED: restdiff, byediff, tzshift (margin); wind, cold, precip (total)",
-      "reason": "2026-27 test, 179 games: margin log loss 0.6311 to 0.6176, MAE 9.77 to 9.65; total MAE 12.48 to 12.41. travel and qbchange NOT adopted (worse on one test metric)"
-    },
-    {
-      "date": "2026-12-03",
-      "change": "NCAAF factors ADOPTED: tzshift (margin), cold (total)",
-      "reason": "2026-27 test, 891 games: small gains (log loss -0.0006, MAE -0.002; total MAE -0.014). rest, bye, travel (failed joint refit), wind, precip NOT adopted"
-    },
-    {
-      "date": "2026-12-03",
-      "change": "UFC model and ufc.json added (Elo, ESPN results 2008+, Action Network odds)",
-      "reason": "Owner asked for UFC. 2026 test: log loss 0.674 vs market 0.590, flagged plays -19.8% ROI out of sample, negative CLV: no edge, paper only"
-    },
-    {
-      "date": "2026-12-03",
-      "change": "footballweek.json added (NFL/NCAAF next 7 Pacific days)",
-      "reason": "games.json stays today+tomorrow; the site needs code to show the week"
-    },
-    {
-      "date": "2026-12-03",
-      "change": "Fix: results settle crashed on tracked rows with a blank Action Network id",
-      "reason": "pandas stored the blank id as a float not-a-number once football rows were added"
-    },
-    {
-      "date": "2026-12-03",
-      "change": "Fix: backtest.py no longer wipes the adopted factors and injury sections of calibration.json",
-      "reason": "clearparams/saveparams now carry injury, factors and factorsasof over unchanged (test added); no parameter values changed"
-    },
-    {
-      "date": "2026-12-03",
-      "change": "Base model frozen: ratings tuned on 2025-26, tested on 2026-27 to date",
-      "reason": "Closing market beat locksAI in all 3 sports (log loss NBA 0.633 vs 0.597, NHL 0.670 vs 0.656, NCAAB 0.470 vs 0.465)"
-    },
-    {
-      "date": "2026-12-03",
-      "change": "NHL injury and goalie availability adjustment ADOPTED (k 0.36 per skater unit, goalie k 2.64, replacement 0.5x league)",
-      "reason": "2026-27 out-of-sample, 404 games: log loss 0.6697 to 0.6693, margin MAE 2.071 to 2.069. Small gain; market still better (0.656)"
-    },
-    {
-      "date": "2026-12-03",
-      "change": "NBA injury availability adjustment NOT adopted (shown as information only)",
-      "reason": "2026-27 out-of-sample, 322 games: log loss 0.6329 to 0.6369 (worse), MAE 11.32 to 11.30. Tuning season improved (0.595 to 0.583) but the test did not"
-    }
-  ],
-  "next_improvements": [
-    "Archive injury-report snapshots daily so Questionable/Doubtful play rates can be calibrated on real outcomes",
-    "Backfill 2024-25 box scores so player values start each season with a full prior",
-    "Collect a few hundred settled picks with closing lines before trusting any record",
-    "Test a travel and time-zone fatigue feature walk-forward (not modelled yet)",
-    "Add NCAAB injury reports from a second public source (ESPN publishes none for college)"
-  ]
+  {
+   "name": "ESPN game summaries (goalie stats, BPI)",
+   "status": "ok",
+   "last_ok": "Dec 3, 9:26 AM PT",
+   "note": "cached between runs; refreshed when stale"
+  },
+  {
+   "name": "Action Network odds, openers and public splits",
+   "status": "ok",
+   "last_ok": "Dec 3, 9:26 AM PT",
+   "note": "cached between runs; refreshed when stale"
+  },
+  {
+   "name": "Daily Faceoff starting goalies",
+   "status": "ok",
+   "last_ok": "Dec 3, 9:26 AM PT",
+   "note": "cached between runs; refreshed when stale"
+  },
+  {
+   "name": "NHL official API",
+   "status": "ok",
+   "last_ok": "Dec 3, 9:26 AM PT",
+   "note": "cached between runs; refreshed when stale"
+  },
+  {
+   "name": "MoneyPuck expected goals",
+   "status": "ok",
+   "last_ok": "Dec 3, 9:26 AM PT",
+   "note": "cached between runs; refreshed when stale"
+  },
+  {
+   "name": "BartTorvik T-Rank",
+   "status": "ok",
+   "last_ok": "Dec 3, 9:26 AM PT",
+   "note": "cached between runs; refreshed when stale"
+  },
+  {
+   "name": "bettingedge.grok.me public pages",
+   "status": "ok",
+   "last_ok": "Dec 3, 9:26 AM PT",
+   "note": "cached between runs; refreshed when stale"
+  },
+  {
+   "name": "FanDuel Sportsbook direct (lines and props)",
+   "status": "ok",
+   "last_ok": "Dec 3, 9:26 AM PT",
+   "note": "cached between runs; refreshed when stale"
+  },
+  {
+   "name": "NBA official injury report",
+   "status": "ok",
+   "last_ok": "Dec 3, 9:26 AM PT",
+   "note": "cached between runs; refreshed when stale"
+  },
+  {
+   "name": "stats.nba.com (NBA pace and efficiency)",
+   "status": "ok",
+   "last_ok": "Dec 3, 9:26 AM PT",
+   "note": "cached between runs; refreshed when stale"
+  },
+  {
+   "name": "ScoresAndOdds public splits (cross-check)",
+   "status": "ok",
+   "last_ok": "Dec 3, 9:26 AM PT",
+   "note": "cached between runs; refreshed when stale"
+  },
+  {
+   "name": "Open-Meteo weather and geocoding (football)",
+   "status": "ok",
+   "last_ok": "Dec 3, 9:26 AM PT",
+   "note": "cached between runs; refreshed when stale"
+  },
+  {
+   "name": "ESPN UFC fight cards and results",
+   "status": "ok",
+   "last_ok": "Dec 3, 9:26 AM PT",
+   "note": "cached between runs; refreshed when stale"
+  },
+  {
+   "name": "Caesars Sportsbook direct feed",
+   "status": "unavailable",
+   "last_ok": "",
+   "note": "blocks scripts (HTTP 403); Caesars game lines come via Action Network instead"
+  },
+  {
+   "name": "DraftKings Sportsbook direct feed",
+   "status": "unavailable",
+   "last_ok": "",
+   "note": "blocks scripts (HTTP 403); DraftKings lines come via Action Network and ESPN"
+  },
+  {
+   "name": "VSIN DraftKings betting splits",
+   "status": "unavailable",
+   "last_ok": "",
+   "note": "blocks scripts (HTTP 403); Action Network splits are used"
+  },
+  {
+   "name": "KenPom",
+   "status": "unavailable",
+   "last_ok": "",
+   "note": "paywalled; not used"
+  }
+ ],
+ "coverage": {
+  "games_total": 70,
+  "games_with_injury_data": 35,
+  "games_with_opening_line": 52,
+  "games_with_public_split": 47,
+  "games_with_goalie_or_lineup_info": 12
+ },
+ "history": {
+  "backtest_games": 12888,
+  "seasons": "2025-26 (tuning) and 2026-27 to date (out-of-sample test)",
+  "settled_picks": 0,
+  "settled_moves": 0
+ },
+ "clv": {
+  "avg": "",
+  "samples": 0,
+  "note": "No settled plays with a closing line yet."
+ },
+ "changes": [
+  {
+   "date": "2026-12-03",
+   "change": "NFL and NCAAF added (ridge ratings + home field, walk-forward tuned on 2025-26, tested on 2026-27)",
+   "reason": "Owner asked for football coverage. Market beats the model on every test measure (NFL log loss 0.631 vs 0.612, NCAAF 0.587 vs 0.498); blend weights floored at 0.10"
+  },
+  {
+   "date": "2026-12-03",
+   "change": "NFL factors ADOPTED: restdiff, byediff, tzshift (margin); wind, cold, precip (total)",
+   "reason": "2026-27 test, 179 games: margin log loss 0.6311 to 0.6176, MAE 9.77 to 9.65; total MAE 12.48 to 12.41. travel and qbchange NOT adopted (worse on one test metric)"
+  },
+  {
+   "date": "2026-12-03",
+   "change": "NCAAF factors ADOPTED: tzshift (margin), cold (total)",
+   "reason": "2026-27 test, 891 games: small gains (log loss -0.0006, MAE -0.002; total MAE -0.014). rest, bye, travel (failed joint refit), wind, precip NOT adopted"
+  },
+  {
+   "date": "2026-12-03",
+   "change": "UFC model and ufc.json added (Elo, ESPN results 2008+, Action Network odds)",
+   "reason": "Owner asked for UFC. 2026 test: log loss 0.674 vs market 0.590, flagged plays -19.8% ROI out of sample, negative CLV: no edge, paper only"
+  },
+  {
+   "date": "2026-12-03",
+   "change": "footballweek.json added (NFL/NCAAF next 7 Pacific days)",
+   "reason": "games.json stays today+tomorrow; the site needs code to show the week"
+  },
+  {
+   "date": "2026-12-03",
+   "change": "Fix: results settle crashed on tracked rows with a blank Action Network id",
+   "reason": "pandas stored the blank id as a float not-a-number once football rows were added"
+  },
+  {
+   "date": "2026-12-03",
+   "change": "Fix: backtest.py no longer wipes the adopted factors and injury sections of calibration.json",
+   "reason": "clearparams/saveparams now carry injury, factors and factorsasof over unchanged (test added); no parameter values changed"
+  },
+  {
+   "date": "2026-12-03",
+   "change": "Base model frozen: ratings tuned on 2025-26, tested on 2026-27 to date",
+   "reason": "Closing market beat locksAI in all 3 sports (log loss NBA 0.633 vs 0.597, NHL 0.670 vs 0.656, NCAAB 0.470 vs 0.465)"
+  },
+  {
+   "date": "2026-12-03",
+   "change": "NHL injury and goalie availability adjustment ADOPTED (k 0.36 per skater unit, goalie k 2.64, replacement 0.5x league)",
+   "reason": "2026-27 out-of-sample, 404 games: log loss 0.6697 to 0.6693, margin MAE 2.071 to 2.069. Small gain; market still better (0.656)"
+  },
+  {
+   "date": "2026-12-03",
+   "change": "NBA injury availability adjustment NOT adopted (shown as information only)",
+   "reason": "2026-27 out-of-sample, 322 games: log loss 0.6329 to 0.6369 (worse), MAE 11.32 to 11.30. Tuning season improved (0.595 to 0.583) but the test did not"
+  }
+ ],
+ "next_improvements": [
+  "Archive injury-report snapshots daily so Questionable/Doubtful play rates can be calibrated on real outcomes",
+  "Backfill 2024-25 box scores so player values start each season with a full prior",
+  "Collect a few hundred settled picks with closing lines before trusting any record",
+  "Test a travel and time-zone fatigue feature walk-forward (not modelled yet)",
+  "Add NCAAB injury reports from a second public source (ESPN publishes none for college)"
+ ]
 }

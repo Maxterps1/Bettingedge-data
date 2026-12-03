@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T14:21:46Z",
+  "updated_at": "2026-12-03T17:21:52Z",
   "model": "locksAI",
   "record": {
     "wins": 0,
@@ -12,6 +12,14 @@
     }
   },
   "flags": [
+    {
+      "sport": "NCAAB",
+      "game": "Coppin State Eagles @ VCU Rams",
+      "model_line": -25.5,
+      "market_line": -30.5,
+      "gap": 5.0,
+      "note": "spread (home view): model likes Coppin State Eagles; flagged play"
+    },
     {
       "sport": "NCAAB",
       "game": "Missouri State Bears @ Arkansas State Red Wolves",
@@ -30,18 +38,18 @@
     },
     {
       "sport": "NCAAB",
-      "game": "Northern Illinois Huskies @ Green Bay Phoenix",
-      "model_line": 149.4,
-      "market_line": 141.5,
-      "gap": 7.9,
+      "game": "Utah Valley Wolverines @ Long Beach State Beach",
+      "model_line": 151.9,
+      "market_line": 143.5,
+      "gap": 8.4,
       "note": "total: model likes the over; informational only, not a flagged play"
     },
     {
       "sport": "NCAAB",
-      "game": "Utah Valley Wolverines @ Long Beach State Beach",
-      "model_line": 151.9,
-      "market_line": 144.5,
-      "gap": 7.4,
+      "game": "Northern Illinois Huskies @ Green Bay Phoenix",
+      "model_line": 149.4,
+      "market_line": 141.5,
+      "gap": 7.9,
       "note": "total: model likes the over; informational only, not a flagged play"
     },
     {
@@ -54,14 +62,6 @@
     },
     {
       "sport": "NCAAB",
-      "game": "Coppin State Eagles @ VCU Rams",
-      "model_line": -25.5,
-      "market_line": -31.5,
-      "gap": 6.0,
-      "note": "spread (home view): model likes Coppin State Eagles; informational only, not a flagged play"
-    },
-    {
-      "sport": "NCAAB",
       "game": "California Baptist Lancers @ UC San Diego Tritons",
       "model_line": 153.1,
       "market_line": 147.5,
@@ -69,12 +69,28 @@
       "note": "total: model likes the over; informational only, not a flagged play"
     },
     {
+      "sport": "NBA",
+      "game": "Cleveland Cavaliers @ Chicago Bulls",
+      "model_line": 241.9,
+      "market_line": 236.5,
+      "gap": 5.4,
+      "note": "total: model likes the over; informational only, not a flagged play"
+    },
+    {
       "sport": "NCAAB",
-      "game": "Montana Grizzlies @ Northern Arizona Lumberjacks",
-      "model_line": 133.7,
-      "market_line": 138.5,
+      "game": "UC Santa Barbara Gauchos @ Cal State Bakersfield Roadrunners",
+      "model_line": 13.4,
+      "market_line": 8.5,
+      "gap": 4.9,
+      "note": "spread (home view): model likes UC Santa Barbara Gauchos; informational only, not a flagged play"
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Grambling Tigers @ Howard Bison",
+      "model_line": 149.3,
+      "market_line": 144.5,
       "gap": 4.8,
-      "note": "total: model likes the under; informational only, not a flagged play"
+      "note": "total: model likes the over; informational only, not a flagged play"
     },
     {
       "sport": "NCAAB",
@@ -86,14 +102,6 @@
     },
     {
       "sport": "NBA",
-      "game": "Cleveland Cavaliers @ Chicago Bulls",
-      "model_line": 241.9,
-      "market_line": 237.5,
-      "gap": 4.4,
-      "note": "total: model likes the over; informational only, not a flagged play"
-    },
-    {
-      "sport": "NBA",
       "game": "Washington Wizards @ Miami Heat",
       "model_line": 235.7,
       "market_line": 231.5,
@@ -102,35 +110,27 @@
     },
     {
       "sport": "NCAAB",
-      "game": "Princeton Tigers @ Vermont Catamounts",
-      "model_line": 139.6,
-      "market_line": 135.5,
-      "gap": 4.1,
-      "note": "total: model likes the over; informational only, not a flagged play"
-    },
-    {
-      "sport": "NCAAB",
-      "game": "South Dakota Coyotes @ North Florida Ospreys",
-      "model_line": 165.6,
-      "market_line": 161.5,
-      "gap": 4.1,
-      "note": "total: model likes the over; informational only, not a flagged play"
-    },
-    {
-      "sport": "NCAAB",
-      "game": "UC Santa Barbara Gauchos @ Cal State Bakersfield Roadrunners",
-      "model_line": 13.4,
-      "market_line": 9.5,
-      "gap": 3.9,
-      "note": "spread (home view): model likes UC Santa Barbara Gauchos; informational only, not a flagged play"
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Grambling Tigers @ Howard Bison",
-      "model_line": 149.3,
-      "market_line": 145.5,
+      "game": "Montana Grizzlies @ Northern Arizona Lumberjacks",
+      "model_line": 133.7,
+      "market_line": 137.5,
       "gap": 3.8,
-      "note": "total: model likes the over; informational only, not a flagged play"
+      "note": "total: model likes the under; informational only, not a flagged play"
+    },
+    {
+      "sport": "NFL",
+      "game": "Kansas City Chiefs @ Los Angeles Rams",
+      "model_line": -2.3,
+      "market_line": 1.5,
+      "gap": 3.8,
+      "note": "spread (home view): model likes Los Angeles Rams; informational only, not a flagged play"
+    },
+    {
+      "sport": "NCAAB",
+      "game": "California Baptist Lancers @ UC San Diego Tritons",
+      "model_line": -8.7,
+      "market_line": -12.5,
+      "gap": 3.8,
+      "note": "spread (home view): model likes California Baptist Lancers; informational only, not a flagged play"
     }
   ]
 }
