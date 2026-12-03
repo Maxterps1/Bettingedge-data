@@ -1,6 +1,32 @@
 {
-  "updated_at": "2026-12-03T11:14:06Z",
+  "updated_at": "2026-12-03T12:00:57Z",
   "moves": [
+    {
+      "sport": "NFL",
+      "game": "Kansas City Chiefs at Los Angeles Rams",
+      "detected_at": "Dec 3, 3:35 AM PT",
+      "market": "spread",
+      "from": "Los Angeles Rams -3.5",
+      "to": "Los Angeles Rams +1.5",
+      "change": "+5 pts toward Kansas City Chiefs",
+      "why": "public side (most tickets are on the side the line moved toward)",
+      "public_vs_sharp": "Spread: 60% of tickets and 58% of money on Kansas City Chiefs",
+      "model_view": "locksAI has Los Angeles Rams -2.3 (market +1.5); locksAI is against the move",
+      "play_note": "No playbook history for this kind of move yet. Treat it as information only."
+    },
+    {
+      "sport": "NFL",
+      "game": "Kansas City Chiefs at Los Angeles Rams",
+      "detected_at": "Dec 3, 3:35 AM PT",
+      "market": "moneyline",
+      "from": "Los Angeles Rams 64% win chance (no-vig)",
+      "to": "Los Angeles Rams 47% win chance (no-vig)",
+      "change": "+50% relative toward Kansas City Chiefs",
+      "why": "public side (most tickets are on the side the line moved toward)",
+      "public_vs_sharp": "Spread: 60% of tickets and 58% of money on Kansas City Chiefs",
+      "model_view": "locksAI Los Angeles Rams 59% vs market 47%; locksAI is against the move",
+      "play_note": "No playbook history for this kind of move yet. Treat it as information only."
+    },
     {
       "sport": "NHL",
       "game": "New Jersey Devils at Ottawa Senators",
@@ -9,10 +35,23 @@
       "from": "Ottawa Senators +1.5",
       "to": "Ottawa Senators -1.5",
       "change": "-3 goals toward Ottawa Senators",
-      "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on); injury or goalie news: Jesper Bratt (Out, -0.11 goals)",
-      "public_vs_sharp": "Spread: 85% of tickets and 75% of money on New Jersey Devils (tickets heavier than money: bigger bettors lean Ottawa Senators)",
+      "why": "reverse line movement (line moved against the side most tickets are on); injury or goalie news: Jesper Bratt (Out, -0.11 goals)",
+      "public_vs_sharp": "Spread: 85% of tickets and 76% of money on New Jersey Devils",
       "model_view": "locksAI Ottawa Senators 54% vs market 55%; locksAI is against the move",
-      "play_note": "Playbook (spread move, sharpmoney): fading at the new number won 68.2% (n=88), a small historical lean to fade. Not a guarantee."
+      "play_note": "Playbook (spread move, reverselinemove): fading at the new number won 70.6% (n=109), a small historical lean to fade. Not a guarantee."
+    },
+    {
+      "sport": "NFL",
+      "game": "Kansas City Chiefs at Los Angeles Rams",
+      "detected_at": "Dec 3, 3:35 AM PT",
+      "market": "total",
+      "from": "47.5",
+      "to": "42.5",
+      "change": "-5 pts toward the under",
+      "why": "reverse line movement (line moved against the side most tickets are on)",
+      "public_vs_sharp": "Spread: 60% of tickets and 58% of money on Kansas City Chiefs",
+      "model_view": "locksAI total 40.2; it agrees with the move (under side)",
+      "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     },
     {
       "sport": "NHL",
@@ -23,7 +62,7 @@
       "to": "5.5",
       "change": "-1 goals toward the under",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Spread: 62% of tickets and 17% of money on Detroit Red Wings (tickets heavier than money: bigger bettors lean Colorado Avalanche)",
+      "public_vs_sharp": "Spread: 63% of tickets and 17% of money on Detroit Red Wings (tickets heavier than money: bigger bettors lean Colorado Avalanche)",
       "model_view": "locksAI total 6.3; it is against the move (over side)",
       "play_note": "Playbook (total move, reverselinemove): fading at the new number won 57.7% (n=279), a small historical lean to fade. Not a guarantee."
     },
@@ -36,7 +75,7 @@
       "to": "6.5",
       "change": "+1 goals toward the over",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 83% of tickets and 89% of money on Carolina Hurricanes",
+      "public_vs_sharp": "Spread: 84% of tickets and 89% of money on Carolina Hurricanes",
       "model_view": "locksAI total 6.4; it is against the move (under side)",
       "play_note": "Playbook (total move, publicside): following won 51.9% and fading 48.1% (n=233); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
@@ -62,7 +101,7 @@
       "to": "5.5",
       "change": "-1 goals toward the under",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Spread: 74% of tickets and 53% of money on Los Angeles Kings (tickets heavier than money: bigger bettors lean Minnesota Wild)",
+      "public_vs_sharp": "Spread: 66% of tickets and 49% of money on Los Angeles Kings (tickets heavier than money: bigger bettors lean Minnesota Wild)",
       "model_view": "locksAI total 6.0; it is against the move (over side)",
       "play_note": "Playbook (total move, sharpmoney): fading at the new number won 60.6% (n=33), a small historical lean to fade. Not a guarantee."
     },
@@ -76,8 +115,21 @@
       "change": "+3 pts toward Princeton Tigers",
       "why": "public side (most tickets are on the side the line moved toward)",
       "public_vs_sharp": "Public split not available",
-      "model_view": "locksAI has Vermont Catamounts +2.6 (market +1.5); locksAI agrees with the move",
+      "model_view": "locksAI has Vermont Catamounts +2.5 (market +1.5); locksAI agrees with the move",
       "play_note": "Playbook (spread move, publicside): fading at the new number won 54.6% (n=557), a small historical lean to fade. Not a guarantee."
+    },
+    {
+      "sport": "NCAAF",
+      "game": "San Diego State Aztecs at Boise State Broncos",
+      "detected_at": "Dec 3, 3:35 AM PT",
+      "market": "spread",
+      "from": "Boise State Broncos -14.5",
+      "to": "Boise State Broncos -17.5",
+      "change": "-3 pts toward Boise State Broncos",
+      "why": "Reason unknown (no injury, goalie, public-money or steam evidence found)",
+      "public_vs_sharp": "Spread: 55% of tickets and 37% of money on Boise State Broncos (tickets heavier than money: bigger bettors lean San Diego State Aztecs)",
+      "model_view": "No locksAI projection for this game yet",
+      "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     },
     {
       "sport": "NCAAB",
@@ -127,7 +179,7 @@
       "to": "6",
       "change": "-0.5 goals toward the under",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Spread: 85% of tickets and 75% of money on New Jersey Devils (tickets heavier than money: bigger bettors lean Ottawa Senators)",
+      "public_vs_sharp": "Spread: 85% of tickets and 76% of money on New Jersey Devils",
       "model_view": "locksAI total 6.2; it is against the move (over side)",
       "play_note": "Playbook (total move, reverselinemove): fading at the new number won 57.7% (n=279), a small historical lean to fade. Not a guarantee."
     },
@@ -140,7 +192,7 @@
       "to": "6",
       "change": "-0.5 goals toward the under",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Spread: 58% of tickets and 59% of money on Chicago Blackhawks",
+      "public_vs_sharp": "Spread: 58% of tickets and 66% of money on Chicago Blackhawks",
       "model_view": "locksAI total 6.2; it is against the move (over side)",
       "play_note": "Playbook (total move, reverselinemove): fading at the new number won 57.7% (n=279), a small historical lean to fade. Not a guarantee."
     },
@@ -153,7 +205,7 @@
       "to": "Indiana Hoosiers -37.5",
       "change": "-2 pts toward Indiana Hoosiers",
       "why": "sharp-money signal (money % well above tickets % on that side)",
-      "public_vs_sharp": "Spread: 53% of tickets and 68% of money on Indiana Hoosiers (money heavier than tickets: bigger bettors agree)",
+      "public_vs_sharp": "Spread: 55% of tickets and 69% of money on Indiana Hoosiers (money heavier than tickets: bigger bettors agree)",
       "model_view": "locksAI has Indiana Hoosiers -33.8 (market -37.5); locksAI is against the move",
       "play_note": "Playbook (spread move, sharpmoney): fading at the new number won 54.2% (n=480), a small historical lean to fade. Not a guarantee."
     },
@@ -220,7 +272,7 @@
       "current_line": "Philadelphia Flyers 50%",
       "locksai_line": "Philadelphia Flyers 59%",
       "gap": "8.6 pct pts",
-      "price": "-112",
+      "price": "-110",
       "still_available": "yes",
       "note": "NHL opening-value signal is untested in the backtest. Estimate only."
     },
@@ -265,14 +317,27 @@
     },
     {
       "sport": "NCAAB",
+      "game": "Idaho Vandals at Northern Colorado Bears",
+      "tip_time": "Thu Dec 3, 5:00 PM PT",
+      "side": "Idaho Vandals +1.5",
+      "open_line": "Northern Colorado Bears -1.5",
+      "current_line": "Northern Colorado Bears -1.5",
+      "locksai_line": "Northern Colorado Bears +3.1",
+      "gap": "4.6 pts at the open",
+      "price": "-121",
+      "still_available": "yes",
+      "note": "Backtest at openers with a 4+ pt gap: 56.5% ATS (n=170, 95% CI 49-64%) in NCAAB; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
+    },
+    {
+      "sport": "NCAAB",
       "game": "Princeton Tigers at Vermont Catamounts",
       "tip_time": "Thu Dec 3, 3:00 PM PT",
       "side": "Princeton Tigers -1.5",
       "open_line": "Vermont Catamounts -1.5",
       "current_line": "Vermont Catamounts +1.5",
-      "locksai_line": "Vermont Catamounts +2.6",
-      "gap": "4.1 pts at the open",
-      "price": "-112",
+      "locksai_line": "Vermont Catamounts +2.5",
+      "gap": "4.0 pts at the open",
+      "price": "-110",
       "still_available": "no, the line has moved toward locksAI",
       "note": "Backtest at openers with a 4+ pt gap: 56.5% ATS (n=170, 95% CI 49-64%) in NCAAB; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
