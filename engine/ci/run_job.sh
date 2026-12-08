@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # The command sequence of each GitHub Actions fallback job (same steps as the box routines, minus chat messages).
-#   BE_DATA_REPO=<data repo checkout> BE_PICKS_LOG=<repo>/engine/picks-log bash engine/ci/run_job.sh hourly|midnight|nightly
+#   BE_DATA_REPO=<data repo checkout> BE_PICKS_LOG=<repo>/engine/picks-log bash engine/ci/run_job.sh hourly|midnight|nightly|picks
 # Every step fails soft (as on the box): a failed source leaves that feed as it was; validation happens before commit.
 set -u
 JOB="$1"
@@ -49,8 +49,14 @@ case "$JOB" in
   midnight)
     refresh
     live
-    step $PY ci/early_picks.py --repo "$REPO" --picks-log "${BE_PICKS_LOG:-picks-log}"
+    step $PY ci/early_picks.py --repo "$REPO" --picks-log "${BE_PICKS_LOG:-picks-log}" --card midnight
     MSG="Automatic backup refresh $(date '+%-I:%M %p') PT with an automatic early picks card (GitHub Actions backup)"
+    ;;
+  picks)        # daily ~10:35 AM PT card when the box has not posted one (gate checks picks.json first)
+    refresh
+    live
+    step $PY ci/early_picks.py --repo "$REPO" --picks-log "${BE_PICKS_LOG:-picks-log}" --card 10am
+    MSG="Automatic backup refresh $(date '+%-I:%M %p') PT with an automatic 10 AM picks card (GitHub Actions backup)"
     ;;
   nightly)
     step timeout 40m $PY backfill_boxscores.py
@@ -69,6 +75,7 @@ case "$JOB" in
   *) echo "unknown job $JOB"; exit 2;;
 esac
 
+step $PY ci/lines_backup.py export --repo "$REPO"      # line snapshots for the box's catch-up (no gap in move history)
 $PY - <<PY
 import json, datetime as dt
 json.dump({"source": "github-actions", "at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),

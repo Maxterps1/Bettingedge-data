@@ -14,8 +14,22 @@ Change it from the box: `python /workspace/betting-model/set_actions_mode.py on|
 | Workflow | Schedule (PT) | Steps |
 |---|---|---|
 | locksai-hourly | :10 every hour | model refresh on PT hours 0,3,6,...,21 (run_daily, export_slate_games, source_audit), then monitor and bet_alerts |
-| locksai-midnight | 00:40 | refresh + live, then ci/early_picks.py writes picks.json ("source": "auto (github-actions)") if no card for today |
+| locksai-midnight | 00:40 | refresh + live, then ci/early_picks.py writes picks.json ("source": "github-backup", "card": "midnight") if no card for today |
+| locksai-picks | ~10:35 AM (retry 11:05) | refresh + live, then ci/early_picks.py --card 10am writes the daily card ("source": "github-backup") unless the box posted today's card |
 | locksai-nightly | 03:45 | backfill_boxscores, bets.py update, results.py settle (yesterday), refresh, live, tests. When the box is active it only warms the download cache |
+
+Phone pushes (ci/ntfy.py, ntfy.sh): after a successful commit each job pushes BET ALERTS raised by that run (all jobs),
+the backup picks card (midnight, picks) and a short results update (nightly), then commits alerts/push_log.json.
+Pushes need the Actions secret NTFY_TOPIC (missing = skipped quietly) and happen only when the last box commit is at
+least 90 minutes old, in every mode, so the owner never gets the same alert in chat and on the phone. Alerts follow
+bet_alerts.py (thresholds, market-wide, unstarted, model must agree with a playbook move, or a medium-confidence value
+spot). Backup picks follow the house rules in ci/early_picks.py (max 4, no started games, no book splits, no absurd or
+off-consensus lines, totals Low at most, no -1.5 puck lines).
+
+Catch-up (box): ci/box_pre.sh runs ci/catch_up.py after adopt: merges the backup's line snapshots
+(history/backup_lines.json.gz, written by ci/lines_backup.py at the end of every job), imports and grades backup picks
+and alerts (tracking.sqlite column "origin" = github-backup | locksai-box), and writes alerts/catch_up_summary.json
+(offline window, pushes sent, open items to re-check, results graded, data gaps and failed sources).
 
 Every job: gate (ci/gate.py), then ci/run_job.sh, then ci/actions_commit.sh (explicit paths, manifest.py, validation,
 rebase, one retry, never force). status.json "source" says who wrote last: `github-actions` or `locksai-box`.

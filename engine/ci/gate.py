@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fallback gate for the GitHub Actions jobs: should this run do anything?
 
-  python ci/gate.py --job hourly|midnight|nightly [--repo DATA_REPO] [--force] [--now ISO]
+  python ci/gate.py --job hourly|midnight|nightly|picks [--repo DATA_REPO] [--force] [--now ISO]
 
 The locksAI box is the primary writer. control.json "actions_mode" decides when Actions writes:
   off   never (scheduled or manual)
@@ -11,6 +11,8 @@ The locksAI box is the primary writer. control.json "actions_mode" decides when 
 Per job, in every mode except off:
   midnight runs only between 00:00 and 00:59 PT and only if picks.json is not already for today (PT)
   nightly  runs only between 03:00 and 03:59 PT
+  picks    (daily 10 AM card) runs only between 10:25 AM and 12:59 PM PT, and only if picks.json has no card for today
+           from the locksAI box and no backup "10am" card yet (a backup midnight card is replaced)
 A box commit is any commit on main whose author is not ACTIONS_AUTHOR. status.json "source" is shown for information.
 --force (manual dispatch) skips the box and time-window checks but not mode off.
 Prints the decision and writes run=true|false to $GITHUB_OUTPUT when set. Always exits 0.
@@ -27,7 +29,8 @@ from zoneinfo import ZoneInfo
 
 PT = ZoneInfo("America/Los_Angeles")
 ACTIONS_AUTHOR = "locksAI bot"
-BOX_FRESH_H = {"hourly": 1.5, "midnight": 1.5, "nightly": 1.5}
+BOX_FRESH_H = {"hourly": 1.5, "midnight": 1.5, "nightly": 1.5, "picks": 1.5}
+BACKUP_SOURCES = ("github-backup", "auto (github-actions)")
 MODES = ("auto", "on", "off")
 WINDOW_HOUR = {"midnight": 0, "nightly": 3}
 
@@ -76,6 +79,20 @@ def decide(job: str, repo: Path, now: dt.datetime, force: bool = False) -> tuple
             pk = json.loads((repo / "picks.json").read_text())
             if str(pk.get("date")) == local.date().isoformat():
                 return False, f"skip: picks.json already has today's card (source={pk.get('source', 'locksai-box')}); {box_txt}"
+        except Exception:
+            pass
+    if job == "picks":
+        mins = local.hour * 60 + local.minute
+        if not force and not (10 * 60 + 25 <= mins < 13 * 60):
+            return False, f"skip: {local:%I:%M %p} PT is outside the 10:25 AM to 1 PM PT picks window; {box_txt}"
+        try:
+            pk = json.loads((repo / "picks.json").read_text())
+            if str(pk.get("date")) == local.date().isoformat():
+                src = str(pk.get("source", "locksai-box"))
+                if src not in BACKUP_SOURCES:
+                    return False, f"skip: the locksAI box already posted today's card (source={src}); {box_txt}"
+                if pk.get("card") == "10am":
+                    return False, f"skip: today's backup 10 AM card is already posted; {box_txt}"
         except Exception:
             pass
     return True, ("run: actions_mode=on" if mode == "on" else "run: box quiet") + f" ({box_txt})"

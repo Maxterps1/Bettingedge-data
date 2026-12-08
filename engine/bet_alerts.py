@@ -48,6 +48,8 @@ RATE_MARGIN = 2.0          # win rate must beat the price's break-even by this m
 MIN_EV = 0.03
 WORST_PRICE = -150.0
 OPEN_CAP = 8
+# who raised the alert: the GitHub Actions backup or the locksAI box (records can be split by origin)
+ORIGIN = "github-backup" if __import__("os").environ.get("GITHUB_ACTIONS") == "true" else "locksai-box"
 OPEN_KEYS = ["sport", "game", "tip_time", "bet", "line", "price", "book", "reason", "confidence", "alerted_at"]
 CAUSES = {"sharp money": "sharp-money signal", "reverse line movement": "reverse line movement",
           "public side": "public side", "injury news": "injury or goalie news", "no clear cause": ""}
@@ -351,6 +353,21 @@ def playbook_alerts(moves: list[dict], rows: list[dict], odds_by: dict, quote_fn
     return out
 
 
+def agreeing_only(alerts: list[dict], skipped: list) -> list[dict]:
+    """Owner rule (2026-12-08): only alert on moves locksAI agrees with. A playbook alert needs a locksAI model
+    probability for that exact side and number that beats the no-vig market probability; no model view = no alert."""
+    out = []
+    for a in alerts:
+        mp, mk = a.get("model_prob"), a.get("market_prob")
+        if mp is None:
+            skipped.append((a["game"], "no locksAI projection for that side and number (model agreement required)"))
+        elif mk is not None and mp <= mk:
+            skipped.append((a["game"], f"locksAI disagrees with the move ({100 * mp:.1f}% vs {100 * mk:.1f}% no-vig market)"))
+        else:
+            out.append(a)
+    return out
+
+
 def value_alerts(cands: list[dict], quote_fn, now: dt.datetime, skipped: list, odds_by: dict | None = None) -> list[dict]:
     """cands = best_bets.build_candidates output (already excludes book splits, stale lines, started games).
     odds_by (odds_check rows by normalized game) adds the per-market range check: status can say "agree" while the
@@ -414,7 +431,7 @@ def _mk(sport, game, tip_time, bet, market, toward, line, price, book, reason, c
          "model_prob": None if model_prob is None else round(float(model_prob), 4),
          "market_prob": None if market_prob is None else round(float(market_prob), 4),
          "ev": None if ev is None else round(float(ev), 4), "confidence": conf,
-         "alerted_at": now.astimezone(PT).isoformat(timespec="minutes")}
+         "alerted_at": now.astimezone(PT).isoformat(timespec="minutes"), "origin": ORIGIN}
     a["id"] = _alert_id(a)
     return a
 
@@ -438,7 +455,7 @@ def public_view(a: dict) -> dict:
             "playbook_sample": (a["playbook"] or {}).get("samples"), "playbook_rate": (a["playbook"] or {}).get("rate"),
             "playbook_pattern": (a["playbook"] or {}).get("pattern"), "model_prob": a["model_prob"],
             "market_prob": a["market_prob"], "ev": a["ev"], "confidence": a["confidence"],
-            "alerted_at": a["alerted_at"], "id": a["id"]}
+            "alerted_at": a["alerted_at"], "origin": a.get("origin", ORIGIN), "id": a["id"]}
 
 
 def open_alerts(log: dict, now: dt.datetime) -> list[dict]:
@@ -518,7 +535,7 @@ def run(repo: Path = REPO, now: dt.datetime | None = None, dry: bool = False, of
 
     skipped: list = []
     moves = (docs.get("moves") or {}).get("moves", [])
-    alerts = playbook_alerts(moves, pb, odds_by, qf, now, skipped, model_fn)
+    alerts = agreeing_only(playbook_alerts(moves, pb, odds_by, qf, now, skipped, model_fn), skipped)
     if model_run is None:
         model_run = best_bets.load_model_run(now)
     cands, _, _ = best_bets.build_candidates(docs, model_run, now, min_ev=MIN_EV)

@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
-"""Automatic early picks card (fallback when the locksAI box is offline). Writes picks.json in the PICKS_FORMAT.md
-layout plus a top-level "source" marker, and saves a copy to the picks log so nightly grading tracks it.
+"""Automatic picks card (fallback when the locksAI box is offline): the 00:40 PT early card and the ~10:35 AM PT daily
+card. Writes picks.json in the PICKS_FORMAT.md layout plus top-level "source": "github-backup" and "card"
+("midnight"|"10am"), and saves a copy to the picks log (<date>.auto.json) so nightly grading tracks it.
+Never replaces a card the locksAI box posted for the same day (picks.json date = today and source not a backup source).
 
-  python ci/early_picks.py [--repo DATA_REPO] [--picks-log DIR] [--max 4] [--dry-run]
+  python ci/early_picks.py [--repo DATA_REPO] [--picks-log DIR] [--max 4] [--card midnight|10am] [--dry-run]
 
 Rules (best_bets.py, unchanged): unstarted games tipping today (PT), books not split, line still quoted, EV >= 2.5% at the
 best price, edge-finder flag rules. Extra rules for an unattended card: spreads and totals only (ATS card), price no
 worse than -150, no "books split" model warning, at most --max plays ranked by EV then confidence. An empty card is valid.
+House rules (owner, 2026-12-08): no started games; skip book splits (odds_check status or a wide book range on that
+market); skip absurd lines (outside the sport's plausible range or off the consensus number); totals at most Low
+confidence; no -1.5 puck lines (NHL favorite side); one play per game.
 """
 from __future__ import annotations
 
@@ -25,7 +30,12 @@ import best_bets as bb  # noqa: E402
 from betting_model.feed import PICK_KEYS, cap_text, checked_at_text, plain, validate  # noqa: E402
 
 PT = ZoneInfo("America/Los_Angeles")
-SOURCE = "auto (github-actions)"
+SOURCE = "github-backup"
+BACKUP_SOURCES = ("github-backup", "auto (github-actions)")
+# plausible line ranges (absolute spread max, total min..max) per sport; outside = bad data, skipped
+SPREAD_MAX = {"NBA": 25, "NCAAB": 50, "NFL": 25, "NCAAF": 50, "NHL": 2.5}
+TOTAL_RANGE = {"NBA": (150, 320), "NCAAB": (100, 200), "NFL": (25, 70), "NCAAF": (30, 90), "NHL": (4, 9)}
+CONSENSUS_GAP = {"spread": 1.5, "total": 2.0}     # pick number vs odds_check consensus; NHL uses 0.5 / 0.5
 CONF = {"medium": "Medium", "lean": "Low-medium", "low": "Low"}
 
 
@@ -61,8 +71,8 @@ def to_pick(r: dict, now: dt.datetime) -> dict | None:
             proj = "locksAI projection"
     edge = (f"{proj}; model {100 * r['p_model_raw']:.0f}% raw, {100 * r['p_blended']:.1f}% after blending vs no-vig market "
             f"{100 * r['p_market_fair']:.1f}%; EV about {100 * r['ev_best']:+.1f}% at {r['book']} {price}. Estimate only.")
-    reasoning = ("Automatic early card while locksAI is offline: the model number differs from the market by enough to pass "
-                 "the standard edge rules. No human review.")
+    reasoning = ("Automatic card while locksAI is offline: the model number differs from the market by enough to pass "
+                 "the standard edge rules and the house rules. No human review.")
     risk = (f"{r.get('risks') or 'none listed'}. Closing lines beat locksAI in backtests; check injuries and the line "
             f"before betting.")
     if sport == "NHL":
@@ -74,21 +84,92 @@ def to_pick(r: dict, now: dt.datetime) -> dict | None:
     return {k: p[k] for k in PICK_KEYS}
 
 
-def build(repo: Path, now: dt.datetime, max_n: int = 4) -> dict:
-    docs, where = bb.load_feeds(offline=True, repo=repo)
-    run = bb.load_model_run(now)
+def _f(v):
+    try:
+        f = float(str(v).replace("+", ""))
+        return f if f == f else None
+    except (TypeError, ValueError):
+        return None
+
+
+def _consensus(odds_row: dict | None, market: str, side: str, home: str):
+    """odds_check consensus number for this market, in the pick's own view (spread: the picked team's number)."""
+    if not odds_row:
+        return None
+    if market == "total":
+        return _f(odds_row.get("consensus_total") or odds_row.get("total"))
+    txt = str(odds_row.get("consensus_spread") or "").strip()      # e.g. "UMBC Retrievers -3.5"
+    team, _, num = txt.rpartition(" ")
+    v = 0.0 if num.upper() in ("PK", "PICK") else _f(num)
+    if v is None or not team:
+        return None
+    if team == side:
+        return v
+    away, _, h = str(odds_row.get("game", "")).partition(" at ")
+    return -v if side in (away, h) else None
+
+
+def house_rule_reason(r: dict, odds_row: dict | None, now: dt.datetime) -> str | None:
+    """Why this candidate breaks a house rule, or None when it may go on the card."""
+    from bet_alerts import range_split_reason
+    sport = str(r.get("sport_up", "")).upper()
+    market = "spread" if r["market"] == "puck line" else r["market"]
+    if market not in ("spread", "total"):
+        return "not a spread or total (ATS card)"
+    tip = r.get("tip")
+    if tip is None or tip <= now:
+        return "game started"
+    price = _f(r.get("price"))
+    if price is None or price < -150:
+        return "price worse than -150"
+    if "books split" in str(r.get("warnings", "")) or (odds_row or {}).get("status") == "books split":
+        return "books split"
+    why = range_split_reason(odds_row, sport, market)
+    if why:
+        return why
+    line = _f(r.get("line_value", r.get("line")))
+    if line is None:
+        return "no line"
+    if market == "spread":
+        if sport == "NHL" and line < 0:
+            return "no -1.5 puck lines"
+        if abs(line) > SPREAD_MAX.get(sport, 50):
+            return f"absurd spread {line:+g}"
+    else:
+        lo, hi = TOTAL_RANGE.get(sport, (0, 1000))
+        if not lo <= line <= hi:
+            return f"absurd total {line:g}"
+    away, _, home = str(r["matchup"]).partition(" at ")
+    cons = _consensus(odds_row, market, str(r.get("side", "")), home)
+    gap = 0.5 if sport == "NHL" else CONSENSUS_GAP[market]
+    if cons is not None and abs(cons - line) > gap + 1e-9:
+        return f"line {line:g} is off the consensus {cons:g} (outlier book)"
+    return None
+
+
+def build(repo: Path, now: dt.datetime, max_n: int = 4, card: str = "midnight", docs: dict | None = None,
+          run=None, skipped: list | None = None) -> dict:
+    if docs is None:
+        docs, _where = bb.load_feeds(offline=True, repo=repo)
+    if run is None:
+        run = bb.load_model_run(now)
     today = now.astimezone(PT).date().isoformat()
     cands, _excl, warns = bb.build_candidates(docs, run, now, None, today)
+    odds_by = {" ".join(str(g["game"]).replace(" @ ", " at ").lower().split()): g
+               for g in (docs.get("odds_check") or {}).get("games", [])}
     picks, seen = [], set()
+    skipped = skipped if skipped is not None else []
     for r in cands:
-        if r["market"] not in ("spread", "total") or float(r["price"]) < -150:
-            continue
-        if "books split" in str(r.get("warnings", "")):
-            continue
         if r["matchup"] in seen:
+            continue
+        why = house_rule_reason(r, odds_by.get(" ".join(str(r["matchup"]).lower().split())), now)
+        if why:
+            skipped.append((r["matchup"], why))
             continue
         p = to_pick(r, now)
         if p:
+            if r["market"] == "total" and p["confidence"] != "Low":
+                p["confidence"] = "Low"          # totals and overs: Low confidence at most
             picks.append(p)
             seen.add(r["matchup"])
         if len(picks) >= max_n:
@@ -96,7 +177,24 @@ def build(repo: Path, now: dt.datetime, max_n: int = 4) -> dict:
     for w in warns:
         print("warning:", w)
     return {"date": today, "updated_at": now.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-            "picks": picks, "source": SOURCE}
+            "picks": picks, "source": SOURCE, "card": card}
+
+
+def box_card_today(repo: Path, now: dt.datetime, card: str) -> str | None:
+    """Reason not to write: the box already posted today's card, or this backup card already exists."""
+    try:
+        cur = json.loads((repo / "picks.json").read_text())
+    except Exception:
+        return None
+    today = now.astimezone(PT).date().isoformat()
+    if str(cur.get("date")) != today:
+        return None
+    src = str(cur.get("source", "locksai-box"))
+    if src not in BACKUP_SOURCES:
+        return f"the locksAI box already posted today's card (source {src})"
+    if card == "midnight" or cur.get("card") == card:
+        return f"today's backup {cur.get('card') or 'early'} card is already posted"
+    return None
 
 
 def main() -> int:
@@ -104,10 +202,15 @@ def main() -> int:
     ap.add_argument("--repo", default=os.environ.get("BE_DATA_REPO", "/workspace/bettingedge-data-repo"))
     ap.add_argument("--picks-log", default=os.environ.get("BE_PICKS_LOG", ""))
     ap.add_argument("--max", type=int, default=4)
+    ap.add_argument("--card", choices=["midnight", "10am"], default="midnight")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
     now = dt.datetime.now(dt.timezone.utc)
-    doc = build(Path(a.repo), now, a.max)
+    stop = box_card_today(Path(a.repo), now, a.card)
+    if stop:
+        print(f"no backup card written: {stop}")
+        return 0
+    doc = build(Path(a.repo), now, a.max, a.card)
     errs = validate("picks", doc)
     if errs:
         print("picks.json failed validation, not written:", errs)

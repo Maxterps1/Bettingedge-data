@@ -1,0 +1,108 @@
+# Daily ~10:35 AM PT backup picks card (only if the locksAI box has not posted today's card), plus refresh and alerts.
+# FALLBACK: the locksAI box is the primary writer. engine/ci/gate.py decides from control.json:
+#   actions_mode auto (default) = run only after 90 minutes with no box push; on = always run; off = never.
+# Set the mode from the box with: python /workspace/betting-model/set_actions_mode.py on|auto|off "reason"
+# Uses the built-in GITHUB_TOKEN. Optional secret NTFY_TOPIC: phone pushes (ci/ntfy.py), only when the box is quiet 90+ min.
+name: "locksAI backup: 10 AM picks card"
+
+on:
+  schedule:
+    - cron: "35 18 * * *"         # 10:35 PST (winter)
+    - cron: "35 17 * * *"         # 10:35 PDT (summer); the gate no-ops outside 10:25 AM-1 PM PT
+    - cron: "5 19 * * *"          # 11:05 PST retry (GitHub often delays or skips a slot)
+    - cron: "5 18 * * *"          # 11:05 PDT retry; the gate skips it when the 10:35 card is already posted
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Run even if the locksAI box pushed recently (control.json off still wins)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: locksai-picks            # own group per workflow: a queued run is not cancelled by another workflow
+  cancel-in-progress: false
+
+jobs:
+  picks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      TZ: America/Los_Angeles
+      BE_DATA_REPO: ${{ github.workspace }}
+      BE_PICKS_LOG: ${{ github.workspace }}/engine/picks-log
+      PYTHON: python
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 300
+
+      - name: Fallback gate (control.json mode and box activity)
+        id: gate
+        run: python3 engine/ci/gate.py --job picks --repo . ${{ (github.event_name == 'workflow_dispatch' && inputs.force) && '--force' || '' }}
+
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.run == 'true'
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: engine/ci/requirements-lock.txt
+
+      - name: Install
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils >/dev/null
+          pip install -q -r engine/ci/requirements-lock.txt
+
+      - name: Restore data cache
+        if: steps.gate.outputs.run == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            engine/data_cache
+            engine/reports
+            engine/history/lines.sqlite
+          key: engine-cache-${{ github.run_id }}
+          restore-keys: engine-cache-
+
+      - name: Run picks job
+        if: steps.gate.outputs.run == 'true'
+        run: bash engine/ci/run_job.sh picks
+
+      - name: Commit and push feeds
+        id: commit
+        if: steps.gate.outputs.run == 'true'
+        run: bash engine/ci/actions_commit.sh picks "$(cat engine/ci/.last_message 2>/dev/null || echo 'Automatic backup refresh (locksAI offline)')"
+
+      - name: "Phone push: alerts (ntfy; backup only, skipped while locksAI is active)"
+        id: notify_alerts
+        if: steps.gate.outputs.run == 'true' && steps.commit.outputs.pushed == 'true'
+        continue-on-error: true
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python engine/ci/ntfy.py alerts --repo .
+
+      - name: "Phone push: picks (ntfy; backup only, skipped while locksAI is active)"
+        id: notify_picks
+        if: steps.gate.outputs.run == 'true' && steps.commit.outputs.pushed == 'true'
+        continue-on-error: true
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python engine/ci/ntfy.py picks --repo .
+
+      - name: Commit the phone push log
+        if: (steps.notify_alerts.outputs.pushed_n != '' && steps.notify_alerts.outputs.pushed_n != '0') || (steps.notify_picks.outputs.pushed_n != '' && steps.notify_picks.outputs.pushed_n != '0')
+        continue-on-error: true
+        run: bash engine/ci/actions_commit.sh picks "Backup phone push log (GitHub Actions backup)"
+
+      - name: Save data cache
+        if: always() && (steps.gate.outputs.run == 'true')
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            engine/data_cache
+            engine/reports
+            engine/history/lines.sqlite
+          key: engine-cache-${{ github.run_id }}

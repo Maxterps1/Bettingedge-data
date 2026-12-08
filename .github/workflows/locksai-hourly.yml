@@ -2,7 +2,7 @@
 # FALLBACK: the locksAI box is the primary writer. engine/ci/gate.py decides from control.json:
 #   actions_mode auto (default) = run only after 90 minutes with no box push; on = always run; off = never.
 # Set the mode from the box with: python /workspace/betting-model/set_actions_mode.py on|auto|off "reason"
-# Uses the built-in GITHUB_TOKEN only; no secrets needed.
+# Uses the built-in GITHUB_TOKEN. Optional secret NTFY_TOPIC: phone pushes (ci/ntfy.py), only when the box is quiet 90+ min.
 name: "locksAI backup: hourly refresh"
 
 on:
@@ -69,8 +69,22 @@ jobs:
         run: bash engine/ci/run_job.sh hourly
 
       - name: Commit and push feeds
+        id: commit
         if: steps.gate.outputs.run == 'true'
         run: bash engine/ci/actions_commit.sh hourly "$(cat engine/ci/.last_message 2>/dev/null || echo 'Automatic backup refresh (locksAI offline)')"
+
+      - name: "Phone push: alerts (ntfy; backup only, skipped while locksAI is active)"
+        id: notify_alerts
+        if: steps.gate.outputs.run == 'true' && steps.commit.outputs.pushed == 'true'
+        continue-on-error: true
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python engine/ci/ntfy.py alerts --repo .
+
+      - name: Commit the phone push log
+        if: (steps.notify_alerts.outputs.pushed_n != '' && steps.notify_alerts.outputs.pushed_n != '0')
+        continue-on-error: true
+        run: bash engine/ci/actions_commit.sh hourly "Backup phone push log (GitHub Actions backup)"
 
       - name: Save data cache
         if: always() && (steps.gate.outputs.run == 'true')

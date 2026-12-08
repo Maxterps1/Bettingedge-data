@@ -31,7 +31,8 @@ PICKS_LOG = Path(__import__("os").environ.get("BE_PICKS_LOG", "/workspace/bettin
 FEED_PICKS = Path(__import__("os").environ.get("BE_DATA_REPO", "/workspace/bettingedge-data-repo")) / "picks.json"
 COLS = ["key", "source", "date", "sport", "an_id", "game", "market", "toward", "side_text", "line", "price",
         "detected_at", "tags", "close_line", "close_price", "close_p", "clv", "clv_text", "result", "units",
-        "settled_at", "note"]
+        "settled_at", "note", "origin"]
+BACKUP_PICK_SOURCES = ("github-backup", "auto (github-actions)")   # picks.json "source" of the GitHub Actions backup cards
 
 
 def connect() -> sqlite3.Connection:
@@ -40,7 +41,9 @@ def connect() -> sqlite3.Connection:
     con.execute("""CREATE TABLE IF NOT EXISTS tracked (key TEXT PRIMARY KEY, source TEXT, date TEXT, sport TEXT,
         an_id INTEGER, game TEXT, market TEXT, toward TEXT, side_text TEXT, line REAL, price REAL, detected_at TEXT,
         tags TEXT, close_line REAL, close_price REAL, close_p REAL, clv REAL, clv_text TEXT, result TEXT, units REAL,
-        settled_at TEXT, note TEXT)""")
+        settled_at TEXT, note TEXT, origin TEXT)""")
+    if "origin" not in {r[1] for r in con.execute("PRAGMA table_info(tracked)")}:
+        con.execute("ALTER TABLE tracked ADD COLUMN origin TEXT")   # who raised the play: locksai-box | github-backup
     return con
 
 
@@ -139,17 +142,33 @@ def _price(v) -> float:
     return float(m.group(1)) if m else -110.0
 
 
+def pick_origin(fname: str, doc: dict) -> str:
+    """github-backup for the GitHub Actions backup cards (<date>.auto.json or a backup "source"), else locksai-box."""
+    if str(doc.get("source", "")) in BACKUP_PICK_SOURCES or fname.endswith(".auto.json"):
+        return "github-backup"
+    return "locksai-box"
+
+
 def import_picks(today: dt.date) -> dict:
     """Log every daily pick found in /workspace/betting-picks-log/*.json|*.csv and the repo's picks.json.
-    Expected pick fields (same as picks.json): sport, game, pick, line, price."""
+    Expected pick fields (same as picks.json): sport, game, pick, line, price.
+    A backup card for a date the box also posted a card for is skipped (the box card is the daily card)."""
     stats = {"files": 0, "picks": 0, "new": 0, "unparsed": 0}
     cache = {}
-    for fname, doc in _pick_files():
+    files = _pick_files()
+    box_dates = {str(d.get("date") or f[:10]) for f, d in files
+                 if isinstance(d, dict) and d.get("picks") and pick_origin(f, d) == "locksai-box" and not f.startswith("picks.json")
+                 and "_" not in Path(f).stem}
+    for fname, doc in files:
         stats["files"] += 1
         if not isinstance(doc, dict):  # e.g. page_rows_<date>.json is a list: not a picks file
             continue
         date = str(doc.get("date") or fname[:10])
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date):
+            continue
+        origin = pick_origin(fname, doc)
+        if origin == "github-backup" and date in box_dates:
+            stats["skipped_backup"] = stats.get("skipped_backup", 0) + 1
             continue
         for p in doc.get("picks", []) or []:
             stats["picks"] += 1
@@ -165,7 +184,7 @@ def import_picks(today: dt.date) -> dict:
             key = f"pick|{date}|{sport}|{_n(p.get('game', ''))}|{_n(p.get('pick', ''))}"
             row = {"key": key, "source": "daily_pick", "date": date, "sport": sport, "game": str(p.get("game", "")),
                    "side_text": str(p.get("pick", "")), "price": _price(p.get("price")),
-                   "detected_at": date, "note": fname}
+                   "detected_at": date, "note": fname, "origin": origin}
             if g and pr:
                 line = p.get("line") if isinstance(p.get("line"), (int, float)) else pr["line"]
                 row.update(an_id=g["an_id"], market=pr["market"], toward=pr["toward"], line=line)
@@ -196,7 +215,8 @@ def import_bet_alerts(path: Path | None = None) -> int:
                   "sport": str(a.get("sport", "")).lower(), "game": a.get("game", ""), "market": a.get("market"),
                   "toward": a.get("toward"), "side_text": a.get("bet", ""),
                   "line": float(line) if line is not None else None, "price": float(a.get("price") or -110),
-                  "detected_at": a.get("alerted_at", ""), "note": f"bet alert ({a.get('kind', '')})"})
+                  "detected_at": a.get("alerted_at", ""), "note": f"bet alert ({a.get('kind', '')})",
+                  "origin": a.get("origin") or "locksai-box"})
     return n
 
 

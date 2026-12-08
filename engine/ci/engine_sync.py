@@ -30,7 +30,8 @@ CODE_GLOBS = ["*.py", "betting_model/*.py", "ci/*.py", "ci/*.sh", "ci/*.txt", "c
               "calibration_nba_stats.json", "inputs/*.csv", "history/move_samples_backfill.jsonl"]
 # written by the scheduled jobs; these move in both directions (adopt / export)
 STATE = ["history/tracking.sqlite", "bets/bets.sqlite", "bets/ufc_paper.json", "alerts/bet_alerts_log.json",
-         "alerts/bet_alerts_state.json", "alerts/totals_leans_log.json", "alerts/sent_state.json", "history/source_status.json",
+         "alerts/bet_alerts_state.json", "alerts/totals_leans_log.json", "alerts/sent_state.json", "alerts/push_log.json",
+         "history/source_status.json",
          "history/last_coverage.json", "history/playbook.json"]
 GITIGNORE = """# rebuilt on every run; never committed (the Actions cache keeps them between runs)
 data_cache/
@@ -87,7 +88,7 @@ def _picks_files(d: Path) -> list[Path]:
     return out
 
 
-JSON_UNION = {"alerts/bet_alerts_log.json", "alerts/bet_alerts_state.json", "alerts/sent_state.json"}
+JSON_UNION = {"alerts/bet_alerts_log.json", "alerts/bet_alerts_state.json", "alerts/sent_state.json", "alerts/push_log.json"}
 
 
 def _merge_tracking(box_copy: Path, target: Path) -> int:
@@ -96,7 +97,14 @@ def _merge_tracking(box_copy: Path, target: Path) -> int:
         return 0
     con = sqlite3.connect(target)
     con.execute("ATTACH DATABASE ? AS box", (str(box_copy),))
-    n = con.execute("INSERT OR IGNORE INTO tracked SELECT * FROM box.tracked").rowcount
+    # explicit shared columns: the two copies may differ by a newer column (e.g. "origin")
+    mine = [r[1] for r in con.execute("PRAGMA main.table_info(tracked)")]
+    theirs = {r[1] for r in con.execute("PRAGMA box.table_info(tracked)")}
+    cols = ",".join(c for c in mine if c in theirs)
+    if not cols:
+        con.close()
+        return 0
+    n = con.execute(f"INSERT OR IGNORE INTO tracked ({cols}) SELECT {cols} FROM box.tracked").rowcount
     con.commit()
     con.execute("DETACH DATABASE box")
     con.close()
@@ -192,7 +200,8 @@ def adopt(repo: Path, force: bool = False) -> list[str]:
     BOX_PICKS.mkdir(parents=True, exist_ok=True)
     for p in _picks_files(eng / "picks-log"):
         dst = BOX_PICKS / p.name
-        if not dst.exists():   # never overwrite a card the box wrote
+        # never overwrite a card the box wrote; backup cards (<date>.auto.json) belong to the backup, so take its latest
+        if not dst.exists() or (p.name.endswith(".auto.json") and p.read_bytes() != dst.read_bytes()):
             shutil.copyfile(p, dst)
             taken.append(f"picks-log/{p.name}")
     LOCAL_STAMP.write_text(json.dumps({"last_export": last, "adopted_actions_state_at": st.get("at"),
