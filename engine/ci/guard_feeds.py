@@ -10,6 +10,11 @@ Rules, per feed:
   2. games.json, football_week.json, public.json: if <ref> lists upcoming games of a sport and the working copy has none
      of that sport (a source failed on the runner), put that sport's upcoming games from <ref> back.
   3. model.json flags and moves.json moves / opening_value: same per-sport restore (by the row's sport).
+  4. games.json, football_week.json: per sport AND Pacific tip date. If <ref> has upcoming games of a sport on a date and
+     the working copy has fewer of them (e.g. run_daily.py wrote a today-only games.json, Dec 8 2026 10:26 AM PT: 55
+     games vs 96 on origin), put the missing (sport, date) games from <ref> back.
+  5. model.json: if the working copy lost the totals_leans section that <ref> has, copy it back from <ref>.
+Used by the GitHub Actions backup (actions_commit.sh) and by the box (box_push.sh, before validation and commit).
 Prints what it restored. Never runs git writes other than reading <ref>.
 """
 from __future__ import annotations
@@ -18,7 +23,12 @@ import argparse
 import datetime as dt
 import json
 import subprocess
+import re
 from pathlib import Path
+from zoneinfo import ZoneInfo
+
+PT = ZoneInfo("America/Los_Angeles")
+DAY_LISTS = {"games": ["games"], "football_week": ["games"]}
 
 FEEDS = ["games", "football_week", "odds_check", "injuries", "player_props", "model", "ufc", "moves", "public",
          "results", "health", "picks"]
@@ -51,6 +61,64 @@ def ref_doc(repo: Path, ref: str, name: str):
         return json.loads(r.stdout), r.stdout
     except Exception:
         return None, None
+
+
+def pt_day(row: dict) -> str:
+    """Pacific calendar date of a row's ISO tip_time, or '' when missing / not ISO."""
+    t = str(row.get("tip_time") or "")
+    try:
+        d = dt.datetime.fromisoformat(t.replace("Z", "+00:00"))
+    except ValueError:
+        return ""
+    if d.tzinfo is None:
+        d = d.replace(tzinfo=PT)
+    return d.astimezone(PT).date().isoformat()
+
+
+def row_key(row: dict) -> tuple:
+    game = re.sub(r"\s+", " ", str(row.get("game", "")).replace(" @ ", " at ")).strip().lower()
+    return str(row.get("sport", "")).upper(), game, pt_day(row)
+
+
+def restore_missing_days(name: str, key: str, new: dict, old: dict, ref: str, now: dt.datetime) -> bool:
+    """Rule 4: put back upcoming <ref> games of any (sport, Pacific date) the working copy has fewer of."""
+    rows_new = [r for r in (new.get(key) or []) if isinstance(r, dict)]
+    rows_old = [r for r in (old.get(key) or []) if isinstance(r, dict)]
+    have = {row_key(r) for r in rows_new}
+    count_new: dict = {}
+    for r in rows_new:
+        if upcoming(r, now):
+            sd = (str(r.get("sport", "")).upper(), pt_day(r))
+            count_new[sd] = count_new.get(sd, 0) + 1
+    groups_old: dict = {}
+    for r in rows_old:
+        if upcoming(r, now) and pt_day(r):
+            groups_old.setdefault((str(r.get("sport", "")).upper(), pt_day(r)), []).append(r)
+    add, lost = [], []
+    for sd, rows in sorted(groups_old.items()):
+        if len(rows) > count_new.get(sd, 0):
+            missing = [r for r in rows if row_key(r) not in have]
+            if missing:
+                add += missing
+                lost.append(f"{sd[0]} {sd[1]}: {count_new.get(sd, 0)} -> {count_new.get(sd, 0) + len(missing)}")
+    if not add:
+        return False
+    merged = rows_new + add
+    merged.sort(key=lambda r: _tip_sort(r))
+    new[key] = merged
+    print(f"guard: {name}.json {key} lost upcoming games by sport and date ({'; '.join(lost)}); "
+          f"restored {len(add)} from {ref}")
+    return True
+
+
+def _tip_sort(row: dict):
+    try:
+        d = dt.datetime.fromisoformat(str(row.get("tip_time") or "").replace("Z", "+00:00"))
+        if d.tzinfo is None:
+            d = d.replace(tzinfo=PT)
+        return (0, d.timestamp())
+    except ValueError:
+        return (1, 0.0)
 
 
 def main() -> int:
@@ -88,6 +156,15 @@ def main() -> int:
                 new[key] = rows_new + add
                 changed = True
                 print(f"guard: {name}.json {key} lost {lost} ({len(add)} upcoming rows); restored them from {a.ref}")
+        for key in DAY_LISTS.get(name, []):
+            if restore_missing_days(name, key, new, old, a.ref, now):
+                changed = True
+        if name == "model" and "totals_leans" in old and "totals_leans" not in new:
+            new["totals_leans"] = old["totals_leans"]
+            if "totals_leans_note" in old:
+                new["totals_leans_note"] = old["totals_leans_note"]
+            changed = True
+            print(f"guard: model.json lost its totals_leans section; restored it from {a.ref}")
         if changed:
             p.write_text(json.dumps(new, indent=2, ensure_ascii=False) + "\n")
     return 0

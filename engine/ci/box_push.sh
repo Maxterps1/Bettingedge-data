@@ -15,6 +15,10 @@ cd "$REPO" || exit 1
 git pull --rebase --autostash -q || { git rebase --abort 2>/dev/null; echo "box_push: pull before commit failed, continuing"; }
 python3 "$BM/ci/engine_sync.py" export --repo "$REPO"
 python3 "$BM/ci/write_status.py" --source locksai-box --repo "$REPO" >/dev/null
+# Guard (same as the GitHub Actions backup): never publish feeds older than origin/main, missing a whole sport, or
+# missing upcoming games of a sport on a Pacific date (e.g. a today-only games.json from run_daily.py).
+git fetch -q origin main 2>/dev/null || true
+python3 "$BM/ci/guard_feeds.py" --ref origin/main --repo "$REPO" || echo "box_push: guard_feeds failed (continuing)"
 python3 "$BM/manifest.py" --repo "$REPO"
 python3 "$BM/ci/validate_feeds.py" --repo "$REPO" >/dev/null || { echo "box_push: feed validation failed, nothing committed"; exit 1; }
 for f in $FEEDS status.json manifest.json; do [ -e "$f" ] && git add -- "$f"; done
@@ -29,6 +33,7 @@ else
     if ! git pull --rebase -X theirs -q; then git rebase --abort 2>/dev/null; echo "box_push: rebase failed, commit kept locally"; exit 1; fi
     FILES=$(git diff-tree --no-commit-id --name-only -r "$BOXSHA")
     git checkout "$BOXSHA" -- $FILES
+    python3 "$BM/ci/guard_feeds.py" --ref origin/main --repo "$REPO" || echo "box_push: guard_feeds failed (continuing)"
     python3 "$BM/manifest.py" --repo "$REPO" >/dev/null
     git add -- $FILES manifest.json
     git diff --cached --quiet || git commit -q --amend --no-edit     # local, not yet pushed

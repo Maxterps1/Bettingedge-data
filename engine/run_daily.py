@@ -393,3 +393,13 @@ if not args.no_feed:
         print("edge rank + totals leans:", refresh_edge_and_leans(feed_dir))
     except Exception as e:
         print(f"post-run feed fixes failed: {e!r}")
+    # games.json / model.json written above come from this run's single-date CSVs (projections_<date>.csv), so they hold
+    # only today's games. The site board is the Pacific today+tomorrow slate (same window as the GitHub Actions
+    # backup): rebuild it with export_slate_games.py, which keeps today's published projections and adds tomorrow.
+    # 2026-12-08 10:26 AM PT: a box run_daily without this step left games.json with 55 games (today only) while the
+    # backup had 96 (today + 41 tomorrow).
+    r = subprocess.run([sys.executable, "export_slate_games.py", "--date", date, "--out", str(feed_dir)],
+                       cwd=here, capture_output=True, text=True)
+    print(r.stdout[-3000:], r.stderr[-1500:])
+    if r.returncode != 0:
+        print(f"slate export (today+tomorrow) failed: exit {r.returncode}; box_push guard restores missing days")
