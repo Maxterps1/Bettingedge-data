@@ -32,14 +32,15 @@ CODE_GLOBS = ["*.py", "betting_model/*.py", "ci/*.py", "ci/*.sh", "ci/*.txt", "c
 STATE = ["history/tracking.sqlite", "bets/bets.sqlite", "bets/ufc_paper.json", "alerts/bet_alerts_log.json",
          "alerts/bet_alerts_state.json", "alerts/totals_leans_log.json", "alerts/sent_state.json", "alerts/push_log.json",
          "history/source_status.json",
-         "history/last_coverage.json", "history/playbook.json"]
+         "history/last_coverage.json", "history/playbook.json",
+         # weekly retune decision log (rollback guard reads it) and last-run status: kept across box resets
+         "history/retune_log.jsonl", "history/weekly_retune_status.json"]
 GITIGNORE = """# rebuilt on every run; never committed (the Actions cache keeps them between runs)
 data_cache/
 reports/
 history/lines.sqlite
 history/versions/
 history/sandbox/
-history/retune_log.jsonl
 alerts/latest.md
 alerts/new_alerts.json
 alerts/new_bet_alerts.json
@@ -49,6 +50,27 @@ __pycache__/
 *.bak
 ci/.last_message
 """
+
+
+JSONL_UNION = {"history/retune_log.jsonl"}
+
+
+def _union_jsonl(ours: str, theirs: str) -> str:
+    seen, lines = set(), []
+    for text in (ours, theirs):
+        for l in text.splitlines():
+            if l.strip() and l not in seen:
+                seen.add(l)
+                lines.append(l)
+
+    def key(l: str):
+        try:
+            e = json.loads(l)
+            return str(e.get("asof") or e.get("ts") or "")
+        except Exception:
+            return ""
+    lines.sort(key=key)   # stable: same-date lines keep their original order
+    return "".join(l + "\n" for l in lines)
 
 
 def now_iso() -> str:
@@ -185,6 +207,15 @@ def adopt(repo: Path, force: bool = False) -> list[str]:
                 continue
             except Exception as e:
                 print(f"adopt: union of {rel} failed ({e!r}); taking the Actions copy")
+        if rel in JSONL_UNION and mine.exists():
+            # append-only logs (weekly retune decisions): keep every line either side has, in time order
+            merged = _union_jsonl(mine.read_text(), src.read_text())
+            if merged != mine.read_text():
+                tmp = mine.with_name(mine.name + ".sync.tmp")
+                tmp.write_text(merged)
+                os.replace(tmp, mine)
+                taken.append(f"{rel} (union)")
+            continue
         if rel == "history/tracking.sqlite" and mine.exists():
             keep = bak / "history" / "tracking.sqlite"      # box copy, backed up above
             if _copy(src, mine):

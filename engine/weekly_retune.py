@@ -155,26 +155,51 @@ def rollback_check(asof: dt.date, apply: bool) -> list[dict]:
     out = []
     if not LOG.exists():
         return out
-    entries = [json.loads(l) for l in LOG.read_text().splitlines() if l.strip()]
+    entries = []
+    for n, l in enumerate(LOG.read_text().splitlines(), 1):
+        if not l.strip():
+            continue
+        try:
+            e = json.loads(l)
+            if not isinstance(e, dict):
+                raise ValueError("not a JSON object")
+        except ValueError as ex:   # a damaged line must not stop the weekly run
+            out.append({"line": n, "status": f"skipped unreadable log line: {ex}"})
+            continue
+        entries.append(e)
     rolled = {e.get("rolled_back_of") for e in entries if e.get("rolled_back_of")}
     for e in entries:
-        if not e.get("applied") or e["id"] in rolled:
+        if not e.get("applied") or not e.get("id") or e["id"] in rolled:
             continue
-        applied = dt.date.fromisoformat(e["asof"])
+        try:
+            applied = dt.date.fromisoformat(str(e["asof"]))
+        except (KeyError, ValueError):
+            out.append({"id": e.get("id"), "sport": e.get("sport"), "status": "skipped: missing or bad 'asof' date"})
+            continue
+        if not e.get("sport"):
+            out.append({"id": e["id"], "status": "skipped: missing sport"})
+            continue
         if (asof - applied).days < 7:
             out.append({"id": e["id"], "sport": e["sport"], "status": "too recent (under 7 days)"})
             continue
         sport = e["sport"]
+        if not isinstance(e.get("previous"), dict):
+            out.append({"id": e["id"], "sport": sport, "status": "skipped: no previous values recorded"})
+            continue
         cfg = SPORTS[sport]
         cur = load_params(sport)
         prev = {**cur, **e["previous"]}
         games = add_rest(load_sport(sport, asof))
-        comp = walk_forward(sport, games, applied.isoformat(), (asof - dt.timedelta(days=1)).isoformat(), cur)
-        if comp.empty:
-            out.append({"id": e["id"], "sport": sport, "status": "no games since adoption"})
+        try:
+            comp = walk_forward(sport, games, applied.isoformat(), (asof - dt.timedelta(days=1)).isoformat(), cur)
+            if comp.empty:
+                out.append({"id": e["id"], "sport": sport, "status": "no games since adoption"})
+                continue
+            mc, mp = metrics(finalize(sport, comp, cur)), metrics(finalize(sport, comp, prev))
+            bad, txt = should_rollback(mc, mp)
+        except Exception as ex:   # one broken entry must not stop the retune that follows
+            out.append({"id": e["id"], "sport": sport, "status": f"skipped: rollback check error {ex!r}"})
             continue
-        mc, mp = metrics(finalize(sport, comp, cur)), metrics(finalize(sport, comp, prev))
-        bad, txt = should_rollback(mc, mp)
         rec = {"id": e["id"], "sport": sport, "rollback": bad, "detail": txt, "games": mc["n"]}
         if bad and apply:
             bk = backup(f"before_rollback_{sport}")

@@ -11,6 +11,8 @@ import argparse
 import datetime as dt
 import json
 import logging
+import os
+from pathlib import Path
 
 import pandas as pd
 
@@ -79,11 +81,14 @@ def main():
                                 "market": mv["market"], "from": mv["from"], "to": mv["to"], "change": mv["change"],
                                 "toward": mv["toward"], "size_ratio": round(ratio, 2), "tags": tags, **g})
         print(f"{sport}: {len(snaps)} completed games with lines, {len(samples) - n0} big moves", flush=True)
-    with open(HIST / "move_samples_backfill.jsonl", "w") as f:
+    # LOCKSAI_PLAYBOOK_OUT=<dir>: dry run of the weekly job writes the rebuilt playbook there, live files untouched
+    out_dir = Path(os.environ["LOCKSAI_PLAYBOOK_OUT"]) if os.environ.get("LOCKSAI_PLAYBOOK_OUT") else HIST
+    out_dir.mkdir(parents=True, exist_ok=True)
+    with open(out_dir / "move_samples_backfill.jsonl", "w") as f:
         for s in samples:
             f.write(json.dumps(s) + "\n")
     pb = build_playbook(samples)
-    (HIST / "playbook.json").write_text(json.dumps({"built": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+    (out_dir / "playbook.json").write_text(json.dumps({"built": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
                                                      "samples": len(samples), "rows": pb}, indent=1))
     for r in pb:
         if "all" in r["type"] or r["samples"] >= 30:
