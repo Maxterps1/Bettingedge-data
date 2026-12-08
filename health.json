@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-08T08:45:27Z",
+  "updated_at": "2026-12-08T09:14:27Z",
   "sources": [
     {
       "name": "ESPN scoreboards and scores",
       "status": "ok",
-      "last_ok": "Dec 8, 12:45 AM PT",
+      "last_ok": "Dec 8, 12:52 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
@@ -28,7 +28,7 @@
     {
       "name": "Action Network odds, openers and public splits",
       "status": "ok",
-      "last_ok": "Dec 8, 12:45 AM PT",
+      "last_ok": "Dec 8, 1:14 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
@@ -94,7 +94,7 @@
     {
       "name": "ESPN UFC fight cards and results",
       "status": "ok",
-      "last_ok": "Dec 8, 12:45 AM PT",
+      "last_ok": "Dec 8, 12:52 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
@@ -126,7 +126,7 @@
     "games_total": 96,
     "games_with_injury_data": 51,
     "games_with_opening_line": 46,
-    "games_with_public_split": 39,
+    "games_with_public_split": 40,
     "games_with_goalie_or_lineup_info": 10,
     "note": "96 games in games.json (today and tomorrow, Pacific). The other counts are how many of those games have each kind of data."
   },
@@ -142,6 +142,16 @@
     "note": "Average points (spreads/totals) or percent (moneylines) beaten vs the closing line. Needs a few hundred samples before it means much."
   },
   "changes": [
+    {
+      "date": "2026-12-08",
+      "change": "NFL line-move alerts: spread 1.5 to 2.0 pts, total 2.0 to 3.0 pts, plus any smaller NFL spread move that crosses key number 3 or 7 by absolute value (tagged \"crossed key number 3\"/\"7\" in the move's why and in BET ALERT reasons). Other sports unchanged",
+      "reason": "Owner chose \"2 and 3, plus alert on moves across 3 or 7\""
+    },
+    {
+      "date": "2026-12-08",
+      "change": "bet_alerts.py: playbook alerts (100+ samples, 55%+ follow or fade rate beating the current price's break-even by 2 points, price still quoted) and value alerts (EV 3%+ at the best current price, real model run, medium confidence); tracked as results.json records.bet_alerts; open alerts in results.json open_bet_alerts",
+      "reason": "Owner asked for actionable alerts; every threshold is in-sample, so the record is tracked separately and not added to the main record"
+    },
     {
       "date": "2026-12-08",
       "change": "Feed fixes from the live site check (no model change): results.json gets per-category records (daily_picks, flagged_plays, move_signals, opening_value_signals), record_label, and a recent list of every settled row in the last 7 days with a category; model.json record now comes from the tracking DB (same plays as results.record); games.json, football_week.json and model flags drop started games every hour; win chances clipped to 2% to 98%; odds_check/public.json re-oriented to games.json home/away and Albany alias; 0%/0% public splits treated as missing; odds_check notes say when Caesars differs from consensus; football_week.json has empty_state; watchdog content checks",
@@ -181,16 +191,6 @@
       "date": "2026-12-03",
       "change": "Fix: results settle crashed on tracked rows with a blank Action Network id",
       "reason": "A blank id was stored as a missing number once football rows were added"
-    },
-    {
-      "date": "2026-12-03",
-      "change": "Fix: backtest.py no longer wipes the adopted factors and injury sections of calibration.json",
-      "reason": "Saving and clearing parameters now leave the injury and factor settings unchanged (test added); no parameter values changed"
-    },
-    {
-      "date": "2026-12-03",
-      "change": "Base model frozen: ratings tuned on 2025-26, tested on 2026-27 to date",
-      "reason": "Closing market beat locksAI in all 3 sports (log loss NBA 0.633 vs 0.597, NHL 0.670 vs 0.656, NCAAB 0.470 vs 0.465)"
     }
   ],
   "next_improvements": [
