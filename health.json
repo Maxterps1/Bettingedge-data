@@ -128,7 +128,7 @@
     "games_with_opening_line": 46,
     "games_with_public_split": 40,
     "games_with_goalie_or_lineup_info": 10,
-    "note": "96 games in games.json (today and tomorrow, Pacific). The other counts are how many of those games have each kind of data."
+    "note": "96 games in the games feed (today and tomorrow, Pacific). The other counts are how many of those games have each kind of data."
   },
   "history": {
     "backtest_games": 12888,
@@ -144,13 +144,13 @@
   "changes": [
     {
       "date": "2026-12-08",
-      "change": "games.json gains six optional edge fields (edge_rank, edge_score, edge_market, edge_side, edge_points, edge_note) from betting_model/edge_rank.py, recomputed by every pipeline run (finalize_feeds, after orient_to_board, and fill_repo)",
-      "reason": "Owner wants the biggest edges in our direction first. Score = shrunk probability edge (best_bets/edges.py math, fitted model weight) times a reliability factor (huge spreads, oversized gaps, NCAAB mismatches, injury/goalie uncertainty, NBA/NCAAB model Overs, split/stale/thin lines). Rollback: remove the refresh_edge_and_leans calls; the keys disappear on the next games.json rewrite"
+      "change": "the games feed gains six optional edge fields (edge_rank, edge_score, edge_market, edge_side, edge_points, edge_note) from edge rank, recomputed by every pipeline run (finalize_feeds, after orient_to_board, and fill_repo)",
+      "reason": "Owner wants the biggest edges in our direction first. Score = shrunk probability edge (best_bets/edges math, fitted model weight) times a reliability factor (huge spreads, oversized gaps, NCAAB mismatches, injury/goalie uncertainty, NBA/NCAAB model Overs, split/stale/thin lines). Rollback: remove the refresh_edge_and_leans calls; the keys disappear on the next the games feed rewrite"
     },
     {
       "date": "2026-12-08",
-      "change": "model.json totals_leans (+ totals_leans_note) and results category totals_leans, UNPROVEN, tracking only: NCAAB Under, locksAI total 4 to 10 points below market",
-      "reason": "totals_backtest.py walk-forward: NCAAB Unders 4+ won 51.9% (n=1223 over two seasons) and 51.4% (n=383 out of sample), under the 52.4% break-even; NBA no pattern; model Overs lose. No change to any pick or alert rule"
+      "change": "the model feed totals_leans (+ totals_leans_note) and results category totals_leans, UNPROVEN, tracking only: NCAAB Under, locksAI total 4 to 10 points below market",
+      "reason": "totals backtest walk-forward: NCAAB Unders 4+ won 51.9% (n=1223 over two seasons) and 51.4% (n=383 out of sample), under the 52.4% break-even; NBA no pattern; model Overs lose. No change to any pick or alert rule"
     },
     {
       "date": "2026-12-08",
@@ -159,17 +159,17 @@
     },
     {
       "date": "2026-12-08",
-      "change": "bet_alerts.py: playbook alerts (100+ samples, 55%+ follow or fade rate beating the current price's break-even by 2 points, price still quoted) and value alerts (EV 3%+ at the best current price, real model run, medium confidence); tracked as results.json records.bet_alerts; open alerts in results.json open_bet_alerts",
+      "change": "bet alerts: playbook alerts (100+ samples, 55%+ follow or fade rate beating the current price's break-even by 2 points, price still quoted) and value alerts (EV 3%+ at the best current price, real model run, medium confidence); tracked as the results feed records.bet_alerts; open alerts in the results feed open_bet_alerts",
       "reason": "Owner asked for actionable alerts; every threshold is in-sample, so the record is tracked separately and not added to the main record"
     },
     {
       "date": "2026-12-08",
-      "change": "Feed fixes from the live site check (no model change): results.json gets per-category records (daily_picks, flagged_plays, move_signals, opening_value_signals), record_label, and a recent list of every settled row in the last 7 days with a category; model.json record now comes from the tracking DB (same plays as results.record); games.json, football_week.json and model flags drop started games every hour; win chances clipped to 2% to 98%; odds_check/public.json re-oriented to games.json home/away and Albany alias; 0%/0% public splits treated as missing; odds_check notes say when Caesars differs from consensus; football_week.json has empty_state; watchdog content checks",
+      "change": "Feed fixes from the live site check (no model change): the results feed gets per-category records (daily_picks, flagged_plays, move_signals, opening_value_signals), record_label, and a recent list of every settled row in the last 7 days with a category; the model feed record now comes from the tracking DB (same plays as results.record); the games feed, the football week feed and model flags drop started games every hour; win chances clipped to 2% to 98%; the public money feed re-oriented to the games feed home/away and Albany alias; 0%/0% public splits treated as missing; the odds check feed notes say when Caesars differs from consensus; the football week feed has empty_state; watchdog content checks",
       "reason": "Site showed 2-8 beside 15 mixed rows, Season 0-0-0, Dec 7 games, 100% legs, swapped home/away splits No thresholds or ratings changed."
     },
     {
       "date": "2026-12-03",
-      "change": "Feed hygiene: plain-English playbook labels, ignore puck-line side flips, coverage counted from games.json",
+      "change": "Feed hygiene: plain-English playbook labels, ignore puck-line side flips, coverage counted from the games feed",
       "reason": "Site audit found raw tokens in move notes, false 3-goal puck-line moves when books listed both sides of one line, and a coverage count that did not match the board"
     },
     {
@@ -189,7 +189,7 @@
     },
     {
       "date": "2026-12-03",
-      "change": "UFC model and ufc.json added (Elo, ESPN results 2008+, Action Network odds)",
+      "change": "UFC model and the UFC feed added (Elo, ESPN results 2008+, Action Network odds)",
       "reason": "Owner asked for UFC. 2026 test: log loss 0.674 vs market 0.590, flagged plays -19.8% ROI out of sample, negative CLV: no edge, paper only"
     }
   ],
