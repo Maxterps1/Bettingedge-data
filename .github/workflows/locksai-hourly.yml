@@ -1,0 +1,83 @@
+# Hourly odds/lines/moves/games/injuries/props/UFC/health refresh (full model refresh every 3rd PT hour).
+# FALLBACK: the locksAI box is the primary writer. engine/ci/gate.py decides from control.json:
+#   actions_mode auto (default) = run only after 90 minutes with no box push; on = always run; off = never.
+# Set the mode from the box with: python /workspace/betting-model/set_actions_mode.py on|auto|off "reason"
+# Uses the built-in GITHUB_TOKEN only; no secrets needed.
+name: "locksAI backup: hourly refresh"
+
+on:
+  schedule:
+    - cron: "10 * * * *"          # :10 past every hour
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Run even if the locksAI box pushed recently (control.json off still wins)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: locksai-feeds          # one writer at a time across all three jobs
+  cancel-in-progress: false
+
+jobs:
+  hourly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      TZ: America/Los_Angeles
+      BE_DATA_REPO: ${{ github.workspace }}
+      BE_PICKS_LOG: ${{ github.workspace }}/engine/picks-log
+      PYTHON: python
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 300
+
+      - name: Fallback gate (control.json mode and box activity)
+        id: gate
+        run: python3 engine/ci/gate.py --job hourly --repo . ${{ (github.event_name == 'workflow_dispatch' && inputs.force) && '--force' || '' }}
+
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.run == 'true'
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: engine/ci/requirements-lock.txt
+
+      - name: Install
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils >/dev/null
+          pip install -q -r engine/ci/requirements-lock.txt
+
+      - name: Restore data cache
+        if: steps.gate.outputs.run == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            engine/data_cache
+            engine/reports
+            engine/history/lines.sqlite
+          key: engine-cache-${{ github.run_id }}
+          restore-keys: engine-cache-
+
+      - name: Run hourly job
+        if: steps.gate.outputs.run == 'true'
+        run: bash engine/ci/run_job.sh hourly
+
+      - name: Commit and push feeds
+        if: steps.gate.outputs.run == 'true'
+        run: bash engine/ci/actions_commit.sh hourly "$(cat engine/ci/.last_message 2>/dev/null || echo 'Automatic backup refresh (locksAI offline)')"
+
+      - name: Save data cache
+        if: always() && (steps.gate.outputs.run == 'true')
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            engine/data_cache
+            engine/reports
+            engine/history/lines.sqlite
+          key: engine-cache-${{ github.run_id }}
