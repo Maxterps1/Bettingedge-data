@@ -64,7 +64,28 @@ def update_status(extra_ok: list[str] = (), extra_fail: dict[str, str] | None = 
     return st
 
 
-def _status(s: dict) -> tuple[str, str]:
+CACHED_FALLBACK_FRESH_H = 24   # a failed fetch with a saved copy this recent is not a site "Data issue"
+
+
+def _short_source(name: str) -> str:
+    return str(name or "the source").split(" (")[0].strip() or "the source"
+
+
+def failure_phrase(err: str) -> str:
+    """Plain words for a fetch error (never the raw Python exception text, which broke the phone layout)."""
+    e = str(err or "").lower()
+    if "timeout" in e or "timed out" in e:
+        return "was slow"
+    if "403" in e or "401" in e or "bot check" in e:
+        return "refused the request"
+    if "non-json" in e:
+        return "sent an unexpected response"
+    if any(k in e for k in ("connection", "resolve", "dns", "network", "unreachable")):
+        return "could not be reached"
+    return "did not respond"
+
+
+def _status(s: dict, name: str = "") -> tuple[str, str]:
     now = dt.datetime.now(dt.timezone.utc)
     ok = s.get("last_ok")
     age_h = (now - dt.datetime.fromisoformat(ok)).total_seconds() / 3600 if ok else None
@@ -72,7 +93,10 @@ def _status(s: dict) -> tuple[str, str]:
     if age_h is None:
         return "down", "no successful fetch recorded yet"
     if failed_last:
-        return ("degraded" if age_h < 24 else "down"), f"latest fetch failed ({s.get('last_error', 'error')}); cached copy used"
+        short, why = _short_source(name), failure_phrase(s.get("last_error", ""))
+        if age_h < CACHED_FALLBACK_FRESH_H:   # cached fallback worked and the saved copy is fresh: show ok
+            return "ok", f"{short} {why}; using the last saved copy"
+        return "down", f"{short} {why}; the last saved copy is more than a day old"
     if age_h > 36:
         return "degraded", "not refreshed in the last 36 hours"
     return "ok", "cached between runs; refreshed when stale"
@@ -213,7 +237,7 @@ def build(coverage: dict, summary: dict, next_improvements: list[str]) -> dict:
     st = json.loads(STATE.read_text()) if STATE.exists() else {}
     sources = []
     for name in SOURCES:
-        status, note = _status(st.get(name, {}))
+        status, note = _status(st.get(name, {}), name)
         sources.append({"name": name, "status": status, "last_ok": st.get(name, {}).get("last_ok_pt", ""), "note": _clean(note)})
     for name, note in ALWAYS_DOWN.items():
         sources.append({"name": name, "status": "unavailable", "last_ok": "", "note": note})

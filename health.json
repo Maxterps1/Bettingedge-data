@@ -75,9 +75,9 @@
     },
     {
       "name": "stats.nba.com (NBA pace and efficiency)",
-      "status": "degraded",
+      "status": "ok",
       "last_ok": "Dec 8, 8:05 AM PT",
-      "note": "latest fetch failed (ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='stats.nba.com', port=443); cached copy used"
+      "note": "stats.nba.com was slow; using the last saved copy"
     },
     {
       "name": "ScoresAndOdds public splits (cross-check)",
@@ -131,7 +131,7 @@
     "note": "96 games on the board (today and tomorrow, Pacific). The other counts are how many of those games have each kind of data."
   },
   "history": {
-    "backtest_games": 0,
+    "backtest_games": 10644,
     "seasons": "2025-26 (tuning) and 2026-27 to date (out-of-sample test)",
     "settled_picks": 10,
     "settled_moves": 53

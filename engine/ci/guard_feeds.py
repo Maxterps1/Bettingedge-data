@@ -14,6 +14,13 @@ Rules, per feed:
      the working copy has fewer of them (e.g. run_daily.py wrote a today-only games.json, Dec 8 2026 10:26 AM PT: 55
      games vs 96 on origin), put the missing (sport, date) games from <ref> back.
   5. model.json: if the working copy lost the totals_leans section that <ref> has, copy it back from <ref>.
+  6. health.json history (backtest_games, seasons, settled_picks, settled_moves) and clv (samples, avg), and the
+     results.json / model.json records: a run without the local backtest reports or tracking history (the GitHub Actions
+     backup runner: reports/ is not committed) must not replace a non-empty stat with 0 or empty. The <ref> value is
+     carried over. Dec 8 2026: backtest_games 10,644 -> 0 from the 10:19 AM PT backup.
+  7. health.json sources: a source marked degraded only because its latest fetch failed while a recent saved copy was
+     used is shown as ok with a plain-language note (the site's yellow "Data issue" nav link fires on any degraded/down
+     source), and raw Python exception text in a note is replaced with plain words.
 Used by the GitHub Actions backup (actions_commit.sh) and by the box (box_push.sh, before validation and commit).
 Prints what it restored. Never runs git writes other than reading <ref>.
 """
@@ -121,6 +128,144 @@ def _tip_sort(row: dict):
         return (1, 0.0)
 
 
+def _empty(v) -> bool:
+    if v is None:
+        return True
+    if isinstance(v, bool):
+        return False
+    if isinstance(v, (int, float)):
+        return v == 0
+    if isinstance(v, str):
+        return v.strip() in ("", "0", "0.0", "+0.00", "-0.00")
+    if isinstance(v, (list, dict)):
+        return len(v) == 0
+    return False
+
+
+def _num(v) -> float | None:
+    try:
+        return float(str(v).replace("+", "").replace("%", "").strip())
+    except (TypeError, ValueError):
+        return None
+
+
+HEALTH_STATS = [("history", "backtest_games"), ("history", "seasons"), ("history", "settled_picks"),
+                ("history", "settled_moves"), ("clv", "samples"), ("clv", "avg")]
+RECORD_COUNT_KEYS = ("wins", "losses", "pushes", "plays")
+
+
+def _record_total(rec) -> float:
+    if not isinstance(rec, dict):
+        return 0.0
+    return sum(_num(rec.get(k)) or 0 for k in RECORD_COUNT_KEYS)
+
+
+def carry_stats(name: str, new: dict, old: dict, ref: str) -> bool:
+    """Rule 6: carry non-empty backtest / track-record stats from <ref> when the working copy has 0 or empty."""
+    changed = False
+    if name == "health":
+        for sect, key in HEALTH_STATS:
+            n_s, o_s = new.get(sect), old.get(sect)
+            if isinstance(n_s, dict) and isinstance(o_s, dict) and key in o_s and _empty(n_s.get(key)) \
+                    and not _empty(o_s.get(key)):
+                was = n_s.get(key)
+                n_s[key] = o_s[key]
+                changed = True
+                print(f"guard: health.json {sect}.{key} was {was!r}; carried {o_s[key]!r} from {ref}")
+    if name in ("results", "model"):
+        for sect in ("record", "last7"):
+            n_s, o_s = new.get(sect), old.get(sect)
+            if isinstance(o_s, dict) and _record_total(o_s) > 0 and _record_total(n_s) == 0:
+                new[sect] = o_s
+                changed = True
+                print(f"guard: {name}.json {sect} was empty/0; carried the {ref} record")
+        if name == "results":
+            n_r, o_r = new.get("records"), old.get("records")
+            if isinstance(o_r, dict):
+                if not isinstance(n_r, dict):
+                    if o_r:
+                        new["records"] = o_r
+                        changed = True
+                        print(f"guard: results.json records section missing; carried it from {ref}")
+                else:
+                    for cat, o_c in o_r.items():
+                        if _record_total(o_c) > 0 and _record_total(n_r.get(cat)) == 0:
+                            n_r[cat] = o_c
+                            changed = True
+                            print(f"guard: results.json records.{cat} was empty/0; carried it from {ref}")
+            for key in ("recent", "move_playbook"):
+                if _empty(new.get(key)) and not _empty(old.get(key)):
+                    new[key] = old[key]
+                    changed = True
+                    print(f"guard: results.json {key} was empty; carried {len(old[key])} rows from {ref}")
+    return changed
+
+
+RAW_ERROR = re.compile(r"(\w*(Error|Exception)\b|Traceback|HTTPSConnectionPool|urllib3|Errno)")
+
+
+def saved_copy_age_h(last_ok_pt, now: dt.datetime) -> float | None:
+    """Hours since a health.json 'last_ok' text like 'Dec 8, 8:05 AM PT' (no year: nearest year to now)."""
+    txt = str(last_ok_pt or "").replace(" PT", "").strip()
+    now_pt = now.astimezone(PT)
+    t = None
+    for year in (now_pt.year, now_pt.year - 1, now_pt.year + 1):
+        try:
+            t = dt.datetime.strptime(f"{year} {txt}", "%Y %b %d, %I:%M %p")
+            break
+        except ValueError:
+            continue
+    if t is None:
+        return None
+    best = None
+    for year in (now_pt.year - 1, now_pt.year, now_pt.year + 1):
+        try:
+            c = t.replace(year=year, tzinfo=PT)
+        except ValueError:
+            continue
+        if best is None or abs((now_pt - c).total_seconds()) < abs((now_pt - best).total_seconds()):
+            best = c
+    return (now_pt - best).total_seconds() / 3600 if best else None
+
+
+def fix_source_notes(new: dict, now: dt.datetime) -> bool:
+    """Rule 7: plain-language source notes; cached-fallback with a fresh saved copy is ok, not degraded."""
+    try:
+        from betting_model.health import CACHED_FALLBACK_FRESH_H, _short_source, failure_phrase
+    except Exception:  # guard must never fail the commit
+        CACHED_FALLBACK_FRESH_H = 24
+
+        def _short_source(n):
+            return str(n or "the source").split(" (")[0].strip()
+
+        def failure_phrase(e):
+            return "was slow" if "timeout" in str(e).lower() else "did not respond"
+    changed = False
+    for s in new.get("sources") or []:
+        if not isinstance(s, dict):
+            continue
+        note = str(s.get("note") or "")
+        cached_fallback = s.get("status") == "degraded" and "cached copy used" in note
+        if not (cached_fallback or RAW_ERROR.search(note)):
+            continue
+        m = re.search(r"latest fetch failed \((.*)\); cached copy used", note)
+        err = m.group(1) if m else note
+        short = _short_source(s.get("name", ""))
+        age_h = saved_copy_age_h(s.get("last_ok", ""), now)
+        if cached_fallback and age_h is not None and -24 <= age_h < CACHED_FALLBACK_FRESH_H:
+            s["status"] = "ok"
+            s["note"] = f"{short} {failure_phrase(err)}; using the last saved copy"
+        elif cached_fallback:
+            s["status"] = "down"
+            s["note"] = f"{short} {failure_phrase(err)}; the last saved copy is more than a day old"
+        else:
+            s["note"] = f"{short} {failure_phrase(err)}"
+        if s["note"] != note or cached_fallback:
+            changed = True
+            print(f"guard: health.json source '{s.get('name')}' -> {s.get('status')}: {s['note']}")
+    return changed
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--ref", default="origin/main")
@@ -159,6 +304,10 @@ def main() -> int:
         for key in DAY_LISTS.get(name, []):
             if restore_missing_days(name, key, new, old, a.ref, now):
                 changed = True
+        if carry_stats(name, new, old, a.ref):
+            changed = True
+        if name == "health" and fix_source_notes(new, now):
+            changed = True
         if name == "model" and "totals_leans" in old and "totals_leans" not in new:
             new["totals_leans"] = old["totals_leans"]
             if "totals_leans_note" in old:
