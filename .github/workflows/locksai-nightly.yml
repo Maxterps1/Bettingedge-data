@@ -20,7 +20,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: locksai-feeds          # one writer at a time across all three jobs
+  group: locksai-nightly            # own group per workflow: a queued run is not cancelled by another workflow
   cancel-in-progress: false
 
 jobs:
