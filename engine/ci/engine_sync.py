@@ -34,7 +34,9 @@ STATE = ["history/tracking.sqlite", "bets/bets.sqlite", "bets/ufc_paper.json", "
          "history/source_status.json",
          "history/last_coverage.json", "history/playbook.json",
          # weekly retune decision log (rollback guard reads it) and last-run status: kept across box resets
-         "history/retune_log.jsonl", "history/weekly_retune_status.json"]
+         "history/retune_log.jsonl", "history/weekly_retune_status.json",
+         # model parameters: only the weekly retune (box or backup) changes them; the box adopts a backup retune
+         "calibration.json", "CHANGELOG.md", "history/move_samples_backfill.jsonl"]
 GITIGNORE = """# rebuilt on every run; never committed (the Actions cache keeps them between runs)
 data_cache/
 reports/

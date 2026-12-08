@@ -9,6 +9,8 @@ JOB="$1"; MSG="$2"
 cd "${GITHUB_WORKSPACE:-.}"
 FEEDS="games.json football_week.json odds_check.json injuries.json player_props.json model.json ufc.json moves.json public.json health.json results.json status.json picks.json"
 STATE="engine/state_stamp.json engine/history/tracking.sqlite engine/bets/bets.sqlite engine/bets/ufc_paper.json engine/alerts/bet_alerts_log.json engine/alerts/bet_alerts_state.json engine/alerts/sent_state.json engine/alerts/totals_leans_log.json engine/alerts/push_log.json engine/history/backup_lines.json.gz engine/history/source_status.json engine/history/last_coverage.json engine/history/playbook.json engine/picks-log"
+# weekly retune backup only: its outputs (model parameters, changelog, decision log, last-run status)
+[ "$JOB" = "weekly-retune" ] && STATE="$STATE engine/calibration.json engine/CHANGELOG.md engine/history/retune_log.jsonl engine/history/weekly_retune_status.json engine/history/move_samples_backfill.jsonl"
 MODE=$(python3 -c "import json;print(json.load(open('control.json')).get('actions_mode','auto'))" 2>/dev/null || echo auto)
 START=$(git rev-parse HEAD)
 out() { [ -n "${GITHUB_OUTPUT:-}" ] && echo "$1" >> "$GITHUB_OUTPUT"; return 0; }   # pushed=true|false|nochange for the phone-alert step

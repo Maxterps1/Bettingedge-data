@@ -30,8 +30,9 @@ PY
 }
 refresh() {   # the 3-hourly model refresh (box routine 4 / A refresh block)
   if [ ! -s data_cache/boxscores.sqlite ]; then step timeout 45m $PY backfill_boxscores.py; fi   # cold cache: props need box scores
+  # run_daily.py rebuilds the Pacific today+tomorrow slate itself (export_slate_games.py at the end of its feed
+  # block), so no second slate export here. If run_daily fails, the guard in actions_commit restores missing days.
   step $PY run_daily.py --date "$D" --log-paper --no-site --feed-dir "$REPO"
-  step $PY export_slate_games.py --date "$D" --out "$REPO"
   step $PY source_audit.py --date "$D" --repo "$REPO"
   keep_nonempty
 }

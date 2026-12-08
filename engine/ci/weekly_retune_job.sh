@@ -4,6 +4,9 @@
 #
 #   bash ci/weekly_retune_job.sh            # APPLY: adopt candidates that pass the gate (Sunday routine)
 #   bash ci/weekly_retune_job.sh --dry-run  # no --apply anywhere, no push; playbook written to history/sandbox/
+#   bash ci/weekly_retune_job.sh --actions [--dry-run]   GitHub Actions backup (locksai-weekly-retune): the checkout IS
+#       the data repo, so the box-only steps box_pre (pull + adopt + catch-up) and box_push are skipped; the workflow
+#       commits with engine/ci/actions_commit.sh instead.
 #
 # Steps: box_pre, rollback check, retune, playbook backfill, tests, box_push (results.json health.json).
 # Exit code: 0 if every step passed, 1 otherwise (the status file lists which step failed).
@@ -12,8 +15,14 @@ BM="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$BM" || exit 1
 PY=python3
 command -v python3 >/dev/null 2>&1 || PY=python
-APPLY="--apply"; PUSH=1; MODE="apply"
-if [ "${1:-}" = "--dry-run" ]; then APPLY=""; PUSH=0; MODE="dry-run"; fi
+APPLY="--apply"; PUSH=1; MODE="apply"; RUNNER="locksai-box"
+for a in "$@"; do
+  case "$a" in
+    --dry-run) APPLY=""; PUSH=0; MODE="dry-run";;
+    --actions) RUNNER="github-actions"; PUSH=0;;
+    *) echo "weekly_retune_job: unknown argument $a"; exit 2;;
+  esac
+done
 D=$(TZ=America/Los_Angeles date +%F)
 LOG="$BM/history/weekly_retune_job_${D}.log"
 STATUS="$BM/history/weekly_retune_status.json"
@@ -37,7 +46,9 @@ step() {  # step <name> <timeout> <cmd...>
   return 0
 }
 
-step box_pre 25m bash "$BM/ci/box_pre.sh"
+if [ "$RUNNER" = "locksai-box" ]; then
+  step box_pre 25m bash "$BM/ci/box_pre.sh"
+fi
 step rollback_check 30m $PY weekly_retune.py --asof "$D" --rollback-check $APPLY
 step retune 45m $PY weekly_retune.py --asof "$D" $APPLY
 if [ "$MODE" = "dry-run" ]; then
@@ -48,6 +59,14 @@ else
   step playbook_backfill 45m $PY playbook_backfill.py --asof "$D"
 fi
 step tests 15m $PY -m pytest -q tests
+if [ "$RUNNER" = "github-actions" ] && [ "$MODE" = "apply" ]; then
+  # mark engine/ state as written by the backup, so the box's next box_pre adopts the retune result
+  $PY - <<'PY'
+import datetime as dt, json
+json.dump({"source": "github-actions", "at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+           "note": "who last wrote engine/ tracking state"}, open("state_stamp.json", "w"), indent=1)
+PY
+fi
 if [ $PUSH -eq 1 ]; then
   step box_push 10m bash "$BM/ci/box_push.sh" "Weekly retune check $D" results.json health.json
 fi
@@ -56,6 +75,7 @@ fi
   echo "{"
   echo "  \"asof\": \"$D\","
   echo "  \"mode\": \"$MODE\","
+  echo "  \"runner\": \"$RUNNER\","
   echo "  \"finished_at\": \"$(date -u +%Y-%m-%dT%H:%M:%SZ)\","
   echo "  \"ok\": $([ $FAILED -eq 0 ] && echo true || echo false),"
   echo "  \"log\": \"history/$(basename "$LOG")\","

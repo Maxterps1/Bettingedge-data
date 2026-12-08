@@ -177,6 +177,25 @@ def format_results(doc: dict, day: dt.date) -> tuple[str, str]:
 
 
 # ------------------------------------------------------------------------------------------------ jobs
+def format_retune(st: dict) -> tuple[str, str]:
+    """Short weekly-retune result for the phone: ok/failed, adopted / rolled back sports."""
+    steps = st.get("steps") or []
+    bad = [str(x.get("step")) for x in steps if isinstance(x, dict) and x.get("exit") not in (0, None)]
+    adopted = []
+    for r in st.get("retune") or []:
+        if isinstance(r, dict) and r.get("applied"):
+            adopted.append(str(r.get("sport", "")).upper())
+    title = "Betting Edge backup: weekly retune " + ("finished" if st.get("ok") else "had a failed step")
+    lines = [f"Sunday {st.get('asof')} retune by the GitHub Actions backup."]
+    lines.append("Model changes adopted: " + (", ".join(adopted) if adopted else "none (no sport cleared the improvement bar)"))
+    if bad:
+        lines.append("Failed steps: " + ", ".join(bad))
+    else:
+        lines.append(f"All {len(steps)} steps passed.")
+    lines.append(FOOTER)
+    return title, "\n".join(lines)
+
+
 def pending_alerts(new_doc: dict, state: dict, log: dict, now: dt.datetime) -> list[dict]:
     """Alerts of this run that may be pushed: raised now by the backup, not pushed before, game not started."""
     try:
@@ -243,6 +262,19 @@ def run(kind: str, repo: Path, now: dt.datetime, topic: str | None, force: bool 
         elif key not in log and doc.get("records"):
             t, b = format_results(doc, day)
             msgs.append((key, t, b, "default", "bar_chart"))
+    elif kind == "retune":
+        st = _load(ROOT / "history" / "weekly_retune_status.json", {})
+        today = now.astimezone(PT).date().isoformat()
+        if not st:
+            res["skipped"] = "no weekly_retune_status.json"
+        elif st.get("mode") == "dry-run":
+            res["skipped"] = "dry run: no phone push"
+        elif str(st.get("asof")) != today:
+            res["skipped"] = f"retune status is for {st.get('asof')}, not today"
+        else:
+            key = f"retune|{today}|{st.get('finished_at', '')}"
+            if key not in log:
+                msgs.append((key, *format_retune(st), "default", "wrench"))
     for key, t, b, pr, tags in msgs:
         if dry:
             print(f"--- would push [{pr}] {t}\n{b}")
@@ -261,7 +293,7 @@ def run(kind: str, repo: Path, now: dt.datetime, topic: str | None, force: bool 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("kind", choices=["alerts", "picks", "results", "test"])
+    ap.add_argument("kind", choices=["alerts", "picks", "results", "retune", "test"])
     ap.add_argument("--repo", default=os.environ.get("BE_DATA_REPO", "."))
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
