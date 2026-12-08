@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T05:44:59Z",
+  "updated_at": "2026-12-08T08:18:56Z",
   "events": [
     {
       "event": "UFC 335: Oliveira vs. Lopes",
@@ -64,7 +64,7 @@
           "market_a": "+165",
           "market_b": "-200",
           "edge_a": "+8.2%",
-          "edge_b": "-4.6%",
+          "edge_b": "-5.5%",
           "books": [
             {
               "book": "Caesars",
@@ -88,8 +88,8 @@
             },
             {
               "book": "bet365",
-              "a": "+150",
-              "b": "-180"
+              "a": "+155",
+              "b": "-185"
             }
           ],
           "pick": "Alex Pereira ML +180 (DraftKings)",
@@ -215,26 +215,6 @@
           "reasoning": "",
           "risk": "No pick: no qualifying edge against the market.",
           "note": "a fighter has fewer than 2 rated fights, rating is mostly a prior; goes the distance (model, information only): 33%; over 1.5 rounds: market 27%, model 54% (rounds model not adopted: it lost to the market in the backtest); edge = expected value at the best book price using locksAI blended 0.10 with the market no-vig chance (win % shown is the raw rating); 2 books quoted"
-        },
-        {
-          "card": "Main card",
-          "weight_class": "Middleweight",
-          "fighter_a": "Damian Pinas",
-          "fighter_b": "Baisangur Susurkaev",
-          "a_win_prob": "53%",
-          "b_win_prob": "47%",
-          "model_line_a": "-111",
-          "model_line_b": "+111",
-          "market_a": "-",
-          "market_b": "-",
-          "edge_a": "-",
-          "edge_b": "-",
-          "books": [],
-          "pick": "",
-          "confidence": "",
-          "reasoning": "",
-          "risk": "No odds posted yet.",
-          "note": "goes the distance (model, information only): 17%"
         },
         {
           "card": "Prelims",
@@ -430,14 +410,14 @@
           "model_line_a": "-138",
           "model_line_b": "+138",
           "market_a": "+135",
-          "market_b": "-162",
-          "edge_a": "+0.1%",
-          "edge_b": "-6.4%",
+          "market_b": "-165",
+          "edge_a": "+1.6%",
+          "edge_b": "-6.3%",
           "books": [
             {
               "book": "DraftKings",
-              "a": "+136",
-              "b": "-162"
+              "a": "+140",
+              "b": "-166"
             },
             {
               "book": "BetMGM",
@@ -455,6 +435,47 @@
           "reasoning": "",
           "risk": "No pick: no qualifying edge against the market.",
           "note": "goes the distance (model, information only): 82%; over 2.5 rounds: market 66%, model 83% (rounds model not adopted: it lost to the market in the backtest); edge = expected value at the best book price using locksAI blended 0.10 with the market no-vig chance (win % shown is the raw rating); 3 books quoted"
+        },
+        {
+          "card": "Early prelims",
+          "weight_class": "Featherweight",
+          "fighter_a": "Malcolm Wellmaker",
+          "fighter_b": "John Yannis",
+          "a_win_prob": "53%",
+          "b_win_prob": "47%",
+          "model_line_a": "-112",
+          "model_line_b": "+112",
+          "market_a": "-176",
+          "market_b": "+145",
+          "edge_a": "-5.5%",
+          "edge_b": "-0.3%",
+          "books": [
+            {
+              "book": "Caesars",
+              "a": "-180",
+              "b": "+150"
+            },
+            {
+              "book": "FanDuel",
+              "a": "-178",
+              "b": "+138"
+            },
+            {
+              "book": "DraftKings",
+              "a": "-175",
+              "b": "+145"
+            },
+            {
+              "book": "bet365",
+              "a": "-175",
+              "b": "+145"
+            }
+          ],
+          "pick": "",
+          "confidence": "",
+          "reasoning": "",
+          "risk": "No pick: no qualifying edge against the market.",
+          "note": "goes the distance (model, information only): 34%; over 2.5 rounds: market 49%, model 39% (rounds model not adopted: it lost to the market in the backtest); edge = expected value at the best book price using locksAI blended 0.10 with the market no-vig chance (win % shown is the raw rating); 4 books quoted"
         },
         {
           "card": "Early prelims",
@@ -526,11 +547,18 @@
     }
   ],
   "record": {
-    "wins": "0",
+    "wins": "1",
     "losses": "0",
     "pushes": "0",
-    "units": "+0.00",
-    "roi": "-"
+    "units": "+1.50",
+    "roi": "+150.0%"
   },
-  "recent": []
+  "recent": [
+    {
+      "date": "2026-12-05",
+      "fight": "Israel Adesanya vs Roman Kopylov",
+      "pick": "Roman Kopylov ML +150",
+      "result": "Win"
+    }
+  ]
 }
