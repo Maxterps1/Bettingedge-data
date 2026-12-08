@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T09:14:27Z",
+  "updated_at": "2026-12-08T10:07:36Z",
   "sources": [
     {
       "name": "ESPN scoreboards and scores",
@@ -28,7 +28,7 @@
     {
       "name": "Action Network odds, openers and public splits",
       "status": "ok",
-      "last_ok": "Dec 8, 1:14 AM PT",
+      "last_ok": "Dec 8, 2:07 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
@@ -144,6 +144,16 @@
   "changes": [
     {
       "date": "2026-12-08",
+      "change": "games.json gains six optional edge fields (edge_rank, edge_score, edge_market, edge_side, edge_points, edge_note) from betting_model/edge_rank.py, recomputed by every pipeline run (finalize_feeds, after orient_to_board, and fill_repo)",
+      "reason": "Owner wants the biggest edges in our direction first. Score = shrunk probability edge (best_bets/edges.py math, fitted model weight) times a reliability factor (huge spreads, oversized gaps, NCAAB mismatches, injury/goalie uncertainty, NBA/NCAAB model Overs, split/stale/thin lines). Rollback: remove the refresh_edge_and_leans calls; the keys disappear on the next games.json rewrite"
+    },
+    {
+      "date": "2026-12-08",
+      "change": "model.json totals_leans (+ totals_leans_note) and results category totals_leans, UNPROVEN, tracking only: NCAAB Under, locksAI total 4 to 10 points below market",
+      "reason": "totals_backtest.py walk-forward: NCAAB Unders 4+ won 51.9% (n=1223 over two seasons) and 51.4% (n=383 out of sample), under the 52.4% break-even; NBA no pattern; model Overs lose. No change to any pick or alert rule"
+    },
+    {
+      "date": "2026-12-08",
       "change": "NFL line-move alerts: spread 1.5 to 2.0 pts, total 2.0 to 3.0 pts, plus any smaller NFL spread move that crosses key number 3 or 7 by absolute value (tagged \"crossed key number 3\"/\"7\" in the move's why and in BET ALERT reasons). Other sports unchanged",
       "reason": "Owner chose \"2 and 3, plus alert on moves across 3 or 7\""
     },
@@ -181,16 +191,6 @@
       "date": "2026-12-03",
       "change": "UFC model and ufc.json added (Elo, ESPN results 2008+, Action Network odds)",
       "reason": "Owner asked for UFC. 2026 test: log loss 0.674 vs market 0.590, flagged plays -19.8% ROI out of sample, negative CLV: no edge, paper only"
-    },
-    {
-      "date": "2026-12-03",
-      "change": "football_week.json added (NFL/NCAAF next 7 Pacific days)",
-      "reason": "games.json stays today+tomorrow; the site needs code to show the week"
-    },
-    {
-      "date": "2026-12-03",
-      "change": "Fix: results settle crashed on tracked rows with a blank Action Network id",
-      "reason": "A blank id was stored as a missing number once football rows were added"
     }
   ],
   "next_improvements": [

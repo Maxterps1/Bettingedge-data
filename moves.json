@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T09:14:27Z",
+  "updated_at": "2026-12-08T10:07:36Z",
   "moves": [
     {
       "sport": "NHL",
@@ -11,7 +11,7 @@
       "to": "6.5",
       "change": "+1 goal toward the over",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 88% of tickets and 100% of money on Carolina Hurricanes (money heavier than tickets: bigger bettors agree)",
+      "public_vs_sharp": "Spread: 87% of tickets and 97% of money on Carolina Hurricanes (money heavier than tickets: bigger bettors agree)",
       "model_view": "locksAI total 6.4; it is against the move (under side)",
       "play_note": "Playbook (total move, public side): following won 51.9% and fading 48.1% (n=233); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
@@ -25,7 +25,7 @@
       "to": "159.5",
       "change": "+5 pts toward the over",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 76% of tickets and 93% of money on Illinois Fighting Illini (money heavier than tickets: bigger bettors agree)",
+      "public_vs_sharp": "Spread: 75% of tickets and 93% of money on Illinois Fighting Illini (money heavier than tickets: bigger bettors agree)",
       "model_view": "locksAI total 168.6; it agrees with the move (over side)",
       "play_note": "Playbook (total move, public side): following won 49.5% and fading 50.5% (n=735); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
@@ -37,11 +37,53 @@
       "market": "moneyline",
       "from": "Columbia Lions 73% win chance (no-vig)",
       "to": "Columbia Lions 66% win chance (no-vig)",
-      "change": "+23% relative toward Hofstra Pride",
+      "change": "+24% relative toward Hofstra Pride",
       "why": "reverse line movement (line moved against the side most tickets are on)",
       "public_vs_sharp": "Public split not available",
-      "model_view": "locksAI Columbia Lions 66% vs market 66%; locksAI agrees with the move",
+      "model_view": "locksAI Columbia Lions 66% vs market 66%; locksAI is against the move",
       "play_note": "Playbook (moneyline move, reverse line movement): won 21.9% straight up; followed side's average closing no-vig chance 22.0%. Not a guarantee."
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Hofstra Pride at Columbia Lions",
+      "detected_at": "Dec 7, 9:23 PM PT",
+      "tip_time": "2026-12-08T16:00-08:00",
+      "market": "spread",
+      "from": "Columbia Lions -7.5",
+      "to": "Columbia Lions -4.5",
+      "change": "+3 pts toward Hofstra Pride",
+      "why": "public side (most tickets are on the side the line moved toward); steam (3 or more books moved together within an hour)",
+      "public_vs_sharp": "Public split not available",
+      "model_view": "locksAI has Columbia Lions -4.7 (market -4.5); locksAI is against the move",
+      "play_note": "Playbook (spread move, public side): fading at the new number won 54.6% (n=557), a small historical lean to fade. Not a guarantee."
+    },
+    {
+      "sport": "NHL",
+      "game": "Chicago Blackhawks at Pittsburgh Penguins",
+      "detected_at": "Dec 8, 2:07 AM PT",
+      "tip_time": "2026-12-08T16:30-08:00",
+      "market": "moneyline",
+      "from": "Pittsburgh Penguins 56% win chance (no-vig)",
+      "to": "Pittsburgh Penguins 65% win chance (no-vig)",
+      "change": "+16% relative toward Pittsburgh Penguins",
+      "why": "public side (most tickets are on the side the line moved toward)",
+      "public_vs_sharp": "Spread: 53% of tickets and 9% of money on Chicago Blackhawks (tickets heavier than money: bigger bettors lean Pittsburgh Penguins)",
+      "model_view": "locksAI Pittsburgh Penguins 60% vs market 65%; locksAI is against the move",
+      "play_note": "Playbook (moneyline move, public side): won 50.8% straight up; followed side's average closing no-vig chance 61.3%. Not a guarantee."
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Maine Black Bears at DePaul Blue Demons",
+      "detected_at": "Dec 8, 2:07 AM PT",
+      "tip_time": "2026-12-08T18:00-08:00",
+      "market": "moneyline",
+      "from": "DePaul Blue Demons 97% win chance (no-vig)",
+      "to": "DePaul Blue Demons 96% win chance (no-vig)",
+      "change": "+16% relative toward Maine Black Bears",
+      "why": "public side (most tickets are on the side the line moved toward)",
+      "public_vs_sharp": "Public split not available",
+      "model_view": "locksAI DePaul Blue Demons 99% vs market 96%; locksAI is against the move",
+      "play_note": "Playbook (moneyline move, public side): won 59.4% straight up; followed side's average closing no-vig chance 62.5%. Not a guarantee."
     },
     {
       "sport": "NBA",
@@ -53,7 +95,7 @@
       "to": "Atlanta Hawks +5.5",
       "change": "+2 pts toward Boston Celtics",
       "why": "sharp-money signal (money % well above tickets % on that side); injury or goalie news: CJ McCollum (Out, -0.7 pts)",
-      "public_vs_sharp": "Spread: 50% of tickets and 27% of money on Atlanta Hawks (tickets heavier than money: bigger bettors lean Boston Celtics)",
+      "public_vs_sharp": "Spread: 50% of tickets and 28% of money on Atlanta Hawks (tickets heavier than money: bigger bettors lean Boston Celtics)",
       "model_view": "locksAI has Atlanta Hawks +1.8 (market +5.5); locksAI is against the move",
       "play_note": "Playbook (spread move, sharp money): fading at the new number won 57.9% (n=107), a small historical lean to fade. Not a guarantee."
     },
@@ -67,23 +109,9 @@
       "to": "216.5",
       "change": "+3 pts toward the over",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 50% of tickets and 27% of money on Atlanta Hawks (tickets heavier than money: bigger bettors lean Boston Celtics)",
+      "public_vs_sharp": "Spread: 50% of tickets and 28% of money on Atlanta Hawks (tickets heavier than money: bigger bettors lean Boston Celtics)",
       "model_view": "locksAI total 214.3; it is against the move (under side)",
       "play_note": "Playbook (total move, public side): following at the new number won 52.6% (n=352), a small historical lean to follow. Not a guarantee."
-    },
-    {
-      "sport": "NHL",
-      "game": "Vegas Golden Knights at Montreal Canadiens",
-      "detected_at": "Dec 7, 9:23 PM PT",
-      "tip_time": "2026-12-08T16:00-08:00",
-      "market": "total",
-      "from": "6.5",
-      "to": "6",
-      "change": "-0.5 goals toward the under",
-      "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Spread: 51% of tickets and 71% of money on Montreal Canadiens (money heavier than tickets: bigger bettors agree)",
-      "model_view": "locksAI total 6.3; it is against the move (over side)",
-      "play_note": "Playbook (total move, reverse line movement): fading at the new number won 57.7% (n=279), a small historical lean to fade. Not a guarantee."
     },
     {
       "sport": "NHL",
@@ -112,20 +140,6 @@
       "public_vs_sharp": "Public split not available",
       "model_view": "locksAI total 150.5; it is against the move (over side)",
       "play_note": "Playbook (total move, sharp money): following won 51.1% and fading 48.9% (n=315); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Hofstra Pride at Columbia Lions",
-      "detected_at": "Dec 7, 9:23 PM PT",
-      "tip_time": "2026-12-08T16:00-08:00",
-      "market": "spread",
-      "from": "Columbia Lions -7.5",
-      "to": "Columbia Lions -5.5",
-      "change": "+2 pts toward Hofstra Pride",
-      "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Public split not available",
-      "model_view": "locksAI has Columbia Lions -4.7 (market -5.5); locksAI agrees with the move",
-      "play_note": "Playbook (spread move, public side): fading at the new number won 54.6% (n=557), a small historical lean to fade. Not a guarantee."
     },
     {
       "sport": "NCAAB",
@@ -286,7 +300,7 @@
       "current_line": "Minnesota Wild 59%",
       "locksai_line": "Minnesota Wild 58%",
       "gap": "5.2 pct pts",
-      "price": "-160",
+      "price": "-162",
       "still_available": "no, the market has moved toward locksAI",
       "note": "NHL opening-value signal is untested in the backtest. Estimate only."
     },
@@ -299,7 +313,7 @@
       "current_line": "Providence Friars -23.5",
       "locksai_line": "Providence Friars -18.6",
       "gap": "3.9 pts at the open",
-      "price": "-102",
+      "price": "-104",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 56.5% ATS (n=170, 95% CI 49-64%) in NCAAB; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
