@@ -12,6 +12,8 @@ STATE="engine/state_stamp.json engine/history/tracking.sqlite engine/bets/bets.s
 MODE=$(python3 -c "import json;print(json.load(open('control.json')).get('actions_mode','auto'))" 2>/dev/null || echo auto)
 START=$(git rev-parse HEAD)
 
+git fetch -q origin main || true
+python engine/ci/guard_feeds.py --ref origin/main --repo . || true
 python engine/manifest.py --repo . || exit 1
 python engine/ci/validate_feeds.py --repo . || { echo "feed validation failed: nothing committed"; exit 1; }
 git config user.name "locksAI bot"
@@ -39,6 +41,7 @@ for l in sys.stdin:
     TAKE=""; for f in $FILES; do case " $BOXSTATE " in *" $f "*) TAKE="$TAKE $f";; esac; done
     [ -n "$TAKE" ] && git checkout origin/main -- $TAKE
     [ -n "$BOXSTATE" ] && echo "box wrote engine state meanwhile; keeping the box's: $BOXSTATE"
+    python engine/ci/guard_feeds.py --ref origin/main --repo . || true
     python engine/manifest.py --repo . >/dev/null
     git add -- $KEEP $TAKE manifest.json 2>/dev/null
     git diff --cached --quiet || git commit -q --amend --no-edit
