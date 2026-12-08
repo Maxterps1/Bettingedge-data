@@ -1,100 +1,100 @@
 {
-  "updated_at": "2026-12-08T08:26:03Z",
+  "updated_at": "2026-12-08T08:45:27Z",
   "sources": [
     {
       "name": "ESPN scoreboards and scores",
       "status": "ok",
-      "last_ok": "Dec 8, 12:26 AM PT",
+      "last_ok": "Dec 8, 12:45 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "ESPN injury reports (NBA, NHL)",
       "status": "ok",
-      "last_ok": "Dec 8, 12:26 AM PT",
+      "last_ok": "Dec 8, 12:45 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "ESPN box scores (player minutes)",
       "status": "ok",
-      "last_ok": "Dec 8, 12:26 AM PT",
+      "last_ok": "Dec 8, 12:45 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "ESPN game summaries (goalie stats, BPI)",
       "status": "ok",
-      "last_ok": "Dec 8, 12:26 AM PT",
+      "last_ok": "Dec 8, 12:45 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "Action Network odds, openers and public splits",
       "status": "ok",
-      "last_ok": "Dec 8, 12:26 AM PT",
+      "last_ok": "Dec 8, 12:45 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "Daily Faceoff starting goalies",
       "status": "ok",
-      "last_ok": "Dec 8, 12:26 AM PT",
+      "last_ok": "Dec 8, 12:45 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "NHL official API",
       "status": "ok",
-      "last_ok": "Dec 8, 12:26 AM PT",
+      "last_ok": "Dec 8, 12:45 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "MoneyPuck expected goals",
       "status": "ok",
-      "last_ok": "Dec 8, 12:26 AM PT",
+      "last_ok": "Dec 8, 12:45 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "BartTorvik T-Rank",
       "status": "ok",
-      "last_ok": "Dec 8, 12:26 AM PT",
+      "last_ok": "Dec 8, 12:45 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "bettingedge.grok.me public pages",
       "status": "ok",
-      "last_ok": "Dec 8, 12:26 AM PT",
+      "last_ok": "Dec 8, 12:45 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "FanDuel Sportsbook direct (lines and props)",
       "status": "ok",
-      "last_ok": "Dec 8, 12:26 AM PT",
+      "last_ok": "Dec 8, 12:45 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "NBA official injury report",
       "status": "ok",
-      "last_ok": "Dec 8, 12:26 AM PT",
+      "last_ok": "Dec 8, 12:45 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "stats.nba.com (NBA pace and efficiency)",
       "status": "ok",
-      "last_ok": "Dec 8, 12:26 AM PT",
+      "last_ok": "Dec 8, 12:45 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "ScoresAndOdds public splits (cross-check)",
       "status": "ok",
-      "last_ok": "Dec 8, 12:26 AM PT",
+      "last_ok": "Dec 8, 12:45 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "Open-Meteo weather and geocoding (football)",
       "status": "ok",
-      "last_ok": "Dec 8, 12:26 AM PT",
+      "last_ok": "Dec 8, 12:45 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "ESPN UFC fight cards and results",
       "status": "ok",
-      "last_ok": "Dec 8, 12:26 AM PT",
+      "last_ok": "Dec 8, 12:45 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
@@ -143,6 +143,11 @@
   },
   "changes": [
     {
+      "date": "2026-12-08",
+      "change": "Feed fixes from the live site check (no model change): results.json gets per-category records (daily_picks, flagged_plays, move_signals, opening_value_signals), record_label, and a recent list of every settled row in the last 7 days with a category; model.json record now comes from the tracking DB (same plays as results.record); games.json, football_week.json and model flags drop started games every hour; win chances clipped to 2% to 98%; odds_check/public.json re-oriented to games.json home/away and Albany alias; 0%/0% public splits treated as missing; odds_check notes say when Caesars differs from consensus; football_week.json has empty_state; watchdog content checks",
+      "reason": "Site showed 2-8 beside 15 mixed rows, Season 0-0-0, Dec 7 games, 100% legs, swapped home/away splits No thresholds or ratings changed."
+    },
+    {
       "date": "2026-12-03",
       "change": "Feed hygiene: plain-English playbook labels, ignore puck-line side flips, coverage counted from games.json",
       "reason": "Site audit found raw tokens in move notes, false 3-goal puck-line moves when books listed both sides of one line, and a coverage count that did not match the board"
@@ -186,11 +191,6 @@
       "date": "2026-12-03",
       "change": "Base model frozen: ratings tuned on 2025-26, tested on 2026-27 to date",
       "reason": "Closing market beat locksAI in all 3 sports (log loss NBA 0.633 vs 0.597, NHL 0.670 vs 0.656, NCAAB 0.470 vs 0.465)"
-    },
-    {
-      "date": "2026-12-03",
-      "change": "NHL injury and goalie availability adjustment ADOPTED (k 0.36 per skater unit, goalie k 2.64, replacement 0.5x league)",
-      "reason": "2026-27 out-of-sample, 404 games: log loss 0.6697 to 0.6693, margin MAE 2.071 to 2.069. Small gain; market still better (0.656)"
     }
   ],
   "next_improvements": [

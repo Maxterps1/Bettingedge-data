@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T08:26:03Z",
+  "updated_at": "2026-12-08T08:45:27Z",
   "events": [
     {
       "event": "UFC 335: Oliveira vs. Lopes",
@@ -560,5 +560,46 @@
       "pick": "Roman Kopylov ML +150",
       "result": "Win"
     }
-  ]
+  ],
+  "picks": [
+    {
+      "fighter": "Kyler Phillips",
+      "opponent": "Ethyn Ewing",
+      "event": "UFC 335: Oliveira vs. Lopes",
+      "card": "Prelims",
+      "weight_class": "Bantamweight",
+      "fight_time": "2026-12-12T16:00-08:00",
+      "market": "Moneyline",
+      "price": "+240",
+      "book": "BetMGM",
+      "model_prob": "39%",
+      "market_prob": "30%",
+      "blended_prob": "31%",
+      "edge": "+4.8% expected value at the best price",
+      "confidence": "Low",
+      "reason": "locksAI rating gives Kyler Phillips 39% vs market no-vig 30%; blended 31% (model weight 0.10), so the price pays about +4.8% expected value at BetMGM.",
+      "risk": "Paper pick only: in the 2026 backtest the closing market beat locksAI on every measure, so this is not a proven edge. Check weigh-in and news (weight miss, short-notice change).",
+      "label": "Kyler Phillips moneyline +240 BetMGM vs Ethyn Ewing"
+    },
+    {
+      "fighter": "Alex Pereira",
+      "opponent": "Sergei Pavlovich",
+      "event": "UFC 335: Oliveira vs. Lopes",
+      "card": "Main card",
+      "weight_class": "Heavyweight",
+      "fight_time": "2026-12-12T18:00-08:00",
+      "market": "Moneyline",
+      "price": "+180",
+      "book": "DraftKings",
+      "model_prob": "61%",
+      "market_prob": "36%",
+      "blended_prob": "39%",
+      "edge": "+8.2% expected value at the best price",
+      "confidence": "Low",
+      "reason": "locksAI rating gives Alex Pereira 61% vs market no-vig 36%; blended 39% (model weight 0.10), so the price pays about +8.2% expected value at DraftKings.",
+      "risk": "The raw model is 25 points above the market, which usually means the rating is missing information (division change, layoff, injury). Paper pick only: in the 2026 backtest the closing market beat locksAI on every measure, so this is not a proven edge. Check weigh-in and news (weight miss, short-notice change).",
+      "label": "Alex Pereira moneyline +180 DraftKings vs Sergei Pavlovich"
+    }
+  ],
+  "picks_note": "2 paper pick(s) from locksAI fight ratings blended 0.10 with the market no-vig chance. Moneyline only. Closing lines beat locksAI in the backtest; treat these as low confidence estimates."
 }
