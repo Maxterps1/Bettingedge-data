@@ -85,7 +85,8 @@ def changes(limit: int = 10) -> list[dict]:
         for line in CHANGELOG.read_text().splitlines():
             m = re.match(r"^- (\d{4}-\d{2}-\d{2}) \| (.+?) \| (.+)$", line.strip())
             if m:
-                out.append({"date": m.group(1), "change": _clean(m.group(2)), "reason": _clean(m.group(3))})
+                c, r = plain_change(_clean(m.group(2)), _clean(m.group(3)))
+                out.append({"date": m.group(1), "change": c, "reason": r})
     return sorted(out, key=lambda c: c["date"], reverse=True)[:limit]
 
 
@@ -94,6 +95,64 @@ FEED_WORDS = {"games": "the games feed", "model": "the model feed", "results": "
               "picks": "the picks feed", "moves": "the line moves feed", "public": "the public money feed",
               "injuries": "the injuries feed", "player_props": "the player props feed", "health": "the health feed",
               "status": "the status feed", "manifest": "the manifest", "calibration": "the calibration file"}
+
+
+# Plain-language versions of CHANGELOG entries for the site's "Recent model changes" list. Matched on a distinctive
+# phrase of the (file-name cleaned) change text. CHANGELOG.md itself keeps the developer detail.
+PLAIN_CHANGES = [
+    ("gains six optional edge fields",
+     "Games now show an edge score and rank: where locksAI differs most from the market, in our direction.",
+     "The score starts from the model's edge over the market and is lowered for huge spreads, very large gaps, "
+     "mismatched team quality, injury or goalie uncertainty, model Overs (which have not paid in testing) and lines where "
+     "the books disagree. The home page lists the best edges first within each tip time."),
+    ("totals_leans",
+     "Added a Totals leans list (NCAAB Unders where the locksAI total is 4 to 10 points below the market), marked "
+     "unproven, tracking only.",
+     "In testing, NCAAB Unders with a model gap of 4 or more points won 51.9% (1,223 games over two seasons) and 51.4% "
+     "out of sample (383 games), below the 52.4% needed to break even. NBA showed no pattern and model Overs lost. No "
+     "pick or alert rule changed."),
+    ("NFL line-move alerts",
+     "NFL line-move alerts now fire on a spread move of 2 or more points or a total move of 3 or more, plus any smaller "
+     "NFL spread move that crosses 3 or 7.",
+     "Chosen by the site owner on Dec 8. Other sports are unchanged."),
+    ("bet alerts: playbook alerts",
+     "Added bet alerts: playbook alerts (a move type with 100 or more past samples and a 55% or better follow or fade rate "
+     "that beats the current price's break-even by 2 points) and value alerts (3% or more expected value at the best "
+     "current price, medium confidence).",
+     "Every threshold comes from past data, so bet alerts keep their own record and are not added to the main record."),
+    ("Feed fixes from the live site check",
+     "Feed fixes after a live site check (no model change): results now show a record for each category, started games "
+     "drop off every hour, win chances stay between 2% and 98%, public splits follow the board's away and home order, "
+     "and the odds check notes when one book differs from the consensus.",
+     "The site had shown mismatched records, old games, 100% chances and swapped home and away splits. No thresholds or "
+     "ratings changed."),
+    ("Feed hygiene",
+     "Cleaner feed text: plain-English playbook labels, and hockey puck-line side flips are no longer counted as moves.",
+     "A site audit found raw labels, false 3-goal puck-line moves and a coverage count that did not match the board."),
+    ("NFL and NCAAF added",
+     "NFL and NCAAF added to locksAI (team ratings plus home field).",
+     "The closing market beat the model on every test measure, so football projections lean on the market."),
+    ("NFL factors ADOPTED",
+     "NFL: rest, bye weeks and time-zone shifts are used for the margin; wind, cold and rain or snow for the total.",
+     "2026-27 test, 179 games: small gains in margin and total accuracy. Travel and quarterback changes were tested and "
+     "not used."),
+    ("NCAAF factors ADOPTED",
+     "NCAAF: time-zone shifts are used for the margin and cold weather for the total.",
+     "2026-27 test, 891 games: small gains. Rest, bye weeks, travel, wind and rain were tested and not used."),
+    ("UFC model and",
+     "UFC model added (fighter ratings from ESPN results since 2008, odds from Action Network).",
+     "In 2026 testing the market beat the UFC model and its flagged plays lost money, so UFC picks are paper only."),
+]
+
+
+def plain_change(change: str, reason: str) -> tuple[str, str]:
+    for key, c, r in PLAIN_CHANGES:
+        if key in change:
+            return c, r
+    # unknown entries: drop rollback notes and developer phrasing, keep the rest
+    reason = re.sub(r"\s*Rollback:.*$", "", reason).strip()
+    reason = re.sub(r"\bOwner (wants|asked for|chose)\b", "Requested:", reason)
+    return change, reason
 
 
 def no_file_names(s: str) -> str:

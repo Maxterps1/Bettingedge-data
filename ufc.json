@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T10:39:38Z",
+  "updated_at": "2026-12-08T12:03:08Z",
   "events": [
     {
       "event": "UFC 335: Oliveira vs. Lopes",
@@ -183,7 +183,7 @@
           "confidence": "",
           "reasoning": "",
           "risk": "No pick: no qualifying edge against the market.",
-          "note": "goes the distance (model, information only): 49%; over 2.5 rounds: market 45%, model 53% (rounds model not adopted: it lost to the market in the backtest); edge = expected value at the best book price using locksAI blended 0.10 with the market no-vig chance (win % shown is the raw rating); 4 books quoted"
+          "note": "goes the distance (model, information only): 49%; over 2.5 rounds: market 46%, model 53% (rounds model not adopted: it lost to the market in the backtest); edge = expected value at the best book price using locksAI blended 0.10 with the market no-vig chance (win % shown is the raw rating); 4 books quoted"
         },
         {
           "card": "Main card",
@@ -225,9 +225,9 @@
           "b_win_prob": "61%",
           "model_line_a": "+154",
           "model_line_b": "-154",
-          "market_a": "+220",
+          "market_a": "+225",
           "market_b": "-280",
-          "edge_a": "+4.8%",
+          "edge_a": "+3.6%",
           "edge_b": "-5.2%",
           "books": [
             {
@@ -242,8 +242,8 @@
             },
             {
               "book": "DraftKings",
-              "a": "+220",
-              "b": "-270"
+              "a": "+225",
+              "b": "-278"
             },
             {
               "book": "BetMGM",
@@ -258,7 +258,7 @@
           ],
           "pick": "Kyler Phillips ML +240 (BetMGM)",
           "confidence": "lean",
-          "reasoning": "locksAI rating gives Kyler Phillips 39% vs market no-vig 30%; blended 31% (model weight 0.10); expected value +4.8% at the best price.",
+          "reasoning": "locksAI rating gives Kyler Phillips 39% vs market no-vig 29%; blended 30% (model weight 0.10); expected value +3.6% at the best price.",
           "risk": "Paper pick only. In the 2026 backtest the closing market beat locksAI on every measure; this is not a proven edge. Check news (weight cut, short-notice replacement).",
           "note": "goes the distance (model, information only): 61%; over 2.5 rounds: market 64%, model 64% (rounds model not adopted: it lost to the market in the backtest); edge = expected value at the best book price using locksAI blended 0.10 with the market no-vig chance (win % shown is the raw rating); 5 books quoted"
         },
@@ -521,7 +521,7 @@
           "confidence": "",
           "reasoning": "",
           "risk": "No pick: no qualifying edge against the market.",
-          "note": "goes the distance (model, information only): 67%; over 2.5 rounds: market 72%, model 69% (rounds model not adopted: it lost to the market in the backtest); edge = expected value at the best book price using locksAI blended 0.10 with the market no-vig chance (win % shown is the raw rating); 5 books quoted"
+          "note": "goes the distance (model, information only): 67%; over 2.5 rounds: market 73%, model 69% (rounds model not adopted: it lost to the market in the backtest); edge = expected value at the best book price using locksAI blended 0.10 with the market no-vig chance (win % shown is the raw rating); 5 books quoted"
         },
         {
           "card": "Early prelims",
@@ -573,11 +573,11 @@
       "price": "+240",
       "book": "BetMGM",
       "model_prob": "39%",
-      "market_prob": "30%",
-      "blended_prob": "31%",
-      "edge": "+4.8% expected value at the best price",
+      "market_prob": "29%",
+      "blended_prob": "30%",
+      "edge": "+3.6% expected value at the best price",
       "confidence": "Low",
-      "reason": "locksAI rating gives Kyler Phillips 39% vs market no-vig 30%; blended 31% (model weight 0.10), so the price pays about +4.8% expected value at BetMGM.",
+      "reason": "locksAI rating gives Kyler Phillips 39% vs market no-vig 29%; blended 30% (model weight 0.10), so the price pays about +3.6% expected value at BetMGM.",
       "risk": "Paper pick only: in the 2026 backtest the closing market beat locksAI on every measure, so this is not a proven edge. Check weigh-in and news (weight miss, short-notice change).",
       "label": "Kyler Phillips moneyline +240 BetMGM vs Ethyn Ewing"
     },

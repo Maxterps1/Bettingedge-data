@@ -661,9 +661,15 @@ def clean_health_text(out_dir: Path = DEFAULT_DIR) -> int:
     p = Path(out_dir) / "health.json"
     if not p.exists():
         return 0
-    from .health import no_file_names
+    from .health import no_file_names, plain_change
     doc = json.loads(p.read_text())
     n = 0
+    for c in doc.get("changes", []) if isinstance(doc.get("changes"), list) else []:
+        if isinstance(c, dict) and isinstance(c.get("change"), str):
+            nc, nr = plain_change(no_file_names(c["change"]), no_file_names(str(c.get("reason", ""))))
+            if (nc, nr) != (c["change"], c.get("reason", "")):
+                c["change"], c["reason"] = nc, nr
+                n += 1
 
     def walk(o):
         nonlocal n

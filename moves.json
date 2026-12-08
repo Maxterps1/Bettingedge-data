@@ -1,6 +1,20 @@
 {
-  "updated_at": "2026-12-08T10:39:33Z",
+  "updated_at": "2026-12-08T12:10:34Z",
   "moves": [
+    {
+      "sport": "NCAAB",
+      "game": "Morgan State Bears at George Mason Patriots",
+      "detected_at": "Dec 8, 4:02 AM PT",
+      "tip_time": "2026-12-08T16:00-08:00",
+      "market": "spread",
+      "from": "George Mason Patriots -32.5",
+      "to": "George Mason Patriots -27.5",
+      "change": "+5 pts toward Morgan State Bears",
+      "why": "public side (most tickets are on the side the line moved toward)",
+      "public_vs_sharp": "Spread: 66% of tickets and 63% of money on Morgan State Bears",
+      "model_view": "locksAI has George Mason Patriots -26.5 (market -27.5); locksAI agrees with the move",
+      "play_note": "Playbook (spread move, public side): fading at the new number won 54.6% (n=557), a small historical lean to fade. Not a guarantee."
+    },
     {
       "sport": "NHL",
       "game": "New York Rangers at Carolina Hurricanes",
@@ -11,23 +25,37 @@
       "to": "6.5",
       "change": "+1 goal toward the over",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Total: 81% of tickets and 90% of money on the over",
+      "public_vs_sharp": "Total: 82% of tickets and 90% of money on the over",
       "model_view": "locksAI total 6.4; it is against the move (under side)",
       "play_note": "Playbook (total move, public side): following won 51.9% and fading 48.1% (n=233); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
     {
       "sport": "NCAAB",
       "game": "Illinois Fighting Illini at Minnesota Golden Gophers",
-      "detected_at": "Dec 7, 9:23 PM PT",
+      "detected_at": "Dec 8, 4:02 AM PT",
       "tip_time": "2026-12-08T16:00-08:00",
       "market": "total",
       "from": "154.5",
-      "to": "159.5",
-      "change": "+5 pts toward the over",
+      "to": "160.5",
+      "change": "+6 pts toward the over",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Total: 91% of tickets and 50% of money on the over (tickets heavier than money: bigger bettors lean the under)",
+      "public_vs_sharp": "Total: 93% of tickets and 53% of money on the over (tickets heavier than money: bigger bettors lean the under)",
       "model_view": "locksAI total 168.6; it agrees with the move (over side)",
       "play_note": "Playbook (total move, public side): following won 49.5% and fading 50.5% (n=735); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Bryant Bulldogs at Kentucky Wildcats",
+      "detected_at": "Dec 8, 4:02 AM PT",
+      "tip_time": "2026-12-08T16:30-08:00",
+      "market": "moneyline",
+      "from": "Kentucky Wildcats 97% win chance (no-vig)",
+      "to": "Kentucky Wildcats 96% win chance (no-vig)",
+      "change": "+27% relative toward Bryant Bulldogs",
+      "why": "reverse line movement (line moved against the side most tickets are on)",
+      "public_vs_sharp": "Moneyline: 99% of tickets and 100% of money on Kentucky Wildcats",
+      "model_view": "locksAI Kentucky Wildcats 98% vs market 96%; locksAI is against the move",
+      "play_note": "Playbook (moneyline move, reverse line movement): won 21.9% straight up; followed side's average closing no-vig chance 22.0%. Not a guarantee."
     },
     {
       "sport": "NCAAB",
@@ -39,7 +67,7 @@
       "to": "Columbia Lions 66% win chance (no-vig)",
       "change": "+24% relative toward Hofstra Pride",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Moneyline: 95% of tickets and 97% of money on Columbia Lions",
+      "public_vs_sharp": "Moneyline: 94% of tickets and 97% of money on Columbia Lions",
       "model_view": "locksAI Columbia Lions 66% vs market 66%; locksAI is against the move",
       "play_note": "Playbook (moneyline move, reverse line movement): won 21.9% straight up; followed side's average closing no-vig chance 22.0%. Not a guarantee."
     },
@@ -56,6 +84,20 @@
       "public_vs_sharp": "No public split for the spread",
       "model_view": "locksAI has Columbia Lions -4.7 (market -4.5); locksAI is against the move",
       "play_note": "Playbook (spread move, public side): fading at the new number won 54.6% (n=557), a small historical lean to fade. Not a guarantee."
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Houston Cougars at Alabama Crimson Tide",
+      "detected_at": "Dec 7, 9:23 PM PT",
+      "tip_time": "2026-12-08T15:30-08:00",
+      "market": "moneyline",
+      "from": "Alabama Crimson Tide 14% win chance (no-vig)",
+      "to": "Alabama Crimson Tide 17% win chance (no-vig)",
+      "change": "+17% relative toward Alabama Crimson Tide",
+      "why": "reverse line movement (line moved against the side most tickets are on)",
+      "public_vs_sharp": "Moneyline: 95% of tickets and 94% of money on Houston Cougars",
+      "model_view": "No locksAI projection for this game yet",
+      "play_note": "Playbook (moneyline move, reverse line movement): won 21.9% straight up; followed side's average closing no-vig chance 22.0%. Not a guarantee."
     },
     {
       "sport": "NHL",
@@ -95,7 +137,7 @@
       "to": "Atlanta Hawks +5.5",
       "change": "+2 pts toward Boston Celtics",
       "why": "sharp-money signal (money % well above tickets % on that side); injury or goalie news: CJ McCollum (Out, -0.7 pts)",
-      "public_vs_sharp": "Spread: 50% of tickets and 28% of money on Atlanta Hawks (tickets heavier than money: bigger bettors lean Boston Celtics)",
+      "public_vs_sharp": "Spread: 50% of tickets and 34% of money on Atlanta Hawks (tickets heavier than money: bigger bettors lean Boston Celtics)",
       "model_view": "locksAI has Atlanta Hawks +1.8 (market +5.5); locksAI is against the move",
       "play_note": "Playbook (spread move, sharp money): fading at the new number won 57.9% (n=107), a small historical lean to fade. Not a guarantee."
     },
@@ -109,7 +151,7 @@
       "to": "216.5",
       "change": "+3 pts toward the over",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Total: 76% of tickets and 71% of money on the over",
+      "public_vs_sharp": "Total: 76% of tickets and 72% of money on the over",
       "model_view": "locksAI total 214.3; it is against the move (under side)",
       "play_note": "Playbook (total move, public side): following at the new number won 52.6% (n=352), a small historical lean to follow. Not a guarantee."
     },
@@ -123,7 +165,7 @@
       "to": "6",
       "change": "-0.5 goals toward the under",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 79% of tickets and 85% of money on the over",
+      "public_vs_sharp": "Total: 80% of tickets and 86% of money on the over",
       "model_view": "locksAI total 6.1; it is against the move (over side)",
       "play_note": "Playbook (total move, reverse line movement): fading at the new number won 57.7% (n=279), a small historical lean to fade. Not a guarantee."
     },
@@ -137,23 +179,9 @@
       "to": "147.5",
       "change": "-3 pts toward the under",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 96% of tickets and 81% of money on the over (tickets heavier than money: bigger bettors lean the under)",
+      "public_vs_sharp": "Total: 97% of tickets and 86% of money on the over (tickets heavier than money: bigger bettors lean the under)",
       "model_view": "locksAI total 150.5; it is against the move (over side)",
       "play_note": "Playbook (total move, sharp money): following won 51.1% and fading 48.9% (n=315); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Morgan State Bears at George Mason Patriots",
-      "detected_at": "Dec 7, 9:23 PM PT",
-      "tip_time": "2026-12-08T16:00-08:00",
-      "market": "spread",
-      "from": "George Mason Patriots -32.5",
-      "to": "George Mason Patriots -30.5",
-      "change": "+2 pts toward Morgan State Bears",
-      "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "No public split for the spread",
-      "model_view": "locksAI has George Mason Patriots -26.5 (market -30.5); locksAI agrees with the move",
-      "play_note": "Playbook (spread move, public side): fading at the new number won 54.6% (n=557), a small historical lean to fade. Not a guarantee."
     },
     {
       "sport": "NCAAB",
@@ -207,7 +235,7 @@
       "to": "151.5",
       "change": "+3 pts toward the over",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Total: 94% of tickets and 95% of money on the over",
+      "public_vs_sharp": "Total: 97% of tickets and 97% of money on the over",
       "model_view": "locksAI total 164.6; it agrees with the move (over side)",
       "play_note": "Playbook (total move, public side): following won 49.5% and fading 50.5% (n=735); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     }
@@ -243,13 +271,13 @@
       "sport": "NCAAB",
       "game": "Morgan State Bears at George Mason Patriots",
       "tip_time": "Tue Dec 8, 4:00 PM PT",
-      "side": "Morgan State Bears +30.5",
+      "side": "Morgan State Bears +27.5",
       "open_line": "George Mason Patriots -32.5",
-      "current_line": "George Mason Patriots -30.5",
+      "current_line": "George Mason Patriots -27.5",
       "locksai_line": "George Mason Patriots -26.5",
       "gap": "6.0 pts at the open",
       "price": "-110",
-      "still_available": "yes",
+      "still_available": "no, the line has moved toward locksAI",
       "note": "Backtest at openers with a 4+ pt gap: 56.5% ATS (n=170, 95% CI 49-64%) in NCAAB; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
     {
@@ -334,13 +362,13 @@
       "sport": "NCAAB",
       "game": "Albany Great Danes at Cornell Big Red",
       "tip_time": "Tue Dec 8, 4:00 PM PT",
-      "side": "Cornell Big Red -10.5",
+      "side": "Cornell Big Red -11.5",
       "open_line": "Cornell Big Red -10.5",
-      "current_line": "Cornell Big Red -10.5",
+      "current_line": "Cornell Big Red -11.5",
       "locksai_line": "Cornell Big Red -14.2",
       "gap": "3.7 pts at the open",
-      "price": "-116",
-      "still_available": "yes",
+      "price": "-110",
+      "still_available": "no, the line has moved toward locksAI",
       "note": "Backtest at openers with a 4+ pt gap: 56.5% ATS (n=170, 95% CI 49-64%) in NCAAB; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
     {
@@ -352,7 +380,7 @@
       "current_line": "Minnesota Wild 59%",
       "locksai_line": "Minnesota Wild 58%",
       "gap": "4.8 pct pts",
-      "price": "-162",
+      "price": "-160",
       "still_available": "no, the market has moved toward locksAI",
       "note": "NHL opening-value signal is untested in the backtest. Estimate only."
     },
@@ -378,7 +406,7 @@
       "current_line": "Ball State Cardinals -2.5",
       "locksai_line": "Ball State Cardinals +0.9",
       "gap": "3.4 pts at the open",
-      "price": "-102",
+      "price": "-103",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 56.5% ATS (n=170, 95% CI 49-64%) in NCAAB; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },

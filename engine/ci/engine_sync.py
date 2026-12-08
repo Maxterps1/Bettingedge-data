@@ -87,6 +87,22 @@ def _picks_files(d: Path) -> list[Path]:
     return out
 
 
+JSON_UNION = {"alerts/bet_alerts_log.json", "alerts/bet_alerts_state.json", "alerts/sent_state.json"}
+
+
+def _merge_tracking(box_copy: Path, target: Path) -> int:
+    """Add rows that only the box copy has (by key) to the adopted tracking DB; keeps box-only plays."""
+    if not box_copy.exists():
+        return 0
+    con = sqlite3.connect(target)
+    con.execute("ATTACH DATABASE ? AS box", (str(box_copy),))
+    n = con.execute("INSERT OR IGNORE INTO tracked SELECT * FROM box.tracked").rowcount
+    con.commit()
+    con.execute("DETACH DATABASE box")
+    con.close()
+    return n
+
+
 def read_stamp(repo: Path) -> dict:
     try:
         return json.loads((repo / "engine" / STAMP).read_text())
@@ -135,15 +151,44 @@ def adopt(repo: Path, force: bool = False) -> list[str]:
     eng = repo / "engine"
     bak = BOX / "history" / "versions" / f"pre_adopt_{dt.datetime.now(dt.timezone.utc):%Y%m%dT%H%M%SZ}"
     taken = []
+    missed = {"bet_alerts": [], "move_alert_keys": []}
     for rel in STATE:
         src = eng / rel
         if not src.exists():
             continue
-        if (BOX / rel).exists():
+        mine = BOX / rel
+        if mine.exists():
             (bak / rel).parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(BOX / rel, bak / rel)
-        if _copy(src, BOX / rel):
+            shutil.copy2(mine, bak / rel)
+        if rel in JSON_UNION and mine.exists():
+            # alert logs and dedupe state: union, so nothing either side raised is lost or raised twice
+            try:
+                theirs, ours = json.loads(src.read_text()), json.loads(mine.read_text())
+                new_keys = [k for k in theirs if k not in ours]
+                if rel.endswith("bet_alerts_log.json"):
+                    missed["bet_alerts"] += [dict(theirs[k], id=k) for k in new_keys if isinstance(theirs[k], dict)]
+                elif rel.endswith("sent_state.json"):
+                    missed["move_alert_keys"] += new_keys
+                merged = {**ours, **theirs}
+                tmp = mine.with_name(mine.name + ".sync.tmp")
+                tmp.write_text(json.dumps(merged, indent=2) + "\n")
+                os.replace(tmp, mine)
+                taken.append(f"{rel} (+{len(new_keys)} new)")
+                continue
+            except Exception as e:
+                print(f"adopt: union of {rel} failed ({e!r}); taking the Actions copy")
+        if rel == "history/tracking.sqlite" and mine.exists():
+            keep = bak / "history" / "tracking.sqlite"      # box copy, backed up above
+            if _copy(src, mine):
+                taken.append(rel)
+            _merge_tracking(keep, mine)
+            continue
+        if _copy(src, mine):
             taken.append(rel)
+    if missed["bet_alerts"] or missed["move_alert_keys"]:
+        missed["adopted_at"] = now_iso()
+        (BOX / "alerts" / "adopted_while_away.json").write_text(json.dumps(missed, indent=2) + "\n")
+        taken.append(f"alerts/adopted_while_away.json ({len(missed['bet_alerts'])} bet alerts, {len(missed['move_alert_keys'])} move alerts the owner has NOT been messaged about)")
     BOX_PICKS.mkdir(parents=True, exist_ok=True)
     for p in _picks_files(eng / "picks-log"):
         dst = BOX_PICKS / p.name

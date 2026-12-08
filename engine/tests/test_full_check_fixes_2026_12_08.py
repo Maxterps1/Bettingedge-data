@@ -185,3 +185,22 @@ def test_moves_public_text_uses_moved_market(tmp_path):
     assert mv[1]["why"].startswith("No clear cause found")
     assert mv[2]["public_vs_sharp"] == "No public split for the moneyline"
     assert fix_moves_public_text(tmp_path) == 0  # idempotent
+
+
+def test_health_changes_plain_language(tmp_path):
+    import json
+    from betting_model.feed import clean_health_text
+    from betting_model.health import changes
+    (tmp_path / "health.json").write_text(json.dumps({"changes": [
+        {"date": "2026-12-08",
+         "change": "games.json gains six optional edge fields (edge_rank) from betting_model/edge_rank.py",
+         "reason": "Owner wants the biggest edges first. Rollback: remove the refresh_edge_and_leans calls"},
+    ]}))
+    clean_health_text(tmp_path)
+    c = json.loads((tmp_path / "health.json").read_text())["changes"][0]
+    assert c["change"].startswith("Games now show an edge score")
+    for bad in (".json", ".py", "Rollback", "Owner wants", "refresh_edge_and_leans"):
+        assert bad not in c["change"] + c["reason"]
+    for c in changes():
+        for bad in (".json", ".py", "Rollback", "Owner wants", "Owner chose", "Owner asked"):
+            assert bad not in c["change"] + c["reason"], c
