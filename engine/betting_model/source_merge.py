@@ -212,6 +212,7 @@ def _an_day(sport: str, d: dt.date, today: dt.date) -> list[dict]:
             bl = an._book_lines(m.get("event", {}), g["home_team_id"])
             if bl:
                 books[int(bk)] = bl
+        an.drop_partial_game_lines(books, sport)
         split = {}
         cons = ((g.get("markets") or {}).get("15") or {}).get("event", {})
         for mk in ("spread", "moneyline"):

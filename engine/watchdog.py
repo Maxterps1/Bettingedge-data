@@ -5,8 +5,8 @@
 
 Checks: feed freshness vs cadence, git state of the data repo (uncommitted/unpushed, last commit age), the local-cache
 source ages, team-name joins between feeds (the site matches on sport + both team names), the pick-import/settle path
-(the bug that stops grading), the tracking backlog, calibration.json sanity + backup age + last retune, and the hourly
-monitor snapshot age. Writes reports/watchdog_latest.md and .json. Never pushes, never edits feeds or calibration.
+(the bug that stops grading), the tracking backlog, calibration.json sanity + backup age + last retune, and the
+monitor snapshot age (4-hour cadence since 2026-12-08). Writes reports/watchdog_latest.md and .json. Never pushes, never edits feeds or calibration.
 Exit code 1 when any CRITICAL item exists (so a routine can alert), else 0.
 """
 import argparse
@@ -25,10 +25,12 @@ SOURCE_MAX_HOURS = {"Action Network": 4, "ESPN scoreboards": 4, "FanDuel": 6, "E
                     "MoneyPuck": 36, "Daily Faceoff": 12, "NBA official": 12, "stats.nba.com": 36, "ScoresAndOdds": 12,
                     "NHL official": 36, "ESPN UFC": 36, "Open-Meteo": 48, "ESPN box": 36, "ESPN game": 36,
                     "bettingedge": 24}
-# feed file -> expected refresh minutes (stale after 2x; critical after 4x)
-CADENCE = {"games.json": 180, "football_week.json": 180, "odds_check.json": 180, "injuries.json": 180,
-           "player_props.json": 180, "model.json": 180, "ufc.json": 180, "results.json": 180, "moves.json": 60,
-           "public.json": 60, "health.json": 60}
+# Since 2026-12-08 the locksAI refresh runs every 4 hours (usage saving) and the GitHub Actions backup only steps in
+# after 90 minutes without a locksAI push, so gaps of about 4 hours between updates are normal.
+# Freshness limits in minutes: (warn, critical) = (4.5 h, 6 h) for every feed.
+FRESH_WARN_MIN, FRESH_CRIT_MIN = 270, 360
+FEEDS_CHECKED = ["games.json", "football_week.json", "odds_check.json", "injuries.json", "player_props.json",
+                 "model.json", "ufc.json", "results.json", "moves.json", "public.json", "health.json"]
 
 
 def norm(s: str) -> str:
@@ -41,7 +43,7 @@ def add(items, level, area, msg):
 
 def check_feeds(repo: Path, items):
     docs = {}
-    for f, cad in CADENCE.items():
+    for f in FEEDS_CHECKED:
         p = repo / f
         if not p.exists():
             add(items, "CRITICAL", "feed", f"{f} missing")
@@ -57,10 +59,10 @@ def check_feeds(repo: Path, items):
         except Exception:
             add(items, "WARN", "feed", f"{f} has no usable updated_at")
             continue
-        if age > 4 * cad:
-            add(items, "CRITICAL", "feed", f"{f} is {age:.0f} min old (expected every {cad})")
-        elif age > 2 * cad:
-            add(items, "WARN", "feed", f"{f} is {age:.0f} min old (expected every {cad})")
+        if age > FRESH_CRIT_MIN:
+            add(items, "CRITICAL", "feed", f"{f} is {age / 60:.1f} h old (4-hour refresh; critical after {FRESH_CRIT_MIN / 60:g} h)")
+        elif age > FRESH_WARN_MIN:
+            add(items, "WARN", "feed", f"{f} is {age / 60:.1f} h old (4-hour refresh; warn after {FRESH_WARN_MIN / 60:g} h)")
     pk = repo / "picks.json"
     if pk.exists():
         d = json.loads(pk.read_text())
@@ -76,14 +78,15 @@ def check_names(docs, items):
     if not keys:
         add(items, "WARN", "join", "games.json has no games to join against")
         return
-    for f, sect in (("public.json", "games"), ("moves.json", "moves"), ("odds_check.json", "games"),
-                    ("injuries.json", "games"), ("player_props.json", "props")):
+    for f, sect in (("public.json", "games"), ("moves.json", "moves"), ("moves.json", "opening_value"),
+                    ("odds_check.json", "games"), ("injuries.json", "games"), ("player_props.json", "props")):
         rows = docs.get(f, {}).get(sect, [])
         miss = sorted({norm(r["game"]) for r in rows if (r["sport"], norm(r["game"])) not in keys})
         if f == "odds_check.json":  # extra D1 games without a model row are expected
             continue
         if miss:
-            add(items, "WARN", "join", f"{f}: {len(miss)} game name(s) not in games.json (site cannot match): {miss[:4]}")
+            label = f if sect in ("games", "moves", "props") else f"{f} {sect}"
+            add(items, "WARN", "join", f"{label}: {len(miss)} game name(s) not in games.json (site cannot match): {miss[:4]}")
 
 
 def check_content(docs, items):
@@ -140,10 +143,10 @@ def check_git(repo: Path, items):
     last = git("log", "-1", "--format=%ct")
     if last.isdigit():
         age = (NOW.timestamp() - int(last)) / 60
-        if age > 150:
-            add(items, "CRITICAL", "git", f"last commit {age:.0f} min ago (hourly monitor commits expected)")
-        elif age > 90:
-            add(items, "WARN", "git", f"last commit {age:.0f} min ago")
+        if age > FRESH_CRIT_MIN:
+            add(items, "CRITICAL", "git", f"last commit {age / 60:.1f} h ago (4-hour refresh expected)")
+        elif age > FRESH_WARN_MIN:
+            add(items, "WARN", "git", f"last commit {age / 60:.1f} h ago (4-hour refresh expected)")
 
 
 def check_sources(items):
@@ -234,10 +237,10 @@ def check_monitor(items):
             if t.tzinfo is None:
                 t = t.replace(tzinfo=dt.timezone.utc)
             age = (NOW - t).total_seconds() / 60
-            if age > 150:
-                add(items, "CRITICAL", "monitor", f"last line snapshot {age:.0f} min ago")
-            elif age > 90:
-                add(items, "WARN", "monitor", f"last line snapshot {age:.0f} min ago")
+            if age > FRESH_CRIT_MIN:
+                add(items, "CRITICAL", "monitor", f"last line snapshot {age / 60:.1f} h ago (4-hour refresh expected)")
+            elif age > FRESH_WARN_MIN:
+                add(items, "WARN", "monitor", f"last line snapshot {age / 60:.1f} h ago (4-hour refresh expected)")
     except Exception as e:
         add(items, "WARN", "monitor", f"could not read lines.sqlite: {e!r}")
 

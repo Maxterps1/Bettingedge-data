@@ -73,14 +73,80 @@ def _book_lines(ev: dict, home_id: int) -> dict:
             out["ml_home"] = o.get("odds")
         else:
             out["ml_away"] = o.get("odds")
-    for o in ev.get("total", []):
-        if o.get("is_live"):
-            continue
-        if o.get("side") == "over":
-            out["total"], out["over_odds"] = o.get("value"), o.get("odds")
-        elif o.get("side") == "under":
-            out["under_odds"] = o.get("odds")
+    t, oo, uo = _pick_main_total(ev)
+    if t is not None:
+        out["total"], out["over_odds"] = t, oo
+    if uo is not None:
+        out["under_odds"] = uo
     return out
+
+
+# Full-game plausibility ranges for one book's total (points / goals). A book's "event" market on Action Network is
+# sometimes a partial-game line: BetMGM NBA has shown totals of 8.5-33.5 and spreads like -1.5 (+290) while every other
+# book had 217.5 and +5.5. Such values are dropped (blank), never shown as a book's line.
+FULL_GAME_TOTAL = {"nba": (150.0, 320.0), "ncaab": (90.0, 230.0), "wnba": (110.0, 230.0), "nhl": (3.0, 12.0),
+                   "nfl": (20.0, 80.0), "ncaaf": (20.0, 110.0)}
+# A book's home spread further than this from the median of the other books is not a full-game main line.
+SPREAD_MAX_DEV = {"nba": 6.0, "ncaab": 10.0, "wnba": 6.0, "nhl": 2.0, "nfl": 5.0, "ncaaf": 10.0}
+
+
+def _f(v):
+    try:
+        f = float(v)
+    except (TypeError, ValueError):
+        return None
+    return f if f == f else None
+
+
+def _sport_of(g: dict) -> str:
+    return str((g.get("league") or {}).get("name") or g.get("league_name") or "").lower()
+
+
+def _pick_main_total(ev: dict) -> tuple:
+    """(total, over_odds, under_odds) for the main line: an over/under pair listed at the same number (Action Network
+    can list alternate totals too; the last outcome is not always the main one). Falls back to the last over."""
+    overs = [o for o in ev.get("total", []) or [] if o.get("side") == "over" and not o.get("is_live")]
+    unders = [o for o in ev.get("total", []) or [] if o.get("side") == "under" and not o.get("is_live")]
+    if not overs:
+        return None, None, (unders[-1].get("odds") if unders else None)
+    uv = {_f(o.get("value")) for o in unders}
+    paired = [o for o in overs if _f(o.get("value")) in uv]
+    main = (paired or overs)[-1]
+    under = next((o for o in reversed(unders) if _f(o.get("value")) == _f(main.get("value"))), None)
+    return main.get("value"), main.get("odds"), (under.get("odds") if under else None)
+
+
+def drop_partial_game_lines(books: dict, sport: str) -> int:
+    """Blank a book's spread / total when it is not a full-game main line (see FULL_GAME_TOTAL). books: {book_id: lines}
+    for one game, home perspective. Returns the number of fields blanked."""
+    sport = str(sport or "").lower()
+    rng = FULL_GAME_TOTAL.get(sport)
+    n = 0
+    totals = {b: _f(l.get("total")) for b, l in books.items() if _f(l.get("total")) is not None}
+    for b, t in totals.items():
+        others = [v for ob, v in totals.items() if ob != b]
+        bad = bool(rng) and not (rng[0] <= t <= rng[1])
+        if not bad and len(others) >= 2:
+            med = statistics.median(others)
+            bad = med > 0 and (t < 0.6 * med or t > 1.5 * med)
+        if bad:
+            l = books[b]
+            l["total"] = l["over_odds"] = l["under_odds"] = None
+            n += 1
+    dev = SPREAD_MAX_DEV.get(sport)
+    spreads = {b: _f(l.get("spread_home")) for b, l in books.items() if _f(l.get("spread_home")) is not None}
+    if dev:
+        for b, s in spreads.items():
+            others = [v for ob, v in spreads.items() if ob != b]
+            if len(others) < 2:
+                continue
+            med = statistics.median(canonicalize_spreads(others))
+            best = min(abs(s - med), abs(-s - med))   # books can list the other side of the same line
+            if best > dev:
+                l = books[b]
+                l["spread_home"] = l["spread_odds_home"] = l["spread_odds_away"] = None
+                n += 1
+    return n
 
 
 def fetch_lines(sport: str, start: str, end: str, today: dt.date, workers: int = 4) -> pd.DataFrame:
@@ -105,10 +171,15 @@ def fetch_lines(sport: str, start: str, end: str, today: dt.date, workers: int =
                 continue
             base = {"an_id": g["id"], "an_start": g["start_time"], "an_status": g.get("status"),
                     "an_home": h["full_name"], "an_away": a["full_name"]}
+            books = {}
             for bk, m in (g.get("markets") or {}).items():
                 bl = _book_lines(m.get("event", {}), g["home_team_id"])
                 if bl:
-                    rows.append({**base, "book_id": int(bk), "book": BOOKS.get(int(bk), bk), **bl})
+                    books[int(bk)] = bl
+            drop_partial_game_lines(books, sport)
+            for bk, bl in books.items():
+                if any(v is not None for v in bl.values()):
+                    rows.append({**base, "book_id": bk, "book": BOOKS.get(bk, bk), **bl})
     df = pd.DataFrame(rows)
     if not df.empty:   # football weeks overlap (and the live call repeats a week): one row per game and book
         df = df.drop_duplicates(["an_id", "book_id"], keep="last").reset_index(drop=True)

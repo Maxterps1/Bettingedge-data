@@ -54,6 +54,8 @@ def game_snapshot(g: dict) -> dict | None:
             bl = _book_lines(m.get("event", {}), hid)
             if bl:
                 books[bk] = bl
+    from .actionnetwork import drop_partial_game_lines, _sport_of
+    drop_partial_game_lines(books, _sport_of(g))
     out = {"an_id": g["id"], "start_utc": g.get("start_time"), "status": g.get("status"),
            "home": h.get("full_name"), "away": a.get("full_name"),
            "home_abbr": h.get("abbr"), "away_abbr": a.get("abbr"), "books": books, "n_books": len(books)}

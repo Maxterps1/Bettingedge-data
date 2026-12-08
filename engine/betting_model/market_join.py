@@ -177,16 +177,19 @@ def orient_to_board(repo: Path) -> dict:
     if not board:
         return out
 
-    def reversed_name(sport, game):
-        """Board name for a feed game when it differs: (new name, swapped?) or None. Applies TEAM_ALIASES first."""
+    def reversed_name(sport, game, keep_separator=False):
+        """Board name for a feed game when it differs: (new name, swapped?) or None. Applies TEAM_ALIASES first.
+        keep_separator: keep the row's own ' @ ' / ' at ' separator (model.json flags use ' @ ')."""
         a, _, h = str(game).replace(" @ ", " at ").partition(" at ")
         a, h = TEAM_ALIASES.get(a.strip(), a.strip()), TEAM_ALIASES.get(h.strip(), h.strip())
         sp = str(sport).upper()
+        sep = " @ " if keep_separator and " @ " in str(game) else " at "
         key = lambda x, y: (sp, f"{x} at {y}".lower())
+        same = f"{a}{sep}{h}"
         if key(a, h) in board:
-            return (f"{a} at {h}", False) if f"{a} at {h}" != str(game) else None
+            return (same, False) if same != str(game) else None
         if key(h, a) in board:
-            return f"{h} at {a}", True
+            return f"{h}{sep}{a}", True
         return None
 
     p = repo / "odds_check.json"
@@ -206,11 +209,12 @@ def orient_to_board(repo: Path) -> dict:
         aliased = apply_team_aliases(doc)
         merged = _merge_duplicate_rows(doc)
         dedup = dedupe_book_lines(doc)
+        out["odds_check_partial_game_lines_blanked"] = blank_partial_game_lines(doc)
         empty = drop_duplicate_empty_games(doc, board)
         out["odds_check"] += aliased
         out["odds_check_book_rows_removed"] = dedup
         out["odds_check_empty_duplicates_removed"] = empty
-        if out["odds_check"] or merged or dedup or empty:
+        if out["odds_check"] or merged or dedup or empty or out.get("odds_check_partial_game_lines_blanked"):
             _write(p, doc)
     p = repo / "public.json"
     if p.exists():
@@ -226,7 +230,35 @@ def orient_to_board(repo: Path) -> dict:
             out["public"] += 1
         if out["public"]:
             _write(p, doc)
+    # every other feed with game rows: same away/home order and team spelling as games.json (display only; rows are
+    # matched by sport + both teams, and tracking settles by an_id, so grading does not change)
+    for name, keys in OTHER_FEED_LISTS.items():
+        p = repo / name
+        if not p.exists():
+            continue
+        try:
+            doc = json.loads(p.read_text())
+        except Exception:
+            continue
+        n = 0
+        for key in keys:
+            for row in doc.get(key) or []:
+                if not isinstance(row, dict) or not row.get("game"):
+                    continue
+                res = reversed_name(row.get("sport"), row.get("game"), keep_separator=True)
+                if res:
+                    row["game"] = res[0]
+                    n += 1
+        if n:
+            _write(p, doc)
+        if n or name in OTHER_FEED_LISTS:
+            out[name] = n
     return out
+
+
+OTHER_FEED_LISTS = {"moves.json": ["moves", "opening_value"], "model.json": ["flags", "totals_leans"],
+                    "injuries.json": ["games"], "player_props.json": ["props"], "results.json": ["recent", "open_bet_alerts"],
+                    "picks.json": ["picks"]}
 
 
 def _merge_duplicate_rows(doc: dict) -> int:
@@ -305,6 +337,64 @@ def dedupe_book_lines(doc: dict) -> int:
             g["lines"] = out
             g["books_quoted"] = str(len({str(l.get("book") or "").lower() for l in out}))
     return removed
+
+
+
+_SPREAD_NUM = re.compile(r"^(?P<team>.*?)\s*(?P<num>[+-]\d+(?:\.\d+)?|PK)?$")
+
+
+def _tail_num(text) -> float | None:
+    m = re.search(r"([+-]?\d+(?:\.\d+)?)\s*$", str(text or ""))
+    if m:
+        return float(m.group(1))
+    return 0.0 if str(text or "").strip().upper().endswith("PK") else None
+
+
+def blank_partial_game_lines(doc: dict) -> int:
+    """odds_check.json: blank a book's spread / total that is not a full-game main line (Action Network sometimes puts a
+    partial-game line in a book's 'event' market, e.g. BetMGM NBA total 13.5 or spread -1.5 at +290 while the other books
+    have 217.5 and +8.5). Uses the same rules as actionnetwork.drop_partial_game_lines. Spread strings name their team,
+    so they are compared on one team's view. Returns fields blanked."""
+    from .actionnetwork import FULL_GAME_TOTAL, SPREAD_MAX_DEV, canonicalize_spreads
+    n = 0
+    for g in doc.get("games", []):
+        sport = str(g.get("sport", "")).lower()
+        lines = g.get("lines") or []
+        teams = _teams(g.get("game", ""))
+        if not teams or not lines:
+            continue
+        away, home = teams
+        rng = FULL_GAME_TOTAL.get(sport)
+        totals = {i: _num(l.get("total")) for i, l in enumerate(lines) if _num(l.get("total")) is not None}
+        for i, t in totals.items():
+            others = [v for j, v in totals.items() if j != i]
+            bad = bool(rng) and not (rng[0] <= t <= rng[1])
+            if not bad and len(others) >= 2:
+                med = statistics.median(others)
+                bad = med > 0 and (t < 0.6 * med or t > 1.5 * med)
+            if bad:
+                lines[i]["total"] = ""
+                lines[i]["over_odds"] = ""
+                n += 1
+        dev = SPREAD_MAX_DEV.get(sport)
+        if not dev:
+            continue
+
+        def home_view(text):
+            v = _spread_for_home(text, home, away)
+            return v
+
+        spreads = {i: home_view(l.get("spread")) for i, l in enumerate(lines) if home_view(l.get("spread")) is not None}
+        for i, sv in spreads.items():
+            others = [v for j, v in spreads.items() if j != i]
+            if len(others) < 2:
+                continue
+            med = statistics.median(canonicalize_spreads(others))
+            if min(abs(sv - med), abs(-sv - med)) > dev:
+                lines[i]["spread"] = ""
+                lines[i]["spread_odds"] = ""
+                n += 1
+    return n
 
 
 def _alias_game(game: str) -> str:
