@@ -1,0 +1,122 @@
+# Sunday weekly retune backup (rollback check, gated retune, move playbook rebuild, tests), after the locksAI box's
+# Sunday ~2:51 AM PT retune. Runs engine/ci/weekly_retune_job.sh --actions.
+# FALLBACK: the locksAI box is the primary writer. engine/ci/gate.py --job weekly-retune decides:
+#   control.json actions_mode off = never; auto (default) = only after 90 minutes with no box push; on = always;
+#   AND only on Sunday 04:00-07:59 PT (two DST crons) AND only if engine/history/weekly_retune_status.json does not
+#   show a completed apply run for this Sunday (the box already did it -> skip).
+# Manual dispatch defaults to dry_run=true: no --apply, no commit, no push (safe test of the runner).
+# Optional secret NTFY_TOPIC: a short retune result phone push (skipped when not set).
+name: "locksAI backup: weekly retune"
+
+on:
+  schedule:
+    - cron: "30 11 * * 0"         # Sunday 04:30 PDT (summer)
+    - cron: "30 12 * * 0"         # Sunday 04:30 PST (winter); the gate no-ops the 03:30 PST slot of the other cron
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: no --apply, nothing committed or pushed"
+        type: boolean
+        default: true
+      force:
+        description: "Run even outside the Sunday window, if the box pushed recently, or if this Sunday's retune is done (control.json off still wins)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: locksai-weekly-retune     # own group: not cancelled by the other backup workflows
+  cancel-in-progress: false
+
+jobs:
+  weekly-retune:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      TZ: America/Los_Angeles
+      BE_DATA_REPO: ${{ github.workspace }}
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && 'true' || 'false' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 300
+
+      - name: Fallback gate (mode, box activity, Sunday window, this Sunday's retune status)
+        id: gate
+        run: python3 engine/ci/gate.py --job weekly-retune --repo . ${{ (github.event_name == 'workflow_dispatch' && (inputs.force || inputs.dry_run)) && '--force' || '' }}
+
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.run == 'true'
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: engine/ci/requirements-lock.txt
+
+      - name: Install
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils >/dev/null
+          pip install -q -r engine/ci/requirements-lock.txt
+
+      - name: Restore data cache
+        if: steps.gate.outputs.run == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            engine/data_cache
+            engine/reports
+            engine/history/lines.sqlite
+          key: engine-cache-${{ github.run_id }}
+          restore-keys: engine-cache-
+
+      - name: Run weekly retune (apply)
+        id: retune
+        if: steps.gate.outputs.run == 'true' && env.DRY_RUN != 'true'
+        continue-on-error: true
+        run: bash engine/ci/weekly_retune_job.sh --actions
+
+      - name: Run weekly retune (dry run, no apply)
+        id: retune_dry
+        if: steps.gate.outputs.run == 'true' && env.DRY_RUN == 'true'
+        continue-on-error: true
+        run: bash engine/ci/weekly_retune_job.sh --actions --dry-run
+
+      - name: Retune status
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          if [ -f engine/history/weekly_retune_status.json ]; then
+            python3 -c "import json; s=json.load(open('engine/history/weekly_retune_status.json')); print({k: s.get(k) for k in ('asof','mode','runner','ok')}); print([(x['step'], x['exit']) for x in s.get('steps', [])])"
+          else
+            echo "no weekly_retune_status.json written"
+          fi
+
+      - name: Commit and push retune result (calibration, playbook, status, results, health)
+        id: commit
+        if: steps.gate.outputs.run == 'true' && env.DRY_RUN != 'true'
+        run: bash engine/ci/actions_commit.sh weekly-retune "Automatic weekly retune check $(TZ=America/Los_Angeles date +%F) (GitHub Actions backup)"
+
+      - name: "Phone push: weekly retune result (ntfy; skipped when NTFY_TOPIC is not set or dry run)"
+        if: steps.gate.outputs.run == 'true' && env.DRY_RUN != 'true' && steps.commit.outputs.pushed == 'true'
+        continue-on-error: true
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python engine/ci/ntfy.py retune --repo .
+
+      - name: Dry run check (nothing staged, nothing pushed)
+        if: env.DRY_RUN == 'true'
+        run: |
+          echo "dry run: no commit step ran"
+          git status --short | head -40
+          git log -1 --format='HEAD %h %s'
+
+      - name: Save data cache
+        if: always() && steps.gate.outputs.run == 'true' && env.DRY_RUN != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            engine/data_cache
+            engine/reports
+            engine/history/lines.sqlite
+          key: engine-cache-${{ github.run_id }}
