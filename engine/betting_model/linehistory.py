@@ -58,7 +58,13 @@ def previous_books(sport: str, an_id: int, before_ts: str) -> dict[int, dict]:
         return {}
     df = pd.read_sql("SELECT * FROM snaps WHERE sport=? AND an_id=? AND ts=?", con, params=[sport, an_id, t])
     con.close()
-    return {int(r.book): r._asdict() for r in df.itertuples(index=False)}
+    out = {int(r.book): r._asdict() for r in df.itertuples(index=False)}
+    try:   # older rows may hold a side-swapped moneyline: blank it so it never feeds a move comparison
+        from .actionnetwork import drop_reversed_moneylines
+        drop_reversed_moneylines(out, sport, f"an_id {an_id}", record=False)
+    except Exception:
+        pass
+    return out
 
 
 def history(sport: str, an_id: int) -> pd.DataFrame:

@@ -56,6 +56,8 @@ def game_snapshot(g: dict) -> dict | None:
                 books[bk] = bl
     from .actionnetwork import drop_partial_game_lines, _sport_of
     drop_partial_game_lines(books, _sport_of(g))
+    from .actionnetwork import drop_reversed_moneylines
+    drop_reversed_moneylines(books, _sport_of(g), f"{a.get('full_name')} at {h.get('full_name')}")
     out = {"an_id": g["id"], "start_utc": g.get("start_time"), "status": g.get("status"),
            "home": h.get("full_name"), "away": a.get("full_name"),
            "home_abbr": h.get("abbr"), "away_abbr": a.get("abbr"), "books": books, "n_books": len(books)}

@@ -30,14 +30,24 @@ PROP_TABS = {"nba": {"pts": ("player-points", "TOTAL_POINTS"), "reb": ("player-r
              "nhl": {"sog": ("shots", "PLAYER_TOTAL_SHOTS")}}
 
 
+REQUEST_PAUSE_S = 0.25      # polite gap after each real request to FanDuel (cache hits need none)
+_NETWORK = [False]          # did the last _get call go to the network?
+
+
 def _get(path: str, max_age_s: float = 600):
     url = BASE + path + ("&" if "?" in path else "?") + f"_ak={AK}"
     p = _cache_path(url, "fanduel")
+    _NETWORK[0] = False
     if p.exists() and time.time() - p.stat().st_mtime < max_age_s:
         with gzip.open(p, "rt") as f:
             return json.load(f)
+    from .fetch import host_down, note_host
+    if host_down(url):          # FanDuel's feed timed out repeatedly in this run: stop waiting on it
+        return None
+    _NETWORK[0] = True
     try:
         r = requests.get(url, headers=UA, timeout=20)
+        note_host(url, False)
         if r.status_code == 200 and r.text.lstrip().startswith("{"):
             data = r.json()
             with gzip.open(p, "wt") as f:
@@ -47,6 +57,7 @@ def _get(path: str, max_age_s: float = 600):
         err = f"HTTP {r.status_code}"
     except Exception as e:
         err = repr(e)[:80]
+        note_host(url, True)
     FAILURES.append({"source": SRC, "url": url.split("&_ak")[0], "error": err})
     return None
 
@@ -106,7 +117,8 @@ def player_props(sport: str, event_id: int, stats=None) -> dict:
                         d = out.setdefault(nm[: -len(word)].strip().rstrip(" -").strip(), {}).setdefault(st, {})
                         d["line"] = r.get("handicap")
                         d[key] = _odds(r)
-        time.sleep(0.5)
+        if _NETWORK[0]:
+            time.sleep(REQUEST_PAUSE_S)
     return out
 
 

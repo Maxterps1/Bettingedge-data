@@ -36,9 +36,14 @@ def _get(endpoint: str, params: dict, max_age_s: float | None, ns: str):
         with gzip.open(p, "rt") as f:
             return json.load(f)
     err = None
+    from .fetch import _HOST_NOTED, host_down, note_host
     for attempt in range(3):
+        if host_down(url):     # stats.nba.com timed out repeatedly in this run: use the cached copy straight away
+            err = "skipped: stats.nba.com did not answer earlier in this run"
+            break
         try:
             r = requests.get(url, headers=HEADERS, timeout=25)
+            note_host(url, False)
             if r.status_code == 200 and r.text.lstrip().startswith("{"):
                 data = r.json()
                 with gzip.open(p, "wt") as f:
@@ -48,8 +53,11 @@ def _get(endpoint: str, params: dict, max_age_s: float | None, ns: str):
             err = f"HTTP {r.status_code}"
         except Exception as e:
             err = repr(e)[:80]
+            note_host(url, True)
         time.sleep(2 * (attempt + 1))
-    FAILURES.append({"source": SRC, "url": url, "error": err})
+    if not err.startswith("skipped:") or "nba_stats" not in _HOST_NOTED:
+        _HOST_NOTED.add("nba_stats")
+        FAILURES.append({"source": SRC, "url": url, "error": err})
     if p.exists():
         with gzip.open(p, "rt") as f:
             return json.load(f)

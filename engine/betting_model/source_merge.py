@@ -213,6 +213,7 @@ def _an_day(sport: str, d: dt.date, today: dt.date) -> list[dict]:
             if bl:
                 books[int(bk)] = bl
         an.drop_partial_game_lines(books, sport)
+        an.drop_reversed_moneylines(books, sport, f"{a['full_name']} at {h['full_name']}")
         split = {}
         cons = ((g.get("markets") or {}).get("15") or {}).get("event", {})
         for mk in ("spread", "moneyline"):
@@ -339,6 +340,12 @@ def build(sport: str, d: dt.date, today: dt.date | None = None) -> list[dict]:
                              f"{so['bets_home']}% on {g['home']}")
                 if status == "agree":
                     status = "source conflict"
+        # moneyline sanity guard over ALL lines of the game, including FanDuel direct and ESPN copies that are not
+        # Action Network books: blank a moneyline pair whose favorite side disagrees with the other lines (>= 2) and
+        # with that line's own spread. Keyed per line so a book quoted by two sources is judged once per source.
+        keyed = dict(enumerate(lines))
+        if an.drop_reversed_moneylines(keyed, sport, f"{g['away']} at {g['home']}", only_real=False):
+            pass
         hn = g["home"]
         out.append({
             "sport": sport.upper(), "game": f"{g['away']} at {hn}", "tip_time": _pt_iso(g["start_utc"]),

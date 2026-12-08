@@ -13,11 +13,15 @@ from __future__ import annotations
 
 import datetime as dt
 import difflib
+import json
 import logging
 import re
 import statistics
 from concurrent.futures import ThreadPoolExecutor
+from functools import lru_cache
+from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 from .fetch import get_json
@@ -116,6 +120,86 @@ def _pick_main_total(ev: dict) -> tuple:
     return main.get("value"), main.get("odds"), (under.get("odds") if under else None)
 
 
+ML_GUARD_GAP = 0.05          # a book's no-vig home probability must differ from the other books' median by more than this
+ML_GUARD_MIN_OTHERS = 2      # ... and at least this many other books must quote a valid moneyline
+ML_GUARD_LOGFILE = Path(__file__).resolve().parent.parent / "history" / "ml_guard_log.jsonl"
+REVERSED_ML_LOG: list[dict] = []   # this process's blanked moneylines (also appended to history/ml_guard_log.jsonl)
+
+
+_SEEN_GUARD: set = set()
+
+
+def _new_guard_entry(e: dict) -> bool:
+    """True once per (sport, game, book, prices) ever, so repeated season re-reads do not flood the log."""
+    if not _SEEN_GUARD and ML_GUARD_LOGFILE is not None and ML_GUARD_LOGFILE.exists():
+        try:       # skip anything already in the log file from earlier runs
+            for line in ML_GUARD_LOGFILE.read_text().splitlines():
+                o = json.loads(line)
+                _SEEN_GUARD.add((o["sport"], o["game"], o["book_id"], o["ml_home"], o["ml_away"]))
+        except Exception:
+            pass
+    k = (e["sport"], e["game"], e["book_id"], e["ml_home"], e["ml_away"])
+    if k in _SEEN_GUARD:
+        return False
+    _SEEN_GUARD.add(k)
+    return True
+
+
+def _bid(b):
+    try:
+        return int(b)
+    except (TypeError, ValueError):
+        return None
+
+
+def _ml_home_prob(l: dict):
+    h, a = _f(l.get("ml_home")), _f(l.get("ml_away"))
+    if h is None or a is None or abs(h) < 100 or abs(a) < 100:
+        return None
+    return no_vig(h, a)[0]
+
+
+def drop_reversed_moneylines(books: dict, sport: str = "", label: str = "", record: bool = True,
+                             only_real: bool = True) -> int:
+    """Blank a book's moneyline pair (ml_home, ml_away) when Action Network swapped its sides: the book's ML favorite is
+    the opposite of the median of the other books (>= ML_GUARD_MIN_OTHERS of them, no-vig gap > ML_GUARD_GAP) and, when
+    the book has a non-pick'em spread, also the opposite of its own spread favorite. Spread and total are left alone.
+    books: {book_id: lines} for one game, home perspective. Returns the number of books blanked.
+    Called only for current games: source_merge._an_day (odds_check, bet_alerts), markets.game_snapshot (monitor snapshots)
+    and linehistory.previous_books. fetch_lines (model history, past seasons) is left unchanged on purpose."""
+    # only real sportsbooks vote and are judged; Consensus (15) repeats them and Open (30) is an older, different line
+    probs = {b: _ml_home_prob(l) for b, l in books.items() if not only_real or _bid(b) in REAL_BOOKS}
+    n = 0
+    for b, p in probs.items():
+        if p is None:
+            continue
+        others = [v for ob, v in probs.items() if ob != b and v is not None]
+        if len(others) < ML_GUARD_MIN_OTHERS:
+            continue
+        med = statistics.median(others)
+        if not ((p - 0.5) * (med - 0.5) < 0 and abs(p - med) > ML_GUARD_GAP):
+            continue
+        sp = _f(books[b].get("spread_home"))
+        if sp is not None and sp != 0 and (sp < 0) == (p > 0.5):
+            continue        # the book's own spread backs its moneyline favorite: not a plain side swap, leave it
+        l = books[b]
+        entry = {"ts": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "sport": str(sport or ""),
+                 "game": label, "book": l.get("book") or BOOKS.get(b, b), "book_id": b, "ml_home": l.get("ml_home"),
+                 "ml_away": l.get("ml_away"), "others_p_home": round(med, 3), "book_p_home": round(p, 3)}
+        l["ml_home"] = l["ml_away"] = None
+        n += 1
+        if record and _new_guard_entry(entry):
+            log.warning("reversed moneyline blanked: %s %s %s", sport, label, entry)
+            REVERSED_ML_LOG.append(entry)
+            try:
+                if ML_GUARD_LOGFILE is not None and ML_GUARD_LOGFILE.parent.is_dir():
+                    with ML_GUARD_LOGFILE.open("a") as fh:
+                        fh.write(json.dumps(entry) + "\n")
+            except Exception:
+                pass
+    return n
+
+
 def drop_partial_game_lines(books: dict, sport: str) -> int:
     """Blank a book's spread / total when it is not a full-game main line (see FULL_GAME_TOTAL). books: {book_id: lines}
     for one game, home perspective. Returns the number of fields blanked."""
@@ -146,7 +230,7 @@ def drop_partial_game_lines(books: dict, sport: str) -> int:
                 l = books[b]
                 l["spread_home"] = l["spread_odds_home"] = l["spread_odds_away"] = None
                 n += 1
-    return n
+    return n     # the reversed-moneyline guard is NOT applied here: fetch_lines also re-reads past seasons for the model
 
 
 def fetch_lines(sport: str, start: str, end: str, today: dt.date, workers: int = 4) -> pd.DataFrame:
@@ -193,24 +277,36 @@ def _n(s: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", s).strip()
 
 
+@lru_cache(maxsize=None)
+def _ratio(a: str, b: str) -> float:
+    return difflib.SequenceMatcher(None, a, b).ratio()
+
+
 def match_games(espn: pd.DataFrame, an: pd.DataFrame) -> pd.DataFrame:
-    """Map ESPN game_id -> AN game id using start time (+-4h) and team-name similarity (either orientation)."""
+    """Map ESPN game_id -> AN game id using start time (+-4h) and team-name similarity (either orientation).
+    Same result as the original row-by-row version (same candidate order, strict '>' tie-break), but the +-4h window is
+    found with a binary search on the sorted start times and name ratios are cached: a full season used to take minutes."""
     if an.empty or espn.empty:
         return pd.DataFrame(columns=["game_id", "an_id", "an_swapped", "match_score"])
     ag = an.drop_duplicates("an_id")[["an_id", "an_start", "an_home", "an_away"]].copy()
     ag["t"] = pd.to_datetime(ag.an_start, utc=True)
     ag["nh"], ag["na"] = ag.an_home.map(_n), ag.an_away.map(_n)
     ag = ag.sort_values("t")
+    a_t = ag.t.dt.tz_convert("UTC").dt.tz_localize(None).to_numpy().astype("datetime64[ns]")
+    a_id, a_nh, a_na = ag.an_id.tolist(), ag.nh.tolist(), ag.na.tolist()
     out = []
     et = pd.to_datetime(espn.start_utc, utc=True)
-    for (gid, hn, an_, t) in zip(espn.game_id, espn.home_name.map(_n), espn.away_name.map(_n), et):
-        c = ag[(ag.t >= t - pd.Timedelta(hours=4)) & (ag.t <= t + pd.Timedelta(hours=4))]
+    e_t = et.dt.tz_convert("UTC").dt.tz_localize(None).to_numpy().astype("datetime64[ns]")
+    four = np.timedelta64(4, "h")
+    los = np.searchsorted(a_t, e_t - four, side="left")
+    his = np.searchsorted(a_t, e_t + four, side="right")
+    for gid, hn, an_, lo, hi in zip(espn.game_id, espn.home_name.map(_n), espn.away_name.map(_n), los, his):
         best, bs, sw = None, 0.0, False
-        for _, r in c.iterrows():
-            s1 = difflib.SequenceMatcher(None, hn, r.nh).ratio() + difflib.SequenceMatcher(None, an_, r.na).ratio()
-            s2 = difflib.SequenceMatcher(None, hn, r.na).ratio() + difflib.SequenceMatcher(None, an_, r.nh).ratio()
+        for k in range(lo, hi):
+            s1 = _ratio(hn, a_nh[k]) + _ratio(an_, a_na[k])
+            s2 = _ratio(hn, a_na[k]) + _ratio(an_, a_nh[k])
             if max(s1, s2) > bs:
-                best, bs, sw = r.an_id, max(s1, s2), s2 > s1
+                best, bs, sw = a_id[k], max(s1, s2), s2 > s1
         if best is not None and bs >= 1.5:
             out.append({"game_id": gid, "an_id": best, "an_swapped": sw, "match_score": round(bs, 3)})
     m = pd.DataFrame(out)
@@ -320,8 +416,71 @@ def _pick_best(df: pd.DataFrame, col_a: str, col_b: str):
     return ok if len(ok) else df
 
 
-def summarise(an: pd.DataFrame, matches: pd.DataFrame) -> pd.DataFrame:
-    """Per ESPN game: consensus line, median no-vig probs, best prices, book count, open line, spread range."""
+SUMMARISE_VERSION = 1   # bump when _summarise_game changes: it is part of the per-game cache key
+
+
+def _summarise_game(gid, g: pd.DataFrame) -> dict:
+    """One ESPN game's market summary from its Action Network book rows (see summarise)."""
+    real = g[g.book_id.isin(REAL_BOOKS)]
+    r = {"game_id": gid, "an_books": int(real.book_id.nunique())}
+    op = g[g.book_id == 30]
+    if len(op):
+        r["an_open_spread_home"] = op.spread_home.iloc[0]
+        r["an_open_total"] = op.total.iloc[0]
+    # spreads (collapse opposite-side listings of the same number before consensus/range)
+    line = mode_spread(list(real.spread_home))
+    if line is not None:
+        at = real[(real.spread_home == line)].dropna(subset=["spread_odds_home", "spread_odds_away"])
+        r["an_spread_home"], r["an_spread_range"] = line, spread_range(list(real.spread_home))
+        if len(at):
+            nv = [no_vig(h, a)[0] for h, a in zip(at.spread_odds_home, at.spread_odds_away)]
+            r["an_spread_p_home"] = float(statistics.median(nv))
+            ok = _pick_best(at, "spread_odds_home", "spread_odds_away")
+            ih, ia = ok.spread_odds_home.astype(float).idxmax(), ok.spread_odds_away.astype(float).idxmax()
+            r["best_spread_home_odds"], r["best_spread_home_book"] = at.loc[ih, "spread_odds_home"], at.loc[ih, "book"]
+            r["best_spread_away_odds"], r["best_spread_away_book"] = at.loc[ia, "spread_odds_away"], at.loc[ia, "book"]
+            r["an_spread_odds_home"] = _median_price(at.spread_odds_home)
+            r["an_spread_odds_away"] = _median_price(at.spread_odds_away)
+    # moneylines
+    ml = real.dropna(subset=["ml_home", "ml_away"])
+    ml = ml[(ml.ml_home.abs() >= 100) & (ml.ml_away.abs() >= 100)]
+    if len(ml):
+        nv = [no_vig(h, a)[0] for h, a in zip(ml.ml_home, ml.ml_away)]
+        r["an_ml_p_home"] = float(statistics.median(nv))
+        ok = _pick_best(ml, "ml_home", "ml_away")
+        ih, ia = ok.ml_home.astype(float).idxmax(), ok.ml_away.astype(float).idxmax()
+        r["best_ml_home_odds"], r["best_ml_home_book"] = ml.loc[ih, "ml_home"], ml.loc[ih, "book"]
+        r["best_ml_away_odds"], r["best_ml_away_book"] = ml.loc[ia, "ml_away"], ml.loc[ia, "book"]
+        r["an_ml_home"], r["an_ml_away"] = _median_price(ml.ml_home), _median_price(ml.ml_away)
+    # totals
+    tl = _mode_line(list(real.total))
+    if tl is not None:
+        at = real[real.total == tl].dropna(subset=["over_odds", "under_odds"])
+        r["an_total"], r["an_total_range"] = tl, float(real.total.max() - real.total.min())
+        if len(at):
+            nv = [no_vig(o, u)[0] for o, u in zip(at.over_odds, at.under_odds)]
+            r["an_over_p"] = float(statistics.median(nv))
+            ok = _pick_best(at, "over_odds", "under_odds")
+            io, iu = ok.over_odds.astype(float).idxmax(), ok.under_odds.astype(float).idxmax()
+            r["best_over_odds"], r["best_over_book"] = at.loc[io, "over_odds"], at.loc[io, "book"]
+            r["best_under_odds"], r["best_under_book"] = at.loc[iu, "under_odds"], at.loc[iu, "book"]
+            r["an_over_odds"], r["an_under_odds"] = _median_price(at.over_odds), _median_price(at.under_odds)
+    dk = g[g.book_id == 68]
+    if len(dk):
+        r["an_dk_spread_home"] = dk.spread_home.iloc[0]
+        r["an_dk_total"] = dk.total.iloc[0]
+    return r
+
+
+def _summary_cache_path():
+    from .config import CACHE
+    return CACHE / f"summarise_v{SUMMARISE_VERSION}.pkl"
+
+
+def summarise(an: pd.DataFrame, matches: pd.DataFrame, use_cache: bool = True) -> pd.DataFrame:
+    """Per ESPN game: consensus line, median no-vig probs, best prices, book count, open line, spread range.
+    Each game's summary depends only on that game's rows, so it is cached on disk under a hash of those rows (the same
+    rows always give the same summary): a full-season re-read only recomputes games whose lines changed."""
     if an.empty or matches.empty:
         return pd.DataFrame()
     an = an.merge(matches, on="an_id")
@@ -330,55 +489,37 @@ def summarise(an: pd.DataFrame, matches: pd.DataFrame) -> pd.DataFrame:
     for a_, b_ in (("spread_odds_home", "spread_odds_away"), ("ml_home", "ml_away")):
         an.loc[sw, [a_, b_]] = an.loc[sw, [b_, a_]].values
     an.loc[sw, "spread_home"] = -an.loc[sw, "spread_home"]
+    keys, cache, path, dirty = {}, {}, None, False
+    if use_cache:
+        try:
+            import pickle
+            hh = pd.util.hash_pandas_object(an.reset_index(drop=True), index=False)
+            keys = hh.groupby(an.game_id.to_numpy()).agg(lambda x: tuple(int(v) for v in x)).to_dict()
+            path = _summary_cache_path()
+            if path.exists():
+                cache = pickle.loads(path.read_bytes())
+        except Exception:
+            keys, cache = {}, {}
     rows = []
     for gid, g in an.groupby("game_id"):
-        real = g[g.book_id.isin(REAL_BOOKS)]
-        r = {"game_id": gid, "an_books": int(real.book_id.nunique())}
-        op = g[g.book_id == 30]
-        if len(op):
-            r["an_open_spread_home"] = op.spread_home.iloc[0]
-            r["an_open_total"] = op.total.iloc[0]
-        # spreads (collapse opposite-side listings of the same number before consensus/range)
-        line = mode_spread(list(real.spread_home))
-        if line is not None:
-            at = real[(real.spread_home == line)].dropna(subset=["spread_odds_home", "spread_odds_away"])
-            r["an_spread_home"], r["an_spread_range"] = line, spread_range(list(real.spread_home))
-            if len(at):
-                nv = [no_vig(h, a)[0] for h, a in zip(at.spread_odds_home, at.spread_odds_away)]
-                r["an_spread_p_home"] = float(statistics.median(nv))
-                ok = _pick_best(at, "spread_odds_home", "spread_odds_away")
-                ih, ia = ok.spread_odds_home.astype(float).idxmax(), ok.spread_odds_away.astype(float).idxmax()
-                r["best_spread_home_odds"], r["best_spread_home_book"] = at.loc[ih, "spread_odds_home"], at.loc[ih, "book"]
-                r["best_spread_away_odds"], r["best_spread_away_book"] = at.loc[ia, "spread_odds_away"], at.loc[ia, "book"]
-                r["an_spread_odds_home"] = _median_price(at.spread_odds_home)
-                r["an_spread_odds_away"] = _median_price(at.spread_odds_away)
-        # moneylines
-        ml = real.dropna(subset=["ml_home", "ml_away"])
-        ml = ml[(ml.ml_home.abs() >= 100) & (ml.ml_away.abs() >= 100)]
-        if len(ml):
-            nv = [no_vig(h, a)[0] for h, a in zip(ml.ml_home, ml.ml_away)]
-            r["an_ml_p_home"] = float(statistics.median(nv))
-            ok = _pick_best(ml, "ml_home", "ml_away")
-            ih, ia = ok.ml_home.astype(float).idxmax(), ok.ml_away.astype(float).idxmax()
-            r["best_ml_home_odds"], r["best_ml_home_book"] = ml.loc[ih, "ml_home"], ml.loc[ih, "book"]
-            r["best_ml_away_odds"], r["best_ml_away_book"] = ml.loc[ia, "ml_away"], ml.loc[ia, "book"]
-            r["an_ml_home"], r["an_ml_away"] = _median_price(ml.ml_home), _median_price(ml.ml_away)
-        # totals
-        tl = _mode_line(list(real.total))
-        if tl is not None:
-            at = real[real.total == tl].dropna(subset=["over_odds", "under_odds"])
-            r["an_total"], r["an_total_range"] = tl, float(real.total.max() - real.total.min())
-            if len(at):
-                nv = [no_vig(o, u)[0] for o, u in zip(at.over_odds, at.under_odds)]
-                r["an_over_p"] = float(statistics.median(nv))
-                ok = _pick_best(at, "over_odds", "under_odds")
-                io, iu = ok.over_odds.astype(float).idxmax(), ok.under_odds.astype(float).idxmax()
-                r["best_over_odds"], r["best_over_book"] = at.loc[io, "over_odds"], at.loc[io, "book"]
-                r["best_under_odds"], r["best_under_book"] = at.loc[iu, "under_odds"], at.loc[iu, "book"]
-                r["an_over_odds"], r["an_under_odds"] = _median_price(at.over_odds), _median_price(at.under_odds)
-        dk = g[g.book_id == 68]
-        if len(dk):
-            r["an_dk_spread_home"] = dk.spread_home.iloc[0]
-            r["an_dk_total"] = dk.total.iloc[0]
+        k = (gid, keys[gid]) if gid in keys else None
+        if k is not None and k in cache:
+            rows.append(dict(cache[k]))
+            continue
+        r = _summarise_game(gid, g)
+        if k is not None:
+            cache[k] = dict(r)
+            dirty = True
         rows.append(r)
+    if dirty and path is not None:
+        try:
+            import os
+            import pickle
+            if len(cache) > 80000:       # keep the file bounded: drop the oldest entries
+                cache = dict(list(cache.items())[-60000:])
+            tmp = path.with_suffix(f".{os.getpid()}.tmp")
+            tmp.write_bytes(pickle.dumps(cache, protocol=4))
+            os.replace(tmp, path)
+        except Exception:
+            pass
     return pd.DataFrame(rows)

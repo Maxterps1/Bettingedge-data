@@ -18,6 +18,27 @@ FAILURES: list[dict] = []
 SUCCESSES: dict[str, int] = {}
 
 
+# Circuit breaker: after BREAKER_MAX consecutive network exceptions (timeouts, refused or reset connections) to one host
+# in this process, further requests to that host skip the network and serve the stale cache (or None), exactly what a
+# failed request already did, instead of waiting out timeout x retries for every remaining URL. HTTP errors do not count.
+BREAKER_MAX = 3
+_HOST_FAILS: dict[str, int] = {}
+_HOST_NOTED: set[str] = set()
+
+
+def _host(url: str) -> str:
+    return url.split("//", 1)[-1].split("/", 1)[0].lower()
+
+
+def host_down(url: str) -> bool:
+    return _HOST_FAILS.get(_host(url), 0) >= BREAKER_MAX
+
+
+def note_host(url: str, exc: bool) -> None:
+    h = _host(url)
+    _HOST_FAILS[h] = _HOST_FAILS.get(h, 0) + 1 if exc else 0
+
+
 def _cache_path(url: str, namespace: str) -> Path:
     h = hashlib.sha1(url.encode()).hexdigest()[:16]
     p = CACHE / namespace / f"{h}.json.gz"
@@ -37,8 +58,12 @@ def get_json(url: str, namespace: str = "raw", max_age_s: float | None = None,
             pass
     err = None
     for attempt in range(retries + 1):
+        if host_down(url):
+            err = f"skipped: {_host(url)} did not answer earlier in this run"
+            break
         try:
             r = requests.get(url, headers=UA, timeout=timeout)
+            note_host(url, False)
             if r.status_code == 200:
                 ctype = r.headers.get("content-type", "")
                 text = r.text.lstrip()
@@ -55,8 +80,11 @@ def get_json(url: str, namespace: str = "raw", max_age_s: float | None = None,
                 break
         except Exception as e:  # network errors
             err = repr(e)
+            note_host(url, True)
         time.sleep(1.0 * (attempt + 1))
-    FAILURES.append({"source": source or namespace, "url": url, "error": err})
+    if not err.startswith("skipped:") or _host(url) not in _HOST_NOTED:
+        _HOST_NOTED.add(_host(url))
+        FAILURES.append({"source": source or namespace, "url": url, "error": err})
     log.warning("fetch failed %s: %s", url, err)
     if p.exists():  # stale cache better than nothing
         with gzip.open(p, "rt") as f:
@@ -73,8 +101,12 @@ def get_text(url: str, namespace: str = "raw", max_age_s: float | None = None, s
             return f.read()
     err = None
     for attempt in range(retries + 1):
+        if host_down(url):
+            err = f"skipped: {_host(url)} did not answer earlier in this run"
+            break
         try:
             r = requests.get(url, headers=UA, timeout=timeout)
+            note_host(url, False)
             if r.status_code == 200 and not r.text.lstrip().lower().startswith("<!doctype"):
                 with gzip.open(p, "wt") as f:
                     f.write(r.text)
@@ -87,8 +119,11 @@ def get_text(url: str, namespace: str = "raw", max_age_s: float | None = None, s
                 break
         except Exception as e:
             err = repr(e)
+            note_host(url, True)
         time.sleep(1.0 * (attempt + 1))
-    FAILURES.append({"source": source or namespace, "url": url, "error": err})
+    if not err.startswith("skipped:") or _host(url) not in _HOST_NOTED:
+        _HOST_NOTED.add(_host(url))
+        FAILURES.append({"source": source or namespace, "url": url, "error": err})
     if p.exists():
         with gzip.open(p, "rt") as f:
             return f.read()
