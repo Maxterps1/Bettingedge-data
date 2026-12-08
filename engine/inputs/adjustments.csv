@@ -1,0 +1,6 @@
+# Manual injury / news adjustments. One row per team per date. points_adj > 0 helps that team.
+# NBA/NCAAB in points, NHL in goals. Rough guides: NBA star out -3 to -6, starter out -1 to -2;
+# NCAAB best player out -2 to -4; NHL top-line forward/defender out -0.05 to -0.15 goals.
+# Example (commented out):
+# 2026-12-03,nba,Cleveland Cavaliers,-2.5,Harden out (illness)
+date,sport,team,points_adj,note

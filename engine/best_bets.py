@@ -1,0 +1,459 @@
+#!/usr/bin/env python3
+"""Best bets right now, from the live Betting Edge feeds plus the local locksAI model outputs.
+
+  python best_bets.py                          # every not-yet-started game in the feeds, top 10
+  python best_bets.py --sport nhl --top 5      # one sport
+  python best_bets.py --date 2026-12-08        # games whose tip is on that Pacific date (or 'today' / 'tomorrow')
+  python best_bets.py --offline                # read /workspace/bettingedge-data-repo instead of the raw URLs
+
+How it works (all numbers are estimates, not guarantees):
+  1. Pull games.json, odds_check.json, model.json, picks.json, moves.json, injuries.json (raw GitHub URLs, local
+     repo copy as the fallback) and the newest local model run (reports/<date>/all_markets_<date>.csv).
+  2. Drop games that have started, games the live feed does not list, and games where the books are split.
+  3. For every side and total: model probability vs the no-vig market probability, blended with the fitted weight
+     (edges.py), EV at the best available price, then the same flag rules as edges.py (EV >= 2.5%, points gap, etc.).
+     Rows come from the local model run when it has the game; otherwise from the feed's own projection ("feed screen":
+     fair probability assumed 50% at the consensus line, opposite-side price assumed -110 when only one side is quoted).
+  4. Drop stale lines (the line is no longer quoted by any book) and stale feeds.
+  5. Rank by EV, then confidence. Print a plain table with the book, line, price, model vs market and the risks.
+Closing lines have beaten locksAI in every sport in the backtests. "Nothing worth betting" is a normal result.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import datetime as dt
+import json
+import statistics
+import sys
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from betting_model.config import REPORTS, SPORTS  # noqa: E402
+from betting_model.edges import flag, market_rows  # noqa: E402
+from betting_model.market_join import _row_market, _spread_for_home, _teams  # noqa: E402
+from betting_model.model import load_params  # noqa: E402
+from betting_model.odds import no_vig, parse_american  # noqa: E402
+
+PT = ZoneInfo("America/Los_Angeles")
+RAW = "https://raw.githubusercontent.com/Maxterps1/Bettingedge-data/main/"
+LOCAL_REPO = Path(__import__("os").environ.get("BE_DATA_REPO", "/workspace/bettingedge-data-repo"))
+FEEDS = ["games", "odds_check", "model", "picks", "moves", "injuries"]
+CONF_RANK = {"medium": 3, "lean": 2, "low": 1}
+MAX_FEED_AGE_H = {"games": 6.0, "odds_check": 6.0, "model": 6.0, "moves": 3.0, "injuries": 12.0}
+MIN_EV_DEFAULT = 0.025
+
+
+# ----------------------------------------------------------------------------------------------- loading
+def load_feeds(offline: bool = False, repo: Path = LOCAL_REPO, timeout: int = 20) -> tuple[dict, dict]:
+    """Returns (docs, where) where where[name] says 'raw' or 'local' or 'missing'."""
+    docs, where = {}, {}
+    for name in FEEDS:
+        doc = None
+        if not offline:
+            try:
+                import requests
+                r = requests.get(f"{RAW}{name}.json", timeout=timeout, headers={"Cache-Control": "no-cache"})
+                if r.status_code == 200:
+                    doc, where[name] = r.json(), "raw"
+            except Exception:
+                doc = None
+        if doc is None:
+            p = repo / f"{name}.json"
+            if p.exists():
+                doc, where[name] = json.loads(p.read_text()), "local"
+        if doc is None:
+            where[name] = "missing"
+            doc = {}
+        docs[name] = doc
+    return docs, where
+
+
+def parse_ts(s) -> dt.datetime | None:
+    try:
+        t = dt.datetime.fromisoformat(str(s).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        return None
+    return t if t.tzinfo else t.replace(tzinfo=PT)
+
+
+def norm(game: str) -> str:
+    s = str(game).replace(" @ ", " at ").strip().lower()
+    return " ".join(s.split())
+
+
+def load_model_run(now: dt.datetime, reports: Path = REPORTS) -> pd.DataFrame:
+    """Rows of all_markets_<date>.csv for the Pacific dates yesterday..tomorrow (newest model output on disk)."""
+    frames = []
+    for off in (-1, 0, 1):
+        d = (now.astimezone(PT) + dt.timedelta(days=off)).strftime("%Y-%m-%d")
+        f = reports / d / f"all_markets_{d}.csv"
+        if f.exists():
+            df = pd.read_csv(f)
+            df["run_file"] = str(f)
+            frames.append(df)
+    return pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+
+
+# ------------------------------------------------------------------------------- feed-based projection rows
+def parse_model_margin(text: str, home: str, away: str) -> float | None:
+    """games.json 'locksai_margin' is spread notation for a named team ('Indiana Pacers +2.9' = Indiana is a 2.9-point
+    underdog). Returns the projected HOME margin (positive = home wins)."""
+    t = str(text or "").strip()
+    try:
+        team, num = t.rsplit(" ", 1)
+        val = float(num)
+    except ValueError:
+        return None
+    if team == home:
+        return -val
+    if team == away:
+        return val
+    return None
+
+
+def feed_rows(sport: str, game: dict, odds: dict, prm: dict) -> tuple[list[dict], str]:
+    """Priced sides for one game from games.json (projection) + odds_check.json (per-book quotes)."""
+    t = _teams(game["game"])
+    if not t:
+        return [], "bad game name"
+    away, home = t
+    mm = parse_model_margin(game.get("locksai_margin"), home, away)
+    try:
+        mt = float(game.get("locksai_total"))
+    except (TypeError, ValueError):
+        mt = None
+    if mm is None or mt is None:
+        return [], "no locksAI projection in games.json"
+    sh, tot, _ = _row_market(odds, home, away)
+    if sh is None and tot is None:
+        return [], "no consensus line in odds_check"
+    best = {}   # key -> (price, book)
+
+    def keep(key, price, book):
+        p = parse_american(price)
+        if p is not None and (key not in best or p > best[key][0]):
+            best[key] = (p, book)
+
+    ml_probs = []
+    for l in odds.get("lines", []):
+        v = _spread_for_home(l.get("spread", ""), home, away)
+        if sh is not None and v is not None and abs(v - sh) < 1e-9:
+            team = str(l.get("spread", "")).rsplit(" ", 1)[0].strip()
+            keep("sp_home" if team == home else "sp_away", l.get("spread_odds"), l.get("book"))
+        try:
+            if tot is not None and abs(float(l.get("total")) - tot) < 1e-9:
+                keep("over", l.get("over_odds"), l.get("book"))
+        except (TypeError, ValueError):
+            pass
+        h, a = parse_american(l.get("moneyline_home")), parse_american(l.get("moneyline_away"))
+        keep("ml_home", l.get("moneyline_home"), l.get("book"))
+        keep("ml_away", l.get("moneyline_away"), l.get("book"))
+        if h is not None and a is not None:
+            ml_probs.append(no_vig(h, a)[0])
+    assumed = []
+
+    def price(key, label):
+        if key in best:
+            return best[key][0], best[key][1]
+        assumed.append(label)
+        return -110.0, "assumed -110"
+
+    row = {"game_id": game["game"], "date": str(game.get("tip_time", ""))[:10], "start_utc": game.get("tip_time"),
+           "away_name": away, "home_name": home, "market_source": "odds_check consensus",
+           "proj_margin": mm, "proj_total": mt, "spread_home": sh if sh is not None else float("nan"),
+           "total": tot if tot is not None else float("nan"),
+           "p_spread_home_mkt": 0.5 if sh is not None else float("nan"),
+           "p_over_mkt": 0.5 if tot is not None else float("nan"),
+           "p_ml_home_mkt": statistics.median(ml_probs) if ml_probs else float("nan")}
+    if sh is not None:
+        row["best_spread_home_odds"], row["best_spread_home_book"] = price("sp_home", "spread side")
+        row["best_spread_away_odds"], row["best_spread_away_book"] = price("sp_away", "spread side")
+        row["spread_odds_home"], row["spread_odds_away"] = row["best_spread_home_odds"], row["best_spread_away_odds"]
+    if tot is not None:
+        row["best_over_odds"], row["best_over_book"] = price("over", "total over")
+        row["best_under_odds"], row["best_under_book"] = -110.0, "assumed -110"
+        row["over_odds"], row["under_odds"] = row["best_over_odds"], -110.0
+        if "over" in best:
+            assumed.append("total under")
+    if ml_probs:
+        row["best_ml_home_odds"], row["best_ml_home_book"] = price("ml_home", "moneyline")
+        row["best_ml_away_odds"], row["best_ml_away_book"] = price("ml_away", "moneyline")
+        row["ml_home"], row["ml_away"] = row["best_ml_home_odds"], row["best_ml_away_odds"]
+    if sport == "nhl":
+        row["lam_home"], row["lam_away"] = (mt + mm) / 2, (mt - mm) / 2
+    g = pd.Series(row)
+    rows = market_rows(sport, g, prm)
+    for r in rows:
+        note = "feed screen: fair probability assumed 50% at the consensus line (moneyline uses the books' no-vig price)"
+        if str(r.get("book", "")).startswith("assumed"):
+            note += "; price assumed -110 because the books' price for this side is not in odds_check"
+        r["warnings"] = note
+        r["row_source"] = "feed screen"
+    return rows, ""
+
+
+# ------------------------------------------------------------------------------------------ line checks
+def current_quote(odds: dict, r: dict) -> tuple[bool, float | None, str | None]:
+    """(line still quoted?, best current price for this side if the feed shows one, book)."""
+    t = _teams(r["matchup"].replace(" @ ", " at "))
+    if not t or not odds:
+        return False, None, None
+    away, home = t
+    best, book, quoted = None, None, False
+    for l in odds.get("lines", []):
+        if r["market"] in ("spread", "puck line"):
+            txt = str(l.get("spread", ""))
+            v = _spread_for_home(txt, home, away)
+            if v is None:
+                continue
+            team = txt.rsplit(" ", 1)[0].strip()
+            side_line = v if r["side"] == home else -v
+            if abs(side_line - float(r["line_value"])) > 1e-9:
+                continue
+            quoted = True
+            if team == r["side"]:
+                p = parse_american(l.get("spread_odds"))
+                if p is not None and (best is None or p > best):
+                    best, book = p, l.get("book")
+        elif r["market"] == "total":
+            try:
+                if abs(float(l.get("total")) - float(r["line_value"])) > 1e-9:
+                    continue
+            except (TypeError, ValueError):
+                continue
+            quoted = True
+            if r["side"] == "Over":
+                p = parse_american(l.get("over_odds"))
+                if p is not None and (best is None or p > best):
+                    best, book = p, l.get("book")
+        else:  # moneyline
+            p = parse_american(l.get("moneyline_home" if r["side"] == home else "moneyline_away"))
+            if p is not None:
+                quoted = True
+                if best is None or p > best:
+                    best, book = p, l.get("book")
+    return quoted, best, book
+
+
+# -------------------------------------------------------------------------------------------------- core
+def build_candidates(docs: dict, model_run: pd.DataFrame, now: dt.datetime, sport: str | None = None,
+                     date: str | None = None, min_ev: float = MIN_EV_DEFAULT) -> tuple[list[dict], list[dict], list[str]]:
+    """Returns (ranked candidates, exclusions, header warnings). Pure function of its inputs."""
+    from betting_model.odds import expected_value
+    warns: list[str] = []
+    games = (docs.get("games") or {}).get("games", [])
+    odds_by = {norm(g["game"]): g for g in (docs.get("odds_check") or {}).get("games", [])}
+    inj_by = {norm(g["game"]): g for g in (docs.get("injuries") or {}).get("games", [])}
+    mv_by: dict[str, list] = {}
+    for m in (docs.get("moves") or {}).get("moves", []):
+        mv_by.setdefault(norm(m["game"]), []).append(m)
+    flagged_feed = {norm(f["game"]) for f in (docs.get("model") or {}).get("flags", []) if "flagged play" in f.get("note", "")
+                    and "not a flagged" not in f.get("note", "")}
+    for name, lim in MAX_FEED_AGE_H.items():
+        ts = parse_ts((docs.get(name) or {}).get("updated_at"))
+        if ts is None:
+            warns.append(f"{name}.json: no updated_at, treat as stale")
+        elif (now - ts).total_seconds() / 3600 > lim:
+            warns.append(f"{name}.json is {(now - ts).total_seconds() / 3600:.1f} h old (limit {lim:g} h); lines may have moved")
+    picks_ts = parse_ts((docs.get("picks") or {}).get("updated_at"))
+    if picks_ts is not None and picks_ts.astimezone(PT).date() != now.astimezone(PT).date():
+        warns.append(f"picks.json is from {(docs['picks'].get('date') or picks_ts.astimezone(PT).date())}, not today: ignore it")
+
+    exclusions: list[dict] = []
+    cands: list[dict] = []
+    in_run = set()
+    run_games: dict[str, pd.DataFrame] = {}
+    if not model_run.empty:
+        model_run = model_run.copy()
+        model_run["_k"] = model_run["matchup"].map(norm)
+        run_games = {k: v for k, v in model_run.groupby("_k")}
+    model_ts = parse_ts((docs.get("model") or {}).get("updated_at"))
+    run_ok = model_ts is not None and (now - model_ts).total_seconds() / 3600 <= MAX_FEED_AGE_H["model"]
+
+    for g in games:
+        sp = str(g.get("sport", "")).lower()
+        if sport and sp != sport.lower():
+            continue
+        if sp not in SPORTS:
+            continue
+        tip = parse_ts(g.get("tip_time"))
+        label = g["game"]
+        if tip is None:
+            exclusions.append({"game": label, "why": "no tip time"})
+            continue
+        if tip <= now:
+            continue   # started: not listed, to keep the exclusion list short
+        if date and tip.astimezone(PT).strftime("%Y-%m-%d") != date:
+            continue
+        k = norm(label)
+        odds = odds_by.get(k)
+        if odds is None or str(odds.get("books_quoted", "0")) in ("0", ""):
+            exclusions.append({"game": label, "why": "no live book lines in odds_check (or the game name differs between feeds)"})
+            continue
+        if odds.get("status") == "books split":
+            exclusions.append({"game": label, "why": "books are split on the line (odds_check status)"})
+            continue
+        prm = load_params(sp)
+        rows = []
+        if run_ok and k in run_games:
+            df = run_games[k]
+            rows = [dict(r, row_source="model run") for r in df.to_dict("records")]
+            in_run.add(k)
+        else:
+            rows, why = feed_rows(sp, g, odds, prm)
+            if not rows:
+                exclusions.append({"game": label, "why": why})
+                continue
+        df = pd.DataFrame(rows)
+        if "warnings" not in df:
+            df["warnings"] = ""
+        df["warnings"] = df["warnings"].fillna("")
+        if rows and rows[0].get("row_source") == "model run":
+            df = df.drop(columns=[c for c in ("flagged", "confidence") if c in df.columns])
+        df = flag(df, sp)
+        for r in df.to_dict("records"):
+            if not r.get("flagged") or r["ev_best"] < min_ev:
+                continue
+            r["matchup"] = str(r["matchup"]).replace(" @ ", " at ")
+            if r["row_source"] == "model run" and r["market"] in ("spread", "total") and \
+                    f"books split on {r['market']}" in str(r.get("warnings", "")):
+                exclusions.append({"game": label, "why": f"{r['market']}: books split (model run warning)"})
+                continue
+            quoted, cur_price, cur_book = current_quote(odds, r)
+            if not quoted:
+                exclusions.append({"game": label, "why": f"{r['side']} {r['line']}: line no longer quoted by any book (stale)"})
+                continue
+            if cur_price is not None and cur_price > r["price"]:
+                r["price"], r["book"] = cur_price, cur_book
+                p_push = float(r.get("p_push") or 0.0)
+                r["ev_best"] = round(expected_value(r["p_blended"], cur_price, p_push), 4)
+                if r["ev_best"] < min_ev:
+                    continue
+            if r["ev_best"] > SPORTS[sp].extra.get("max_ev", 0.15):
+                exclusions.append({"game": label, "why": "claimed EV above 15%, treated as bad data"})
+                continue
+            risks = []
+            if r.get("warnings"):
+                risks.append(str(r["warnings"]))
+            inj = inj_by.get(k)
+            if not inj:
+                risks.append("no injury data in injuries.json for this game: check the injury report")
+            if inj:
+                bad = [f"{n['player']} ({n['team']}, {n['status']})" for n in inj.get("notes", [])
+                       if str(n.get("status", "")).upper() in ("OUT", "GTD", "DOUBTFUL", "QUESTIONABLE", "DAY-TO-DAY")][:3]
+                if bad:
+                    risks.append("injuries: " + "; ".join(bad))
+            if sp == "nhl":
+                risks.append("goalie: check the confirmed starter before betting")
+            if k in mv_by:
+                risks.append("line moved: " + "; ".join(f"{m['market']} {m['from']} to {m['to']}" for m in mv_by[k][:2]))
+            r["risks"] = " | ".join(risks) or "none listed"
+            r["in_model_json"] = k in flagged_feed
+            r["tip"] = tip
+            r["sport_up"] = sp.upper()
+            cands.append(r)
+    cands.sort(key=lambda r: (-r["ev_best"], -CONF_RANK.get(str(r.get("confidence")), 0)))
+    return cands, exclusions, warns
+
+
+# ------------------------------------------------------------------------------------------------ output
+def fmt_price(p) -> str:
+    p = float(p)
+    return f"{p:+.0f}"
+
+
+def render(cands: list[dict], exclusions: list[dict], warns: list[str], top: int, now: dt.datetime,
+           where: dict | None = None, docs: dict | None = None) -> str:
+    out = [f"locksAI best bets as of {now.astimezone(PT).strftime('%b %d, %Y %I:%M %p PT')} (estimates, not guarantees)"]
+    if where:
+        out.append("feeds: " + ", ".join(f"{k}={v}" for k, v in where.items()))
+    if docs:
+        ages = []
+        for n in ("games", "odds_check", "model", "moves", "injuries"):
+            ts = parse_ts((docs.get(n) or {}).get("updated_at"))
+            if ts:
+                ages.append(f"{n} {ts.astimezone(PT).strftime('%b %d %I:%M %p')} PT")
+        out.append("updated_at: " + "; ".join(ages))
+    for w in warns:
+        out.append(f"WARNING: {w}")
+    out.append("")
+    if not cands:
+        out.append("Nothing worth betting right now: no unstarted game passes the flag rules with a quoted line.")
+        out.append("That is a normal result; in backtests the closing market beat locksAI in every sport.")
+    else:
+        hdr = ["#", "Sport", "Tip PT", "Game", "Bet", "Price", "Book", "Model", "Market", "Blend", "EV", "Conf", "Source"]
+        rows = [hdr]
+        for i, r in enumerate(cands[:top], 1):
+            bet = f"{r['side']} {r['line']}" if r["market"] != "moneyline" else f"{r['side']} ML"
+            rows.append([str(i), r["sport_up"], r["tip"].astimezone(PT).strftime("%a %I:%M %p"), r["matchup"], bet,
+                         fmt_price(r["price"]), str(r["book"]), f"{100 * r['p_model_raw']:.1f}%",
+                         f"{100 * r['p_market_fair']:.1f}%", f"{100 * r['p_blended']:.1f}%", f"{100 * r['ev_best']:+.1f}%",
+                         str(r.get("confidence", "")), r["row_source"]])
+        w = [max(len(row[c]) for row in rows) for c in range(len(hdr))]
+        for j, row in enumerate(rows):
+            out.append("  ".join(cell.ljust(w[c]) for c, cell in enumerate(row)).rstrip())
+            if j == 0:
+                out.append("  ".join("-" * w[c] for c in range(len(hdr))))
+        out.append("")
+        out.append("Model = raw locksAI probability; Market = no-vig market probability; Blend = model shrunk toward market "
+                   "(the number EV uses).")
+        out.append("")
+        for i, r in enumerate(cands[:top], 1):
+            out.append(f"{i}. Risks: {r['risks']}" + ("  [also flagged in model.json]" if r["in_model_json"] else ""))
+        if len(cands) > top:
+            out.append(f"({len(cands) - top} more passed the rules; use --top to see them)")
+    if exclusions:
+        out.append("")
+        out.append(f"Excluded ({len(exclusions)}):")
+        seen = set()
+        for e in exclusions:
+            key = (e["game"], e["why"])
+            if key in seen:
+                continue
+            seen.add(key)
+            out.append(f"  - {e['game']}: {e['why']}")
+            if len(seen) >= 12:
+                out.append("  - ... more not shown")
+                break
+    out.append("")
+    out.append("Confidence is the edge-finder label (lean/medium/low), not a win chance. Check lines, injuries and goalies "
+               "again before acting; nothing here places a bet.")
+    return "\n".join(out)
+
+
+def resolve_date(s: str | None, now: dt.datetime) -> str | None:
+    if not s or s == "all":
+        return None
+    today = now.astimezone(PT).date()
+    if s == "today":
+        return today.isoformat()
+    if s == "tomorrow":
+        return (today + dt.timedelta(days=1)).isoformat()
+    return dt.date.fromisoformat(s).isoformat()
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--sport", help="nba, nhl, ncaab, nfl or ncaaf")
+    ap.add_argument("--date", help="Pacific date YYYY-MM-DD, today, tomorrow or all (default all)")
+    ap.add_argument("--top", type=int, default=10)
+    ap.add_argument("--min-ev", type=float, default=MIN_EV_DEFAULT)
+    ap.add_argument("--offline", action="store_true", help="read the local data repo, not the raw URLs")
+    args = ap.parse_args(argv)
+    now = dt.datetime.now(dt.timezone.utc)
+    docs, where = load_feeds(args.offline)
+    run = load_model_run(now)
+    cands, excl, warns = build_candidates(docs, run, now, args.sport, resolve_date(args.date, now), args.min_ev)
+    if any(v == "missing" for v in where.values()):
+        warns.append("missing feeds: " + ", ".join(k for k, v in where.items() if v == "missing"))
+    print(render(cands, excl, warns, args.top, now, where, docs))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,4 @@
+# Manual NHL goalie overrides (take precedence over the automatic Daily Faceoff adjustment for that team).
+# status = starter | backup. ga_adj = extra goals against for a backup (blank -> config default 0.20).
+# Example: 2026-12-03,DAL,backup,0.25
+date,team,status,ga_adj

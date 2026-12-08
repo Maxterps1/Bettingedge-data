@@ -1,0 +1,37 @@
+{
+  "params": {
+    "k": 60,
+    "init": 1500,
+    "new_boost": 1.0,
+    "finish_mult": 1.3,
+    "decay": 0.3,
+    "model_weight": 0.1,
+    "min_ev": 0.03,
+    "min_prob_gap": 0.04,
+    "price_range": [
+      -300,
+      250
+    ],
+    "max_ev": 0.15,
+    "finish_beta": 1.25,
+    "hazard": {
+      "3": [
+        0.5309,
+        0.3219,
+        0.1472
+      ],
+      "5": [
+        0.3165,
+        0.3418,
+        0.1772,
+        0.1139,
+        0.0506
+      ]
+    },
+    "model_weight_fit": 0.0,
+    "rounds_adopted": false
+  },
+  "tuned_on": "fights 2023-01-01 to 2026-01-01 (results only, ratings warmed up from 2008)",
+  "asof": "2026-12-03",
+  "verdict": "Market beats locksAI on 2026 fights: log loss 0.6737 vs 0.5898, Brier 0.2402 vs 0.2019. No proven edge."
+}

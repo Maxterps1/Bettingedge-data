@@ -1,0 +1,432 @@
+"""Merge and cross-check every odds and public-split source for the day's games -> odds_check.json (plain text).
+
+Line sources per game:
+  * Action Network per-book copies: Consensus, DraftKings, FanDuel, BetMGM, Caesars, bet365, BetRivers, Unibet
+  * FanDuel Sportsbook direct (fanduel.py): FanDuel's own feed; also catches a stale Action Network copy of FanDuel
+  * ESPN scoreboard odds (DraftKings, ESPN's provider)
+Public splits: Action Network (tickets % and money %) and ScoresAndOdds (bets % and money %, cross-check).
+
+Rules (also in README "Data sources"):
+  * consensus line = most common line across real books (same as the model); range = max - min across books
+  * "books split" when the spread range >= SPLIT_SPREAD[sport] or total range >= SPLIT_TOTAL[sport]
+  * "source conflict" when the same book differs between two sources (FanDuel direct vs Action Network's FanDuel,
+    ESPN DraftKings vs Action Network's DraftKings) by >= CONFLICT[sport] on spread or total, or when the two split
+    sources disagree on the majority-ticket side by >= SPLIT_CONFLICT_PCT points
+"""
+from __future__ import annotations
+
+import datetime as dt
+import re
+import statistics
+from zoneinfo import ZoneInfo
+
+import requests
+
+from . import actionnetwork as an
+from . import fanduel
+from .fetch import FAILURES, SUCCESSES, get_json
+
+PT = ZoneInfo("America/Los_Angeles")
+SPLIT_SPREAD = {"nba": 1.5, "ncaab": 1.5, "nhl": 1.0, "nfl": 1.5, "ncaaf": 2.0}
+SPLIT_TOTAL = {"nba": 2.0, "ncaab": 2.0, "nhl": 1.0, "nfl": 1.5, "ncaaf": 2.0}
+CONFLICT = {"nba": 1.0, "ncaab": 1.0, "nhl": 0.5, "nfl": 1.0, "ncaaf": 1.5}
+SPLIT_CONFLICT_PCT = 15
+ESPN_PATH = {"nba": "basketball/nba", "nhl": "hockey/nhl", "ncaab": "basketball/mens-college-basketball",
+             "nfl": "football/nfl", "ncaaf": "football/college-football"}
+SAO = {"nba": "nba", "nhl": "nhl", "ncaab": "ncaab", "nfl": "nfl", "ncaaf": "ncaaf"}
+ESPN_EXTRA = {"ncaab": "&groups=50&limit=500", "ncaaf": "&groups=80&limit=300"}   # D-I basketball, FBS football
+
+
+def _n(s: str) -> str:
+    s = re.sub(r"[^a-z0-9 ]", "", str(s).lower().replace("&", "and").replace("st.", "state"))
+    return re.sub(r"\s+", " ", s).strip()
+
+
+_NOT_MASCOT = {"state", "st", "tech", "am", "and", "southern", "northern", "eastern", "western", "central",
+               "christian", "international", "university", "college"}
+
+
+# abbreviations that differ between ESPN and Action Network
+ABBR_ALIAS = {"rgv": "utrgv", "utrgv": "utrgv", "conn": "uconn", "uconn": "uconn", "utah": "uta", "uta": "uta",
+              "wsh": "was", "was": "was", "gs": "gsw", "gsw": "gsw", "ny": "nyk", "nyk": "nyk", "no": "nop",
+              "nop": "nop", "sa": "sas", "sas": "sas", "sjs": "sj", "sj": "sj"}
+
+
+def _abbr(a: str) -> str:
+    a = (a or "").lower().replace(".", "")
+    return ABBR_ALIAS.get(a, a)
+
+
+def _same_team(a: str, b: str, abbr_a: str = "", abbr_b: str = "") -> bool:
+    """Same team when equal, abbreviations match, or one is the other plus a nickname
+    ("Milwaukee" vs "Milwaukee Panthers"), but not "Kansas" vs "Kansas State Wildcats"."""
+    if _abbr(abbr_a) and _abbr(abbr_a) == _abbr(abbr_b):
+        return True
+    a, b = _n(a), _n(b)
+    if not a or not b:
+        return False
+    if a == b:
+        return True
+    short, long_ = sorted((a, b), key=len)
+    if long_.startswith(short + " "):
+        rest = long_[len(short) + 1:].split()
+        if len(rest) <= 2 and rest[0] not in _NOT_MASCOT:
+            return True
+    # "Grambling Tigers" vs "Grambling State Tigers"; "Loyola Chicago Ramblers" vs "Loyola (IL) Ramblers"
+    ta, tb = a.split(), b.split()
+    ignorable = _NOT_MASCOT | {"rainbow", "fighting", "college", "univ", "chicago",
+                               "il", "ny", "ca", "pa", "md", "mn", "nc", "oh", "tx", "fl"}
+    if ta and tb and ta[0] == tb[0] and ta[-1] == tb[-1] and ta[0] not in _NOT_MASCOT:
+        if (set(ta[1:-1]) | set(tb[1:-1])) <= ignorable:
+            return True
+    # abbreviations like AUG vs AUGC, RGV vs UTRGV (one contains the other, both length >= 3)
+    aa, ab = _abbr(abbr_a), _abbr(abbr_b)
+    if aa and ab and len(aa) >= 3 and len(ab) >= 3 and (aa in ab or ab in aa):
+        return True
+    return False
+
+
+def _fmt(v, signed=False):
+    if v is None or (isinstance(v, float) and v != v):
+        return ""
+    v = float(v)
+    s = f"{v:+g}" if signed else f"{v:g}"
+    return s
+
+
+def _odds(v):
+    return "" if v is None or (isinstance(v, float) and v != v) else f"{int(v):+d}"
+
+
+def _pt_iso(utc: str) -> str:
+    try:
+        t = dt.datetime.fromisoformat(utc.replace("Z", "+00:00")).astimezone(PT)
+        return t.strftime("%Y-%m-%dT%H:%M") + t.strftime("%z")[:3] + ":" + t.strftime("%z")[3:]
+    except Exception:
+        return ""
+
+
+def _espn_spread(o: dict):
+    ps = o.get("pointSpread") or {}
+    line = None
+    for when in ("current", "close", "open"):
+        line = ((ps.get("home") or {}).get(when) or {}).get("line")
+        if line is not None:
+            break
+    try:
+        return float(str(line).replace("PK", "0")) if line is not None else None
+    except ValueError:
+        return None
+
+
+def espn_slate(sport: str, d: dt.date) -> list[dict]:
+    """Every game on ESPN's scoreboard for calendar date d (NCAAB: Division I group 50, including exhibitions
+    against non-D1 opponents). Games without odds are still returned."""
+    j = get_json(f"https://site.api.espn.com/apis/site/v2/sports/{ESPN_PATH[sport]}/scoreboard?dates={d:%Y%m%d}"
+                 + ESPN_EXTRA.get(sport, ""), f"espn_{sport}_sb_x", max_age_s=600,
+                 source=f"ESPN {sport} scoreboard")
+    out = []
+    for e in (j or {}).get("events", []):
+        c = e["competitions"][0]
+        h = next((x for x in c["competitors"] if x["homeAway"] == "home"), None)
+        a = next((x for x in c["competitors"] if x["homeAway"] == "away"), None)
+        if not h or not a:
+            continue
+        o = (c.get("odds") or [None])[0] or {}
+        out.append({"home": h["team"]["displayName"], "away": a["team"]["displayName"],
+                    "home_abbr": h["team"].get("abbreviation", ""), "away_abbr": a["team"].get("abbreviation", ""),
+                    "start_utc": e.get("date", ""), "book": (o.get("provider") or {}).get("name", "ESPN"),
+                    "spread_home": _espn_spread(o) if o else None, "total": o.get("overUnder"),
+                    "ml_home": (o.get("homeTeamOdds") or {}).get("moneyLine"),
+                    "ml_away": (o.get("awayTeamOdds") or {}).get("moneyLine"), "books": {}, "an_split": {}})
+    return out
+
+
+def espn_finals(sport: str, d: dt.date) -> list[dict]:
+    """Final scores from ESPN's scoreboard for calendar date d: [{home, away, home_score, away_score, start_utc}].
+    Used by settlement when the Action Network scoreboard still lists a finished game as scheduled."""
+    j = get_json(f"https://site.api.espn.com/apis/site/v2/sports/{ESPN_PATH[sport]}/scoreboard?dates={d:%Y%m%d}"
+                 + ESPN_EXTRA.get(sport, ""), f"espn_{sport}_sb_x", max_age_s=1800,
+                 source=f"ESPN {sport} scoreboard")
+    out = []
+    for e in (j or {}).get("events", []):
+        c = e["competitions"][0]
+        st = ((c.get("status") or {}).get("type") or {})
+        if not st.get("completed"):
+            continue
+        h = next((x for x in c["competitors"] if x["homeAway"] == "home"), None)
+        a = next((x for x in c["competitors"] if x["homeAway"] == "away"), None)
+        if not h or not a:
+            continue
+        try:
+            hs, as_ = float(h.get("score")), float(a.get("score"))
+        except (TypeError, ValueError):
+            continue
+        out.append({"home": h["team"]["displayName"], "away": a["team"]["displayName"],
+                    "home_abbr": h["team"].get("abbreviation", ""), "away_abbr": a["team"].get("abbreviation", ""),
+                    "home_score": hs, "away_score": as_, "start_utc": e.get("date", "")})
+    return out
+
+
+def espn_lines(sport: str, d: dt.date) -> list[dict]:
+    """Back-compat alias: ESPN games that already have a line."""
+    return [g for g in espn_slate(sport, d) if g.get("spread_home") is not None or g.get("total") is not None]
+
+
+def sao_splits(sport: str) -> list[dict]:
+    """ScoresAndOdds consensus page: [{away_abbr, home_abbr, market, bets_away, bets_home, money_away, money_home}]."""
+    url = f"https://www.scoresandodds.com/{SAO[sport]}/consensus-picks"
+    try:
+        r = requests.get(url, headers={"User-Agent": "Mozilla/5.0 (personal research model; contact: none)"}, timeout=20)
+    except Exception as e:
+        FAILURES.append({"source": "ScoresAndOdds", "url": url, "error": repr(e)[:80]})
+        return []
+    if r.status_code != 200:
+        FAILURES.append({"source": "ScoresAndOdds", "url": url, "error": f"HTTP {r.status_code}"})
+        return []
+    out = []
+    for blk in re.split(r'<div class="trend-card consensus consensus-table-', r.text)[1:]:
+        mkt = blk.split("--", 1)[0]
+        teams = re.findall(r'<strong>\s*([A-Z0-9]{2,5})\s*</strong>', blk[:6000])
+        pcts = re.findall(r'percentage-[ab]" style="width:(\d+)%', blk[:6000])
+        if len(teams) >= 2 and len(pcts) >= 4 and mkt in ("spread", "total", "moneyline"):
+            out.append({"away_abbr": teams[0], "home_abbr": teams[1], "market": mkt, "bets_away": int(pcts[0]),
+                        "bets_home": int(pcts[1]), "money_away": int(pcts[2]), "money_home": int(pcts[3])})
+    SUCCESSES["ScoresAndOdds"] = SUCCESSES.get("ScoresAndOdds", 0) + 1   # page answered; splits may not be posted yet
+    return out
+
+
+def _an_day(sport: str, d: dt.date, today: dt.date) -> list[dict]:
+    """Action Network games for date d with per-book lines and consensus splits."""
+    raw = an._fetch_day(sport, d, today) if sport in an.AN_LEAGUE else get_json(
+        an.URL.format(lg=sport, books=",".join(map(str, an.BOOKS)), d=f"{d:%Y%m%d}", extra=""), f"an_{sport}",
+        max_age_s=600, source=f"Action Network {sport} odds")
+    games = []
+    for g in (raw or {}).get("games", []):
+        teams = {t["id"]: t for t in g.get("teams", [])}
+        h, a = teams.get(g.get("home_team_id")), teams.get(g.get("away_team_id"))
+        if not h or not a or str(g.get("status") or "scheduled").lower() in ("final", "closed", "complete", "completed"):
+            continue
+        books = {}
+        for bk, m in (g.get("markets") or {}).items():
+            bl = an._book_lines(m.get("event", {}), g["home_team_id"])
+            if bl:
+                books[int(bk)] = bl
+        split = {}
+        cons = ((g.get("markets") or {}).get("15") or {}).get("event", {})
+        for mk in ("spread", "moneyline"):
+            for o in cons.get(mk, []):
+                bi = o.get("bet_info") or {}
+                side = "home" if (o.get("team_id") == g["home_team_id"] or o.get("side") == "home") else "away"
+                split[(mk, side)] = ((bi.get("tickets") or {}).get("percent"), (bi.get("money") or {}).get("percent"))
+        games.append({"home": h["full_name"], "away": a["full_name"], "home_abbr": h.get("abbr", ""),
+                      "away_abbr": a.get("abbr", ""), "start_utc": g.get("start_time", ""), "books": books,
+                      "an_split": split})
+    return games
+
+
+def _sides_match(x: dict, y: dict) -> bool:
+    return (_same_team(x["home"], y["home"], x.get("home_abbr", ""), y.get("home_abbr", ""))
+            and _same_team(x["away"], y["away"], x.get("away_abbr", ""), y.get("away_abbr", "")))
+
+
+def build(sport: str, d: dt.date, today: dt.date | None = None) -> list[dict]:
+    """One calendar-date fetch. Callers (document) union today+tomorrow and then keep only Pacific tip dates
+    in that window, so a Sunday NFL game in Action Network's weekly payload never appears."""
+    today = today or d
+    ang = _an_day(sport, d, today)
+    es = espn_slate(sport, d)
+    fd = fanduel.game_lines(sport) if sport in fanduel.PAGE else []
+    sao = sao_splits(sport)
+    # ESPN is the schedule of record (all D1 / league games, even without a line). Attach AN, then leftover AN games.
+    used = [False] * len(ang)
+    games = []
+    for e in es:
+        hit = next((i for i, a in enumerate(ang) if not used[i] and _sides_match(e, a)), None)
+        if hit is not None:
+            used[hit] = True
+            g = {**ang[hit], "start_utc": ang[hit].get("start_utc") or e["start_utc"],
+                 "home": e["home"], "away": e["away"],
+                 "home_abbr": e.get("home_abbr") or ang[hit].get("home_abbr", ""),
+                 "away_abbr": e.get("away_abbr") or ang[hit].get("away_abbr", ""),
+                 "espn": e}
+        else:
+            g = {**e, "espn": e}
+        games.append(g)
+    for i, a in enumerate(ang):
+        if not used[i]:
+            games.append({**a, "espn": {}})
+    out = []
+    for g in games:
+        lines = []
+        for bid in an.REAL_BOOKS:
+            b = g["books"].get(bid)
+            if b:
+                lines.append({"book": an.BOOKS[bid], "via": "Action Network", **b})
+        real_sp = [x["spread_home"] for x in lines if x.get("spread_home") is not None]
+        real_tot = [x["total"] for x in lines if x.get("total") is not None]
+        f = next((x for x in fd if _same_team(x["home"], g["home"]) and _same_team(x["away"], g["away"])), None)
+        e = g.get("espn") or {}
+        if e.get("spread_home") is None and e.get("total") is None:
+            e = {}
+        if f:
+            lines.append({"book": "FanDuel", "via": "FanDuel direct", **{k: f.get(k) for k in
+                          ("spread_home", "spread_odds_home", "spread_odds_away", "total", "over_odds", "under_odds",
+                           "ml_home", "ml_away")}})
+        if e:
+            lines.append({"book": "DraftKings" if "draft" in e["book"].lower() else e["book"], "via": "ESPN",
+                          "spread_home": e["spread_home"], "total": e["total"], "ml_home": e["ml_home"],
+                          "ml_away": e["ml_away"]})
+        cons_sp = an.mode_spread(real_sp) if real_sp else None
+        cons_tot = an._mode_line(real_tot) if real_tot else None
+        sp_rng = an.spread_range(real_sp) if real_sp else 0.0
+        tot_rng = max(real_tot) - min(real_tot) if real_tot else 0.0
+        notes, status = [], "agree"
+        raw_sp_rng = (max(real_sp) - min(real_sp)) if real_sp else 0.0
+        if real_sp and raw_sp_rng > sp_rng + 1e-9:
+            notes.append("books list both sides of the same spread or puck line; consensus uses the more common side")
+        off = []
+        for l in lines:
+            if cons_sp is not None and l.get("spread_home") is not None:
+                sv = l["spread_home"]
+                if an.is_side_flip(sv, cons_sp):
+                    sv = cons_sp
+                if abs(float(sv) - cons_sp) >= SPLIT_SPREAD[sport]:
+                    off.append(f"{l['book']} {l['spread_home']:g}")
+            if cons_tot is not None and l.get("total") is not None and abs(float(l["total"]) - cons_tot) >= SPLIT_TOTAL[sport]:
+                off.append(f"{l['book']} {l['total']:g}")
+        if off:
+            status = "books split"
+            notes.append("books off the consensus: " + ", ".join(off))
+        # Caesars is shown in its own box on the site while the table uses the consensus: say so when they differ
+        cz = next((l for l in lines if l["book"] == "Caesars"), None)
+        if cz:
+            hn_ = g["home"]
+            if cons_sp is not None and cz.get("spread_home") is not None and not an.is_side_flip(cz["spread_home"], cons_sp) \
+                    and abs(float(cz["spread_home"]) - cons_sp) >= 0.5 - 1e-9 and f"Caesars {cz['spread_home']:g}" not in off:
+                notes.append(f"Caesars spread {hn_} {_fmt(cz['spread_home'], True)} vs consensus {hn_} {_fmt(cons_sp, True)}")
+            if cons_tot is not None and cz.get("total") is not None and abs(float(cz["total"]) - cons_tot) >= 0.5 - 1e-9 \
+                    and f"Caesars {cz['total']:g}" not in off:
+                notes.append(f"Caesars total {_fmt(cz['total'])} vs consensus {_fmt(cons_tot)}")
+        # same book, two sources
+        for book, via in (("FanDuel", "FanDuel direct"), ("DraftKings", "ESPN")):
+            x = next((l for l in lines if l["book"] == book and l["via"] == "Action Network"), None)
+            y = next((l for l in lines if l["book"] == book and l["via"] == via), None)
+            if not x or not y:
+                continue
+            for k, lab in (("spread_home", "spread"), ("total", "total")):
+                if x.get(k) is None or y.get(k) is None:
+                    continue
+                if k == "spread_home" and an.is_side_flip(x[k], y[k]):
+                    continue
+                if abs(float(x[k]) - float(y[k])) >= CONFLICT[sport]:
+                    status = "source conflict"
+                    notes.append(f"{book} {lab}: {x[k]:g} on Action Network vs {float(y[k]):g} on {via}")
+        public = []
+        s = g["an_split"]
+        for mk in ("spread", "moneyline"):
+            v = s.get((mk, "home"))
+            if v and v[0] is not None and not (v[0] == 0 and (v[1] or 0) == 0):  # 0%/0% = not posted
+                public.append({"source": "Action Network", "market": mk, "home_tickets": f"{v[0]}%",
+                               "home_money": f"{v[1]}%"})
+        for so in [x for x in sao if x["home_abbr"] == g["home_abbr"] and x["away_abbr"] == g["away_abbr"]]:
+            public.append({"source": "ScoresAndOdds", "market": so["market"], "home_tickets": f"{so['bets_home']}%",
+                           "home_money": f"{so['money_home']}%"})
+            v = s.get((so["market"], "home"))
+            if v and v[0] is not None and abs(so["bets_home"] - v[0]) >= SPLIT_CONFLICT_PCT:
+                notes.append(f"public {so['market']} tickets differ: Action Network {v[0]}% vs ScoresAndOdds "
+                             f"{so['bets_home']}% on {g['home']}")
+                if status == "agree":
+                    status = "source conflict"
+        hn = g["home"]
+        out.append({
+            "sport": sport.upper(), "game": f"{g['away']} at {hn}", "tip_time": _pt_iso(g["start_utc"]),
+            "consensus_spread": f"{hn} {_fmt(cons_sp, True)}" if cons_sp is not None else "",
+            "consensus_total": _fmt(cons_tot), "spread_range": _fmt(sp_rng), "total_range": _fmt(tot_rng),
+            "books_quoted": str(len({l['book'] for l in lines})),
+            "lines": [{"book": l["book"], "via": l["via"], "spread": f"{hn} {_fmt(l.get('spread_home'), True)}"
+                       if l.get("spread_home") is not None else "",
+                       "spread_odds": _odds(l.get("spread_odds_home")), "total": _fmt(l.get("total")),
+                       "over_odds": _odds(l.get("over_odds")), "moneyline_home": _odds(l.get("ml_home")),
+                       "moneyline_away": _odds(l.get("ml_away"))} for l in lines],
+            "public": public, "status": status, "note": "; ".join(notes)})
+    return out
+
+
+def tip_date(iso: str) -> str:
+    """Pacific calendar date of a tip_time or UTC timestamp, or ''."""
+    if not iso:
+        return ""
+    if len(iso) >= 10 and iso[10:11] in "T " and ("+" in iso[10:] or iso.endswith("Z") or len(iso) == 10):
+        # already a Pacific tip_time like 2026-12-03T19:00-08:00 — first 10 chars are the PT date
+        if iso.endswith("Z") or "+00:00" in iso or iso.endswith("+00:00"):
+            return _pt_iso(iso)[:10]
+        return iso[:10]
+    return _pt_iso(iso)[:10] if "T" in iso or iso.endswith("Z") else iso[:10]
+
+
+def in_slate_window(tip: str, start: dt.date, days: int = 2) -> bool:
+    """True only when the Pacific tip date is today or one of the next (days-1) days. days=2 => today+tomorrow."""
+    d = tip_date(tip)
+    if not d:
+        return False
+    end = start + dt.timedelta(days=days - 1)
+    return start.isoformat() <= d <= end.isoformat()
+
+
+def _pair_key(g: dict) -> tuple:
+    parts = str(g.get("game", "")).split(" at ")
+    return (g.get("sport"), frozenset(x.strip() for x in parts), str(g.get("tip_time", ""))[:16])
+
+
+def _richness(g: dict) -> tuple:
+    return (bool(g.get("consensus_spread") or g.get("consensus_total")), int(str(g.get("books_quoted") or "0") or 0),
+            len(g.get("lines") or []))
+
+
+def drop_swapped_duplicates(games: list[dict]) -> list[dict]:
+    """Two sources can list the same game with away/home swapped (e.g. 'Alabama Crimson Tide at Houston Cougars'
+    with no consensus next to 'Houston Cougars at Alabama Crimson Tide' with one). Keep the richer row: one with a
+    consensus line first, then more books quoted. Rows with TBD teams are left alone."""
+    best: dict[tuple, int] = {}
+    drop = set()
+    for i, g in enumerate(games):
+        k = _pair_key(g)
+        if len(k[1]) < 2 or "TBD" in k[1]:
+            continue
+        if k not in best:
+            best[k] = i
+            continue
+        j = best[k]
+        if _richness(g) > _richness(games[j]):
+            drop.add(j)
+            best[k] = i
+        else:
+            drop.add(i)
+    return [g for i, g in enumerate(games) if i not in drop]
+
+
+def document(sports=("nba", "nhl", "ncaab", "nfl", "ncaaf"), d: dt.date | None = None, days: int = 2) -> dict:
+    """odds_check.json for the Pacific slate of `d` and the next day (default). Football payloads from Action
+    Network cover the whole week; only games whose Pacific kickoff date is in the window are kept."""
+    d = d or dt.datetime.now(PT).date()
+    fetch_days = [d + dt.timedelta(days=i) for i in range(days)]
+    games, seen = [], set()
+    for s in sports:
+        for day in fetch_days:
+            try:
+                rows = build(s, day, today=d)
+            except Exception as e:
+                FAILURES.append({"source": f"source_merge {s}", "url": "", "error": repr(e)[:80]})
+                rows = []
+            for g in rows:
+                if not in_slate_window(g.get("tip_time", ""), d, days):
+                    continue
+                key = (g["sport"], g["game"], g["tip_time"])
+                if key in seen:
+                    continue
+                seen.add(key)
+                games.append(g)
+    games = drop_swapped_duplicates(games)
+    games.sort(key=lambda g: (g["tip_time"], g["sport"], g["game"]))
+    return {"updated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "games": games}

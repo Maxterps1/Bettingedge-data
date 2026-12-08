@@ -1,0 +1,273 @@
+#!/usr/bin/env python3
+"""Read-only watchdog: one pass over the whole backend, so a single step can replace several separate health checks.
+
+  python watchdog.py [--repo /workspace/bettingedge-data-repo] [--json]
+
+Checks: feed freshness vs cadence, git state of the data repo (uncommitted/unpushed, last commit age), the local-cache
+source ages, team-name joins between feeds (the site matches on sport + both team names), the pick-import/settle path
+(the bug that stops grading), the tracking backlog, calibration.json sanity + backup age + last retune, and the hourly
+monitor snapshot age. Writes reports/watchdog_latest.md and .json. Never pushes, never edits feeds or calibration.
+Exit code 1 when any CRITICAL item exists (so a routine can alert), else 0.
+"""
+import argparse
+import datetime as dt
+import json
+import re
+import sqlite3
+import subprocess
+import sys
+from pathlib import Path
+
+from betting_model.config import REPORTS, ROOT
+
+NOW = dt.datetime.now(dt.timezone.utc)
+SOURCE_MAX_HOURS = {"Action Network": 4, "ESPN scoreboards": 4, "FanDuel": 6, "ESPN injury": 6, "BartTorvik": 12,
+                    "MoneyPuck": 36, "Daily Faceoff": 12, "NBA official": 12, "stats.nba.com": 36, "ScoresAndOdds": 12,
+                    "NHL official": 36, "ESPN UFC": 36, "Open-Meteo": 48, "ESPN box": 36, "ESPN game": 36,
+                    "bettingedge": 24}
+# feed file -> expected refresh minutes (stale after 2x; critical after 4x)
+CADENCE = {"games.json": 180, "football_week.json": 180, "odds_check.json": 180, "injuries.json": 180,
+           "player_props.json": 180, "model.json": 180, "ufc.json": 180, "results.json": 180, "moves.json": 60,
+           "public.json": 60, "health.json": 60}
+
+
+def norm(s: str) -> str:
+    return re.sub(r"\s+@\s+", " at ", str(s)).strip().lower()
+
+
+def add(items, level, area, msg):
+    items.append({"level": level, "area": area, "msg": msg})
+
+
+def check_feeds(repo: Path, items):
+    docs = {}
+    for f, cad in CADENCE.items():
+        p = repo / f
+        if not p.exists():
+            add(items, "CRITICAL", "feed", f"{f} missing")
+            continue
+        try:
+            d = json.loads(p.read_text())
+        except Exception as e:
+            add(items, "CRITICAL", "feed", f"{f} is not valid JSON: {e}")
+            continue
+        docs[f] = d
+        try:
+            age = (NOW - dt.datetime.fromisoformat(d["updated_at"].replace("Z", "+00:00"))).total_seconds() / 60
+        except Exception:
+            add(items, "WARN", "feed", f"{f} has no usable updated_at")
+            continue
+        if age > 4 * cad:
+            add(items, "CRITICAL", "feed", f"{f} is {age:.0f} min old (expected every {cad})")
+        elif age > 2 * cad:
+            add(items, "WARN", "feed", f"{f} is {age:.0f} min old (expected every {cad})")
+    pk = repo / "picks.json"
+    if pk.exists():
+        d = json.loads(pk.read_text())
+        today = dt.datetime.now(dt.timezone(dt.timedelta(hours=-8))).date().isoformat()
+        if d.get("date") != today and dt.datetime.now(dt.timezone(dt.timedelta(hours=-8))).hour >= 11:
+            add(items, "WARN", "picks", f"picks.json is for {d.get('date')}, not today ({today}) after 11 AM PT")
+    return docs
+
+
+def check_names(docs, items):
+    g = docs.get("games.json", {}).get("games", [])
+    keys = {(x["sport"], norm(x["game"])) for x in g}
+    if not keys:
+        add(items, "WARN", "join", "games.json has no games to join against")
+        return
+    for f, sect in (("public.json", "games"), ("moves.json", "moves"), ("odds_check.json", "games"),
+                    ("injuries.json", "games"), ("player_props.json", "props")):
+        rows = docs.get(f, {}).get(sect, [])
+        miss = sorted({norm(r["game"]) for r in rows if (r["sport"], norm(r["game"])) not in keys})
+        if f == "odds_check.json":  # extra D1 games without a model row are expected
+            continue
+        if miss:
+            add(items, "WARN", "join", f"{f}: {len(miss)} game name(s) not in games.json (site cannot match): {miss[:4]}")
+
+
+def check_content(docs, items):
+    """Content checks added after the Dec 8 live site check: started games, impossible chances, record mismatches."""
+    games = docs.get("games.json", {}).get("games", [])
+    started = 0
+    for g in games:
+        try:
+            t = dt.datetime.fromisoformat(g["tip_time"])
+            if t <= NOW - dt.timedelta(minutes=75):  # the hourly prune removes them; allow one missed hour
+                started += 1
+        except Exception:
+            pass
+        m = re.fullmatch(r"(\d{1,3})%", str(g.get("locksai_win_prob_home", "")))
+        if m and not 2 <= int(m.group(1)) <= 98:
+            add(items, "WARN", "content", f"games.json: win chance {m.group(0)} outside 2% to 98% for {g['game']}")
+    if started:
+        add(items, "WARN", "content", f"games.json still lists {started} game(s) that started over 75 min ago")
+    keys = {(x["sport"], norm(x["game"])) for x in games}
+    fkeys = keys | {(x["sport"], norm(x["game"])) for x in docs.get("football_week.json", {}).get("games", [])}
+    flags = docs.get("model.json", {}).get("flags", [])
+    stale = [f["game"] for f in flags if f["sport"] != "UFC" and (f["sport"], norm(f["game"])) not in fkeys]
+    if keys and stale:
+        add(items, "WARN", "content", f"model.json: {len(stale)} flag(s) for games not in games.json (started or gone): {stale[:3]}")
+    fw = docs.get("football_week.json", {})
+    if fw and "empty_state" not in fw:
+        add(items, "WARN", "content", "football_week.json has no empty_state field")
+    res, mod = docs.get("results.json", {}), docs.get("model.json", {})
+    if res and "records" not in res:
+        add(items, "WARN", "content", "results.json has no per-category records (daily_picks / flagged_plays / move_signals)")
+    if res and mod:
+        r, m = res.get("record", {}), mod.get("record", {})
+        if (r.get("wins"), r.get("losses"), r.get("pushes")) != (m.get("wins"), m.get("losses"), m.get("pushes")):
+            add(items, "WARN", "content", f"model.json record {m.get('wins')}-{m.get('losses')}-{m.get('pushes')} differs from "
+                f"results.json record {r.get('wins')}-{r.get('losses')}-{r.get('pushes')} (the site shows both)")
+    if res and "records" in res:
+        n = sum(res["records"][k]["plays"] for k in ("daily_picks", "flagged_plays"))
+        rr = res.get("record", {})
+        if n != rr.get("wins", 0) + rr.get("losses", 0) + rr.get("pushes", 0):
+            add(items, "WARN", "content", "results.json record does not equal daily_picks + flagged_plays")
+
+
+def check_git(repo: Path, items):
+    def git(*a):
+        return subprocess.run(["git", "-C", str(repo), *a], capture_output=True, text=True).stdout.strip()
+    dirty = [l for l in git("status", "--short").splitlines() if l.strip()]
+    if dirty:
+        newest = max((repo / l[3:]).stat().st_mtime for l in dirty if (repo / l[3:]).exists())
+        age = (NOW.timestamp() - newest) / 60
+        add(items, "WARN" if age > 45 else "INFO", "git", f"{len(dirty)} uncommitted feed file(s), newest change {age:.0f} min ago")
+    ahead = git("rev-list", "--count", "origin/main..HEAD")
+    if ahead.isdigit() and int(ahead) > 0:
+        add(items, "CRITICAL", "git", f"{ahead} local commit(s) not pushed to origin/main (last known origin state)")
+    last = git("log", "-1", "--format=%ct")
+    if last.isdigit():
+        age = (NOW.timestamp() - int(last)) / 60
+        if age > 150:
+            add(items, "CRITICAL", "git", f"last commit {age:.0f} min ago (hourly monitor commits expected)")
+        elif age > 90:
+            add(items, "WARN", "git", f"last commit {age:.0f} min ago")
+
+
+def check_sources(items):
+    f = ROOT / "history" / "source_status.json"
+    if not f.exists():
+        add(items, "WARN", "source", "history/source_status.json missing")
+        return
+    for name, s in json.loads(f.read_text()).items():
+        lim = next((h for k, h in SOURCE_MAX_HOURS.items() if k.lower() in name.lower()), 36)
+        ok = s.get("last_ok")
+        if not ok:
+            add(items, "WARN", "source", f"{name}: no successful fetch recorded")
+            continue
+        age = (NOW - dt.datetime.fromisoformat(ok)).total_seconds() / 3600
+        failed_last = s.get("last_fail") and s["last_fail"] >= ok
+        if age > lim or failed_last:
+            add(items, "WARN", "source", f"{name}: last ok {age:.1f} h ago (limit {lim} h)" + (f", latest fetch failed: {s.get('last_error')}" if failed_last else ""))
+
+
+def check_tracking(items):
+    try:
+        from betting_model import tracking
+        files = tracking._pick_files()
+        bad = [n for n, d in files if not isinstance(d, dict)]
+        if bad:
+            add(items, "INFO", "settle", f"non-picks JSON in the picks folder is skipped by import: {bad}")
+        # dry smoke test of price parsing on the repo picks
+        for n, d in files:
+            for p in (d.get("picks", []) if isinstance(d, dict) else []):
+                tracking._price(p.get("price"))
+        df = tracking.load()
+        plays = df[df.source.isin(["daily_pick", "locksai_flag"])]
+        old_open = plays[plays.result.isna() & (plays.date < (NOW - dt.timedelta(days=3)).date().isoformat())]
+        if len(old_open):
+            add(items, "WARN", "settle", f"{len(old_open)} play(s) older than 3 days still unsettled")
+        unparsed = int((df.result == "unparsed").sum())
+        if unparsed:
+            add(items, "WARN", "settle", f"{unparsed} pick(s) could not be parsed for grading")
+        today = dt.datetime.now(dt.timezone(dt.timedelta(hours=-8))).date().isoformat()
+        picks_repo = Path(__import__("os").environ.get("BE_DATA_REPO", str(ROOT.parent / "bettingedge-data-repo"))) / "picks.json"
+        if picks_repo.exists():
+            pj = json.loads(picks_repo.read_text())
+            if pj.get("date") == today and pj.get("picks") and not (df[(df.source == "daily_pick") & (df.date == today)].shape[0]):
+                add(items, "INFO", "settle", "today's picks are not in the tracking table yet (imported at the next settle run)")
+    except Exception as e:
+        add(items, "CRITICAL", "settle", f"tracking path crashed: {e!r}")
+    res = sorted(REPORTS.glob("results_*.md"), key=lambda p: p.stat().st_mtime)
+    if res:
+        age = (NOW.timestamp() - res[-1].stat().st_mtime) / 3600
+        if age > 8:
+            add(items, "WARN", "settle", f"last results settle report is {age:.1f} h old")
+
+
+def check_calibration(items):
+    p = ROOT / "calibration.json"
+    try:
+        c = json.loads(p.read_text())
+    except Exception as e:
+        add(items, "CRITICAL", "calibration", f"calibration.json unreadable: {e}")
+        return
+    for s in ("nba", "nhl", "ncaab", "nfl", "ncaaf"):
+        v = c.get(s, {})
+        if "margin_sigma" not in v or "half_life" not in v:
+            add(items, "CRITICAL", "calibration", f"{s}: base parameters missing (the earlier wipe bug)")
+        if s in ("nba", "nhl", "ncaab") and ("injury" not in v or "factors" not in v):
+            add(items, "CRITICAL", "calibration", f"{s}: injury/factors section missing")
+    ver = sorted((ROOT / "history" / "versions").glob("calibration_*.json")) if (ROOT / "history" / "versions").exists() else []
+    if not ver:
+        add(items, "INFO", "calibration", "no dated calibration backup in history/versions yet (created at the first retune/apply)")
+    lg = ROOT / "history" / "retune_log.jsonl"
+    if lg.exists():
+        applied = [json.loads(l) for l in lg.read_text().splitlines() if l.strip()]
+        applied = [e for e in applied if e.get("applied")]
+        add(items, "INFO", "calibration", f"{len(applied)} retune(s) applied so far")
+
+
+def check_monitor(items):
+    f = ROOT / "history" / "lines.sqlite"
+    if not f.exists():
+        return
+    try:
+        con = sqlite3.connect(f)
+        cols = [r[1] for r in con.execute("PRAGMA table_info(snaps)")]
+        tcol = next((c for c in ("ts", "run_ts", "snapped_at", "time") if c in cols), None)
+        if tcol:
+            last = con.execute(f"SELECT max({tcol}) FROM snaps").fetchone()[0]
+            t = dt.datetime.fromisoformat(str(last).replace("Z", "+00:00"))
+            if t.tzinfo is None:
+                t = t.replace(tzinfo=dt.timezone.utc)
+            age = (NOW - t).total_seconds() / 60
+            if age > 150:
+                add(items, "CRITICAL", "monitor", f"last line snapshot {age:.0f} min ago")
+            elif age > 90:
+                add(items, "WARN", "monitor", f"last line snapshot {age:.0f} min ago")
+    except Exception as e:
+        add(items, "WARN", "monitor", f"could not read lines.sqlite: {e!r}")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--repo", default=__import__("os").environ.get("BE_DATA_REPO", "/workspace/bettingedge-data-repo"))
+    ap.add_argument("--json", action="store_true")
+    a = ap.parse_args()
+    items, repo = [], Path(a.repo)
+    docs = check_feeds(repo, items)
+    check_names(docs, items)
+    check_content(docs, items)
+    check_git(repo, items)
+    check_sources(items)
+    check_tracking(items)
+    check_calibration(items)
+    check_monitor(items)
+    order = {"CRITICAL": 0, "WARN": 1, "INFO": 2}
+    items.sort(key=lambda i: order[i["level"]])
+    crit = [i for i in items if i["level"] == "CRITICAL"]
+    stamp = NOW.strftime("%Y-%m-%dT%H:%M:%SZ")
+    lines = [f"# locksAI watchdog {stamp}", f"{len(crit)} critical, {sum(i['level'] == 'WARN' for i in items)} warnings, "
+             f"{sum(i['level'] == 'INFO' for i in items)} info", ""] + [f"- **{i['level']}** [{i['area']}] {i['msg']}" for i in items]
+    REPORTS.mkdir(exist_ok=True)
+    (REPORTS / "watchdog_latest.md").write_text("\n".join(lines) + "\n")
+    (REPORTS / "watchdog_latest.json").write_text(json.dumps({"generated_at": stamp, "items": items}, indent=1))
+    print(json.dumps({"generated_at": stamp, "items": items}, indent=1) if a.json else "\n".join(lines))
+    sys.exit(1 if crit else 0)
+
+
+if __name__ == "__main__":
+    main()

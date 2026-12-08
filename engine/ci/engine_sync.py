@@ -1,0 +1,177 @@
+#!/usr/bin/env python3
+"""Keep the GitHub Actions fallback copy of locksAI (<data repo>/engine/) in step with the box. Runs on the box only.
+
+  python ci/engine_sync.py export [--repo DATA_REPO]   box -> repo: code, tracking state, picks log (files only, no git)
+  python ci/engine_sync.py adopt  [--repo DATA_REPO]   repo -> box: if GitHub Actions wrote newer tracking state while the
+                                                       box was out, back up the box copy and take the Actions copy
+  python ci/engine_sync.py status [--repo DATA_REPO]
+
+engine/state_stamp.json says who wrote the tracking state last ({"source": "locksai-box"|"github-actions", "at": ...}).
+Run `adopt` right after `git pull --rebase` at the START of every box routine, and `export` just before the commit.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import os
+import shutil
+import sqlite3
+from pathlib import Path
+
+BOX = Path(__file__).resolve().parent.parent              # /workspace/betting-model
+BOX_PICKS = Path(os.environ.get("BE_PICKS_LOG", "/workspace/betting-picks-log"))
+DEFAULT_REPO = os.environ.get("BE_DATA_REPO", "/workspace/bettingedge-data-repo")
+STAMP = "state_stamp.json"
+LOCAL_STAMP = BOX / "history" / "engine_sync.json"
+
+CODE_GLOBS = ["*.py", "betting_model/*.py", "ci/*.py", "ci/*.sh", "ci/*.txt", "ci/*.md", "tests/*.py", "requirements.txt", "README.md",
+              "CHANGELOG.md", "SOURCES.md", "PICKS_FORMAT.md", "calibration.json", "calibration_ufc.json",
+              "calibration_nba_stats.json", "inputs/*.csv", "history/move_samples_backfill.jsonl"]
+# written by the scheduled jobs; these move in both directions (adopt / export)
+STATE = ["history/tracking.sqlite", "bets/bets.sqlite", "bets/ufc_paper.json", "alerts/bet_alerts_log.json",
+         "alerts/bet_alerts_state.json", "alerts/totals_leans_log.json", "alerts/sent_state.json", "history/source_status.json",
+         "history/last_coverage.json", "history/playbook.json"]
+GITIGNORE = """# rebuilt on every run; never committed (the Actions cache keeps them between runs)
+data_cache/
+reports/
+history/lines.sqlite
+history/versions/
+history/sandbox/
+history/retune_log.jsonl
+alerts/latest.md
+alerts/new_alerts.json
+alerts/new_bet_alerts.json
+__pycache__/
+.pytest_cache/
+*.tmp
+*.bak
+ci/.last_message
+"""
+
+
+def now_iso() -> str:
+    return dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _same(a: Path, b: Path) -> bool:
+    return b.exists() and a.stat().st_size == b.stat().st_size and a.read_bytes() == b.read_bytes()
+
+
+def _copy(src: Path, dst: Path) -> bool:
+    """Copy if different; sqlite files through the backup API (safe while another process has them open)."""
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dst.with_name(dst.name + ".sync.tmp")
+    if src.suffix == ".sqlite":
+        s, d = sqlite3.connect(src), sqlite3.connect(tmp)
+        with d:
+            s.backup(d)
+        s.close(), d.close()
+    else:
+        shutil.copyfile(src, tmp)
+    if _same(tmp, dst):
+        tmp.unlink()
+        return False
+    os.replace(tmp, dst)
+    return True
+
+
+def _picks_files(d: Path) -> list[Path]:
+    out = []
+    for p in sorted(d.glob("*.json")) if d.exists() else []:
+        try:
+            if isinstance(json.loads(p.read_text()), dict):
+                out.append(p)
+        except Exception:
+            pass
+    return out
+
+
+def read_stamp(repo: Path) -> dict:
+    try:
+        return json.loads((repo / "engine" / STAMP).read_text())
+    except Exception:
+        return {}
+
+
+def export(repo: Path) -> list[str]:
+    eng = repo / "engine"
+    changed = []
+    for g in CODE_GLOBS:
+        for src in sorted(BOX.glob(g)):
+            if src.is_file() and "__pycache__" not in src.parts and _copy(src, eng / src.relative_to(BOX)):
+                changed.append(str(src.relative_to(BOX)))
+    for rel in STATE:
+        if (BOX / rel).exists() and _copy(BOX / rel, eng / rel):
+            changed.append(rel)
+    for p in _picks_files(BOX_PICKS):
+        if _copy(p, eng / "picks-log" / p.name):
+            changed.append(f"picks-log/{p.name}")
+    gi = eng / ".gitignore"
+    if not gi.exists() or gi.read_text() != GITIGNORE:
+        gi.write_text(GITIGNORE)
+        changed.append(".gitignore")
+    if changed or read_stamp(repo).get("source") != "locksai-box":
+        stamp = {"source": "locksai-box", "at": now_iso(), "note": "who last wrote engine/ tracking state"}
+        (eng / STAMP).write_text(json.dumps(stamp, indent=1) + "\n")
+        LOCAL_STAMP.parent.mkdir(parents=True, exist_ok=True)
+        LOCAL_STAMP.write_text(json.dumps({"last_export": stamp["at"]}) + "\n")
+        changed.append(STAMP)
+    return changed
+
+
+def adopt(repo: Path, force: bool = False) -> list[str]:
+    st = read_stamp(repo)
+    if st.get("source") != "github-actions" and not force:
+        return []
+    try:
+        loc = json.loads(LOCAL_STAMP.read_text())
+    except Exception:
+        loc = {}
+    last = str(loc.get("last_export", ""))
+    seen = max(last, str(loc.get("adopted_actions_state_at") or ""))
+    if str(st.get("at", "")) <= seen and not force:
+        return []
+    eng = repo / "engine"
+    bak = BOX / "history" / "versions" / f"pre_adopt_{dt.datetime.now(dt.timezone.utc):%Y%m%dT%H%M%SZ}"
+    taken = []
+    for rel in STATE:
+        src = eng / rel
+        if not src.exists():
+            continue
+        if (BOX / rel).exists():
+            (bak / rel).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(BOX / rel, bak / rel)
+        if _copy(src, BOX / rel):
+            taken.append(rel)
+    BOX_PICKS.mkdir(parents=True, exist_ok=True)
+    for p in _picks_files(eng / "picks-log"):
+        dst = BOX_PICKS / p.name
+        if not dst.exists():   # never overwrite a card the box wrote
+            shutil.copyfile(p, dst)
+            taken.append(f"picks-log/{p.name}")
+    LOCAL_STAMP.write_text(json.dumps({"last_export": last, "adopted_actions_state_at": st.get("at"),
+                                       "backup": str(bak)}) + "\n")
+    return taken
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("cmd", choices=["export", "adopt", "status"])
+    ap.add_argument("--repo", default=DEFAULT_REPO)
+    ap.add_argument("--force", action="store_true")
+    a = ap.parse_args()
+    repo = Path(a.repo)
+    if a.cmd == "export":
+        ch = export(repo)
+        print(f"engine export: {len(ch)} changed" + (": " + ", ".join(ch[:20]) if ch else ""))
+    elif a.cmd == "adopt":
+        t = adopt(repo, a.force)
+        print("adopted GitHub Actions state: " + ", ".join(t) if t else "adopt: nothing to take (box state is current)")
+    else:
+        print(json.dumps({"repo_stamp": read_stamp(repo), "box": json.loads(LOCAL_STAMP.read_text()) if LOCAL_STAMP.exists() else {}}))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,15 @@
+# rebuilt on every run; never committed (the Actions cache keeps them between runs)
+data_cache/
+reports/
+history/lines.sqlite
+history/versions/
+history/sandbox/
+history/retune_log.jsonl
+alerts/latest.md
+alerts/new_alerts.json
+alerts/new_bet_alerts.json
+__pycache__/
+.pytest_cache/
+*.tmp
+*.bak
+ci/.last_message

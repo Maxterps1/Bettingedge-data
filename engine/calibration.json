@@ -1,0 +1,638 @@
+{
+  "nba": {
+    "margin_sigma": 12.7,
+    "total_sigma": 18.216,
+    "en_shift": 0.12,
+    "total_bias": -1.331,
+    "half_life": 40,
+    "ridge": 4,
+    "carryover": 0.5,
+    "trank_weight": 0.5,
+    "goal_weight": 0.5,
+    "model_margin_resid_sd": 14.579,
+    "ml_weight": 0.0,
+    "ml_weight_by_half": [
+      0.4,
+      0.0
+    ],
+    "ml_weight_logloss": {
+      "0.0": 0.5787,
+      "0.1": 0.5785,
+      "0.2": 0.5788,
+      "0.4": 0.5809
+    },
+    "spread_weight": 0.0,
+    "spread_weight_by_half": [
+      0.15,
+      0.0
+    ],
+    "spread_weight_logloss": {
+      "0.0": 0.693,
+      "0.1": 0.6933,
+      "0.2": 0.6941,
+      "0.4": 0.6974
+    },
+    "total_weight": 0.0,
+    "total_weight_by_half": [
+      0.0,
+      0.3
+    ],
+    "total_weight_logloss": {
+      "0.0": 0.6932,
+      "0.1": 0.6931,
+      "0.2": 0.6935,
+      "0.4": 0.6957
+    },
+    "tuned_on": "2025-26 walk-forward (1316 games)",
+    "injury": {
+      "adopted": false,
+      "k": 0.4935,
+      "k_goalie": 0.0,
+      "repl_mult": 0.7,
+      "fitted_on": "2025-26 walk-forward (1316 games)",
+      "test": {
+        "without": {
+          "n": 322,
+          "logloss": 0.63286,
+          "brier": 0.22035,
+          "margin_mae": 11.323,
+          "market_logloss_same_games": 0.5967,
+          "model_logloss_same_games": 0.63286
+        },
+        "with": {
+          "n": 322,
+          "logloss": 0.63692,
+          "brier": 0.222,
+          "margin_mae": 11.2994,
+          "market_logloss_same_games": 0.5967,
+          "model_logloss_same_games": 0.63692
+        }
+      },
+      "asof": "2026-12-03",
+      "previous": null
+    },
+    "factors": {
+      "home_away_split": {
+        "coef": -0.0105,
+        "adopted": false,
+        "pick_signal": false
+      },
+      "form5": {
+        "coef": 0.0455,
+        "adopted": false,
+        "pick_signal": false
+      },
+      "streak": {
+        "coef": -0.0201,
+        "adopted": false,
+        "pick_signal": false
+      },
+      "rest": {
+        "coef": 0.383,
+        "adopted": false,
+        "pick_signal": false
+      },
+      "three_in_four": {
+        "coef": -1.2024,
+        "adopted": true,
+        "pick_signal": false
+      },
+      "road_trip": {
+        "coef": -0.1568,
+        "adopted": false,
+        "pick_signal": false
+      },
+      "line_move": {
+        "coef": 1.0519,
+        "adopted": false,
+        "pick_signal": false
+      },
+      "public_tickets": {
+        "coef": -0.0387,
+        "adopted": false,
+        "pick_signal": false
+      },
+      "sharp_gap": {
+        "coef": 0.2314,
+        "adopted": false,
+        "pick_signal": false
+      }
+    },
+    "factors_asof": "2026-12-03"
+  },
+  "nhl": {
+    "margin_sigma": 2.3,
+    "total_sigma": 2.3,
+    "en_shift": 0.32,
+    "total_bias": 0.0,
+    "half_life": 60,
+    "ridge": 15,
+    "carryover": 0.7,
+    "trank_weight": 0.5,
+    "goal_weight": 0.2,
+    "observed_reg_2plus_goal_share": 0.756,
+    "observed_ot_share": 0.25,
+    "ml_weight": 0.15,
+    "ml_weight_by_half": [
+      0.8,
+      0.15
+    ],
+    "ml_weight_logloss": {
+      "0.0": 0.6799,
+      "0.1": 0.6796,
+      "0.2": 0.6793,
+      "0.4": 0.6791
+    },
+    "spread_weight": 0.0,
+    "spread_weight_by_half": [
+      0.3,
+      0.0
+    ],
+    "spread_weight_logloss": {
+      "0.0": 0.6266,
+      "0.1": 0.6265,
+      "0.2": 0.6265,
+      "0.4": 0.6267
+    },
+    "total_weight": 0.0,
+    "total_weight_by_half": [
+      0.8,
+      0.0
+    ],
+    "total_weight_logloss": {
+      "0.0": 0.6847,
+      "0.1": 0.6826,
+      "0.2": 0.6807,
+      "0.4": 0.6777
+    },
+    "tuned_on": "2025-26 walk-forward (1394 games)",
+    "injury": {
+      "adopted": true,
+      "k": 0.3603,
+      "k_goalie": 2.6394,
+      "repl_mult": 0.5,
+      "fitted_on": "2025-26 walk-forward (1394 games)",
+      "test": {
+        "without": {
+          "n": 404,
+          "logloss": 0.66972,
+          "brier": 0.2385,
+          "margin_mae": 2.0713,
+          "market_logloss_same_games": 0.65607,
+          "model_logloss_same_games": 0.66972
+        },
+        "with": {
+          "n": 404,
+          "logloss": 0.6693,
+          "brier": 0.23826,
+          "margin_mae": 2.0686,
+          "market_logloss_same_games": 0.65607,
+          "model_logloss_same_games": 0.6693
+        }
+      },
+      "asof": "2026-12-03",
+      "previous": null
+    },
+    "factors": {
+      "home_away_split": {
+        "coef": 0.1593,
+        "adopted": false,
+        "pick_signal": false
+      },
+      "form5": {
+        "coef": 0.0499,
+        "adopted": false,
+        "pick_signal": true
+      },
+      "streak": {
+        "coef": 0.0288,
+        "adopted": false,
+        "pick_signal": false
+      },
+      "rest": {
+        "coef": -0.0017,
+        "adopted": false,
+        "pick_signal": false
+      },
+      "three_in_four": {
+        "coef": -0.0648,
+        "adopted": false,
+        "pick_signal": false
+      },
+      "road_trip": {
+        "coef": 0.0346,
+        "adopted": true,
+        "pick_signal": false
+      },
+      "line_move": {
+        "coef": 0.0654,
+        "adopted": false,
+        "pick_signal": true
+      },
+      "public_tickets": {
+        "coef": 0.0078,
+        "adopted": false,
+        "pick_signal": false
+      },
+      "sharp_gap": {
+        "coef": 0.0006,
+        "adopted": false,
+        "pick_signal": false
+      }
+    },
+    "factors_asof": "2026-12-03"
+  },
+  "ncaab": {
+    "margin_sigma": 11.2,
+    "total_sigma": 17.005,
+    "en_shift": 0.12,
+    "total_bias": -0.722,
+    "half_life": 40,
+    "ridge": 1,
+    "carryover": 0.9,
+    "trank_weight": 0.75,
+    "goal_weight": 0.5,
+    "model_margin_resid_sd": 11.54,
+    "ml_weight": 0.0,
+    "ml_weight_by_half": [
+      0.0,
+      0.2
+    ],
+    "ml_weight_logloss": {
+      "0.0": 0.532,
+      "0.1": 0.5321,
+      "0.2": 0.5325,
+      "0.4": 0.5338
+    },
+    "spread_weight": 0.15,
+    "spread_weight_by_half": [
+      0.15,
+      0.15
+    ],
+    "spread_weight_logloss": {
+      "0.0": 0.6885,
+      "0.1": 0.6881,
+      "0.2": 0.688,
+      "0.4": 0.6889
+    },
+    "total_weight": 0.0,
+    "total_weight_by_half": [
+      0.0,
+      0.0
+    ],
+    "total_weight_logloss": {
+      "0.0": 0.6884,
+      "0.1": 0.6887,
+      "0.2": 0.6896,
+      "0.4": 0.6929
+    },
+    "tuned_on": "2025-26 walk-forward (5723 games)",
+    "injury": {
+      "adopted": false,
+      "k": 0.6829,
+      "k_goalie": 0.0,
+      "repl_mult": 1.0,
+      "fitted_on": "2025-26 walk-forward (5723 games)",
+      "test": {
+        "without": {
+          "n": 1416,
+          "logloss": 0.45275,
+          "brier": 0.15371,
+          "margin_mae": 9.7504,
+          "market_logloss_same_games": 0.46508,
+          "model_logloss_same_games": 0.46991
+        },
+        "with": {
+          "n": 1416,
+          "logloss": 0.45231,
+          "brier": 0.1533,
+          "margin_mae": 9.766,
+          "market_logloss_same_games": 0.46508,
+          "model_logloss_same_games": 0.46944
+        }
+      },
+      "asof": "2026-12-03",
+      "previous": null
+    },
+    "factors": {
+      "home_away_split": {
+        "coef": 0.0673,
+        "adopted": true,
+        "pick_signal": false
+      },
+      "form5": {
+        "coef": -0.0103,
+        "adopted": true,
+        "pick_signal": false
+      },
+      "streak": {
+        "coef": -0.0158,
+        "adopted": true,
+        "pick_signal": false
+      },
+      "rest": {
+        "coef": 0.1267,
+        "adopted": false,
+        "pick_signal": false
+      },
+      "three_in_four": {
+        "coef": -0.1697,
+        "adopted": false,
+        "pick_signal": false
+      },
+      "road_trip": {
+        "coef": -0.035,
+        "adopted": false,
+        "pick_signal": false
+      },
+      "line_move": {
+        "coef": 0.2729,
+        "adopted": false,
+        "pick_signal": false
+      },
+      "public_tickets": {
+        "coef": -0.0186,
+        "adopted": false,
+        "pick_signal": false
+      },
+      "sharp_gap": {
+        "coef": 0.0146,
+        "adopted": false,
+        "pick_signal": false
+      }
+    },
+    "factors_asof": "2026-12-03"
+  },
+  "nfl": {
+    "margin_sigma": 10.7,
+    "total_sigma": 13.195,
+    "en_shift": 0.12,
+    "total_bias": -0.169,
+    "half_life": 60,
+    "ridge": 3,
+    "carryover": 0.5,
+    "trank_weight": 0.5,
+    "goal_weight": 0.5,
+    "margin_cap": null,
+    "model_margin_resid_sd": 12.902,
+    "ml_weight": 0.0,
+    "ml_weight_by_half": [
+      0.0,
+      0.05
+    ],
+    "ml_weight_logloss": {
+      "0.0": 0.6069,
+      "0.1": 0.6076,
+      "0.2": 0.6086,
+      "0.4": 0.6118
+    },
+    "spread_weight": 0.0,
+    "spread_weight_by_half": [
+      0.0,
+      0.0
+    ],
+    "spread_weight_logloss": {
+      "0.0": 0.6929,
+      "0.1": 0.6949,
+      "0.2": 0.6975,
+      "0.4": 0.704
+    },
+    "total_weight": 0.05,
+    "total_weight_by_half": [
+      0.05,
+      0.05
+    ],
+    "total_weight_logloss": {
+      "0.0": 0.6931,
+      "0.1": 0.6931,
+      "0.2": 0.6937,
+      "0.4": 0.6963
+    },
+    "tuned_on": "2025-26 walk-forward (285 games)",
+    "factors": {
+      "rest_diff": {
+        "adopted": true,
+        "coef": 0.4802,
+        "target": "margin",
+        "test_change": {
+          "logloss": -0.01414,
+          "mae": -0.1253
+        },
+        "tested": "2025-26 fit, 2026-27 to 2026-12-03 test"
+      },
+      "bye_diff": {
+        "adopted": true,
+        "coef": -0.1131,
+        "target": "margin",
+        "test_change": {
+          "logloss": -0.00727,
+          "mae": -0.0528
+        },
+        "tested": "2025-26 fit, 2026-27 to 2026-12-03 test"
+      },
+      "short_week": {
+        "adopted": false,
+        "coef": 0.0,
+        "target": "margin",
+        "test_change": null,
+        "tested": "2025-26 fit, 2026-27 to 2026-12-03 test"
+      },
+      "travel": {
+        "adopted": false,
+        "coef": 0.1764,
+        "target": "margin",
+        "test_change": {
+          "logloss": 0.00235,
+          "mae": 0.0531
+        },
+        "tested": "2025-26 fit, 2026-27 to 2026-12-03 test"
+      },
+      "tz_shift": {
+        "adopted": true,
+        "coef": 0.0342,
+        "target": "margin",
+        "test_change": {
+          "logloss": -4e-05,
+          "mae": -0.0012
+        },
+        "tested": "2025-26 fit, 2026-27 to 2026-12-03 test"
+      },
+      "qb_change": {
+        "adopted": false,
+        "coef": 2.428,
+        "target": "margin",
+        "test_change": {
+          "logloss": 0.00152,
+          "mae": -0.0689
+        },
+        "tested": "2025-26 fit, 2026-27 to 2026-12-03 test"
+      },
+      "wind": {
+        "adopted": true,
+        "coef": 0.0985,
+        "target": "total",
+        "test_change": {
+          "logloss": -0.00034,
+          "mae": -0.0043
+        },
+        "tested": "2025-26 fit, 2026-27 to 2026-12-03 test"
+      },
+      "cold": {
+        "adopted": true,
+        "coef": -2.8377,
+        "target": "total",
+        "test_change": {
+          "logloss": -0.00152,
+          "mae": -0.0189
+        },
+        "tested": "2025-26 fit, 2026-27 to 2026-12-03 test"
+      },
+      "precip": {
+        "adopted": true,
+        "coef": -1.5887,
+        "target": "total",
+        "test_change": {
+          "logloss": -0.00389,
+          "mae": -0.084
+        },
+        "tested": "2025-26 fit, 2026-27 to 2026-12-03 test"
+      }
+    }
+  },
+  "ncaaf": {
+    "margin_sigma": 13.4,
+    "total_sigma": 15.45,
+    "en_shift": 0.12,
+    "total_bias": 0.834,
+    "half_life": 60,
+    "ridge": 0.3,
+    "carryover": 0.95,
+    "trank_weight": 0.5,
+    "goal_weight": 0.5,
+    "margin_cap": null,
+    "model_margin_resid_sd": 16.761,
+    "ml_weight": 0.05,
+    "ml_weight_by_half": [
+      0.05,
+      0.3
+    ],
+    "ml_weight_logloss": {
+      "0.0": 0.4978,
+      "0.1": 0.4972,
+      "0.2": 0.4976,
+      "0.4": 0.5013
+    },
+    "spread_weight": 0.05,
+    "spread_weight_by_half": [
+      0.05,
+      0.15
+    ],
+    "spread_weight_logloss": {
+      "0.0": 0.6931,
+      "0.1": 0.6925,
+      "0.2": 0.6935,
+      "0.4": 0.7005
+    },
+    "total_weight": 0.0,
+    "total_weight_by_half": [
+      0.0,
+      0.0
+    ],
+    "total_weight_logloss": {
+      "0.0": 0.6927,
+      "0.1": 0.6956,
+      "0.2": 0.7,
+      "0.4": 0.7135
+    },
+    "tuned_on": "2025-26 walk-forward (958 games)",
+    "factors": {
+      "rest_diff": {
+        "adopted": false,
+        "coef": -0.4539,
+        "target": "margin",
+        "test_change": {
+          "logloss": 0.00243,
+          "mae": 0.0052
+        },
+        "tested": "2025-26 fit, 2026-27 to 2026-12-03 test"
+      },
+      "bye_diff": {
+        "adopted": false,
+        "coef": -3.0669,
+        "target": "margin",
+        "test_change": {
+          "logloss": 0.00292,
+          "mae": 0.0095
+        },
+        "tested": "2025-26 fit, 2026-27 to 2026-12-03 test"
+      },
+      "short_week": {
+        "adopted": false,
+        "coef": -10.7694,
+        "target": "margin",
+        "test_change": {
+          "logloss": 0.00053,
+          "mae": -0.0242
+        },
+        "tested": "2025-26 fit, 2026-27 to 2026-12-03 test"
+      },
+      "travel": {
+        "adopted": false,
+        "coef": 0.2644,
+        "target": "margin",
+        "test_change": {
+          "logloss": -0.00027,
+          "mae": -0.0071
+        },
+        "tested": "2025-26 fit, 2026-27 to 2026-12-03 test"
+      },
+      "tz_shift": {
+        "adopted": true,
+        "coef": 0.4353,
+        "target": "margin",
+        "test_change": {
+          "logloss": -0.00057,
+          "mae": -0.0022
+        },
+        "tested": "2025-26 fit, 2026-27 to 2026-12-03 test"
+      },
+      "qb_change": {
+        "adopted": false,
+        "coef": 0.0,
+        "target": "margin",
+        "test_change": null,
+        "tested": "2025-26 fit, 2026-27 to 2026-12-03 test"
+      },
+      "wind": {
+        "adopted": false,
+        "coef": -0.7019,
+        "target": "total",
+        "test_change": {
+          "logloss": 0.00079,
+          "mae": 0.0219
+        },
+        "tested": "2025-26 fit, 2026-27 to 2026-12-03 test"
+      },
+      "cold": {
+        "adopted": true,
+        "coef": -1.6781,
+        "target": "total",
+        "test_change": {
+          "logloss": -0.00049,
+          "mae": -0.0135
+        },
+        "tested": "2025-26 fit, 2026-27 to 2026-12-03 test"
+      },
+      "precip": {
+        "adopted": false,
+        "coef": -0.1325,
+        "target": "total",
+        "test_change": {
+          "logloss": 2e-05,
+          "mae": 0.001
+        },
+        "tested": "2025-26 fit, 2026-27 to 2026-12-03 test"
+      }
+    }
+  }
+}

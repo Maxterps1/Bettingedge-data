@@ -1,0 +1,160 @@
+{
+ "type": "user_parlay_log",
+ "owner": "user",
+ "log_date": "2026-12-08",
+ "logged_at": "2026-12-08T02:05:00-08:00",
+ "site_records": "excluded: this file is not imported into tracking or results.json (no 'picks' list); grade by hand or with a separate user-bets tracker",
+ "lines_snapshot": "Betting Edge odds_check.json / line snapshots updated 12:45-1:14 AM PT Dec 8; recheck lines before tip",
+ "ticket": {
+  "kind": "7-leg parlay (user's choice: 4 spreads + 3 college unders)",
+  "legs_count": 7,
+  "stake_units": null,
+  "parlay_price_estimate": "about +9000 if every leg is -110 (estimate; depends on the book's parlay pricing)",
+  "result": "pending"
+ },
+ "straight_bets": {
+  "stake_each_units": 1,
+  "price_each": -110,
+  "note": "user: each leg is also a straight bet at 1 unit, -110"
+ },
+ "legs": [
+  {
+   "leg": 1,
+   "date": "2026-12-08",
+   "sport": "NCAAB",
+   "game": "UAlbany Great Danes at Cornell Big Red",
+   "tip_time": "2026-12-08T16:00-08:00",
+   "tip_pt": "4:00 PM PT",
+   "market": "spread",
+   "bet": "Cornell Big Red -10.5",
+   "team": "Cornell Big Red",
+   "line": -10.5,
+   "price": -110,
+   "stake_units": 1,
+   "books_at_line": "all 6 books at -10.5 (FanDuel, BetRivers, Caesars -110)",
+   "result": "pending"
+  },
+  {
+   "leg": 2,
+   "date": "2026-12-08",
+   "sport": "NCAAB",
+   "game": "Colgate Raiders at Syracuse Orange",
+   "tip_time": "2026-12-08T16:00-08:00",
+   "tip_pt": "4:00 PM PT",
+   "market": "spread",
+   "bet": "Colgate Raiders +14.5",
+   "team": "Colgate Raiders",
+   "line": 14.5,
+   "price": -110,
+   "stake_units": 1,
+   "books_at_line": "DraftKings, BetMGM, bet365, Caesars +14.5; FanDuel and BetRivers only +13.5",
+   "result": "pending"
+  },
+  {
+   "leg": 3,
+   "date": "2026-12-08",
+   "sport": "NCAAB",
+   "game": "Evansville Purple Aces at Ball State Cardinals",
+   "tip_time": "2026-12-08T16:00-08:00",
+   "tip_pt": "4:00 PM PT",
+   "market": "spread",
+   "bet": "Evansville Purple Aces +3.5",
+   "team": "Evansville Purple Aces",
+   "line": 3.5,
+   "price": -110,
+   "stake_units": 1,
+   "books_at_line": "DraftKings (+3.5, Evansville side -117) and bet365 (+3.5, Evansville side -122); consensus is +2.5 and games.json edge_side shows 'Evansville +2.5'",
+   "result": "pending"
+  },
+  {
+   "leg": 4,
+   "date": "2026-12-08",
+   "sport": "NBA",
+   "game": "Boston Celtics at Atlanta Hawks",
+   "tip_time": "2026-12-08T16:00-08:00",
+   "tip_pt": "4:00 PM PT",
+   "market": "spread",
+   "bet": "Atlanta Hawks +5.5",
+   "team": "Atlanta Hawks",
+   "line": 5.5,
+   "price": -110,
+   "stake_units": 1,
+   "books_at_line": "all books +5.5 (FanDuel, BetMGM, Unibet -110)",
+   "injury_note": "Hawks: CJ McCollum Out, Luguentz Dort Out",
+   "result": "pending"
+  },
+  {
+   "leg": 5,
+   "date": "2026-12-08",
+   "sport": "NCAAB",
+   "game": "Green Bay Phoenix at Bradley Braves",
+   "tip_time": "2026-12-08T17:00-08:00",
+   "tip_pt": "5:00 PM PT",
+   "market": "total",
+   "bet": "Under 133.5",
+   "side": "Under",
+   "line": 133.5,
+   "price": -110,
+   "stake_units": 1,
+   "books_at_line": "all books 133.5; under price -110 to -117",
+   "result": "pending"
+  },
+  {
+   "leg": 6,
+   "date": "2026-12-08",
+   "sport": "NCAAB",
+   "game": "Morgan State Bears at George Mason Patriots",
+   "tip_time": "2026-12-08T16:00-08:00",
+   "tip_pt": "4:00 PM PT",
+   "market": "total",
+   "bet": "Under 141.5",
+   "side": "Under",
+   "line": 141.5,
+   "price": -110,
+   "stake_units": 1,
+   "books_at_line": "DraftKings, BetRivers, BetMGM 141.5; FanDuel, bet365, Caesars 140.5 (a lower under number)",
+   "result": "pending"
+  },
+  {
+   "leg": 7,
+   "date": "2026-12-08",
+   "sport": "NCAAB",
+   "game": "Hampton Pirates at Wake Forest Demon Deacons",
+   "tip_time": "2026-12-08T16:00-08:00",
+   "tip_pt": "4:00 PM PT",
+   "market": "total",
+   "bet": "Under 142.5",
+   "side": "Under",
+   "line": 142.5,
+   "price": -110,
+   "stake_units": 1,
+   "books_at_line": "DraftKings, BetMGM, bet365 142.5; FanDuel, BetRivers 141.5; Caesars 142",
+   "result": "pending"
+  }
+ ],
+ "grading_rules": {
+  "spread": "team covers if (team score - opponent score) + line > 0; push if = 0",
+  "total": "under wins if final total < line; push if =",
+  "straight_units": "win +0.909 at -110, loss -1, push 0",
+  "parlay": "wins only if all 7 legs win; a push leg typically drops the parlay to 6 legs (book rules vary)"
+ },
+ "results_summary": {
+  "straights": "pending",
+  "parlay": "pending"
+ },
+ "placed": {
+  "stake_usd": 20,
+  "type": "7-leg parlay",
+  "approx_payout_usd": 1831,
+  "actual_lines": [
+   "Cornell -10.5 -110",
+   "Colgate +14.5 -110",
+   "Evansville +3.0 -110",
+   "Atlanta Hawks +5.5 -112",
+   "Green Bay at Bradley Under 133.5 -110",
+   "Morgan State at George Mason Under 140.5 -110",
+   "Hampton at Wake Forest Under 142.0 -110"
+  ],
+  "note": "user's slip screenshot 2:04 AM PT; grade with these lines"
+ }
+}

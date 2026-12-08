@@ -1,0 +1,4 @@
+# Optional manual lines (python run_daily.py --lines-csv inputs/my_lines.csv). Any blank field keeps the feed value.
+# Identify the game by ESPN game_id or by home_abbr/away_abbr. Spreads are from the HOME team's view.
+sport,game_id,home_abbr,away_abbr,spread_home,spread_odds_home,spread_odds_away,ml_home,ml_away,total,over_odds,under_odds,book
+nba,,MIA,WSH,-10.5,-110,-110,-478,368,230.5,-110,-110,MyBook
