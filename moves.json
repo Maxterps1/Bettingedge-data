@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T05:23:04Z",
+  "updated_at": "2026-12-08T05:45:43Z",
   "moves": [
     {
       "sport": "NHL",
@@ -36,8 +36,8 @@
       "tip_time": "2026-12-08T16:00-08:00",
       "market": "moneyline",
       "from": "Columbia Lions 73% win chance (no-vig)",
-      "to": "Columbia Lions 67% win chance (no-vig)",
-      "change": "+22% relative toward Hofstra Pride",
+      "to": "Columbia Lions 66% win chance (no-vig)",
+      "change": "+23% relative toward Hofstra Pride",
       "why": "reverse line movement (line moved against the side most tickets are on)",
       "public_vs_sharp": "Public split not available",
       "model_view": "No locksAI projection for this game yet",
@@ -58,18 +58,32 @@
       "play_note": "Playbook (moneyline move, sharp money): won 22.3% straight up; followed side's average closing no-vig chance 24.0%. Not a guarantee."
     },
     {
-      "sport": "NHL",
-      "game": "Vegas Golden Knights at Montreal Canadiens",
-      "detected_at": "Dec 7, 9:23 PM PT",
+      "sport": "NBA",
+      "game": "Boston Celtics at Atlanta Hawks",
+      "detected_at": "Dec 7, 9:45 PM PT",
+      "tip_time": "2026-12-08T16:00-08:00",
+      "market": "spread",
+      "from": "Atlanta Hawks +3.5",
+      "to": "Atlanta Hawks +5.5",
+      "change": "+2 pts toward Boston Celtics",
+      "why": "sharp-money signal (money % well above tickets % on that side)",
+      "public_vs_sharp": "Spread: 52% of tickets and 79% of money on Boston Celtics (money heavier than tickets: bigger bettors agree)",
+      "model_view": "No locksAI projection for this game yet",
+      "play_note": "Playbook (spread move, sharp money): fading at the new number won 57.9% (n=107), a small historical lean to fade. Not a guarantee."
+    },
+    {
+      "sport": "NBA",
+      "game": "Boston Celtics at Atlanta Hawks",
+      "detected_at": "Dec 7, 9:45 PM PT",
       "tip_time": "2026-12-08T16:00-08:00",
       "market": "total",
-      "from": "6.5",
-      "to": "6",
-      "change": "-0.5 goals toward the under",
-      "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Public split not available",
+      "from": "213.5",
+      "to": "216.5",
+      "change": "+3 pts toward the over",
+      "why": "public side (most tickets are on the side the line moved toward)",
+      "public_vs_sharp": "Spread: 52% of tickets and 79% of money on Boston Celtics (money heavier than tickets: bigger bettors agree)",
       "model_view": "No locksAI projection for this game yet",
-      "play_note": "Playbook (total move, reverse line movement): fading at the new number won 57.7% (n=279), a small historical lean to fade. Not a guarantee."
+      "play_note": "Playbook (total move, public side): following at the new number won 52.6% (n=352), a small historical lean to follow. Not a guarantee."
     },
     {
       "sport": "NHL",

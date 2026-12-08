@@ -1,75 +1,75 @@
 {
- "generated_at": "2026-12-08T05:25:52Z",
+ "generated_at": "2026-12-08T05:46:02Z",
  "note": "Poll this file; refetch a feed only when its version changes. Ages are as of generated_at.",
  "feeds": [
   {
    "file": "football_week.json",
-   "updated_at": "2026-12-08T05:22:11Z",
-   "version": "fb7ec50c869a",
-   "bytes": 5580,
+   "updated_at": "2026-12-08T05:43:00Z",
+   "version": "5f821e892cd4",
+   "bytes": 5593,
    "rows": 16,
+   "expected_refresh_minutes": 180,
+   "age_minutes_at_generation": 3,
+   "status": "fresh"
+  },
+  {
+   "file": "games.json",
+   "updated_at": "2026-12-08T05:42:06Z",
+   "version": "7d3e7c348f5f",
+   "bytes": 27386,
+   "rows": 78,
    "expected_refresh_minutes": 180,
    "age_minutes_at_generation": 4,
    "status": "fresh"
   },
   {
-   "file": "games.json",
-   "updated_at": "2026-12-08T05:20:29Z",
-   "version": "06bb94cb9de7",
-   "bytes": 26848,
-   "rows": 78,
-   "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 5,
-   "status": "fresh"
-  },
-  {
    "file": "health.json",
-   "updated_at": "2026-12-08T05:23:04Z",
-   "version": "6a2a6ea1d657",
-   "bytes": 7723,
+   "updated_at": "2026-12-08T05:45:43Z",
+   "version": "36293a76dcde",
+   "bytes": 7824,
    "rows": 20,
    "expected_refresh_minutes": 60,
-   "age_minutes_at_generation": 3,
+   "age_minutes_at_generation": 0,
    "status": "fresh"
   },
   {
    "file": "injuries.json",
-   "updated_at": "2026-12-03T20:19:26Z",
-   "version": "59ed366f5d00",
-   "bytes": 39340,
-   "rows": 40,
+   "updated_at": "2026-12-08T05:37:45Z",
+   "version": "b7d6bdd3da3e",
+   "bytes": 22925,
+   "rows": 23,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 6306,
-   "status": "stale"
+   "age_minutes_at_generation": 8,
+   "status": "fresh"
   },
   {
    "file": "model.json",
-   "updated_at": "2026-12-03T20:19:26Z",
-   "version": "ad5ffd25a668",
-   "bytes": 4081,
+   "updated_at": "2026-12-08T05:37:45Z",
+   "version": "073774e7849d",
+   "bytes": 4058,
    "rows": null,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 6306,
-   "status": "stale"
+   "age_minutes_at_generation": 8,
+   "status": "fresh"
   },
   {
    "file": "moves.json",
-   "updated_at": "2026-12-08T05:23:04Z",
-   "version": "f415e9c701f5",
-   "bytes": 8656,
-   "rows": 12,
+   "updated_at": "2026-12-08T05:45:43Z",
+   "version": "2de8215d6bb2",
+   "bytes": 9461,
+   "rows": 13,
    "expected_refresh_minutes": 60,
-   "age_minutes_at_generation": 3,
+   "age_minutes_at_generation": 0,
    "status": "fresh"
   },
   {
    "file": "odds_check.json",
-   "updated_at": "2026-12-08T05:22:59Z",
-   "version": "accff887958f",
-   "bytes": 157062,
-   "rows": 101,
+   "updated_at": "2026-12-08T05:45:42Z",
+   "version": "2fafdb3b0f67",
+   "bytes": 156090,
+   "rows": 100,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 3,
+   "age_minutes_at_generation": 0,
    "status": "fresh"
   },
   {
@@ -79,38 +79,38 @@
    "bytes": 3280,
    "rows": 4,
    "expected_refresh_minutes": 1440,
-   "age_minutes_at_generation": 6412,
+   "age_minutes_at_generation": 6432,
    "status": "stale"
   },
   {
    "file": "player_props.json",
-   "updated_at": "2026-12-03T20:19:26Z",
-   "version": "af45a6c5c363",
-   "bytes": 122811,
+   "updated_at": "2026-12-08T05:37:45Z",
+   "version": "55f02be5089c",
+   "bytes": 122541,
    "rows": 300,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 6306,
-   "status": "stale"
+   "age_minutes_at_generation": 8,
+   "status": "fresh"
   },
   {
    "file": "public.json",
-   "updated_at": "2026-12-08T05:23:04Z",
-   "version": "a3283dd0dac4",
-   "bytes": 20887,
-   "rows": 44,
+   "updated_at": "2026-12-08T05:45:43Z",
+   "version": "a46910446ae2",
+   "bytes": 21860,
+   "rows": 46,
    "expected_refresh_minutes": 60,
-   "age_minutes_at_generation": 3,
+   "age_minutes_at_generation": 0,
    "status": "fresh"
   },
   {
    "file": "results.json",
-   "updated_at": "2026-12-03T20:19:32Z",
-   "version": "e6c86ff2845c",
-   "bytes": 16192,
+   "updated_at": "2026-12-08T05:44:59Z",
+   "version": "bd3adc75bb02",
+   "bytes": 25000,
    "rows": null,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 6306,
-   "status": "stale"
+   "age_minutes_at_generation": 1,
+   "status": "fresh"
   },
   {
    "file": "status.json",
@@ -119,18 +119,18 @@
    "bytes": 85,
    "rows": null,
    "expected_refresh_minutes": 1440,
-   "age_minutes_at_generation": 0,
+   "age_minutes_at_generation": 21,
    "status": "fresh"
   },
   {
    "file": "ufc.json",
-   "updated_at": "2026-12-03T20:19:33Z",
-   "version": "98d2c6ccd337",
-   "bytes": 29843,
-   "rows": 2,
+   "updated_at": "2026-12-08T05:44:59Z",
+   "version": "d50d93babcd7",
+   "bytes": 18252,
+   "rows": 1,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 6306,
-   "status": "stale"
+   "age_minutes_at_generation": 1,
+   "status": "fresh"
   }
  ]
 }

@@ -1,597 +1,6 @@
 {
-  "updated_at": "2026-12-03T20:19:33Z",
+  "updated_at": "2026-12-08T05:44:59Z",
   "events": [
-    {
-      "event": "UFC Fight Night: Adesanya vs Kopylov",
-      "date": "2026-12-05T07:00-08:00",
-      "venue": "ANB Arena, Riyadh, Saudi Arabia",
-      "fights": [
-        {
-          "card": "Main card",
-          "weight_class": "Middleweight",
-          "fighter_a": "Israel Adesanya",
-          "fighter_b": "Roman Kopylov",
-          "a_win_prob": "46%",
-          "b_win_prob": "54%",
-          "model_line_a": "+116",
-          "model_line_b": "-116",
-          "market_a": "-179",
-          "market_b": "+145",
-          "edge_a": "-6.5%",
-          "edge_b": "+1.2%",
-          "books": [
-            {
-              "book": "FanDuel",
-              "a": "-184",
-              "b": "+142"
-            },
-            {
-              "book": "DraftKings",
-              "a": "-175",
-              "b": "+145"
-            },
-            {
-              "book": "BetMGM",
-              "a": "-185",
-              "b": "+150"
-            },
-            {
-              "book": "bet365",
-              "a": "-175",
-              "b": "+145"
-            }
-          ],
-          "pick": "",
-          "confidence": "",
-          "reasoning": "",
-          "risk": "No pick: no qualifying edge against the market.",
-          "note": "goes the distance (model, information only): 46%; over 4.5 rounds: market 48%, model 47% (rounds model not adopted: it lost to the market in the backtest); edge = expected value at the best book price using locksAI blended 0.10 with the market no-vig chance (win % shown is the raw rating); 4 books quoted"
-        },
-        {
-          "card": "Main card",
-          "weight_class": "Welterweight",
-          "fighter_a": "Ian Machado Garry",
-          "fighter_b": "Yaroslav Amosov",
-          "a_win_prob": "65%",
-          "b_win_prob": "35%",
-          "model_line_a": "-188",
-          "model_line_b": "+188",
-          "market_a": "-165",
-          "market_b": "+135",
-          "edge_a": "+0.5%",
-          "edge_b": "-2.8%",
-          "books": [
-            {
-              "book": "Caesars",
-              "a": "-170",
-              "b": "+143"
-            },
-            {
-              "book": "FanDuel",
-              "a": "-178",
-              "b": "+138"
-            },
-            {
-              "book": "DraftKings",
-              "a": "-148",
-              "b": "+124"
-            },
-            {
-              "book": "BetMGM",
-              "a": "-165",
-              "b": "+135"
-            },
-            {
-              "book": "bet365",
-              "a": "-150",
-              "b": "+125"
-            }
-          ],
-          "pick": "",
-          "confidence": "",
-          "reasoning": "",
-          "risk": "No pick: no qualifying edge against the market.",
-          "note": "goes the distance (model, information only): 51%; over 4.5 rounds: market 64%, model 51% (rounds model not adopted: it lost to the market in the backtest); edge = expected value at the best book price using locksAI blended 0.10 with the market no-vig chance (win % shown is the raw rating); 5 books quoted"
-        },
-        {
-          "card": "Main card",
-          "weight_class": "Featherweight",
-          "fighter_a": "Luke Riley",
-          "fighter_b": "Gabriel Santos",
-          "a_win_prob": "67%",
-          "b_win_prob": "33%",
-          "model_line_a": "-199",
-          "model_line_b": "+199",
-          "market_a": "-125",
-          "market_b": "+105",
-          "edge_a": "-1.8%",
-          "edge_b": "-6.4%",
-          "books": [
-            {
-              "book": "FanDuel",
-              "a": "-130",
-              "b": "+106"
-            },
-            {
-              "book": "DraftKings",
-              "a": "-125",
-              "b": "+105"
-            },
-            {
-              "book": "BetMGM",
-              "a": "-125",
-              "b": "+105"
-            },
-            {
-              "book": "bet365",
-              "a": "-125",
-              "b": "+105"
-            }
-          ],
-          "pick": "",
-          "confidence": "",
-          "reasoning": "",
-          "risk": "No pick: no qualifying edge against the market.",
-          "note": "goes the distance (model, information only): 46%; over 2.5 rounds: market 46%, model 50% (rounds model not adopted: it lost to the market in the backtest); edge = expected value at the best book price using locksAI blended 0.10 with the market no-vig chance (win % shown is the raw rating); 4 books quoted"
-        },
-        {
-          "card": "Main card",
-          "weight_class": "Welterweight",
-          "fighter_a": "Levan Chokheli",
-          "fighter_b": "Islam Dulatov",
-          "a_win_prob": "44%",
-          "b_win_prob": "56%",
-          "model_line_a": "+128",
-          "model_line_b": "-128",
-          "market_a": "+135",
-          "market_b": "-162",
-          "edge_a": "-3.5%",
-          "edge_b": "-4.2%",
-          "books": [
-            {
-              "book": "BetMGM",
-              "a": "+135",
-              "b": "-165"
-            },
-            {
-              "book": "bet365",
-              "a": "+135",
-              "b": "-160"
-            }
-          ],
-          "pick": "",
-          "confidence": "",
-          "reasoning": "",
-          "risk": "No pick: no qualifying edge against the market.",
-          "note": "a fighter has fewer than 2 rated fights, rating is mostly a prior; goes the distance (model, information only): 33%; over 1.5 rounds: market 38%, model 53% (rounds model not adopted: it lost to the market in the backtest); edge = expected value at the best book price using locksAI blended 0.10 with the market no-vig chance (win % shown is the raw rating); 2 books quoted"
-        },
-        {
-          "card": "Main card",
-          "weight_class": "Lightweight",
-          "fighter_a": "Mairon Santos",
-          "fighter_b": "Akbar Abdullaev",
-          "a_win_prob": "71%",
-          "b_win_prob": "29%",
-          "model_line_a": "-247",
-          "model_line_b": "+247",
-          "market_a": "+260",
-          "market_b": "-325",
-          "edge_a": "+16.6%",
-          "edge_b": "-9.6%",
-          "books": [
-            {
-              "book": "Caesars",
-              "a": "+250",
-              "b": "-320"
-            },
-            {
-              "book": "FanDuel",
-              "a": "+260",
-              "b": "-340"
-            },
-            {
-              "book": "DraftKings",
-              "a": "+260",
-              "b": "-325"
-            },
-            {
-              "book": "BetMGM",
-              "a": "+275",
-              "b": "-350"
-            },
-            {
-              "book": "bet365",
-              "a": "+260",
-              "b": "-320"
-            }
-          ],
-          "pick": "",
-          "confidence": "",
-          "reasoning": "",
-          "risk": "No pick: no qualifying edge against the market.",
-          "note": "a fighter has fewer than 2 rated fights, rating is mostly a prior; goes the distance (model, information only): 42%; over 1.5 rounds: market 54%, model 60% (rounds model not adopted: it lost to the market in the backtest); edge = expected value at the best book price using locksAI blended 0.10 with the market no-vig chance (win % shown is the raw rating); 5 books quoted"
-        },
-        {
-          "card": "Main card",
-          "weight_class": "Light Heavyweight",
-          "fighter_a": "Magomed Tuchalov",
-          "fighter_b": "Ion Cutelaba",
-          "a_win_prob": "47%",
-          "b_win_prob": "53%",
-          "model_line_a": "+114",
-          "model_line_b": "-114",
-          "market_a": "-180",
-          "market_b": "+150",
-          "edge_a": "-6.4%",
-          "edge_b": "+1.2%",
-          "books": [
-            {
-              "book": "Caesars",
-              "a": "-180",
-              "b": "+150"
-            },
-            {
-              "book": "FanDuel",
-              "a": "-192",
-              "b": "+154"
-            },
-            {
-              "book": "DraftKings",
-              "a": "-180",
-              "b": "+150"
-            },
-            {
-              "book": "BetMGM",
-              "a": "-185",
-              "b": "+150"
-            },
-            {
-              "book": "bet365",
-              "a": "-180",
-              "b": "+150"
-            }
-          ],
-          "pick": "",
-          "confidence": "",
-          "reasoning": "",
-          "risk": "No pick: no qualifying edge against the market.",
-          "note": "a fighter has fewer than 2 rated fights, rating is mostly a prior; goes the distance (model, information only): 43%; over 1.5 rounds: market 54%, model 60% (rounds model not adopted: it lost to the market in the backtest); edge = expected value at the best book price using locksAI blended 0.10 with the market no-vig chance (win % shown is the raw rating); 5 books quoted"
-        },
-        {
-          "card": "Prelims",
-          "weight_class": "Light Heavyweight",
-          "fighter_a": "Uran Satybaldiev",
-          "fighter_b": "Ivan Gnizditskiy",
-          "a_win_prob": "56%",
-          "b_win_prob": "44%",
-          "model_line_a": "-127",
-          "model_line_b": "+127",
-          "market_a": "-145",
-          "market_b": "+120",
-          "edge_a": "-3.7%",
-          "edge_b": "-2.1%",
-          "books": [
-            {
-              "book": "Caesars",
-              "a": "-150",
-              "b": "+125"
-            },
-            {
-              "book": "FanDuel",
-              "a": "-144",
-              "b": "+118"
-            },
-            {
-              "book": "DraftKings",
-              "a": "-142",
-              "b": "+120"
-            },
-            {
-              "book": "BetMGM",
-              "a": "-145",
-              "b": "+120"
-            },
-            {
-              "book": "bet365",
-              "a": "-150",
-              "b": "+125"
-            }
-          ],
-          "pick": "",
-          "confidence": "",
-          "reasoning": "",
-          "risk": "No pick: no qualifying edge against the market.",
-          "note": "a fighter has fewer than 2 rated fights, rating is mostly a prior; goes the distance (model, information only): 39%; over 1.5 rounds: market 47%, model 58% (rounds model not adopted: it lost to the market in the backtest); edge = expected value at the best book price using locksAI blended 0.10 with the market no-vig chance (win % shown is the raw rating); 5 books quoted"
-        },
-        {
-          "card": "Prelims",
-          "weight_class": "Bantamweight",
-          "fighter_a": "Abdul Hussein",
-          "fighter_b": "Hecher Sosa",
-          "a_win_prob": "45%",
-          "b_win_prob": "55%",
-          "model_line_a": "+125",
-          "model_line_b": "-125",
-          "market_a": "-186",
-          "market_b": "+153",
-          "edge_a": "-6.0%",
-          "edge_b": "+2.8%",
-          "books": [
-            {
-              "book": "Caesars",
-              "a": "-190",
-              "b": "+160"
-            },
-            {
-              "book": "FanDuel",
-              "a": "-188",
-              "b": "+152"
-            },
-            {
-              "book": "DraftKings",
-              "a": "-185",
-              "b": "+154"
-            },
-            {
-              "book": "bet365",
-              "a": "-180",
-              "b": "+150"
-            }
-          ],
-          "pick": "",
-          "confidence": "",
-          "reasoning": "",
-          "risk": "No pick: no qualifying edge against the market.",
-          "note": "a fighter has fewer than 2 rated fights, rating is mostly a prior; goes the distance (model, information only): 56%; over 2.5 rounds: market 58%, model 59% (rounds model not adopted: it lost to the market in the backtest); edge = expected value at the best book price using locksAI blended 0.10 with the market no-vig chance (win % shown is the raw rating); 4 books quoted"
-        },
-        {
-          "card": "Prelims",
-          "weight_class": "Lightweight",
-          "fighter_a": "Mateusz Rębecki",
-          "fighter_b": "Elves Brener",
-          "a_win_prob": "58%",
-          "b_win_prob": "42%",
-          "model_line_a": "-138",
-          "model_line_b": "+138",
-          "market_a": "-134",
-          "market_b": "+110",
-          "edge_a": "-1.1%",
-          "edge_b": "-0.8%",
-          "books": [
-            {
-              "book": "Caesars",
-              "a": "-130",
-              "b": "+110"
-            },
-            {
-              "book": "FanDuel",
-              "a": "-134",
-              "b": "+110"
-            },
-            {
-              "book": "DraftKings",
-              "a": "-135",
-              "b": "+114"
-            },
-            {
-              "book": "BetMGM",
-              "a": "-145",
-              "b": "+120"
-            },
-            {
-              "book": "bet365",
-              "a": "-125",
-              "b": "+105"
-            }
-          ],
-          "pick": "",
-          "confidence": "",
-          "reasoning": "",
-          "risk": "No pick: no qualifying edge against the market.",
-          "note": "goes the distance (model, information only): 42%; over 2.5 rounds: market 52%, model 47% (rounds model not adopted: it lost to the market in the backtest); edge = expected value at the best book price using locksAI blended 0.10 with the market no-vig chance (win % shown is the raw rating); 5 books quoted"
-        },
-        {
-          "card": "Prelims",
-          "weight_class": "Middleweight",
-          "fighter_a": "Modestino Rodrigues",
-          "fighter_b": "Matthieu Letho Duclos",
-          "a_win_prob": "48%",
-          "b_win_prob": "52%",
-          "model_line_a": "+108",
-          "model_line_b": "-108",
-          "market_a": "+105",
-          "market_b": "-125",
-          "edge_a": "-3.9%",
-          "edge_b": "-4.4%",
-          "books": [
-            {
-              "book": "bet365",
-              "a": "+105",
-              "b": "-125"
-            }
-          ],
-          "pick": "",
-          "confidence": "",
-          "reasoning": "",
-          "risk": "No pick: no qualifying edge against the market.",
-          "note": "a fighter has fewer than 2 rated fights, rating is mostly a prior; goes the distance (model, information only): 28%; over 1.5 rounds: market 35%, model 50% (rounds model not adopted: it lost to the market in the backtest); edge = expected value at the best book price using locksAI blended 0.10 with the market no-vig chance (win % shown is the raw rating); 1 books quoted"
-        },
-        {
-          "card": "Prelims",
-          "weight_class": "Flyweight",
-          "fighter_a": "Bruno Silva",
-          "fighter_b": "Jafel Filho",
-          "a_win_prob": "39%",
-          "b_win_prob": "61%",
-          "model_line_a": "+159",
-          "model_line_b": "-159",
-          "market_a": "+110",
-          "market_b": "-135",
-          "edge_a": "-4.4%",
-          "edge_b": "-0.4%",
-          "books": [
-            {
-              "book": "Caesars",
-              "a": "+105",
-              "b": "-125"
-            },
-            {
-              "book": "FanDuel",
-              "a": "+112",
-              "b": "-138"
-            },
-            {
-              "book": "DraftKings",
-              "a": "+114",
-              "b": "-135"
-            },
-            {
-              "book": "BetMGM",
-              "a": "+110",
-              "b": "-135"
-            },
-            {
-              "book": "bet365",
-              "a": "+110",
-              "b": "-130"
-            }
-          ],
-          "pick": "",
-          "confidence": "",
-          "reasoning": "",
-          "risk": "No pick: no qualifying edge against the market.",
-          "note": "goes the distance (model, information only): 31%; over 2.5 rounds: market 53%, model 36% (rounds model not adopted: it lost to the market in the backtest); edge = expected value at the best book price using locksAI blended 0.10 with the market no-vig chance (win % shown is the raw rating); 5 books quoted"
-        },
-        {
-          "card": "Prelims",
-          "weight_class": "Bantamweight",
-          "fighter_a": "Pavel Andrusca",
-          "fighter_b": "Mehemmedeli Osmanli",
-          "a_win_prob": "73%",
-          "b_win_prob": "27%",
-          "model_line_a": "-267",
-          "model_line_b": "+267",
-          "market_a": "-135",
-          "market_b": "+112",
-          "edge_a": "-0.9%",
-          "edge_b": "-7.8%",
-          "books": [
-            {
-              "book": "FanDuel",
-              "a": "-138",
-              "b": "+112"
-            },
-            {
-              "book": "DraftKings",
-              "a": "-135",
-              "b": "+114"
-            },
-            {
-              "book": "BetMGM",
-              "a": "-135",
-              "b": "+110"
-            }
-          ],
-          "pick": "",
-          "confidence": "",
-          "reasoning": "",
-          "risk": "No pick: no qualifying edge against the market.",
-          "note": "a fighter has fewer than 2 rated fights, rating is mostly a prior; goes the distance (model, information only): 52%; over 2.5 rounds: market 57%, model 55% (rounds model not adopted: it lost to the market in the backtest); edge = expected value at the best book price using locksAI blended 0.10 with the market no-vig chance (win % shown is the raw rating); 3 books quoted"
-        },
-        {
-          "card": "Prelims",
-          "weight_class": "Middleweight",
-          "fighter_a": "Marco Tulio",
-          "fighter_b": "JunYong Park",
-          "a_win_prob": "51%",
-          "b_win_prob": "49%",
-          "model_line_a": "-102",
-          "model_line_b": "+102",
-          "market_a": "-180",
-          "market_b": "+150",
-          "edge_a": "-5.1%",
-          "edge_b": "+0.3%",
-          "books": [
-            {
-              "book": "Caesars",
-              "a": "-180",
-              "b": "+150"
-            },
-            {
-              "book": "FanDuel",
-              "a": "-176",
-              "b": "+142"
-            },
-            {
-              "book": "DraftKings",
-              "a": "-185",
-              "b": "+154"
-            },
-            {
-              "book": "BetMGM",
-              "a": "-180",
-              "b": "+145"
-            },
-            {
-              "book": "bet365",
-              "a": "-180",
-              "b": "+150"
-            }
-          ],
-          "pick": "",
-          "confidence": "",
-          "reasoning": "",
-          "risk": "No pick: no qualifying edge against the market.",
-          "note": "goes the distance (model, information only): 48%; over 2.5 rounds: market 55%, model 52% (rounds model not adopted: it lost to the market in the backtest); edge = expected value at the best book price using locksAI blended 0.10 with the market no-vig chance (win % shown is the raw rating); 5 books quoted"
-        },
-        {
-          "card": "Prelims",
-          "weight_class": "Middleweight",
-          "fighter_a": "Anvarbek Daniyalbekov",
-          "fighter_b": "Robert Bryczek",
-          "a_win_prob": "55%",
-          "b_win_prob": "45%",
-          "model_line_a": "-120",
-          "model_line_b": "+120",
-          "market_a": "-250",
-          "market_b": "+205",
-          "edge_a": "-4.3%",
-          "edge_b": "+8.4%",
-          "books": [
-            {
-              "book": "Caesars",
-              "a": "-250",
-              "b": "+205"
-            },
-            {
-              "book": "FanDuel",
-              "a": "-265",
-              "b": "+210"
-            },
-            {
-              "book": "DraftKings",
-              "a": "-285",
-              "b": "+230"
-            },
-            {
-              "book": "BetMGM",
-              "a": "-235",
-              "b": "+190"
-            },
-            {
-              "book": "bet365",
-              "a": "-250",
-              "b": "+205"
-            }
-          ],
-          "pick": "",
-          "confidence": "",
-          "reasoning": "",
-          "risk": "No pick: no qualifying edge against the market.",
-          "note": "a fighter has fewer than 2 rated fights, rating is mostly a prior; goes the distance (model, information only): 52%; over 2.5 rounds: market 43%, model 55% (rounds model not adopted: it lost to the market in the backtest); edge = expected value at the best book price using locksAI blended 0.10 with the market no-vig chance (win % shown is the raw rating); 5 books quoted"
-        }
-      ]
-    },
     {
       "event": "UFC 335: Oliveira vs. Lopes",
       "date": "2026-12-12T14:00-08:00",
@@ -607,19 +16,19 @@
           "model_line_a": "-202",
           "model_line_b": "+202",
           "market_a": "-150",
-          "market_b": "+120",
-          "edge_a": "-1.6%",
-          "edge_b": "-3.7%",
+          "market_b": "+125",
+          "edge_a": "-0.5%",
+          "edge_b": "-6.4%",
           "books": [
             {
               "book": "Caesars",
-              "a": "-140",
-              "b": "+118"
+              "a": "-150",
+              "b": "+125"
             },
             {
               "book": "FanDuel",
-              "a": "-162",
-              "b": "+126"
+              "a": "-154",
+              "b": "+120"
             },
             {
               "book": "DraftKings",
@@ -629,7 +38,7 @@
             {
               "book": "BetMGM",
               "a": "-150",
-              "b": "+115"
+              "b": "+125"
             },
             {
               "book": "bet365",
@@ -641,7 +50,7 @@
           "confidence": "",
           "reasoning": "",
           "risk": "No pick: no qualifying edge against the market.",
-          "note": "goes the distance (model, information only): 33%; edge = expected value at the best book price using locksAI blended 0.10 with the market no-vig chance (win % shown is the raw rating); 5 books quoted"
+          "note": "goes the distance (model, information only): 33%; over 2.5 rounds: market 48%, model 50% (rounds model not adopted: it lost to the market in the backtest); edge = expected value at the best book price using locksAI blended 0.10 with the market no-vig chance (win % shown is the raw rating); 5 books quoted"
         },
         {
           "card": "Main card",
@@ -652,20 +61,20 @@
           "b_win_prob": "39%",
           "model_line_a": "-158",
           "model_line_b": "+158",
-          "market_a": "+160",
+          "market_a": "+165",
           "market_b": "-200",
-          "edge_a": "+10.4%",
-          "edge_b": "-7.5%",
+          "edge_a": "+8.2%",
+          "edge_b": "-4.6%",
           "books": [
             {
               "book": "Caesars",
-              "a": "+160",
-              "b": "-190"
+              "a": "+165",
+              "b": "-195"
             },
             {
               "book": "FanDuel",
-              "a": "+158",
-              "b": "-205"
+              "a": "+162",
+              "b": "-210"
             },
             {
               "book": "DraftKings",
@@ -674,20 +83,20 @@
             },
             {
               "book": "BetMGM",
-              "a": "+150",
+              "a": "+165",
               "b": "-200"
             },
             {
               "book": "bet365",
-              "a": "+160",
-              "b": "-190"
+              "a": "+150",
+              "b": "-180"
             }
           ],
           "pick": "Alex Pereira ML +180 (DraftKings)",
           "confidence": "medium",
-          "reasoning": "locksAI rating gives Alex Pereira 61% vs market no-vig 37%; blended 39% (model weight 0.10); expected value +10.4% at the best price.",
+          "reasoning": "locksAI rating gives Alex Pereira 61% vs market no-vig 36%; blended 39% (model weight 0.10); expected value +8.2% at the best price.",
           "risk": "Paper pick only. In the 2026 backtest the closing market beat locksAI on every measure; this is not a proven edge. Check news (weight cut, short-notice replacement).",
-          "note": "goes the distance (model, information only): 25%; edge = expected value at the best book price using locksAI blended 0.10 with the market no-vig chance (win % shown is the raw rating); 5 books quoted"
+          "note": "goes the distance (model, information only): 25%; over 1.5 rounds: market 49%, model 63% (rounds model not adopted: it lost to the market in the backtest); edge = expected value at the best book price using locksAI blended 0.10 with the market no-vig chance (win % shown is the raw rating); 5 books quoted"
         },
         {
           "card": "Main card",
@@ -698,27 +107,114 @@
           "b_win_prob": "37%",
           "model_line_a": "-173",
           "model_line_b": "+173",
-          "market_a": "-227",
-          "market_b": "+187",
-          "edge_a": "-4.2%",
-          "edge_b": "-2.3%",
+          "market_a": "-240",
+          "market_b": "+195",
+          "edge_a": "-3.7%",
+          "edge_b": "-1.3%",
           "books": [
             {
-              "book": "DraftKings",
+              "book": "Caesars",
               "a": "-230",
               "b": "+190"
             },
             {
+              "book": "FanDuel",
+              "a": "-245",
+              "b": "+186"
+            },
+            {
+              "book": "DraftKings",
+              "a": "-238",
+              "b": "+195"
+            },
+            {
+              "book": "BetMGM",
+              "a": "-250",
+              "b": "+200"
+            },
+            {
               "book": "bet365",
-              "a": "-225",
-              "b": "+185"
+              "a": "-240",
+              "b": "+195"
             }
           ],
           "pick": "",
           "confidence": "",
           "reasoning": "",
           "risk": "No pick: no qualifying edge against the market.",
-          "note": "goes the distance (model, information only): 65%; edge = expected value at the best book price using locksAI blended 0.10 with the market no-vig chance (win % shown is the raw rating); 2 books quoted"
+          "note": "goes the distance (model, information only): 65%; over 2.5 rounds: market 75%, model 67% (rounds model not adopted: it lost to the market in the backtest); edge = expected value at the best book price using locksAI blended 0.10 with the market no-vig chance (win % shown is the raw rating); 5 books quoted"
+        },
+        {
+          "card": "Main card",
+          "weight_class": "Catch Weight",
+          "fighter_a": "King Green",
+          "fighter_b": "Jared Gordon",
+          "a_win_prob": "68%",
+          "b_win_prob": "32%",
+          "model_line_a": "-216",
+          "model_line_b": "+216",
+          "market_a": "-245",
+          "market_b": "+200",
+          "edge_a": "-3.6%",
+          "edge_b": "-4.1%",
+          "books": [
+            {
+              "book": "Caesars",
+              "a": "-240",
+              "b": "+200"
+            },
+            {
+              "book": "FanDuel",
+              "a": "-245",
+              "b": "+186"
+            },
+            {
+              "book": "DraftKings",
+              "a": "-245",
+              "b": "+200"
+            },
+            {
+              "book": "bet365",
+              "a": "-245",
+              "b": "+200"
+            }
+          ],
+          "pick": "",
+          "confidence": "",
+          "reasoning": "",
+          "risk": "No pick: no qualifying edge against the market.",
+          "note": "goes the distance (model, information only): 49%; over 2.5 rounds: market 45%, model 53% (rounds model not adopted: it lost to the market in the backtest); edge = expected value at the best book price using locksAI blended 0.10 with the market no-vig chance (win % shown is the raw rating); 4 books quoted"
+        },
+        {
+          "card": "Main card",
+          "weight_class": "Light Heavyweight",
+          "fighter_a": "Damian Pinas",
+          "fighter_b": "Chris Ewert",
+          "a_win_prob": "86%",
+          "b_win_prob": "14%",
+          "model_line_a": "-592",
+          "model_line_b": "+592",
+          "market_a": "-868",
+          "market_b": "+587",
+          "edge_a": "-3.3%",
+          "edge_b": "+1.8%",
+          "books": [
+            {
+              "book": "DraftKings",
+              "a": "-800",
+              "b": "+550"
+            },
+            {
+              "book": "bet365",
+              "a": "-950",
+              "b": "+625"
+            }
+          ],
+          "pick": "",
+          "confidence": "",
+          "reasoning": "",
+          "risk": "No pick: no qualifying edge against the market.",
+          "note": "a fighter has fewer than 2 rated fights, rating is mostly a prior; goes the distance (model, information only): 33%; over 1.5 rounds: market 27%, model 54% (rounds model not adopted: it lost to the market in the backtest); edge = expected value at the best book price using locksAI blended 0.10 with the market no-vig chance (win % shown is the raw rating); 2 books quoted"
         },
         {
           "card": "Main card",
@@ -741,7 +237,7 @@
           "note": "goes the distance (model, information only): 17%"
         },
         {
-          "card": "Main card",
+          "card": "Prelims",
           "weight_class": "Bantamweight",
           "fighter_a": "Kyler Phillips",
           "fighter_b": "Ethyn Ewing",
@@ -749,15 +245,30 @@
           "b_win_prob": "61%",
           "model_line_a": "+154",
           "model_line_b": "-154",
-          "market_a": "+222",
-          "market_b": "-276",
-          "edge_a": "-0.4%",
-          "edge_b": "-5.4%",
+          "market_a": "+220",
+          "market_b": "-280",
+          "edge_a": "+4.8%",
+          "edge_b": "-5.2%",
           "books": [
             {
+              "book": "Caesars",
+              "a": "+230",
+              "b": "-280"
+            },
+            {
+              "book": "FanDuel",
+              "a": "+215",
+              "b": "-290"
+            },
+            {
               "book": "DraftKings",
-              "a": "+225",
-              "b": "-278"
+              "a": "+220",
+              "b": "-270"
+            },
+            {
+              "book": "BetMGM",
+              "a": "+240",
+              "b": "-300"
             },
             {
               "book": "bet365",
@@ -765,11 +276,103 @@
               "b": "-275"
             }
           ],
+          "pick": "Kyler Phillips ML +240 (BetMGM)",
+          "confidence": "lean",
+          "reasoning": "locksAI rating gives Kyler Phillips 39% vs market no-vig 30%; blended 31% (model weight 0.10); expected value +4.8% at the best price.",
+          "risk": "Paper pick only. In the 2026 backtest the closing market beat locksAI on every measure; this is not a proven edge. Check news (weight cut, short-notice replacement).",
+          "note": "goes the distance (model, information only): 61%; over 2.5 rounds: market 64%, model 64% (rounds model not adopted: it lost to the market in the backtest); edge = expected value at the best book price using locksAI blended 0.10 with the market no-vig chance (win % shown is the raw rating); 5 books quoted"
+        },
+        {
+          "card": "Prelims",
+          "weight_class": "Lightweight",
+          "fighter_a": "Chase Hooper",
+          "fighter_b": "Chris Padilla",
+          "a_win_prob": "28%",
+          "b_win_prob": "72%",
+          "model_line_a": "+252",
+          "model_line_b": "-252",
+          "market_a": "+155",
+          "market_b": "-190",
+          "edge_a": "-1.6%",
+          "edge_b": "-2.1%",
+          "books": [
+            {
+              "book": "Caesars",
+              "a": "+160",
+              "b": "-190"
+            },
+            {
+              "book": "FanDuel",
+              "a": "+152",
+              "b": "-200"
+            },
+            {
+              "book": "DraftKings",
+              "a": "+154",
+              "b": "-185"
+            },
+            {
+              "book": "BetMGM",
+              "a": "+170",
+              "b": "-210"
+            },
+            {
+              "book": "bet365",
+              "a": "+155",
+              "b": "-185"
+            }
+          ],
           "pick": "",
           "confidence": "",
           "reasoning": "",
           "risk": "No pick: no qualifying edge against the market.",
-          "note": "goes the distance (model, information only): 61%; edge = expected value at the best book price using locksAI blended 0.10 with the market no-vig chance (win % shown is the raw rating); 2 books quoted"
+          "note": "goes the distance (model, information only): 35%; over 1.5 rounds: market 56%, model 55% (rounds model not adopted: it lost to the market in the backtest); edge = expected value at the best book price using locksAI blended 0.10 with the market no-vig chance (win % shown is the raw rating); 5 books quoted"
+        },
+        {
+          "card": "Prelims",
+          "weight_class": "Bantamweight",
+          "fighter_a": "Chris Gutierrez",
+          "fighter_b": "Cody Haddon",
+          "a_win_prob": "52%",
+          "b_win_prob": "48%",
+          "model_line_a": "-108",
+          "model_line_b": "+108",
+          "market_a": "+270",
+          "market_b": "-340",
+          "edge_a": "+6.9%",
+          "edge_b": "-6.8%",
+          "books": [
+            {
+              "book": "Caesars",
+              "a": "+275",
+              "b": "-350"
+            },
+            {
+              "book": "FanDuel",
+              "a": "+240",
+              "b": "-330"
+            },
+            {
+              "book": "DraftKings",
+              "a": "+270",
+              "b": "-340"
+            },
+            {
+              "book": "BetMGM",
+              "a": "+275",
+              "b": "-350"
+            },
+            {
+              "book": "bet365",
+              "a": "+270",
+              "b": "-340"
+            }
+          ],
+          "pick": "",
+          "confidence": "",
+          "reasoning": "",
+          "risk": "No pick: no qualifying edge against the market.",
+          "note": "goes the distance (model, information only): 58%; over 2.5 rounds: market 60%, model 61% (rounds model not adopted: it lost to the market in the backtest); edge = expected value at the best book price using locksAI blended 0.10 with the market no-vig chance (win % shown is the raw rating); 5 books quoted"
         },
         {
           "card": "Prelims",
@@ -780,16 +383,42 @@
           "b_win_prob": "29%",
           "model_line_a": "-249",
           "model_line_b": "+249",
-          "market_a": "-",
-          "market_b": "-",
-          "edge_a": "-",
-          "edge_b": "-",
-          "books": [],
+          "market_a": "-360",
+          "market_b": "+280",
+          "edge_a": "-3.9%",
+          "edge_b": "+2.1%",
+          "books": [
+            {
+              "book": "Caesars",
+              "a": "-360",
+              "b": "+280"
+            },
+            {
+              "book": "FanDuel",
+              "a": "-390",
+              "b": "+280"
+            },
+            {
+              "book": "DraftKings",
+              "a": "-345",
+              "b": "+275"
+            },
+            {
+              "book": "BetMGM",
+              "a": "-375",
+              "b": "+300"
+            },
+            {
+              "book": "bet365",
+              "a": "-350",
+              "b": "+275"
+            }
+          ],
           "pick": "",
           "confidence": "",
           "reasoning": "",
-          "risk": "No odds posted yet.",
-          "note": "a fighter has fewer than 2 rated fights, rating is mostly a prior; goes the distance (model, information only): 21%"
+          "risk": "No pick: no qualifying edge against the market.",
+          "note": "a fighter has fewer than 2 rated fights, rating is mostly a prior; goes the distance (model, information only): 21%; over 1.5 rounds: market 30%, model 46% (rounds model not adopted: it lost to the market in the backtest); edge = expected value at the best book price using locksAI blended 0.10 with the market no-vig chance (win % shown is the raw rating); 5 books quoted"
         },
         {
           "card": "Early prelims",
@@ -800,16 +429,78 @@
           "b_win_prob": "42%",
           "model_line_a": "-138",
           "model_line_b": "+138",
-          "market_a": "-",
-          "market_b": "-",
-          "edge_a": "-",
-          "edge_b": "-",
-          "books": [],
+          "market_a": "+135",
+          "market_b": "-162",
+          "edge_a": "+0.1%",
+          "edge_b": "-6.4%",
+          "books": [
+            {
+              "book": "DraftKings",
+              "a": "+136",
+              "b": "-162"
+            },
+            {
+              "book": "BetMGM",
+              "a": "+135",
+              "b": "-165"
+            },
+            {
+              "book": "bet365",
+              "a": "+135",
+              "b": "-160"
+            }
+          ],
           "pick": "",
           "confidence": "",
           "reasoning": "",
-          "risk": "No odds posted yet.",
-          "note": "goes the distance (model, information only): 82%"
+          "risk": "No pick: no qualifying edge against the market.",
+          "note": "goes the distance (model, information only): 82%; over 2.5 rounds: market 66%, model 83% (rounds model not adopted: it lost to the market in the backtest); edge = expected value at the best book price using locksAI blended 0.10 with the market no-vig chance (win % shown is the raw rating); 3 books quoted"
+        },
+        {
+          "card": "Early prelims",
+          "weight_class": "Women's Strawweight",
+          "fighter_a": "Angela Hill",
+          "fighter_b": "Shanelle Dyer",
+          "a_win_prob": "50%",
+          "b_win_prob": "50%",
+          "model_line_a": "-100",
+          "model_line_b": "+100",
+          "market_a": "+200",
+          "market_b": "-250",
+          "edge_a": "+2.6%",
+          "edge_b": "-6.6%",
+          "books": [
+            {
+              "book": "Caesars",
+              "a": "+205",
+              "b": "-250"
+            },
+            {
+              "book": "FanDuel",
+              "a": "+200",
+              "b": "-265"
+            },
+            {
+              "book": "DraftKings",
+              "a": "+200",
+              "b": "-245"
+            },
+            {
+              "book": "BetMGM",
+              "a": "+200",
+              "b": "-250"
+            },
+            {
+              "book": "bet365",
+              "a": "+200",
+              "b": "-245"
+            }
+          ],
+          "pick": "",
+          "confidence": "",
+          "reasoning": "",
+          "risk": "No pick: no qualifying edge against the market.",
+          "note": "goes the distance (model, information only): 67%; over 2.5 rounds: market 72%, model 69% (rounds model not adopted: it lost to the market in the backtest); edge = expected value at the best book price using locksAI blended 0.10 with the market no-vig chance (win % shown is the raw rating); 5 books quoted"
         },
         {
           "card": "Early prelims",
@@ -830,46 +521,6 @@
           "reasoning": "",
           "risk": "No odds posted yet.",
           "note": "a fighter has fewer than 2 rated fights, rating is mostly a prior; goes the distance (model, information only): 36%"
-        },
-        {
-          "card": "Early prelims",
-          "weight_class": "Lightweight",
-          "fighter_a": "Chase Hooper",
-          "fighter_b": "Chris Padilla",
-          "a_win_prob": "28%",
-          "b_win_prob": "72%",
-          "model_line_a": "+252",
-          "model_line_b": "-252",
-          "market_a": "-",
-          "market_b": "-",
-          "edge_a": "-",
-          "edge_b": "-",
-          "books": [],
-          "pick": "",
-          "confidence": "",
-          "reasoning": "",
-          "risk": "No odds posted yet.",
-          "note": "goes the distance (model, information only): 35%"
-        },
-        {
-          "card": "Early prelims",
-          "weight_class": "Bantamweight",
-          "fighter_a": "Chris Gutierrez",
-          "fighter_b": "Cody Haddon",
-          "a_win_prob": "52%",
-          "b_win_prob": "48%",
-          "model_line_a": "-108",
-          "model_line_b": "+108",
-          "market_a": "-",
-          "market_b": "-",
-          "edge_a": "-",
-          "edge_b": "-",
-          "books": [],
-          "pick": "",
-          "confidence": "",
-          "reasoning": "",
-          "risk": "No odds posted yet.",
-          "note": "goes the distance (model, information only): 58%"
         }
       ]
     }
