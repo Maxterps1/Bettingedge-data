@@ -1,20 +1,6 @@
 {
-  "updated_at": "2026-12-09T09:43:04Z",
+  "updated_at": "2026-12-09T10:30:54Z",
   "moves": [
-    {
-      "sport": "NFL",
-      "game": "Minnesota Vikings at New England Patriots",
-      "detected_at": "Dec 9, 12:05 AM PT",
-      "tip_time": "2026-12-10T17:15-08:00",
-      "market": "moneyline",
-      "from": "New England Patriots 66% win chance (no-vig)",
-      "to": "New England Patriots 33% win chance (no-vig)",
-      "change": "+96% relative toward Minnesota Vikings",
-      "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 86% of tickets and 88% of money on Minnesota Vikings",
-      "model_view": "locksAI New England Patriots 53% vs market 33%; locksAI is against the move",
-      "play_note": "No playbook history for this kind of move yet. Treat it as information only."
-    },
     {
       "sport": "NCAAB",
       "game": "Purdue Fort Wayne Mastodons at Xavier Musketeers",
@@ -39,7 +25,7 @@
       "to": "6.5",
       "change": "+1 goal toward the over",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Total: 90% of tickets and 94% of money on the over",
+      "public_vs_sharp": "Total: 92% of tickets and 95% of money on the over",
       "model_view": "locksAI total 6.1; it is against the move (under side)",
       "play_note": "Playbook (total move, public side): following won 51.9% and fading 48.1% (n=233); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
@@ -72,20 +58,6 @@
       "play_note": "Playbook (total move, public side): following won 49.5% and fading 50.5% (n=735); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
     {
-      "sport": "NFL",
-      "game": "Minnesota Vikings at New England Patriots",
-      "detected_at": "Dec 9, 12:05 AM PT",
-      "tip_time": "2026-12-10T17:15-08:00",
-      "market": "total",
-      "from": "43.5",
-      "to": "39.5",
-      "change": "-4 pts toward the under",
-      "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 79% of tickets and 80% of money on the over",
-      "model_view": "locksAI total 37.3; it agrees with the move (under side)",
-      "play_note": "No playbook history for this kind of move yet. Treat it as information only."
-    },
-    {
       "sport": "NCAAB",
       "game": "New Mexico State Aggies at Saint Mary's Gaels",
       "detected_at": "Dec 8, 7:54 PM PT",
@@ -107,7 +79,7 @@
       "market": "moneyline",
       "from": "Utah Utes 90% win chance (no-vig)",
       "to": "Utah Utes 88% win chance (no-vig)",
-      "change": "+16% relative toward California Baptist Lancers",
+      "change": "+18% relative toward California Baptist Lancers",
       "why": "reverse line movement (line moved against the side most tickets are on)",
       "public_vs_sharp": "Moneyline: 99% of tickets and 98% of money on Utah Utes",
       "model_view": "locksAI Utah Utes 85% vs market 88%; locksAI agrees with the move",
@@ -123,7 +95,7 @@
       "to": "6",
       "change": "-0.5 goals toward the under",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 91% of tickets and 84% of money on the over",
+      "public_vs_sharp": "Total: 92% of tickets and 84% of money on the over",
       "model_view": "locksAI total 6.3; it is against the move (over side)",
       "play_note": "Playbook (total move, reverse line movement): fading at the new number won 57.7% (n=279), a small historical lean to fade. Not a guarantee."
     },
@@ -210,6 +182,34 @@
       "public_vs_sharp": "No public split for the spread",
       "model_view": "locksAI has Saint Mary's Gaels -20.2 (market -17.5); locksAI is against the move",
       "play_note": "Playbook (spread move, public side): fading at the new number won 54.6% (n=557), a small historical lean to fade. Not a guarantee."
+    },
+    {
+      "sport": "NFL",
+      "game": "Minnesota Vikings at New England Patriots",
+      "detected_at": "Dec 9, 12:05 AM PT",
+      "tip_time": "2026-12-10T17:15-08:00",
+      "market": "moneyline",
+      "from": "New England Patriots 66% win chance (no-vig)",
+      "to": "New England Patriots 33% win chance (no-vig)",
+      "change": "+96% relative toward Minnesota Vikings",
+      "why": "public side (most tickets are on the side the line moved toward)",
+      "public_vs_sharp": "Moneyline: 86% of tickets and 88% of money on Minnesota Vikings",
+      "model_view": "locksAI New England Patriots 53% vs market 33%; locksAI is against the move",
+      "play_note": "No playbook history for this kind of move yet. Treat it as information only."
+    },
+    {
+      "sport": "NFL",
+      "game": "Minnesota Vikings at New England Patriots",
+      "detected_at": "Dec 9, 12:05 AM PT",
+      "tip_time": "2026-12-10T17:15-08:00",
+      "market": "total",
+      "from": "43.5",
+      "to": "39.5",
+      "change": "-4 pts toward the under",
+      "why": "reverse line movement (line moved against the side most tickets are on)",
+      "public_vs_sharp": "Total: 79% of tickets and 80% of money on the over",
+      "model_view": "locksAI total 37.3; it agrees with the move (under side)",
+      "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     }
   ],
   "opening_value": [
@@ -227,6 +227,19 @@
       "note": "Backtest at openers with a 4+ pt gap: 56.5% ATS (n=170, 95% CI 49-64%) in NCAAB; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
     {
+      "sport": "NHL",
+      "game": "Detroit Red Wings at New Jersey Devils",
+      "tip_time": "Wed Dec 9, 4:00 PM PT",
+      "side": "Detroit Red Wings moneyline",
+      "open_line": "New Jersey Devils 66% (no-vig)",
+      "current_line": "New Jersey Devils 66%",
+      "locksai_line": "New Jersey Devils 59%",
+      "gap": "7.3 pct pts",
+      "price": "+180",
+      "still_available": "yes",
+      "note": "NHL opening-value signal is untested in the backtest. Estimate only."
+    },
+    {
       "sport": "NCAAB",
       "game": "New Hampshire Wildcats at Marquette Golden Eagles",
       "tip_time": "Wed Dec 9, 4:30 PM PT",
@@ -238,32 +251,6 @@
       "price": "-110",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 56.5% ATS (n=170, 95% CI 49-64%) in NCAAB; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
-    },
-    {
-      "sport": "NHL",
-      "game": "Detroit Red Wings at New Jersey Devils",
-      "tip_time": "Wed Dec 9, 4:00 PM PT",
-      "side": "Detroit Red Wings moneyline",
-      "open_line": "New Jersey Devils 66% (no-vig)",
-      "current_line": "New Jersey Devils 66%",
-      "locksai_line": "New Jersey Devils 59%",
-      "gap": "6.9 pct pts",
-      "price": "+180",
-      "still_available": "yes",
-      "note": "NHL opening-value signal is untested in the backtest. Estimate only."
-    },
-    {
-      "sport": "NFL",
-      "game": "Minnesota Vikings at New England Patriots",
-      "tip_time": "Thu Dec 10, 5:15 PM PT",
-      "side": "Minnesota Vikings -4.5",
-      "open_line": "New England Patriots -4.5",
-      "current_line": "New England Patriots +4.5",
-      "locksai_line": "New England Patriots -0.9",
-      "gap": "3.6 pts at the open",
-      "price": "-114",
-      "still_available": "no, the line has moved toward locksAI",
-      "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
     {
       "sport": "NCAAB",
@@ -290,6 +277,19 @@
       "price": "-110",
       "still_available": "no, the line has moved toward locksAI",
       "note": "Backtest at openers with a 4+ pt gap: 56.5% ATS (n=170, 95% CI 49-64%) in NCAAB; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
+    },
+    {
+      "sport": "NFL",
+      "game": "Minnesota Vikings at New England Patriots",
+      "tip_time": "Thu Dec 10, 5:15 PM PT",
+      "side": "Minnesota Vikings -4.5",
+      "open_line": "New England Patriots -4.5",
+      "current_line": "New England Patriots +4.5",
+      "locksai_line": "New England Patriots -0.9",
+      "gap": "3.6 pts at the open",
+      "price": "-114",
+      "still_available": "no, the line has moved toward locksAI",
+      "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
     {
       "sport": "NBA",
