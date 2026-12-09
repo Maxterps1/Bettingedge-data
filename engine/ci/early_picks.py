@@ -6,6 +6,12 @@ Never replaces a card the locksAI box posted for the same day (picks.json date =
 
   python ci/early_picks.py [--repo DATA_REPO] [--picks-log DIR] [--max 4] [--card midnight|10am] [--dry-run]
 
+Cross-check gates (betting_model/pick_gates.py, shared with best_bets.py and bet_alerts.py; added 2026-12-08): every play must
+also pass agreement (3+ books, 2+ at the number, model beats the no-vig market, status not "books split" or "source conflict",
+book range under CONFLICT[sport]), other models (T-Rank / BPI do not side with the market), injury (no key GTD / questionable
+player, injuries.json present and fresh), goalie (NHL: both starters Confirmed) and price (-120 or better). One play per game.
+A play that fails a gate is skipped, never forced: fewer than --max picks is normal and the risk text says so.
+
 Rules (best_bets.py, unchanged): unstarted games tipping today (PT), books not split, line still quoted, EV >= 2.5% at the
 best price, edge-finder flag rules. Extra rules for an unattended card: spreads and totals only (ATS card), price no
 worse than -150, no "books split" model warning, at most --max plays ranked by EV then confidence. An empty card is valid.
@@ -27,6 +33,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 import best_bets as bb  # noqa: E402
+from betting_model import pick_gates  # noqa: E402
 from betting_model.feed import PICK_KEYS, cap_text, checked_at_text, plain, validate  # noqa: E402
 
 PT = ZoneInfo("America/Los_Angeles")
@@ -48,7 +55,7 @@ def _num_text(v, signed: bool) -> str:
     return (f"+{s}" if f > 0 else s) if signed else s
 
 
-def to_pick(r: dict, now: dt.datetime) -> dict | None:
+def to_pick(r: dict, now: dt.datetime, note: str = "") -> dict | None:
     total = r["market"] == "total"
     line = _num_text(r["line"], signed=not total)
     if not line:
@@ -71,15 +78,28 @@ def to_pick(r: dict, now: dt.datetime) -> dict | None:
             proj = "locksAI projection"
     edge = (f"{proj}; model {100 * r['p_model_raw']:.0f}% raw, {100 * r['p_blended']:.1f}% after blending vs no-vig market "
             f"{100 * r['p_market_fair']:.1f}%; EV about {100 * r['ev_best']:+.1f}% at {r['book']} {price}. Estimate only.")
-    reasoning = ("Automatic card while locksAI is offline: the model number differs from the market by enough to pass "
-                 "the standard edge rules and the house rules. No human review.")
-    risk = (f"{r.get('risks') or 'none listed'}. Closing lines beat locksAI in backtests; check injuries and the line "
-            f"before betting.")
-    if sport == "NHL":
-        risk = "Confirm starting goalies. " + risk
+    gates = r.get("gates") or {}
+    reasoning = "Automatic card while locksAI is offline, no human review."
+    if gates:
+        ag = gates.get("agreement", {}).get("why", "")
+        om = gates.get("other_models", {}).get("why", "")
+        reasoning += " Cleared the cross-checks: " + "; ".join(x for x in (ag, om if "no external" not in om else "", "price ok") if x) + "."
+        if sport == "NHL" and gates.get("goalie", {}).get("status") == "pass":
+            reasoning += " Both goalies confirmed."
+    else:
+        reasoning += " The model number differs from the market by enough to pass the standard edge rules."
+    warns = [f"{w}" for _, w in pick_gates.warned(gates)] if gates else []
+    risk = " ".join(x for x in (("; ".join(warns) + ".") if warns else "", note,
+                                "Closing lines beat locksAI in backtests; recheck injuries" + (", goalies" if sport == "NHL" else "")
+                                + " and the line before betting.") if x)
+    conf = CONF.get(str(r.get("confidence")), "Low")
+    if conf == "Medium":
+        conf = "Low-medium"          # unattended card, no human review: never above Low-medium
+    if warns:
+        conf = "Low"                 # a gate warning (for example no injury reports) means Low
     p = {"sport": sport, "game": plain(game), "tip_time": tip, "pick": plain(pick), "line": line, "price": price,
          "book": plain(r["book"]), "checked_at": checked_at_text(now.astimezone(PT)),
-         "confidence": CONF.get(str(r.get("confidence")), "Low"), "edge": cap_text(edge), "reasoning": cap_text(reasoning),
+         "confidence": conf, "edge": cap_text(edge), "reasoning": cap_text(reasoning),
          "risk": cap_text(risk)}
     return {k: p[k] for k in PICK_KEYS}
 
@@ -148,7 +168,9 @@ def house_rule_reason(r: dict, odds_row: dict | None, now: dt.datetime) -> str |
 
 
 def build(repo: Path, now: dt.datetime, max_n: int = 4, card: str = "midnight", docs: dict | None = None,
-          run=None, skipped: list | None = None) -> dict:
+          run=None, skipped: list | None = None, use_gates: bool = True, report: dict | None = None) -> dict:
+    """use_gates=False reproduces the card before the 2026-12-08 cross-check gates (kept for before/after comparisons).
+    report (optional dict) is filled with the candidates, why each skipped play was skipped, and an honest note."""
     if docs is None:
         docs, _where = bb.load_feeds(offline=True, repo=repo)
     if run is None:
@@ -157,25 +179,38 @@ def build(repo: Path, now: dt.datetime, max_n: int = 4, card: str = "midnight", 
     cands, _excl, warns = bb.build_candidates(docs, run, now, None, today)
     odds_by = {" ".join(str(g["game"]).replace(" @ ", " at ").lower().split()): g
                for g in (docs.get("odds_check") or {}).get("games", [])}
-    picks, seen = [], set()
     skipped = skipped if skipped is not None else []
+    passed = []
     for r in cands:
-        if r["matchup"] in seen:
-            continue
         why = house_rule_reason(r, odds_by.get(" ".join(str(r["matchup"]).lower().split())), now)
         if why:
             skipped.append((r["matchup"], why))
             continue
-        p = to_pick(r, now)
+        if use_gates and r.get("gates") and not r.get("gates_ok"):
+            skipped.append((r["matchup"], pick_gates.short_fail(r["gates"])))
+            continue
+        passed.append(r)
+    kept, dropped = pick_gates.select_one_per_game(passed, max_n)      # one pick per game, no same-game correlated pair
+    skipped.extend(dropped)
+    note = ""
+    if use_gates and len(kept) < max_n:
+        note = (f"Only {len(kept)} of up to {max_n} plays passed every cross-check today, so this card is short on purpose."
+                if kept else "")
+    picks = []
+    for r in kept:
+        p = to_pick(r, now, note)
         if p:
             if r["market"] == "total" and p["confidence"] != "Low":
                 p["confidence"] = "Low"          # totals and overs: Low confidence at most
             picks.append(p)
-            seen.add(r["matchup"])
-        if len(picks) >= max_n:
-            break
     for w in warns:
         print("warning:", w)
+    if report is not None:
+        report.update({"date": today, "card": card, "candidates": len(cands), "kept": len(picks),
+                       "skipped": [{"game": g, "why": w} for g, w in skipped],
+                       "note": note or (f"No play passed every cross-check; the card is empty on purpose (nothing forced)."
+                                        if use_gates and not picks else ""),
+                       "gates": {r["matchup"]: {k: v["status"] for k, v in (r.get("gates") or {}).items()} for r in kept}})
     return {"date": today, "updated_at": now.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "picks": picks, "source": SOURCE, "card": card}
 
@@ -210,7 +245,8 @@ def main() -> int:
     if stop:
         print(f"no backup card written: {stop}")
         return 0
-    doc = build(Path(a.repo), now, a.max, a.card)
+    report: dict = {}
+    doc = build(Path(a.repo), now, a.max, a.card, report=report)
     errs = validate("picks", doc)
     if errs:
         print("picks.json failed validation, not written:", errs)
@@ -219,8 +255,17 @@ def main() -> int:
     print(f"{len(doc['picks'])} auto picks for {doc['date']}")
     for p in doc["picks"]:
         print(f"  {p['sport']} {p['game']}: {p['pick']} {p['price']} {p['book']} [{p['confidence']}]")
+    print(f"gates: {report.get('candidates', 0)} candidates, {len(report.get('skipped', []))} skipped. {report.get('note', '')}")
+    for x in report.get("skipped", [])[:12]:
+        print(f"  skip {x['game']}: {x['why']}")
     if a.dry_run:
         return 0
+    try:                      # why plays were skipped (not a feed; staged by actions_commit.sh)
+        hist = ROOT / "history"
+        hist.mkdir(exist_ok=True)
+        (hist / "pick_gates_last.json").write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n")
+    except OSError as e:
+        print("could not write pick_gates_last.json:", e)
     out = Path(a.repo) / "picks.json"
     tmp = out.with_suffix(".json.tmp")
     tmp.write_text(txt)

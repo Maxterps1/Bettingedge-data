@@ -1,5 +1,8 @@
 # locksAI changelog
 
+## Dec 8, 2026 (cross-check gates for the backup picks and alerts)
+- When locksAI is offline, the GitHub Actions backup now cross-checks every pick and bet alert the way locksAI does by hand, using one shared set of rules (`betting_model/pick_gates.py`). A play only goes out if the books agree (3+ books, 2+ at the number, status not "books split" or "source conflict", book range under the sport's limit), the model beats the no-vig market, BartTorvik/ESPN BPI don't side with the market, no key player is questionable or doubtful, the injury data is fresh, the NHL goalies are both confirmed, and the price is -120 or better. One pick per game. If fewer than 4 plays pass, the card is shorter on purpose and says so; an empty card is fine. Backup picks are capped at Low-medium confidence (Low when a check could only warn, for example college games with no injury reports). Probabilities and calibration are unchanged. `best_bets.py` now shows which gates each play passed or failed.
+
 ## Dec 8, 2026 (backup phone alert for broken data sources)
 - GitHub Actions backup: new `ci/ntfy.py health` step after the hourly, midnight, picks and nightly jobs. It sends one ntfy phone push per new problem when a data source has no successful fetch past its age limit (at least 6 h) or watchdog finds a CRITICAL item, and one "recovered" push once the problem has stayed cleared for 2 h. Max 3 health pushes per run. Already-alerted problems are remembered in engine/alerts/source_health_state.json, committed with the phone push log. Does nothing until the NTFY_TOPIC secret is set, and is skipped while locksAI is active. No change to feeds, picks or alerts.
 

@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """Actionable bet alerts from line moves and opening-line value. Information, not advice; nothing places a bet.
 
+Cross-check gates (betting_model/pick_gates.py, same rules as the backup picks card and best_bets.py): an alert must ALSO
+pass agreement (3+ books, 2+ at the number, model beats the real no-vig market, status not books split or source conflict,
+book range under CONFLICT[sport]), injury (no key GTD / questionable player; injuries.json present and fresh), goalie (NHL:
+both starters Confirmed) and price (-120 or better). A failed gate skips the alert with the reason in the skipped list.
+
 An alert fires only when ONE of these holds:
   (a) playbook: a live move matches a move_playbook row with >= 100 samples and a follow or fade win rate >= 55%
       (and above the break-even of the price still available now, +2 points of margin), at a number and price that
@@ -33,6 +38,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
+from betting_model import pick_gates  # noqa: E402
 from betting_model.config import MOVE_THRESHOLDS  # noqa: E402
 from betting_model.odds import no_vig  # noqa: E402
 
@@ -279,7 +285,8 @@ def _bet_text(market: str, toward: str, home: str, away: str, line):
 
 
 def playbook_alerts(moves: list[dict], rows: list[dict], odds_by: dict, quote_fn, now: dt.datetime, skipped: list,
-                    model_fn=None) -> list[dict]:
+                    model_fn=None, gate_data: dict | None = None) -> list[dict]:
+    """gate_data = {"injuries_by": {norm game: injuries.json row}, "inj_age_h": hours} turns the pick_gates checks on."""
     out = []
     for m in moves:
         mv = parse_move(m)
@@ -345,6 +352,16 @@ def playbook_alerts(moves: list[dict], rows: list[dict], odds_by: dict, quote_fn
                   f"(n={hit['samples']}, {hit['pattern']}). Past rate, not a promise."
                   + (" Check the confirmed goalies." if mv["sport"] == "NHL" else ""))
         mp = model_fn(mv, toward, line) if model_fn else None
+        if gate_data is not None:
+            side_txt = (toward.capitalize() if mv["market"] == "total" else (mv["home"] if toward == "home" else mv["away"]))
+            gates = pick_gates.evaluate(
+                sport=mv["sport"].lower(), market=mv["market"], side=side_txt, line=line, price=price, tip=tip, now=now,
+                away=mv["away"], home=mv["home"], odds_row=odds_by.get(_norm(label)),
+                inj_row=gate_data["injuries_by"].get(_norm(label)), p_model=mp, p_market=mkt_p, market_real=mkt_p is not None,
+                injuries_age_h=gate_data.get("inj_age_h"))
+            if not pick_gates.all_pass(gates):
+                skipped.append((label, pick_gates.short_fail(gates)))
+                continue
         conf = "Low-medium" if hit["samples"] >= 300 and hit["rate"] >= 56 else "Low"
         out.append(_mk(mv["sport"], mv["game"], mv["tip_time"], bet, mv["market"], toward, line, price, book, reason, conf, now,
                        kind="playbook", playbook={"pattern": hit["pattern"], "samples": hit["samples"],
@@ -368,7 +385,8 @@ def agreeing_only(alerts: list[dict], skipped: list) -> list[dict]:
     return out
 
 
-def value_alerts(cands: list[dict], quote_fn, now: dt.datetime, skipped: list, odds_by: dict | None = None) -> list[dict]:
+def value_alerts(cands: list[dict], quote_fn, now: dt.datetime, skipped: list, odds_by: dict | None = None,
+                 gate_data: dict | None = None) -> list[dict]:
     """cands = best_bets.build_candidates output (already excludes book splits, stale lines, started games).
     odds_by (odds_check rows by normalized game) adds the per-market range check: status can say "agree" while the
     books are split on the alerted market's number."""
@@ -412,6 +430,13 @@ def value_alerts(cands: list[dict], quote_fn, now: dt.datetime, skipped: list, o
         if price < WORST_PRICE:
             skipped.append((label, f"best price {price:+.0f} is worse than {WORST_PRICE:+.0f}"))
             continue
+        if gate_data is not None:
+            gates = dict(r.get("gates") or pick_gates.candidate_gates(
+                r, odds_by.get(_norm(label)), gate_data["injuries_by"].get(_norm(label)), now, gate_data.get("inj_age_h")))
+            gates["price"] = pick_gates.gate_price(price)          # the fresh best price, not the feed's
+            if not pick_gates.all_pass(gates):
+                skipped.append((label, pick_gates.short_fail(gates)))
+                continue
         bet = _bet_text(mk, toward, home, away, line)
         reason = (f"locksAI model run: {100 * float(r['p_model_raw']):.1f}% raw, {100 * float(r['p_blended']):.1f}% after blending with "
                   f"the market, vs {100 * (mkt_p if mkt_p is not None else float(r['p_market_fair'])):.1f}% no-vig market; "
@@ -535,11 +560,13 @@ def run(repo: Path = REPO, now: dt.datetime | None = None, dry: bool = False, of
 
     skipped: list = []
     moves = (docs.get("moves") or {}).get("moves", [])
-    alerts = agreeing_only(playbook_alerts(moves, pb, odds_by, qf, now, skipped, model_fn), skipped)
+    gate_data = {"injuries_by": {_norm(g["game"]): g for g in (docs.get("injuries") or {}).get("games", [])},
+                 "inj_age_h": pick_gates.injuries_age_hours(docs, now.astimezone(dt.timezone.utc))}
+    alerts = agreeing_only(playbook_alerts(moves, pb, odds_by, qf, now, skipped, model_fn, gate_data), skipped)
     if model_run is None:
         model_run = best_bets.load_model_run(now)
     cands, _, _ = best_bets.build_candidates(docs, model_run, now, min_ev=MIN_EV)
-    alerts += value_alerts(cands, qf, now, skipped, odds_by)
+    alerts += value_alerts(cands, qf, now, skipped, odds_by, gate_data)
     # one bet per game and market: keep the first (playbook rows come first), then dedupe against state
     seen, uniq = set(), []
     for a in alerts:

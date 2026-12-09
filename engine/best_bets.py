@@ -37,6 +37,7 @@ from betting_model.config import REPORTS, SPORTS  # noqa: E402
 from betting_model.edges import flag, market_rows  # noqa: E402
 from betting_model.market_join import _row_market, _spread_for_home, _teams  # noqa: E402
 from betting_model.model import load_params  # noqa: E402
+from betting_model import pick_gates  # noqa: E402
 from betting_model.odds import no_vig, parse_american  # noqa: E402
 
 PT = ZoneInfo("America/Los_Angeles")
@@ -264,6 +265,7 @@ def build_candidates(docs: dict, model_run: pd.DataFrame, now: dt.datetime, spor
     if picks_ts is not None and picks_ts.astimezone(PT).date() != now.astimezone(PT).date():
         warns.append(f"picks.json is from {(docs['picks'].get('date') or picks_ts.astimezone(PT).date())}, not today: ignore it")
 
+    inj_age_h = pick_gates.injuries_age_hours(docs, now)
     exclusions: list[dict] = []
     cands: list[dict] = []
     in_run = set()
@@ -352,10 +354,14 @@ def build_candidates(docs: dict, model_run: pd.DataFrame, now: dt.datetime, spor
                 risks.append("goalie: check the confirmed starter before betting")
             if k in mv_by:
                 risks.append("line moved: " + "; ".join(f"{m['market']} {m['from']} to {m['to']}" for m in mv_by[k][:2]))
-            r["risks"] = " | ".join(risks) or "none listed"
-            r["in_model_json"] = k in flagged_feed
             r["tip"] = tip
             r["sport_up"] = sp.upper()
+            r["gates"] = pick_gates.candidate_gates(r, odds, inj, now, inj_age_h)     # shared cross-check gates (pick_gates.py)
+            r["gates_ok"] = pick_gates.all_pass(r["gates"])
+            for gname, gwhy in pick_gates.failed(r["gates"]) + pick_gates.warned(r["gates"]):
+                risks.append(f"gate {gname}: {gwhy}")
+            r["risks"] = " | ".join(risks) or "none listed"
+            r["in_model_json"] = k in flagged_feed
             cands.append(r)
     cands.sort(key=lambda r: (-r["ev_best"], -CONF_RANK.get(str(r.get("confidence")), 0)))
     return cands, exclusions, warns
@@ -365,6 +371,14 @@ def build_candidates(docs: dict, model_run: pd.DataFrame, now: dt.datetime, spor
 def fmt_price(p) -> str:
     p = float(p)
     return f"{p:+.0f}"
+
+
+def gates_label(r: dict) -> str:
+    g = r.get("gates")
+    if not g:
+        return ""
+    bad = [k for k, _ in pick_gates.failed(g)]
+    return "PASS" if not bad else "FAIL " + ",".join(bad)
 
 
 def render(cands: list[dict], exclusions: list[dict], warns: list[str], top: int, now: dt.datetime,
@@ -386,14 +400,14 @@ def render(cands: list[dict], exclusions: list[dict], warns: list[str], top: int
         out.append("Nothing worth betting right now: no unstarted game passes the flag rules with a quoted line.")
         out.append("That is a normal result; in backtests the closing market beat locksAI in every sport.")
     else:
-        hdr = ["#", "Sport", "Tip PT", "Game", "Bet", "Price", "Book", "Model", "Market", "Blend", "EV", "Conf", "Source"]
+        hdr = ["#", "Sport", "Tip PT", "Game", "Bet", "Price", "Book", "Model", "Market", "Blend", "EV", "Conf", "Source", "Gates"]
         rows = [hdr]
         for i, r in enumerate(cands[:top], 1):
             bet = f"{r['side']} {r['line']}" if r["market"] != "moneyline" else f"{r['side']} ML"
             rows.append([str(i), r["sport_up"], r["tip"].astimezone(PT).strftime("%a %I:%M %p"), r["matchup"], bet,
                          fmt_price(r["price"]), str(r["book"]), f"{100 * r['p_model_raw']:.1f}%",
                          f"{100 * r['p_market_fair']:.1f}%", f"{100 * r['p_blended']:.1f}%", f"{100 * r['ev_best']:+.1f}%",
-                         str(r.get("confidence", "")), r["row_source"]])
+                         str(r.get("confidence", "")), r["row_source"], gates_label(r)])
         w = [max(len(row[c]) for row in rows) for c in range(len(hdr))]
         for j, row in enumerate(rows):
             out.append("  ".join(cell.ljust(w[c]) for c, cell in enumerate(row)).rstrip())
@@ -405,6 +419,8 @@ def render(cands: list[dict], exclusions: list[dict], warns: list[str], top: int
         out.append("")
         for i, r in enumerate(cands[:top], 1):
             out.append(f"{i}. Risks: {r['risks']}" + ("  [also flagged in model.json]" if r["in_model_json"] else ""))
+            if r.get("gates"):
+                out.append(f"   Gates: {pick_gates.summary(r['gates'])}")
         if len(cands) > top:
             out.append(f"({len(cands) - top} more passed the rules; use --top to see them)")
     if exclusions:
@@ -421,6 +437,8 @@ def render(cands: list[dict], exclusions: list[dict], warns: list[str], top: int
                 out.append("  - ... more not shown")
                 break
     out.append("")
+    out.append("Gates (pick_gates.py) decide what the unattended backup may publish: PASS = cleared agreement, books, other models, "
+               "injury, goalie and price checks; the table still shows every flagged play so you can see why one was skipped.")
     out.append("Confidence is the edge-finder label (lean/medium/low), not a win chance. Check lines, injuries and goalies "
                "again before acting; nothing here places a bet.")
     return "\n".join(out)
