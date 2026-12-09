@@ -90,8 +90,16 @@ jobs:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python engine/ci/ntfy.py results --repo .
 
+      - name: "Phone push: broken data sources / watchdog critical (ntfy; backup only, no-op without NTFY_TOPIC)"
+        id: notify_health
+        if: steps.gate.outputs.run == 'true' && (steps.commit.outputs.pushed == 'true' || steps.commit.outputs.pushed == 'nochange')
+        continue-on-error: true
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python engine/ci/ntfy.py health --repo .
+
       - name: Commit the phone push log
-        if: (steps.notify_alerts.outputs.pushed_n != '' && steps.notify_alerts.outputs.pushed_n != '0') || (steps.notify_results.outputs.pushed_n != '' && steps.notify_results.outputs.pushed_n != '0')
+        if: (steps.notify_alerts.outputs.pushed_n != '' && steps.notify_alerts.outputs.pushed_n != '0') || (steps.notify_results.outputs.pushed_n != '' && steps.notify_results.outputs.pushed_n != '0') || (steps.notify_health.outputs.pushed_n != '' && steps.notify_health.outputs.pushed_n != '0') || steps.notify_health.outputs.state_changed == 'true'
         continue-on-error: true
         run: bash engine/ci/actions_commit.sh nightly "Backup phone push log (GitHub Actions backup)"
 

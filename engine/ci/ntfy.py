@@ -5,10 +5,21 @@ active, so the owner never gets the same alert twice (once in chat from locksAI,
   python ci/ntfy.py alerts  [--repo DATA_REPO]   BET ALERTS raised by THIS backup run (alerts/new_bet_alerts.json)
   python ci/ntfy.py picks   [--repo DATA_REPO]   today's backup picks card (picks.json "source": "github-backup")
   python ci/ntfy.py results [--repo DATA_REPO]   short daily results after the backup's nightly grading
+  python ci/ntfy.py health  [--repo DATA_REPO]   broken data sources / watchdog CRITICAL items (once per problem, plus
+                                                 one "recovered" push when it clears; max HEALTH_MAX_PUSHES per run)
   python ci/ntfy.py test                          one test push ("Betting Edge test: backup alerts are set up")
-  common: [--force] skips the box-quiet check (not actions_mode off); [--dry-run] prints instead of sending
+  common: [--force] skips the box-quiet check (not actions_mode off; not used by health); [--dry-run] prints instead of
+  sending
 
 Topic: env NTFY_TOPIC (GitHub Actions secret). Missing -> every push is skipped quietly. The topic is never printed.
+Health (kind "health"): a data source is failing when its last successful fetch in history/source_status.json is older
+than the limit max(watchdog SOURCE_MAX_HOURS, HEALTH_MIN_SOURCE_H) (health.json "last_ok" only if source_status is
+missing). Watchdog
+(watchdog.py, run in-process) CRITICAL items count too, except git "local commit not pushed" (a runner artifact).
+alerts/source_health_state.json (committed engine state) remembers which problems were already pushed and keeps the
+ones seen within HEALTH_GRACE_H, so a flapping source or a problem pushed past the per-run cap does not cause repeats.
+Without NTFY_TOPIC the health check does nothing at all (no state written).
+
 Push gate (every kind except test): control.json actions_mode is not "off" AND the last locksAI box commit on main is at
 least BOX_QUIET_H (1.5 h) old, in every mode (in "on" mode a box that is still committing is still messaging in chat).
 Dedupe: alerts/push_log.json (committed engine state, unioned with the box on adopt) records every push by key;
@@ -22,6 +33,7 @@ import argparse
 import datetime as dt
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -291,20 +303,235 @@ def run(kind: str, repo: Path, now: dt.datetime, topic: str | None, force: bool 
     return res
 
 
+# ------------------------------------------------------------------------------------------------ health
+HEALTH_STATE = ALERTS / "source_health_state.json"
+HEALTH_MAX_PUSHES = 3
+HEALTH_MIN_SOURCE_H = 6.0    # the backup's own cadence is hourly, but the box refresh is every 4 h: never alert sooner
+HEALTH_GRACE_H = 2.0         # a problem that disappears and comes back within this window is the same problem
+_GIT_ARTIFACT = "not pushed to origin/main"
+
+
+def _parse_ts(s) -> dt.datetime | None:
+    try:
+        t = dt.datetime.fromisoformat(str(s).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        return None
+    return t if t.tzinfo else t.replace(tzinfo=dt.timezone.utc)
+
+
+def _pt_clock(t: dt.datetime | None, now: dt.datetime) -> str:
+    if t is None:
+        return ""
+    t = t.astimezone(PT)
+    same_day = t.date() == now.astimezone(PT).date()
+    return t.strftime("%-I:%M %p PT" if same_day else "%b %-d, %-I:%M %p PT")
+
+
+def _health_last_ok(text, now: dt.datetime) -> str | None:
+    try:
+        t = dt.datetime.strptime(f"{now.astimezone(PT).year} " + str(text).replace(" PT", ""), "%Y %b %d, %I:%M %p") \
+            .replace(tzinfo=PT)
+    except ValueError:
+        return None
+    if t > now + dt.timedelta(days=1):
+        t = t.replace(year=t.year - 1)
+    return t.isoformat()
+
+
+def _engine_file(repo: Path, rel: str) -> Path:
+    """repo/engine/<rel> in the data repo checkout (Actions), else <betting-model>/<rel> (box layout)."""
+    p = repo / "engine" / rel
+    return p if p.exists() or (repo / "engine").is_dir() else ROOT / rel
+
+
+def source_problems(repo: Path, now: dt.datetime) -> tuple[dict, bool]:
+    """Failing data sources -> {key: problem}. Second value: the source status could be read at all."""
+    import watchdog
+    from betting_model import health
+    st = _load(_engine_file(repo, "history/source_status.json"), None)
+    hdoc = _load(repo / "health.json", None)
+    readable = isinstance(st, dict)
+    if not readable and isinstance(hdoc, dict):
+        # fallback only: rebuild last_ok from health.json "last_ok" (PT text like "Dec 8, 8:37 PM PT", current year)
+        st = {}
+        for x in hdoc.get("sources", []):
+            if isinstance(x, dict) and x.get("name") in health.SOURCES and x.get("status") != "unavailable":
+                st[x["name"]] = {"last_ok": _health_last_ok(x.get("last_ok"), now)}
+        readable = bool(st)
+    st = health.migrate_status(dict(st)) if isinstance(st, dict) else {}
+    out = {}
+    for name in health.SOURCES:
+        s = st.get(name) or {}
+        ok = _parse_ts(s.get("last_ok"))
+        lim = max(next((h for k, h in watchdog.SOURCE_MAX_HOURS.items() if k.lower() in name.lower()), 36),
+                  HEALTH_MIN_SOURCE_H)
+        age_h = (now - ok).total_seconds() / 3600 if ok else None
+        failing = (name in st and ok is None) or (age_h is not None and age_h > lim)
+        if not failing:
+            continue
+        short = health._short_source(name)
+        if ok is None:
+            text = f"Betting Edge: {short} has no successful fetch recorded."
+        else:
+            text = f"Betting Edge: {short} has failed since {_pt_clock(ok, now)}."
+        text += " The site is using the last good data. locksAI will fix it when back online."
+        out[f"source|{name}"] = {"type": "source", "name": short, "text": text,
+                                 "recovered": f"Betting Edge: {short} is working again."}
+    return out, readable
+
+
+def watchdog_problems(repo: Path, now: dt.datetime) -> tuple[dict, bool]:
+    """watchdog CRITICAL items -> {key: problem}. Second value: watchdog ran without error."""
+    import watchdog
+    watchdog.NOW = now
+    items: list[dict] = []
+    ok = True
+    try:
+        docs = watchdog.check_feeds(repo, items)
+    except Exception as e:
+        print(f"ntfy health: watchdog feed check failed ({type(e).__name__})")
+        docs, ok = {}, False
+    # each check on its own: one crashing check must not hide CRITICAL items found by the others
+    checks = [lambda: watchdog.check_names(docs, items), lambda: watchdog.check_content(docs, items),
+              lambda: watchdog.check_git(repo, items), lambda: watchdog.check_sources(items),
+              lambda: watchdog.check_tracking(items), lambda: watchdog.check_calibration(items),
+              lambda: watchdog.check_monitor(items)]
+    for c in checks:
+        try:
+            c()
+        except Exception as e:
+            ok = False
+            print(f"ntfy health: a watchdog check failed ({type(e).__name__})")
+    out = {}
+    for i in items:
+        if i.get("level") != "CRITICAL" or _GIT_ARTIFACT in str(i.get("msg", "")):
+            continue
+        msg = str(i.get("msg", ""))
+        stable = re.sub(r"\d+(\.\d+)?", "#", msg)[:120]
+        plain = re.sub(r"\s*\((?:last known origin state|4-hour refresh[^)]*)\)", "", msg)
+        out[f"watchdog|{i.get('area')}|{stable}"] = {
+            "type": "watchdog", "name": plain,
+            "text": f"Betting Edge: watchdog critical: {plain}. locksAI will check it when back online.",
+            "recovered": f"Betting Edge: watchdog critical cleared: {plain}."}
+    return out, ok
+
+
+def plan_health(current: dict, state: dict, now: dt.datetime, checked: dict) -> list[dict]:
+    """Ordered pushes: new problems first, then recoveries. Pure: returns the plan, does not change state.
+
+    state[key] = {"type", "name", "recovered", "alerted": bool, "alerted_at", "cleared_since" (only while absent)}.
+    A problem that is absent for less than HEALTH_GRACE_H keeps its entry, so a flap does not push again.
+    """
+    plan = []
+    for key, p in current.items():
+        prev = state.get(key)
+        if prev and prev.get("alerted"):
+            continue
+        plan.append({"key": key, "event": "problem", "title": "Betting Edge: data problem", "body": p["text"],
+                     "priority": "high", "tags": "warning"})
+    for key, prev in state.items():
+        if key in current or not prev.get("alerted"):
+            continue
+        kind = prev.get("type", key.split("|")[0])
+        if not checked.get(kind, False):
+            continue   # could not check this kind this run: do not claim it recovered
+        cleared = _parse_ts(prev.get("cleared_since"))
+        if cleared is None or (now - cleared).total_seconds() / 3600 < HEALTH_GRACE_H:
+            continue   # only just cleared: wait to see if it stays fixed
+        plan.append({"key": key, "event": "recovered", "title": "Betting Edge: data problem recovered",
+                     "body": prev.get("recovered") or f"Betting Edge: {prev.get('name', key)} is working again.",
+                     "priority": "default", "tags": "white_check_mark"})
+    return plan
+
+
+def run_health(repo: Path, now: dt.datetime, topic: str | None, dry: bool = False, http=None,
+               sleep=time.sleep) -> dict:
+    res = {"kind": "health", "pushed": 0, "skipped": "", "keys": [], "pending": 0, "state_changed": False}
+    if not topic and not dry:
+        res["skipped"] = "NTFY_TOPIC not set"
+        return res
+    allowed, why = push_allowed(repo, now)
+    if not allowed:
+        res["skipped"] = why   # no state change: a problem that starts now is pushed once the box is quiet
+        return res
+    src, src_ok = source_problems(repo, now)
+    wd, wd_ok = watchdog_problems(repo, now)
+    current = {**src, **wd}
+    checked = {"source": src_ok, "watchdog": wd_ok}
+    state = _load(HEALTH_STATE, {})
+    state = state if isinstance(state, dict) else {}
+    now_s = now.astimezone(PT).isoformat(timespec="minutes")
+    before = json.dumps(state, sort_keys=True)
+    plan = plan_health(current, state, now, checked)
+    sent = 0
+    for m in plan:
+        if sent >= HEALTH_MAX_PUSHES:
+            break
+        if dry:
+            print(f"--- would push [{m['priority']}] {m['title']}\n{m['body']}")
+            sent += 1
+            continue
+        if push(topic, m["title"], m["body"], m["priority"], m["tags"], http=http, sleep=sleep):
+            sent += 1
+            res["keys"].append(m["key"])
+            if m["event"] == "problem":
+                p = current[m["key"]]
+                state[m["key"]] = {"type": p["type"], "name": p["name"], "recovered": p["recovered"],
+                                   "alerted": True, "alerted_at": now_s}
+            else:
+                state.pop(m["key"], None)
+    res["pushed"] = sent
+    res["pending"] = max(0, len(plan) - sent)
+    if dry:
+        # a dry run must not change what the next real run pushes
+        res["state_changed"] = False
+        return res
+    for key, p in current.items():
+        e = state.setdefault(key, {"alerted": False})
+        e.update({"type": p["type"], "name": p["name"], "recovered": p["recovered"]})
+        e.pop("cleared_since", None)   # failing (again): a flap within the grace window keeps "alerted"
+    for key in list(state):
+        if key in current:
+            continue
+        e = state[key]
+        kind = e.get("type", key.split("|")[0])
+        if not checked.get(kind, False):
+            continue
+        if e.get("alerted"):
+            e.setdefault("cleared_since", now_s)   # recovered push goes out once this is HEALTH_GRACE_H old
+            continue
+        cleared = _parse_ts(e.get("cleared_since"))
+        if cleared is None:
+            e["cleared_since"] = now_s
+        elif (now - cleared).total_seconds() / 3600 >= HEALTH_GRACE_H:
+            state.pop(key, None)   # never pushed (cap) and gone: forget it
+    if json.dumps(state, sort_keys=True) != before:
+        ALERTS.mkdir(exist_ok=True)
+        HEALTH_STATE.write_text(json.dumps(state, indent=2, sort_keys=True) + "\n")
+        res["state_changed"] = True
+    return res
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("kind", choices=["alerts", "picks", "results", "retune", "test"])
+    ap.add_argument("kind", choices=["alerts", "picks", "results", "retune", "health", "test"])
     ap.add_argument("--repo", default=os.environ.get("BE_DATA_REPO", "."))
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args(argv)
     try:
-        res = run(a.kind, Path(a.repo), dt.datetime.now(dt.timezone.utc), os.environ.get("NTFY_TOPIC", "").strip() or None,
-                  a.force, a.dry_run)
-        print(f"ntfy {a.kind}: {res['pushed']} pushed" + (f"; skipped: {res['skipped']}" if res["skipped"] else ""))
+        topic = os.environ.get("NTFY_TOPIC", "").strip() or None
+        if a.kind == "health":
+            res = run_health(Path(a.repo), dt.datetime.now(dt.timezone.utc), topic, a.dry_run)
+        else:
+            res = run(a.kind, Path(a.repo), dt.datetime.now(dt.timezone.utc), topic, a.force, a.dry_run)
+        extra = f"; {res['pending']} more waiting for the next run" if res.get("pending") else ""
+        print(f"ntfy {a.kind}: {res['pushed']} pushed" + (f"; skipped: {res['skipped']}" if res["skipped"] else "") + extra)
         if os.environ.get("GITHUB_OUTPUT"):
             with open(os.environ["GITHUB_OUTPUT"], "a") as f:
                 f.write(f"pushed_n={res['pushed']}\n")
+                if a.kind == "health":   # state changed without a push (e.g. a problem cleared inside the grace window)
+                    f.write(f"state_changed={'true' if res.get('state_changed') else 'false'}\n")
     except Exception as e:   # never fail the workflow
         print(f"ntfy {a.kind}: error {type(e).__name__}, nothing more pushed")
     return 0

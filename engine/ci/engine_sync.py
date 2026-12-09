@@ -30,7 +30,7 @@ CODE_GLOBS = ["*.py", "betting_model/*.py", "ci/*.py", "ci/*.sh", "ci/*.txt", "c
               "calibration_nba_stats.json", "inputs/*.csv", "history/move_samples_backfill.jsonl"]
 # written by the scheduled jobs; these move in both directions (adopt / export)
 STATE = ["history/tracking.sqlite", "bets/bets.sqlite", "bets/ufc_paper.json", "alerts/bet_alerts_log.json",
-         "alerts/bet_alerts_state.json", "alerts/totals_leans_log.json", "alerts/sent_state.json", "alerts/push_log.json",
+         "alerts/bet_alerts_state.json", "alerts/totals_leans_log.json", "alerts/sent_state.json", "alerts/push_log.json", "alerts/source_health_state.json",
          "history/source_status.json",
          "history/last_coverage.json", "history/playbook.json",
          # weekly retune decision log (rollback guard reads it) and last-run status: kept across box resets

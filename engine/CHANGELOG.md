@@ -1,5 +1,8 @@
 # locksAI changelog
 
+## Dec 8, 2026 (backup phone alert for broken data sources)
+- GitHub Actions backup: new `ci/ntfy.py health` step after the hourly, midnight, picks and nightly jobs. It sends one ntfy phone push per new problem when a data source has no successful fetch past its age limit (at least 6 h) or watchdog finds a CRITICAL item, and one "recovered" push once the problem has stayed cleared for 2 h. Max 3 health pushes per run. Already-alerted problems are remembered in engine/alerts/source_health_state.json, committed with the phone push log. Does nothing until the NTFY_TOPIC secret is set, and is skipped while locksAI is active. No change to feeds, picks or alerts.
+
 ## Dec 8, 2026 (hide blank public split rows)
 - public.json now leaves out games whose public betting splits are entirely blank (Action Network has not posted them yet), so the site no longer gets empty rows. Games with only some splits posted stay. A dropped game comes back on its own once any split is posted. The feed guard no longer puts fully blank public rows back from the previous publish. No change to picks, alerts or model numbers.
 

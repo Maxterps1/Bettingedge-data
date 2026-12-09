@@ -20,6 +20,13 @@ Change it from the box: `python /workspace/betting-model/set_actions_mode.py on|
 
 Phone pushes (ci/ntfy.py, ntfy.sh): after a successful commit each job pushes BET ALERTS raised by that run (all jobs),
 the backup picks card (midnight, picks) and a short results update (nightly), then commits alerts/push_log.json.
+Broken-source phone alert (ci/ntfy.py health; hourly, midnight, picks, nightly; also when the feed commit had no
+changes): one push per new problem when a data source's last successful fetch (engine/history/source_status.json) is
+older than max(watchdog source limit, 6 h), or watchdog finds a CRITICAL item (not git "local commit not pushed").
+One "recovered" push once the problem has stayed cleared for 2 h; a problem that comes back within 2 h is not pushed
+again. Max 3 health pushes per run, the rest wait for the next run. Remembered in
+engine/alerts/source_health_state.json (committed with the push log). No-op without NTFY_TOPIC; skipped while the box
+committed in the last 90 min or actions_mode is off.
 Pushes need the Actions secret NTFY_TOPIC (missing = skipped quietly) and happen only when the last box commit is at
 least 90 minutes old, in every mode, so the owner never gets the same alert in chat and on the phone. Alerts follow
 bet_alerts.py (thresholds, market-wide, unstarted, model must agree with a playbook move, or a medium-confidence value
