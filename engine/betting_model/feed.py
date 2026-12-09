@@ -645,6 +645,10 @@ def fix_moves_public_text(out_dir: Path = DEFAULT_DIR) -> int:
         pub = pubs.get((str(mv.get("sport", "")).upper(), mv.get("game")))
         label = MOVE_MARKET_LABEL.get(str(mv.get("market", "")).lower())
         wrong_market = bool(label) and old.startswith(("Spread:", "Total:", "Moneyline:")) and not old.startswith(label + ":")
+        if pub is None and label and old == "Public split not available":
+            # public.json leaves out games with no split at all (Dec 8 2026): a missing row means no split, so use the
+            # same wording a blank row used to give ("No public split for the spread").
+            pub = {}
         if pub is not None and (wrong_market or old in ("Public split not available", "")):
             new = move_public_from_public_feed(mv, pub)
             if new and new != old:

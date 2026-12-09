@@ -464,20 +464,20 @@ def public_games(snaps):
         have = any(v not in (None, 0) for v in f.values())
         note = []
         if not have:
-            note.append("Public split not posted yet")
-            f = {k: None for k in f}
-        else:
-            t, m = f["spread_tickets_home"], f["spread_money_home"]
-            if t is not None and m is not None:
-                side, tt, mm = (s["home"], t, m) if t >= 50 else (s["away"], 100 - t, 100 - m)
-                note.append(f"Public heavy on {side} ({tt}% of spread tickets)" if tt >= 65 else f"Spread tickets fairly split ({tt}% {side})")
-                if mm - tt >= 10:
-                    note.append("money even heavier, bigger bettors agree")
-                elif tt - mm >= 10:
-                    note.append(f"money only {mm}%, bigger bettors lean the other way")
-            ot, om = f["total_over_tickets"], f["total_over_money"]
-            if ot is not None and om is not None and abs(om - ot) >= 10:
-                note.append(f"total: {ot}% of tickets but {om}% of money on the over")
+            # Dec 8 2026: leave out games with no public split at all (the site showed them as empty rows). The game
+            # comes back on its own once Action Network posts any split. Rows with only some splits stay.
+            continue
+        t, m = f["spread_tickets_home"], f["spread_money_home"]
+        if t is not None and m is not None:
+            side, tt, mm = (s["home"], t, m) if t >= 50 else (s["away"], 100 - t, 100 - m)
+            note.append(f"Public heavy on {side} ({tt}% of spread tickets)" if tt >= 65 else f"Spread tickets fairly split ({tt}% {side})")
+            if mm - tt >= 10:
+                note.append("money even heavier, bigger bettors agree")
+            elif tt - mm >= 10:
+                note.append(f"money only {mm}%, bigger bettors lean the other way")
+        ot, om = f["total_over_tickets"], f["total_over_money"]
+        if ot is not None and om is not None and abs(om - ot) >= 10:
+            note.append(f"total: {ot}% of tickets but {om}% of money on the over")
         if not note:
             note.append("Only part of the public split is posted")
         out.append({"sport": SPORT_LABEL[s["sport"]], "game": game_label(s["away"], s["home"]),

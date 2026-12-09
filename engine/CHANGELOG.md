@@ -1,5 +1,8 @@
 # locksAI changelog
 
+## Dec 8, 2026 (hide blank public split rows)
+- public.json now leaves out games whose public betting splits are entirely blank (Action Network has not posted them yet), so the site no longer gets empty rows. Games with only some splits posted stay. A dropped game comes back on its own once any split is posted. The feed guard no longer puts fully blank public rows back from the previous publish. No change to picks, alerts or model numbers.
+
 ## Dec 8, 2026 (split-total bet alert fix)
 - Bet alerts: a game now counts as books split for the alerted market when that market's odds_check range is too wide, even if status says "agree" (totals: NHL total_range >= 1, NBA/NCAAB/NFL/NCAAF >= 1.5; spreads: spread_range >= 1). Applies to both the playbook and the EV (best_bets) paths. Removed the two Dec 8 1:14 AM PT NHL split-total Over alerts from the bet alert log, state and new_bet_alerts.
 

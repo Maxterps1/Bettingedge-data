@@ -8,7 +8,8 @@ Rules, per feed:
   1. If the working copy's updated_at is older than the copy on <ref> (e.g. the box pushed a newer one while this job
      ran), restore the <ref> copy.
   2. games.json, football_week.json, public.json: if <ref> lists upcoming games of a sport and the working copy has none
-     of that sport (a source failed on the runner), put that sport's upcoming games from <ref> back.
+     of that sport (a source failed on the runner), put that sport's upcoming games from <ref> back. For public.json,
+     fully blank rows (no split posted) are never put back: since Dec 8 2026 public.json leaves them out on purpose.
   3. model.json flags and moves.json moves / opening_value: same per-sport restore (by the row's sport).
   4. games.json, football_week.json: per sport AND Pacific tip date. If <ref> has upcoming games of a sport on a date and
      the working copy has fewer of them (e.g. run_daily.py wrote a today-only games.json, Dec 8 2026 10:26 AM PT: 55
@@ -266,6 +267,24 @@ def fix_source_notes(new: dict, now: dt.datetime) -> bool:
     return changed
 
 
+
+PUBLIC_SPLIT_KEYS = ("spread_tickets_home", "spread_money_home", "ml_tickets_home", "ml_money_home",
+                     "total_over_tickets", "total_over_money")
+
+
+def public_row_blank(row: dict) -> bool:
+    """True when a public.json row has none of its six split fields posted."""
+    for k in PUBLIC_SPLIT_KEYS:
+        v = str(row.get(k) or "").strip().rstrip("%").strip()
+        if not v:
+            continue
+        try:
+            if float(v) != 0:
+                return False
+        except ValueError:
+            return False
+    return True
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--ref", default="origin/main")
@@ -296,6 +315,10 @@ def main() -> int:
             sports_new = {str(r.get("sport", "")).upper() for r in rows_new if isinstance(r, dict)}
             add = [r for r in rows_old if isinstance(r, dict) and str(r.get("sport", "")).upper() not in sports_new
                    and upcoming(r, now)]
+            if name == "public":
+                # public.json leaves out games with no split at all (Dec 8 2026): a sport whose only rows on <ref> are
+                # fully blank was not lost, so do not put those blank rows back.
+                add = [r for r in add if not public_row_blank(r)]
             if add:
                 lost = sorted({str(r.get("sport", "")).upper() for r in add})
                 new[key] = rows_new + add
