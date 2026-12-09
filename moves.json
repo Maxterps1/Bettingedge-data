@@ -1,6 +1,20 @@
 {
-  "updated_at": "2026-12-09T06:49:43Z",
+  "updated_at": "2026-12-09T08:05:16Z",
   "moves": [
+    {
+      "sport": "NFL",
+      "game": "Minnesota Vikings at New England Patriots",
+      "detected_at": "Dec 9, 12:05 AM PT",
+      "tip_time": "2026-12-10T17:15-08:00",
+      "market": "moneyline",
+      "from": "New England Patriots 66% win chance (no-vig)",
+      "to": "New England Patriots 33% win chance (no-vig)",
+      "change": "+96% relative toward Minnesota Vikings",
+      "why": "public side (most tickets are on the side the line moved toward)",
+      "public_vs_sharp": "Moneyline: 86% of tickets and 88% of money on Minnesota Vikings",
+      "model_view": "No locksAI projection for this game yet",
+      "play_note": "No playbook history for this kind of move yet. Treat it as information only."
+    },
     {
       "sport": "NCAAB",
       "game": "Purdue Fort Wayne Mastodons at Xavier Musketeers",
@@ -25,7 +39,7 @@
       "to": "6.5",
       "change": "+1 goal toward the over",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Total: 91% of tickets and 94% of money on the over",
+      "public_vs_sharp": "Total: 91% of tickets and 96% of money on the over",
       "model_view": "No locksAI projection for this game yet",
       "play_note": "Playbook (total move, public side): following won 51.9% and fading 48.1% (n=233); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
@@ -42,6 +56,20 @@
       "public_vs_sharp": "No public split for the total",
       "model_view": "No locksAI projection for this game yet",
       "play_note": "Playbook (total move, all): following won 49.0% and fading 51.0% (n=2230); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
+    },
+    {
+      "sport": "NFL",
+      "game": "Minnesota Vikings at New England Patriots",
+      "detected_at": "Dec 9, 12:05 AM PT",
+      "tip_time": "2026-12-10T17:15-08:00",
+      "market": "total",
+      "from": "43.5",
+      "to": "39.5",
+      "change": "-4 pts toward the under",
+      "why": "reverse line movement (line moved against the side most tickets are on)",
+      "public_vs_sharp": "Total: 79% of tickets and 80% of money on the over",
+      "model_view": "No locksAI projection for this game yet",
+      "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     },
     {
       "sport": "NCAAB",
@@ -67,7 +95,7 @@
       "to": "6",
       "change": "-0.5 goals toward the under",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 89% of tickets and 90% of money on the over",
+      "public_vs_sharp": "Total: 92% of tickets and 94% of money on the over",
       "model_view": "No locksAI projection for this game yet",
       "play_note": "Playbook (total move, reverse line movement): fading at the new number won 57.7% (n=279), a small historical lean to fade. Not a guarantee."
     },
@@ -81,9 +109,23 @@
       "to": "Rutgers Scarlet Knights +5.5",
       "change": "+2 pts toward Michigan Wolverines",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "No public split for the spread",
+      "public_vs_sharp": "Spread: 87% of tickets and 76% of money on Michigan Wolverines (tickets heavier than money: bigger bettors lean Rutgers Scarlet Knights)",
       "model_view": "No locksAI projection for this game yet",
       "play_note": "Playbook (spread move, public side): fading at the new number won 54.6% (n=557), a small historical lean to fade. Not a guarantee."
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Jacksonville Dolphins at South Florida Bulls",
+      "detected_at": "Dec 8, 11:59 PM PT",
+      "tip_time": "2026-12-09T16:00-08:00",
+      "market": "spread",
+      "from": "South Florida Bulls -20.5",
+      "to": "South Florida Bulls -18.5",
+      "change": "+2 pts toward Jacksonville Dolphins",
+      "why": "reverse line movement (line moved against the side most tickets are on)",
+      "public_vs_sharp": "Spread: 97% of tickets and 93% of money on South Florida Bulls",
+      "model_view": "No locksAI projection for this game yet",
+      "play_note": "Playbook (spread move, reverse line movement): fading at the new number won 52.7% (n=670), a small historical lean to fade. Not a guarantee."
     },
     {
       "sport": "NCAAB",
@@ -94,6 +136,20 @@
       "from": "Xavier Musketeers -25.5",
       "to": "Xavier Musketeers -27.5",
       "change": "-2 pts toward Xavier Musketeers",
+      "why": "No clear cause found (no injury or public-money explanation)",
+      "public_vs_sharp": "No public split for the spread",
+      "model_view": "No locksAI projection for this game yet",
+      "play_note": "Playbook (spread move, all): fading at the new number won 53.2% (n=1979), a small historical lean to fade. Not a guarantee."
+    },
+    {
+      "sport": "NCAAB",
+      "game": "New Hampshire Wildcats at Marquette Golden Eagles",
+      "detected_at": "Dec 8, 11:59 PM PT",
+      "tip_time": "2026-12-09T16:30-08:00",
+      "market": "spread",
+      "from": "Marquette Golden Eagles -31.5",
+      "to": "Marquette Golden Eagles -33.5",
+      "change": "-2 pts toward Marquette Golden Eagles",
       "why": "No clear cause found (no injury or public-money explanation)",
       "public_vs_sharp": "No public split for the spread",
       "model_view": "No locksAI projection for this game yet",
@@ -122,7 +178,7 @@
       "from": "Saint Mary's Gaels -19.5",
       "to": "Saint Mary's Gaels -17.5",
       "change": "+2 pts toward New Mexico State Aggies",
-      "why": "public side (most tickets are on the side the line moved toward); steam (3 or more books moved together within an hour)",
+      "why": "public side (most tickets are on the side the line moved toward)",
       "public_vs_sharp": "No public split for the spread",
       "model_view": "No locksAI projection for this game yet",
       "play_note": "Playbook (spread move, public side): fading at the new number won 54.6% (n=557), a small historical lean to fade. Not a guarantee."
