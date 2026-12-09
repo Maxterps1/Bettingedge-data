@@ -27,7 +27,7 @@ from zoneinfo import ZoneInfo
 
 import pandas as pd
 
-from betting_model import linehistory, tracking
+from betting_model import linehistory, lookahead as la_mod, tracking
 from betting_model.actionnetwork import _n
 from betting_model.config import (MOVE_THRESHOLDS, OPEN_VALUE, OPEN_VALUE_MIN_PRICE, REPORTS, ROOT, STEAM_MIN_BOOKS,
                                   STEAM_MIN_STEP)
@@ -227,6 +227,9 @@ def side_price(snap, market, toward):
     return -110
 
 
+LOOKAHEAD_DOC = None     # lookahead.json content built by the last run() (None when disabled or failed)
+
+
 def run(args):
     now = dt.datetime.now(TZ)
     ts = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -237,9 +240,24 @@ def run(args):
     for sport in args.sports.split(","):
         for d in dates:
             snaps += [s for s in day_snapshots(sport, d, today) if s.get("status") in ("scheduled", None)]
-    linehistory.store(ts, snaps)
+    # week-ahead tracking: games beyond today+tomorrow within each sport's horizon (config.LOOKAHEAD_DAYS) and the upcoming
+    # UFC cards. They go to lookahead.json and the alert state only, never to moves.json / public.json / the site boards.
+    ufc_snaps = []
+    if getattr(args, "lookahead", True):
+        for sport in args.sports.split(","):
+            try:
+                snaps += la_mod.lookahead_snapshots(sport, today, args.days)
+            except Exception as e:
+                print(f"lookahead snapshots skipped for {sport}: {e!r}")
+        try:
+            ufc_snaps = la_mod.ufc_snapshots(today, la_mod.load_ufc_fights(today))
+        except Exception as e:
+            print(f"lookahead UFC snapshots skipped: {e!r}")
+    snaps = [s for s in snaps if not s.get("lookahead") or la_mod.has_lines(s)]   # nothing to track before a line exists
+    linehistory.store(ts, snaps + ufc_snaps)
     proj = load_projections(dstr)
     proj_rows = proj.to_dict("records") if len(proj) else []
+    proj_rows += la_mod.load_lookahead_projections(today)
     tilts = load_injury_tilts(dstr)
     pb_file = ROOT / "history" / "playbook.json"
     pb_rows = json.loads(pb_file.read_text())["rows"] if pb_file.exists() else []
@@ -249,12 +267,18 @@ def run(args):
     board = _load_board(Path(getattr(args, "out", DEFAULT_DIR)))
     if board:
         from betting_model.results_feed import _on_board
-        snaps = [s for s in snaps if _on_board(s.get("sport", ""), s.get("home", ""), s.get("away", ""), board)]
+        snaps = [s for s in snaps if s.get("lookahead") or _on_board(s.get("sport", ""), s.get("home", ""), s.get("away", ""), board)]
+    la_notes, la_first = {}, {}
     for s in snaps:
         sport = s["sport"]
+        la = bool(s.get("lookahead"))
         game = game_label(s["away"], s["home"])
         base = {"spread_home": s.get("open_spread_home"), "total": s.get("open_total"), "p_home": s.get("open_p_home")}
         first = linehistory.first_cons(sport, s["an_id"])
+        la_first[s["an_id"]] = first
+        # a week-ahead game seen for the first time now: any move since its opener happened before we were watching, so it is
+        # listed in lookahead.json but does not fire a new alert (later moves do)
+        first_seen_now = la and (first is None or first.get("ts") == ts)
         for k in base:
             if base[k] is None and first and first.get(k) is not None and not pd.isna(first.get(k)):
                 base[k] = first[k]
@@ -285,13 +309,20 @@ def run(args):
                     "from": fr, "to": to, "change": f"{ch} toward {tow_name}", "why": why_txt,
                     "public_vs_sharp": public_text(s, mv["market"]), "model_view": model_view(sport, mv["market"], s, p, mv["toward"]),
                     "play_note": playbook_note(pb_rows, sport, mv["market"], tags)}
+            if la:
+                item["_la"] = True
+                item["days_ahead"] = "" if s.get("days_ahead") is None else str(s["days_ahead"])
+                la_notes.setdefault(s["an_id"], []).append(f"{mkt} {fr} to {to}")
             key = f"{s['an_id']}|move|{mv['market']}|{mv['toward']}|{int(ratio)}"
             if key in state:
                 item["detected_at"] = state[key]["first"]
+            elif first_seen_now:
+                state[key] = {"first": detected_text, "ts": ts, "la": True}    # baseline only: no alert, no tracking row
             else:
-                state[key] = {"first": detected_text, "ts": ts}
+                state[key] = {"first": detected_text, "ts": ts, **({"la": True} if la else {})}
+                when = f" ({pt_text(s['start_utc'])}, week-ahead game)" if la else ""
                 new_alerts.append({"id": key, "kind": "big move", "sport": item["sport"], "game": game,
-                                   "text": f"{item['sport']} {game}: {mkt} moved {item['from']} to {item['to']} ({item['change']}). "
+                                   "text": f"{item['sport']} {game}{when}: {mkt} moved {item['from']} to {item['to']} ({item['change']}). "
                                            f"Why: {why_txt}. {item['model_view']}. {item['play_note']}"})
                 line = mv["to"] if mv["market"] == "total" else (
                     (mv["to"] if mv["toward"] == "home" else -mv["to"]) if mv["market"] == "spread" else None)
@@ -342,16 +373,21 @@ def run(args):
                                 "locksai_line": f"{s['home']} {-m:+.1f}", "gap": f"{abs(gap):.1f} pts at the open",
                                 "price": f"{price:+.0f}" if price is not None else "",
                                 "still_available": "yes" if still else "no, the line has moved toward locksAI",
-                                "note": (f"Backtest at openers with a 4+ pt gap: {hit}; the line moved toward locksAI "
+                                "note": ("Football opening gaps have not been backtested and the football model has no injury model. "
+                                         "Estimate only." if sport in ("nfl", "ncaaf") else
+                                         f"Backtest at openers with a 4+ pt gap: {hit}; the line moved toward locksAI "
                                          "58-77% of the time. Small edge at best, estimate only.")}, side_line))
     moves.sort(key=lambda x: -x[0])
     openv.sort(key=lambda x: -x[0])
     for ratio, s, tow, item, side_line in openv:
         key = f"{s['an_id']}|open|{tow}"
+        if s.get("lookahead"):      # week-ahead opening gaps are listed in lookahead.json only: no chat alert, no tracking row
+            continue
         if key not in state and item["still_available"] == "yes":
-            state[key] = {"first": detected_text, "ts": ts}
+            state[key] = {"first": detected_text, "ts": ts, **({"la": True} if s.get("lookahead") else {})}
+            when = f" ({item['tip_time']}, week-ahead game)" if s.get("lookahead") else ""
             new_alerts.append({"id": key, "kind": "opening value", "sport": item["sport"], "game": item["game"],
-                               "text": f"{item['sport']} {item['game']}: locksAI likes {item['side']} ({item['price']}). "
+                               "text": f"{item['sport']} {item['game']}{when}: locksAI likes {item['side']} ({item['price']}). "
                                        f"Opened {item['open_line']}, now {item['current_line']}, locksAI {item['locksai_line']}. {item['note']}"})
             sport = {"NBA": "nba", "NHL": "nhl", "NCAAB": "ncaab", "NFL": "nfl", "NCAAF": "ncaaf"}[item["sport"]]
             tracking.add({"key": f"open|{key}", "source": "opening_value",
@@ -359,9 +395,46 @@ def run(args):
                           "an_id": s["an_id"], "game": item["game"], "market": "moneyline" if sport == "nhl" else "spread",
                           "toward": tow, "side_text": item["side"], "line": side_line,
                           "price": float(item["price"]) if item["price"] else -110, "detected_at": ts, "tags": "{}"})
+    # ---- UFC (week-ahead cards): moneyline only, the 15% implied-probability rule vs the opener / first-seen line
+    ufc_items, ufc_notes = [], {}
+    for s in ufc_snaps:
+        first = linehistory.first_cons("ufc", s["an_id"])
+        first_seen_now = first is None or first.get("ts") == ts
+        base_p = s.get("open_p_home")
+        if not base_p and first and first.get("p_home") is not None and not pd.isna(first.get("p_home")):
+            base_p = first["p_home"]
+        mv = la_mod.detect_ufc(base_p, s.get("p_home"))
+        if not mv:
+            continue
+        game = f"{s['home']} vs {s['away']}"
+        tow_name = s["home"] if mv["toward"] == "home" else s["away"]
+        fr, to = line_txt("ufc", "moneyline", s, base_p), line_txt("ufc", "moneyline", s, s.get("p_home"))
+        if fr == to:
+            continue
+        proj = {"p_home_win": s["p_model_a"]} if s.get("p_model_a") is not None else None
+        item = {"sport": "UFC", "game": game, "detected_at": detected_text, "tip_time": tip_time(s.get("start_utc")) or "",
+                "market": "moneyline", "from": fr, "to": to,
+                "change": f"{change_phrase('ufc', 'moneyline', mv['change'])} toward {tow_name}",
+                "why": "No clear cause found (no public split for UFC; check weigh-in, injury or opponent news)",
+                "public_vs_sharp": "No public split for UFC", "model_view": model_view("ufc", "moneyline", s, proj, mv["toward"]),
+                "play_note": "UFC line moves are not in the playbook. Information only."}
+        key = f"ufc|{s['an_id']}|move|{mv['toward']}|{int(mv['change'] / MOVE_THRESHOLDS['nba']['ml_rel'])}"
+        if key in state:
+            item["detected_at"] = state[key]["first"]
+        elif first_seen_now:
+            state[key] = {"first": detected_text, "ts": ts, "la": True}
+        else:
+            state[key] = {"first": detected_text, "ts": ts, "la": True}
+            new_alerts.append({"id": key, "kind": "big move", "sport": "UFC", "game": game,
+                               "text": f"UFC {game} ({pt_text(s['start_utc'])}, week-ahead fight): moneyline moved {fr} to {to} "
+                                       f"({item['change']}). {item['model_view']}. {item['play_note']}"})
+        ufc_items.append(item)
+        ufc_notes.setdefault(s["an_id"], []).append(f"moneyline {fr} to {to}")
     STATE.parent.mkdir(parents=True, exist_ok=True)
-    cutoff = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=4)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    state = {k: v for k, v in state.items() if v.get("ts", ts) >= cutoff}
+    now_utc = dt.datetime.now(dt.timezone.utc)
+    cutoff = (now_utc - dt.timedelta(days=4)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    la_cutoff = (now_utc - dt.timedelta(days=la_mod.STATE_KEEP_DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    state = {k: v for k, v in state.items() if v.get("ts", ts) >= (la_cutoff if v.get("la") else cutoff)}
     STATE.write_text(json.dumps(state, indent=1))
     (ALERTS / "new_alerts.json").write_text(json.dumps({"generated_at": ts, "alerts": new_alerts}, indent=1))
     # ---- markdown
@@ -384,16 +457,39 @@ def run(args):
     for a in new_alerts[:15]:
         print(" NEW:", a["text"][:300])
     # ---- slate hygiene: today+tomorrow Pacific only, newest alert per game and market
+    # week-ahead rows stay out of moves.json / public.json (site: today+tomorrow only): they go to lookahead.json
+    la_moves = _newest_per_market([(r, m) for r, m in moves if m.get("_la")])
+    moves = [(r, m) for r, m in moves if not m.get("_la")]
     board = _load_board(Path(getattr(args, "out", DEFAULT_DIR)))
     if board:
         moves = [(ratio, m) for ratio, m in moves if _move_on_board(m, board)]
     moves = _newest_per_market(moves)
+    la_open = [o for o in openv if o[1].get("lookahead")]
+    openv = [o for o in openv if not o[1].get("lookahead")]
+    base_snaps = [s for s in snaps if not s.get("lookahead")]
     # ---- feeds
     upd = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     moves_doc = {"updated_at": upd, "moves": [_clean_item(m, MOVE_KEYS) for _, m in moves[:40]],
                  "opening_value": [_clean_item(o) for _, _, _, o, _ in openv[:20]]}
-    public_doc = {"updated_at": upd, "games": public_games(snaps)}
-    return moves_doc, public_doc, snaps, tilts
+    public_doc = {"updated_at": upd, "games": public_games(base_snaps)}
+    global LOOKAHEAD_DOC
+    try:
+        la_snaps = sorted([s for s in snaps if s.get("lookahead")], key=lambda x: x.get("start_utc") or "")
+        counts = {}
+        for s in la_snaps:
+            counts[SPORT_LABEL[s["sport"]]] = counts.get(SPORT_LABEL[s["sport"]], 0) + 1
+        if ufc_snaps:
+            counts["UFC"] = len(ufc_snaps)
+        rows = [la_mod.game_row(s, match_row(proj_rows, s["sport"], s["home"], s["away"]), la_first.get(s["an_id"]),
+                                la_notes.get(s["an_id"], [])) for s in la_snaps]
+        urows = [la_mod.ufc_row(s, ufc_notes.get(s["an_id"], [])) for s in sorted(ufc_snaps, key=lambda x: x.get("start_utc") or "")]
+        LOOKAHEAD_DOC = la_mod.build_doc(
+            upd, rows, [_clean_item(m, MOVE_KEYS + ["days_ahead"]) for _, m in la_moves],
+            [_clean_item(o) for _, _, _, o, _ in la_open], urows, [_clean_item(m, MOVE_KEYS) for m in ufc_items], counts)
+    except Exception as e:     # the week-ahead feed never breaks the normal monitor feeds
+        LOOKAHEAD_DOC = None
+        print(f"lookahead feed skipped: {e!r}")
+    return moves_doc, public_doc, base_snaps, tilts
 
 
 def _clean_item(d, keys=None):
@@ -495,6 +591,8 @@ def main():
     ap.add_argument("--days", type=int, default=2, help="today plus N-1 following days (Pacific)")
     ap.add_argument("--out", default=str(DEFAULT_DIR))
     ap.add_argument("--no-feed", action="store_true")
+    ap.add_argument("--no-lookahead", dest="lookahead", action="store_false",
+                    help="today+tomorrow only (skip the week-ahead games, UFC cards and lookahead.json)")
     args = ap.parse_args()
     logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(name)s: %(message)s")
     try:
@@ -510,6 +608,12 @@ def main():
         if not args.no_feed:
             paths = write_extra(Path(args.out), {"moves": moves_doc, "public": public_doc, "health": hdoc})
             print("feed written (not committed): " + ", ".join(str(p) for p in paths.values()))
+            if LOOKAHEAD_DOC is not None:
+                try:
+                    lp = write_extra(Path(args.out), {"lookahead": LOOKAHEAD_DOC})
+                    print("week-ahead feed written (not committed): " + ", ".join(str(p) for p in lp.values()))
+                except Exception as e:
+                    print(f"lookahead.json NOT written: {e!r}")
             try:  # hourly: started games leave games.json / football_week.json / model flags between model runs
                 from betting_model.feed import finalize_feeds, sync_model_record
                 from betting_model.market_join import orient_to_board

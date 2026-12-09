@@ -310,11 +310,13 @@ def injury_notes(inj: dict, team_name: str, usual_qb: str | None, limit: int = 8
     return [{k: v for k, v in x.items() if k != "_o"} for x in out[:limit]]
 
 
-def apply_live(sport: str, games: pd.DataFrame, comp: pd.DataFrame, date: str, prm: dict):
+def apply_live(sport: str, games: pd.DataFrame, comp: pd.DataFrame, date: str, prm: dict, weather_date: str | None = None):
     """Adds adopted football factors to comp (adj_home for margin factors, adj_total for total factors) and
     returns (comp, injury entries for injuries.json, {game_id: short weather/QB text}).
     `games` must already have rest columns."""
-    today = dt.date.fromisoformat(date)
+    # weather_date: the real "today" for the weather cache. Week-ahead projections pass it so every target date reuses the same
+    # Open-Meteo requests (the archive URL ends at weather_date - 6 days) instead of refetching every venue per date.
+    today = dt.date.fromisoformat(weather_date or date)
     comp = comp.copy()
     if "adj_total" not in comp:
         comp["adj_total"] = 0.0

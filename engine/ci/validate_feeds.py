@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT))
 from betting_model import feed  # noqa: E402
 
 CORE = {"picks", "model", "games"}
-EXTRA = {"injuries", "moves", "public", "results", "health", "player_props"}
+EXTRA = {"injuries", "moves", "public", "results", "health", "player_props", "lookahead"}
 
 
 def check(repo: Path) -> dict:

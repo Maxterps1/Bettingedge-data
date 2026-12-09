@@ -16,7 +16,7 @@ import os
 from pathlib import Path
 
 # minutes between expected refreshes (see proposed routine design); a feed is "stale" after 2x this
-CADENCE = {"games.json": 180, "football_week.json": 180, "odds_check.json": 180, "injuries.json": 180,
+CADENCE = {"games.json": 180, "football_week.json": 180, "lookahead.json": 360, "odds_check.json": 180, "injuries.json": 180,
            "player_props.json": 180, "model.json": 180, "ufc.json": 180, "results.json": 180,
            "moves.json": 60, "public.json": 60, "health.json": 60, "picks.json": 1440, "status.json": 1440}
 ROWS = ("games", "props", "moves", "picks", "events", "sources")

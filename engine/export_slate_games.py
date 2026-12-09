@@ -35,7 +35,7 @@ FOOTBALL = ("nfl", "ncaaf")
 WEEK_DAYS = 7
 
 
-def _project(sport: str, date: str, today: dt.date, games: pd.DataFrame | None = None) -> pd.DataFrame:
+def _project(sport: str, date: str, today: dt.date, games: pd.DataFrame | None = None, injuries: bool = True) -> pd.DataFrame:
     if games is None:
         games = add_rest(load_sport(sport, today))
     prm = load_params(sport)
@@ -47,7 +47,7 @@ def _project(sport: str, date: str, today: dt.date, games: pd.DataFrame | None =
     if sport in FOOTBALL:
         try:
             from betting_model.football import apply_live
-            comp, _, _ = apply_live(sport, games, comp, date, prm)
+            comp, _, _ = apply_live(sport, games, comp, date, prm, weather_date=today.isoformat())
         except Exception as e:
             print(f"football factors skipped {sport} {date}: {e!r}", file=sys.stderr)
     # optional injury / factor tilts: reuse run_daily pieces if they are importable, otherwise skip
@@ -66,8 +66,8 @@ def _project(sport: str, date: str, today: dt.date, games: pd.DataFrame | None =
     except Exception:
         pass
     try:
-        if sport in FOOTBALL:
-            raise LookupError("no football injury model")
+        if sport in FOOTBALL or not injuries:
+            raise LookupError("no injury adjustment (football has no injury model; week-ahead games are too early for one)")
         from betting_model.injuries import live_adjustments, load_injury_params
         from betting_model import players
         inj = load_injury_params(sport)
@@ -130,18 +130,52 @@ def slate(date: str) -> pd.DataFrame:
     return out[keep].drop_duplicates(subset=["sport", "game_id"]).copy()
 
 
-def football_week(date: str) -> pd.DataFrame:
-    """NFL + NCAAF projections for every Pacific kickoff date from `date` through date+6."""
+def _pt_iso_date(v) -> str:
+    try:
+        return pd.Timestamp(v).tz_convert(TZ).date().isoformat()
+    except Exception:
+        return ""
+
+
+def _concat(parts):
+    if not parts:
+        return pd.DataFrame()
+    cols = set().union(*[set(x.columns) for x in parts])
+    return pd.concat([x.reindex(columns=sorted(cols)) for x in parts], ignore_index=True)
+
+
+def _in_window(out: pd.DataFrame, today: dt.date, days: int, first_day: int = 0) -> pd.DataFrame:
+    """Rows whose Pacific tip date is in [today+first_day, today+days-1]."""
+    keep = []
+    for r in out.itertuples(index=True):
+        try:
+            tip = pd.Timestamp(r.start_utc).tz_convert(TZ).isoformat(timespec="minutes")
+        except Exception:
+            tip = ""
+        ok = in_slate_window(tip, today, days)
+        if ok and first_day:
+            ok = not in_slate_window(tip, today, first_day)
+        keep.append(ok)
+    return out[keep]
+
+
+def football_all(date: str) -> pd.DataFrame:
+    """NFL + NCAAF projections for every Pacific kickoff date through each sport's lookahead horizon
+    (config.LOOKAHEAD_DAYS: NFL 7 days, NCAAF 21). football_week() and lookahead_games() both filter this one frame."""
+    from betting_model.config import LOOKAHEAD_DAYS
     today = dt.date.fromisoformat(date)
     parts = []
     for sport in FOOTBALL:
+        n = max(WEEK_DAYS, LOOKAHEAD_DAYS.get(sport, WEEK_DAYS))
         try:
-            games = add_rest(load_sport(sport, today, ahead=WEEK_DAYS))
+            games = add_rest(load_sport(sport, today, ahead=n))
         except Exception as e:
             print(f"football week load failed {sport}: {e!r}", file=sys.stderr)
             continue
-        for i in range(WEEK_DAYS):
+        for i in range(n):
             d = (today + dt.timedelta(days=i)).isoformat()
+            if not (games["date"] == d).any():
+                continue
             try:
                 p = _project(sport, d, today, games)
             except Exception as e:
@@ -149,26 +183,74 @@ def football_week(date: str) -> pd.DataFrame:
                 continue
             if not p.empty:
                 parts.append(p)
-    if not parts:
-        return pd.DataFrame()
-    cols = set().union(*[set(x.columns) for x in parts])
-    out = pd.concat([x.reindex(columns=sorted(cols)) for x in parts], ignore_index=True)
-    keep = []
-    for r in out.itertuples(index=True):
+    out = _concat(parts)
+    if out.empty:
+        return out
+    return out.drop_duplicates(subset=["sport", "game_id"]).copy()
+
+
+def football_week(date: str, frame: pd.DataFrame | None = None) -> pd.DataFrame:
+    """NFL + NCAAF projections for every Pacific kickoff date from `date` through date+6 (the site's football week)."""
+    today = dt.date.fromisoformat(date)
+    out = football_all(date) if frame is None else frame
+    if out.empty:
+        return out
+    return _in_window(out, today, WEEK_DAYS).drop_duplicates(subset=["sport", "game_id"]).copy()
+
+
+def lookahead_games(date: str, football: pd.DataFrame | None = None) -> pd.DataFrame:
+    """locksAI projections for games beyond the site's today+tomorrow window, one frame for monitor.py / lookahead.json:
+    NFL and NCAAF through their football horizon, NBA/NHL/NCAAB for the days after tomorrow up to their horizon
+    (config.LOOKAHEAD_DAYS). Never feeds games.json or picks. Saved to reports/<date>/lookahead_projections_<date>.csv."""
+    from betting_model.config import LOOKAHEAD_DAYS
+    today = dt.date.fromisoformat(date)
+    parts = []
+    fb = football_all(date) if football is None else football
+    if not fb.empty:
+        parts.append(_in_window(fb, today, 99, first_day=2))
+    for sport in ("nba", "nhl", "ncaab"):
+        n = LOOKAHEAD_DAYS.get(sport, 2)
+        if n <= 2:
+            continue
         try:
-            tip = pd.Timestamp(r.start_utc).tz_convert(TZ).isoformat(timespec="minutes")
-        except Exception:
-            tip = ""
-        keep.append(in_slate_window(tip, today, WEEK_DAYS))
-    return out[keep].drop_duplicates(subset=["sport", "game_id"]).copy()
+            games = add_rest(load_sport(sport, today, ahead=n - 1))
+        except Exception as e:
+            print(f"lookahead load failed {sport}: {e!r}", file=sys.stderr)
+            continue
+        for i in range(2, n):
+            d = (today + dt.timedelta(days=i)).isoformat()
+            if not (games["date"] == d).any():
+                continue
+            try:
+                p = _project(sport, d, today, games, injuries=False)
+            except Exception as e:
+                print(f"lookahead projection failed {sport} {d}: {e!r}", file=sys.stderr)
+                continue
+            if not p.empty:
+                parts.append(p)
+    out = _concat(parts)
+    if out.empty:
+        return out
+    return out.drop_duplicates(subset=["sport", "game_id"]).copy()
 
 
-def write_football_week(date: str, out_dir: Path) -> Path:
+def save_lookahead_projections(date: str, frame: pd.DataFrame) -> Path | None:
+    """reports/<date>/lookahead_projections_<date>.csv: what monitor.py reads for its model view on week-ahead games."""
+    if frame is None or frame.empty:
+        return None
+    d = REPORTS / date
+    d.mkdir(parents=True, exist_ok=True)
+    p = d / f"lookahead_projections_{date}.csv"
+    frame.to_csv(p, index=False)
+    return p
+
+
+def write_football_week(date: str, out_dir: Path, frame: pd.DataFrame | None = None) -> Path:
     """football_week.json = {updated_at, window, games:[same keys as games.json]}; validated with the games schema."""
     import json
     import os
     from betting_model.feed import validate
-    doc = build_games(football_week(date), drop_started=True)
+    doc = build_games(football_week(date, frame), drop_started=True)
     problems = validate("games", doc)
     if problems:
         raise ValueError("football_week failed validation: " + "; ".join(problems))
@@ -211,9 +293,31 @@ def main():
     dates = Counter((x.get("tip_time") or "")[:10] for x in g)
     sports = Counter(x["sport"] for x in g)
     print(f"wrote {paths['games']}  n={len(g)} sports={dict(sports)} tip_dates={dict(dates)}")
+    ff = None
+    try:  # one football projection pass serves football_week.json and the week-ahead projections
+        ff = football_all(a.date)
+    except Exception as e:
+        print(f"football projections skipped: {e!r}", file=sys.stderr)
+    try:  # week-ahead projections for monitor.py / lookahead.json (never touches games.json); fails soft
+        la = lookahead_games(a.date, ff)
+        # tomorrow's projections too: reports/<date>/projections_<date>.csv only holds today's games, so monitor.py had no
+        # locksAI number for tomorrow's games ("No locksAI projection for this game yet" on Vikings at Patriots, Dec 9)
+        tm = (dt.date.fromisoformat(a.date) + dt.timedelta(days=1)).isoformat()
+        tmr = proj[[_pt_iso_date(x) == tm for x in proj.start_utc]] if len(proj) and "start_utc" in proj else proj.iloc[0:0]
+        la = _concat([x for x in (tmr, la) if len(x)])
+        lp = save_lookahead_projections(a.date, la)
+        print(f"lookahead projections: n={len(la)} -> {lp}")
+    except Exception as e:
+        print(f"lookahead projections skipped: {e!r}", file=sys.stderr)
+    try:  # upcoming UFC fights (model win chances) for monitor.py's week-ahead UFC tracking; fails soft
+        from betting_model import lookahead as lam
+        uf = lam.ufc_fight_list(dt.date.fromisoformat(a.date))
+        print(f"lookahead UFC fights: n={len(uf)} -> {lam.save_ufc_fights(a.date, uf)}")
+    except Exception as e:
+        print(f"lookahead UFC fights skipped: {e!r}", file=sys.stderr)
     if not a.no_football_week:
         try:
-            fw = write_football_week(a.date, Path(a.out))
+            fw = write_football_week(a.date, Path(a.out), ff)
             w = json.loads(fw.read_text())["games"]
             print(f"wrote {fw}  n={len(w)} sports={dict(Counter(x['sport'] for x in w))}")
         except Exception as e:  # never lose games.json over the week feed

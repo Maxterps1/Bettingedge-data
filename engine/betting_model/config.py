@@ -88,6 +88,13 @@ MOVE_THRESHOLDS = {
     "nfl":   {"spread": 2.0, "total": 3.0, "ml_rel": 0.15},   # user rule 2026-12-08; smaller spread moves that cross 3 or 7 also alert
     "ncaaf": {"spread": 2.0, "total": 3.0, "ml_rel": 0.15},
 }
+# Week-ahead tracking (Dec 9 2026): how many Pacific dates, counting today, monitor.py snapshots and export_slate_games.py
+# projects for lookahead.json. Limits are set by what books post: NFL lines are up for the whole current NFL week, NCAAF
+# bowl lines go up weeks ahead, NBA/NCAAB lines usually appear 1 day out (a few NCAAB Saturday lines 3 days out) and NHL
+# lines only on the day. Games with no posted lines are not stored; the first snapshot we see is the "first seen" opener
+# when Action Network has no opener of its own. UFC: upcoming cards within UFC_LOOKAHEAD_DAYS days.
+LOOKAHEAD_DAYS = {"nfl": 7, "ncaaf": 21, "nba": 5, "nhl": 4, "ncaab": 5}
+UFC_LOOKAHEAD_DAYS = 28
 # NFL spread key numbers: a spread move that crosses one of these (by absolute value), even if smaller than the
 # spread threshold above, is still an alert, tagged "crossed key number 3" / "crossed key number 7".
 NFL_SPREAD_KEY_NUMBERS = (3.0, 7.0)

@@ -112,3 +112,17 @@ perspective**: the second team in "Away at Home" (or "Away @ Home"). **Negative 
 - Football totals: when the locksAI total is more than 12 points from the market total (NFL, NCAAF), `locksai_total`
   in football_week.json is "not shown", and the model.json total flag shows `model_line` "not shown", `gap` null and a
   note saying why (example: Navy at Army, locksAI 55.2 vs market 37.5).
+
+
+## lookahead.json (added 2026-12-09, not shown on the site yet)
+
+Week-ahead tracking, separate from games.json: games after tomorrow plus upcoming UFC fights. Every row has `lookahead: "yes"`.
+Top keys: updated_at, note, horizon_days (Pacific dates counting today: NFL 7, NCAAF 21, NBA 5, NHL 4, NCAAB 5, UFC 28), games_by_sport,
+games, moves, opening_value, ufc, ufc_moves. `games` rows: sport, game, tip_time, days_ahead, market_spread (home view, negative = home
+favoured), open_spread, market_total, open_total, market_win_prob_home, open_win_prob_home, books_quoted, opener_source ("Action Network
+opener" or "first line we saw"), first_seen, moved (changes since the opener, empty if none), locksai_margin, locksai_total,
+locksai_win_prob_home ("not available" when the model has no number, "not shown" for an implausible football total). `moves` use the
+moves.json keys plus days_ahead; `opening_value` uses the moves.json opening_value keys (listed only, never alerted or tracked).
+`ufc` rows: sport, event, fight, tip_time, days_ahead, fighter_a, fighter_b, opener_a/b, market_a/b (American prices), opener and market
+win chance for fighter A, books_quoted, moved, model_view, note. Books post NBA, NHL and NCAAB lines only about a day ahead, so those
+sports appear here only once a line exists. Information only, never picks.

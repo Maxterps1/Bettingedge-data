@@ -987,6 +987,22 @@ def validate_extra(name: str, doc: dict) -> list[str]:
                        f"player_props[{i}].price", e)
                 _check(bool(p.get("label")) and bool(p.get("edge")), f"player_props[{i}] label/edge", e)
             _check(re.fullmatch(r"-?\d+(\.\d)?", str(p.get("projection", "x"))) is not None, f"player_props[{i}].projection number text", e)
+    elif name == "lookahead":
+        from . import lookahead as la
+        _check(list(doc) == la.TOP_KEYS, f"lookahead: top keys {list(doc)}", e)
+        _check(_is_plain(doc.get("note")), "lookahead.note", e)
+        for k in ("horizon_days", "games_by_sport"):
+            _check(isinstance(doc.get(k), dict) and all(_is_plain(v) for v in doc[k].values()), f"lookahead.{k}", e)
+        _check(len(doc.get("games", [])) <= la.MAX_GAMES, "lookahead.games cap", e)
+        for i, g in enumerate(doc.get("games", [])):
+            _strs(g, la.GAME_KEYS, f"lookahead.games[{i}]", e)
+            _check(g.get("lookahead") == "yes", f"lookahead.games[{i}].lookahead marker", e)
+        for i, g in enumerate(doc.get("ufc", [])):
+            _strs(g, la.UFC_KEYS, f"lookahead.ufc[{i}]", e)
+            _check(g.get("lookahead") == "yes", f"lookahead.ufc[{i}].lookahead marker", e)
+        for sec, keys in (("moves", MOVE_KEYS + ["days_ahead"]), ("ufc_moves", MOVE_KEYS), ("opening_value", OPEN_KEYS)):
+            for i, m in enumerate(doc.get(sec, [])):
+                _strs(m, keys, f"lookahead.{sec}[{i}]", e)
     else:
         e.append(f"unknown feed {name}")
     blob = json.dumps(doc)
