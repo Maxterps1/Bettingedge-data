@@ -1,55 +1,23 @@
 {
-  "updated_at": "2026-12-09T02:30:20Z",
+  "updated_at": "2026-12-09T03:54:16Z",
   "model": "locksAI",
   "record": {
     "wins": 13,
-    "losses": 14,
+    "losses": 17,
     "pushes": 0,
     "last7": {
       "wins": 13,
-      "losses": 14,
+      "losses": 17,
       "pushes": 0
     }
   },
   "flags": [
     {
-      "sport": "NCAAB",
-      "game": "Long Beach State Beach @ San José State Spartans",
-      "model_line": 152.5,
-      "market_line": 145.5,
-      "gap": 7.0,
-      "note": "total: model likes the over; informational only, not a flagged play"
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Mercer Bears @ Arizona State Sun Devils",
-      "model_line": 156.9,
-      "market_line": 151.5,
-      "gap": 5.4,
-      "note": "total: model likes the over; informational only, not a flagged play"
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Mercer Bears @ Arizona State Sun Devils",
-      "model_line": "-16.4",
-      "market_line": "-19.5",
-      "gap": 3.1,
-      "note": "spread (home view): model likes Mercer Bears; informational only, not a flagged play"
-    },
-    {
-      "sport": "NFL",
-      "game": "Indianapolis Colts @ Philadelphia Eagles",
-      "model_line": 47.4,
-      "market_line": 41.5,
-      "gap": 5.9,
-      "note": "total: model likes the over; informational only, not a flagged play"
-    },
-    {
       "sport": "NFL",
       "game": "Buffalo Bills @ Green Bay Packers",
-      "model_line": 43.6,
+      "model_line": 43.4,
       "market_line": 49.5,
-      "gap": 5.9,
+      "gap": 6.1,
       "note": "total: model likes the under; informational only, not a flagged play"
     },
     {
@@ -59,6 +27,14 @@
       "market_line": "-7.5",
       "gap": 5.8,
       "note": "spread (home view): model likes Detroit Lions; informational only, not a flagged play"
+    },
+    {
+      "sport": "NFL",
+      "game": "Indianapolis Colts @ Philadelphia Eagles",
+      "model_line": 47.3,
+      "market_line": 41.5,
+      "gap": 5.8,
+      "note": "total: model likes the over; informational only, not a flagged play"
     },
     {
       "sport": "NFL",
@@ -78,11 +54,11 @@
     },
     {
       "sport": "NFL",
-      "game": "Los Angeles Chargers @ Las Vegas Raiders",
-      "model_line": 48.2,
-      "market_line": 43.5,
-      "gap": 4.7,
-      "note": "total: model likes the over; informational only, not a flagged play"
+      "game": "Los Angeles Rams @ San Francisco 49ers",
+      "model_line": "-1.5",
+      "market_line": "-6.5",
+      "gap": 5.0,
+      "note": "spread (home view): model likes Los Angeles Rams; informational only, not a flagged play"
     },
     {
       "sport": "NFL",
@@ -94,18 +70,18 @@
     },
     {
       "sport": "NFL",
-      "game": "Los Angeles Rams @ San Francisco 49ers",
-      "model_line": "-2.3",
-      "market_line": "-6.5",
-      "gap": 4.2,
-      "note": "spread (home view): model likes Los Angeles Rams; informational only, not a flagged play"
+      "game": "Los Angeles Chargers @ Las Vegas Raiders",
+      "model_line": 48.0,
+      "market_line": 43.5,
+      "gap": 4.5,
+      "note": "total: model likes the over; informational only, not a flagged play"
     },
     {
       "sport": "NCAAF",
       "game": "Navy Midshipmen @ Army Black Knights",
-      "model_line": "-1.1",
-      "market_line": "+1.5",
-      "gap": 2.6,
+      "model_line": "-1.2",
+      "market_line": "+2.5",
+      "gap": 3.7,
       "note": "spread (home view): model likes Army Black Knights; informational only, not a flagged play"
     },
     {
@@ -157,6 +133,30 @@
       "note": "moneyline win chance in percent: model likes Jacqueline Cavalcanti; informational only, not a flagged play; a gap this large usually means missing information"
     },
     {
+      "sport": "NCAAB",
+      "game": "Long Beach State Beach @ San José State Spartans",
+      "model_line": 152.5,
+      "market_line": 145.5,
+      "gap": 7.0,
+      "note": "total: model likes the over; informational only, not a flagged play"
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Mercer Bears @ Arizona State Sun Devils",
+      "model_line": 156.9,
+      "market_line": 151.5,
+      "gap": 5.4,
+      "note": "total: model likes the over; informational only, not a flagged play"
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Mercer Bears @ Arizona State Sun Devils",
+      "model_line": "-16.4",
+      "market_line": "-19.5",
+      "gap": 3.1,
+      "note": "spread (home view): model likes Mercer Bears; informational only, not a flagged play"
+    },
+    {
       "sport": "NBA",
       "game": "San Antonio Spurs @ Memphis Grizzlies",
       "model_line": "+1.8",
@@ -168,29 +168,15 @@
   "totals_leans": [
     {
       "sport": "NCAAB",
-      "game": "Sam Houston Bearkats at Denver Pioneers",
-      "tip_time": "2026-12-09T13:00-08:00",
-      "side": "Under",
-      "line": "149.5",
-      "price": "-110",
-      "book": "assumed -110 (under price not in feed)",
-      "model_total": "143.5",
-      "market_total": "149.5",
-      "gap": "6.0",
-      "confidence": "low",
-      "status": "unproven, tracking only"
-    },
-    {
-      "sport": "NCAAB",
       "game": "James Madison Dukes at North Carolina A&T Aggies",
       "tip_time": "2026-12-09T16:00-08:00",
       "side": "Under",
       "line": "144.5",
       "price": "-110",
       "book": "assumed -110 (under price not in feed)",
-      "model_total": "140.1",
+      "model_total": "140.3",
       "market_total": "144.5",
-      "gap": "4.4",
+      "gap": "4.2",
       "confidence": "low",
       "status": "unproven, tracking only"
     },
@@ -202,9 +188,9 @@
       "line": "152.5",
       "price": "-110",
       "book": "assumed -110 (under price not in feed)",
-      "model_total": "148.1",
+      "model_total": "147.7",
       "market_total": "152.5",
-      "gap": "4.4",
+      "gap": "4.8",
       "confidence": "low",
       "status": "unproven, tracking only"
     },
@@ -213,12 +199,12 @@
       "game": "NJIT Highlanders at New Haven Chargers",
       "tip_time": "2026-12-09T16:00-08:00",
       "side": "Under",
-      "line": "131.5",
+      "line": "132.5",
       "price": "-110",
       "book": "assumed -110 (under price not in feed)",
-      "model_total": "126.0",
-      "market_total": "131.5",
-      "gap": "5.5",
+      "model_total": "123.8",
+      "market_total": "132.5",
+      "gap": "8.7",
       "confidence": "low",
       "status": "unproven, tracking only"
     },
@@ -227,12 +213,26 @@
       "game": "Western Michigan Broncos at Massachusetts Minutemen",
       "tip_time": "2026-12-09T16:00-08:00",
       "side": "Under",
-      "line": "144.5",
+      "line": "143.5",
       "price": "-110",
       "book": "assumed -110 (under price not in feed)",
-      "model_total": "137.0",
-      "market_total": "144.5",
-      "gap": "7.5",
+      "model_total": "136.9",
+      "market_total": "143.5",
+      "gap": "6.6",
+      "confidence": "low",
+      "status": "unproven, tracking only"
+    },
+    {
+      "sport": "NCAAB",
+      "game": "California Baptist Lancers at Utah Utes",
+      "tip_time": "2026-12-09T18:00-08:00",
+      "side": "Under",
+      "line": "135.5",
+      "price": "-110",
+      "book": "assumed -110 (under price not in feed)",
+      "model_total": "131.3",
+      "market_total": "135.5",
+      "gap": "4.2",
       "confidence": "low",
       "status": "unproven, tracking only"
     }

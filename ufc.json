@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T02:30:25Z",
+  "updated_at": "2026-12-09T03:54:24Z",
   "events": [
     {
       "event": "UFC 335: Oliveira vs. Lopes",
@@ -63,7 +63,7 @@
           "model_line_b": "+158",
           "market_a": "+155",
           "market_b": "-190",
-          "edge_a": "+4.1%",
+          "edge_a": "+5.7%",
           "edge_b": "-6.7%",
           "books": [
             {
@@ -78,8 +78,8 @@
             },
             {
               "book": "DraftKings",
-              "a": "+160",
-              "b": "-192"
+              "a": "+164",
+              "b": "-198"
             },
             {
               "book": "BetMGM",
@@ -92,9 +92,9 @@
               "b": "-185"
             }
           ],
-          "pick": "Alex Pereira ML +160 (DraftKings)",
+          "pick": "Alex Pereira ML +164 (DraftKings)",
           "confidence": "lean",
-          "reasoning": "locksAI rating gives Alex Pereira 61% vs market no-vig 38%; blended 40% (model weight 0.10); expected value +4.1% at the best price.",
+          "reasoning": "locksAI rating gives Alex Pereira 61% vs market no-vig 38%; blended 40% (model weight 0.10); expected value +5.7% at the best price.",
           "risk": "Paper pick only. In the 2026 backtest the closing market beat locksAI on every measure; this is not a proven edge. Check news (weight cut, short-notice replacement).",
           "note": "goes the distance (model, information only): 25%; over 1.5 rounds: market 49%, model 63% (rounds model not adopted: it lost to the market in the backtest); edge = expected value at the best book price using locksAI blended 0.10 with the market no-vig chance (win % shown is the raw rating); 5 books quoted"
         },
@@ -615,16 +615,16 @@
       "weight_class": "Heavyweight",
       "fight_time": "2026-12-12T18:00-08:00",
       "market": "Moneyline",
-      "price": "+160",
+      "price": "+164",
       "book": "DraftKings",
       "model_prob": "61%",
       "market_prob": "38%",
       "blended_prob": "40%",
-      "edge": "+4.1% expected value at the best price",
+      "edge": "+5.7% expected value at the best price",
       "confidence": "Low",
-      "reason": "locksAI rating gives Alex Pereira 61% vs market no-vig 38%; blended 40% (model weight 0.10), so the price pays about +4.1% expected value at DraftKings.",
+      "reason": "locksAI rating gives Alex Pereira 61% vs market no-vig 38%; blended 40% (model weight 0.10), so the price pays about +5.7% expected value at DraftKings.",
       "risk": "The raw model is 24 points above the market, which usually means the rating is missing information (division change, layoff, injury). Paper pick only: in the 2026 backtest the closing market beat locksAI on every measure, so this is not a proven edge. Check weigh-in and news (weight miss, short-notice change).",
-      "label": "Alex Pereira moneyline +160 DraftKings vs Sergei Pavlovich"
+      "label": "Alex Pereira moneyline +164 DraftKings vs Sergei Pavlovich"
     }
   ],
   "picks_note": "2 paper pick(s) from locksAI fight ratings blended 0.10 with the market no-vig chance. Moneyline only. Closing lines beat locksAI in the backtest; treat these as low confidence estimates."
