@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T17:43:14Z",
+  "updated_at": "2026-12-09T23:21:06Z",
   "record": {
     "wins": 14,
     "losses": 18,
@@ -371,6 +371,26 @@
       "category": "flagged_plays",
       "units": "-1.00",
       "note": "same game and side as a daily pick; counted in both lists"
+    },
+    {
+      "date": "2026-12-09",
+      "sport": "NCAAB",
+      "game": "UMass Lowell River Hawks at Sacred Heart Pioneers",
+      "pick": "follow UMass Lowell River Hawks spread (move signal)",
+      "result": "Loss",
+      "clv": "+1.0 pts",
+      "category": "move_signals",
+      "units": "-1.00"
+    },
+    {
+      "date": "2026-12-09",
+      "sport": "NCAAB",
+      "game": "UMass Lowell River Hawks at Sacred Heart Pioneers",
+      "pick": "follow UMass Lowell River Hawks moneyline (move signal)",
+      "result": "Win",
+      "clv": "-4.9%",
+      "category": "move_signals",
+      "units": "+0.54"
     },
     {
       "date": "2026-12-08",
@@ -1231,26 +1251,6 @@
       "clv": "-0.0 pts",
       "category": "move_signals",
       "units": "+0.91"
-    },
-    {
-      "date": "2026-12-03",
-      "sport": "NHL",
-      "game": "New Jersey Devils at Ottawa Senators",
-      "pick": "follow Ottawa Senators puck line (move signal)",
-      "result": "Loss",
-      "clv": "+0.0 pts",
-      "category": "move_signals",
-      "units": "-1.00"
-    },
-    {
-      "date": "2026-12-03",
-      "sport": "NHL",
-      "game": "New Jersey Devils at Ottawa Senators",
-      "pick": "follow the under total (move signal)",
-      "result": "Push",
-      "clv": "+0.5 pts",
-      "category": "move_signals",
-      "units": "+0.00"
     }
   ],
   "lessons": [
@@ -1444,10 +1444,10 @@
     {
       "type": "moneyline move, all",
       "sport": "NCAAB",
-      "samples": 1069,
+      "samples": 1070,
       "follow_win_pct": "26.8%",
       "fade_win_pct": "73.2%",
-      "note": "followed side's average closing no-vig chance 27.4%"
+      "note": "followed side's average closing no-vig chance 27.5%"
     },
     {
       "type": "moneyline move, reverse line movement",
@@ -1468,10 +1468,10 @@
     {
       "type": "moneyline move, sharp money",
       "sport": "NCAAB",
-      "samples": 275,
-      "follow_win_pct": "22.2%",
-      "fade_win_pct": "77.8%",
-      "note": "followed side's average closing no-vig chance 23.9%"
+      "samples": 276,
+      "follow_win_pct": "22.5%",
+      "fade_win_pct": "77.5%",
+      "note": "followed side's average closing no-vig chance 24.1%"
     },
     {
       "type": "moneyline move, public side",
@@ -1500,9 +1500,9 @@
     {
       "type": "spread move, all",
       "sport": "NCAAB",
-      "samples": 2002,
-      "follow_win_pct": "46.9%",
-      "fade_win_pct": "53.1%",
+      "samples": 2003,
+      "follow_win_pct": "46.8%",
+      "fade_win_pct": "53.2%",
       "note": "same side at the opening number won 58.0%; break-even at -110 is 52.4%"
     },
     {
@@ -1540,10 +1540,10 @@
     {
       "type": "spread move, sharp money",
       "sport": "NCAAB",
-      "samples": 487,
-      "follow_win_pct": "45.8%",
-      "fade_win_pct": "54.2%",
-      "note": "same side at the opening number won 57.7%; break-even at -110 is 52.4%"
+      "samples": 488,
+      "follow_win_pct": "45.7%",
+      "fade_win_pct": "54.3%",
+      "note": "same side at the opening number won 57.6%; break-even at -110 is 52.4%"
     },
     {
       "type": "spread move, injury news",
@@ -1556,10 +1556,10 @@
     {
       "type": "spread move, steam",
       "sport": "NCAAB",
-      "samples": 10,
-      "follow_win_pct": "30.0%",
-      "fade_win_pct": "70.0%",
-      "note": "insufficient data (n=10, need 30); same side at the opening number won 30.0%; break-even at -110 is 52.4%"
+      "samples": 11,
+      "follow_win_pct": "27.3%",
+      "fade_win_pct": "72.7%",
+      "note": "insufficient data (n=11, need 30); same side at the opening number won 27.3%; break-even at -110 is 52.4%"
     },
     {
       "type": "total move, all",
@@ -1930,13 +1930,13 @@
     },
     "move_signals": {
       "label": "Big-move signals (alerts, not bets)",
-      "plays": 92,
-      "wins": 47,
-      "losses": 42,
+      "plays": 94,
+      "wins": 48,
+      "losses": 43,
       "pushes": 3,
-      "units": "+4.02",
-      "roi": "+4.5%",
-      "last7": "47-42-3, +4.02 units"
+      "units": "+3.55",
+      "roi": "+3.9%",
+      "last7": "48-43-3, +3.55 units"
     },
     "opening_value_signals": {
       "label": "Opening-line value signals (alerts, not bets)",

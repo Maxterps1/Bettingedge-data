@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T17:43:14Z",
+  "updated_at": "2026-12-09T23:21:06Z",
   "events": [
     {
       "event": "UFC 335: Oliveira vs. Lopes",
@@ -15,9 +15,9 @@
           "b_win_prob": "33%",
           "model_line_a": "-202",
           "model_line_b": "+202",
-          "market_a": "-150",
+          "market_a": "-154",
           "market_b": "+125",
-          "edge_a": "-2.2%",
+          "edge_a": "-2.7%",
           "edge_b": "-4.3%",
           "books": [
             {
@@ -32,8 +32,8 @@
             },
             {
               "book": "DraftKings",
-              "a": "-148",
-              "b": "+124"
+              "a": "-155",
+              "b": "+130"
             },
             {
               "book": "BetMGM",
@@ -199,15 +199,15 @@
           "b_win_prob": "14%",
           "model_line_a": "-592",
           "model_line_b": "+592",
-          "market_a": "-1028",
-          "market_b": "+675",
-          "edge_a": "-3.0%",
-          "edge_b": "+7.9%",
+          "market_a": "-1080",
+          "market_b": "+700",
+          "edge_a": "-2.7%",
+          "edge_b": "+11.7%",
           "books": [
             {
               "book": "DraftKings",
-              "a": "-1200",
-              "b": "+750"
+              "a": "-1350",
+              "b": "+800"
             },
             {
               "book": "bet365",
@@ -219,7 +219,7 @@
           "confidence": "",
           "reasoning": "",
           "risk": "No pick: no qualifying edge against the market.",
-          "note": "a fighter has fewer than 2 rated fights, rating is mostly a prior; goes the distance (model, information only): 33%; over 1.5 rounds: market 27%, model 54% (rounds model not adopted: it lost to the market in the backtest); edge = expected value at the best book price using locksAI blended 0.10 with the market no-vig chance (win % shown is the raw rating); 2 books quoted"
+          "note": "a fighter has fewer than 2 rated fights, rating is mostly a prior; goes the distance (model, information only): 33%; over 1.5 rounds: market 26%, model 54% (rounds model not adopted: it lost to the market in the backtest); edge = expected value at the best book price using locksAI blended 0.10 with the market no-vig chance (win % shown is the raw rating); 2 books quoted"
         },
         {
           "card": "Prelims",
@@ -369,9 +369,9 @@
           "model_line_a": "-249",
           "model_line_b": "+249",
           "market_a": "-360",
-          "market_b": "+275",
-          "edge_a": "-4.1%",
-          "edge_b": "+3.6%",
+          "market_b": "+280",
+          "edge_a": "-3.7%",
+          "edge_b": "+2.3%",
           "books": [
             {
               "book": "Caesars",
@@ -385,8 +385,8 @@
             },
             {
               "book": "DraftKings",
-              "a": "-345",
-              "b": "+275"
+              "a": "-355",
+              "b": "+280"
             },
             {
               "book": "BetMGM",
@@ -414,15 +414,15 @@
           "b_win_prob": "42%",
           "model_line_a": "-138",
           "model_line_b": "+138",
-          "market_a": "+142",
-          "market_b": "-170",
-          "edge_a": "+1.6%",
-          "edge_b": "-3.7%",
+          "market_a": "+136",
+          "market_b": "-162",
+          "edge_a": "+3.9%",
+          "edge_b": "-5.2%",
           "books": [
             {
               "book": "DraftKings",
-              "a": "+142",
-              "b": "-170"
+              "a": "+136",
+              "b": "-162"
             },
             {
               "book": "BetMGM",
@@ -435,10 +435,10 @@
               "b": "-155"
             }
           ],
-          "pick": "",
-          "confidence": "",
-          "reasoning": "",
-          "risk": "No pick: no qualifying edge against the market.",
+          "pick": "Jacqueline Cavalcanti ML +145 (BetMGM)",
+          "confidence": "lean",
+          "reasoning": "locksAI rating gives Jacqueline Cavalcanti 58% vs market no-vig 41%; blended 42% (model weight 0.10); expected value +3.9% at the best price.",
+          "risk": "Paper pick only. In the 2026 backtest the closing market beat locksAI on every measure; this is not a proven edge. Check news (weight cut, short-notice replacement).",
           "note": "goes the distance (model, information only): 82%; over 2.5 rounds: market 67%, model 83% (rounds model not adopted: it lost to the market in the backtest); edge = expected value at the best book price using locksAI blended 0.10 with the market no-vig chance (win % shown is the raw rating); 3 books quoted"
         },
         {
@@ -450,10 +450,10 @@
           "b_win_prob": "47%",
           "model_line_a": "-112",
           "model_line_b": "+112",
-          "market_a": "-155",
-          "market_b": "+130",
-          "edge_a": "-3.7%",
-          "edge_b": "-0.7%",
+          "market_a": "-160",
+          "market_b": "+132",
+          "edge_a": "-2.5%",
+          "edge_b": "-2.0%",
           "books": [
             {
               "book": "Caesars",
@@ -467,8 +467,8 @@
             },
             {
               "book": "DraftKings",
-              "a": "-155",
-              "b": "+130"
+              "a": "-162",
+              "b": "+136"
             },
             {
               "book": "BetMGM",
@@ -477,7 +477,7 @@
             },
             {
               "book": "bet365",
-              "a": "-165",
+              "a": "-160",
               "b": "+135"
             }
           ],
@@ -498,7 +498,7 @@
           "model_line_b": "+100",
           "market_a": "+205",
           "market_b": "-250",
-          "edge_a": "+3.3%",
+          "edge_a": "+6.6%",
           "edge_b": "-6.7%",
           "books": [
             {
@@ -513,8 +513,8 @@
             },
             {
               "book": "DraftKings",
-              "a": "+205",
-              "b": "-250"
+              "a": "+220",
+              "b": "-270"
             },
             {
               "book": "BetMGM",
@@ -527,9 +527,9 @@
               "b": "-250"
             }
           ],
-          "pick": "Angela Hill ML +210 (FanDuel)",
-          "confidence": "lean",
-          "reasoning": "locksAI rating gives Angela Hill 50% vs market no-vig 31%; blended 33% (model weight 0.10); expected value +3.3% at the best price.",
+          "pick": "Angela Hill ML +220 (DraftKings)",
+          "confidence": "medium",
+          "reasoning": "locksAI rating gives Angela Hill 50% vs market no-vig 31%; blended 33% (model weight 0.10); expected value +6.6% at the best price.",
           "risk": "Paper pick only. In the 2026 backtest the closing market beat locksAI on every measure; this is not a proven edge. Check news (weight cut, short-notice replacement).",
           "note": "goes the distance (model, information only): 67%; over 2.5 rounds: market 73%, model 69% (rounds model not adopted: it lost to the market in the backtest); edge = expected value at the best book price using locksAI blended 0.10 with the market no-vig chance (win % shown is the raw rating); 5 books quoted"
         },
@@ -596,16 +596,35 @@
       "weight_class": "Women's Strawweight",
       "fight_time": "2026-12-12T14:00-08:00",
       "market": "Moneyline",
-      "price": "+210",
-      "book": "FanDuel",
+      "price": "+220",
+      "book": "DraftKings",
       "model_prob": "50%",
       "market_prob": "31%",
       "blended_prob": "33%",
-      "edge": "+3.3% expected value at the best price",
+      "edge": "+6.6% expected value at the best price",
       "confidence": "Low",
-      "reason": "locksAI rating gives Angela Hill 50% vs market no-vig 31%; blended 33% (model weight 0.10), so the price pays about +3.3% expected value at FanDuel.",
+      "reason": "locksAI rating gives Angela Hill 50% vs market no-vig 31%; blended 33% (model weight 0.10), so the price pays about +6.6% expected value at DraftKings.",
       "risk": "The raw model is 19 points above the market, which usually means the rating is missing information (division change, layoff, injury). Paper pick only: in the 2026 backtest the closing market beat locksAI on every measure, so this is not a proven edge. Check weigh-in and news (weight miss, short-notice change).",
-      "label": "Angela Hill moneyline +210 FanDuel vs Shanelle Dyer"
+      "label": "Angela Hill moneyline +220 DraftKings vs Shanelle Dyer"
+    },
+    {
+      "fighter": "Jacqueline Cavalcanti",
+      "opponent": "Michelle Montague",
+      "event": "UFC 335: Oliveira vs. Lopes",
+      "card": "Early prelims",
+      "weight_class": "Women's Bantamweight",
+      "fight_time": "2026-12-12T14:00-08:00",
+      "market": "Moneyline",
+      "price": "+145",
+      "book": "BetMGM",
+      "model_prob": "58%",
+      "market_prob": "41%",
+      "blended_prob": "42%",
+      "edge": "+3.9% expected value at the best price",
+      "confidence": "Low",
+      "reason": "locksAI rating gives Jacqueline Cavalcanti 58% vs market no-vig 41%; blended 42% (model weight 0.10), so the price pays about +3.9% expected value at BetMGM.",
+      "risk": "The raw model is 17 points above the market, which usually means the rating is missing information (division change, layoff, injury). Paper pick only: in the 2026 backtest the closing market beat locksAI on every measure, so this is not a proven edge. Check weigh-in and news (weight miss, short-notice change).",
+      "label": "Jacqueline Cavalcanti moneyline +145 BetMGM vs Michelle Montague"
     },
     {
       "fighter": "Alex Pereira",
@@ -627,5 +646,5 @@
       "label": "Alex Pereira moneyline +160 DraftKings vs Sergei Pavlovich"
     }
   ],
-  "picks_note": "2 paper pick(s) from locksAI fight ratings blended 0.10 with the market no-vig chance. Moneyline only. Closing lines beat locksAI in the backtest; treat these as low confidence estimates."
+  "picks_note": "3 paper pick(s) from locksAI fight ratings blended 0.10 with the market no-vig chance. Moneyline only. Closing lines beat locksAI in the backtest; treat these as low confidence estimates."
 }
