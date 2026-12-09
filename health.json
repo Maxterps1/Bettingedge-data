@@ -1,203 +1,203 @@
 {
-  "updated_at": "2026-12-09T15:49:12Z",
-  "sources": [
-    {
-      "name": "ESPN scoreboards and scores",
-      "status": "ok",
-      "last_ok": "Dec 9, 3:59 AM PT",
-      "note": "cached between runs; refreshed when stale"
-    },
-    {
-      "name": "ESPN injury reports (NBA, NHL, NFL, NCAAF)",
-      "status": "ok",
-      "last_ok": "Dec 9, 3:59 AM PT",
-      "note": "cached between runs; refreshed when stale"
-    },
-    {
-      "name": "ESPN box scores (player minutes)",
-      "status": "ok",
-      "last_ok": "Dec 9, 3:59 AM PT",
-      "note": "cached between runs; refreshed when stale"
-    },
-    {
-      "name": "ESPN game summaries (goalie stats, BPI)",
-      "status": "ok",
-      "last_ok": "Dec 9, 3:59 AM PT",
-      "note": "cached between runs; refreshed when stale"
-    },
-    {
-      "name": "Action Network odds, openers and public splits",
-      "status": "ok",
-      "last_ok": "Dec 9, 7:49 AM PT",
-      "note": "cached between runs; refreshed when stale"
-    },
-    {
-      "name": "Daily Faceoff starting goalies",
-      "status": "ok",
-      "last_ok": "Dec 9, 3:59 AM PT",
-      "note": "cached between runs; refreshed when stale"
-    },
-    {
-      "name": "NHL official API",
-      "status": "ok",
-      "last_ok": "Dec 9, 3:59 AM PT",
-      "note": "cached between runs; refreshed when stale"
-    },
-    {
-      "name": "MoneyPuck expected goals",
-      "status": "ok",
-      "last_ok": "Dec 9, 3:59 AM PT",
-      "note": "cached between runs; refreshed when stale"
-    },
-    {
-      "name": "BartTorvik T-Rank",
-      "status": "ok",
-      "last_ok": "Dec 9, 3:59 AM PT",
-      "note": "cached between runs; refreshed when stale"
-    },
-    {
-      "name": "bettingedge.grok.me public pages",
-      "status": "ok",
-      "last_ok": "Dec 9, 3:59 AM PT",
-      "note": "cached between runs; refreshed when stale"
-    },
-    {
-      "name": "FanDuel Sportsbook direct (lines and props)",
-      "status": "ok",
-      "last_ok": "Dec 9, 3:59 AM PT",
-      "note": "cached between runs; refreshed when stale"
-    },
-    {
-      "name": "NBA official injury report",
-      "status": "ok",
-      "last_ok": "Dec 8, 8:37 PM PT",
-      "note": "NBA official injury report did not respond; using the last saved copy"
-    },
-    {
-      "name": "stats.nba.com (NBA pace and efficiency)",
-      "status": "ok",
-      "last_ok": "Dec 9, 3:59 AM PT",
-      "note": "cached between runs; refreshed when stale"
-    },
-    {
-      "name": "ScoresAndOdds public splits (cross-check)",
-      "status": "ok",
-      "last_ok": "Dec 9, 3:59 AM PT",
-      "note": "cached between runs; refreshed when stale"
-    },
-    {
-      "name": "Open-Meteo weather and geocoding (football)",
-      "status": "ok",
-      "last_ok": "Dec 9, 3:59 AM PT",
-      "note": "cached between runs; refreshed when stale"
-    },
-    {
-      "name": "ESPN UFC fight cards and results",
-      "status": "ok",
-      "last_ok": "Dec 9, 3:59 AM PT",
-      "note": "cached between runs; refreshed when stale"
-    },
-    {
-      "name": "Caesars Sportsbook direct feed",
-      "status": "unavailable",
-      "last_ok": "",
-      "note": "blocks scripts (HTTP 403); Caesars game lines come via Action Network instead"
-    },
-    {
-      "name": "DraftKings Sportsbook direct feed",
-      "status": "unavailable",
-      "last_ok": "",
-      "note": "blocks scripts (HTTP 403); DraftKings lines come via Action Network and ESPN"
-    },
-    {
-      "name": "VSIN DraftKings betting splits",
-      "status": "unavailable",
-      "last_ok": "",
-      "note": "blocks scripts (HTTP 403); Action Network splits are used"
-    },
-    {
-      "name": "KenPom",
-      "status": "unavailable",
-      "last_ok": "",
-      "note": "paywalled; not used"
-    }
-  ],
-  "coverage": {
-    "games_total": 81,
-    "games_with_injury_data": 32,
-    "games_with_opening_line": 51,
-    "games_with_public_split": 39,
-    "games_with_goalie_or_lineup_info": 3,
-    "note": "81 games on the board (today and tomorrow, Pacific). The other counts are how many of those games have each kind of data."
+ "updated_at": "2026-12-09T16:08:45Z",
+ "sources": [
+  {
+   "name": "ESPN scoreboards and scores",
+   "status": "ok",
+   "last_ok": "Dec 9, 8:08 AM PT",
+   "note": "cached between runs; refreshed when stale"
   },
-  "history": {
-    "backtest_games": 10826,
-    "seasons": "2025-26 (tuning) and 2026-27 to date (out-of-sample test)",
-    "settled_picks": 32,
-    "settled_moves": 127
+  {
+   "name": "ESPN injury reports (NBA, NHL, NFL, NCAAF)",
+   "status": "ok",
+   "last_ok": "Dec 9, 8:08 AM PT",
+   "note": "cached between runs; refreshed when stale"
   },
-  "clv": {
-    "avg": "+0.28",
-    "samples": 32,
-    "note": "Average points (spreads/totals) or percent (moneylines) beaten vs the closing line. Needs a few hundred samples before it means much."
+  {
+   "name": "ESPN box scores (player minutes)",
+   "status": "ok",
+   "last_ok": "Dec 9, 8:08 AM PT",
+   "note": "cached between runs; refreshed when stale"
   },
-  "changes": [
-    {
-      "date": "2026-12-09",
-      "change": "Week-ahead tracking: monitor now snapshots games after tomorrow (NFL 7 dates, NCAAF 21, NBA 5, NHL 4, NCAAB 5, only once a line is posted) and upcoming UFC fights (28 days) against the opener or first-seen line; export slate games projects them (under dateover /lookahead_projections_under dateover .csv, tomorrow's games included for the move model view); results go to the new the data feed (separate from the games feed, the football week feed, the line moves feed, the public money feed, the picks feed, each row marked lookahead=yes); a week-ahead game first seen already moved is listed but does not alert, later moves alert, week-ahead opening-value gaps are listed only; sent_state keeps week-ahead keys 25 days; football weather projections reuse the real today's Open-Meteo requests",
-      "reason": "Vikings at Patriots entered the slate after its total had already moved 43.5 to 39.5 and the line moves feed had no locksAI projection for tomorrow's games No thresholds, pick gates, picks or site feeds changed; the site needs a Grok Build change to show the data feed."
-    },
-    {
-      "date": "2026-12-08",
-      "change": "Fixed a false \"ESPN injury reports: no successful fetch\" warning (an old empty status entry with a renamed source; the injury data itself was loading) and cleaned doubled ESPN school names like \"Wheaton (MA) WHEATON (MA)\" to \"Wheaton (MA)\"",
-      "reason": "ESPN injuries were loading fine (NBA 95, NHL 126, NFL 800, NCAAF 3 reports); the source is now named for all four sports, and a failed ESPN fetch returns no reports instead of an error. No change to model probabilities."
-    },
-    {
-      "date": "2026-12-08",
-      "change": "Games now show an edge score and rank: where locksAI differs most from the market, in our direction.",
-      "reason": "The score starts from the model's edge over the market and is lowered for huge spreads, very large gaps, mismatched team quality, injury or goalie uncertainty, model Overs (which have not paid in testing) and lines where the books disagree. The home page lists the best edges first within each tip time."
-    },
-    {
-      "date": "2026-12-08",
-      "change": "Added a Totals leans list (NCAAB Unders where the locksAI total is 4 to 10 points below the market), marked unproven, tracking only.",
-      "reason": "In testing, NCAAB Unders with a model gap of 4 or more points won 51.9% (1,223 games over two seasons) and 51.4% out of sample (383 games), below the 52.4% needed to break even. NBA showed no pattern and model Overs lost. No pick or alert rule changed."
-    },
-    {
-      "date": "2026-12-08",
-      "change": "NFL line-move alerts now fire on a spread move of 2 or more points or a total move of 3 or more, plus any smaller NFL spread move that crosses 3 or 7.",
-      "reason": "Chosen by the site owner on Dec 8. Other sports are unchanged."
-    },
-    {
-      "date": "2026-12-08",
-      "change": "Added bet alerts: playbook alerts (a move type with 100 or more past samples and a 55% or better follow or fade rate that beats the current price's break-even by 2 points) and value alerts (3% or more expected value at the best current price, medium confidence).",
-      "reason": "Every threshold comes from past data, so bet alerts keep their own record and are not added to the main record."
-    },
-    {
-      "date": "2026-12-08",
-      "change": "Feed fixes after a live site check (no model change): results now show a record for each category, started games drop off every hour, win chances stay between 2% and 98%, public splits follow the board's away and home order, and the odds check notes when one book differs from the consensus.",
-      "reason": "The site had shown mismatched records, old games, 100% chances and swapped home and away splits. No thresholds or ratings changed."
-    },
-    {
-      "date": "2026-12-08",
-      "change": "Weekly retune routine hardening (no model change): a new weekly job script runs every step of the Sunday retune with python3, records each step's exit code and time, keeps going after a failed step and saves a last-run status; a dry-run mode changes nothing live and writes the rebuilt move playbook to a sandbox folder; the rollback check skips damaged or incomplete entries in the retune decision log instead of crashing; the decision log and last-run status are kept in the GitHub backup copy so the rollback guard survives a box reset",
-      "reason": "The Sunday 12/6 weekly retune left no report, decision log or commit, and the data repo has no commits from Thu 12/3 12:06 PM PT to Mon 12/7 9:26 PM PT. Model logic and adoption rules unchanged."
-    },
-    {
-      "date": "2026-12-03",
-      "change": "Cleaner feed text: plain-English playbook labels, and hockey puck-line side flips are no longer counted as moves.",
-      "reason": "A site audit found raw labels, false 3-goal puck-line moves and a coverage count that did not match the board."
-    },
-    {
-      "date": "2026-12-03",
-      "change": "NFL and NCAAF added to locksAI (team ratings plus home field).",
-      "reason": "The closing market beat the model on every test measure, so football projections lean on the market."
-    }
-  ],
-  "next_improvements": [
-    "Archive injury-report snapshots daily so Questionable/Doubtful play rates can be calibrated on real outcomes",
-    "Backfill 2024-25 box scores so player values start each season with a full prior",
-    "Collect a few hundred settled picks with closing lines before trusting any record",
-    "Test a travel and time-zone fatigue feature walk-forward (not modelled yet)",
-    "Add NCAAB injury reports from a second public source (ESPN publishes none for college)"
-  ]
+  {
+   "name": "ESPN game summaries (goalie stats, BPI)",
+   "status": "ok",
+   "last_ok": "Dec 9, 8:08 AM PT",
+   "note": "cached between runs; refreshed when stale"
+  },
+  {
+   "name": "Action Network odds, openers and public splits",
+   "status": "ok",
+   "last_ok": "Dec 9, 8:08 AM PT",
+   "note": "Action Network odds, openers and public splits did not respond; using the last saved copy"
+  },
+  {
+   "name": "Daily Faceoff starting goalies",
+   "status": "ok",
+   "last_ok": "Dec 9, 8:08 AM PT",
+   "note": "cached between runs; refreshed when stale"
+  },
+  {
+   "name": "NHL official API",
+   "status": "ok",
+   "last_ok": "Dec 9, 8:08 AM PT",
+   "note": "cached between runs; refreshed when stale"
+  },
+  {
+   "name": "MoneyPuck expected goals",
+   "status": "ok",
+   "last_ok": "Dec 9, 8:08 AM PT",
+   "note": "cached between runs; refreshed when stale"
+  },
+  {
+   "name": "BartTorvik T-Rank",
+   "status": "ok",
+   "last_ok": "Dec 9, 8:08 AM PT",
+   "note": "cached between runs; refreshed when stale"
+  },
+  {
+   "name": "bettingedge.grok.me public pages",
+   "status": "ok",
+   "last_ok": "Dec 9, 8:08 AM PT",
+   "note": "cached between runs; refreshed when stale"
+  },
+  {
+   "name": "FanDuel Sportsbook direct (lines and props)",
+   "status": "ok",
+   "last_ok": "Dec 9, 8:08 AM PT",
+   "note": "cached between runs; refreshed when stale"
+  },
+  {
+   "name": "NBA official injury report",
+   "status": "ok",
+   "last_ok": "Dec 8, 8:37 PM PT",
+   "note": "NBA official injury report did not respond; using the last saved copy"
+  },
+  {
+   "name": "stats.nba.com (NBA pace and efficiency)",
+   "status": "ok",
+   "last_ok": "Dec 9, 8:08 AM PT",
+   "note": "cached between runs; refreshed when stale"
+  },
+  {
+   "name": "ScoresAndOdds public splits (cross-check)",
+   "status": "ok",
+   "last_ok": "Dec 9, 8:08 AM PT",
+   "note": "cached between runs; refreshed when stale"
+  },
+  {
+   "name": "Open-Meteo weather and geocoding (football)",
+   "status": "ok",
+   "last_ok": "Dec 9, 8:08 AM PT",
+   "note": "cached between runs; refreshed when stale"
+  },
+  {
+   "name": "ESPN UFC fight cards and results",
+   "status": "ok",
+   "last_ok": "Dec 9, 8:08 AM PT",
+   "note": "cached between runs; refreshed when stale"
+  },
+  {
+   "name": "Caesars Sportsbook direct feed",
+   "status": "unavailable",
+   "last_ok": "",
+   "note": "blocks scripts (HTTP 403); Caesars game lines come via Action Network instead"
+  },
+  {
+   "name": "DraftKings Sportsbook direct feed",
+   "status": "unavailable",
+   "last_ok": "",
+   "note": "blocks scripts (HTTP 403); DraftKings lines come via Action Network and ESPN"
+  },
+  {
+   "name": "VSIN DraftKings betting splits",
+   "status": "unavailable",
+   "last_ok": "",
+   "note": "blocks scripts (HTTP 403); Action Network splits are used"
+  },
+  {
+   "name": "KenPom",
+   "status": "unavailable",
+   "last_ok": "",
+   "note": "paywalled; not used"
+  }
+ ],
+ "coverage": {
+  "games_total": 80,
+  "games_with_injury_data": 67,
+  "games_with_opening_line": 50,
+  "games_with_public_split": 38,
+  "games_with_goalie_or_lineup_info": 14,
+  "note": "80 games on the board (today and tomorrow, Pacific). The other counts are how many of those games have each kind of data."
+ },
+ "history": {
+  "backtest_games": 10826,
+  "seasons": "2025-26 (tuning) and 2026-27 to date (out-of-sample test)",
+  "settled_picks": 32,
+  "settled_moves": 127
+ },
+ "clv": {
+  "avg": "+0.28",
+  "samples": 32,
+  "note": "Average points (spreads/totals) or percent (moneylines) beaten vs the closing line. Needs a few hundred samples before it means much."
+ },
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "change": "Week-ahead tracking: monitor now snapshots games after tomorrow (NFL 7 dates, NCAAF 21, NBA 5, NHL 4, NCAAB 5, only once a line is posted) and upcoming UFC fights (28 days) against the opener or first-seen line; export slate games projects them (under dateover /lookahead_projections_under dateover .csv, tomorrow's games included for the move model view); results go to the new the data feed (separate from the games feed, the football week feed, the line moves feed, the public money feed, the picks feed, each row marked lookahead=yes); a week-ahead game first seen already moved is listed but does not alert, later moves alert, week-ahead opening-value gaps are listed only; sent_state keeps week-ahead keys 25 days; football weather projections reuse the real today's Open-Meteo requests",
+   "reason": "Vikings at Patriots entered the slate after its total had already moved 43.5 to 39.5 and the line moves feed had no locksAI projection for tomorrow's games No thresholds, pick gates, picks or site feeds changed; the site needs a Grok Build change to show the data feed."
+  },
+  {
+   "date": "2026-12-08",
+   "change": "Fixed a false \"ESPN injury reports: no successful fetch\" warning (an old empty status entry with a renamed source; the injury data itself was loading) and cleaned doubled ESPN school names like \"Wheaton (MA) WHEATON (MA)\" to \"Wheaton (MA)\"",
+   "reason": "ESPN injuries were loading fine (NBA 95, NHL 126, NFL 800, NCAAF 3 reports); the source is now named for all four sports, and a failed ESPN fetch returns no reports instead of an error. No change to model probabilities."
+  },
+  {
+   "date": "2026-12-08",
+   "change": "Games now show an edge score and rank: where locksAI differs most from the market, in our direction.",
+   "reason": "The score starts from the model's edge over the market and is lowered for huge spreads, very large gaps, mismatched team quality, injury or goalie uncertainty, model Overs (which have not paid in testing) and lines where the books disagree. The home page lists the best edges first within each tip time."
+  },
+  {
+   "date": "2026-12-08",
+   "change": "Added a Totals leans list (NCAAB Unders where the locksAI total is 4 to 10 points below the market), marked unproven, tracking only.",
+   "reason": "In testing, NCAAB Unders with a model gap of 4 or more points won 51.9% (1,223 games over two seasons) and 51.4% out of sample (383 games), below the 52.4% needed to break even. NBA showed no pattern and model Overs lost. No pick or alert rule changed."
+  },
+  {
+   "date": "2026-12-08",
+   "change": "NFL line-move alerts now fire on a spread move of 2 or more points or a total move of 3 or more, plus any smaller NFL spread move that crosses 3 or 7.",
+   "reason": "Chosen by the site owner on Dec 8. Other sports are unchanged."
+  },
+  {
+   "date": "2026-12-08",
+   "change": "Added bet alerts: playbook alerts (a move type with 100 or more past samples and a 55% or better follow or fade rate that beats the current price's break-even by 2 points) and value alerts (3% or more expected value at the best current price, medium confidence).",
+   "reason": "Every threshold comes from past data, so bet alerts keep their own record and are not added to the main record."
+  },
+  {
+   "date": "2026-12-08",
+   "change": "Feed fixes after a live site check (no model change): results now show a record for each category, started games drop off every hour, win chances stay between 2% and 98%, public splits follow the board's away and home order, and the odds check notes when one book differs from the consensus.",
+   "reason": "The site had shown mismatched records, old games, 100% chances and swapped home and away splits. No thresholds or ratings changed."
+  },
+  {
+   "date": "2026-12-08",
+   "change": "Weekly retune routine hardening (no model change): a new weekly job script runs every step of the Sunday retune with python3, records each step's exit code and time, keeps going after a failed step and saves a last-run status; a dry-run mode changes nothing live and writes the rebuilt move playbook to a sandbox folder; the rollback check skips damaged or incomplete entries in the retune decision log instead of crashing; the decision log and last-run status are kept in the GitHub backup copy so the rollback guard survives a box reset",
+   "reason": "The Sunday 12/6 weekly retune left no report, decision log or commit, and the data repo has no commits from Thu 12/3 12:06 PM PT to Mon 12/7 9:26 PM PT. Model logic and adoption rules unchanged."
+  },
+  {
+   "date": "2026-12-03",
+   "change": "Cleaner feed text: plain-English playbook labels, and hockey puck-line side flips are no longer counted as moves.",
+   "reason": "A site audit found raw labels, false 3-goal puck-line moves and a coverage count that did not match the board."
+  },
+  {
+   "date": "2026-12-03",
+   "change": "NFL and NCAAF added to locksAI (team ratings plus home field).",
+   "reason": "The closing market beat the model on every test measure, so football projections lean on the market."
+  }
+ ],
+ "next_improvements": [
+  "Archive injury-report snapshots daily so Questionable/Doubtful play rates can be calibrated on real outcomes",
+  "Backfill 2024-25 box scores so player values start each season with a full prior",
+  "Collect a few hundred settled picks with closing lines before trusting any record",
+  "Test a travel and time-zone fatigue feature walk-forward (not modelled yet)",
+  "Add NCAAB injury reports from a second public source (ESPN publishes none for college)"
+ ]
 }
