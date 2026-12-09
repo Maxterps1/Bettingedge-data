@@ -15,7 +15,7 @@ CHANGELOG = ROOT / "CHANGELOG.md"
 # display name -> substrings of fetch source labels that belong to it
 SOURCES = {
     "ESPN scoreboards and scores": ["scoreboard"],
-    "ESPN injury reports (NBA, NHL)": ["injuries"],
+    "ESPN injury reports (NBA, NHL, NFL, NCAAF)": ["injuries"],
     "ESPN box scores (player minutes)": ["box score"],
     "ESPN game summaries (goalie stats, BPI)": ["summary", "BPI"],
     "Action Network odds, openers and public splits": ["Action Network"],
@@ -31,6 +31,8 @@ SOURCES = {
     "Open-Meteo weather and geocoding (football)": ["Open-Meteo"],
     "ESPN UFC fight cards and results": ["ESPN UFC"],
 }
+# Earlier display names -> current name. Their saved status is carried over, then the old key is removed.
+LEGACY_NAMES = {"ESPN injury reports (NBA, NHL)": "ESPN injury reports (NBA, NHL, NFL, NCAAF)"}
 # Intentionally unused (blocked, paid, or not depended on). Status is 'unavailable'
 # so the site only alerts on degraded/down for sources we actually need.
 ALWAYS_DOWN = {"Caesars Sportsbook direct feed": "blocks scripts (HTTP 403); Caesars game lines come via Action Network instead",
@@ -43,10 +45,25 @@ def _now_pt() -> str:
     return dt.datetime.now(TZ).strftime("%b %-d, %-I:%M %p PT")
 
 
+def migrate_status(st: dict) -> dict:
+    """Carry a renamed source's saved status to its new name and drop never-used leftovers. Without this a
+    stale empty entry from an older name made watchdog warn "no successful fetch recorded" forever."""
+    for old, new in LEGACY_NAMES.items():
+        if old in st:
+            o = st.pop(old)
+            cur = st.setdefault(new, {})
+            if o.get("last_ok") and (not cur.get("last_ok") or o["last_ok"] > cur["last_ok"]):
+                cur.update({k: v for k, v in o.items() if v})
+    for name in [n for n, v in st.items() if n not in SOURCES and n not in ALWAYS_DOWN and not v]:
+        del st[name]   # empty placeholder from a source name that no longer exists
+    return st
+
+
 def update_status(extra_ok: list[str] = (), extra_fail: dict[str, str] | None = None) -> dict:
     """Merge this run's fetch successes/failures into history/source_status.json."""
     st = json.loads(STATE.read_text()) if STATE.exists() else {}
     now_iso = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+    st = migrate_status(st)
     oks = list(SUCCESSES) + list(extra_ok)
     fails = [(f["source"], str(f["error"])) for f in FAILURES] + list((extra_fail or {}).items())
     for name, keys in SOURCES.items():

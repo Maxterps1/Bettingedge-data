@@ -25,6 +25,7 @@ import requests
 from . import actionnetwork as an
 from . import fanduel
 from .fetch import FAILURES, SUCCESSES, get_json
+from .teamnames import clean_team_name
 
 PT = ZoneInfo("America/Los_Angeles")
 SPLIT_SPREAD = {"nba": 1.5, "ncaab": 1.5, "nhl": 1.0, "nfl": 1.5, "ncaaf": 2.0}
@@ -133,7 +134,7 @@ def espn_slate(sport: str, d: dt.date) -> list[dict]:
         if not h or not a:
             continue
         o = (c.get("odds") or [None])[0] or {}
-        out.append({"home": h["team"]["displayName"], "away": a["team"]["displayName"],
+        out.append({"home": clean_team_name(h["team"]), "away": clean_team_name(a["team"]),
                     "home_abbr": h["team"].get("abbreviation", ""), "away_abbr": a["team"].get("abbreviation", ""),
                     "start_utc": e.get("date", ""), "book": (o.get("provider") or {}).get("name", "ESPN"),
                     "spread_home": _espn_spread(o) if o else None, "total": o.get("overUnder"),
@@ -162,7 +163,7 @@ def espn_finals(sport: str, d: dt.date) -> list[dict]:
             hs, as_ = float(h.get("score")), float(a.get("score"))
         except (TypeError, ValueError):
             continue
-        out.append({"home": h["team"]["displayName"], "away": a["team"]["displayName"],
+        out.append({"home": clean_team_name(h["team"]), "away": clean_team_name(a["team"]),
                     "home_abbr": h["team"].get("abbreviation", ""), "away_abbr": a["team"].get("abbreviation", ""),
                     "home_score": hs, "away_score": as_, "start_utc": e.get("date", "")})
     return out

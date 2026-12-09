@@ -300,16 +300,26 @@ def _norm_name(s: str) -> str:
 
 
 def espn_reports(sport: str) -> list[dict]:
-    """ESPN league injury report (NBA, NHL; ESPN publishes none for NCAAB) -> rows with play probability."""
+    """ESPN league injury report (NBA, NHL; ESPN publishes none for NCAAB) -> rows with play probability.
+    Returns [] (never raises) when ESPN is down or the response has an unexpected shape."""
     from .fetch import get_json
-    path = SPORTS[sport].espn_path
-    j = get_json(f"https://site.api.espn.com/apis/site/v2/sports/{path}/injuries", f"espn_{sport}_inj",
-                 max_age_s=1800, source=f"ESPN {sport} injuries")
+    try:
+        path = SPORTS[sport].espn_path
+        j = get_json(f"https://site.api.espn.com/apis/site/v2/sports/{path}/injuries", f"espn_{sport}_inj",
+                     max_age_s=1800, source=f"ESPN {sport} injuries")
+        teams = (j or {}).get("injuries", []) if isinstance(j, dict) else []
+    except Exception as e:
+        log.warning("ESPN %s injuries unavailable: %r", sport, e)
+        return []
     out = []
-    for t in (j or {}).get("injuries", []):
-        for i in t.get("injuries", []):
-            ath = i.get("athlete", {})
-            href = next((l.get("href", "") for l in ath.get("links", [])), "")
+    for t in teams or []:
+        if not isinstance(t, dict):
+            continue
+        for i in t.get("injuries") or []:
+            if not isinstance(i, dict):
+                continue
+            ath = i.get("athlete") or {}
+            href = next((l.get("href", "") for l in (ath.get("links") or [])), "")
             m = re.search(r"/id/(\d+)", href)
             fant = ((i.get("details") or {}).get("fantasyStatus") or {}).get("abbreviation", "")
             out.append({"team": t.get("displayName", ""), "player": ath.get("displayName", ""),

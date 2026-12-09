@@ -14,6 +14,7 @@ import pandas as pd
 from .config import CACHE, LOCAL_TZ, SPORTS
 from .fetch import FAILURES, get_json
 from .odds import parse_american
+from .teamnames import clean_team_name
 
 log = logging.getLogger("data")
 ESPN = "https://site.api.espn.com/apis/site/v2/sports"
@@ -77,7 +78,7 @@ def parse_event(sport: str, e: dict) -> dict | None:
         "date": start.astimezone(TZ).date().isoformat(),
         "home": h["team"].get("location") or h["team"].get("displayName"),
         "away": a["team"].get("location") or a["team"].get("displayName"),
-        "home_name": h["team"].get("displayName"), "away_name": a["team"].get("displayName"),
+        "home_name": clean_team_name(h["team"]), "away_name": clean_team_name(a["team"]),
         "home_abbr": h["team"].get("abbreviation"), "away_abbr": a["team"].get("abbreviation"),
         "home_id": h["team"]["id"], "away_id": a["team"]["id"],
         "neutral": bool(c.get("neutralSite")), "completed": bool(st.get("completed")),
