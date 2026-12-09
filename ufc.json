@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T16:01:45Z",
+  "updated_at": "2026-12-09T17:43:14Z",
   "events": [
     {
       "event": "UFC 335: Oliveira vs. Lopes",
@@ -232,7 +232,7 @@
           "model_line_b": "-154",
           "market_a": "+225",
           "market_b": "-280",
-          "edge_a": "+3.6%",
+          "edge_a": "+0.6%",
           "edge_b": "-5.2%",
           "books": [
             {
@@ -252,8 +252,8 @@
             },
             {
               "book": "BetMGM",
-              "a": "+240",
-              "b": "-300"
+              "a": "+230",
+              "b": "-295"
             },
             {
               "book": "bet365",
@@ -261,10 +261,10 @@
               "b": "-275"
             }
           ],
-          "pick": "Kyler Phillips ML +240 (BetMGM)",
-          "confidence": "lean",
-          "reasoning": "locksAI rating gives Kyler Phillips 39% vs market no-vig 29%; blended 30% (model weight 0.10); expected value +3.6% at the best price.",
-          "risk": "Paper pick only. In the 2026 backtest the closing market beat locksAI on every measure; this is not a proven edge. Check news (weight cut, short-notice replacement).",
+          "pick": "",
+          "confidence": "",
+          "reasoning": "",
+          "risk": "No pick: no qualifying edge against the market.",
           "note": "goes the distance (model, information only): 61%; over 2.5 rounds: market 64%, model 64% (rounds model not adopted: it lost to the market in the backtest); edge = expected value at the best book price using locksAI blended 0.10 with the market no-vig chance (win % shown is the raw rating); 5 books quoted"
         },
         {
@@ -278,8 +278,8 @@
           "model_line_b": "-252",
           "market_a": "+154",
           "market_b": "-185",
-          "edge_a": "-6.1%",
-          "edge_b": "-1.7%",
+          "edge_a": "-2.6%",
+          "edge_b": "-1.6%",
           "books": [
             {
               "book": "Caesars",
@@ -303,8 +303,8 @@
             },
             {
               "book": "bet365",
-              "a": "+150",
-              "b": "-180"
+              "a": "+165",
+              "b": "-200"
             }
           ],
           "pick": "",
@@ -608,25 +608,6 @@
       "label": "Angela Hill moneyline +210 FanDuel vs Shanelle Dyer"
     },
     {
-      "fighter": "Kyler Phillips",
-      "opponent": "Ethyn Ewing",
-      "event": "UFC 335: Oliveira vs. Lopes",
-      "card": "Prelims",
-      "weight_class": "Bantamweight",
-      "fight_time": "2026-12-12T16:00-08:00",
-      "market": "Moneyline",
-      "price": "+240",
-      "book": "BetMGM",
-      "model_prob": "39%",
-      "market_prob": "29%",
-      "blended_prob": "30%",
-      "edge": "+3.6% expected value at the best price",
-      "confidence": "Low",
-      "reason": "locksAI rating gives Kyler Phillips 39% vs market no-vig 29%; blended 30% (model weight 0.10), so the price pays about +3.6% expected value at BetMGM.",
-      "risk": "Paper pick only: in the 2026 backtest the closing market beat locksAI on every measure, so this is not a proven edge. Check weigh-in and news (weight miss, short-notice change).",
-      "label": "Kyler Phillips moneyline +240 BetMGM vs Ethyn Ewing"
-    },
-    {
       "fighter": "Alex Pereira",
       "opponent": "Sergei Pavlovich",
       "event": "UFC 335: Oliveira vs. Lopes",
@@ -646,5 +627,5 @@
       "label": "Alex Pereira moneyline +160 DraftKings vs Sergei Pavlovich"
     }
   ],
-  "picks_note": "3 paper pick(s) from locksAI fight ratings blended 0.10 with the market no-vig chance. Moneyline only. Closing lines beat locksAI in the backtest; treat these as low confidence estimates."
+  "picks_note": "2 paper pick(s) from locksAI fight ratings blended 0.10 with the market no-vig chance. Moneyline only. Closing lines beat locksAI in the backtest; treat these as low confidence estimates."
 }
