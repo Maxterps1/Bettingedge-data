@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T15:03:47Z",
+  "updated_at": "2026-12-10T18:58:13Z",
   "games": [
     {
       "sport": "NBA",
@@ -14,17 +14,17 @@
         },
         {
           "team": "Chicago Bulls",
-          "player": "Caleb Wilson",
-          "status": "Out",
-          "play_prob": "0%",
+          "player": "Josh Giddey",
+          "status": "Not on report, missed last 1 game (estimate)",
+          "play_prob": "47%",
           "impact": "-0.5 pts"
         },
         {
           "team": "Chicago Bulls",
-          "player": "Josh Giddey",
-          "status": "GTD",
-          "play_prob": "60%",
-          "impact": "-0.4 pts"
+          "player": "Caleb Wilson",
+          "status": "Out",
+          "play_prob": "0%",
+          "impact": "-0.5 pts"
         },
         {
           "team": "Orlando Magic",
@@ -158,6 +158,13 @@
         },
         {
           "team": "Washington Wizards",
+          "player": "AJ Dybantsa",
+          "status": "GTD",
+          "play_prob": "60%",
+          "impact": "-0.4 pts"
+        },
+        {
+          "team": "Washington Wizards",
           "player": "Deandre Ayton",
           "status": "Not on report, missed last 1 game (estimate)",
           "play_prob": "47%",
@@ -200,9 +207,9 @@
         {
           "team": "New Orleans Pelicans",
           "player": "DeAndre Jordan",
-          "status": "Not on report, missed last 2 games (estimate)",
-          "play_prob": "33%",
-          "impact": "+0.1 pts"
+          "status": "GTD",
+          "play_prob": "60%",
+          "impact": "+0.2 pts"
         },
         {
           "team": "New Orleans Pelicans",
@@ -244,13 +251,6 @@
           "status": "GTD",
           "play_prob": "60%",
           "impact": "-1.4 pts"
-        },
-        {
-          "team": "Miami Heat",
-          "player": "Klay Thompson",
-          "status": "GTD",
-          "play_prob": "60%",
-          "impact": "-0.4 pts"
         },
         {
           "team": "Cleveland Cavaliers",
@@ -595,25 +595,25 @@
           "impact": "-0.05 goals"
         },
         {
+          "team": "Buffalo Sabres",
+          "player": "Josh Norris",
+          "status": "Out",
+          "play_prob": "0%",
+          "impact": "-0.05 goals"
+        },
+        {
+          "team": "Buffalo Sabres",
+          "player": "Colten Ellis (G)",
+          "status": "Starter Confirmed",
+          "play_prob": "97%",
+          "impact": "-0.10 goals"
+        },
+        {
           "team": "Edmonton Oilers",
           "player": "Zach Hyman",
           "status": "Injured Reserve",
           "play_prob": "2%",
           "impact": "-0.03 goals"
-        },
-        {
-          "team": "Buffalo Sabres",
-          "player": "Colten Ellis (G)",
-          "status": "Starter Unconfirmed",
-          "play_prob": "60%",
-          "impact": "-0.06 goals"
-        },
-        {
-          "team": "Buffalo Sabres",
-          "player": "Josh Norris",
-          "status": "Day-To-Day",
-          "play_prob": "60%",
-          "impact": "-0.02 goals"
         },
         {
           "team": "Buffalo Sabres",
@@ -631,10 +631,10 @@
         },
         {
           "team": "Edmonton Oilers",
-          "player": "Jake Walman",
-          "status": "Not on report, missed last 3 games (estimate)",
-          "play_prob": "16%",
-          "impact": "-0.01 goals"
+          "player": "Tristan Jarry (G)",
+          "status": "Starter Confirmed",
+          "play_prob": "97%",
+          "impact": "+0.02 goals"
         }
       ]
     },
@@ -674,13 +674,6 @@
           "team": "Montreal Canadiens",
           "player": "Chris Kreider",
           "status": "Injured Reserve",
-          "play_prob": "2%",
-          "impact": "-0.02 goals"
-        },
-        {
-          "team": "Montreal Canadiens",
-          "player": "Mike Matheson",
-          "status": "Injured Reserve",
           "play_prob": "0%",
           "impact": "-0.02 goals"
         },
@@ -689,6 +682,13 @@
           "player": "Sam Colangelo",
           "status": "Not on report, missed last 4 games (estimate)",
           "play_prob": "13%",
+          "impact": "-0.02 goals"
+        },
+        {
+          "team": "Montreal Canadiens",
+          "player": "Mike Matheson",
+          "status": "Not on report, missed last 13 games (estimate)",
+          "play_prob": "4%",
           "impact": "-0.02 goals"
         },
         {
@@ -707,9 +707,16 @@
         {
           "team": "Ottawa Senators",
           "player": "Linus Ullmark (G)",
-          "status": "Starter Unconfirmed",
-          "play_prob": "60%",
-          "impact": "+0.12 goals"
+          "status": "Starter Confirmed",
+          "play_prob": "97%",
+          "impact": "+0.19 goals"
+        },
+        {
+          "team": "Ottawa Senators",
+          "player": "Artem Zub",
+          "status": "Not on report, missed last 1 game (estimate)",
+          "play_prob": "30%",
+          "impact": "-0.03 goals"
         },
         {
           "team": "Vegas Golden Knights",
@@ -744,13 +751,6 @@
           "player": "Warren Foegele",
           "status": "Injured Reserve",
           "play_prob": "2%",
-          "impact": "-0.01 goals"
-        },
-        {
-          "team": "Ottawa Senators",
-          "player": "Artem Zub",
-          "status": "Day-To-Day",
-          "play_prob": "60%",
           "impact": "-0.01 goals"
         }
       ]
@@ -788,18 +788,18 @@
           "impact": "-0.10 goals"
         },
         {
+          "team": "Boston Bruins",
+          "player": "Michael DiPietro (G)",
+          "status": "Starter Confirmed",
+          "play_prob": "97%",
+          "impact": "+0.22 goals"
+        },
+        {
           "team": "Tampa Bay Lightning",
           "player": "Anthony Cirelli",
           "status": "Out",
           "play_prob": "0%",
           "impact": "-0.07 goals"
-        },
-        {
-          "team": "Boston Bruins",
-          "player": "Michael DiPietro (G)",
-          "status": "Starter Unconfirmed",
-          "play_prob": "60%",
-          "impact": "+0.14 goals"
         },
         {
           "team": "Tampa Bay Lightning",
@@ -809,10 +809,10 @@
           "impact": "-0.04 goals"
         },
         {
-          "team": "Tampa Bay Lightning",
-          "player": "Erik Cernak",
-          "status": "Not on report, missed last 6 games (estimate)",
-          "play_prob": "4%",
+          "team": "Boston Bruins",
+          "player": "Tanner Jeannot",
+          "status": "Out",
+          "play_prob": "0%",
           "impact": "-0.04 goals"
         }
       ]
@@ -822,11 +822,18 @@
       "game": "Pittsburgh Penguins at Florida Panthers",
       "notes": [
         {
+          "team": "Florida Panthers",
+          "player": "Lars Eller",
+          "status": "Out",
+          "play_prob": "0%",
+          "impact": "-0.04 goals"
+        },
+        {
           "team": "Pittsburgh Penguins",
-          "player": "Sergei Murashov (G)",
-          "status": "Starter Unconfirmed",
-          "play_prob": "60%",
-          "impact": "+0.07 goals"
+          "player": "Arturs Silovs (G)",
+          "status": "Starter Confirmed",
+          "play_prob": "97%",
+          "impact": "-0.09 goals"
         },
         {
           "team": "Pittsburgh Penguins",
@@ -844,10 +851,10 @@
         },
         {
           "team": "Florida Panthers",
-          "player": "Lars Eller",
-          "status": "Day-To-Day",
-          "play_prob": "60%",
-          "impact": "-0.01 goals"
+          "player": "Jacob Markstrom (G)",
+          "status": "Starter Confirmed",
+          "play_prob": "97%",
+          "impact": "+0.03 goals"
         },
         {
           "team": "Pittsburgh Penguins",
@@ -869,13 +876,6 @@
           "status": "Not on report, missed last 9 games (estimate)",
           "play_prob": "4%",
           "impact": "-0.01 goals"
-        },
-        {
-          "team": "Florida Panthers",
-          "player": "Jacob Markstrom (G)",
-          "status": "Starter Unconfirmed",
-          "play_prob": "60%",
-          "impact": "+0.02 goals"
         }
       ]
     },
@@ -898,6 +898,20 @@
           "impact": "-0.04 goals"
         },
         {
+          "team": "Calgary Flames",
+          "player": "Dustin Wolf (G)",
+          "status": "Starter Confirmed",
+          "play_prob": "97%",
+          "impact": "-0.08 goals"
+        },
+        {
+          "team": "New York Islanders",
+          "player": "Ilya Sorokin (G)",
+          "status": "Starter Confirmed",
+          "play_prob": "97%",
+          "impact": "+0.08 goals"
+        },
+        {
           "team": "New York Islanders",
           "player": "Ryan Pulock",
           "status": "Out",
@@ -910,20 +924,6 @@
           "status": "Not on report, missed last 3 games (estimate)",
           "play_prob": "16%",
           "impact": "-0.03 goals"
-        },
-        {
-          "team": "Calgary Flames",
-          "player": "Devin Cooley (G)",
-          "status": "Starter Unconfirmed",
-          "play_prob": "60%",
-          "impact": "+0.06 goals"
-        },
-        {
-          "team": "New York Islanders",
-          "player": "Ilya Sorokin (G)",
-          "status": "Starter Unconfirmed",
-          "play_prob": "60%",
-          "impact": "+0.05 goals"
         },
         {
           "team": "New York Islanders",
@@ -945,6 +945,13 @@
       "sport": "NHL",
       "game": "Minnesota Wild at Columbus Blue Jackets",
       "notes": [
+        {
+          "team": "Minnesota Wild",
+          "player": "Jonas Brodin",
+          "status": "Out",
+          "play_prob": "0%",
+          "impact": "-0.06 goals"
+        },
         {
           "team": "Minnesota Wild",
           "player": "Danila Yurov",
@@ -975,31 +982,24 @@
         },
         {
           "team": "Minnesota Wild",
+          "player": "Filip Gustavsson (G)",
+          "status": "Starter Confirmed",
+          "play_prob": "97%",
+          "impact": "-0.06 goals"
+        },
+        {
+          "team": "Columbus Blue Jackets",
+          "player": "Jet Greaves (G)",
+          "status": "Starter Confirmed",
+          "play_prob": "97%",
+          "impact": "-0.05 goals"
+        },
+        {
+          "team": "Minnesota Wild",
           "player": "Yakov Trenin",
           "status": "Injured Reserve",
           "play_prob": "2%",
           "impact": "-0.02 goals"
-        },
-        {
-          "team": "Minnesota Wild",
-          "player": "Filip Gustavsson (G)",
-          "status": "Starter Unconfirmed",
-          "play_prob": "60%",
-          "impact": "-0.03 goals"
-        },
-        {
-          "team": "Minnesota Wild",
-          "player": "David Spacek",
-          "status": "Not on report, missed last 3 games (estimate)",
-          "play_prob": "16%",
-          "impact": "-0.01 goals"
-        },
-        {
-          "team": "Columbus Blue Jackets",
-          "player": "Cam Talbot (G)",
-          "status": "Starter Unconfirmed",
-          "play_prob": "60%",
-          "impact": "+0.02 goals"
         }
       ]
     },
@@ -1008,25 +1008,25 @@
       "game": "Chicago Blackhawks at Winnipeg Jets",
       "notes": [
         {
+          "team": "Winnipeg Jets",
+          "player": "Nico Daws (G)",
+          "status": "Starter Confirmed",
+          "play_prob": "97%",
+          "impact": "+0.24 goals"
+        },
+        {
+          "team": "Chicago Blackhawks",
+          "player": "Drew Commesso (G)",
+          "status": "Starter Likely",
+          "play_prob": "85%",
+          "impact": "+0.20 goals"
+        },
+        {
           "team": "Chicago Blackhawks",
           "player": "Connor Bedard",
           "status": "Injured Reserve",
           "play_prob": "2%",
           "impact": "-0.06 goals"
-        },
-        {
-          "team": "Winnipeg Jets",
-          "player": "Nico Daws (G)",
-          "status": "Starter Unconfirmed",
-          "play_prob": "60%",
-          "impact": "+0.15 goals"
-        },
-        {
-          "team": "Chicago Blackhawks",
-          "player": "Drew Commesso (G)",
-          "status": "Starter Unconfirmed",
-          "play_prob": "60%",
-          "impact": "+0.14 goals"
         },
         {
           "team": "Chicago Blackhawks",
@@ -1037,17 +1037,17 @@
         },
         {
           "team": "Winnipeg Jets",
+          "player": "Alex Iafallo",
+          "status": "Out",
+          "play_prob": "0%",
+          "impact": "-0.03 goals"
+        },
+        {
+          "team": "Winnipeg Jets",
           "player": "Dylan DeMelo",
           "status": "Injured Reserve",
           "play_prob": "2%",
           "impact": "-0.02 goals"
-        },
-        {
-          "team": "Winnipeg Jets",
-          "player": "Alex Iafallo",
-          "status": "Day-To-Day",
-          "play_prob": "60%",
-          "impact": "-0.01 goals"
         },
         {
           "team": "Winnipeg Jets",
@@ -1181,11 +1181,11 @@
           "impact": "-0.02 goals"
         },
         {
-          "team": "Nashville Predators",
-          "player": "Mavrik Bourque",
-          "status": "Day-To-Day",
-          "play_prob": "60%",
-          "impact": "-0.01 goals"
+          "team": "Vancouver Canucks",
+          "player": "Leevi Merilainen (G)",
+          "status": "Starter Likely",
+          "play_prob": "85%",
+          "impact": "-0.04 goals"
         }
       ]
     },
@@ -1193,6 +1193,13 @@
       "sport": "NHL",
       "game": "Washington Capitals at Seattle Kraken",
       "notes": [
+        {
+          "team": "Seattle Kraken",
+          "player": "Mackie Samoskevich",
+          "status": "Injured Reserve",
+          "play_prob": "2%",
+          "impact": "-0.07 goals"
+        },
         {
           "team": "Seattle Kraken",
           "player": "Berkly Catton",
@@ -1220,13 +1227,6 @@
           "status": "Starter Unconfirmed",
           "play_prob": "60%",
           "impact": "+0.09 goals"
-        },
-        {
-          "team": "Seattle Kraken",
-          "player": "Mackie Samoskevich",
-          "status": "Day-To-Day",
-          "play_prob": "60%",
-          "impact": "-0.03 goals"
         },
         {
           "team": "Seattle Kraken",
