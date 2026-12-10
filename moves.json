@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T06:04:28Z",
+  "updated_at": "2026-12-10T08:15:48Z",
   "moves": [
     {
       "sport": "NFL",
@@ -25,7 +25,7 @@
       "to": "McNeese Cowboys 85% win chance (no-vig)",
       "change": "+45% relative toward Southern Miss Golden Eagles",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Moneyline: 97% of tickets and 88% of money on McNeese Cowboys",
+      "public_vs_sharp": "Moneyline: 96% of tickets and 87% of money on McNeese Cowboys",
       "model_view": "locksAI McNeese Cowboys 86% vs market 85%; locksAI is against the move",
       "play_note": "Playbook (moneyline move, reverse line movement): won 21.9% straight up; followed side's average closing no-vig chance 22.0%. Not a guarantee."
     },
@@ -53,7 +53,7 @@
       "to": "39.5",
       "change": "-4 pts toward the under",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 75% of tickets and 76% of money on the over",
+      "public_vs_sharp": "Total: 75% of tickets and 75% of money on the over",
       "model_view": "locksAI total 37.5; it agrees with the move (under side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     },
@@ -66,10 +66,24 @@
       "from": "5.5",
       "to": "6",
       "change": "+0.5 goals toward the over",
-      "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "No public split for the total",
+      "why": "public side (most tickets are on the side the line moved toward)",
+      "public_vs_sharp": "Total: 90% of tickets and 70% of money on the over (tickets heavier than money: bigger bettors lean the under)",
       "model_view": "locksAI total 6.4; it agrees with the move (over side)",
-      "play_note": "Playbook (total move, all): fading at the new number won 53.2% (n=543), a small historical lean to fade. Not a guarantee."
+      "play_note": "Playbook (total move, public side): following won 51.9% and fading 48.1% (n=233); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
+    },
+    {
+      "sport": "NHL",
+      "game": "Calgary Flames at New York Islanders",
+      "detected_at": "Dec 10, 12:06 AM PT",
+      "tip_time": "2026-12-10T16:00-08:00",
+      "market": "total",
+      "from": "5.5",
+      "to": "6",
+      "change": "+0.5 goals toward the over",
+      "why": "public side (most tickets are on the side the line moved toward)",
+      "public_vs_sharp": "Total: 94% of tickets and 93% of money on the over",
+      "model_view": "locksAI total 6.2; it agrees with the move (over side)",
+      "play_note": "Playbook (total move, public side): following won 51.9% and fading 48.1% (n=233); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
     {
       "sport": "NHL",
@@ -80,10 +94,10 @@
       "from": "6.5",
       "to": "6",
       "change": "-0.5 goals toward the under",
-      "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "No public split for the total",
+      "why": "reverse line movement (line moved against the side most tickets are on)",
+      "public_vs_sharp": "Total: 94% of tickets and 95% of money on the over",
       "model_view": "locksAI total 6.3; it is against the move (over side)",
-      "play_note": "Playbook (total move, public side): following won 51.9% and fading 48.1% (n=233); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
+      "play_note": "Playbook (total move, reverse line movement): fading at the new number won 57.7% (n=279), a small historical lean to fade. Not a guarantee."
     }
   ],
   "opening_value": [
@@ -95,7 +109,7 @@
       "open_line": "Florida Panthers 65% (no-vig)",
       "current_line": "Florida Panthers 61%",
       "locksai_line": "Florida Panthers 54%",
-      "gap": "11.4 pct pts",
+      "gap": "11.5 pct pts",
       "price": "+148",
       "still_available": "yes",
       "note": "NHL opening-value signal is untested in the backtest. Estimate only."
@@ -114,19 +128,6 @@
       "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
     {
-      "sport": "NHL",
-      "game": "Edmonton Oilers at Buffalo Sabres",
-      "tip_time": "Thu Dec 10, 4:00 PM PT",
-      "side": "Buffalo Sabres moneyline",
-      "open_line": "Buffalo Sabres 44% (no-vig)",
-      "current_line": "Buffalo Sabres 48%",
-      "locksai_line": "Buffalo Sabres 51%",
-      "gap": "6.8 pct pts",
-      "price": "-102",
-      "still_available": "no, the market has moved toward locksAI",
-      "note": "NHL opening-value signal is untested in the backtest. Estimate only."
-    },
-    {
       "sport": "NBA",
       "game": "Minnesota Timberwolves at Sacramento Kings",
       "tip_time": "Thu Dec 10, 7:00 PM PT",
@@ -138,19 +139,6 @@
       "price": "-110",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
-    },
-    {
-      "sport": "NHL",
-      "game": "Calgary Flames at New York Islanders",
-      "tip_time": "Thu Dec 10, 4:00 PM PT",
-      "side": "Calgary Flames moneyline",
-      "open_line": "New York Islanders 60% (no-vig)",
-      "current_line": "New York Islanders 61%",
-      "locksai_line": "New York Islanders 54%",
-      "gap": "6.2 pct pts",
-      "price": "+145",
-      "still_available": "yes",
-      "note": "NHL opening-value signal is untested in the backtest. Estimate only."
     },
     {
       "sport": "NBA",
@@ -179,6 +167,19 @@
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
     {
+      "sport": "NHL",
+      "game": "Vegas Golden Knights at Ottawa Senators",
+      "tip_time": "Thu Dec 10, 4:00 PM PT",
+      "side": "Ottawa Senators moneyline",
+      "open_line": "Ottawa Senators 50% (no-vig)",
+      "current_line": "Ottawa Senators 53%",
+      "locksai_line": "Ottawa Senators 55%",
+      "gap": "4.7 pct pts",
+      "price": "-125",
+      "still_available": "no, the market has moved toward locksAI",
+      "note": "NHL opening-value signal is untested in the backtest. Estimate only."
+    },
+    {
       "sport": "NCAAB",
       "game": "Mount St. Mary's Mountaineers at Coppin State Eagles",
       "tip_time": "Thu Dec 10, 4:00 PM PT",
@@ -187,9 +188,48 @@
       "current_line": "Coppin State Eagles +1.5",
       "locksai_line": "Coppin State Eagles -2.0",
       "gap": "3.5 pts at the open",
-      "price": "-116",
+      "price": "-117",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 56.5% ATS (n=170, 95% CI 49-64%) in NCAAB; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
+    },
+    {
+      "sport": "NHL",
+      "game": "Anaheim Ducks at Montreal Canadiens",
+      "tip_time": "Thu Dec 10, 4:00 PM PT",
+      "side": "Anaheim Ducks moneyline",
+      "open_line": "Montreal Canadiens 56% (no-vig)",
+      "current_line": "Montreal Canadiens 59%",
+      "locksai_line": "Montreal Canadiens 52%",
+      "gap": "4.5 pct pts",
+      "price": "+135",
+      "still_available": "yes",
+      "note": "NHL opening-value signal is untested in the backtest. Estimate only."
+    },
+    {
+      "sport": "NHL",
+      "game": "Edmonton Oilers at Buffalo Sabres",
+      "tip_time": "Thu Dec 10, 4:00 PM PT",
+      "side": "Buffalo Sabres moneyline",
+      "open_line": "Buffalo Sabres 44% (no-vig)",
+      "current_line": "Buffalo Sabres 48%",
+      "locksai_line": "Buffalo Sabres 48%",
+      "gap": "4.4 pct pts",
+      "price": "-102",
+      "still_available": "no, the market has moved toward locksAI",
+      "note": "NHL opening-value signal is untested in the backtest. Estimate only."
+    },
+    {
+      "sport": "NHL",
+      "game": "Calgary Flames at New York Islanders",
+      "tip_time": "Thu Dec 10, 4:00 PM PT",
+      "side": "Calgary Flames moneyline",
+      "open_line": "New York Islanders 60% (no-vig)",
+      "current_line": "New York Islanders 61%",
+      "locksai_line": "New York Islanders 56%",
+      "gap": "4.2 pct pts",
+      "price": "+145",
+      "still_available": "yes",
+      "note": "NHL opening-value signal is untested in the backtest. Estimate only."
     }
   ]
 }
