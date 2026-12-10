@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-09T23:20:56Z",
+  "updated_at": "2026-12-10T05:56:27Z",
   "model": "locksAI",
   "record": {
-    "wins": 14,
-    "losses": 18,
+    "wins": 21,
+    "losses": 29,
     "pushes": 0,
     "last7": {
-      "wins": 14,
-      "losses": 18,
+      "wins": 21,
+      "losses": 29,
       "pushes": 0
     }
   },
@@ -54,19 +54,19 @@
     },
     {
       "sport": "NFL",
+      "game": "Chicago Bears @ Miami Dolphins",
+      "model_line": 44.6,
+      "market_line": 40.5,
+      "gap": 4.1,
+      "note": "total: model likes the over; informational only, not a flagged play"
+    },
+    {
+      "sport": "NFL",
       "game": "Tennessee Titans @ Detroit Lions",
       "model_line": "-13.3",
       "market_line": "-9.5",
       "gap": 3.8,
       "note": "spread (home view): model likes Detroit Lions; informational only, not a flagged play"
-    },
-    {
-      "sport": "NFL",
-      "game": "Chicago Bears @ Miami Dolphins",
-      "model_line": 44.6,
-      "market_line": 41.0,
-      "gap": 3.6,
-      "note": "total: model likes the over; informational only, not a flagged play"
     },
     {
       "sport": "NFL",
@@ -104,7 +104,7 @@
       "sport": "NCAAF",
       "game": "Navy Midshipmen @ Army Black Knights",
       "model_line": "not shown",
-      "market_line": 37.5,
+      "market_line": 36.5,
       "gap": null,
       "note": "total: locksAI total not shown, it is more than 12 points from the market, which is implausible for football; informational only, not a flagged play"
     },
@@ -128,8 +128,8 @@
       "sport": "UFC",
       "game": "Jacqueline Cavalcanti vs Michelle Montague",
       "model_line": 58.0,
-      "market_line": 41.0,
-      "gap": 17.0,
+      "market_line": 42.0,
+      "gap": 16.0,
       "note": "moneyline win chance in percent: model likes Jacqueline Cavalcanti; paper pick, low confidence (see the UFC picks list)"
     },
     {
@@ -176,15 +176,29 @@
   "totals_leans": [
     {
       "sport": "NCAAB",
+      "game": "Bryant Bulldogs at Fordham Rams",
+      "tip_time": "2026-12-10T16:00-08:00",
+      "side": "Under",
+      "line": "138.5",
+      "price": "-110",
+      "book": "assumed -110 (under price not in feed)",
+      "model_total": "132.7",
+      "market_total": "138.5",
+      "gap": "5.8",
+      "confidence": "low",
+      "status": "unproven, tracking only"
+    },
+    {
+      "sport": "NCAAB",
       "game": "Loyola Chicago Ramblers at Howard Bison",
       "tip_time": "2026-12-10T17:00-08:00",
       "side": "Under",
       "line": "145.5",
       "price": "-110",
       "book": "assumed -110 (under price not in feed)",
-      "model_total": "136.3",
+      "model_total": "136.5",
       "market_total": "145.5",
-      "gap": "9.2",
+      "gap": "9.0",
       "confidence": "low",
       "status": "unproven, tracking only"
     }

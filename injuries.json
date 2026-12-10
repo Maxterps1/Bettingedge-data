@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T23:20:56Z",
+  "updated_at": "2026-12-10T05:56:27Z",
   "games": [
     {
       "sport": "NHL",
@@ -16,8 +16,15 @@
           "team": "New Jersey Devils",
           "player": "Jesper Bratt",
           "status": "Injured Reserve",
-          "play_prob": "3%",
+          "play_prob": "2%",
           "impact": "-0.09 goals"
+        },
+        {
+          "team": "New Jersey Devils",
+          "player": "Brett Pesce",
+          "status": "Injured Reserve",
+          "play_prob": "2%",
+          "impact": "-0.06 goals"
         },
         {
           "team": "New Jersey Devils",
@@ -28,17 +35,10 @@
         },
         {
           "team": "New Jersey Devils",
-          "player": "Brett Pesce",
-          "status": "Injured Reserve",
-          "play_prob": "3%",
-          "impact": "-0.06 goals"
-        },
-        {
-          "team": "New Jersey Devils",
           "player": "Connor Hellebuyck (G)",
-          "status": "Starter Likely",
-          "play_prob": "85%",
-          "impact": "+0.13 goals"
+          "status": "Starter Confirmed",
+          "play_prob": "97%",
+          "impact": "+0.15 goals"
         },
         {
           "team": "New Jersey Devils",
@@ -48,16 +48,16 @@
           "impact": "-0.05 goals"
         },
         {
-          "team": "New Jersey Devils",
-          "player": "Anthony Mantha",
-          "status": "Injured Reserve",
-          "play_prob": "0%",
-          "impact": "-0.03 goals"
-        },
-        {
           "team": "Detroit Red Wings",
           "player": "William Wallinder",
           "status": "Not on report, missed last 8 games (estimate)",
+          "play_prob": "4%",
+          "impact": "-0.02 goals"
+        },
+        {
+          "team": "New Jersey Devils",
+          "player": "Anthony Mantha",
+          "status": "Not on report, missed last 14 games (estimate)",
           "play_prob": "4%",
           "impact": "-0.02 goals"
         }
@@ -71,7 +71,7 @@
           "team": "Toronto Maple Leafs",
           "player": "Gavin McKenna",
           "status": "Injured Reserve",
-          "play_prob": "3%",
+          "play_prob": "2%",
           "impact": "-0.07 goals"
         },
         {
@@ -92,21 +92,28 @@
           "team": "Dallas Stars",
           "player": "Radek Faksa",
           "status": "Injured Reserve",
-          "play_prob": "3%",
+          "play_prob": "2%",
           "impact": "-0.02 goals"
         },
         {
           "team": "Toronto Maple Leafs",
           "player": "Chris Tanev",
           "status": "Injured Reserve",
-          "play_prob": "3%",
+          "play_prob": "2%",
           "impact": "-0.01 goals"
+        },
+        {
+          "team": "Toronto Maple Leafs",
+          "player": "Oliver Ekman-Larsson",
+          "status": "Out",
+          "play_prob": "0%",
+          "impact": "+0.01 goals"
         },
         {
           "team": "Dallas Stars",
           "player": "Lian Bichsel",
           "status": "Injured Reserve",
-          "play_prob": "3%",
+          "play_prob": "2%",
           "impact": "-0.01 goals"
         },
         {
@@ -115,13 +122,6 @@
           "status": "Not on report, missed last 1 game (estimate)",
           "play_prob": "30%",
           "impact": "-0.01 goals"
-        },
-        {
-          "team": "Toronto Maple Leafs",
-          "player": "Oliver Ekman-Larsson",
-          "status": "Day-To-Day",
-          "play_prob": "60%",
-          "impact": "+0.00 goals"
         }
       ]
     },
@@ -130,32 +130,32 @@
       "game": "San Jose Sharks at Los Angeles Kings",
       "notes": [
         {
+          "team": "San Jose Sharks",
+          "player": "Mason Marchment",
+          "status": "Not on report, missed last 2 games (estimate)",
+          "play_prob": "21%",
+          "impact": "-0.04 goals"
+        },
+        {
           "team": "Los Angeles Kings",
           "player": "Erik Gustafsson",
           "status": "Injured Reserve",
-          "play_prob": "3%",
+          "play_prob": "2%",
           "impact": "-0.03 goals"
         },
         {
           "team": "San Jose Sharks",
           "player": "Yaroslav Askarov (G)",
-          "status": "Starter Likely",
-          "play_prob": "85%",
-          "impact": "+0.07 goals"
+          "status": "Starter Confirmed",
+          "play_prob": "97%",
+          "impact": "+0.08 goals"
         },
         {
           "team": "Los Angeles Kings",
           "player": "Darcy Kuemper (G)",
-          "status": "Starter Likely",
-          "play_prob": "85%",
+          "status": "Starter Confirmed",
+          "play_prob": "97%",
           "impact": "-0.05 goals"
-        },
-        {
-          "team": "San Jose Sharks",
-          "player": "Mason Marchment",
-          "status": "Day-To-Day",
-          "play_prob": "60%",
-          "impact": "-0.02 goals"
         },
         {
           "team": "San Jose Sharks",
@@ -249,6 +249,11 @@
     },
     {
       "sport": "NCAAB",
+      "game": "West Virginia Mountaineers at Pittsburgh Panthers",
+      "notes": []
+    },
+    {
+      "sport": "NCAAB",
       "game": "Georgia Southern Eagles at Wofford Terriers",
       "notes": [
         {
@@ -266,11 +271,6 @@
           "impact": "+0.2 pts"
         }
       ]
-    },
-    {
-      "sport": "NCAAB",
-      "game": "West Virginia Mountaineers at Pittsburgh Panthers",
-      "notes": []
     },
     {
       "sport": "NCAAB",
@@ -312,6 +312,131 @@
     },
     {
       "sport": "NCAAB",
+      "game": "North Dakota Fighting Hawks at SIU Edwardsville Cougars",
+      "notes": [
+        {
+          "team": "SIU Edwardsville Cougars",
+          "player": "Corentin Efono",
+          "status": "Not on report, missed last 1 game (estimate)",
+          "play_prob": "40%",
+          "impact": "+0.1 pts"
+        }
+      ]
+    },
+    {
+      "sport": "NCAAB",
+      "game": "James Madison Dukes at North Carolina A&T Aggies",
+      "notes": []
+    },
+    {
+      "sport": "NCAAB",
+      "game": "St. Bonaventure Bonnies at Siena Saints",
+      "notes": []
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Western Michigan Broncos at Massachusetts Minutemen",
+      "notes": []
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Purdue Fort Wayne Mastodons at Xavier Musketeers",
+      "notes": [
+        {
+          "team": "Purdue Fort Wayne Mastodons",
+          "player": "Ashton Williamson",
+          "status": "Not on report, missed last 1 game (estimate)",
+          "play_prob": "40%",
+          "impact": "+0.1 pts"
+        }
+      ]
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Eastern Michigan Eagles at Toledo Rockets",
+      "notes": [
+        {
+          "team": "Toledo Rockets",
+          "player": "Chris Riddle",
+          "status": "Not on report, missed last 2 games (estimate)",
+          "play_prob": "30%",
+          "impact": "+0.3 pts"
+        },
+        {
+          "team": "Eastern Michigan Eagles",
+          "player": "Aviv Aronov",
+          "status": "Not on report, missed last 2 games (estimate)",
+          "play_prob": "30%",
+          "impact": "+0.1 pts"
+        }
+      ]
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Jacksonville Dolphins at South Florida Bulls",
+      "notes": []
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Kent State Golden Flashes at Central Michigan Chippewas",
+      "notes": [
+        {
+          "team": "Central Michigan Chippewas",
+          "player": "Conrad Luczynski",
+          "status": "Not on report, missed last 2 games (estimate)",
+          "play_prob": "30%",
+          "impact": "-0.3 pts"
+        }
+      ]
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Coastal Carolina Chanticleers at East Carolina Pirates",
+      "notes": [
+        {
+          "team": "Coastal Carolina Chanticleers",
+          "player": "Ashton Hardaway",
+          "status": "Not on report, missed last 1 game (estimate)",
+          "play_prob": "40%",
+          "impact": "+0.2 pts"
+        }
+      ]
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Kennesaw State Owls at Georgia State Panthers",
+      "notes": [
+        {
+          "team": "Kennesaw State Owls",
+          "player": "Zyree Brown",
+          "status": "Not on report, missed last 2 games (estimate)",
+          "play_prob": "30%",
+          "impact": "+0.2 pts"
+        },
+        {
+          "team": "Georgia State Panthers",
+          "player": "Eric Parnell",
+          "status": "Not on report, missed last 1 game (estimate)",
+          "play_prob": "40%",
+          "impact": "+0.1 pts"
+        }
+      ]
+    },
+    {
+      "sport": "NCAAB",
+      "game": "The Citadel Bulldogs at Georgia Tech Yellow Jackets",
+      "notes": [
+        {
+          "team": "The Citadel Bulldogs",
+          "player": "Keynan Davis",
+          "status": "Not on report, missed last 6 games (estimate)",
+          "play_prob": "9%",
+          "impact": "+0.0 pts"
+        }
+      ]
+    },
+    {
+      "sport": "NCAAB",
       "game": "NJIT Highlanders at New Haven Chargers",
       "notes": [
         {
@@ -339,82 +464,6 @@
     },
     {
       "sport": "NCAAB",
-      "game": "Kennesaw State Owls at Georgia State Panthers",
-      "notes": [
-        {
-          "team": "Kennesaw State Owls",
-          "player": "Zyree Brown",
-          "status": "Not on report, missed last 2 games (estimate)",
-          "play_prob": "30%",
-          "impact": "+0.2 pts"
-        },
-        {
-          "team": "Georgia State Panthers",
-          "player": "Eric Parnell",
-          "status": "Not on report, missed last 1 game (estimate)",
-          "play_prob": "40%",
-          "impact": "+0.1 pts"
-        }
-      ]
-    },
-    {
-      "sport": "NCAAB",
-      "game": "James Madison Dukes at North Carolina A&T Aggies",
-      "notes": []
-    },
-    {
-      "sport": "NCAAB",
-      "game": "The Citadel Bulldogs at Georgia Tech Yellow Jackets",
-      "notes": [
-        {
-          "team": "The Citadel Bulldogs",
-          "player": "Keynan Davis",
-          "status": "Not on report, missed last 6 games (estimate)",
-          "play_prob": "9%",
-          "impact": "+0.0 pts"
-        }
-      ]
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Jacksonville Dolphins at South Florida Bulls",
-      "notes": []
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Coastal Carolina Chanticleers at East Carolina Pirates",
-      "notes": [
-        {
-          "team": "Coastal Carolina Chanticleers",
-          "player": "Ashton Hardaway",
-          "status": "Not on report, missed last 1 game (estimate)",
-          "play_prob": "40%",
-          "impact": "+0.2 pts"
-        }
-      ]
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Eastern Michigan Eagles at Toledo Rockets",
-      "notes": [
-        {
-          "team": "Toledo Rockets",
-          "player": "Chris Riddle",
-          "status": "Not on report, missed last 2 games (estimate)",
-          "play_prob": "30%",
-          "impact": "+0.3 pts"
-        },
-        {
-          "team": "Eastern Michigan Eagles",
-          "player": "Aviv Aronov",
-          "status": "Not on report, missed last 2 games (estimate)",
-          "play_prob": "30%",
-          "impact": "+0.1 pts"
-        }
-      ]
-    },
-    {
-      "sport": "NCAAB",
       "game": "American University Eagles at George Washington Revolutionaries",
       "notes": [
         {
@@ -422,75 +471,6 @@
           "player": "Andrija Vukovic",
           "status": "Not on report, missed last 3 games (estimate)",
           "play_prob": "23%",
-          "impact": "+0.1 pts"
-        }
-      ]
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Kent State Golden Flashes at Central Michigan Chippewas",
-      "notes": [
-        {
-          "team": "Central Michigan Chippewas",
-          "player": "Conrad Luczynski",
-          "status": "Not on report, missed last 2 games (estimate)",
-          "play_prob": "30%",
-          "impact": "-0.3 pts"
-        }
-      ]
-    },
-    {
-      "sport": "NCAAB",
-      "game": "North Dakota Fighting Hawks at SIU Edwardsville Cougars",
-      "notes": [
-        {
-          "team": "SIU Edwardsville Cougars",
-          "player": "Corentin Efono",
-          "status": "Not on report, missed last 1 game (estimate)",
-          "play_prob": "40%",
-          "impact": "+0.1 pts"
-        }
-      ]
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Western Michigan Broncos at Massachusetts Minutemen",
-      "notes": []
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Purdue Fort Wayne Mastodons at Xavier Musketeers",
-      "notes": [
-        {
-          "team": "Purdue Fort Wayne Mastodons",
-          "player": "Ashton Williamson",
-          "status": "Not on report, missed last 1 game (estimate)",
-          "play_prob": "40%",
-          "impact": "+0.1 pts"
-        }
-      ]
-    },
-    {
-      "sport": "NCAAB",
-      "game": "St. Bonaventure Bonnies at Siena Saints",
-      "notes": []
-    },
-    {
-      "sport": "NCAAB",
-      "game": "New Hampshire Wildcats at Marquette Golden Eagles",
-      "notes": [
-        {
-          "team": "Marquette Golden Eagles",
-          "player": "Ethan Johnston",
-          "status": "Not on report, missed last 1 game (estimate)",
-          "play_prob": "40%",
-          "impact": "+0.1 pts"
-        },
-        {
-          "team": "Marquette Golden Eagles",
-          "player": "Alex Egbuonu",
-          "status": "Not on report, missed last 1 game (estimate)",
-          "play_prob": "40%",
           "impact": "+0.1 pts"
         }
       ]
@@ -544,12 +524,27 @@
     },
     {
       "sport": "NCAAB",
-      "game": "UT Arlington Mavericks at Stephen F. Austin Lumberjacks",
-      "notes": []
+      "game": "New Hampshire Wildcats at Marquette Golden Eagles",
+      "notes": [
+        {
+          "team": "Marquette Golden Eagles",
+          "player": "Ethan Johnston",
+          "status": "Not on report, missed last 1 game (estimate)",
+          "play_prob": "40%",
+          "impact": "+0.1 pts"
+        },
+        {
+          "team": "Marquette Golden Eagles",
+          "player": "Alex Egbuonu",
+          "status": "Not on report, missed last 1 game (estimate)",
+          "play_prob": "40%",
+          "impact": "+0.1 pts"
+        }
+      ]
     },
     {
       "sport": "NCAAB",
-      "game": "Queens University Royals at Baylor Bears",
+      "game": "UT Arlington Mavericks at Stephen F. Austin Lumberjacks",
       "notes": []
     },
     {
@@ -615,27 +610,12 @@
     },
     {
       "sport": "NCAAB",
-      "game": "Michigan State Spartans at Maryland Terrapins",
-      "notes": [
-        {
-          "team": "Maryland Terrapins",
-          "player": "DJ Wagner",
-          "status": "Not on report, missed last 1 game (estimate)",
-          "play_prob": "40%",
-          "impact": "-0.1 pts"
-        },
-        {
-          "team": "Michigan State Spartans",
-          "player": "Jesse McCulloch",
-          "status": "Not on report, missed last 1 game (estimate)",
-          "play_prob": "40%",
-          "impact": "+0.1 pts"
-        }
-      ]
+      "game": "Queens University Royals at Baylor Bears",
+      "notes": []
     },
     {
       "sport": "NCAAB",
-      "game": "Duquesne Dukes at Robert Morris Colonials",
+      "game": "Robert Morris Colonials at Duquesne Dukes",
       "notes": [
         {
           "team": "Robert Morris Colonials",
@@ -656,6 +636,86 @@
           "player": "KJ Garris Jr.",
           "status": "Not on report, missed last 2 games (estimate)",
           "play_prob": "30%",
+          "impact": "+0.1 pts"
+        }
+      ]
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Michigan State Spartans at Maryland Terrapins",
+      "notes": [
+        {
+          "team": "Maryland Terrapins",
+          "player": "DJ Wagner",
+          "status": "Not on report, missed last 1 game (estimate)",
+          "play_prob": "40%",
+          "impact": "-0.1 pts"
+        },
+        {
+          "team": "Michigan State Spartans",
+          "player": "Jesse McCulloch",
+          "status": "Not on report, missed last 1 game (estimate)",
+          "play_prob": "40%",
+          "impact": "+0.1 pts"
+        }
+      ]
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Cal State Northridge Matadors at Fresno State Bulldogs",
+      "notes": [
+        {
+          "team": "Cal State Northridge Matadors",
+          "player": "BJ Omot",
+          "status": "Not on report, missed last 1 game (estimate)",
+          "play_prob": "40%",
+          "impact": "+0.5 pts"
+        },
+        {
+          "team": "Fresno State Bulldogs",
+          "player": "Baye Fall",
+          "status": "Not on report, missed last 1 game (estimate)",
+          "play_prob": "40%",
+          "impact": "+0.2 pts"
+        }
+      ]
+    },
+    {
+      "sport": "NCAAB",
+      "game": "California Baptist Lancers at Utah Utes",
+      "notes": [
+        {
+          "team": "Utah Utes",
+          "player": "Malek Gomma",
+          "status": "Not on report, missed last 1 game (estimate)",
+          "play_prob": "40%",
+          "impact": "+0.3 pts"
+        },
+        {
+          "team": "Utah Utes",
+          "player": "Babacar Faye",
+          "status": "Not on report, missed last 2 games (estimate)",
+          "play_prob": "30%",
+          "impact": "+0.1 pts"
+        }
+      ]
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Incarnate Word Cardinals at Gonzaga Bulldogs",
+      "notes": [
+        {
+          "team": "Incarnate Word Cardinals",
+          "player": "Max Garcia-Plata",
+          "status": "Not on report, missed last 2 games (estimate)",
+          "play_prob": "30%",
+          "impact": "+0.2 pts"
+        },
+        {
+          "team": "Gonzaga Bulldogs",
+          "player": "Javon Bennett",
+          "status": "Not on report, missed last 4 games (estimate)",
+          "play_prob": "20%",
           "impact": "+0.1 pts"
         }
       ]
@@ -689,66 +749,6 @@
     },
     {
       "sport": "NCAAB",
-      "game": "California Baptist Lancers at Utah Utes",
-      "notes": [
-        {
-          "team": "Utah Utes",
-          "player": "Malek Gomma",
-          "status": "Not on report, missed last 1 game (estimate)",
-          "play_prob": "40%",
-          "impact": "+0.3 pts"
-        },
-        {
-          "team": "Utah Utes",
-          "player": "Babacar Faye",
-          "status": "Not on report, missed last 2 games (estimate)",
-          "play_prob": "30%",
-          "impact": "+0.1 pts"
-        }
-      ]
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Cal State Northridge Matadors at Fresno State Bulldogs",
-      "notes": [
-        {
-          "team": "Cal State Northridge Matadors",
-          "player": "BJ Omot",
-          "status": "Not on report, missed last 1 game (estimate)",
-          "play_prob": "40%",
-          "impact": "+0.5 pts"
-        },
-        {
-          "team": "Fresno State Bulldogs",
-          "player": "Baye Fall",
-          "status": "Not on report, missed last 1 game (estimate)",
-          "play_prob": "40%",
-          "impact": "+0.2 pts"
-        }
-      ]
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Incarnate Word Cardinals at Gonzaga Bulldogs",
-      "notes": [
-        {
-          "team": "Incarnate Word Cardinals",
-          "player": "Max Garcia-Plata",
-          "status": "Not on report, missed last 2 games (estimate)",
-          "play_prob": "30%",
-          "impact": "+0.2 pts"
-        },
-        {
-          "team": "Gonzaga Bulldogs",
-          "player": "Javon Bennett",
-          "status": "Not on report, missed last 4 games (estimate)",
-          "play_prob": "20%",
-          "impact": "+0.1 pts"
-        }
-      ]
-    },
-    {
-      "sport": "NCAAB",
       "game": "Prairie View A&M Panthers at Pepperdine Waves",
       "notes": [
         {
@@ -769,6 +769,11 @@
     },
     {
       "sport": "NCAAB",
+      "game": "Utah State Aggies at BYU Cougars",
+      "notes": []
+    },
+    {
+      "sport": "NCAAB",
       "game": "Loyola Marymount Lions at Nevada Wolf Pack",
       "notes": [
         {
@@ -779,11 +784,6 @@
           "impact": "+0.2 pts"
         }
       ]
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Utah State Aggies at BYU Cougars",
-      "notes": []
     },
     {
       "sport": "NCAAB",
