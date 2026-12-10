@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T10:12:35Z",
+  "updated_at": "2026-12-10T12:42:03Z",
   "moves": [
     {
       "sport": "NFL",
@@ -23,9 +23,9 @@
       "market": "moneyline",
       "from": "McNeese Cowboys 89% win chance (no-vig)",
       "to": "McNeese Cowboys 85% win chance (no-vig)",
-      "change": "+45% relative toward Southern Miss Golden Eagles",
+      "change": "+46% relative toward Southern Miss Golden Eagles",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Moneyline: 96% of tickets and 90% of money on McNeese Cowboys",
+      "public_vs_sharp": "Moneyline: 96% of tickets and 91% of money on McNeese Cowboys",
       "model_view": "locksAI McNeese Cowboys 86% vs market 85%; locksAI is against the move",
       "play_note": "Playbook (moneyline move, reverse line movement): won 21.9% straight up; followed side's average closing no-vig chance 22.0%. Not a guarantee."
     },
@@ -38,10 +38,10 @@
       "from": "McNeese Cowboys -14.5",
       "to": "McNeese Cowboys -11.5",
       "change": "+3 pts toward Southern Miss Golden Eagles",
-      "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "No public split for the spread",
-      "model_view": "locksAI has McNeese Cowboys -12.1 (market -11.5); locksAI is against the move",
-      "play_note": "Playbook (spread move, public side): fading at the new number won 54.6% (n=557), a small historical lean to fade. Not a guarantee."
+      "why": "No clear cause found (no injury or public-money explanation)",
+      "public_vs_sharp": "Spread: 58% of tickets and 70% of money on McNeese Cowboys (money heavier than tickets: bigger bettors agree)",
+      "model_view": "locksAI has McNeese Cowboys -12.2 (market -11.5); locksAI is against the move",
+      "play_note": "Playbook (spread move, all): fading at the new number won 53.2% (n=1979), a small historical lean to fade. Not a guarantee."
     },
     {
       "sport": "NFL",
@@ -53,8 +53,8 @@
       "to": "39.5",
       "change": "-4 pts toward the under",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 75% of tickets and 75% of money on the over",
-      "model_view": "locksAI total 37.5; it agrees with the move (under side)",
+      "public_vs_sharp": "Total: 75% of tickets and 76% of money on the over",
+      "model_view": "locksAI total 36.9; it agrees with the move (under side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     },
     {
@@ -67,7 +67,7 @@
       "to": "6",
       "change": "+0.5 goals toward the over",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Total: 89% of tickets and 70% of money on the over (tickets heavier than money: bigger bettors lean the under)",
+      "public_vs_sharp": "Total: 86% of tickets and 71% of money on the over (tickets heavier than money: bigger bettors lean the under)",
       "model_view": "locksAI total 6.4; it agrees with the move (over side)",
       "play_note": "Playbook (total move, public side): following won 51.9% and fading 48.1% (n=233); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
@@ -81,7 +81,7 @@
       "to": "6",
       "change": "+0.5 goals toward the over",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Total: 88% of tickets and 88% of money on the over",
+      "public_vs_sharp": "Total: 86% of tickets and 86% of money on the over",
       "model_view": "locksAI total 6.2; it agrees with the move (over side)",
       "play_note": "Playbook (total move, public side): following won 51.9% and fading 48.1% (n=233); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
@@ -95,7 +95,7 @@
       "to": "6",
       "change": "-0.5 goals toward the under",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 93% of tickets and 94% of money on the over",
+      "public_vs_sharp": "Total: 91% of tickets and 94% of money on the over",
       "model_view": "locksAI total 6.3; it is against the move (over side)",
       "play_note": "Playbook (total move, reverse line movement): fading at the new number won 57.7% (n=279), a small historical lean to fade. Not a guarantee."
     }
@@ -107,10 +107,10 @@
       "tip_time": "Thu Dec 10, 4:00 PM PT",
       "side": "Pittsburgh Penguins moneyline",
       "open_line": "Florida Panthers 65% (no-vig)",
-      "current_line": "Florida Panthers 61%",
+      "current_line": "Florida Panthers 62%",
       "locksai_line": "Florida Panthers 54%",
       "gap": "11.5 pct pts",
-      "price": "+148",
+      "price": "+149",
       "still_available": "yes",
       "note": "NHL opening-value signal is untested in the backtest. Estimate only."
     },
@@ -149,7 +149,7 @@
       "current_line": "Dallas Mavericks -1.5",
       "locksai_line": "Dallas Mavericks +3.1",
       "gap": "4.6 pts at the open",
-      "price": "-113",
+      "price": "-112",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
@@ -180,19 +180,6 @@
       "note": "NHL opening-value signal is untested in the backtest. Estimate only."
     },
     {
-      "sport": "NCAAB",
-      "game": "Mount St. Mary's Mountaineers at Coppin State Eagles",
-      "tip_time": "Thu Dec 10, 4:00 PM PT",
-      "side": "Coppin State Eagles +1.5",
-      "open_line": "Coppin State Eagles +1.5",
-      "current_line": "Coppin State Eagles +1.5",
-      "locksai_line": "Coppin State Eagles -2.0",
-      "gap": "3.5 pts at the open",
-      "price": "-117",
-      "still_available": "yes",
-      "note": "Backtest at openers with a 4+ pt gap: 56.5% ATS (n=170, 95% CI 49-64%) in NCAAB; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
-    },
-    {
       "sport": "NHL",
       "game": "Anaheim Ducks at Montreal Canadiens",
       "tip_time": "Thu Dec 10, 4:00 PM PT",
@@ -204,6 +191,19 @@
       "price": "+135",
       "still_available": "yes",
       "note": "NHL opening-value signal is untested in the backtest. Estimate only."
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Mount St. Mary's Mountaineers at Coppin State Eagles",
+      "tip_time": "Thu Dec 10, 4:00 PM PT",
+      "side": "Coppin State Eagles +1.5",
+      "open_line": "Coppin State Eagles +1.5",
+      "current_line": "Coppin State Eagles +1.5",
+      "locksai_line": "Coppin State Eagles -1.8",
+      "gap": "3.3 pts at the open",
+      "price": "-120",
+      "still_available": "yes",
+      "note": "Backtest at openers with a 4+ pt gap: 56.5% ATS (n=170, 95% CI 49-64%) in NCAAB; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
     {
       "sport": "NHL",
@@ -230,6 +230,19 @@
       "price": "+145",
       "still_available": "yes",
       "note": "NHL opening-value signal is untested in the backtest. Estimate only."
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Air Force Falcons at Austin Peay Governors",
+      "tip_time": "Thu Dec 10, 5:00 PM PT",
+      "side": "Austin Peay Governors -7.5",
+      "open_line": "Austin Peay Governors -6.5",
+      "current_line": "Austin Peay Governors -7.5",
+      "locksai_line": "Austin Peay Governors -9.6",
+      "gap": "3.1 pts at the open",
+      "price": "-109",
+      "still_available": "no, the line has moved toward locksAI",
+      "note": "Backtest at openers with a 4+ pt gap: 56.5% ATS (n=170, 95% CI 49-64%) in NCAAB; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     }
   ]
 }
