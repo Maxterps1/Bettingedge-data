@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T19:05:49Z",
+  "updated_at": "2026-12-10T20:48:33Z",
   "moves": [
     {
       "sport": "NFL",
@@ -11,19 +11,19 @@
       "to": "New England Patriots 33% win chance (no-vig)",
       "change": "+97% relative toward Minnesota Vikings",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 85% of tickets and 85% of money on Minnesota Vikings",
+      "public_vs_sharp": "Moneyline: 85% of tickets and 84% of money on Minnesota Vikings",
       "model_view": "locksAI New England Patriots 53% vs market 33%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     },
     {
       "sport": "NCAAB",
       "game": "Southern Miss Golden Eagles at McNeese Cowboys",
-      "detected_at": "Dec 10, 7:03 AM PT",
+      "detected_at": "Dec 9, 5:48 PM PT",
       "tip_time": "2026-12-10T16:30-08:00",
       "market": "moneyline",
       "from": "McNeese Cowboys 89% win chance (no-vig)",
       "to": "McNeese Cowboys 85% win chance (no-vig)",
-      "change": "+44% relative toward Southern Miss Golden Eagles",
+      "change": "+45% relative toward Southern Miss Golden Eagles",
       "why": "reverse line movement (line moved against the side most tickets are on)",
       "public_vs_sharp": "Moneyline: 98% of tickets and 95% of money on McNeese Cowboys",
       "model_view": "locksAI McNeese Cowboys 86% vs market 85%; locksAI is against the move",
@@ -45,6 +45,20 @@
     },
     {
       "sport": "NHL",
+      "game": "New York Rangers at Detroit Red Wings",
+      "detected_at": "Dec 10, 12:48 PM PT",
+      "tip_time": "2026-12-11T16:00-08:00",
+      "market": "total",
+      "from": "5.5",
+      "to": "6.5",
+      "change": "+1 goal toward the over",
+      "why": "No clear cause found (no injury or public-money explanation)",
+      "public_vs_sharp": "No public split for the total",
+      "model_view": "locksAI total 6.2; it is against the move (under side)",
+      "play_note": "Playbook (total move, all): fading at the new number won 53.2% (n=543), a small historical lean to fade. Not a guarantee."
+    },
+    {
+      "sport": "NHL",
       "game": "Los Angeles Kings at San Jose Sharks",
       "detected_at": "Dec 10, 8:46 AM PT",
       "tip_time": "2026-12-11T19:00-08:00",
@@ -58,20 +72,6 @@
       "play_note": "Playbook (total move, all): fading at the new number won 53.2% (n=543), a small historical lean to fade. Not a guarantee."
     },
     {
-      "sport": "NHL",
-      "game": "Calgary Flames at Philadelphia Flyers",
-      "detected_at": "Dec 10, 8:46 AM PT",
-      "tip_time": "2026-12-11T16:00-08:00",
-      "market": "moneyline",
-      "from": "Philadelphia Flyers 51% win chance (no-vig)",
-      "to": "Philadelphia Flyers 63% win chance (no-vig)",
-      "change": "+23% relative toward Philadelphia Flyers",
-      "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "No public split for the moneyline",
-      "model_view": "locksAI Philadelphia Flyers 66% vs market 63%; locksAI agrees with the move",
-      "play_note": "Playbook (moneyline move, all): won 49.7% straight up; followed side's average closing no-vig chance 52.7%. Not a guarantee."
-    },
-    {
       "sport": "NCAAB",
       "game": "Southern Miss Golden Eagles at McNeese Cowboys",
       "detected_at": "Dec 9, 5:48 PM PT",
@@ -80,10 +80,24 @@
       "from": "McNeese Cowboys -14.5",
       "to": "McNeese Cowboys -11.5",
       "change": "+3 pts toward Southern Miss Golden Eagles",
-      "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Spread: 58% of tickets and 72% of money on McNeese Cowboys (money heavier than tickets: bigger bettors agree)",
+      "why": "reverse line movement (line moved against the side most tickets are on)",
+      "public_vs_sharp": "Spread: 60% of tickets and 73% of money on McNeese Cowboys (money heavier than tickets: bigger bettors agree)",
       "model_view": "locksAI has McNeese Cowboys -12.2 (market -11.5); locksAI is against the move",
-      "play_note": "Playbook (spread move, all): fading at the new number won 53.2% (n=1979), a small historical lean to fade. Not a guarantee."
+      "play_note": "Playbook (spread move, reverse line movement): fading at the new number won 52.7% (n=670), a small historical lean to fade. Not a guarantee."
+    },
+    {
+      "sport": "NHL",
+      "game": "Calgary Flames at Philadelphia Flyers",
+      "detected_at": "Dec 10, 8:46 AM PT",
+      "tip_time": "2026-12-11T16:00-08:00",
+      "market": "moneyline",
+      "from": "Philadelphia Flyers 51% win chance (no-vig)",
+      "to": "Philadelphia Flyers 63% win chance (no-vig)",
+      "change": "+22% relative toward Philadelphia Flyers",
+      "why": "public side (most tickets are on the side the line moved toward)",
+      "public_vs_sharp": "Moneyline: 95% of tickets and 50% of money on Philadelphia Flyers (tickets heavier than money: bigger bettors lean Calgary Flames)",
+      "model_view": "locksAI Philadelphia Flyers 66% vs market 63%; locksAI agrees with the move",
+      "play_note": "Playbook (moneyline move, public side): won 50.8% straight up; followed side's average closing no-vig chance 61.3%. Not a guarantee."
     },
     {
       "sport": "NBA",
@@ -95,7 +109,7 @@
       "to": "233.5",
       "change": "-4 pts toward the under",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 75% of tickets and 68% of money on the over",
+      "public_vs_sharp": "Total: 74% of tickets and 67% of money on the over",
       "model_view": "locksAI total 239.8; it is against the move (over side)",
       "play_note": "Playbook (total move, reverse line movement): following won 51.8% and fading 48.2% (n=361); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
@@ -109,7 +123,7 @@
       "to": "150.5",
       "change": "-4 pts toward the under",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 66% of tickets and 74% of money on the over",
+      "public_vs_sharp": "Total: 85% of tickets and 89% of money on the over",
       "model_view": "locksAI total 163.2; it is against the move (over side)",
       "play_note": "Playbook (total move, reverse line movement): following won 50.0% and fading 50.0% (n=914); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
@@ -123,23 +137,9 @@
       "to": "227.5",
       "change": "+3 pts toward the over",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Total: 74% of tickets and 76% of money on the over",
+      "public_vs_sharp": "Total: 73% of tickets and 74% of money on the over",
       "model_view": "locksAI total 227.8; it agrees with the move (over side)",
       "play_note": "Playbook (total move, public side): following at the new number won 52.6% (n=352), a small historical lean to follow. Not a guarantee."
-    },
-    {
-      "sport": "NHL",
-      "game": "Calgary Flames at New York Islanders",
-      "detected_at": "Dec 10, 12:06 AM PT",
-      "tip_time": "2026-12-10T16:00-08:00",
-      "market": "total",
-      "from": "5.5",
-      "to": "6",
-      "change": "+0.5 goals toward the over",
-      "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Total: 87% of tickets and 84% of money on the over",
-      "model_view": "locksAI total 6.2; it agrees with the move (over side)",
-      "play_note": "Playbook (total move, public side): following won 51.9% and fading 48.1% (n=233); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
     {
       "sport": "NHL",
@@ -151,9 +151,23 @@
       "to": "6",
       "change": "-0.5 goals toward the under",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 91% of tickets and 94% of money on the over",
+      "public_vs_sharp": "Total: 82% of tickets and 94% of money on the over (money heavier than tickets: bigger bettors lean the over)",
       "model_view": "locksAI total 6.3; it is against the move (over side)",
       "play_note": "Playbook (total move, reverse line movement): fading at the new number won 57.7% (n=279), a small historical lean to fade. Not a guarantee."
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Lamar Cardinals at Portland Pilots",
+      "detected_at": "Dec 10, 12:40 PM PT",
+      "tip_time": "2026-12-10T13:00-08:00",
+      "market": "total",
+      "from": "160.5",
+      "to": "163.5",
+      "change": "+3 pts toward the over",
+      "why": "public side (most tickets are on the side the line moved toward)",
+      "public_vs_sharp": "Total: 60% of tickets and 56% of money on the over",
+      "model_view": "locksAI total 163.4; it is against the move (under side)",
+      "play_note": "Playbook (total move, public side): following won 49.5% and fading 50.5% (n=735); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
     {
       "sport": "NCAAB",
@@ -164,10 +178,10 @@
       "from": "164.5",
       "to": "167.5",
       "change": "+3 pts toward the over",
-      "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 31% of tickets and 54% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "why": "No clear cause found (no injury or public-money explanation)",
+      "public_vs_sharp": "Total: 49% of tickets and 55% of money on the over",
       "model_view": "locksAI total 173.0; it agrees with the move (over side)",
-      "play_note": "Playbook (total move, sharp money): following won 51.1% and fading 48.9% (n=315); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
+      "play_note": "Playbook (total move, all): following won 49.0% and fading 51.0% (n=2230); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
     {
       "sport": "NFL",
@@ -179,7 +193,7 @@
       "to": "40.5",
       "change": "-3 pts toward the under",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 74% of tickets and 75% of money on the over",
+      "public_vs_sharp": "Total: 73% of tickets and 74% of money on the over",
       "model_view": "locksAI total 36.6; it agrees with the move (under side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     }
@@ -194,7 +208,7 @@
       "current_line": "Philadelphia Flyers 63%",
       "locksai_line": "Philadelphia Flyers 66%",
       "gap": "14.4 pct pts",
-      "price": "-190",
+      "price": "-188",
       "still_available": "no, the market has moved toward locksAI",
       "note": "NHL opening-value signal is untested in the backtest. Estimate only."
     },
@@ -207,7 +221,7 @@
       "current_line": "Florida Panthers 64%",
       "locksai_line": "Florida Panthers 56%",
       "gap": "9.2 pct pts",
-      "price": "+166",
+      "price": "+165",
       "still_available": "yes",
       "note": "NHL opening-value signal is untested in the backtest. Estimate only."
     },
@@ -220,7 +234,7 @@
       "current_line": "Philadelphia 76ers -4.5",
       "locksai_line": "Philadelphia 76ers +1.2",
       "gap": "6.7 pts at the open",
-      "price": "-109",
+      "price": "-110",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
@@ -228,12 +242,12 @@
       "sport": "NBA",
       "game": "Minnesota Timberwolves at Sacramento Kings",
       "tip_time": "Thu Dec 10, 7:00 PM PT",
-      "side": "Minnesota Timberwolves -9.5",
+      "side": "Minnesota Timberwolves -10.5",
       "open_line": "Sacramento Kings +9.5",
-      "current_line": "Sacramento Kings +9.5",
+      "current_line": "Sacramento Kings +10.5",
       "locksai_line": "Sacramento Kings +14.3",
       "gap": "4.8 pts at the open",
-      "price": "-110",
+      "price": "-108",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
@@ -246,9 +260,22 @@
       "current_line": "Dallas Mavericks -1.5",
       "locksai_line": "Dallas Mavericks +3.1",
       "gap": "4.6 pts at the open",
-      "price": "-110",
+      "price": "-112",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
+    },
+    {
+      "sport": "NHL",
+      "game": "Vegas Golden Knights at Ottawa Senators",
+      "tip_time": "Thu Dec 10, 4:00 PM PT",
+      "side": "Ottawa Senators moneyline",
+      "open_line": "Ottawa Senators 50% (no-vig)",
+      "current_line": "Ottawa Senators 54%",
+      "locksai_line": "Ottawa Senators 56%",
+      "gap": "6.1 pct pts",
+      "price": "-130",
+      "still_available": "no, the market has moved toward locksAI",
+      "note": "NHL opening-value signal is untested in the backtest. Estimate only."
     },
     {
       "sport": "NFL",
@@ -259,22 +286,9 @@
       "current_line": "New England Patriots +4.5",
       "locksai_line": "New England Patriots -0.9",
       "gap": "3.6 pts at the open",
-      "price": "-114",
+      "price": "-115",
       "still_available": "no, the line has moved toward locksAI",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
-    },
-    {
-      "sport": "NHL",
-      "game": "Vegas Golden Knights at Ottawa Senators",
-      "tip_time": "Thu Dec 10, 4:00 PM PT",
-      "side": "Ottawa Senators moneyline",
-      "open_line": "Ottawa Senators 50% (no-vig)",
-      "current_line": "Ottawa Senators 54%",
-      "locksai_line": "Ottawa Senators 56%",
-      "gap": "5.6 pct pts",
-      "price": "-128",
-      "still_available": "no, the market has moved toward locksAI",
-      "note": "NHL opening-value signal is untested in the backtest. Estimate only."
     },
     {
       "sport": "NHL",
@@ -282,24 +296,11 @@
       "tip_time": "Fri Dec 11, 4:00 PM PT",
       "side": "Detroit Red Wings moneyline",
       "open_line": "Detroit Red Wings 47% (no-vig)",
-      "current_line": "Detroit Red Wings 52%",
+      "current_line": "Detroit Red Wings 51%",
       "locksai_line": "Detroit Red Wings 52%",
       "gap": "5.5 pct pts",
-      "price": "-118",
+      "price": "-116",
       "still_available": "no, the market has moved toward locksAI",
-      "note": "NHL opening-value signal is untested in the backtest. Estimate only."
-    },
-    {
-      "sport": "NHL",
-      "game": "Anaheim Ducks at Montreal Canadiens",
-      "tip_time": "Thu Dec 10, 4:00 PM PT",
-      "side": "Anaheim Ducks moneyline",
-      "open_line": "Montreal Canadiens 56% (no-vig)",
-      "current_line": "Montreal Canadiens 59%",
-      "locksai_line": "Montreal Canadiens 51%",
-      "gap": "4.9 pct pts",
-      "price": "+136",
-      "still_available": "yes",
       "note": "NHL opening-value signal is untested in the backtest. Estimate only."
     },
     {
@@ -314,6 +315,19 @@
       "price": "-120",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 56.5% ATS (n=170, 95% CI 49-64%) in NCAAB; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
+    },
+    {
+      "sport": "NHL",
+      "game": "Anaheim Ducks at Montreal Canadiens",
+      "tip_time": "Thu Dec 10, 4:00 PM PT",
+      "side": "Anaheim Ducks moneyline",
+      "open_line": "Montreal Canadiens 56% (no-vig)",
+      "current_line": "Montreal Canadiens 60%",
+      "locksai_line": "Montreal Canadiens 52%",
+      "gap": "4.2 pct pts",
+      "price": "+139",
+      "still_available": "yes",
+      "note": "NHL opening-value signal is untested in the backtest. Estimate only."
     },
     {
       "sport": "NCAAB",
