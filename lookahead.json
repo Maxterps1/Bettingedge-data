@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T18:30:55Z",
+  "updated_at": "2026-12-11T18:59:44Z",
   "note": "Week-ahead tracking, separate from games.json: games after tomorrow (UFC cards up to four weeks out) with the line when first seen, the opener where Action Network has one, the current line and locksAI's number where the model can make one. Books post NBA, NHL and NCAAB lines only a day or so ahead, so those sports mostly appear only once their lines are up. Information only, not picks. locksAI numbers for games more than a day out leave out injury and goalie news, and the football model has no injury model.",
   "horizon_days": {
     "NFL": "7",
@@ -1946,8 +1946,8 @@
       "from": "Buffalo Bulls +8.5",
       "to": "Buffalo Bulls +11.5",
       "change": "+3 pts toward North Texas Mean Green",
-      "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Spread: 53% of tickets and 45% of money on Buffalo Bulls",
+      "why": "sharp-money signal (money % well above tickets % on that side)",
+      "public_vs_sharp": "Spread: 51% of tickets and 32% of money on Buffalo Bulls (tickets heavier than money: bigger bettors lean North Texas Mean Green)",
       "model_view": "No locksAI projection for this game yet",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "4"
@@ -2082,7 +2082,7 @@
       "to": "50.5",
       "change": "+4 pts toward the over",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 24% of tickets and 62% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "public_vs_sharp": "Total: 23% of tickets and 61% of money on the over (money heavier than tickets: bigger bettors lean the over)",
       "model_view": "locksAI total 51.0; it agrees with the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "11"
@@ -2187,7 +2187,7 @@
       "to": "Tennessee Volunteers 64% win chance (no-vig)",
       "change": "+18% relative toward Iowa Hawkeyes",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Moneyline: 84% of tickets and 68% of money on Tennessee Volunteers (tickets heavier than money: bigger bettors lean Iowa Hawkeyes)",
+      "public_vs_sharp": "Moneyline: 84% of tickets and 67% of money on Tennessee Volunteers (tickets heavier than money: bigger bettors lean Iowa Hawkeyes)",
       "model_view": "locksAI Tennessee Volunteers 65% vs market 64%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "8"
@@ -2202,7 +2202,7 @@
       "to": "Florida Atlantic Owls 42% win chance (no-vig)",
       "change": "+16% relative toward Florida Atlantic Owls",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Moneyline: 80% of tickets and 13% of money on UConn Huskies (tickets heavier than money: bigger bettors lean Florida Atlantic Owls)",
+      "public_vs_sharp": "Moneyline: 81% of tickets and 13% of money on UConn Huskies (tickets heavier than money: bigger bettors lean Florida Atlantic Owls)",
       "model_view": "locksAI Florida Atlantic Owls 62% vs market 42%; locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "7"
@@ -2262,7 +2262,7 @@
       "to": "57.5",
       "change": "+3 pts toward the over",
       "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Total: 50% of tickets and 42% of money on the over",
+      "public_vs_sharp": "Total: 49% of tickets and 42% of money on the over",
       "model_view": "No locksAI projection for this game yet",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "4"
@@ -2863,7 +2863,7 @@
       "fighter_b": "Charles Johnson",
       "opener_a": "-205",
       "opener_b": "+170",
-      "market_a": "-240",
+      "market_a": "-245",
       "market_b": "+195",
       "opener_win_prob_a": "64%",
       "market_win_prob_a": "68%",
