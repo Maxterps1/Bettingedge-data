@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T10:49:54Z",
+  "updated_at": "2026-12-11T12:34:54Z",
   "note": "Week-ahead tracking, separate from games.json: games after tomorrow (UFC cards up to four weeks out) with the line when first seen, the opener where Action Network has one, the current line and locksAI's number where the model can make one. Books post NBA, NHL and NCAAB lines only a day or so ahead, so those sports mostly appear only once their lines are up. Information only, not picks. locksAI numbers for games more than a day out leave out injury and goalie news, and the football model has no injury model.",
   "horizon_days": {
     "NFL": "7",
@@ -1407,7 +1407,7 @@
       "to": "Las Vegas Raiders 60% win chance (no-vig)",
       "change": "+78% relative toward Las Vegas Raiders",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 93% of tickets and 82% of money on Las Vegas Raiders (tickets heavier than money: bigger bettors lean Los Angeles Chargers)",
+      "public_vs_sharp": "Moneyline: 92% of tickets and 82% of money on Las Vegas Raiders (tickets heavier than money: bigger bettors lean Los Angeles Chargers)",
       "model_view": "locksAI Las Vegas Raiders 78% vs market 60%; locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1422,7 +1422,7 @@
       "to": "Miami Dolphins +15.5",
       "change": "+10 pts toward Chicago Bears",
       "why": "crossed key number 7; public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 90% of tickets and 87% of money on Chicago Bears",
+      "public_vs_sharp": "Spread: 89% of tickets and 87% of money on Chicago Bears",
       "model_view": "locksAI has Miami Dolphins +12.4 (market +15.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1437,7 +1437,7 @@
       "to": "Las Vegas Raiders -3",
       "change": "-8.5 pts toward Las Vegas Raiders",
       "why": "crossed key number 3; public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 77% of tickets and 56% of money on Las Vegas Raiders (tickets heavier than money: bigger bettors lean Los Angeles Chargers)",
+      "public_vs_sharp": "Spread: 78% of tickets and 57% of money on Las Vegas Raiders (tickets heavier than money: bigger bettors lean Los Angeles Chargers)",
       "model_view": "locksAI has Las Vegas Raiders -8.2 (market -3); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1452,7 +1452,7 @@
       "to": "San Francisco 49ers -6",
       "change": "-7.5 pts toward San Francisco 49ers",
       "why": "crossed key number 3; public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 65% of tickets and 63% of money on San Francisco 49ers",
+      "public_vs_sharp": "Spread: 64% of tickets and 64% of money on San Francisco 49ers",
       "model_view": "locksAI has San Francisco 49ers -2.3 (market -6); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1564,21 +1564,6 @@
     },
     {
       "sport": "NFL",
-      "game": "Indianapolis Colts at Philadelphia Eagles",
-      "detected_at": "Dec 9, 1:40 AM PT",
-      "tip_time": "2026-12-13T10:00-08:00",
-      "market": "moneyline",
-      "from": "Philadelphia Eagles 69% win chance (no-vig)",
-      "to": "Philadelphia Eagles 58% win chance (no-vig)",
-      "change": "+32% relative toward Indianapolis Colts",
-      "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Moneyline: 89% of tickets and 93% of money on Philadelphia Eagles",
-      "model_view": "locksAI Philadelphia Eagles 49% vs market 58%; locksAI agrees with the move",
-      "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
-      "days_ahead": "2"
-    },
-    {
-      "sport": "NFL",
       "game": "Chicago Bears at Miami Dolphins",
       "detected_at": "Dec 9, 1:40 AM PT",
       "tip_time": "2026-12-13T10:00-08:00",
@@ -1589,6 +1574,21 @@
       "why": "public side (most tickets are on the side the line moved toward)",
       "public_vs_sharp": "Moneyline: 97% of tickets and 90% of money on Chicago Bears",
       "model_view": "locksAI Miami Dolphins 12% vs market 9%; locksAI is against the move",
+      "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
+      "days_ahead": "2"
+    },
+    {
+      "sport": "NFL",
+      "game": "Indianapolis Colts at Philadelphia Eagles",
+      "detected_at": "Dec 9, 1:40 AM PT",
+      "tip_time": "2026-12-13T10:00-08:00",
+      "market": "moneyline",
+      "from": "Philadelphia Eagles 69% win chance (no-vig)",
+      "to": "Philadelphia Eagles 58% win chance (no-vig)",
+      "change": "+32% relative toward Indianapolis Colts",
+      "why": "reverse line movement (line moved against the side most tickets are on)",
+      "public_vs_sharp": "Moneyline: 89% of tickets and 93% of money on Philadelphia Eagles",
+      "model_view": "locksAI Philadelphia Eagles 49% vs market 58%; locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
     },
@@ -1662,7 +1662,7 @@
       "to": "Green Bay Packers +2.5",
       "change": "+4 pts toward Buffalo Bills",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 62% of tickets and 70% of money on Buffalo Bills",
+      "public_vs_sharp": "Spread: 63% of tickets and 70% of money on Buffalo Bills",
       "model_view": "locksAI has Green Bay Packers +3.9 (market +2.5); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1677,7 +1677,7 @@
       "to": "38.5",
       "change": "-6 pts toward the under",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 78% of tickets and 66% of money on the over (tickets heavier than money: bigger bettors lean the under)",
+      "public_vs_sharp": "Total: 77% of tickets and 66% of money on the over (tickets heavier than money: bigger bettors lean the under)",
       "model_view": "locksAI total 40.4; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
@@ -1812,7 +1812,7 @@
       "to": "New York Jets 42% win chance (no-vig)",
       "change": "+26% relative toward New York Jets",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Moneyline: 94% of tickets and 90% of money on Denver Broncos",
+      "public_vs_sharp": "Moneyline: 94% of tickets and 91% of money on Denver Broncos",
       "model_view": "locksAI New York Jets 37% vs market 42%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1827,7 +1827,7 @@
       "to": "43.5",
       "change": "-5 pts toward the under",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 69% of tickets and 70% of money on the over",
+      "public_vs_sharp": "Total: 69% of tickets and 69% of money on the over",
       "model_view": "locksAI total 45.0; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1842,7 +1842,7 @@
       "to": "35.5",
       "change": "-5 pts toward the under",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 78% of tickets and 74% of money on the over",
+      "public_vs_sharp": "Total: 77% of tickets and 74% of money on the over",
       "model_view": "locksAI total 38.5; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1968,6 +1968,21 @@
       "days_ahead": "3"
     },
     {
+      "sport": "NCAAF",
+      "game": "Indiana Hoosiers at BYU Cougars",
+      "detected_at": "Dec 9, 1:40 AM PT",
+      "tip_time": "2026-12-18T17:00-08:00",
+      "market": "moneyline",
+      "from": "BYU Cougars 44% win chance (no-vig)",
+      "to": "BYU Cougars 53% win chance (no-vig)",
+      "change": "+22% relative toward BYU Cougars",
+      "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
+      "public_vs_sharp": "Moneyline: 60% of tickets and 31% of money on Indiana Hoosiers (tickets heavier than money: bigger bettors lean BYU Cougars)",
+      "model_view": "locksAI BYU Cougars 58% vs market 53%; locksAI agrees with the move",
+      "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
+      "days_ahead": "7"
+    },
+    {
       "sport": "NFL",
       "game": "Kansas City Chiefs at Cincinnati Bengals",
       "detected_at": "Dec 9, 1:40 AM PT",
@@ -1977,7 +1992,7 @@
       "to": "Cincinnati Bengals 43% win chance (no-vig)",
       "change": "+21% relative toward Kansas City Chiefs",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 83% of tickets and 71% of money on Kansas City Chiefs (tickets heavier than money: bigger bettors lean Cincinnati Bengals)",
+      "public_vs_sharp": "Moneyline: 83% of tickets and 72% of money on Kansas City Chiefs (tickets heavier than money: bigger bettors lean Cincinnati Bengals)",
       "model_view": "locksAI Cincinnati Bengals 35% vs market 43%; locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1992,25 +2007,10 @@
       "to": "Green Bay Packers 43% win chance (no-vig)",
       "change": "+21% relative toward Buffalo Bills",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 88% of tickets and 81% of money on Buffalo Bills",
+      "public_vs_sharp": "Moneyline: 88% of tickets and 82% of money on Buffalo Bills",
       "model_view": "locksAI Green Bay Packers 36% vs market 43%; locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
-    },
-    {
-      "sport": "NCAAF",
-      "game": "Indiana Hoosiers at BYU Cougars",
-      "detected_at": "Dec 9, 1:40 AM PT",
-      "tip_time": "2026-12-18T17:00-08:00",
-      "market": "moneyline",
-      "from": "BYU Cougars 44% win chance (no-vig)",
-      "to": "BYU Cougars 53% win chance (no-vig)",
-      "change": "+21% relative toward BYU Cougars",
-      "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Moneyline: 60% of tickets and 31% of money on Indiana Hoosiers (tickets heavier than money: bigger bettors lean BYU Cougars)",
-      "model_view": "locksAI BYU Cougars 58% vs market 53%; locksAI agrees with the move",
-      "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
-      "days_ahead": "7"
     },
     {
       "sport": "NCAAF",
@@ -2037,7 +2037,7 @@
       "to": "42.5",
       "change": "-4 pts toward the under",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 77% of tickets and 82% of money on the over",
+      "public_vs_sharp": "Total: 76% of tickets and 82% of money on the over",
       "model_view": "locksAI total 47.4; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -2127,7 +2127,7 @@
       "to": "Philadelphia Eagles -3",
       "change": "+2.5 pts toward Indianapolis Colts",
       "why": "crossed key number 3; sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Spread: 68% of tickets and 52% of money on Philadelphia Eagles (tickets heavier than money: bigger bettors lean Indianapolis Colts)",
+      "public_vs_sharp": "Spread: 68% of tickets and 53% of money on Philadelphia Eagles (tickets heavier than money: bigger bettors lean Indianapolis Colts)",
       "model_view": "locksAI has Philadelphia Eagles +0.3 (market -3); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -2217,7 +2217,7 @@
       "to": "Detroit Lions -9.5",
       "change": "-2 pts toward Detroit Lions",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 75% of tickets and 66% of money on Detroit Lions",
+      "public_vs_sharp": "Spread: 74% of tickets and 66% of money on Detroit Lions",
       "model_view": "locksAI has Detroit Lions -13.3 (market -9.5); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -2247,7 +2247,7 @@
       "to": "46.5",
       "change": "-3 pts toward the under",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 71% of tickets and 75% of money on the over",
+      "public_vs_sharp": "Total: 70% of tickets and 75% of money on the over",
       "model_view": "locksAI total 47.8; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -2262,7 +2262,7 @@
       "to": "57.5",
       "change": "+3 pts toward the over",
       "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Total: 50% of tickets and 53% of money on the over",
+      "public_vs_sharp": "Total: 50% of tickets and 52% of money on the over",
       "model_view": "No locksAI projection for this game yet",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "4"
@@ -2581,7 +2581,7 @@
       "current_line": "BYU Cougars -1.5",
       "locksai_line": "BYU Cougars -2.6",
       "gap": "5.1 pts at the open",
-      "price": "-114",
+      "price": "-115",
       "still_available": "no, the line has moved toward locksAI",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
