@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T18:51:17Z",
+  "updated_at": "2026-12-11T20:38:42Z",
   "games": [
     {
       "sport": "NBA",
@@ -55,6 +55,13 @@
       "notes": [
         {
           "team": "Philadelphia Flyers",
+          "player": "Porter Martone",
+          "status": "Out",
+          "play_prob": "3%",
+          "impact": "-0.03 goals"
+        },
+        {
+          "team": "Philadelphia Flyers",
           "player": "Joseph Woll (G)",
           "status": "Starter Confirmed",
           "play_prob": "97%",
@@ -66,13 +73,6 @@
           "status": "Not on report, missed last 4 games (estimate)",
           "play_prob": "13%",
           "impact": "-0.03 goals"
-        },
-        {
-          "team": "Philadelphia Flyers",
-          "player": "Porter Martone",
-          "status": "Day-To-Day",
-          "play_prob": "39%",
-          "impact": "-0.02 goals"
         },
         {
           "team": "Calgary Flames",
@@ -132,8 +132,8 @@
         {
           "team": "New York Rangers",
           "player": "Oliver Bjorkstrand",
-          "status": "Injured Reserve",
-          "play_prob": "6%",
+          "status": "Not on report, missed last 9 games (estimate)",
+          "play_prob": "4%",
           "impact": "-0.03 goals"
         },
         {
@@ -234,24 +234,24 @@
         },
         {
           "team": "San Jose Sharks",
-          "player": "Eric Pohlkamp",
-          "status": "Not on report, missed last 8 games (estimate)",
-          "play_prob": "4%",
-          "impact": "-0.01 goals"
-        },
-        {
-          "team": "San Jose Sharks",
           "player": "Alex Nedeljkovic (G)",
-          "status": "Starter Unconfirmed",
-          "play_prob": "60%",
-          "impact": "-0.03 goals"
+          "status": "Starter Likely",
+          "play_prob": "85%",
+          "impact": "-0.04 goals"
         },
         {
           "team": "Los Angeles Kings",
           "player": "Darcy Kuemper (G)",
-          "status": "Starter Unconfirmed",
-          "play_prob": "60%",
-          "impact": "-0.03 goals"
+          "status": "Starter Likely",
+          "play_prob": "85%",
+          "impact": "-0.04 goals"
+        },
+        {
+          "team": "San Jose Sharks",
+          "player": "Eric Pohlkamp",
+          "status": "Not on report, missed last 8 games (estimate)",
+          "play_prob": "4%",
+          "impact": "-0.01 goals"
         },
         {
           "team": "Los Angeles Kings",
@@ -455,26 +455,6 @@
     },
     {
       "sport": "NCAAB",
-      "game": "Lamar Cardinals at Oregon State Beavers",
-      "notes": [
-        {
-          "team": "Oregon State Beavers",
-          "player": "Jackson Rasmussen",
-          "status": "Not on report, missed last 1 game (estimate)",
-          "play_prob": "40%",
-          "impact": "+0.1 pts"
-        },
-        {
-          "team": "Lamar Cardinals",
-          "player": "Abeeng Agot",
-          "status": "Not on report, missed last 1 game (estimate)",
-          "play_prob": "40%",
-          "impact": "+0.1 pts"
-        }
-      ]
-    },
-    {
-      "sport": "NCAAB",
       "game": "Prairie View A&M Panthers at San Diego Toreros",
       "notes": [
         {
@@ -497,6 +477,26 @@
           "status": "Not on report, missed last 1 game (estimate)",
           "play_prob": "40%",
           "impact": "-0.0 pts"
+        }
+      ]
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Lamar Cardinals at Oregon State Beavers",
+      "notes": [
+        {
+          "team": "Oregon State Beavers",
+          "player": "Jackson Rasmussen",
+          "status": "Not on report, missed last 1 game (estimate)",
+          "play_prob": "40%",
+          "impact": "+0.1 pts"
+        },
+        {
+          "team": "Lamar Cardinals",
+          "player": "Abeeng Agot",
+          "status": "Not on report, missed last 1 game (estimate)",
+          "play_prob": "40%",
+          "impact": "+0.1 pts"
         }
       ]
     },
