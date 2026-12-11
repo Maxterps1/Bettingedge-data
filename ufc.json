@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T20:40:50Z",
+  "updated_at": "2026-12-11T03:00:35Z",
   "events": [
     {
       "event": "UFC 335: Oliveira vs. Lopes",
@@ -278,7 +278,7 @@
           "model_line_b": "-252",
           "market_a": "+154",
           "market_b": "-185",
-          "edge_a": "-6.1%",
+          "edge_a": "-4.3%",
           "edge_b": "-1.7%",
           "books": [
             {
@@ -303,8 +303,8 @@
             },
             {
               "book": "bet365",
-              "a": "+155",
-              "b": "-185"
+              "a": "+160",
+              "b": "-190"
             }
           ],
           "pick": "",
@@ -497,14 +497,14 @@
           "model_line_a": "-100",
           "model_line_b": "+100",
           "market_a": "+210",
-          "market_b": "-260",
-          "edge_a": "+4.9%",
-          "edge_b": "-5.9%",
+          "market_b": "-270",
+          "edge_a": "+3.7%",
+          "edge_b": "-5.4%",
           "books": [
             {
               "book": "Caesars",
-              "a": "+210",
-              "b": "-260"
+              "a": "+220",
+              "b": "-270"
             },
             {
               "book": "FanDuel",
@@ -529,7 +529,7 @@
           ],
           "pick": "Angela Hill ML +220 (DraftKings)",
           "confidence": "lean",
-          "reasoning": "locksAI rating gives Angela Hill 50% vs market no-vig 31%; blended 33% (model weight 0.10); expected value +4.9% at the best price.",
+          "reasoning": "locksAI rating gives Angela Hill 50% vs market no-vig 30%; blended 32% (model weight 0.10); expected value +3.7% at the best price.",
           "risk": "Paper pick only. In the 2026 backtest the closing market beat locksAI on every measure; this is not a proven edge. Check news (weight cut, short-notice replacement).",
           "note": "goes the distance (model, information only): 67%; over 2.5 rounds: market 73%, model 69% (rounds model not adopted: it lost to the market in the backtest); edge = expected value at the best book price using locksAI blended 0.10 with the market no-vig chance (win % shown is the raw rating); 5 books quoted"
         },
@@ -599,12 +599,12 @@
       "price": "+220",
       "book": "DraftKings",
       "model_prob": "50%",
-      "market_prob": "31%",
-      "blended_prob": "33%",
-      "edge": "+4.9% expected value at the best price",
+      "market_prob": "30%",
+      "blended_prob": "32%",
+      "edge": "+3.7% expected value at the best price",
       "confidence": "Low",
-      "reason": "locksAI rating gives Angela Hill 50% vs market no-vig 31%; blended 33% (model weight 0.10), so the price pays about +4.9% expected value at DraftKings.",
-      "risk": "The raw model is 19 points above the market, which usually means the rating is missing information (division change, layoff, injury). Paper pick only: in the 2026 backtest the closing market beat locksAI on every measure, so this is not a proven edge. Check weigh-in and news (weight miss, short-notice change).",
+      "reason": "locksAI rating gives Angela Hill 50% vs market no-vig 30%; blended 32% (model weight 0.10), so the price pays about +3.7% expected value at DraftKings.",
+      "risk": "The raw model is 20 points above the market, which usually means the rating is missing information (division change, layoff, injury). Paper pick only: in the 2026 backtest the closing market beat locksAI on every measure, so this is not a proven edge. Check weigh-in and news (weight miss, short-notice change).",
       "label": "Angela Hill moneyline +220 DraftKings vs Shanelle Dyer"
     },
     {
