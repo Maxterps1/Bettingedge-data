@@ -1,34 +1,32 @@
 {
- "date": "2026-12-12",
+ "date": "2026-12-13",
  "card": "10am",
- "candidates": 6,
- "kept": 0,
+ "candidates": 4,
+ "kept": 1,
  "skipped": [
   {
-   "game": "Gonzaga Bulldogs at Creighton Bluejays",
+   "game": "Los Angeles Rams at San Francisco 49ers",
    "why": "not a spread or total (ATS card)"
   },
   {
-   "game": "Santa Clara Broncos at Murray State Racers",
-   "why": "not a spread or total (ATS card)"
+   "game": "Alabama A&M Bulldogs at Georgia Bulldogs",
+   "why": "gate books: source conflict; other_models: other models side with the market: T-Rank agrees; ESPN BPI sides with market"
   },
   {
-   "game": "Kansas Jayhawks at UConn Huskies",
-   "why": "books split on the spread (range 1)"
-  },
-  {
-   "game": "Winnipeg Jets at Minnesota Wild",
-   "why": "not a spread or total (ATS card)"
-  },
-  {
-   "game": "UNC Wilmington Seahawks at Georgia Southern Eagles",
-   "why": "gate books: source conflict"
-  },
-  {
-   "game": "Denver Nuggets at Utah Jazz",
+   "game": "USC Trojans at Texas Tech Red Raiders",
    "why": "not a spread or total (ATS card)"
   }
  ],
- "note": "No play passed every cross-check; the card is empty on purpose (nothing forced).",
- "gates": {}
+ "note": "Only 1 of up to 4 plays passed every cross-check today, so this card is short on purpose.",
+ "gates": {
+  "Alabama State Hornets at Auburn Tigers": {
+   "started": "pass",
+   "books": "pass",
+   "agreement": "pass",
+   "other_models": "pass",
+   "injury": "warn",
+   "goalie": "na",
+   "price": "pass"
+  }
+ }
 }
