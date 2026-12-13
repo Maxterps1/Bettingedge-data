@@ -1,46 +1,38 @@
 {
- "built": "2026-12-03T19:53:03+00:00",
- "samples": 7859,
+ "built": "2026-12-13T12:38:05+00:00",
+ "samples": 7813,
  "rows": [
   {
    "type": "moneyline move, all",
    "sport": "NBA",
-   "samples": 275,
-   "follow_win_pct": "46.5%",
-   "fade_win_pct": "53.5%",
+   "samples": 281,
+   "follow_win_pct": "47.0%",
+   "fade_win_pct": "53.0%",
    "note": "followed side's average closing no-vig chance 45.4%"
-  },
-  {
-   "type": "moneyline move, reverse line movement",
-   "sport": "NBA",
-   "samples": 169,
-   "follow_win_pct": "36.7%",
-   "fade_win_pct": "63.3%",
-   "note": "followed side's average closing no-vig chance 33.1%"
   },
   {
    "type": "moneyline move, big (1.5x threshold+)",
    "sport": "NBA",
-   "samples": 155,
-   "follow_win_pct": "40.6%",
-   "fade_win_pct": "59.4%",
-   "note": "followed side's average closing no-vig chance 43.2%"
+   "samples": 156,
+   "follow_win_pct": "41.0%",
+   "fade_win_pct": "59.0%",
+   "note": "followed side's average closing no-vig chance 43.0%"
   },
   {
    "type": "moneyline move, injury news",
    "sport": "NBA",
-   "samples": 150,
-   "follow_win_pct": "54.7%",
-   "fade_win_pct": "45.3%",
+   "samples": 152,
+   "follow_win_pct": "54.6%",
+   "fade_win_pct": "45.4%",
    "note": "followed side's average closing no-vig chance 50.3%"
   },
   {
-   "type": "moneyline move, sharp money",
+   "type": "moneyline move, no clear cause",
    "sport": "NBA",
-   "samples": 106,
-   "follow_win_pct": "41.5%",
-   "fade_win_pct": "58.5%",
-   "note": "followed side's average closing no-vig chance 39.9%"
+   "samples": 9,
+   "follow_win_pct": "22.2%",
+   "fade_win_pct": "77.8%",
+   "note": "insufficient data (n=9, need 30); followed side's average closing no-vig chance 52.0%"
   },
   {
    "type": "moneyline move, public side",
@@ -51,260 +43,252 @@
    "note": "followed side's average closing no-vig chance 69.2%"
   },
   {
-   "type": "moneyline move, no clear cause",
+   "type": "moneyline move, reverse line movement",
    "sport": "NBA",
-   "samples": 9,
-   "follow_win_pct": "22.2%",
-   "fade_win_pct": "77.8%",
-   "note": "insufficient data (n=9, need 30); followed side's average closing no-vig chance 51.9%"
+   "samples": 175,
+   "follow_win_pct": "37.7%",
+   "fade_win_pct": "62.3%",
+   "note": "followed side's average closing no-vig chance 33.5%"
+  },
+  {
+   "type": "moneyline move, sharp money",
+   "sport": "NBA",
+   "samples": 107,
+   "follow_win_pct": "41.1%",
+   "fade_win_pct": "58.9%",
+   "note": "followed side's average closing no-vig chance 39.8%"
   },
   {
    "type": "spread move, all",
    "sport": "NBA",
-   "samples": 667,
-   "follow_win_pct": "52.2%",
-   "fade_win_pct": "47.8%",
-   "note": "same side at the opening number won 63.0%; break-even at -110 is 52.4%"
+   "samples": 647,
+   "follow_win_pct": "52.6%",
+   "fade_win_pct": "47.4%",
+   "note": "same side at the opening number won 63.5%; break-even at -110 is 52.4%"
   },
   {
    "type": "spread move, big (1.5x threshold+)",
    "sport": "NBA",
-   "samples": 388,
-   "follow_win_pct": "51.0%",
-   "fade_win_pct": "49.0%",
-   "note": "same side at the opening number won 64.7%; break-even at -110 is 52.4%"
+   "samples": 360,
+   "follow_win_pct": "51.1%",
+   "fade_win_pct": "48.9%",
+   "note": "same side at the opening number won 65.6%; break-even at -110 is 52.4%"
   },
   {
    "type": "spread move, injury news",
    "sport": "NBA",
-   "samples": 377,
-   "follow_win_pct": "55.2%",
-   "fade_win_pct": "44.8%",
-   "note": "same side at the opening number won 67.1%; break-even at -110 is 52.4%"
-  },
-  {
-   "type": "spread move, reverse line movement",
-   "sport": "NBA",
-   "samples": 199,
-   "follow_win_pct": "51.3%",
-   "fade_win_pct": "48.7%",
-   "note": "same side at the opening number won 57.6%; break-even at -110 is 52.4%"
-  },
-  {
-   "type": "spread move, public side",
-   "sport": "NBA",
-   "samples": 182,
-   "follow_win_pct": "52.2%",
-   "fade_win_pct": "47.8%",
-   "note": "same side at the opening number won 63.9%; break-even at -110 is 52.4%"
-  },
-  {
-   "type": "spread move, sharp money",
-   "sport": "NBA",
-   "samples": 107,
-   "follow_win_pct": "42.1%",
-   "fade_win_pct": "57.9%",
-   "note": "same side at the opening number won 57.4%; break-even at -110 is 52.4%"
+   "samples": 370,
+   "follow_win_pct": "54.9%",
+   "fade_win_pct": "45.1%",
+   "note": "same side at the opening number won 67.0%; break-even at -110 is 52.4%"
   },
   {
    "type": "spread move, no clear cause",
    "sport": "NBA",
-   "samples": 100,
-   "follow_win_pct": "50.0%",
-   "fade_win_pct": "50.0%",
+   "samples": 94,
+   "follow_win_pct": "52.1%",
+   "fade_win_pct": "47.9%",
+   "note": "same side at the opening number won 61.7%; break-even at -110 is 52.4%"
+  },
+  {
+   "type": "spread move, public side",
+   "sport": "NBA",
+   "samples": 176,
+   "follow_win_pct": "52.3%",
+   "fade_win_pct": "47.7%",
+   "note": "same side at the opening number won 64.4%; break-even at -110 is 52.4%"
+  },
+  {
+   "type": "spread move, reverse line movement",
+   "sport": "NBA",
+   "samples": 195,
+   "follow_win_pct": "51.8%",
+   "fade_win_pct": "48.2%",
+   "note": "same side at the opening number won 58.2%; break-even at -110 is 52.4%"
+  },
+  {
+   "type": "spread move, sharp money",
+   "sport": "NBA",
+   "samples": 109,
+   "follow_win_pct": "45.0%",
+   "fade_win_pct": "55.0%",
    "note": "same side at the opening number won 60.0%; break-even at -110 is 52.4%"
   },
   {
    "type": "total move, all",
    "sport": "NBA",
-   "samples": 749,
-   "follow_win_pct": "52.1%",
-   "fade_win_pct": "47.9%",
+   "samples": 770,
+   "follow_win_pct": "52.3%",
+   "fade_win_pct": "47.7%",
    "note": "same side at the opening number won 62.4%; break-even at -110 is 52.4%"
-  },
-  {
-   "type": "total move, reverse line movement",
-   "sport": "NBA",
-   "samples": 361,
-   "follow_win_pct": "51.8%",
-   "fade_win_pct": "48.2%",
-   "note": "same side at the opening number won 62.0%; break-even at -110 is 52.4%"
   },
   {
    "type": "total move, big (1.5x threshold+)",
    "sport": "NBA",
-   "samples": 356,
-   "follow_win_pct": "47.5%",
-   "fade_win_pct": "52.5%",
-   "note": "same side at the opening number won 62.3%; break-even at -110 is 52.4%"
-  },
-  {
-   "type": "total move, public side",
-   "sport": "NBA",
-   "samples": 352,
-   "follow_win_pct": "52.6%",
-   "fade_win_pct": "47.4%",
-   "note": "same side at the opening number won 63.1%; break-even at -110 is 52.4%"
+   "samples": 361,
+   "follow_win_pct": "47.9%",
+   "fade_win_pct": "52.1%",
+   "note": "same side at the opening number won 62.5%; break-even at -110 is 52.4%"
   },
   {
    "type": "total move, no clear cause",
    "sport": "NBA",
-   "samples": 35,
-   "follow_win_pct": "48.6%",
-   "fade_win_pct": "51.4%",
-   "note": "same side at the opening number won 58.8%; break-even at -110 is 52.4%"
+   "samples": 38,
+   "follow_win_pct": "47.4%",
+   "fade_win_pct": "52.6%",
+   "note": "same side at the opening number won 56.8%; break-even at -110 is 52.4%"
+  },
+  {
+   "type": "total move, public side",
+   "sport": "NBA",
+   "samples": 358,
+   "follow_win_pct": "52.8%",
+   "fade_win_pct": "47.2%",
+   "note": "same side at the opening number won 63.1%; break-even at -110 is 52.4%"
+  },
+  {
+   "type": "total move, reverse line movement",
+   "sport": "NBA",
+   "samples": 372,
+   "follow_win_pct": "52.2%",
+   "fade_win_pct": "47.8%",
+   "note": "same side at the opening number won 62.1%; break-even at -110 is 52.4%"
   },
   {
    "type": "total move, sharp money",
    "sport": "NBA",
-   "samples": 18,
-   "follow_win_pct": "44.4%",
-   "fade_win_pct": "55.6%",
-   "note": "insufficient data (n=18, need 30); same side at the opening number won 55.6%; break-even at -110 is 52.4%"
+   "samples": 25,
+   "follow_win_pct": "48.0%",
+   "fade_win_pct": "52.0%",
+   "note": "insufficient data (n=25, need 30); same side at the opening number won 56.0%; break-even at -110 is 52.4%"
   },
   {
    "type": "moneyline move, all",
    "sport": "NCAAB",
-   "samples": 1058,
-   "follow_win_pct": "26.7%",
-   "fade_win_pct": "73.3%",
-   "note": "followed side's average closing no-vig chance 27.5%"
-  },
-  {
-   "type": "moneyline move, reverse line movement",
-   "sport": "NCAAB",
-   "samples": 893,
-   "follow_win_pct": "21.9%",
-   "fade_win_pct": "78.1%",
-   "note": "followed side's average closing no-vig chance 22.0%"
+   "samples": 1119,
+   "follow_win_pct": "26.9%",
+   "fade_win_pct": "73.1%",
+   "note": "followed side's average closing no-vig chance 27.4%"
   },
   {
    "type": "moneyline move, big (1.5x threshold+)",
    "sport": "NCAAB",
-   "samples": 527,
-   "follow_win_pct": "19.4%",
-   "fade_win_pct": "80.6%",
+   "samples": 556,
+   "follow_win_pct": "19.6%",
+   "fade_win_pct": "80.4%",
    "note": "followed side's average closing no-vig chance 22.2%"
-  },
-  {
-   "type": "moneyline move, sharp money",
-   "sport": "NCAAB",
-   "samples": 273,
-   "follow_win_pct": "22.3%",
-   "fade_win_pct": "77.7%",
-   "note": "followed side's average closing no-vig chance 24.0%"
-  },
-  {
-   "type": "moneyline move, public side",
-   "sport": "NCAAB",
-   "samples": 128,
-   "follow_win_pct": "59.4%",
-   "fade_win_pct": "40.6%",
-   "note": "followed side's average closing no-vig chance 62.5%"
   },
   {
    "type": "moneyline move, injury news",
    "sport": "NCAAB",
-   "samples": 93,
-   "follow_win_pct": "31.2%",
-   "fade_win_pct": "68.8%",
-   "note": "followed side's average closing no-vig chance 27.4%"
+   "samples": 98,
+   "follow_win_pct": "31.6%",
+   "fade_win_pct": "68.4%",
+   "note": "followed side's average closing no-vig chance 27.0%"
   },
   {
    "type": "moneyline move, no clear cause",
    "sport": "NCAAB",
-   "samples": 26,
-   "follow_win_pct": "23.1%",
-   "fade_win_pct": "76.9%",
-   "note": "insufficient data (n=26, need 30); followed side's average closing no-vig chance 37.8%"
+   "samples": 29,
+   "follow_win_pct": "31.0%",
+   "fade_win_pct": "69.0%",
+   "note": "insufficient data (n=29, need 30); followed side's average closing no-vig chance 39.2%"
+  },
+  {
+   "type": "moneyline move, public side",
+   "sport": "NCAAB",
+   "samples": 134,
+   "follow_win_pct": "59.7%",
+   "fade_win_pct": "40.3%",
+   "note": "followed side's average closing no-vig chance 62.5%"
+  },
+  {
+   "type": "moneyline move, reverse line movement",
+   "sport": "NCAAB",
+   "samples": 942,
+   "follow_win_pct": "21.9%",
+   "fade_win_pct": "78.1%",
+   "note": "followed side's average closing no-vig chance 21.8%"
+  },
+  {
+   "type": "moneyline move, sharp money",
+   "sport": "NCAAB",
+   "samples": 289,
+   "follow_win_pct": "22.5%",
+   "fade_win_pct": "77.5%",
+   "note": "followed side's average closing no-vig chance 24.2%"
   },
   {
    "type": "spread move, all",
    "sport": "NCAAB",
-   "samples": 1979,
-   "follow_win_pct": "46.8%",
-   "fade_win_pct": "53.2%",
-   "note": "same side at the opening number won 58.2%; break-even at -110 is 52.4%"
+   "samples": 1900,
+   "follow_win_pct": "47.0%",
+   "fade_win_pct": "53.0%",
+   "note": "same side at the opening number won 58.6%; break-even at -110 is 52.4%"
   },
   {
    "type": "spread move, big (1.5x threshold+)",
    "sport": "NCAAB",
-   "samples": 1001,
+   "samples": 863,
    "follow_win_pct": "43.2%",
    "fade_win_pct": "56.8%",
-   "note": "same side at the opening number won 57.5%; break-even at -110 is 52.4%"
-  },
-  {
-   "type": "spread move, reverse line movement",
-   "sport": "NCAAB",
-   "samples": 670,
-   "follow_win_pct": "47.3%",
-   "fade_win_pct": "52.7%",
-   "note": "same side at the opening number won 59.2%; break-even at -110 is 52.4%"
-  },
-  {
-   "type": "spread move, public side",
-   "sport": "NCAAB",
-   "samples": 557,
-   "follow_win_pct": "45.4%",
-   "fade_win_pct": "54.6%",
-   "note": "same side at the opening number won 58.2%; break-even at -110 is 52.4%"
-  },
-  {
-   "type": "spread move, no clear cause",
-   "sport": "NCAAB",
-   "samples": 531,
-   "follow_win_pct": "48.0%",
-   "fade_win_pct": "52.0%",
-   "note": "same side at the opening number won 58.5%; break-even at -110 is 52.4%"
-  },
-  {
-   "type": "spread move, sharp money",
-   "sport": "NCAAB",
-   "samples": 480,
-   "follow_win_pct": "45.8%",
-   "fade_win_pct": "54.2%",
-   "note": "same side at the opening number won 57.9%; break-even at -110 is 52.4%"
+   "note": "same side at the opening number won 58.6%; break-even at -110 is 52.4%"
   },
   {
    "type": "spread move, injury news",
    "sport": "NCAAB",
-   "samples": 142,
-   "follow_win_pct": "44.4%",
-   "fade_win_pct": "55.6%",
-   "note": "same side at the opening number won 56.6%; break-even at -110 is 52.4%"
+   "samples": 136,
+   "follow_win_pct": "47.1%",
+   "fade_win_pct": "52.9%",
+   "note": "same side at the opening number won 61.3%; break-even at -110 is 52.4%"
+  },
+  {
+   "type": "spread move, no clear cause",
+   "sport": "NCAAB",
+   "samples": 511,
+   "follow_win_pct": "47.0%",
+   "fade_win_pct": "53.0%",
+   "note": "same side at the opening number won 57.5%; break-even at -110 is 52.4%"
+  },
+  {
+   "type": "spread move, public side",
+   "sport": "NCAAB",
+   "samples": 532,
+   "follow_win_pct": "45.7%",
+   "fade_win_pct": "54.3%",
+   "note": "same side at the opening number won 58.5%; break-even at -110 is 52.4%"
+  },
+  {
+   "type": "spread move, reverse line movement",
+   "sport": "NCAAB",
+   "samples": 638,
+   "follow_win_pct": "48.3%",
+   "fade_win_pct": "51.7%",
+   "note": "same side at the opening number won 60.3%; break-even at -110 is 52.4%"
+  },
+  {
+   "type": "spread move, sharp money",
+   "sport": "NCAAB",
+   "samples": 488,
+   "follow_win_pct": "47.5%",
+   "fade_win_pct": "52.5%",
+   "note": "same side at the opening number won 59.4%; break-even at -110 is 52.4%"
   },
   {
    "type": "total move, all",
    "sport": "NCAAB",
-   "samples": 2230,
+   "samples": 2353,
    "follow_win_pct": "49.0%",
    "fade_win_pct": "51.0%",
-   "note": "same side at the opening number won 59.9%; break-even at -110 is 52.4%"
-  },
-  {
-   "type": "total move, reverse line movement",
-   "sport": "NCAAB",
-   "samples": 914,
-   "follow_win_pct": "50.0%",
-   "fade_win_pct": "50.0%",
-   "note": "same side at the opening number won 61.1%; break-even at -110 is 52.4%"
+   "note": "same side at the opening number won 60.0%; break-even at -110 is 52.4%"
   },
   {
    "type": "total move, big (1.5x threshold+)",
    "sport": "NCAAB",
-   "samples": 755,
-   "follow_win_pct": "46.9%",
-   "fade_win_pct": "53.1%",
-   "note": "same side at the opening number won 61.5%; break-even at -110 is 52.4%"
-  },
-  {
-   "type": "total move, public side",
-   "sport": "NCAAB",
-   "samples": 735,
-   "follow_win_pct": "49.5%",
-   "fade_win_pct": "50.5%",
-   "note": "same side at the opening number won 59.0%; break-even at -110 is 52.4%"
+   "samples": 777,
+   "follow_win_pct": "46.6%",
+   "fade_win_pct": "53.4%",
+   "note": "same side at the opening number won 61.6%; break-even at -110 is 52.4%"
   },
   {
    "type": "total move, no clear cause",
@@ -315,60 +299,52 @@
    "note": "same side at the opening number won 58.0%; break-even at -110 is 52.4%"
   },
   {
+   "type": "total move, public side",
+   "sport": "NCAAB",
+   "samples": 792,
+   "follow_win_pct": "49.6%",
+   "fade_win_pct": "50.4%",
+   "note": "same side at the opening number won 59.5%; break-even at -110 is 52.4%"
+  },
+  {
+   "type": "total move, reverse line movement",
+   "sport": "NCAAB",
+   "samples": 965,
+   "follow_win_pct": "50.2%",
+   "fade_win_pct": "49.8%",
+   "note": "same side at the opening number won 61.3%; break-even at -110 is 52.4%"
+  },
+  {
    "type": "total move, sharp money",
    "sport": "NCAAB",
-   "samples": 315,
-   "follow_win_pct": "51.1%",
-   "fade_win_pct": "48.9%",
-   "note": "same side at the opening number won 63.4%; break-even at -110 is 52.4%"
+   "samples": 365,
+   "follow_win_pct": "50.4%",
+   "fade_win_pct": "49.6%",
+   "note": "same side at the opening number won 62.9%; break-even at -110 is 52.4%"
   },
   {
    "type": "moneyline move, all",
    "sport": "NHL",
-   "samples": 145,
-   "follow_win_pct": "49.7%",
-   "fade_win_pct": "50.3%",
-   "note": "followed side's average closing no-vig chance 52.7%"
-  },
-  {
-   "type": "moneyline move, injury news",
-   "sport": "NHL",
-   "samples": 75,
-   "follow_win_pct": "48.0%",
-   "fade_win_pct": "52.0%",
-   "note": "followed side's average closing no-vig chance 54.3%"
-  },
-  {
-   "type": "moneyline move, sharp money",
-   "sport": "NHL",
-   "samples": 67,
-   "follow_win_pct": "43.3%",
-   "fade_win_pct": "56.7%",
-   "note": "followed side's average closing no-vig chance 50.4%"
-  },
-  {
-   "type": "moneyline move, public side",
-   "sport": "NHL",
-   "samples": 65,
-   "follow_win_pct": "50.8%",
-   "fade_win_pct": "49.2%",
-   "note": "followed side's average closing no-vig chance 61.3%"
-  },
-  {
-   "type": "moneyline move, reverse line movement",
-   "sport": "NHL",
-   "samples": 65,
-   "follow_win_pct": "49.2%",
-   "fade_win_pct": "50.8%",
-   "note": "followed side's average closing no-vig chance 43.8%"
+   "samples": 155,
+   "follow_win_pct": "52.3%",
+   "fade_win_pct": "47.7%",
+   "note": "followed side's average closing no-vig chance 53.1%"
   },
   {
    "type": "moneyline move, big (1.5x threshold+)",
    "sport": "NHL",
-   "samples": 35,
-   "follow_win_pct": "45.7%",
-   "fade_win_pct": "54.3%",
-   "note": "followed side's average closing no-vig chance 52.8%"
+   "samples": 37,
+   "follow_win_pct": "48.6%",
+   "fade_win_pct": "51.4%",
+   "note": "followed side's average closing no-vig chance 52.9%"
+  },
+  {
+   "type": "moneyline move, injury news",
+   "sport": "NHL",
+   "samples": 78,
+   "follow_win_pct": "48.7%",
+   "fade_win_pct": "51.3%",
+   "note": "followed side's average closing no-vig chance 54.2%"
   },
   {
    "type": "moneyline move, no clear cause",
@@ -379,100 +355,76 @@
    "note": "insufficient data (n=3, need 30); followed side's average closing no-vig chance 55.1%"
   },
   {
+   "type": "moneyline move, public side",
+   "sport": "NHL",
+   "samples": 71,
+   "follow_win_pct": "54.9%",
+   "fade_win_pct": "45.1%",
+   "note": "followed side's average closing no-vig chance 61.6%"
+  },
+  {
+   "type": "moneyline move, reverse line movement",
+   "sport": "NHL",
+   "samples": 68,
+   "follow_win_pct": "51.5%",
+   "fade_win_pct": "48.5%",
+   "note": "followed side's average closing no-vig chance 43.9%"
+  },
+  {
+   "type": "moneyline move, sharp money",
+   "sport": "NHL",
+   "samples": 67,
+   "follow_win_pct": "43.3%",
+   "fade_win_pct": "56.7%",
+   "note": "followed side's average closing no-vig chance 50.4%"
+  },
+  {
    "type": "spread move, all",
    "sport": "NHL",
-   "samples": 187,
-   "follow_win_pct": "30.5%",
-   "fade_win_pct": "69.5%",
-   "note": "same side at the opening number won 78.1%; break-even at -110 is 52.4%"
+   "samples": 2,
+   "follow_win_pct": "50.0%",
+   "fade_win_pct": "50.0%",
+   "note": "insufficient data (n=2, need 30); same side at the opening number won 50.0%; break-even at -110 is 52.4%"
   },
   {
    "type": "spread move, big (1.5x threshold+)",
    "sport": "NHL",
-   "samples": 186,
-   "follow_win_pct": "30.6%",
-   "fade_win_pct": "69.4%",
-   "note": "same side at the opening number won 78.5%; break-even at -110 is 52.4%"
-  },
-  {
-   "type": "spread move, reverse line movement",
-   "sport": "NHL",
-   "samples": 109,
-   "follow_win_pct": "29.4%",
-   "fade_win_pct": "70.6%",
-   "note": "same side at the opening number won 78.9%; break-even at -110 is 52.4%"
-  },
-  {
-   "type": "spread move, sharp money",
-   "sport": "NHL",
-   "samples": 88,
-   "follow_win_pct": "31.8%",
-   "fade_win_pct": "68.2%",
-   "note": "same side at the opening number won 76.1%; break-even at -110 is 52.4%"
-  },
-  {
-   "type": "spread move, injury news",
-   "sport": "NHL",
-   "samples": 64,
-   "follow_win_pct": "35.9%",
-   "fade_win_pct": "64.1%",
-   "note": "same side at the opening number won 81.2%; break-even at -110 is 52.4%"
+   "samples": 2,
+   "follow_win_pct": "50.0%",
+   "fade_win_pct": "50.0%",
+   "note": "insufficient data (n=2, need 30); same side at the opening number won 50.0%; break-even at -110 is 52.4%"
   },
   {
    "type": "spread move, public side",
    "sport": "NHL",
-   "samples": 32,
-   "follow_win_pct": "40.6%",
-   "fade_win_pct": "59.4%",
-   "note": "same side at the opening number won 81.2%; break-even at -110 is 52.4%"
+   "samples": 1,
+   "follow_win_pct": "100.0%",
+   "fade_win_pct": "0.0%",
+   "note": "insufficient data (n=1, need 30); same side at the opening number won 100.0%; break-even at -110 is 52.4%"
   },
   {
-   "type": "spread move, no clear cause",
+   "type": "spread move, reverse line movement",
    "sport": "NHL",
-   "samples": 16,
-   "follow_win_pct": "25.0%",
-   "fade_win_pct": "75.0%",
-   "note": "insufficient data (n=16, need 30); same side at the opening number won 87.5%; break-even at -110 is 52.4%"
+   "samples": 1,
+   "follow_win_pct": "0.0%",
+   "fade_win_pct": "100.0%",
+   "note": "insufficient data (n=1, need 30); same side at the opening number won 0.0%; break-even at -110 is 52.4%"
   },
   {
    "type": "total move, all",
    "sport": "NHL",
-   "samples": 543,
-   "follow_win_pct": "46.8%",
-   "fade_win_pct": "53.2%",
-   "note": "same side at the opening number won 57.5%; break-even at -110 is 52.4%"
+   "samples": 563,
+   "follow_win_pct": "47.8%",
+   "fade_win_pct": "52.2%",
+   "note": "same side at the opening number won 57.6%; break-even at -110 is 52.4%"
   },
   {
    "type": "total move, big (1.5x threshold+)",
    "sport": "NHL",
-   "samples": 321,
-   "follow_win_pct": "45.5%",
-   "fade_win_pct": "54.5%",
+   "samples": 343,
+   "follow_win_pct": "46.9%",
+   "fade_win_pct": "53.1%",
    "note": "same side at the opening number won 59.8%; break-even at -110 is 52.4%"
-  },
-  {
-   "type": "total move, reverse line movement",
-   "sport": "NHL",
-   "samples": 279,
-   "follow_win_pct": "42.3%",
-   "fade_win_pct": "57.7%",
-   "note": "same side at the opening number won 53.5%; break-even at -110 is 52.4%"
-  },
-  {
-   "type": "total move, public side",
-   "sport": "NHL",
-   "samples": 233,
-   "follow_win_pct": "51.9%",
-   "fade_win_pct": "48.1%",
-   "note": "same side at the opening number won 61.8%; break-even at -110 is 52.4%"
-  },
-  {
-   "type": "total move, sharp money",
-   "sport": "NHL",
-   "samples": 33,
-   "follow_win_pct": "39.4%",
-   "fade_win_pct": "60.6%",
-   "note": "same side at the opening number won 51.4%; break-even at -110 is 52.4%"
   },
   {
    "type": "total move, no clear cause",
@@ -480,7 +432,31 @@
    "samples": 23,
    "follow_win_pct": "56.5%",
    "fade_win_pct": "43.5%",
-   "note": "insufficient data (n=23, need 30); same side at the opening number won 69.6%; break-even at -110 is 52.4%"
+   "note": "insufficient data (n=23, need 30); same side at the opening number won 68.2%; break-even at -110 is 52.4%"
+  },
+  {
+   "type": "total move, public side",
+   "sport": "NHL",
+   "samples": 247,
+   "follow_win_pct": "53.0%",
+   "fade_win_pct": "47.0%",
+   "note": "same side at the opening number won 62.3%; break-even at -110 is 52.4%"
+  },
+  {
+   "type": "total move, reverse line movement",
+   "sport": "NHL",
+   "samples": 285,
+   "follow_win_pct": "43.2%",
+   "fade_win_pct": "56.8%",
+   "note": "same side at the opening number won 53.4%; break-even at -110 is 52.4%"
+  },
+  {
+   "type": "total move, sharp money",
+   "sport": "NHL",
+   "samples": 40,
+   "follow_win_pct": "42.5%",
+   "fade_win_pct": "57.5%",
+   "note": "same side at the opening number won 54.8%; break-even at -110 is 52.4%"
   }
  ]
 }
