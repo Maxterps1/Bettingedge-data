@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T23:19:34Z",
+  "updated_at": "2026-12-13T00:17:04Z",
   "note": "Week-ahead tracking, separate from games.json: games after tomorrow (UFC cards up to four weeks out) with the line when first seen, the opener where Action Network has one, the current line and locksAI's number where the model can make one. Books post NBA, NHL and NCAAB lines only a day or so ahead, so those sports mostly appear only once their lines are up. Information only, not picks. locksAI numbers for games more than a day out leave out injury and goalie news, and the football model has no injury model.",
   "horizon_days": {
     "NFL": "7",
@@ -13,7 +13,7 @@
     "NCAAF": "36",
     "NFL": "1",
     "NHL": "5",
-    "UFC": "11"
+    "UFC": "9"
   },
   "games": [
     {
@@ -908,7 +908,7 @@
       "to": "Missouri Tigers 58% win chance (no-vig)",
       "change": "+63% relative toward Baylor Bears",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Moneyline: 86% of tickets and 43% of money on Missouri Tigers (tickets heavier than money: bigger bettors lean Baylor Bears)",
+      "public_vs_sharp": "Moneyline: 88% of tickets and 43% of money on Missouri Tigers (tickets heavier than money: bigger bettors lean Baylor Bears)",
       "model_view": "locksAI Missouri Tigers 56% vs market 58%; locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "19"
@@ -1013,7 +1013,7 @@
       "to": "Florida Atlantic Owls +2.5",
       "change": "-4 pts toward Florida Atlantic Owls",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 64% of tickets and 47% of money on Florida Atlantic Owls (tickets heavier than money: bigger bettors lean UConn Huskies)",
+      "public_vs_sharp": "Spread: 63% of tickets and 47% of money on Florida Atlantic Owls (tickets heavier than money: bigger bettors lean UConn Huskies)",
       "model_view": "locksAI has Florida Atlantic Owls -4.2 (market +2.5); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "6"
@@ -1073,7 +1073,7 @@
       "to": "Jacksonville Jaguars -6.5",
       "change": "-3.5 pts toward Jacksonville Jaguars",
       "why": "crossed key number 3; sharp-money signal (money % well above tickets % on that side)",
-      "public_vs_sharp": "Spread: 57% of tickets and 71% of money on Jacksonville Jaguars (money heavier than tickets: bigger bettors agree)",
+      "public_vs_sharp": "Spread: 57% of tickets and 70% of money on Jacksonville Jaguars (money heavier than tickets: bigger bettors agree)",
       "model_view": "locksAI has Jacksonville Jaguars -5.8 (market -6.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1088,7 +1088,7 @@
       "to": "Miami (OH) RedHawks 44% win chance (no-vig)",
       "change": "+26% relative toward Delaware Fightin Blue Hens",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 62% of tickets and 26% of money on Delaware Fightin Blue Hens (tickets heavier than money: bigger bettors lean Miami (OH) RedHawks)",
+      "public_vs_sharp": "Moneyline: 62% of tickets and 27% of money on Delaware Fightin Blue Hens (tickets heavier than money: bigger bettors lean Miami (OH) RedHawks)",
       "model_view": "locksAI Miami (OH) RedHawks 58% vs market 44%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "10"
@@ -1178,7 +1178,7 @@
       "to": "Jacksonville Jaguars 72% win chance (no-vig)",
       "change": "+21% relative toward Jacksonville Jaguars",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 89% of tickets and 82% of money on Jacksonville Jaguars",
+      "public_vs_sharp": "Moneyline: 89% of tickets and 83% of money on Jacksonville Jaguars",
       "model_view": "locksAI Jacksonville Jaguars 71% vs market 72%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1268,7 +1268,7 @@
       "to": "UCF Knights 60% win chance (no-vig)",
       "change": "+19% relative toward UCF Knights",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 81% of tickets and 40% of money on UCF Knights (tickets heavier than money: bigger bettors lean Minnesota Golden Gophers)",
+      "public_vs_sharp": "Moneyline: 84% of tickets and 40% of money on UCF Knights (tickets heavier than money: bigger bettors lean Minnesota Golden Gophers)",
       "model_view": "locksAI UCF Knights 57% vs market 60%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "14"
@@ -1313,7 +1313,7 @@
       "to": "Florida Atlantic Owls 43% win chance (no-vig)",
       "change": "+18% relative toward Florida Atlantic Owls",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Moneyline: 80% of tickets and 19% of money on UConn Huskies (tickets heavier than money: bigger bettors lean Florida Atlantic Owls)",
+      "public_vs_sharp": "Moneyline: 81% of tickets and 19% of money on UConn Huskies (tickets heavier than money: bigger bettors lean Florida Atlantic Owls)",
       "model_view": "locksAI Florida Atlantic Owls 62% vs market 43%; locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "6"
@@ -1358,7 +1358,7 @@
       "to": "57.5",
       "change": "+3 pts toward the over",
       "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Total: 51% of tickets and 44% of money on the over",
+      "public_vs_sharp": "Total: 50% of tickets and 44% of money on the over",
       "model_view": "No locksAI projection for this game yet",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
@@ -1636,46 +1636,6 @@
     {
       "sport": "UFC",
       "event": "UFC 335: Oliveira vs. Lopes",
-      "fight": "Malcolm Wellmaker vs John Yannis",
-      "tip_time": "2026-12-12T14:40-08:00",
-      "lookahead": "yes",
-      "days_ahead": "0",
-      "fighter_a": "Malcolm Wellmaker",
-      "fighter_b": "John Yannis",
-      "opener_a": "-175",
-      "opener_b": "+145",
-      "market_a": "-160",
-      "market_b": "+135",
-      "opener_win_prob_a": "61%",
-      "market_win_prob_a": "59%",
-      "books_quoted": "5",
-      "moved": "",
-      "model_view": "locksAI Malcolm Wellmaker 53% (model line -112) vs market 59%",
-      "note": "Moneyline only. Information, not a pick."
-    },
-    {
-      "sport": "UFC",
-      "event": "UFC 335: Oliveira vs. Lopes",
-      "fight": "Jacqueline Cavalcanti vs Michelle Montague",
-      "tip_time": "2026-12-12T15:00-08:00",
-      "lookahead": "yes",
-      "days_ahead": "0",
-      "fighter_a": "Jacqueline Cavalcanti",
-      "fighter_b": "Michelle Montague",
-      "opener_a": "+120",
-      "opener_b": "-145",
-      "market_a": "+140",
-      "market_b": "-170",
-      "opener_win_prob_a": "43%",
-      "market_win_prob_a": "40%",
-      "books_quoted": "3",
-      "moved": "",
-      "model_view": "locksAI Jacqueline Cavalcanti 58% (model line -138) vs market 40%",
-      "note": "Moneyline only. Information, not a pick."
-    },
-    {
-      "sport": "UFC",
-      "event": "UFC 335: Oliveira vs. Lopes",
       "fight": "Quentin Pasley vs Junior Tafa",
       "tip_time": "2026-12-12T16:00-08:00",
       "lookahead": "yes",
@@ -1684,13 +1644,13 @@
       "fighter_b": "Junior Tafa",
       "opener_a": "-350",
       "opener_b": "+275",
-      "market_a": "-380",
-      "market_b": "+300",
+      "market_a": "-400",
+      "market_b": "+310",
       "opener_win_prob_a": "74%",
-      "market_win_prob_a": "76%",
+      "market_win_prob_a": "77%",
       "books_quoted": "5",
       "moved": "",
-      "model_view": "locksAI Quentin Pasley 71% (model line -249) vs market 76%",
+      "model_view": "locksAI Quentin Pasley 71% (model line -249) vs market 77%",
       "note": "Moneyline only. Information, not a pick."
     },
     {
@@ -1824,13 +1784,13 @@
       "fighter_b": "Sergei Pavlovich",
       "opener_a": "+159",
       "opener_b": "-202",
-      "market_a": "+145",
-      "market_b": "-180",
+      "market_a": "+150",
+      "market_b": "-185",
       "opener_win_prob_a": "37%",
-      "market_win_prob_a": "39%",
+      "market_win_prob_a": "38%",
       "books_quoted": "5",
       "moved": "",
-      "model_view": "locksAI Alex Pereira 61% (model line -158) vs market 39%",
+      "model_view": "locksAI Alex Pereira 61% (model line -158) vs market 38%",
       "note": "Moneyline only. Information, not a pick."
     },
     {
