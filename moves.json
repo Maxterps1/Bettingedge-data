@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T01:53:38Z",
+  "updated_at": "2026-12-14T03:45:48Z",
   "moves": [
     {
       "sport": "NFL",
@@ -25,7 +25,7 @@
       "to": "Jacksonville Jaguars -6.5",
       "change": "-3.5 pts toward Jacksonville Jaguars",
       "why": "crossed key number 3; No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Spread: 56% of tickets and 62% of money on Jacksonville Jaguars",
+      "public_vs_sharp": "Spread: 56% of tickets and 61% of money on Jacksonville Jaguars",
       "model_view": "locksAI has Jacksonville Jaguars -5.8 (market -6.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     },
@@ -36,26 +36,12 @@
       "tip_time": "2026-12-14T17:15-08:00",
       "market": "moneyline",
       "from": "Jacksonville Jaguars 59% win chance (no-vig)",
-      "to": "Jacksonville Jaguars 72% win chance (no-vig)",
-      "change": "+21% relative toward Jacksonville Jaguars",
+      "to": "Jacksonville Jaguars 71% win chance (no-vig)",
+      "change": "+20% relative toward Jacksonville Jaguars",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 88% of tickets and 80% of money on Jacksonville Jaguars",
-      "model_view": "locksAI Jacksonville Jaguars 71% vs market 72%; locksAI is against the move",
+      "public_vs_sharp": "Moneyline: 88% of tickets and 82% of money on Jacksonville Jaguars",
+      "model_view": "locksAI Jacksonville Jaguars 71% vs market 71%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
-    },
-    {
-      "sport": "NBA",
-      "game": "New Orleans Pelicans at Sacramento Kings",
-      "detected_at": "Dec 13, 5:53 PM PT",
-      "tip_time": "2026-12-13T18:00-08:00",
-      "market": "spread",
-      "from": "Sacramento Kings +3.5",
-      "to": "Sacramento Kings +5.5",
-      "change": "+2 pts toward New Orleans Pelicans",
-      "why": "public side (most tickets are on the side the line moved toward); injury or goalie news: Zach LaVine (Not on report, missed last 6 games (estimate), -1.0 pts); steam (3 or more books moved together within an hour)",
-      "public_vs_sharp": "Spread: 69% of tickets and 58% of money on New Orleans Pelicans (tickets heavier than money: bigger bettors lean Sacramento Kings)",
-      "model_view": "locksAI has Sacramento Kings +1.3 (market +5.5); locksAI is against the move",
-      "play_note": "Playbook (spread move, public side): following won 52.3% and fading 47.7% (n=176); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
     {
       "sport": "NHL",
@@ -67,9 +53,23 @@
       "to": "6",
       "change": "+0.5 goals toward the over",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Total: 82% of tickets and 84% of money on the over",
+      "public_vs_sharp": "Total: 81% of tickets and 84% of money on the over",
       "model_view": "locksAI total 6.2; it agrees with the move (over side)",
       "play_note": "Playbook (total move, public side): following at the new number won 53.0% (n=247), a small historical lean to follow. Not a guarantee."
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Arizona State Sun Devils at Oregon State Beavers",
+      "detected_at": "Dec 13, 7:45 PM PT",
+      "tip_time": "2026-12-14T19:00-08:00",
+      "market": "total",
+      "from": "151.5",
+      "to": "154.5",
+      "change": "+3 pts toward the over",
+      "why": "No clear cause found (no injury or public-money explanation)",
+      "public_vs_sharp": "No public split for the total",
+      "model_view": "locksAI total 160.7; it agrees with the move (over side)",
+      "play_note": "Playbook (total move, all): following won 49.0% and fading 51.0% (n=2353); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     }
   ],
   "opening_value": [
@@ -82,7 +82,7 @@
       "current_line": "Philadelphia Flyers 45%",
       "locksai_line": "Philadelphia Flyers 54%",
       "gap": "11.9 pct pts",
-      "price": "+114",
+      "price": "+112",
       "still_available": "yes",
       "note": "NHL opening-value signal is untested in the backtest. Estimate only."
     },
@@ -113,6 +113,19 @@
       "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
     {
+      "sport": "NBA",
+      "game": "Atlanta Hawks at Phoenix Suns",
+      "tip_time": "Mon Dec 14, 6:00 PM PT",
+      "side": "Atlanta Hawks +2.5",
+      "open_line": "Phoenix Suns -3.5",
+      "current_line": "Phoenix Suns -2.5",
+      "locksai_line": "Phoenix Suns +2.8",
+      "gap": "6.3 pts at the open",
+      "price": "-108",
+      "still_available": "yes",
+      "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
+    },
+    {
       "sport": "NHL",
       "game": "Edmonton Oilers at Montreal Canadiens",
       "tip_time": "Mon Dec 14, 4:30 PM PT",
@@ -121,7 +134,7 @@
       "current_line": "Montreal Canadiens 52%",
       "locksai_line": "Montreal Canadiens 53%",
       "gap": "6.2 pct pts",
-      "price": "-121",
+      "price": "-120",
       "still_available": "no, the market has moved toward locksAI",
       "note": "NHL opening-value signal is untested in the backtest. Estimate only."
     },
@@ -134,9 +147,22 @@
       "current_line": "Oregon State Beavers -1.5",
       "locksai_line": "Oregon State Beavers -3.1",
       "gap": "4.6 pts at the open",
-      "price": "-107",
+      "price": "-112",
       "still_available": "no, the line has moved toward locksAI",
       "note": "Backtest at openers with a 4+ pt gap: 56.5% ATS (n=170, 95% CI 49-64%) in NCAAB; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
+    },
+    {
+      "sport": "NBA",
+      "game": "Washington Wizards at Boston Celtics",
+      "tip_time": "Mon Dec 14, 4:30 PM PT",
+      "side": "Boston Celtics -11.5",
+      "open_line": "Boston Celtics -10.5",
+      "current_line": "Boston Celtics -11.5",
+      "locksai_line": "Boston Celtics -14.8",
+      "gap": "4.3 pts at the open",
+      "price": "-107",
+      "still_available": "yes",
+      "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
     {
       "sport": "NCAAB",
@@ -147,7 +173,7 @@
       "current_line": "Stanford Cardinal -22.5",
       "locksai_line": "Stanford Cardinal -18.6",
       "gap": "3.9 pts at the open",
-      "price": "-113",
+      "price": "-112",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 56.5% ATS (n=170, 95% CI 49-64%) in NCAAB; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
@@ -160,9 +186,22 @@
       "current_line": "Jacksonville Jaguars -6.5",
       "locksai_line": "Jacksonville Jaguars -5.8",
       "gap": "2.8 pts at the open",
-      "price": "-110",
+      "price": "-108",
       "still_available": "no, the line has moved toward locksAI",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
+    },
+    {
+      "sport": "NBA",
+      "game": "Milwaukee Bucks at Dallas Mavericks",
+      "tip_time": "Mon Dec 14, 5:00 PM PT",
+      "side": "Dallas Mavericks -7.5",
+      "open_line": "Dallas Mavericks -7.5",
+      "current_line": "Dallas Mavericks -7.5",
+      "locksai_line": "Dallas Mavericks -10.7",
+      "gap": "3.2 pts at the open",
+      "price": "-109",
+      "still_available": "yes",
+      "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     }
   ]
 }
