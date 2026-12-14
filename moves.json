@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T03:45:48Z",
+  "updated_at": "2026-12-14T06:09:46Z",
   "moves": [
     {
       "sport": "NFL",
@@ -11,8 +11,8 @@
       "to": "37.5",
       "change": "-7 pts toward the under",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 76% of tickets and 69% of money on the over",
-      "model_view": "locksAI total 38.8; it is against the move (over side)",
+      "public_vs_sharp": "Total: 77% of tickets and 72% of money on the over",
+      "model_view": "locksAI total 39.0; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     },
     {
@@ -25,8 +25,8 @@
       "to": "Jacksonville Jaguars -6.5",
       "change": "-3.5 pts toward Jacksonville Jaguars",
       "why": "crossed key number 3; No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Spread: 56% of tickets and 61% of money on Jacksonville Jaguars",
-      "model_view": "locksAI has Jacksonville Jaguars -5.8 (market -6.5); locksAI is against the move",
+      "public_vs_sharp": "Spread: 56% of tickets and 63% of money on Jacksonville Jaguars",
+      "model_view": "locksAI has Jacksonville Jaguars -5.9 (market -6.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     },
     {
@@ -36,12 +36,26 @@
       "tip_time": "2026-12-14T17:15-08:00",
       "market": "moneyline",
       "from": "Jacksonville Jaguars 59% win chance (no-vig)",
-      "to": "Jacksonville Jaguars 71% win chance (no-vig)",
-      "change": "+20% relative toward Jacksonville Jaguars",
+      "to": "Jacksonville Jaguars 70% win chance (no-vig)",
+      "change": "+19% relative toward Jacksonville Jaguars",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 88% of tickets and 82% of money on Jacksonville Jaguars",
-      "model_view": "locksAI Jacksonville Jaguars 71% vs market 71%; locksAI is against the move",
+      "public_vs_sharp": "Moneyline: 87% of tickets and 79% of money on Jacksonville Jaguars",
+      "model_view": "locksAI Jacksonville Jaguars 71% vs market 70%; locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
+    },
+    {
+      "sport": "NBA",
+      "game": "Minnesota Timberwolves at Utah Jazz",
+      "detected_at": "Dec 13, 10:09 PM PT",
+      "tip_time": "2026-12-14T18:00-08:00",
+      "market": "spread",
+      "from": "Utah Jazz +6.5",
+      "to": "Utah Jazz +4.5",
+      "change": "-2 pts toward Utah Jazz",
+      "why": "No clear cause found (no injury or public-money explanation)",
+      "public_vs_sharp": "No public split for the spread",
+      "model_view": "locksAI has Utah Jazz +7.2 (market +4.5); locksAI is against the move",
+      "play_note": "Playbook (spread move, all): following at the new number won 52.6% (n=647), a small historical lean to follow. Not a guarantee."
     },
     {
       "sport": "NHL",
@@ -53,7 +67,7 @@
       "to": "6",
       "change": "+0.5 goals toward the over",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Total: 81% of tickets and 84% of money on the over",
+      "public_vs_sharp": "Total: 79% of tickets and 81% of money on the over",
       "model_view": "locksAI total 6.2; it agrees with the move (over side)",
       "play_note": "Playbook (total move, public side): following at the new number won 53.0% (n=247), a small historical lean to follow. Not a guarantee."
     },
@@ -66,10 +80,10 @@
       "from": "151.5",
       "to": "154.5",
       "change": "+3 pts toward the over",
-      "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "No public split for the total",
-      "model_view": "locksAI total 160.7; it agrees with the move (over side)",
-      "play_note": "Playbook (total move, all): following won 49.0% and fading 51.0% (n=2353); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
+      "why": "sharp-money signal (money % well above tickets % on that side)",
+      "public_vs_sharp": "Total: 54% of tickets and 85% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "model_view": "locksAI total 160.9; it agrees with the move (over side)",
+      "play_note": "Playbook (total move, sharp money): following won 50.4% and fading 49.6% (n=365); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     }
   ],
   "opening_value": [
@@ -80,8 +94,8 @@
       "side": "Philadelphia Flyers moneyline",
       "open_line": "Philadelphia Flyers 42% (no-vig)",
       "current_line": "Philadelphia Flyers 45%",
-      "locksai_line": "Philadelphia Flyers 54%",
-      "gap": "11.9 pct pts",
+      "locksai_line": "Philadelphia Flyers 55%",
+      "gap": "12.5 pct pts",
       "price": "+112",
       "still_available": "yes",
       "note": "NHL opening-value signal is untested in the backtest. Estimate only."
@@ -93,8 +107,8 @@
       "side": "Memphis Grizzlies +1.5",
       "open_line": "Memphis Grizzlies +1.5",
       "current_line": "Memphis Grizzlies +1.5",
-      "locksai_line": "Memphis Grizzlies -5.8",
-      "gap": "7.3 pts at the open",
+      "locksai_line": "Memphis Grizzlies -5.9",
+      "gap": "7.4 pts at the open",
       "price": "-110",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
@@ -108,7 +122,7 @@
       "current_line": "Orlando Magic +2.5",
       "locksai_line": "Orlando Magic -3.2",
       "gap": "6.7 pts at the open",
-      "price": "-110",
+      "price": "-114",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
@@ -119,24 +133,24 @@
       "side": "Atlanta Hawks +2.5",
       "open_line": "Phoenix Suns -3.5",
       "current_line": "Phoenix Suns -2.5",
-      "locksai_line": "Phoenix Suns +2.8",
-      "gap": "6.3 pts at the open",
-      "price": "-108",
+      "locksai_line": "Phoenix Suns +3.0",
+      "gap": "6.5 pts at the open",
+      "price": "-110",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
     {
-      "sport": "NHL",
-      "game": "Edmonton Oilers at Montreal Canadiens",
-      "tip_time": "Mon Dec 14, 4:30 PM PT",
-      "side": "Montreal Canadiens moneyline",
-      "open_line": "Montreal Canadiens 47% (no-vig)",
-      "current_line": "Montreal Canadiens 52%",
-      "locksai_line": "Montreal Canadiens 53%",
-      "gap": "6.2 pct pts",
-      "price": "-120",
-      "still_available": "no, the market has moved toward locksAI",
-      "note": "NHL opening-value signal is untested in the backtest. Estimate only."
+      "sport": "NBA",
+      "game": "New Orleans Pelicans at Los Angeles Lakers",
+      "tip_time": "Mon Dec 14, 7:00 PM PT",
+      "side": "Los Angeles Lakers -6.5",
+      "open_line": "Los Angeles Lakers -6.5",
+      "current_line": "Los Angeles Lakers -6.5",
+      "locksai_line": "Los Angeles Lakers -11.5",
+      "gap": "5.0 pts at the open",
+      "price": "-113",
+      "still_available": "yes",
+      "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
     {
       "sport": "NCAAB",
@@ -147,22 +161,22 @@
       "current_line": "Oregon State Beavers -1.5",
       "locksai_line": "Oregon State Beavers -3.1",
       "gap": "4.6 pts at the open",
-      "price": "-112",
+      "price": "-101",
       "still_available": "no, the line has moved toward locksAI",
       "note": "Backtest at openers with a 4+ pt gap: 56.5% ATS (n=170, 95% CI 49-64%) in NCAAB; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
     {
-      "sport": "NBA",
-      "game": "Washington Wizards at Boston Celtics",
+      "sport": "NHL",
+      "game": "Edmonton Oilers at Montreal Canadiens",
       "tip_time": "Mon Dec 14, 4:30 PM PT",
-      "side": "Boston Celtics -11.5",
-      "open_line": "Boston Celtics -10.5",
-      "current_line": "Boston Celtics -11.5",
-      "locksai_line": "Boston Celtics -14.8",
-      "gap": "4.3 pts at the open",
-      "price": "-107",
-      "still_available": "yes",
-      "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
+      "side": "Montreal Canadiens moneyline",
+      "open_line": "Montreal Canadiens 47% (no-vig)",
+      "current_line": "Montreal Canadiens 51%",
+      "locksai_line": "Montreal Canadiens 53%",
+      "gap": "5.8 pct pts",
+      "price": "-114",
+      "still_available": "no, the market has moved toward locksAI",
+      "note": "NHL opening-value signal is untested in the backtest. Estimate only."
     },
     {
       "sport": "NCAAB",
@@ -171,9 +185,9 @@
       "side": "Northern Colorado Bears +22.5",
       "open_line": "Stanford Cardinal -22.5",
       "current_line": "Stanford Cardinal -22.5",
-      "locksai_line": "Stanford Cardinal -18.6",
-      "gap": "3.9 pts at the open",
-      "price": "-112",
+      "locksai_line": "Stanford Cardinal -18.2",
+      "gap": "4.3 pts at the open",
+      "price": "-114",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 56.5% ATS (n=170, 95% CI 49-64%) in NCAAB; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
@@ -184,9 +198,9 @@
       "side": "Jacksonville Jaguars -6.5",
       "open_line": "Jacksonville Jaguars -3",
       "current_line": "Jacksonville Jaguars -6.5",
-      "locksai_line": "Jacksonville Jaguars -5.8",
-      "gap": "2.8 pts at the open",
-      "price": "-108",
+      "locksai_line": "Jacksonville Jaguars -5.9",
+      "gap": "2.9 pts at the open",
+      "price": "-106",
       "still_available": "no, the line has moved toward locksAI",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
