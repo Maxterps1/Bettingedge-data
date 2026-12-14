@@ -13,30 +13,6 @@
   },
   "flags": [
     {
-      "sport": "NCAAB",
-      "game": "North Carolina Central Eagles @ Iowa State Cyclones",
-      "model_line": 127.7,
-      "market_line": 136.5,
-      "gap": 8.8,
-      "note": "total: model likes the under; informational only, not a flagged play"
-    },
-    {
-      "sport": "NBA",
-      "game": "LA Clippers @ San Antonio Spurs",
-      "model_line": "-13.7",
-      "market_line": "-7.5",
-      "gap": 6.2,
-      "note": "spread (home view): model likes San Antonio Spurs; informational only, not a flagged play"
-    },
-    {
-      "sport": "NBA",
-      "game": "Houston Rockets @ Chicago Bulls",
-      "model_line": 232.2,
-      "market_line": 226.5,
-      "gap": 5.7,
-      "note": "total: model likes the over; informational only, not a flagged play"
-    },
-    {
       "sport": "NFL",
       "game": "Buffalo Bills @ Green Bay Packers",
       "model_line": 42.7,
@@ -101,6 +77,30 @@
       "note": "total: model likes the over; informational only, not a flagged play"
     },
     {
+      "sport": "NCAAB",
+      "game": "North Carolina Central Eagles @ Iowa State Cyclones",
+      "model_line": 127.7,
+      "market_line": 136.5,
+      "gap": 8.8,
+      "note": "total: model likes the under; informational only, not a flagged play"
+    },
+    {
+      "sport": "NBA",
+      "game": "LA Clippers @ San Antonio Spurs",
+      "model_line": "-13.7",
+      "market_line": "-7.5",
+      "gap": 6.2,
+      "note": "spread (home view): model likes San Antonio Spurs; informational only, not a flagged play"
+    },
+    {
+      "sport": "NBA",
+      "game": "Houston Rockets @ Chicago Bulls",
+      "model_line": 232.2,
+      "market_line": 226.5,
+      "gap": 5.7,
+      "note": "total: model likes the over; informational only, not a flagged play"
+    },
+    {
       "sport": "UFC",
       "game": "Alex Pereira vs Sergei Pavlovich",
       "model_line": 61.0,
@@ -109,21 +109,6 @@
       "note": "moneyline win chance in percent: model likes Alex Pereira; informational only, not a flagged play; a gap this large usually means missing information"
     }
   ],
-  "totals_leans": [
-    {
-      "sport": "NCAAB",
-      "game": "North Carolina Central Eagles at Iowa State Cyclones",
-      "tip_time": "2026-12-13T15:00-08:00",
-      "side": "Under",
-      "line": "136.5",
-      "price": "-110",
-      "book": "assumed -110 (under price not in feed)",
-      "model_total": "127.7",
-      "market_total": "136.5",
-      "gap": "8.8",
-      "confidence": "low",
-      "status": "unproven, tracking only"
-    }
-  ],
+  "totals_leans": [],
   "totals_leans_note": "Totals leans are unproven, tracking only. Rule: NCAAB, Under, locksAI total 4 to 10 points below the market total. Backtest 2025-26 and 2026-27, closing totals, -110: NCAAB Unders with a model gap of 4+ points won 51.9% (635-588, n=1223); out of sample in 2026-27 they won 51.4% (197-186, n=383). Break-even is 52.4%, so no proven edge. NBA showed no usable pattern and NCAAB model Overs lost. Not a bet recommendation; results are tracked as their own category."
 }
