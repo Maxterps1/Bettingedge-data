@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T06:09:46Z",
+  "updated_at": "2026-12-14T08:38:42Z",
   "note": "Week-ahead tracking, separate from games.json: games after tomorrow (UFC cards up to four weeks out) with the line when first seen, the opener where Action Network has one, the current line and locksAI's number where the model can make one. Books post NBA, NHL and NCAAB lines only a day or so ahead, so those sports mostly appear only once their lines are up. Information only, not picks. locksAI numbers for games more than a day out leave out injury and goalie news, and the football model has no injury model.",
   "horizon_days": {
     "NFL": "7",
@@ -10,55 +10,15 @@
     "UFC": "28"
   },
   "games_by_sport": {
-    "NCAAF": "40"
+    "NCAAF": "38"
   },
   "games": [
-    {
-      "sport": "NCAAF",
-      "game": "Kennesaw State Owls at Tulsa Golden Hurricane",
-      "tip_time": "2026-12-15T14:30-08:00",
-      "lookahead": "yes",
-      "days_ahead": "2",
-      "market_spread": "-6",
-      "open_spread": "-7.5",
-      "market_total": "53.5",
-      "open_total": "54.5",
-      "market_win_prob_home": "67%",
-      "open_win_prob_home": "71%",
-      "books_quoted": "6",
-      "opener_source": "Action Network opener",
-      "first_seen": "Dec 9, 5:46 AM PT",
-      "moved": "",
-      "locksai_margin": "Tulsa Golden Hurricane -13.7",
-      "locksai_total": "56.6",
-      "locksai_win_prob_home": "85%"
-    },
-    {
-      "sport": "NCAAF",
-      "game": "North Texas Mean Green at Buffalo Bulls",
-      "tip_time": "2026-12-15T18:00-08:00",
-      "lookahead": "yes",
-      "days_ahead": "2",
-      "market_spread": "+11.5",
-      "open_spread": "+8.5",
-      "market_total": "57.5",
-      "open_total": "54.5",
-      "market_win_prob_home": "21%",
-      "open_win_prob_home": "28%",
-      "books_quoted": "6",
-      "opener_source": "Action Network opener",
-      "first_seen": "Dec 9, 5:46 AM PT",
-      "moved": "spread Buffalo Bulls +8.5 to Buffalo Bulls +11.5; total 54.5 to 57.5",
-      "locksai_margin": "not available",
-      "locksai_total": "not available",
-      "locksai_win_prob_home": "not available"
-    },
     {
       "sport": "NCAAF",
       "game": "Fresno State Bulldogs at South Alabama Jaguars",
       "tip_time": "2026-12-16T16:30-08:00",
       "lookahead": "yes",
-      "days_ahead": "3",
+      "days_ahead": "2",
       "market_spread": "+4",
       "open_spread": "+6.5",
       "market_total": "55.5",
@@ -78,7 +38,7 @@
       "game": "UConn Huskies at Florida Atlantic Owls",
       "tip_time": "2026-12-18T08:00-08:00",
       "lookahead": "yes",
-      "days_ahead": "5",
+      "days_ahead": "4",
       "market_spread": "+2.5",
       "open_spread": "+6.5",
       "market_total": "65.5",
@@ -98,7 +58,7 @@
       "game": "Cincinnati Bearcats at Alabama Crimson Tide",
       "tip_time": "2026-12-18T11:30-08:00",
       "lookahead": "yes",
-      "days_ahead": "5",
+      "days_ahead": "4",
       "market_spread": "-14",
       "open_spread": "-16.5",
       "market_total": "54.5",
@@ -118,7 +78,7 @@
       "game": "Indiana Hoosiers at BYU Cougars",
       "tip_time": "2026-12-18T17:00-08:00",
       "lookahead": "yes",
-      "days_ahead": "5",
+      "days_ahead": "4",
       "market_spread": "-1.5",
       "open_spread": "+2.5",
       "market_total": "43.5",
@@ -138,7 +98,7 @@
       "game": "Iowa Hawkeyes at Tennessee Volunteers",
       "tip_time": "2026-12-19T09:00-08:00",
       "lookahead": "yes",
-      "days_ahead": "6",
+      "days_ahead": "5",
       "market_spread": "-4",
       "open_spread": "-6.5",
       "market_total": "36.5",
@@ -158,7 +118,7 @@
       "game": "Boise State Broncos at Texas Longhorns",
       "tip_time": "2026-12-19T12:30-08:00",
       "lookahead": "yes",
-      "days_ahead": "6",
+      "days_ahead": "5",
       "market_spread": "-18.5",
       "open_spread": "-21.5",
       "market_total": "51.5",
@@ -178,7 +138,7 @@
       "game": "Texas Tech Red Raiders at Miami (FL) Hurricanes",
       "tip_time": "2026-12-19T16:30-08:00",
       "lookahead": "yes",
-      "days_ahead": "6",
+      "days_ahead": "5",
       "market_spread": "-7",
       "open_spread": "-6.5",
       "market_total": "64.5",
@@ -198,7 +158,7 @@
       "game": "Appalachian State Mountaineers at Middle Tennessee Blue Raiders",
       "tip_time": "2026-12-21T08:00-08:00",
       "lookahead": "yes",
-      "days_ahead": "8",
+      "days_ahead": "7",
       "market_spread": "+4.5",
       "open_spread": "+3.5",
       "market_total": "52.5",
@@ -218,7 +178,7 @@
       "game": "Western Michigan Broncos at Texas State Bobcats",
       "tip_time": "2026-12-21T11:30-08:00",
       "lookahead": "yes",
-      "days_ahead": "8",
+      "days_ahead": "7",
       "market_spread": "-12.5",
       "open_spread": "-6.5",
       "market_total": "55.5",
@@ -238,7 +198,7 @@
       "game": "Delaware Fightin Blue Hens at Miami (OH) RedHawks",
       "tip_time": "2026-12-22T10:30-08:00",
       "lookahead": "yes",
-      "days_ahead": "9",
+      "days_ahead": "8",
       "market_spread": "+3",
       "open_spread": "-2.5",
       "market_total": "55.5",
@@ -258,7 +218,7 @@
       "game": "Toledo Rockets at Georgia Southern Eagles",
       "tip_time": "2026-12-22T14:00-08:00",
       "lookahead": "yes",
-      "days_ahead": "9",
+      "days_ahead": "8",
       "market_spread": "-7.5",
       "open_spread": "-7.5",
       "market_total": "51.5",
@@ -278,7 +238,7 @@
       "game": "Arizona State Sun Devils at Washington Huskies",
       "tip_time": "2026-12-22T17:30-08:00",
       "lookahead": "yes",
-      "days_ahead": "9",
+      "days_ahead": "8",
       "market_spread": "-6",
       "open_spread": "-3.5",
       "market_total": "50.5",
@@ -298,7 +258,7 @@
       "game": "Louisiana Ragin' Cajuns at Jacksonville State Gamecocks",
       "tip_time": "2026-12-23T11:00-08:00",
       "lookahead": "yes",
-      "days_ahead": "10",
+      "days_ahead": "9",
       "market_spread": "+2.5",
       "open_spread": "+1.5",
       "market_total": "50.5",
@@ -318,7 +278,7 @@
       "game": "UTSA Roadrunners at Air Force Falcons",
       "tip_time": "2026-12-23T14:30-08:00",
       "lookahead": "yes",
-      "days_ahead": "10",
+      "days_ahead": "9",
       "market_spread": "-7.5",
       "open_spread": "-7.5",
       "market_total": "53.5",
@@ -338,7 +298,7 @@
       "game": "Stanford Cardinal at Oregon State Beavers",
       "tip_time": "2026-12-23T16:30-08:00",
       "lookahead": "yes",
-      "days_ahead": "10",
+      "days_ahead": "9",
       "market_spread": "-2.5",
       "open_spread": "-1.5",
       "market_total": "65.5",
@@ -358,7 +318,7 @@
       "game": "Liberty Flames at New Mexico Lobos",
       "tip_time": "2026-12-23T18:00-08:00",
       "lookahead": "yes",
-      "days_ahead": "10",
+      "days_ahead": "9",
       "market_spread": "+3",
       "open_spread": "+3.5",
       "market_total": "41.5",
@@ -378,7 +338,7 @@
       "game": "Wyoming Cowboys at Tulane Green Wave",
       "tip_time": "2026-12-24T11:30-08:00",
       "lookahead": "yes",
-      "days_ahead": "11",
+      "days_ahead": "10",
       "market_spread": "+2.5",
       "open_spread": "+3.5",
       "market_total": "45.5",
@@ -398,7 +358,7 @@
       "game": "San Diego State Aztecs at UNLV Rebels",
       "tip_time": "2026-12-24T16:00-08:00",
       "lookahead": "yes",
-      "days_ahead": "11",
+      "days_ahead": "10",
       "market_spread": "-2.5",
       "open_spread": "-2.5",
       "market_total": "51.5",
@@ -418,7 +378,7 @@
       "game": "Virginia Cavaliers at Northwestern Wildcats",
       "tip_time": "2026-12-26T09:00-08:00",
       "lookahead": "yes",
-      "days_ahead": "13",
+      "days_ahead": "12",
       "market_spread": "-1.5",
       "open_spread": "+1.5",
       "market_total": "42.5",
@@ -438,7 +398,7 @@
       "game": "James Madison Dukes at Pittsburgh Panthers",
       "tip_time": "2026-12-26T11:00-08:00",
       "lookahead": "yes",
-      "days_ahead": "13",
+      "days_ahead": "12",
       "market_spread": "+3.5",
       "open_spread": "+3.5",
       "market_total": "51.5",
@@ -458,7 +418,7 @@
       "game": "Illinois Fighting Illini at North Carolina Tar Heels",
       "tip_time": "2026-12-26T12:30-08:00",
       "lookahead": "yes",
-      "days_ahead": "13",
+      "days_ahead": "12",
       "market_spread": "-6.5",
       "open_spread": "-2.5",
       "market_total": "47.5",
@@ -478,7 +438,7 @@
       "game": "Marshall Thundering Herd at Central Michigan Chippewas",
       "tip_time": "2026-12-26T14:30-08:00",
       "lookahead": "yes",
-      "days_ahead": "13",
+      "days_ahead": "12",
       "market_spread": "+3",
       "open_spread": "+2.5",
       "market_total": "48.5",
@@ -498,7 +458,7 @@
       "game": "Minnesota Golden Gophers at UCF Knights",
       "tip_time": "2026-12-26T16:30-08:00",
       "lookahead": "yes",
-      "days_ahead": "13",
+      "days_ahead": "12",
       "market_spread": "-3.5",
       "open_spread": "-1.5",
       "market_total": "41.5",
@@ -518,7 +478,7 @@
       "game": "Army Black Knights at Virginia Tech Hokies",
       "tip_time": "2026-12-28T11:00-08:00",
       "lookahead": "yes",
-      "days_ahead": "15",
+      "days_ahead": "14",
       "market_spread": "-3.5",
       "open_spread": "-2.5",
       "market_total": "49.5",
@@ -538,7 +498,7 @@
       "game": "Duke Blue Devils at Arizona Wildcats",
       "tip_time": "2026-12-28T14:00-08:00",
       "lookahead": "yes",
-      "days_ahead": "15",
+      "days_ahead": "14",
       "market_spread": "-4.5",
       "open_spread": "-6.5",
       "market_total": "51.5",
@@ -558,7 +518,7 @@
       "game": "East Carolina Pirates at South Carolina Gamecocks",
       "tip_time": "2026-12-29T11:00-08:00",
       "lookahead": "yes",
-      "days_ahead": "16",
+      "days_ahead": "15",
       "market_spread": "-12.5",
       "open_spread": "-12.5",
       "market_total": "45.5",
@@ -578,7 +538,7 @@
       "game": "Oklahoma State Cowboys at Clemson Tigers",
       "tip_time": "2026-12-29T14:30-08:00",
       "lookahead": "yes",
-      "days_ahead": "16",
+      "days_ahead": "15",
       "market_spread": "-2.5",
       "open_spread": "+1.5",
       "market_total": "51.5",
@@ -598,7 +558,7 @@
       "game": "Houston Cougars at Oregon Ducks",
       "tip_time": "2026-12-29T18:00-08:00",
       "lookahead": "yes",
-      "days_ahead": "16",
+      "days_ahead": "15",
       "market_spread": "-4",
       "open_spread": "-4.5",
       "market_total": "55.5",
@@ -618,7 +578,7 @@
       "game": "Louisville Cardinals at Auburn Tigers",
       "tip_time": "2026-12-30T08:30-08:00",
       "lookahead": "yes",
-      "days_ahead": "17",
+      "days_ahead": "16",
       "market_spread": "-7.5",
       "open_spread": "-1.5",
       "market_total": "49.5",
@@ -638,7 +598,7 @@
       "game": "Penn State Nittany Lions at Kentucky Wildcats",
       "tip_time": "2026-12-30T12:00-08:00",
       "lookahead": "yes",
-      "days_ahead": "17",
+      "days_ahead": "16",
       "market_spread": "-3",
       "open_spread": "-2.5",
       "market_total": "46.5",
@@ -658,7 +618,7 @@
       "game": "Florida Gators at Nebraska Cornhuskers",
       "tip_time": "2026-12-31T09:00-08:00",
       "lookahead": "yes",
-      "days_ahead": "18",
+      "days_ahead": "17",
       "market_spread": "+2.5",
       "open_spread": "+2.5",
       "market_total": "47.5",
@@ -678,7 +638,7 @@
       "game": "SMU Mustangs at UCLA Bruins",
       "tip_time": "2026-12-31T11:00-08:00",
       "lookahead": "yes",
-      "days_ahead": "18",
+      "days_ahead": "17",
       "market_spread": "-4.5",
       "open_spread": "-4.5",
       "market_total": "49.5",
@@ -698,7 +658,7 @@
       "game": "USC Trojans at Ole Miss Rebels",
       "tip_time": "2026-12-31T12:45-08:00",
       "lookahead": "yes",
-      "days_ahead": "18",
+      "days_ahead": "17",
       "market_spread": "+1.5",
       "open_spread": "+2.5",
       "market_total": "60.5",
@@ -718,7 +678,7 @@
       "game": "Baylor Bears at Missouri Tigers",
       "tip_time": "2026-12-31T16:30-08:00",
       "lookahead": "yes",
-      "days_ahead": "18",
+      "days_ahead": "17",
       "market_spread": "-3",
       "open_spread": "-7.5",
       "market_total": "41.5",
@@ -738,7 +698,7 @@
       "game": "Oklahoma Sooners at Wisconsin Badgers",
       "tip_time": "2027-01-02T09:00-08:00",
       "lookahead": "yes",
-      "days_ahead": "20",
+      "days_ahead": "19",
       "market_spread": "+4",
       "open_spread": "+5.5",
       "market_total": "37.5",
@@ -758,7 +718,7 @@
       "game": "Memphis Tigers at Louisiana Tech Bulldogs",
       "tip_time": "2027-01-02T12:30-08:00",
       "lookahead": "yes",
-      "days_ahead": "20",
+      "days_ahead": "19",
       "market_spread": "+3.5",
       "open_spread": "-3.5",
       "market_total": "56.5",
@@ -778,7 +738,7 @@
       "game": "Ohio Bobcats at North Dakota State Bison",
       "tip_time": "2027-01-02T13:30-08:00",
       "lookahead": "yes",
-      "days_ahead": "20",
+      "days_ahead": "19",
       "market_spread": "-10",
       "open_spread": "-10.5",
       "market_total": "44.5",
@@ -798,7 +758,7 @@
       "game": "Iowa State Cyclones at LSU Tigers",
       "tip_time": "2027-01-02T16:30-08:00",
       "lookahead": "yes",
-      "days_ahead": "20",
+      "days_ahead": "19",
       "market_spread": "-6.5",
       "open_spread": "-7.5",
       "market_total": "52.5",
@@ -948,7 +908,7 @@
       "public_vs_sharp": "Moneyline: 95% of tickets and 49% of money on Missouri Tigers (tickets heavier than money: bigger bettors lean Baylor Bears)",
       "model_view": "locksAI Missouri Tigers 56% vs market 58%; locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
-      "days_ahead": "18"
+      "days_ahead": "17"
     },
     {
       "sport": "NCAAF",
@@ -960,10 +920,10 @@
       "to": "Louisiana Tech Bulldogs 39% win chance (no-vig)",
       "change": "+47% relative toward Memphis Tigers",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 97% of tickets and 96% of money on Memphis Tigers",
+      "public_vs_sharp": "Moneyline: 96% of tickets and 96% of money on Memphis Tigers",
       "model_view": "locksAI Louisiana Tech Bulldogs 53% vs market 39%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
-      "days_ahead": "20"
+      "days_ahead": "19"
     },
     {
       "sport": "NCAAF",
@@ -978,7 +938,7 @@
       "public_vs_sharp": "Public split not available",
       "model_view": "locksAI has Texas State Bobcats -12.1 (market -12.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
-      "days_ahead": "8"
+      "days_ahead": "7"
     },
     {
       "sport": "NCAAF",
@@ -993,7 +953,7 @@
       "public_vs_sharp": "Public split not available",
       "model_view": "locksAI has Auburn Tigers +1.2 (market -7.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
-      "days_ahead": "17"
+      "days_ahead": "16"
     },
     {
       "sport": "NCAAF",
@@ -1008,7 +968,7 @@
       "public_vs_sharp": "Spread: 81% of tickets and 71% of money on Miami (OH) RedHawks (tickets heavier than money: bigger bettors lean Delaware Fightin Blue Hens)",
       "model_view": "locksAI has Miami (OH) RedHawks -2.6 (market +3); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
-      "days_ahead": "9"
+      "days_ahead": "8"
     },
     {
       "sport": "NCAAF",
@@ -1023,7 +983,7 @@
       "public_vs_sharp": "Public split not available",
       "model_view": "locksAI has Missouri Tigers -2.0 (market -3); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
-      "days_ahead": "18"
+      "days_ahead": "17"
     },
     {
       "sport": "NCAAF",
@@ -1038,7 +998,7 @@
       "public_vs_sharp": "Moneyline: 99% of tickets and 99% of money on Auburn Tigers",
       "model_view": "locksAI Auburn Tigers 46% vs market 70%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
-      "days_ahead": "17"
+      "days_ahead": "16"
     },
     {
       "sport": "NCAAF",
@@ -1053,7 +1013,7 @@
       "public_vs_sharp": "Spread: 57% of tickets and 40% of money on Florida Atlantic Owls (tickets heavier than money: bigger bettors lean UConn Huskies)",
       "model_view": "locksAI has Florida Atlantic Owls -4.2 (market +2.5); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
-      "days_ahead": "5"
+      "days_ahead": "4"
     },
     {
       "sport": "NCAAF",
@@ -1065,10 +1025,10 @@
       "to": "BYU Cougars -1.5",
       "change": "-4 pts toward BYU Cougars",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Spread: 69% of tickets and 77% of money on Indiana Hoosiers",
+      "public_vs_sharp": "Spread: 70% of tickets and 77% of money on Indiana Hoosiers",
       "model_view": "locksAI has BYU Cougars -2.6 (market -1.5); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
-      "days_ahead": "5"
+      "days_ahead": "4"
     },
     {
       "sport": "NCAAF",
@@ -1083,7 +1043,7 @@
       "public_vs_sharp": "Public split not available",
       "model_view": "locksAI has North Carolina Tar Heels -1.8 (market -6.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
-      "days_ahead": "13"
+      "days_ahead": "12"
     },
     {
       "sport": "NCAAF",
@@ -1095,10 +1055,10 @@
       "to": "Clemson Tigers -2.5",
       "change": "-4 pts toward Clemson Tigers",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Spread: 79% of tickets and 65% of money on Oklahoma State Cowboys (tickets heavier than money: bigger bettors lean Clemson Tigers)",
+      "public_vs_sharp": "Spread: 79% of tickets and 64% of money on Oklahoma State Cowboys (tickets heavier than money: bigger bettors lean Clemson Tigers)",
       "model_view": "locksAI has Clemson Tigers +7.0 (market -2.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
-      "days_ahead": "16"
+      "days_ahead": "15"
     },
     {
       "sport": "NCAAF",
@@ -1110,10 +1070,10 @@
       "to": "Miami (OH) RedHawks 44% win chance (no-vig)",
       "change": "+26% relative toward Delaware Fightin Blue Hens",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 65% of tickets and 27% of money on Delaware Fightin Blue Hens (tickets heavier than money: bigger bettors lean Miami (OH) RedHawks)",
+      "public_vs_sharp": "Moneyline: 66% of tickets and 27% of money on Delaware Fightin Blue Hens (tickets heavier than money: bigger bettors lean Miami (OH) RedHawks)",
       "model_view": "locksAI Miami (OH) RedHawks 58% vs market 44%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
-      "days_ahead": "9"
+      "days_ahead": "8"
     },
     {
       "sport": "NCAAF",
@@ -1125,10 +1085,10 @@
       "to": "65.5",
       "change": "+5 pts toward the over",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 32% of tickets and 26% of money on the over",
+      "public_vs_sharp": "Total: 33% of tickets and 27% of money on the over",
       "model_view": "locksAI total 71.0; it agrees with the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
-      "days_ahead": "10"
+      "days_ahead": "9"
     },
     {
       "sport": "NCAAF",
@@ -1143,22 +1103,7 @@
       "public_vs_sharp": "Moneyline: 86% of tickets and 18% of money on Wyoming Cowboys (tickets heavier than money: bigger bettors lean Tulane Green Wave)",
       "model_view": "locksAI Tulane Green Wave 43% vs market 45%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
-      "days_ahead": "11"
-    },
-    {
-      "sport": "NCAAF",
-      "game": "North Texas Mean Green at Buffalo Bulls",
-      "detected_at": "Dec 9, 1:40 AM PT",
-      "tip_time": "2026-12-15T18:00-08:00",
-      "market": "spread",
-      "from": "Buffalo Bulls +8.5",
-      "to": "Buffalo Bulls +11.5",
-      "change": "+3 pts toward North Texas Mean Green",
-      "why": "sharp-money signal (money % well above tickets % on that side)",
-      "public_vs_sharp": "Spread: 53% of tickets and 37% of money on Buffalo Bulls (tickets heavier than money: bigger bettors lean North Texas Mean Green)",
-      "model_view": "No locksAI projection for this game yet",
-      "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
-      "days_ahead": "2"
+      "days_ahead": "10"
     },
     {
       "sport": "NCAAF",
@@ -1170,10 +1115,10 @@
       "to": "Texas Longhorns -18.5",
       "change": "+3 pts toward Boise State Broncos",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 66% of tickets and 51% of money on Boise State Broncos (tickets heavier than money: bigger bettors lean Texas Longhorns)",
+      "public_vs_sharp": "Spread: 66% of tickets and 52% of money on Boise State Broncos (tickets heavier than money: bigger bettors lean Texas Longhorns)",
       "model_view": "locksAI has Texas Longhorns -21.8 (market -18.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
-      "days_ahead": "6"
+      "days_ahead": "5"
     },
     {
       "sport": "NCAAF",
@@ -1188,7 +1133,7 @@
       "public_vs_sharp": "Moneyline: 98% of tickets and 36% of money on North Carolina Tar Heels (tickets heavier than money: bigger bettors lean Illinois Fighting Illini)",
       "model_view": "locksAI North Carolina Tar Heels 55% vs market 67%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
-      "days_ahead": "13"
+      "days_ahead": "12"
     },
     {
       "sport": "NCAAF",
@@ -1198,12 +1143,12 @@
       "market": "moneyline",
       "from": "BYU Cougars 44% win chance (no-vig)",
       "to": "BYU Cougars 53% win chance (no-vig)",
-      "change": "+21% relative toward BYU Cougars",
+      "change": "+22% relative toward BYU Cougars",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Moneyline: 65% of tickets and 38% of money on Indiana Hoosiers (tickets heavier than money: bigger bettors lean BYU Cougars)",
+      "public_vs_sharp": "Moneyline: 64% of tickets and 38% of money on Indiana Hoosiers (tickets heavier than money: bigger bettors lean BYU Cougars)",
       "model_view": "locksAI BYU Cougars 58% vs market 53%; locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
-      "days_ahead": "5"
+      "days_ahead": "4"
     },
     {
       "sport": "NCAAF",
@@ -1218,7 +1163,7 @@
       "public_vs_sharp": "Moneyline: 85% of tickets and 22% of money on UConn Huskies (tickets heavier than money: bigger bettors lean Florida Atlantic Owls)",
       "model_view": "locksAI Florida Atlantic Owls 62% vs market 44%; locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
-      "days_ahead": "5"
+      "days_ahead": "4"
     },
     {
       "sport": "NCAAF",
@@ -1230,10 +1175,10 @@
       "to": "50.5",
       "change": "+4 pts toward the over",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 34% of tickets and 68% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "public_vs_sharp": "Total: 35% of tickets and 68% of money on the over (money heavier than tickets: bigger bettors lean the over)",
       "model_view": "locksAI total 51.0; it agrees with the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
-      "days_ahead": "9"
+      "days_ahead": "8"
     },
     {
       "sport": "NCAAF",
@@ -1245,10 +1190,10 @@
       "to": "50.5",
       "change": "-4 pts toward the under",
       "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Total: 50% of tickets and 74% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "public_vs_sharp": "Total: 50% of tickets and 73% of money on the over (money heavier than tickets: bigger bettors lean the over)",
       "model_view": "locksAI total 51.3; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
-      "days_ahead": "10"
+      "days_ahead": "9"
     },
     {
       "sport": "NCAAF",
@@ -1260,10 +1205,10 @@
       "to": "49.5",
       "change": "-4 pts toward the under",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Total: 38% of tickets and 66% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "public_vs_sharp": "Total: 39% of tickets and 67% of money on the over (money heavier than tickets: bigger bettors lean the over)",
       "model_view": "locksAI total 56.8; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
-      "days_ahead": "17"
+      "days_ahead": "16"
     },
     {
       "sport": "NCAAF",
@@ -1278,7 +1223,7 @@
       "public_vs_sharp": "No public split for the total",
       "model_view": "locksAI total 49.7; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
-      "days_ahead": "18"
+      "days_ahead": "17"
     },
     {
       "sport": "NCAAF",
@@ -1293,7 +1238,7 @@
       "public_vs_sharp": "Moneyline: 95% of tickets and 46% of money on Texas Longhorns (tickets heavier than money: bigger bettors lean Boise State Broncos)",
       "model_view": "locksAI Texas Longhorns 95% vs market 89%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
-      "days_ahead": "6"
+      "days_ahead": "5"
     },
     {
       "sport": "NCAAF",
@@ -1305,10 +1250,10 @@
       "to": "South Alabama Jaguars +4",
       "change": "-2.5 pts toward South Alabama Jaguars",
       "why": "sharp-money signal (money % well above tickets % on that side)",
-      "public_vs_sharp": "Spread: 57% of tickets and 37% of money on Fresno State Bulldogs (tickets heavier than money: bigger bettors lean South Alabama Jaguars)",
+      "public_vs_sharp": "Spread: 57% of tickets and 38% of money on Fresno State Bulldogs (tickets heavier than money: bigger bettors lean South Alabama Jaguars)",
       "model_view": "No locksAI projection for this game yet",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
-      "days_ahead": "3"
+      "days_ahead": "2"
     },
     {
       "sport": "NCAAF",
@@ -1323,7 +1268,7 @@
       "public_vs_sharp": "Spread: 80% of tickets and 89% of money on Alabama Crimson Tide",
       "model_view": "locksAI has Alabama Crimson Tide -22.5 (market -14); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
-      "days_ahead": "5"
+      "days_ahead": "4"
     },
     {
       "sport": "NCAAF",
@@ -1335,10 +1280,10 @@
       "to": "Tennessee Volunteers -4",
       "change": "+2.5 pts toward Iowa Hawkeyes",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Spread: 61% of tickets and 73% of money on Tennessee Volunteers (money heavier than tickets: bigger bettors agree)",
+      "public_vs_sharp": "Spread: 61% of tickets and 72% of money on Tennessee Volunteers (money heavier than tickets: bigger bettors agree)",
       "model_view": "locksAI has Tennessee Volunteers -5.2 (market -4); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
-      "days_ahead": "6"
+      "days_ahead": "5"
     },
     {
       "sport": "NCAAF",
@@ -1353,7 +1298,7 @@
       "public_vs_sharp": "Public split not available",
       "model_view": "locksAI has Washington Huskies -8.4 (market -6); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
-      "days_ahead": "9"
+      "days_ahead": "8"
     },
     {
       "sport": "NCAAF",
@@ -1368,7 +1313,7 @@
       "public_vs_sharp": "Moneyline: 94% of tickets and 42% of money on UCF Knights (tickets heavier than money: bigger bettors lean Minnesota Golden Gophers)",
       "model_view": "locksAI UCF Knights 57% vs market 59%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
-      "days_ahead": "13"
+      "days_ahead": "12"
     },
     {
       "sport": "NCAAF",
@@ -1383,7 +1328,7 @@
       "public_vs_sharp": "Moneyline: 87% of tickets and 60% of money on Tennessee Volunteers (tickets heavier than money: bigger bettors lean Iowa Hawkeyes)",
       "model_view": "locksAI Tennessee Volunteers 65% vs market 64%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
-      "days_ahead": "6"
+      "days_ahead": "5"
     },
     {
       "sport": "NCAAF",
@@ -1395,10 +1340,10 @@
       "to": "Wisconsin Badgers 37% win chance (no-vig)",
       "change": "+17% relative toward Wisconsin Badgers",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Moneyline: 97% of tickets and 24% of money on Oklahoma Sooners (tickets heavier than money: bigger bettors lean Wisconsin Badgers)",
+      "public_vs_sharp": "Moneyline: 97% of tickets and 25% of money on Oklahoma Sooners (tickets heavier than money: bigger bettors lean Wisconsin Badgers)",
       "model_view": "locksAI Wisconsin Badgers 46% vs market 37%; locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
-      "days_ahead": "20"
+      "days_ahead": "19"
     },
     {
       "sport": "NCAAF",
@@ -1413,22 +1358,7 @@
       "public_vs_sharp": "Moneyline: 98% of tickets and 98% of money on Alabama Crimson Tide",
       "model_view": "locksAI Alabama Crimson Tide 95% vs market 81%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
-      "days_ahead": "5"
-    },
-    {
-      "sport": "NCAAF",
-      "game": "North Texas Mean Green at Buffalo Bulls",
-      "detected_at": "Dec 9, 1:40 AM PT",
-      "tip_time": "2026-12-15T18:00-08:00",
-      "market": "total",
-      "from": "54.5",
-      "to": "57.5",
-      "change": "+3 pts toward the over",
-      "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Total: 57% of tickets and 50% of money on the over",
-      "model_view": "No locksAI projection for this game yet",
-      "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
-      "days_ahead": "2"
+      "days_ahead": "4"
     },
     {
       "sport": "NCAAF",
@@ -1443,7 +1373,7 @@
       "public_vs_sharp": "Public split not available",
       "model_view": "locksAI has UCF Knights -2.3 (market -3.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
-      "days_ahead": "13"
+      "days_ahead": "12"
     },
     {
       "sport": "NCAAF",
@@ -1458,7 +1388,7 @@
       "public_vs_sharp": "Public split not available",
       "model_view": "locksAI has Arizona Wildcats -4.2 (market -4.5); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
-      "days_ahead": "15"
+      "days_ahead": "14"
     },
     {
       "sport": "NCAAF",
@@ -1473,7 +1403,7 @@
       "public_vs_sharp": "No public split for the total",
       "model_view": "locksAI total 61.7; it agrees with the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
-      "days_ahead": "18"
+      "days_ahead": "17"
     }
   ],
   "opening_value": [
@@ -1579,19 +1509,6 @@
       "gap": "6.4 pts at the open",
       "price": "-108",
       "still_available": "no, the line has moved toward locksAI",
-      "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
-    },
-    {
-      "sport": "NCAAF",
-      "game": "Kennesaw State Owls at Tulsa Golden Hurricane",
-      "tip_time": "Tue Dec 15, 2:30 PM PT",
-      "side": "Tulsa Golden Hurricane -6",
-      "open_line": "Tulsa Golden Hurricane -7.5",
-      "current_line": "Tulsa Golden Hurricane -6",
-      "locksai_line": "Tulsa Golden Hurricane -13.7",
-      "gap": "6.2 pts at the open",
-      "price": "-110",
-      "still_available": "yes",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
     {
