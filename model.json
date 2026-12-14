@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T19:01:53Z",
+  "updated_at": "2026-12-14T20:34:19Z",
   "model": "locksAI",
   "record": {
     "wins": 33,
@@ -46,14 +46,6 @@
     },
     {
       "sport": "NBA",
-      "game": "Golden State Warriors @ Memphis Grizzlies",
-      "model_line": "-5.9",
-      "market_line": "+1.5",
-      "gap": 7.4,
-      "note": "spread (home view): model likes Memphis Grizzlies; informational only, not a flagged play"
-    },
-    {
-      "sport": "NBA",
       "game": "Washington Wizards @ Boston Celtics",
       "model_line": "-13.5",
       "market_line": "-7.5",
@@ -94,22 +86,6 @@
     },
     {
       "sport": "NBA",
-      "game": "Toronto Raptors @ Charlotte Hornets",
-      "model_line": 215.8,
-      "market_line": 210.5,
-      "gap": 5.3,
-      "note": "total: model likes the over; informational only, not a flagged play"
-    },
-    {
-      "sport": "NBA",
-      "game": "New Orleans Pelicans @ Los Angeles Lakers",
-      "model_line": "-11.5",
-      "market_line": "-6.5",
-      "gap": 5.0,
-      "note": "spread (home view): model likes Los Angeles Lakers; informational only, not a flagged play"
-    },
-    {
-      "sport": "NBA",
       "game": "Philadelphia 76ers @ Orlando Magic",
       "model_line": 215.4,
       "market_line": 210.5,
@@ -131,6 +107,30 @@
       "market_line": "+1.5",
       "gap": 4.7,
       "note": "spread (home view): model likes Belmont Bruins; informational only, not a flagged play"
+    },
+    {
+      "sport": "NBA",
+      "game": "Atlanta Hawks @ Phoenix Suns",
+      "model_line": "+3.0",
+      "market_line": "-1.5",
+      "gap": 4.5,
+      "note": "spread (home view): model likes Atlanta Hawks; informational only, not a flagged play"
+    },
+    {
+      "sport": "NBA",
+      "game": "Golden State Warriors @ Memphis Grizzlies",
+      "model_line": "-5.9",
+      "market_line": "-1.5",
+      "gap": 4.4,
+      "note": "spread (home view): model likes Memphis Grizzlies; informational only, not a flagged play"
+    },
+    {
+      "sport": "NBA",
+      "game": "Toronto Raptors @ Charlotte Hornets",
+      "model_line": 215.8,
+      "market_line": 211.5,
+      "gap": 4.3,
+      "note": "total: model likes the over; informational only, not a flagged play"
     },
     {
       "sport": "NFL",
@@ -176,8 +176,8 @@
       "sport": "NFL",
       "game": "Baltimore Ravens @ Pittsburgh Steelers",
       "model_line": "-6.8",
-      "market_line": "-3.0",
-      "gap": 3.8,
+      "market_line": "-2.5",
+      "gap": 4.3,
       "note": "spread (home view): model likes Pittsburgh Steelers; informational only, not a flagged play"
     },
     {
@@ -279,6 +279,48 @@
       "model_total": "133.0",
       "market_total": "141.5",
       "gap": "8.5",
+      "confidence": "low",
+      "status": "unproven, tracking only"
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Indiana State Sycamores at UIC Flames",
+      "tip_time": "2026-12-15T16:00-08:00",
+      "side": "Under",
+      "line": "139.5",
+      "price": "-110",
+      "book": "assumed -110 (under price not in feed)",
+      "model_total": "133.1",
+      "market_total": "139.5",
+      "gap": "6.4",
+      "confidence": "low",
+      "status": "unproven, tracking only"
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Youngstown State Penguins at Ole Miss Rebels",
+      "tip_time": "2026-12-15T16:00-08:00",
+      "side": "Under",
+      "line": "146.5",
+      "price": "-110",
+      "book": "assumed -110 (under price not in feed)",
+      "model_total": "140.7",
+      "market_total": "146.5",
+      "gap": "5.8",
+      "confidence": "low",
+      "status": "unproven, tracking only"
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Mount St. Mary's Mountaineers at Creighton Bluejays",
+      "tip_time": "2026-12-15T17:00-08:00",
+      "side": "Under",
+      "line": "151.5",
+      "price": "-110",
+      "book": "assumed -110 (under price not in feed)",
+      "model_total": "145.6",
+      "market_total": "151.5",
+      "gap": "5.9",
       "confidence": "low",
       "status": "unproven, tracking only"
     },

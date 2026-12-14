@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T19:10:44Z",
+  "updated_at": "2026-12-14T20:43:51Z",
   "note": "Week-ahead tracking, separate from games.json: games after tomorrow (UFC cards up to four weeks out) with the line when first seen, the opener where Action Network has one, the current line and locksAI's number where the model can make one. Books post NBA, NHL and NCAAB lines only a day or so ahead, so those sports mostly appear only once their lines are up. Information only, not picks. locksAI numbers for games more than a day out leave out injury and goalie news, and the football model has no injury model.",
   "horizon_days": {
     "NFL": "7",
@@ -162,7 +162,7 @@
       "days_ahead": "4",
       "market_spread": "-1.5",
       "open_spread": "+2.5",
-      "market_total": "43.5",
+      "market_total": "44.5",
       "open_total": "42.5",
       "market_win_prob_home": "53%",
       "open_win_prob_home": "44%",
@@ -171,7 +171,7 @@
       "first_seen": "Dec 9, 5:46 AM PT",
       "moved": "spread BYU Cougars +2.5 to BYU Cougars -1.5; moneyline BYU Cougars 44% win chance (no-vig) to BYU Cougars 53% win chance (no-vig)",
       "locksai_margin": "BYU Cougars -2.6",
-      "locksai_total": "40.1",
+      "locksai_total": "39.8",
       "locksai_win_prob_home": "58%"
     },
     {
@@ -191,7 +191,7 @@
       "first_seen": "Dec 9, 5:46 AM PT",
       "moved": "spread Tennessee Volunteers -6.5 to Tennessee Volunteers -4; moneyline Tennessee Volunteers 69% win chance (no-vig) to Tennessee Volunteers 64% win chance (no-vig)",
       "locksai_margin": "Tennessee Volunteers -5.2",
-      "locksai_total": "33.7",
+      "locksai_total": "34.0",
       "locksai_win_prob_home": "65%"
     },
     {
@@ -360,7 +360,7 @@
       "tip_time": "2026-12-23T14:30-08:00",
       "lookahead": "yes",
       "days_ahead": "9",
-      "market_spread": "-7.5",
+      "market_spread": "-8.5",
       "open_spread": "-7.5",
       "market_total": "53.5",
       "open_total": "51.5",
@@ -371,7 +371,7 @@
       "first_seen": "Dec 9, 5:46 AM PT",
       "moved": "",
       "locksai_margin": "Air Force Falcons +2.6",
-      "locksai_total": "55.3",
+      "locksai_total": "53.5",
       "locksai_win_prob_home": "42%"
     },
     {
@@ -531,7 +531,7 @@
       "first_seen": "Dec 9, 5:46 AM PT",
       "moved": "",
       "locksai_margin": "Central Michigan Chippewas -1.7",
-      "locksai_total": "41.1",
+      "locksai_total": "42.5",
       "locksai_win_prob_home": "55%"
     },
     {
@@ -744,7 +744,7 @@
       "open_spread": "+2.5",
       "market_total": "60.5",
       "open_total": "57.5",
-      "market_win_prob_home": "49%",
+      "market_win_prob_home": "48%",
       "open_win_prob_home": "44%",
       "books_quoted": "6",
       "opener_source": "Action Network opener",
@@ -899,7 +899,7 @@
       "market": "moneyline",
       "from": "Louisiana Tech Bulldogs 59% win chance (no-vig)",
       "to": "Louisiana Tech Bulldogs 39% win chance (no-vig)",
-      "change": "+47% relative toward Memphis Tigers",
+      "change": "+48% relative toward Memphis Tigers",
       "why": "public side (most tickets are on the side the line moved toward)",
       "public_vs_sharp": "Moneyline: 96% of tickets and 96% of money on Memphis Tigers",
       "model_view": "locksAI Louisiana Tech Bulldogs 53% vs market 39%; locksAI is against the move",
@@ -991,7 +991,7 @@
       "to": "Florida Atlantic Owls +2.5",
       "change": "-4 pts toward Florida Atlantic Owls",
       "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Spread: 58% of tickets and 39% of money on Florida Atlantic Owls (tickets heavier than money: bigger bettors lean UConn Huskies)",
+      "public_vs_sharp": "Spread: 57% of tickets and 38% of money on Florida Atlantic Owls (tickets heavier than money: bigger bettors lean UConn Huskies)",
       "model_view": "locksAI has Florida Atlantic Owls -4.2 (market +2.5); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "4"
@@ -1231,7 +1231,7 @@
       "to": "Alabama Crimson Tide -14",
       "change": "+2.5 pts toward Cincinnati Bearcats",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Spread: 80% of tickets and 89% of money on Alabama Crimson Tide",
+      "public_vs_sharp": "Spread: 79% of tickets and 89% of money on Alabama Crimson Tide (money heavier than tickets: bigger bettors agree)",
       "model_view": "locksAI has Alabama Crimson Tide -22.5 (market -14); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "4"
@@ -1246,8 +1246,23 @@
       "to": "Tennessee Volunteers -4",
       "change": "+2.5 pts toward Iowa Hawkeyes",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Spread: 61% of tickets and 73% of money on Tennessee Volunteers (money heavier than tickets: bigger bettors agree)",
+      "public_vs_sharp": "Spread: 60% of tickets and 73% of money on Tennessee Volunteers (money heavier than tickets: bigger bettors agree)",
       "model_view": "locksAI has Tennessee Volunteers -5.2 (market -4); locksAI is against the move",
+      "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
+      "days_ahead": "5"
+    },
+    {
+      "sport": "NCAAF",
+      "game": "Iowa Hawkeyes at Tennessee Volunteers",
+      "detected_at": "Dec 9, 1:40 AM PT",
+      "tip_time": "2026-12-19T09:00-08:00",
+      "market": "moneyline",
+      "from": "Tennessee Volunteers 69% win chance (no-vig)",
+      "to": "Tennessee Volunteers 64% win chance (no-vig)",
+      "change": "+17% relative toward Iowa Hawkeyes",
+      "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
+      "public_vs_sharp": "Moneyline: 87% of tickets and 60% of money on Tennessee Volunteers (tickets heavier than money: bigger bettors lean Iowa Hawkeyes)",
+      "model_view": "locksAI Tennessee Volunteers 65% vs market 64%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "5"
     },
@@ -1268,28 +1283,13 @@
     },
     {
       "sport": "NCAAF",
-      "game": "Iowa Hawkeyes at Tennessee Volunteers",
-      "detected_at": "Dec 9, 1:40 AM PT",
-      "tip_time": "2026-12-19T09:00-08:00",
-      "market": "moneyline",
-      "from": "Tennessee Volunteers 69% win chance (no-vig)",
-      "to": "Tennessee Volunteers 64% win chance (no-vig)",
-      "change": "+17% relative toward Iowa Hawkeyes",
-      "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Moneyline: 87% of tickets and 60% of money on Tennessee Volunteers (tickets heavier than money: bigger bettors lean Iowa Hawkeyes)",
-      "model_view": "locksAI Tennessee Volunteers 65% vs market 64%; locksAI is against the move",
-      "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
-      "days_ahead": "5"
-    },
-    {
-      "sport": "NCAAF",
       "game": "Oklahoma Sooners at Wisconsin Badgers",
       "detected_at": "Dec 13, 10:10 AM PT",
       "tip_time": "2027-01-02T09:00-08:00",
       "market": "moneyline",
       "from": "Wisconsin Badgers 31% win chance (no-vig)",
       "to": "Wisconsin Badgers 37% win chance (no-vig)",
-      "change": "+16% relative toward Wisconsin Badgers",
+      "change": "+17% relative toward Wisconsin Badgers",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
       "public_vs_sharp": "Moneyline: 97% of tickets and 24% of money on Oklahoma Sooners (tickets heavier than money: bigger bettors lean Wisconsin Badgers)",
       "model_view": "locksAI Wisconsin Badgers 46% vs market 37%; locksAI agrees with the move",
@@ -1306,7 +1306,7 @@
       "to": "Texas Longhorns 89% win chance (no-vig)",
       "change": "+16% relative toward Boise State Broncos",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Moneyline: 96% of tickets and 55% of money on Texas Longhorns (tickets heavier than money: bigger bettors lean Boise State Broncos)",
+      "public_vs_sharp": "Moneyline: 96% of tickets and 80% of money on Texas Longhorns (tickets heavier than money: bigger bettors lean Boise State Broncos)",
       "model_view": "locksAI Texas Longhorns 95% vs market 89%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "5"
@@ -1321,7 +1321,7 @@
       "to": "South Alabama Jaguars +4.5",
       "change": "-2 pts toward South Alabama Jaguars",
       "why": "sharp-money signal (money % well above tickets % on that side)",
-      "public_vs_sharp": "Spread: 56% of tickets and 38% of money on Fresno State Bulldogs (tickets heavier than money: bigger bettors lean South Alabama Jaguars)",
+      "public_vs_sharp": "Spread: 56% of tickets and 34% of money on Fresno State Bulldogs (tickets heavier than money: bigger bettors lean South Alabama Jaguars)",
       "model_view": "No locksAI projection for this game yet",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1390,12 +1390,12 @@
       "sport": "NCAAF",
       "game": "UTSA Roadrunners at Air Force Falcons",
       "tip_time": "Wed Dec 23, 2:30 PM PT",
-      "side": "UTSA Roadrunners +7.5",
+      "side": "UTSA Roadrunners +8.5",
       "open_line": "Air Force Falcons -7.5",
-      "current_line": "Air Force Falcons -7.5",
+      "current_line": "Air Force Falcons -8.5",
       "locksai_line": "Air Force Falcons +2.6",
       "gap": "10.1 pts at the open",
-      "price": "-108",
+      "price": "-115",
       "still_available": "yes",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
@@ -1434,7 +1434,7 @@
       "current_line": "South Carolina Gamecocks -13.5",
       "locksai_line": "South Carolina Gamecocks -19.2",
       "gap": "6.7 pts at the open",
-      "price": "-112",
+      "price": "-115",
       "still_available": "yes",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
@@ -1486,7 +1486,7 @@
       "current_line": "Alabama Crimson Tide -14",
       "locksai_line": "Alabama Crimson Tide -22.5",
       "gap": "6.0 pts at the open",
-      "price": "-110",
+      "price": "-108",
       "still_available": "yes",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
@@ -1551,7 +1551,7 @@
       "current_line": "BYU Cougars -1.5",
       "locksai_line": "BYU Cougars -2.6",
       "gap": "5.1 pts at the open",
-      "price": "-113",
+      "price": "-115",
       "still_available": "no, the line has moved toward locksAI",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
