@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T03:04:53Z",
+  "updated_at": "2026-12-15T04:45:28Z",
   "note": "Week-ahead tracking, separate from games.json: games after tomorrow (UFC cards up to four weeks out) with the line when first seen, the opener where Action Network has one, the current line and locksAI's number where the model can make one. Books post NBA, NHL and NCAAB lines only a day or so ahead, so those sports mostly appear only once their lines are up. Information only, not picks. locksAI numbers for games more than a day out leave out injury and goalie news, and the football model has no injury model.",
   "horizon_days": {
     "NFL": "7",
@@ -744,7 +744,7 @@
       "open_spread": "+2.5",
       "market_total": "60.5",
       "open_total": "57.5",
-      "market_win_prob_home": "48%",
+      "market_win_prob_home": "49%",
       "open_win_prob_home": "44%",
       "books_quoted": "6",
       "opener_source": "Action Network opener",
@@ -971,7 +971,7 @@
       "to": "Florida Atlantic Owls +2.5",
       "change": "-4 pts toward Florida Atlantic Owls",
       "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Spread: 59% of tickets and 42% of money on Florida Atlantic Owls (tickets heavier than money: bigger bettors lean UConn Huskies)",
+      "public_vs_sharp": "Spread: 58% of tickets and 41% of money on Florida Atlantic Owls (tickets heavier than money: bigger bettors lean UConn Huskies)",
       "model_view": "locksAI has Florida Atlantic Owls -4.2 (market +2.5); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "4"
@@ -1016,7 +1016,7 @@
       "to": "Clemson Tigers -2.5",
       "change": "-4 pts toward Clemson Tigers",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Spread: 79% of tickets and 63% of money on Oklahoma State Cowboys (tickets heavier than money: bigger bettors lean Clemson Tigers)",
+      "public_vs_sharp": "Spread: 79% of tickets and 62% of money on Oklahoma State Cowboys (tickets heavier than money: bigger bettors lean Clemson Tigers)",
       "model_view": "locksAI has Clemson Tigers +7.0 (market -2.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "15"
@@ -1031,7 +1031,7 @@
       "to": "Miami (OH) RedHawks 44% win chance (no-vig)",
       "change": "+26% relative toward Delaware Fightin Blue Hens",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 69% of tickets and 27% of money on Delaware Fightin Blue Hens (tickets heavier than money: bigger bettors lean Miami (OH) RedHawks)",
+      "public_vs_sharp": "Moneyline: 69% of tickets and 28% of money on Delaware Fightin Blue Hens (tickets heavier than money: bigger bettors lean Miami (OH) RedHawks)",
       "model_view": "locksAI Miami (OH) RedHawks 58% vs market 44%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "8"
@@ -1061,7 +1061,7 @@
       "to": "Florida Atlantic Owls 45% win chance (no-vig)",
       "change": "+24% relative toward Florida Atlantic Owls",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Moneyline: 77% of tickets and 19% of money on UConn Huskies (tickets heavier than money: bigger bettors lean Florida Atlantic Owls)",
+      "public_vs_sharp": "Moneyline: 77% of tickets and 20% of money on UConn Huskies (tickets heavier than money: bigger bettors lean Florida Atlantic Owls)",
       "model_view": "locksAI Florida Atlantic Owls 62% vs market 45%; locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "4"
@@ -1076,7 +1076,7 @@
       "to": "Tulane Green Wave 45% win chance (no-vig)",
       "change": "+24% relative toward Tulane Green Wave",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Moneyline: 85% of tickets and 18% of money on Wyoming Cowboys (tickets heavier than money: bigger bettors lean Tulane Green Wave)",
+      "public_vs_sharp": "Moneyline: 84% of tickets and 18% of money on Wyoming Cowboys (tickets heavier than money: bigger bettors lean Tulane Green Wave)",
       "model_view": "locksAI Tulane Green Wave 43% vs market 45%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "10"
@@ -1135,8 +1135,8 @@
       "from": "Washington Huskies -3.5",
       "to": "Washington Huskies -6.5",
       "change": "-3 pts toward Washington Huskies",
-      "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Public split not available",
+      "why": "sharp-money signal (money % well above tickets % on that side); public side (most tickets are on the side the line moved toward)",
+      "public_vs_sharp": "Spread: 66% of tickets and 79% of money on Washington Huskies (money heavier than tickets: bigger bettors agree)",
       "model_view": "locksAI has Washington Huskies -8.4 (market -6.5); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "8"
@@ -1211,7 +1211,7 @@
       "to": "Alabama Crimson Tide -14",
       "change": "+2.5 pts toward Cincinnati Bearcats",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Spread: 78% of tickets and 91% of money on Alabama Crimson Tide (money heavier than tickets: bigger bettors agree)",
+      "public_vs_sharp": "Spread: 79% of tickets and 92% of money on Alabama Crimson Tide (money heavier than tickets: bigger bettors agree)",
       "model_view": "locksAI has Alabama Crimson Tide -22.5 (market -14); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "4"
@@ -1256,7 +1256,7 @@
       "to": "Texas Longhorns 89% win chance (no-vig)",
       "change": "+16% relative toward Boise State Broncos",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Moneyline: 96% of tickets and 81% of money on Texas Longhorns (tickets heavier than money: bigger bettors lean Boise State Broncos)",
+      "public_vs_sharp": "Moneyline: 95% of tickets and 80% of money on Texas Longhorns (tickets heavier than money: bigger bettors lean Boise State Broncos)",
       "model_view": "locksAI Texas Longhorns 95% vs market 89%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "5"
@@ -1271,7 +1271,7 @@
       "to": "South Alabama Jaguars +4.5",
       "change": "-2 pts toward South Alabama Jaguars",
       "why": "sharp-money signal (money % well above tickets % on that side)",
-      "public_vs_sharp": "Spread: 55% of tickets and 38% of money on Fresno State Bulldogs (tickets heavier than money: bigger bettors lean South Alabama Jaguars)",
+      "public_vs_sharp": "Spread: 56% of tickets and 41% of money on Fresno State Bulldogs (tickets heavier than money: bigger bettors lean South Alabama Jaguars)",
       "model_view": "No locksAI projection for this game yet",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1316,7 +1316,7 @@
       "to": "Texas State Bobcats 78% win chance (no-vig)",
       "change": "+15% relative toward Texas State Bobcats",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 97% of tickets and 64% of money on Texas State Bobcats (tickets heavier than money: bigger bettors lean Western Michigan Broncos)",
+      "public_vs_sharp": "Moneyline: 97% of tickets and 65% of money on Texas State Bobcats (tickets heavier than money: bigger bettors lean Western Michigan Broncos)",
       "model_view": "locksAI Texas State Bobcats 82% vs market 78%; locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "7"
@@ -1431,7 +1431,7 @@
       "current_line": "LSU Tigers -6.5",
       "locksai_line": "LSU Tigers -15.2",
       "gap": "7.7 pts at the open",
-      "price": "-110",
+      "price": "-109",
       "still_available": "yes",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
