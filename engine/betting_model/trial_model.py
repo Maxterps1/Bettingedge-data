@@ -40,6 +40,13 @@ MARGIN_TRIALS = {
 }
 
 
+# Dec 14 2026: goalie adjustments that overlap the NHL injury/goalie model (injuries.py, save-% goalie delta, live trial).
+# Both hit the same NHL projection. Out of sample the injury model's goalie part did slightly better (NHL test log loss
+# 0.66492 -> 0.66326, goalie only) than GSAx on top of it (0.6606 -> 0.6591), so GSAx is no longer applied to the margin;
+# it is still computed and logged as a comparison (margin_trial in history/trial_model_log.sqlite = live + GSAx).
+COMPARE_ONLY = {"nhl_goalie_gsax"}
+
+
 def _state() -> dict:
     try:
         return json.loads(STATE.read_text())
@@ -174,6 +181,10 @@ def apply_margin_trials(sport: str, t: pd.DataFrame, prm: dict) -> pd.DataFrame:
         ok = np.isfinite(x)
         if not ok.any():
             continue
+        if k in COMPARE_ONLY:
+            t["gsax_compare_margin"] = np.where(ok, m + c["B"] * np.nan_to_num(x), m)
+            used.append(k + " (comparison only)")
+            continue
         if "A" in c:
             rep = pd.to_numeric(t.get(c["replaces"], 0.0), errors="coerce") if c.get("replaces") in t else 0.0
             rep = np.nan_to_num(np.asarray(rep, float) * np.ones(len(t)))
@@ -217,6 +228,11 @@ def log_rows(sport: str, t: pd.DataFrame, db: Path | None = None) -> int:
                 "p_ml_home_mkt REAL, logged_at TEXT, PRIMARY KEY (sport, game_id))")
     now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     n = 0
+    try:
+        from .model import load_params
+        prm_en = float(load_params(sport).get("en_shift", 0.12))
+    except Exception:
+        prm_en = 0.12
     for r in t.itertuples():
         try:
             if str(getattr(r, "start_utc", "")) and pd.Timestamp(r.start_utc) <= pd.Timestamp.now(tz="UTC"):
@@ -226,13 +242,32 @@ def log_rows(sport: str, t: pd.DataFrame, db: Path | None = None) -> int:
         con.execute("INSERT OR REPLACE INTO g VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                     (sport, str(r.game_id), str(r.date), str(getattr(r, "start_utc", "")), str(getattr(r, "home_name", "")),
                      str(getattr(r, "away_name", "")), str(getattr(r, "trial_features", "")),
-                     float(r.proj_margin_control), float(r.proj_margin),
-                     float(getattr(r, "p_home_win_control", np.nan)), float(r.p_home_win),
+                     float(r.proj_margin_control), _trial_margin(sport, r),
+                     float(getattr(r, "p_home_win_control", np.nan)), _trial_prob(sport, r, prm_en),
                      _fl(getattr(r, "spread_home", None)), _fl(getattr(r, "p_ml_home_mkt", None)), now))
         n += 1
     con.commit()
     con.close()
     return n
+
+
+def _trial_margin(sport: str, r) -> float:
+    """Logged trial margin: the live margin, or for NHL the comparison-only GSAx margin (live + GSAx) when present."""
+    v = getattr(r, "gsax_compare_margin", None)
+    if sport == "nhl" and v is not None and np.isfinite(float(v)):
+        return float(v)
+    return float(r.proj_margin)
+
+
+def _trial_prob(sport: str, r, en_shift: float = 0.12) -> float:
+    v = getattr(r, "gsax_compare_margin", None)
+    if sport == "nhl" and v is not None and np.isfinite(float(v)):
+        from .config import SPORTS
+        from .probability import HockeyGame
+        tot = float(r.proj_total)
+        m = float(v)
+        return float(HockeyGame((tot + m) / 2, (tot - m) / 2, SPORTS[sport].extra["ot_home_win"], en_shift).p_home_ml())
+    return float(r.p_home_win)
 
 
 def _fl(v):
