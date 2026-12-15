@@ -66,9 +66,8 @@ def upcoming(row: dict, now: dt.datetime) -> bool:
     m = re.match(r"\w{3} (\w{3}) (\d{1,2}), (\d{1,2}:\d{2} [AP]M) PT", str(t))   # moves/opening_value text: "Mon Dec 14, 5:15 PM PT"
     if m:
         try:
-            lt = dt.datetime.strptime(f"{m.group(1)} {m.group(2)} {m.group(3)}", "%b %d %I:%M %p")
             for yr in (now.astimezone(PT).year, now.astimezone(PT).year + 1):
-                cand = lt.replace(year=yr, tzinfo=PT)
+                cand = dt.datetime.strptime(f"{yr} {m.group(1)} {m.group(2)} {m.group(3)}", "%Y %b %d %I:%M %p").replace(tzinfo=PT)
                 if abs((cand - now).days) < 200:
                     return cand > now
         except Exception:
