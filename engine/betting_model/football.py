@@ -343,12 +343,32 @@ def apply_live(sport: str, games: pd.DataFrame, comp: pd.DataFrame, date: str, p
             pass
     ff = football_factors(sport, games, today, live_qb=live)
     fac = {k: v for k, v in (prm.get("factors") or {}).items() if v.get("adopted")}
+    qbp = prm.get("qb_value") or {}
+    if sport == "nfl" and qbp.get("adopted"):
+        fac.pop("qb_change", None)          # the QB value adjustment replaces the yes/no QB-change factor
+    qb_adj = {}
+    if sport == "nfl":
+        try:
+            from .qb_value import live_adjustments as qb_live
+            qb_adj = qb_live(games, comp, inj, qbp)
+        except Exception as e:
+            print(f"NFL QB adjustment failed softly: {e!r}")
+    for c in ("injury_adj", "weather_adj"):
+        comp[c] = 0.0
+    comp["injury_notes"], comp["weather_note"] = "", ""
     x = comp[["game_id"]].merge(ff, on="game_id", how="left")
+    indoor = dict(zip(games.game_id, games.get("indoor", pd.Series(False, index=games.index)).fillna(False).astype(bool)))
     info = {}
     for i, (idx, r) in enumerate(zip(comp.index, x.itertuples(index=False))):
         txt = []
-        if pd.notna(getattr(r, "wind_mph", np.nan)):
+        if indoor.get(r.game_id):
+            comp.at[idx, "weather_note"] = "indoors (dome or closed roof): no weather effect"
+        elif pd.notna(getattr(r, "wind_mph", np.nan)):
             txt.append(f"kickoff weather {r.temp_f:.0f}F, wind {r.wind_mph:.0f} mph, precip {r.precip_mm:.1f} mm")
+            comp.at[idx, "weather_note"] = (f"kickoff forecast {r.temp_f:.0f}F, wind {r.wind_mph:.0f} mph, "
+                                            f"precipitation {r.precip_mm:.1f} mm")
+        else:
+            comp.at[idx, "weather_note"] = "outdoors, no kickoff forecast yet"
         if getattr(r, "qb_change", 0):
             txt.append("usual starting QB listed out or doubtful")
         for k, v in fac.items():
@@ -358,6 +378,18 @@ def apply_live(sport: str, games: pd.DataFrame, comp: pd.DataFrame, date: str, p
             col = "adj_total" if v.get("target") == "total" else "adj_home"
             comp.at[idx, col] = float(comp.at[idx, col]) + float(v["coef"]) * val
             comp.at[idx, "adj_notes"] = str(comp.at[idx, "adj_notes"]) + f"{k} {float(v['coef']) * val:+.2f} pts ({v.get('target')}); "
+            if k in TOTAL_FACTORS:
+                comp.at[idx, "weather_adj"] = float(comp.at[idx, "weather_adj"]) + float(v["coef"]) * val
+        if abs(float(comp.at[idx, "weather_adj"])) > 1e-9:
+            comp.at[idx, "weather_note"] = str(comp.at[idx, "weather_note"]) + f"; total {float(comp.at[idx, 'weather_adj']):+.1f} pts"
+        q = qb_adj.get(r.game_id)
+        if q and q["notes"]:
+            comp.at[idx, "adj_home"] = float(comp.at[idx, "adj_home"]) + q["adj_home"]
+            comp.at[idx, "injury_adj"] = q["adj_home"]
+            comp.at[idx, "injury_notes"] = " | ".join(q["notes"])
+            if abs(q["adj_home"]) > 1e-9:
+                comp.at[idx, "adj_notes"] = str(comp.at[idx, "adj_notes"]) + f"starting QB {q['adj_home']:+.2f} pts (home view); "
+            txt.append("; ".join(q["notes"]))
         info[r.game_id] = "; ".join(txt)
     entries = []
     for r in comp.itertuples(index=False):

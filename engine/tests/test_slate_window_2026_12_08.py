@@ -4,6 +4,7 @@ totals_leans. The stashed box copy was git stash@{0} in the data repo."""
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -38,7 +39,8 @@ def _repo(tmp_path: Path, origin: dict[str, dict]) -> Path:
 
 def _run_guard(repo: Path):
     return subprocess.run([sys.executable, str(GUARD), "--ref", "HEAD", "--repo", str(repo)],
-                          check=True, capture_output=True, text=True).stdout
+                          check=True, capture_output=True, text=True,
+                          env={**os.environ, "GUARD_NOW": "2026-12-08T18:30:00Z"}).stdout
 
 
 ORIGIN_GAMES = {"updated_at": "2026-12-08T18:16:19Z", "games": [

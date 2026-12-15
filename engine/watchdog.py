@@ -134,7 +134,8 @@ def check_git(repo: Path, items):
         return subprocess.run(["git", "-C", str(repo), *a], capture_output=True, text=True).stdout.strip()
     dirty = [l for l in git("status", "--short").splitlines() if l.strip()]
     if dirty:
-        newest = max((repo / l[3:]).stat().st_mtime for l in dirty if (repo / l[3:]).exists())
+        # default=: every dirty path may be a deletion (file gone), which made max() of an empty sequence crash (Dec 9)
+        newest = max(((repo / l[3:]).stat().st_mtime for l in dirty if (repo / l[3:]).exists()), default=NOW.timestamp())
         age = (NOW.timestamp() - newest) / 60
         add(items, "WARN" if age > 45 else "INFO", "git", f"{len(dirty)} uncommitted feed file(s), newest change {age:.0f} min ago")
     ahead = git("rev-list", "--count", "origin/main..HEAD")

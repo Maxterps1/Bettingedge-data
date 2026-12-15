@@ -85,7 +85,19 @@ def find_game(snaps: list[dict], game_text: str, sport: str | None = None) -> di
              max(_sim(h, s["home"]), 1.0 if h.strip().upper() == str(s.get("home_abbr")).upper() else 0)
         if sc > bs:
             best, bs = s, sc
-    return best if bs >= 1.4 else None
+    if bs >= 1.4:
+        return best
+    # Home and away reversed between sources (neutral sites, e.g. Sam Houston / Denver, Santa Clara / Murray State on Dec 9-12):
+    # same two teams in the other order is still that game. Callers only use it for totals and name-based picks.
+    best, bs = None, 0.0
+    for s in snaps:
+        if sport and s.get("sport") != sport:
+            continue
+        sc = max(_sim(a, s["home"]), 1.0 if a.strip().upper() == str(s.get("home_abbr")).upper() else 0) + \
+             max(_sim(h, s["away"]), 1.0 if h.strip().upper() == str(s.get("away_abbr")).upper() else 0)
+        if sc > bs:
+            best, bs = s, sc
+    return best if bs >= 1.7 else None
 
 
 def parse_pick(text: str, g: dict) -> dict | None:
@@ -258,7 +270,9 @@ def import_flags() -> int:
 # ------------------------------------------------------------------------------------------ settlement
 def _units(result: str, price: float) -> float:
     if result == "W":
-        return round(american_to_decimal(price or -110) - 1, 3)
+        if not price or abs(float(price)) < 100:   # not American odds (Dec 12-13 rows held -2.5): grade at the standard -110
+            price = -110
+        return round(american_to_decimal(price) - 1, 3)
     return -1.0 if result == "L" else 0.0
 
 
@@ -267,6 +281,8 @@ def settle_row(r: pd.Series, g: dict) -> dict | None:
         return None
     hs, as_ = float(g["home_score"]), float(g["away_score"])
     tow, m, line = r["toward"], r["market"], r["line"]
+    if r["price"] is not None and not pd.isna(r["price"]) and abs(float(r["price"])) < 100:
+        r = r.copy(); r["price"] = -110.0
     out = {}
     if m == "total":
         sg = 1 if tow == "over" else -1

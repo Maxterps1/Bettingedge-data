@@ -364,6 +364,14 @@ if not args.no_feed:
             rec = betlog.record("paper", date)
         paths = export(date, REPORTS, rec, feed_dir, include_picks=False)
         subprocess.run([sys.executable, str(Path(__file__).resolve().parent / "stringify_games.py"), str(paths["games"])], check=True)
+        try:  # keep lines a source outage would blank out (results_feed.carry_prop_lines)
+            from betting_model.results_feed import carry_prop_lines
+            _pp = feed_dir / "player_props.json"
+            props_all, _n = carry_prop_lines(props_all, _json.loads(_pp.read_text()) if _pp.exists() else None)
+            if _n:
+                props_status.append(f"{_n} prop lines carried from the last update (sources returned none this run)")
+        except Exception as e:
+            print(f"prop line carry-over skipped: {e!r}")
         paths.update(write_extra(feed_dir, {"injuries": build_injuries(injury_entries),
                                             "player_props": build_props_doc(props_all)}))
         if props_status:

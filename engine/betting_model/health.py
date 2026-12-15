@@ -19,6 +19,7 @@ SOURCES = {
     "ESPN box scores (player minutes)": ["box score"],
     "ESPN game summaries (goalie stats, BPI)": ["summary", "BPI"],
     "Action Network odds, openers and public splits": ["Action Network"],
+    "Action Network player props page": ["Action Network props"],
     "Daily Faceoff starting goalies": ["Daily Faceoff"],
     "NHL official API": ["NHL official", "nhl_api"],
     "MoneyPuck expected goals": ["MoneyPuck"],
@@ -31,6 +32,8 @@ SOURCES = {
     "Open-Meteo weather and geocoding (football)": ["Open-Meteo"],
     "ESPN UFC fight cards and results": ["ESPN UFC"],
 }
+# fetch labels containing one of these words do not count for that display name (they have their own entry)
+EXCLUDE = {"Action Network odds, openers and public splits": ["props"]}
 # Earlier display names -> current name. Their saved status is carried over, then the old key is removed.
 LEGACY_NAMES = {"ESPN injury reports (NBA, NHL)": "ESPN injury reports (NBA, NHL, NFL, NCAAF)"}
 # Intentionally unused (blocked, paid, or not depended on). Status is 'unavailable'
@@ -68,8 +71,13 @@ def update_status(extra_ok: list[str] = (), extra_fail: dict[str, str] | None = 
     fails = [(f["source"], str(f["error"])) for f in FAILURES] + list((extra_fail or {}).items())
     for name, keys in SOURCES.items():
         s = st.setdefault(name, {})
-        hit_ok = any(any(k.lower() in o.lower() for k in keys) for o in oks)
-        hit_fail = [err for src, err in fails if any(k.lower() in src.lower() for k in keys)]
+        ex = [x.lower() for x in EXCLUDE.get(name, [])]
+
+        def _hit(src: str) -> bool:
+            sl = src.lower()
+            return any(k.lower() in sl for k in keys) and not any(x in sl for x in ex)
+        hit_ok = any(_hit(o) for o in oks)
+        hit_fail = [err for src, err in fails if _hit(src)]
         if hit_ok:
             s["last_ok"], s["last_ok_pt"] = now_iso, _now_pt()
         if hit_fail:

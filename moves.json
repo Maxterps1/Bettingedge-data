@@ -1,6 +1,34 @@
 {
-  "updated_at": "2026-12-15T04:45:28Z",
+  "updated_at": "2026-12-15T05:36:36Z",
   "moves": [
+    {
+      "sport": "NCAAF",
+      "game": "Buffalo Bulls at North Texas Mean Green",
+      "detected_at": "Dec 9, 1:40 AM PT",
+      "tip_time": "2026-12-15T18:00-08:00",
+      "market": "spread",
+      "from": "Buffalo Bulls +8.5",
+      "to": "Buffalo Bulls +11.5",
+      "change": "+3 pts toward North Texas Mean Green",
+      "why": "public side (most tickets are on the side the line moved toward)",
+      "public_vs_sharp": "No public split for the spread",
+      "model_view": "No locksAI projection for this game yet",
+      "play_note": "No playbook history for this kind of move yet. Treat it as information only."
+    },
+    {
+      "sport": "NCAAF",
+      "game": "Buffalo Bulls at North Texas Mean Green",
+      "detected_at": "Dec 9, 1:40 AM PT",
+      "tip_time": "2026-12-15T18:00-08:00",
+      "market": "total",
+      "from": "54.5",
+      "to": "57.5",
+      "change": "+3 pts toward the over",
+      "why": "No clear cause found (no injury or public-money explanation)",
+      "public_vs_sharp": "Total: 50% of tickets and 57% of money on the over",
+      "model_view": "No locksAI projection for this game yet",
+      "play_note": "No playbook history for this kind of move yet. Treat it as information only."
+    },
     {
       "sport": "NHL",
       "game": "Calgary Flames at Buffalo Sabres",
@@ -58,34 +86,6 @@
       "play_note": "Playbook (spread move, public side): fading at the new number won 54.3% (n=532), a small historical lean to fade. Not a guarantee."
     },
     {
-      "sport": "NCAAF",
-      "game": "Buffalo Bulls at North Texas Mean Green",
-      "detected_at": "Dec 14, 12:43 PM PT",
-      "tip_time": "2026-12-15T18:00-08:00",
-      "market": "spread",
-      "from": "Buffalo Bulls +8.5",
-      "to": "Buffalo Bulls +12.5",
-      "change": "+4 pts toward North Texas Mean Green",
-      "why": "sharp-money signal (money % well above tickets % on that side)",
-      "public_vs_sharp": "Spread: 52% of tickets and 25% of money on Buffalo Bulls (tickets heavier than money: bigger bettors lean North Texas Mean Green)",
-      "model_view": "No locksAI projection for this game yet",
-      "play_note": "No playbook history for this kind of move yet. Treat it as information only."
-    },
-    {
-      "sport": "NCAAF",
-      "game": "Kennesaw State Owls at Tulsa Golden Hurricane",
-      "detected_at": "Dec 14, 12:43 PM PT",
-      "tip_time": "2026-12-15T14:30-08:00",
-      "market": "moneyline",
-      "from": "Tulsa Golden Hurricane 71% win chance (no-vig)",
-      "to": "Tulsa Golden Hurricane 64% win chance (no-vig)",
-      "change": "+25% relative toward Kennesaw State Owls",
-      "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Moneyline: 87% of tickets and 64% of money on Tulsa Golden Hurricane (tickets heavier than money: bigger bettors lean Kennesaw State Owls)",
-      "model_view": "locksAI Tulsa Golden Hurricane 85% vs market 64%; locksAI is against the move",
-      "play_note": "No playbook history for this kind of move yet. Treat it as information only."
-    },
-    {
       "sport": "NCAAB",
       "game": "East Texas A&M Lions at Central Arkansas Bears",
       "detected_at": "Dec 14, 4:18 PM PT",
@@ -98,20 +98,6 @@
       "public_vs_sharp": "Moneyline: 98% of tickets and 95% of money on Central Arkansas Bears",
       "model_view": "locksAI Central Arkansas Bears 85% vs market 86%; locksAI agrees with the move",
       "play_note": "Playbook (moneyline move, reverse line movement): won 21.9% straight up; followed side's average closing no-vig chance 21.8%. Not a guarantee."
-    },
-    {
-      "sport": "NCAAF",
-      "game": "Kennesaw State Owls at Tulsa Golden Hurricane",
-      "detected_at": "Dec 14, 8:47 AM PT",
-      "tip_time": "2026-12-15T14:30-08:00",
-      "market": "spread",
-      "from": "Tulsa Golden Hurricane -7.5",
-      "to": "Tulsa Golden Hurricane -4.5",
-      "change": "+3 pts toward Kennesaw State Owls",
-      "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Spread: 50% of tickets and 46% of money on Tulsa Golden Hurricane",
-      "model_view": "locksAI has Tulsa Golden Hurricane -13.7 (market -4.5); locksAI is against the move",
-      "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     },
     {
       "sport": "NCAAB",
@@ -238,23 +224,22 @@
       "public_vs_sharp": "No public split for the spread",
       "model_view": "locksAI has New Mexico Lobos -19.7 (market -21.5); locksAI agrees with the move",
       "play_note": "Playbook (spread move, public side): fading at the new number won 54.3% (n=532), a small historical lean to fade. Not a guarantee."
-    },
-    {
-      "sport": "NCAAF",
-      "game": "Buffalo Bulls at North Texas Mean Green",
-      "detected_at": "Dec 9, 1:40 AM PT",
-      "tip_time": "2026-12-15T18:00-08:00",
-      "market": "total",
-      "from": "54.5",
-      "to": "57.5",
-      "change": "+3 pts toward the over",
-      "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Total: 59% of tickets and 53% of money on the over",
-      "model_view": "No locksAI projection for this game yet",
-      "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     }
   ],
   "opening_value": [
+    {
+      "sport": "NCAAF",
+      "game": "Kennesaw State Owls at Tulsa Golden Hurricane",
+      "tip_time": "Tue Dec 15, 2:30 PM PT",
+      "side": "Tulsa Golden Hurricane -7",
+      "open_line": "Tulsa Golden Hurricane -7.5",
+      "current_line": "Tulsa Golden Hurricane -7",
+      "locksai_line": "Tulsa Golden Hurricane -13.7",
+      "gap": "6.2 pts at the open",
+      "price": "-112",
+      "still_available": "yes",
+      "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
+    },
     {
       "sport": "NCAAB",
       "game": "Campbell Fighting Camels at Duke Blue Devils",
@@ -332,19 +317,6 @@
       "price": "-113",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
-    },
-    {
-      "sport": "NCAAF",
-      "game": "Kennesaw State Owls at Tulsa Golden Hurricane",
-      "tip_time": "Tue Dec 15, 2:30 PM PT",
-      "side": "Tulsa Golden Hurricane -4.5",
-      "open_line": "Tulsa Golden Hurricane -7.5",
-      "current_line": "Tulsa Golden Hurricane -4.5",
-      "locksai_line": "Tulsa Golden Hurricane -13.7",
-      "gap": "6.2 pts at the open",
-      "price": "-110",
-      "still_available": "yes",
-      "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
     {
       "sport": "NCAAB",
@@ -462,19 +434,6 @@
       "price": "-108",
       "still_available": "no, the line has moved toward locksAI",
       "note": "Backtest at openers with a 4+ pt gap: 56.5% ATS (n=170, 95% CI 49-64%) in NCAAB; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
-    },
-    {
-      "sport": "NFL",
-      "game": "Pittsburgh Steelers at Jacksonville Jaguars",
-      "tip_time": "Mon Dec 14, 5:15 PM PT",
-      "side": "Jacksonville Jaguars -5.5",
-      "open_line": "Jacksonville Jaguars -3",
-      "current_line": "Jacksonville Jaguars -5.5",
-      "locksai_line": "Jacksonville Jaguars -5.9",
-      "gap": "2.9 pts at the open",
-      "price": "-113",
-      "still_available": "no, the line has moved toward locksAI",
-      "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     }
   ]
 }

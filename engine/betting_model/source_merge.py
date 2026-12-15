@@ -149,6 +149,20 @@ def espn_finals(sport: str, d: dt.date) -> list[dict]:
     j = get_json(f"https://site.api.espn.com/apis/site/v2/sports/{ESPN_PATH[sport]}/scoreboard?dates={d:%Y%m%d}"
                  + ESPN_EXTRA.get(sport, ""), f"espn_{sport}_sb_x", max_age_s=1800,
                  source=f"ESPN {sport} scoreboard")
+    # A saved copy of an earlier day taken while its games were still in play showed only 4 of 54 games final, so Dec 9-12
+    # plays could not be graded (cache file age is not content age). For a past day, re-fetch whenever the copy still has
+    # unfinished games.
+    try:
+        past = d < dt.datetime.now(dt.timezone(dt.timedelta(hours=-8))).date()
+        unfinished = any(not (((e["competitions"][0].get("status") or {}).get("type") or {}).get("completed"))
+                         for e in (j or {}).get("events", []))
+        if past and unfinished:
+            j2 = get_json(f"https://site.api.espn.com/apis/site/v2/sports/{ESPN_PATH[sport]}/scoreboard?dates={d:%Y%m%d}"
+                          + ESPN_EXTRA.get(sport, ""), f"espn_{sport}_sb_x", max_age_s=0,
+                          source=f"ESPN {sport} scoreboard")
+            j = j2 or j
+    except Exception:
+        pass
     out = []
     for e in (j or {}).get("events", []):
         c = e["competitions"][0]

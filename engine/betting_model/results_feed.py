@@ -203,12 +203,85 @@ def next_improvements() -> list[str]:
             "Add NCAAB injury reports from a second public source (ESPN publishes none for college)"]
 
 
+PROPS_CARRY_MAX_AGE_H = 8      # a posted line from the last published update this recent may be carried over
+PROPS_NOLINE_PER_GAME = 2      # games with no posted prop line at all: keep this many projection-only rows
+
+
+def carry_prop_lines(entries: list[dict], old_doc: dict | None, now: dt.datetime | None = None,
+                     max_age_h: float = PROPS_CARRY_MAX_AGE_H) -> tuple[list[dict], int]:
+    """Dec 9 2026: a run whose prop-line sources came back empty (Action Network's props page not answering, or
+    FanDuel not posted for that game yet) replaced 75 posted NCAAB lines with blanks. For a row that has no line now,
+    take the line the last published player_props.json had for the same sport, game, player and stat, if that file is
+    at most max_age_h old. The side is re-derived from the new projection; the old price and book are kept only when
+    the side is unchanged. The note says the line is carried. Returns (entries, number carried)."""
+    if not old_doc or not entries:
+        return entries, 0
+    now = now or dt.datetime.now(dt.timezone.utc)
+    try:
+        upd = dt.datetime.fromisoformat(str(old_doc.get("updated_at", "")).replace("Z", "+00:00"))
+    except ValueError:
+        return entries, 0
+    if (now - upd).total_seconds() > max_age_h * 3600:
+        return entries, 0
+    old = {}
+    for r in old_doc.get("props") or []:
+        # a line that was itself carried is not carried again (no stale line living on update after update)
+        if isinstance(r, dict) and r.get("line") is not None and "Line from the" not in str(r.get("note", "")):
+            old[(r.get("sport"), r.get("game"), r.get("player"), r.get("stat"))] = r
+    when = upd.astimezone(dt.timezone(dt.timedelta(hours=-8))).strftime("%-I:%M %p")
+    try:
+        from zoneinfo import ZoneInfo
+        when = upd.astimezone(ZoneInfo("America/Los_Angeles")).strftime("%-I:%M %p")
+    except Exception:
+        pass
+    out, n = [], 0
+    for e in entries:
+        o = old.get((e.get("sport"), e.get("game"), e.get("player"), e.get("stat")))
+        if e.get("line") is not None or o is None:
+            out.append(e)
+            continue
+        try:
+            line, proj = float(o["line"]), float(e.get("model_projection", e.get("projection")))
+        except (TypeError, ValueError):
+            out.append(e)
+            continue
+        unit = str(e.get("stat", "")).lower()
+        side = "Over" if proj >= line else "Under"
+        price, book = (o.get("price", ""), o.get("book", "")) if o.get("side") == side else ("", "")
+        gap = abs(proj - line)
+        e = dict(e)
+        e.update({"market_line": f"{line:g}", "line": line, "side": side, "price": price, "book": book,
+                  "edge": f"Model {proj:.1f} {unit} vs line {line:g}, {side}" + (f" by {gap:.1f}" if gap >= 0.05 else " (no lean)"),
+                  "label": f"{e.get('player')} {side} {line:g} {unit}" + (f", {price} {book}" if price else ", price not posted"),
+                  "note": (str(e.get("note", "")).rstrip(". ") + f". Line from the {when} PT update; recheck it at the book.").lstrip(". ")})
+        out.append(e)
+        n += 1
+    return out, n
+
+
+def trim_lineless_props(entries: list[dict], per_game: int = PROPS_NOLINE_PER_GAME) -> list[dict]:
+    """Projection-only rows (no line posted) are kept only for games where no player has a posted line, at most
+    per_game of them (the highest projections first). Dec 9 2026: 228 of 274 rows were blank lines on the site."""
+    lined_games = {(e.get("sport"), e.get("game")) for e in entries if e.get("line") is not None}
+    kept, per = [], {}
+    lineless = sorted([e for e in entries if e.get("line") is None],
+                      key=lambda e: -float(e.get("model_projection") or 0))
+    for e in lineless:
+        k = (e.get("sport"), e.get("game"))
+        if k in lined_games or per.get(k, 0) >= per_game:
+            continue
+        per[k] = per.get(k, 0) + 1
+        kept.append(e)
+    keep_ids = {id(e) for e in kept}
+    return [e for e in entries if e.get("line") is not None or id(e) in keep_ids]
+
+
 def build_props_doc(entries: list[dict]) -> dict:
     """player_props.json: entries with a market line first, then the rest, capped at 300.
     Fields: sport, game, player, stat (Points, Rebounds, Assists, Shots on goal), projection and market_line (text, kept for
     older readers), line (number or null), side (Over/Under), price, book, model_projection (number), edge (a plain
     sentence), label (ready to show), note."""
-    ent = sorted(entries, key=lambda e: (e["market_line"] == "", e["sport"], e["game"]))[:300]
+    ent = sorted(trim_lineless_props(entries), key=lambda e: (e["market_line"] == "", e["sport"], e["game"]))[:300]
     out = []
     for e in ent:
         row = {k: _clean(e[k]) for k in ("sport", "game", "player", "stat", "projection", "market_line")}

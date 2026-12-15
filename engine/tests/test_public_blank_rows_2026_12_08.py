@@ -3,6 +3,7 @@ empty rows). Rows with only some splits stay, and the guard must not put the bla
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -66,7 +67,7 @@ def _guard_repo(tmp_path, origin_rows, new_rows):
     _git(repo, "commit", "-q", "-m", "origin")
     (repo / "public.json").write_text(json.dumps({"updated_at": "2026-12-09T04:30:00Z", "games": new_rows}))
     subprocess.run([sys.executable, str(GUARD), "--ref", "HEAD", "--repo", str(repo)],
-                   check=True, capture_output=True, text=True)
+                   check=True, capture_output=True, text=True, env={**os.environ, "GUARD_NOW": "2026-12-09T04:30:00Z"})
     return json.loads((repo / "public.json").read_text())["games"]
 
 

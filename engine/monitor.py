@@ -219,11 +219,20 @@ def steam_check(sport, an_id, ts, snap):
     return out
 
 
+def _valid_price(v):
+    """American odds are at least 100 away from zero. Dec 12-13: a spread-odds field held -2.5 / -2.0 (a line, not a price), the
+    rows could not be settled ('invalid American odds') and sat open for days. Anything else is treated as not posted."""
+    try:
+        return v if v is not None and abs(float(v)) >= 100 else None
+    except (TypeError, ValueError):
+        return None
+
+
 def side_price(snap, market, toward):
     if market == "spread":
-        return snap.get("spread_odds_home") if toward == "home" else snap.get("spread_odds_away")
+        return _valid_price(snap.get("spread_odds_home") if toward == "home" else snap.get("spread_odds_away"))
     if market == "moneyline":
-        return snap.get("ml_home") if toward == "home" else snap.get("ml_away")
+        return _valid_price(snap.get("ml_home") if toward == "home" else snap.get("ml_away"))
     return -110
 
 
@@ -466,6 +475,13 @@ def run(args):
     moves = _newest_per_market(moves)
     la_open = [o for o in openv if o[1].get("lookahead")]
     openv = [o for o in openv if not o[1].get("lookahead")]
+    _now_utc = pd.Timestamp.now(tz="UTC")   # a game that has started or finished is not a bet any more (Dec 9: Spurs at Memphis stayed listed)
+    def _not_started(o):
+        try:
+            return pd.Timestamp(o[1]["start_utc"]) > _now_utc
+        except Exception:
+            return True
+    openv = [o for o in openv if _not_started(o)]
     base_snaps = [s for s in snaps if not s.get("lookahead")]
     # ---- feeds
     upd = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")

@@ -30,6 +30,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import os
 import subprocess
 import re
 from pathlib import Path
@@ -42,6 +43,9 @@ FEEDS = ["games", "football_week", "lookahead", "odds_check", "injuries", "playe
          "results", "health", "picks"]
 SPORT_LISTS = {"games": ["games"], "football_week": ["games"], "lookahead": ["games", "ufc"], "public": ["games"], "model": ["flags"],
                "moves": ["moves", "opening_value"]}
+
+
+LIST_CAPS = {("moves", "moves"): 40, ("moves", "opening_value"): 20}   # same as betting_model.feed.CAPS
 
 
 def ts(doc) -> dt.datetime | None:
@@ -58,7 +62,18 @@ def upcoming(row: dict, now: dt.datetime) -> bool:
     try:
         return dt.datetime.fromisoformat(str(t).replace("Z", "+00:00")) > now
     except Exception:
-        return True
+        pass
+    m = re.match(r"\w{3} (\w{3}) (\d{1,2}), (\d{1,2}:\d{2} [AP]M) PT", str(t))   # moves/opening_value text: "Mon Dec 14, 5:15 PM PT"
+    if m:
+        try:
+            lt = dt.datetime.strptime(f"{m.group(1)} {m.group(2)} {m.group(3)}", "%b %d %I:%M %p")
+            for yr in (now.astimezone(PT).year, now.astimezone(PT).year + 1):
+                cand = lt.replace(year=yr, tzinfo=PT)
+                if abs((cand - now).days) < 200:
+                    return cand > now
+        except Exception:
+            pass
+    return True
 
 
 def ref_doc(repo: Path, ref: str, name: str):
@@ -291,7 +306,9 @@ def main() -> int:
     ap.add_argument("--repo", default=".")
     a = ap.parse_args()
     repo = Path(a.repo)
-    now = dt.datetime.now(dt.timezone.utc)
+    # GUARD_NOW: fixed clock for the regression tests (their sample games are dated Dec 2026)
+    now = (dt.datetime.fromisoformat(os.environ['GUARD_NOW'].replace('Z', '+00:00')) if os.environ.get('GUARD_NOW')
+           else dt.datetime.now(dt.timezone.utc))
     for name in FEEDS:
         p = repo / f"{name}.json"
         old, old_raw = ref_doc(repo, a.ref, f"{name}.json")
@@ -322,6 +339,9 @@ def main() -> int:
             if add:
                 lost = sorted({str(r.get("sport", "")).upper() for r in add})
                 new[key] = rows_new + add
+                cap = LIST_CAPS.get((name, key))
+                if cap and len(new[key]) > cap:   # restored rows must not push a list over validate_feeds' cap (Dec 12-13: opening_value 21 > 20, 18 backup runs failed validation)
+                    new[key] = new[key][:cap]
                 changed = True
                 print(f"guard: {name}.json {key} lost {lost} ({len(add)} upcoming rows); restored them from {a.ref}")
         for key in DAY_LISTS.get(name, []):

@@ -50,11 +50,13 @@ def main():
          else FAILURES.append({"source": label, "url": "", "error": detail[:80]}))
 
     # ESPN scoreboards and injuries
+    espn_games = {}     # sport -> ESPN game count today (None = ESPN failed); tells "no games today" from an outage
     for sp, path in source_merge.ESPN_PATH.items():
         r, lat, err = probe(f"https://site.api.espn.com/apis/site/v2/sports/{path}/scoreboard?dates={d:%Y%m%d}"
                             + source_merge.ESPN_EXTRA.get(sp, ""))
         ev = r.json().get("events", []) if r is not None and r.status_code == 200 else []
         odds = sum(1 for e in ev if e["competitions"][0].get("odds"))
+        espn_games[sp] = len(ev) if r is not None and r.status_code == 200 else None
         add("ESPN scoreboard", "ESPN scoreboard", "schedule, scores, DraftKings line", sp.upper(), "spread, total, moneyline",
             r is not None and r.status_code == 200, lat, err or f"{len(ev)} games, {odds} with odds")
     for sp in ("nba", "nhl", "nfl", "ncaaf"):
@@ -83,9 +85,12 @@ def main():
         cz = sum(1 for x in g if (x.get("markets") or {}).get("123", {}).get("event"))
         sp_ = sum(1 for x in g if (((x.get("markets") or {}).get("15") or {}).get("event", {}).get("spread") or [{}])[0]
                   .get("bet_info", {}).get("tickets", {}).get("percent") is not None)
+        # Dec 9 2026: 0 NBA games on an NBA off day (ESPN also lists 0) was logged as an Action Network failure
+        no_slate = ok and not g and sp not in ("nfl", "ncaaf") and espn_games.get(sp) == 0
         add("Action Network", "Action Network odds", "8-book lines incl. Caesars, opener, public splits", sp.upper(),
-            "spread, total, moneyline, public splits", ok and len(g) > 0, lat,
-            err or f"{len(g)} games, Caesars quoted on {cz}, public splits on {sp_}")
+            "spread, total, moneyline, public splits", ok and (len(g) > 0 or no_slate), lat,
+            err or (f"no {sp.upper()} games today (ESPN lists none either)" if no_slate
+                    else f"{len(g)} games, Caesars quoted on {cz}, public splits on {sp_}"))
     r, lat, err = probe("https://www.actionnetwork.com/nba/props/points", headers={"User-Agent": "Mozilla/5.0"})
     add("Action Network props page", "Action Network props page", "consensus prop lines (fallback)", "NBA, NCAAB, NFL",
         "props", r is not None and r.status_code == 200, lat, err or f"HTTP {r.status_code}")
@@ -110,7 +115,7 @@ def main():
     r, lat, err = probe(f"https://barttorvik.com/{d.year + (1 if d.month >= 8 else 0)}_super_sked.json")
     ok = r is not None and r.status_code == 200
     add("BartTorvik T-Rank", "BartTorvik", "NCAAB ratings and predicted margins", "NCAAB", "spread, total", ok, lat,
-        err or f"{len(r.json()) if ok else 0} games in schedule file")
+        err or (f"{len(r.json())} games in schedule file" if ok else f"HTTP {r.status_code}, schedule file not served"))
     r, lat, err = probe("https://moneypuck.com/moneypuck/playerData/careers/gameByGame/regular/teams/BOS.csv", timeout=60)
     ok = r is not None and r.status_code == 200
     last = max((ln.split(",")[7] for ln in r.text.splitlines()[1:] if ln.count(",") > 8), default="") if ok else ""
@@ -126,8 +131,16 @@ def main():
         err or ("page has data" if ok else "no data block"))
     t = time.time()
     rows, url = nba_official.report(d)
-    add("NBA official injury report", nba_official.SRC, "official NBA injury statuses", "NBA", "injuries", len(rows) > 0,
-        round(time.time() - t, 2), f"{len(rows)} players in {url.rsplit('/', 1)[-1] if url else 'no report'}")
+    info = dict(nba_official.LAST_INFO)
+    nba_ok = len(rows) > 0 or bool(url and info.get("valid"))
+    nba_detail = f"{len(rows)} players in {url.rsplit('/', 1)[-1] if url else 'no report'}"
+    if url and not rows and info.get("valid"):
+        nba_detail += (f" (teams not yet submitted: {info.get('not_submitted', 0)})" if info.get("not_submitted")
+                       else " (no games on the report)")
+    elif url and not rows:
+        nba_detail += " (PDF parsed to 0 rows, layout change?)"
+    add("NBA official injury report", nba_official.SRC, "official NBA injury statuses", "NBA", "injuries", nba_ok,
+        round(time.time() - t, 2), nba_detail)
     t = time.time()
     log = nba_stats.team_game_log("2026-27", current=True)
     add("stats.nba.com", nba_stats.SRC, "NBA pace and efficiency", "NBA", "spread", not log.empty, round(time.time() - t, 2),

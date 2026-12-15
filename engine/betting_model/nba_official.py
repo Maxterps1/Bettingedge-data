@@ -32,6 +32,18 @@ PLAY_PROB = {"Out": 0.0, "Doubtful": 0.15, "Questionable": 0.5, "Probable": 0.9,
 _W = r"[A-Za-z'.\-]+(?: [A-Za-z'.\-]+)*"
 ROW = re.compile(r"(?P<name>(?=[A-Z])" + _W + r", " + _W + r")\s{2,}(?P<status>" + "|".join(STATUSES) + r")\b")
 MATCHUP = re.compile(r"\b([A-Z]{2,4})@([A-Z]{2,4})\b")
+# Dec 9 2026: on a day with no NBA games the morning reports list only tomorrow's teams as "NOT YET SUBMITTED"
+# (no player rows). That is a valid report, not a parse failure; LAST_INFO says why a report had 0 rows.
+LAST_INFO: dict = {}
+
+
+def report_info(text: str, rows: list[dict]) -> dict:
+    """{"rows", "matchups", "not_submitted", "valid"}: valid = a real report page (has the Injury Report header and
+    either player rows or matchups whose teams have not submitted yet)."""
+    ns = len(re.findall(r"NOT YET SUBMITTED", text))
+    mus = len(set(MATCHUP.findall(text)))
+    valid = "Injury Report:" in text and (bool(rows) or ns > 0 or mus == 0)
+    return {"rows": len(rows), "matchups": mus, "not_submitted": ns, "valid": valid}
 
 
 def season_label(d: dt.date) -> str:
@@ -84,6 +96,7 @@ def parse_text(text: str) -> list[dict]:
 def report(d: dt.date | None = None) -> tuple[list[dict], str]:
     """Latest official report for date d (Pacific). Returns (rows, pdf url or '')."""
     d = d or dt.datetime.now(dt.timezone(dt.timedelta(hours=-8))).date()
+    LAST_INFO.clear()
     url = latest_pdf_url(d)
     if not url:
         return [], ""
@@ -91,7 +104,11 @@ def report(d: dt.date | None = None) -> tuple[list[dict], str]:
     cache.parent.mkdir(parents=True, exist_ok=True)
     if cache.exists():
         with gzip.open(cache, "rt") as f:
-            return parse_text(f.read()), url
+            text = f.read()
+        rows = parse_text(text)
+        LAST_INFO.clear()
+        LAST_INFO.update(report_info(text, rows), url=url)
+        return rows, url
     try:
         r = requests.get(url, headers=UA, timeout=30)
         if r.status_code != 200 or not r.content.startswith(b"%PDF"):
@@ -108,7 +125,10 @@ def report(d: dt.date | None = None) -> tuple[list[dict], str]:
     with gzip.open(cache, "wt") as f:
         f.write(text)
     rows = parse_text(text)
-    if rows:
+    info = report_info(text, rows)
+    LAST_INFO.clear()
+    LAST_INFO.update(info, url=url)
+    if rows or info["valid"]:   # 0 rows with every team "NOT YET SUBMITTED" (or no games) is a valid report
         SUCCESSES[SRC] = SUCCESSES.get(SRC, 0) + 1
     else:
         FAILURES.append({"source": SRC, "url": url, "error": "PDF parsed to 0 rows (layout change?)"})
