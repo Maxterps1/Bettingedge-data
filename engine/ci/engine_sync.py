@@ -36,7 +36,7 @@ STATE = ["history/tracking.sqlite", "bets/bets.sqlite", "bets/ufc_paper.json", "
          # weekly retune decision log (rollback guard reads it) and last-run status: kept across box resets
          "history/retune_log.jsonl", "history/weekly_retune_status.json",
          # self-learning rules (pick_gates 'learned' gate) and their decision log (rollback reads it)
-         "history/learned_rules.json", "history/learn_log.jsonl",
+         "history/learned_rules.json", "history/learn_log.jsonl", "history/trials_state.json",
          # player-prop Under log (props_under.py) and the per-sport totals Under backtest rules (totals_under_backtest.py)
          "alerts/props_under_log.json", "history/totals_lean_rules.json",
          # model parameters: only the weekly retune (box or backup) changes them; the box adopts a backup retune

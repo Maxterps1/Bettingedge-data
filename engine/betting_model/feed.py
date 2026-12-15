@@ -23,7 +23,7 @@ SPORT_LABEL = {"nba": "NBA", "nhl": "NHL", "ncaab": "NCAAB", "nfl": "NFL", "ncaa
 
 PICK_KEYS = ["sport", "game", "tip_time", "pick", "line", "price", "book", "checked_at", "confidence", "edge", "reasoning", "risk"]
 PICK_OPTIONAL = ["units", "sharp_signal"]   # 2026-12-15: optional, after PICK_KEYS, in this order (PICKS_FORMAT.md)
-RESULTS_OPTIONAL = ("scorecard",)            # 2026-12-15: optional trailing results.json keys (PICKS_FORMAT.md)
+RESULTS_OPTIONAL = ("scorecard", "trials", "model_compare")            # 2026-12-15: optional trailing results.json keys (PICKS_FORMAT.md)
 PREGAME_KEYS = ["date", "sport", "game", "pick", "tip_time", "status", "reason", "checked_at"]
 FLAG_KEYS = ["sport", "game", "model_line", "market_line", "gap", "note"]
 GAME_KEYS = ["sport", "game", "tip_time", "locksai_margin", "locksai_total", "locksai_win_prob_home",
@@ -940,12 +940,14 @@ def validate_extra(name: str, doc: dict) -> list[str]:
         _keys = [k for k in doc if k not in RESULTS_OPTIONAL]
         _check(_keys in (RESULTS_BASE_KEYS, RESULTS_BASE_KEYS + RESULTS_NEW_KEYS,
                                   RESULTS_BASE_KEYS + RESULTS_NEW_KEYS + RESULTS_ALERT_KEY), f"results: top keys {list(doc)}", e)
+        for _k in ("trials", "model_compare"):
+            _check(_k not in doc or (isinstance(doc[_k], dict) and _is_plain(doc[_k].get("model_version"))), f"results.{_k}", e)
         if "scorecard" in doc:
             sc = doc["scorecard"]
             _check(isinstance(sc, dict) and list(sc) == ["note", "categories"], "results.scorecard keys", e)
             for c, v in ((sc.get("categories") or {}) if isinstance(sc, dict) else {}).items():
                 _check(list(v) == ["label", "status", "status_note", "combined", "by_sport"], f"results.scorecard.{c} keys", e)
-                _check(v.get("status") in ("picks", "tracking only"), f"results.scorecard.{c}.status", e)
+                _check(v.get("status") in ("picks", "tracking only", "trial"), f"results.scorecard.{c}.status", e)
                 for s, rr in [("combined", v.get("combined") or {})] + list((v.get("by_sport") or {}).items()):
                     _strs(rr, SCORE_KEYS, f"results.scorecard.{c}.{s}", e, ints=("plays", "wins", "losses", "pushes", "clv_plays"))
         if "open_bet_alerts" in doc:

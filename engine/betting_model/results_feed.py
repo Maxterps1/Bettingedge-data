@@ -123,6 +123,8 @@ def build_results(today: dt.date) -> tuple[dict, dict]:
     try:                                   # 2026-12-15: per-sport + combined records, CLV %, sized units, status
         from . import scorecard
         doc["scorecard"] = scorecard.build()
+        from . import trials                # trial changes + new-vs-old model head-to-head (2026-12-15)
+        doc["trials"], doc["model_compare"] = trials.build(today)
     except Exception as ex:               # never block results.json on the extra block
         print("scorecard skipped:", repr(ex)[:120])
     return doc, {"summary": summ, "recal": recal, "n_live_moves": n_live, "playbook": pb}

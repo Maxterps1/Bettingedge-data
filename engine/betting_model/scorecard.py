@@ -28,12 +28,15 @@ CATEGORIES = {
     "bet_alert": ("bet_alerts", "Bet alerts", "picks"),
     "totals_lean": ("totals_leans", "Totals leans (Unders)", "tracking only"),
     "props_under_lean": ("props_unders", "Player props Unders", "tracking only"),
+    "totals_spotlight_lean": ("spotlight_unders", "Spotlight Unders (trial: public-overs games)", "trial"),
     "locksai_flag": ("flagged_plays", "locksAI flagged plays (paper)", "tracking only"),
     "opening_value": ("opening_value_signals", "Opening-line value signals", "tracking only"),
     "big_move": ("move_signals", "Big line-move signals", "tracking only"),
 }
 STATUS_NOTE = {"picks": "Posted as picks.",
-               "tracking only": "Tracking only, not picks: logged so locksAI can learn what works."}
+               "tracking only": "Tracking only, not picks: logged so locksAI can learn what works.",
+               "trial": ("Trial lean, low confidence, not proven: shown live and compared against the broad totals "
+                         "leans as the control; rolled back automatically if it does clearly worse.")}
 
 
 def _sign(x: float, pct: bool = False) -> str:
@@ -99,16 +102,18 @@ def _pick_ev() -> dict[tuple[str, str], float]:
 def load_rows(db: Path = DB) -> list[dict]:
     c = sqlite3.connect(db)
     c.row_factory = sqlite3.Row
-    rows = [dict(r) for r in c.execute("select source, date, sport, game, price, clv, result, units, note from tracked "
+    rows = [dict(r) for r in c.execute("select source, date, sport, game, market, toward, line, price, clv, result, units, note from tracked "
                                        "where result in ('W','L','P')")]
     flags, picks = _flag_ev(), _pick_ev()
     for r in rows:
         r["stake"] = None
+        r["ev_value"] = None
         if r["source"] == "locksai_flag":
             m = re.search(r"id (\d+)", str(r.get("note") or ""))
             if m and int(m.group(1)) in flags:
                 ev, pr = flags[int(m.group(1))]
-                r["stake"] = sizing.units_for(ev, pr)
+                r["stake"] = sizing.units_for(ev, pr, force=True)
+                r["ev_value"] = ev
         elif r["source"] == "daily_pick":
             r["stake"] = picks.get((str(r["date"]), " ".join(str(r["game"]).lower().split())))
     return rows
@@ -119,7 +124,7 @@ def build(db: Path = DB) -> dict:
     cats = {}
     for src, (key, label, status) in CATEGORIES.items():
         rs = [r for r in rows if r["source"] == src]
-        if not rs and src not in ("daily_pick", "bet_alert", "totals_lean", "props_under_lean"):
+        if not rs and src not in ("daily_pick", "bet_alert", "totals_lean", "props_under_lean", "totals_spotlight_lean"):
             continue
         by = {}
         for sp in sorted({str(r["sport"] or "").upper() for r in rs} - {""}):

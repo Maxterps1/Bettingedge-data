@@ -34,12 +34,12 @@ def test_sharp_signal_info_only():
 def test_scorecard(tmp_path, monkeypatch):
     db = tmp_path / "t.sqlite"
     c = sqlite3.connect(db)
-    c.execute("create table tracked (key text, source text, date text, sport text, game text, price real, clv real, "
+    c.execute("create table tracked (key text, source text, date text, sport text, game text, market text, toward text, line real, price real, clv real, "
               "result text, units real, note text)")
-    rows = [("a", "daily_pick", "2026-12-14", "nba", "A at B", -110, 1.0, "W", 0.91, ""),
-            ("b", "daily_pick", "2026-12-14", "nhl", "C at D", -110, -0.5, "L", -1.0, ""),
-            ("c", "locksai_flag", "2026-12-14", "nba", "E at F", -110, None, "P", 0.0, "paper bet id 9")]
-    c.executemany("insert into tracked values (?,?,?,?,?,?,?,?,?,?)", rows)
+    rows = [("a", "daily_pick", "2026-12-14", "nba", "A at B", "spread", "home", -3, -110, 1.0, "W", 0.91, ""),
+            ("b", "daily_pick", "2026-12-14", "nhl", "C at D", "total", "under", 6, -110, -0.5, "L", -1.0, ""),
+            ("c", "locksai_flag", "2026-12-14", "nba", "E at F", "spread", "away", 4, -110, None, "P", 0.0, "paper bet id 9")]
+    c.executemany("insert into tracked values (?,?,?,?,?,?,?,?,?,?,?,?,?)", rows)
     c.commit()
     monkeypatch.setattr(scorecard, "BETS_DB", tmp_path / "none.sqlite")
     monkeypatch.setattr(scorecard, "PICKS_LOG", tmp_path / "nolog")
@@ -102,3 +102,21 @@ def test_feed_validation_new_fields():
     assert feed.validate_extra("pregame", doc) == []
     doc["checks"][0]["status"] = "maybe"
     assert feed.validate_extra("pregame", doc)
+
+
+def test_trials_rollback_and_compare(tmp_path, monkeypatch):
+    from betting_model import trials
+    monkeypatch.setattr(trials, "STATE", tmp_path / "trials_state.json")
+    rows = []
+    for i in range(60):   # sized plays lose on big stakes, win on small ones: sized ROI far below flat
+        big = i % 2 == 0
+        rows.append({"source": "locksai_flag", "date": "2026-12-20", "sport": "nba", "game": f"g{i}", "market": "spread",
+                     "toward": "home", "line": -3, "price": -110, "clv": 0.5, "result": "L" if big else "W",
+                     "units": -1.0 if big else 0.91, "note": "", "stake": 2.0 if big else 0.5, "ev_value": None})
+    monkeypatch.setattr(trials.scorecard, "load_rows", lambda: rows)
+    t, c = trials.build()
+    st = {i["key"]: i["status"] for i in t["items"]}
+    assert st["edge_sizing"] == "rolled back" and st["sharp_signal"] == "info only"
+    assert not trials.is_live("edge_sizing")
+    assert sizing.units_for(0.05, -110) == 1.0 and sizing.units_for(0.05, -110, force=True) == 1.5
+    assert c["control"]["combined"]["plays"] == 60 and "NBA" in c["trial"]["by_sport"]

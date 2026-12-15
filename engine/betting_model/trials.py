@@ -1,0 +1,152 @@
+"""Trial changes and the new-vs-old model head-to-head (added 2026-12-15).
+
+Owner direction (2026-12-15): promising changes go LIVE as labeled trials even before they clear the strict
+out-of-sample bar, as long as they are not clearly worse. The old behavior stays as a tracked control, every trial is
+scored against it, and a trial that underperforms is rolled back automatically (history/trials_state.json).
+
+results.json gets two optional keys (PICKS_FORMAT.md):
+  trials        = {"model_version", "note", "items": [{"key","label","status","started","control","rule","evidence",
+                   "control_rec": REC, "trial_rec": REC}]}
+  model_compare = {"model_version", "since", "note", "control": BLOCK, "trial": BLOCK,
+                   "features": {key: {"label", "control": REC, "trial": REC}}, "history": {"control": BLOCK, "trial": BLOCK}}
+  BLOCK = {"label", "combined": REC, "by_sport": {SPORT: REC}}; REC as in scorecard.py (units/roi of the trial side use
+  the trial's stake sizes, so roi = units won / units staked).
+Plays compared: daily picks, bet alerts and locksAI flagged plays (graded). Control = old model: every play, flat 1 unit.
+Trial = new model: the learned per-sport gates (e.g. the NCAAB 4% edge bar) applied where the play's edge was logged,
+and edge-based sizing (sizing.py). The nightly settle (results.py -> results_feed.build_results) refreshes both blocks
+and runs the rollback check.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+from pathlib import Path
+
+from . import scorecard, sizing
+
+ROOT = Path(__file__).resolve().parent.parent
+STATE = ROOT / "history" / "trials_state.json"
+MODEL_VERSION = "locksAI 2026-12-15 (trial: edge sizing, learned per-sport gates, 2-4 leg parlay rules)"
+SINCE = "2026-12-15"
+SOURCES = ("daily_pick", "bet_alert", "locksai_flag")
+MIN_PLAYS = 50          # rollback is judged only after this many trial-era plays
+ROLLBACK_ROI_GAP = 2.0  # percentage points of ROI the trial may trail the control before it is rolled back
+
+TRIALS = {
+    "edge_sizing": {"label": "Bet size by edge (0.5u to 2u)", "control": "flat 1 unit on every play",
+                    "rule": f"rolled back if, after {MIN_PLAYS}+ sized plays since {SINCE}, its ROI trails flat 1u by {ROLLBACK_ROI_GAP:g}+ points",
+                    "evidence": "88 graded flagged plays Dec 3-14: flat -12.2% ROI, sized -10.3% (less loss, small sample)"},
+    "learned_gates": {"label": "Per-sport learned gates (NCAAB needs a 4% edge)", "control": "every play at the old 2.5% bar",
+                      "rule": f"rolled back by the weekly learning when the rule hurts walk-forward results; also here if after {MIN_PLAYS}+ plays the kept plays' ROI trails all plays by {ROLLBACK_ROI_GAP:g}+ points",
+                      "evidence": "walk-forward Dec 3-14: would have saved about 12 units, mostly from one day (Dec 12)"},
+    "parlay_rules": {"label": "Nightly parlay: 2-4 legs, one per game, gated legs only", "control": "earlier 4 spreads + 4 totals card",
+                     "rule": "rolled back to no parlay (singles only) if after 30 graded parlays it is down 25%+",
+                     "evidence": "no graded history yet; fewer legs cut the house edge the bettor pays"},
+    "sharp_signal": {"label": "Sharp vs public split shown on picks", "control": "not shown",
+                     "rule": "information only; becomes a confidence input only if a walk-forward test shows it helps",
+                     "evidence": "300 graded move signals: following sharp-money moves won 39% (clearly worse), so it is not used to pick"},
+}
+
+
+def load_state() -> dict:
+    try:
+        return json.loads(STATE.read_text())
+    except Exception:
+        return {}
+
+
+def is_live(key: str) -> bool:
+    return load_state().get(key, {}).get("status", "trial") != "rolled back"
+
+
+def _rows() -> list[dict]:
+    rows = [r for r in scorecard.load_rows() if r["source"] in SOURCES]
+    try:
+        from . import learn
+    except Exception:
+        learn = None
+    for r in rows:
+        r["ev"] = None
+        if r.get("stake") is not None:
+            r["ev"] = True
+        keep = True
+        if learn is not None and r.get("ev_value") is not None:
+            try:
+                st, _ = learn.check(str(r["sport"]).lower(), r.get("market"), r.get("toward"), r.get("line"), r.get("price"), r["ev_value"])
+                keep = st != "fail"
+            except Exception:
+                keep = True
+        r["trial_keep"] = keep
+    return rows
+
+
+def _rec_units(rows: list[dict], sized: bool) -> dict:
+    out = scorecard._rec(rows)
+    if sized:
+        staked = sum((r["stake"] if r.get("stake") is not None else 1.0) for r in rows)
+        won = sum(float(r["units"] or 0) * (r["stake"] if r.get("stake") is not None else 1.0) for r in rows)
+        out["units"] = scorecard._sign(won)
+        out["roi"] = scorecard._sign(100 * won / staked, True) if staked else ""
+        out["units_sized"], out["staked_sized"] = out["units"], f"{staked:.2f}"
+    return out
+
+
+def _block(label: str, rows: list[dict], sized: bool) -> dict:
+    sports = sorted({str(r["sport"] or "").upper() for r in rows} - {""})
+    return {"label": label, "combined": _rec_units(rows, sized),
+            "by_sport": {s: _rec_units([r for r in rows if str(r["sport"] or "").upper() == s], sized) for s in sports}}
+
+
+def _roi(rec: dict) -> float | None:
+    try:
+        return float(str(rec["roi"]).rstrip("%"))
+    except (KeyError, ValueError):
+        return None
+
+
+def build(today: dt.date | None = None, write_state: bool = True) -> tuple[dict, dict]:
+    rows = _rows()
+    new = [r for r in rows if str(r["date"]) >= SINCE]
+    old = [r for r in rows if str(r["date"]) < SINCE]
+
+    def pair(rs):
+        return (_block("Old model (control): every play, flat 1 unit", rs, False),
+                _block("New model (trial): learned gates + bet size by edge", [r for r in rs if r["trial_keep"]], True))
+
+    c_new, t_new = pair(new)
+    c_old, t_old = pair(old)
+    feats = {
+        "edge_sizing": {"label": TRIALS["edge_sizing"]["label"], "control": _rec_units(new, False), "trial": _rec_units(new, True)},
+        "learned_gates": {"label": TRIALS["learned_gates"]["label"], "control": _rec_units(new, False),
+                          "trial": _rec_units([r for r in new if r["trial_keep"]], False)},
+    }
+    state = load_state()
+    items = []
+    for key, t in TRIALS.items():
+        st = state.get(key, {}).get("status") or ("info only" if key == "sharp_signal" else "trial")
+        f = feats.get(key)
+        if f and st == "trial" and f["trial"]["plays"] >= MIN_PLAYS:
+            a, b = _roi(f["trial"]), _roi(f["control"])
+            if a is not None and b is not None and a < b - ROLLBACK_ROI_GAP:
+                st = "rolled back"
+                state[key] = {"status": st, "at": dt.date.today().isoformat(),
+                              "why": f"trial ROI {a:+.1f}% vs control {b:+.1f}% over {f['trial']['plays']} plays"}
+        items.append({"key": key, "label": t["label"], "status": st, "started": SINCE, "control": t["control"],
+                      "rule": t["rule"], "evidence": t["evidence"],
+                      "control_rec": f["control"] if f else None, "trial_rec": f["trial"] if f else None})
+    if write_state:
+        try:
+            STATE.parent.mkdir(exist_ok=True)
+            STATE.write_text(json.dumps(state, indent=1) + "\n")
+        except OSError:
+            pass
+    trials = {"model_version": MODEL_VERSION,
+              "note": "Trial changes are live but unproven. Each is scored against the old behavior and rolled back automatically if it does worse.",
+              "items": [{k: v for k, v in i.items() if v is not None} for i in items]}
+    compare = {"model_version": MODEL_VERSION, "since": SINCE,
+               "note": ("Same graded plays, two ways: the old model (every play, flat 1 unit) vs the new model (learned "
+                        "gates, bet size by edge). 'since' is when the new model went live; 'history' replays both on "
+                        "earlier plays, but the learned gates were fit on those same plays, so 'history' flatters the new model; "
+                        "only the live numbers since that date are a fair test. Small samples: expect noise for weeks."),
+               "control": c_new, "trial": t_new, "features": feats, "history": {"control": c_old, "trial": t_old}}
+    return trials, compare

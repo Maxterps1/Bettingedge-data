@@ -9,7 +9,8 @@
 
 Backtest (2026-12-15, every graded locksAI flagged play with a logged model EV, 88 plays Dec 3-14, nothing fitted, so the
 whole sample is out of sample): flat 1u -10.76u (-12.2% ROI); edge-sized -7.26u on 70.75u staked (-10.3% ROI).
-Sizing lost less on 5 of 7 days. Small sample: it only changes stake size, never which plays are posted.
+Sizing lost less on 5 of 7 days. Small sample: it only changes stake size, never which plays are posted. LIVE AS A TRIAL (trials.py): scored
+against flat 1u and rolled back automatically if it does worse.
 """
 from __future__ import annotations
 
@@ -28,7 +29,15 @@ def decimal_odds(price) -> float | None:
     return 1 + p / 100 if p > 0 else 1 + 100 / abs(p)
 
 
-def units_for(ev, price) -> float | None:
+def units_for(ev, price, force: bool = False) -> float | None:
+    """force=True ignores a trial rollback (used to score the trial against its control)."""
+    if not force:
+        try:
+            from . import trials
+            if not trials.is_live("edge_sizing"):
+                return 1.0 if _pos(ev) else None      # rolled back: flat 1 unit
+        except Exception:
+            pass
     try:
         ev = float(ev)
     except (TypeError, ValueError):
@@ -39,6 +48,13 @@ def units_for(ev, price) -> float | None:
     kelly = ev / (d - 1)
     u = round(KELLY_MULT * kelly * BANKROLL_UNITS / STEP) * STEP
     return max(MIN_UNITS, min(MAX_UNITS, u))
+
+
+def _pos(ev) -> bool:
+    try:
+        return float(ev) > 0
+    except (TypeError, ValueError):
+        return False
 
 
 def units_text(u) -> str:

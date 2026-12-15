@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T06:15:06Z",
+  "updated_at": "2026-12-15T06:18:37Z",
   "record": {
     "wins": 39,
     "losses": 61,
@@ -2107,6 +2107,24 @@
         },
         "by_sport": {}
       },
+      "spotlight_unders": {
+        "label": "Spotlight Unders (trial: public-overs games)",
+        "status": "trial",
+        "status_note": "Trial lean, low confidence, not proven: shown live and compared against the broad totals leans as the control; rolled back automatically if it does clearly worse.",
+        "combined": {
+          "plays": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "units": "+0.00",
+          "roi": "",
+          "clv_pct": "",
+          "clv_plays": 0,
+          "units_sized": "",
+          "staked_sized": ""
+        },
+        "by_sport": {}
+      },
       "flagged_plays": {
         "label": "locksAI flagged plays (paper)",
         "status": "tracking only",
@@ -2329,6 +2347,345 @@
             "clv_plays": 48,
             "units_sized": "",
             "staked_sized": ""
+          }
+        }
+      }
+    }
+  },
+  "trials": {
+    "model_version": "locksAI 2026-12-15 (trial: edge sizing, learned per-sport gates, 2-4 leg parlay rules)",
+    "note": "Trial changes are live but unproven. Each is scored against the old behavior and rolled back automatically if it does worse.",
+    "items": [
+      {
+        "key": "edge_sizing",
+        "label": "Bet size by edge (0.5u to 2u)",
+        "status": "trial",
+        "started": "2026-12-15",
+        "control": "flat 1 unit on every play",
+        "rule": "rolled back if, after 50+ sized plays since 2026-12-15, its ROI trails flat 1u by 2+ points",
+        "evidence": "88 graded flagged plays Dec 3-14: flat -12.2% ROI, sized -10.3% (less loss, small sample)",
+        "control_rec": {
+          "plays": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "units": "+0.00",
+          "roi": "",
+          "clv_pct": "",
+          "clv_plays": 0,
+          "units_sized": "",
+          "staked_sized": ""
+        },
+        "trial_rec": {
+          "plays": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "units": "+0.00",
+          "roi": "",
+          "clv_pct": "",
+          "clv_plays": 0,
+          "units_sized": "+0.00",
+          "staked_sized": "0.00"
+        }
+      },
+      {
+        "key": "learned_gates",
+        "label": "Per-sport learned gates (NCAAB needs a 4% edge)",
+        "status": "trial",
+        "started": "2026-12-15",
+        "control": "every play at the old 2.5% bar",
+        "rule": "rolled back by the weekly learning when the rule hurts walk-forward results; also here if after 50+ plays the kept plays' ROI trails all plays by 2+ points",
+        "evidence": "walk-forward Dec 3-14: would have saved about 12 units, mostly from one day (Dec 12)",
+        "control_rec": {
+          "plays": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "units": "+0.00",
+          "roi": "",
+          "clv_pct": "",
+          "clv_plays": 0,
+          "units_sized": "",
+          "staked_sized": ""
+        },
+        "trial_rec": {
+          "plays": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "units": "+0.00",
+          "roi": "",
+          "clv_pct": "",
+          "clv_plays": 0,
+          "units_sized": "",
+          "staked_sized": ""
+        }
+      },
+      {
+        "key": "parlay_rules",
+        "label": "Nightly parlay: 2-4 legs, one per game, gated legs only",
+        "status": "trial",
+        "started": "2026-12-15",
+        "control": "earlier 4 spreads + 4 totals card",
+        "rule": "rolled back to no parlay (singles only) if after 30 graded parlays it is down 25%+",
+        "evidence": "no graded history yet; fewer legs cut the house edge the bettor pays"
+      },
+      {
+        "key": "sharp_signal",
+        "label": "Sharp vs public split shown on picks",
+        "status": "info only",
+        "started": "2026-12-15",
+        "control": "not shown",
+        "rule": "information only; becomes a confidence input only if a walk-forward test shows it helps",
+        "evidence": "300 graded move signals: following sharp-money moves won 39% (clearly worse), so it is not used to pick"
+      }
+    ]
+  },
+  "model_compare": {
+    "model_version": "locksAI 2026-12-15 (trial: edge sizing, learned per-sport gates, 2-4 leg parlay rules)",
+    "since": "2026-12-15",
+    "note": "Same graded plays, two ways: the old model (every play, flat 1 unit) vs the new model (learned gates, bet size by edge). 'since' is when the new model went live; 'history' replays both on earlier plays, but the learned gates were fit on those same plays, so 'history' flatters the new model; only the live numbers since that date are a fair test. Small samples: expect noise for weeks.",
+    "control": {
+      "label": "Old model (control): every play, flat 1 unit",
+      "combined": {
+        "plays": 0,
+        "wins": 0,
+        "losses": 0,
+        "pushes": 0,
+        "units": "+0.00",
+        "roi": "",
+        "clv_pct": "",
+        "clv_plays": 0,
+        "units_sized": "",
+        "staked_sized": ""
+      },
+      "by_sport": {}
+    },
+    "trial": {
+      "label": "New model (trial): learned gates + bet size by edge",
+      "combined": {
+        "plays": 0,
+        "wins": 0,
+        "losses": 0,
+        "pushes": 0,
+        "units": "+0.00",
+        "roi": "",
+        "clv_pct": "",
+        "clv_plays": 0,
+        "units_sized": "+0.00",
+        "staked_sized": "0.00"
+      },
+      "by_sport": {}
+    },
+    "features": {
+      "edge_sizing": {
+        "label": "Bet size by edge (0.5u to 2u)",
+        "control": {
+          "plays": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "units": "+0.00",
+          "roi": "",
+          "clv_pct": "",
+          "clv_plays": 0,
+          "units_sized": "",
+          "staked_sized": ""
+        },
+        "trial": {
+          "plays": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "units": "+0.00",
+          "roi": "",
+          "clv_pct": "",
+          "clv_plays": 0,
+          "units_sized": "+0.00",
+          "staked_sized": "0.00"
+        }
+      },
+      "learned_gates": {
+        "label": "Per-sport learned gates (NCAAB needs a 4% edge)",
+        "control": {
+          "plays": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "units": "+0.00",
+          "roi": "",
+          "clv_pct": "",
+          "clv_plays": 0,
+          "units_sized": "",
+          "staked_sized": ""
+        },
+        "trial": {
+          "plays": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "units": "+0.00",
+          "roi": "",
+          "clv_pct": "",
+          "clv_plays": 0,
+          "units_sized": "",
+          "staked_sized": ""
+        }
+      }
+    },
+    "history": {
+      "control": {
+        "label": "Old model (control): every play, flat 1 unit",
+        "combined": {
+          "plays": 102,
+          "wins": 40,
+          "losses": 62,
+          "pushes": 0,
+          "units": "-13.28",
+          "roi": "-13.0%",
+          "clv_pct": "40%",
+          "clv_plays": 97,
+          "units_sized": "-8.01",
+          "staked_sized": "71.50"
+        },
+        "by_sport": {
+          "NBA": {
+            "plays": 6,
+            "wins": 4,
+            "losses": 2,
+            "pushes": 0,
+            "units": "+3.47",
+            "roi": "+57.9%",
+            "clv_pct": "60%",
+            "clv_plays": 5,
+            "units_sized": "+2.15",
+            "staked_sized": "3.50"
+          },
+          "NCAAB": {
+            "plays": 78,
+            "wins": 31,
+            "losses": 47,
+            "pushes": 0,
+            "units": "-11.62",
+            "roi": "-14.9%",
+            "clv_pct": "39%",
+            "clv_plays": 74,
+            "units_sized": "-6.83",
+            "staked_sized": "57.75"
+          },
+          "NCAAF": {
+            "plays": 2,
+            "wins": 2,
+            "losses": 0,
+            "pushes": 0,
+            "units": "+2.38",
+            "roi": "+119.2%",
+            "clv_pct": "50%",
+            "clv_plays": 2,
+            "units_sized": "+1.43",
+            "staked_sized": "1.25"
+          },
+          "NFL": {
+            "plays": 4,
+            "wins": 0,
+            "losses": 4,
+            "pushes": 0,
+            "units": "-4.00",
+            "roi": "-100.0%",
+            "clv_pct": "50%",
+            "clv_plays": 4,
+            "units_sized": "-3.00",
+            "staked_sized": "3.00"
+          },
+          "NHL": {
+            "plays": 12,
+            "wins": 3,
+            "losses": 9,
+            "pushes": 0,
+            "units": "-3.52",
+            "roi": "-29.3%",
+            "clv_pct": "33%",
+            "clv_plays": 12,
+            "units_sized": "-1.76",
+            "staked_sized": "6.00"
+          }
+        }
+      },
+      "trial": {
+        "label": "New model (trial): learned gates + bet size by edge",
+        "combined": {
+          "plays": 61,
+          "wins": 27,
+          "losses": 34,
+          "pushes": 0,
+          "units": "+1.94",
+          "roi": "+3.7%",
+          "clv_pct": "51%",
+          "clv_plays": 59,
+          "units_sized": "+1.94",
+          "staked_sized": "52.75"
+        },
+        "by_sport": {
+          "NBA": {
+            "plays": 6,
+            "wins": 4,
+            "losses": 2,
+            "pushes": 0,
+            "units": "+2.15",
+            "roi": "+61.5%",
+            "clv_pct": "60%",
+            "clv_plays": 5,
+            "units_sized": "+2.15",
+            "staked_sized": "3.50"
+          },
+          "NCAAB": {
+            "plays": 37,
+            "wins": 18,
+            "losses": 19,
+            "pushes": 0,
+            "units": "+4.12",
+            "roi": "+10.8%",
+            "clv_pct": "56%",
+            "clv_plays": 36,
+            "units_sized": "+4.12",
+            "staked_sized": "38.00"
+          },
+          "NCAAF": {
+            "plays": 2,
+            "wins": 2,
+            "losses": 0,
+            "pushes": 0,
+            "units": "+1.43",
+            "roi": "+114.1%",
+            "clv_pct": "50%",
+            "clv_plays": 2,
+            "units_sized": "+1.43",
+            "staked_sized": "1.25"
+          },
+          "NFL": {
+            "plays": 4,
+            "wins": 0,
+            "losses": 4,
+            "pushes": 0,
+            "units": "-4.00",
+            "roi": "-100.0%",
+            "clv_pct": "50%",
+            "clv_plays": 4,
+            "units_sized": "-4.00",
+            "staked_sized": "4.00"
+          },
+          "NHL": {
+            "plays": 12,
+            "wins": 3,
+            "losses": 9,
+            "pushes": 0,
+            "units": "-1.76",
+            "roi": "-29.3%",
+            "clv_pct": "33%",
+            "clv_plays": 12,
+            "units_sized": "-1.76",
+            "staked_sized": "6.00"
           }
         }
       }

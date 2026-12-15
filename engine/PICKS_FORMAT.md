@@ -190,3 +190,22 @@ A source outage never pulls a pick. picks.json itself is never changed. Only tod
 2 to 4 legs, spreads and totals that pass every gate, never two legs from one game, one book when 2+ legs share their
 best-price book. Adds `ev` and `rules` to the logged file; `model_hit_prob` is the product of each leg's
 market-weighted win chance.
+
+### results.json: optional `trials` and `model_compare` (added 2026-12-15, betting_model/trials.py)
+Trial changes are live but unproven; each is scored against the old behavior (the control) and rolled back
+automatically when it does worse. The nightly settle (results.py) refreshes both.
+```
+"trials": {"model_version": "locksAI 2026-12-15 (...)", "note": "...",
+  "items": [{"key": "edge_sizing"|"learned_gates"|"parlay_rules"|"sharp_signal", "label": "...",
+             "status": "trial"|"rolled back"|"info only", "started": "2026-12-15", "control": "old behavior",
+             "rule": "rollback rule", "evidence": "what the test showed", "control_rec": REC, "trial_rec": REC}]}
+"model_compare": {"model_version": "...", "since": "2026-12-15", "note": "...",
+  "control": BLOCK, "trial": BLOCK,                  # graded plays since 'since' (the fair, live test)
+  "features": {"edge_sizing": {"label", "control": REC, "trial": REC}, "learned_gates": {...}},
+  "history": {"control": BLOCK, "trial": BLOCK}}     # replay on earlier plays (in-sample for the gates: flattering)
+BLOCK = {"label": "...", "combined": REC, "by_sport": {"NBA": REC, ...}}
+```
+REC is the scorecard record (plays, wins, losses, pushes, units, roi, clv_pct, clv_plays, units_sized, staked_sized).
+control = every daily pick, bet alert and flagged play at flat 1 unit. trial = the same plays minus those the learned
+per-sport gates reject (where the edge was logged), sized by edge, so its roi = units won / units staked.
+`control_rec` / `trial_rec` are omitted for trials without a graded record yet (parlay_rules, sharp_signal).
