@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T06:18:37Z",
+  "updated_at": "2026-12-15T06:37:13Z",
   "record": {
     "wins": 39,
     "losses": 61,
@@ -1268,11 +1268,15 @@
     "On trial, skip bet types that keep losing (NBA spread underdogs, NCAAB spread favorites, NHL moneyline underdogs): on 157 later plays it never saw, kept plays went -7.3% vs -10.7% for all (+7.07u), but most of that came from one day, so it only lowers confidence and does not block plays.",
     "On trial, require at least a 5% model edge: on 157 later plays it never saw, kept plays went -8.3% vs -10.7% for all (+7.67u), but most of that came from one day, so it only lowers confidence and does not block plays.",
     "Rule adopted, require at least a 4% model edge in NCAAB: on 111 later plays it never saw, kept plays went -4.3% vs -14.5% for all (+12.48u).",
-    "NBA injury model: shown for information only, not used in numbers (2026-27 test log loss 0.63286 without vs 0.63692 with).",
+    "NBA injury model: used (2026-27 test log loss 0.63286 without vs 0.63692 with).",
     "NHL injury model: used (2026-27 test log loss 0.66972 without vs 0.6693 with).",
-    "NCAAB injury model: shown for information only, not used in numbers (2026-27 test log loss 0.45275 without vs 0.45231 with).",
+    "NCAAB injury model: used (2026-27 test log loss 0.45275 without vs 0.45231 with).",
     "NHL total move, no clear cause: following at the closing number won 59.5% (n=37).",
     "NHL total move, reverse line movement: fading at the closing number won 57.3% (n=293).",
+    "Books shade toward favorites: over 10,340 spread bets in four sports, favorites covered 48.4% (ROI -7.6%) and underdogs 51.6% (ROI -1.6%). Underdogs only break even after the fee, so this is a reason to avoid favorites, not a system.",
+    "Longshots are the most overpriced bets: moneyline longshots (+250 or longer) lost 24% per bet over 4,446 games in five sports, while heavy favorites (-300 or shorter) lost only 2.5%. New trial: bets this long get half size and a caution.",
+    "Primetime favorites covered just 44.6% in the NBA and NFL (446 games), and betting against a big NBA or NFL line move lost 11% per bet. Both are live as small-size trials.",
+    "Getting the number early is the one edge that shows up in every sport tested: the locksAI side at the opening number did better than the same games at the close in the NBA, NCAAB and NFL (average closing-line gain +0.6, +0.39 and +2.46 points). Honest caveat: NBA and NCAAB still lost money after the fee; only the NFL showed a profit, on 157 games.",
     "Big moves mostly happen for a reason the closing line already prices; the value is in getting the number before it moves."
   ],
   "move_playbook": [
@@ -2353,7 +2357,7 @@
     }
   },
   "trials": {
-    "model_version": "locksAI 2026-12-15 (trial: edge sizing, learned per-sport gates, 2-4 leg parlay rules)",
+    "model_version": "locksAI 2026-12-15 (trial: edge sizing, learned per-sport gates, 2-4 leg parlay rules, market-behavior rules)",
     "note": "Trial changes are live but unproven. Each is scored against the old behavior and rolled back automatically if it does worse.",
     "items": [
       {
@@ -2439,11 +2443,338 @@
         "control": "not shown",
         "rule": "information only; becomes a confidence input only if a walk-forward test shows it helps",
         "evidence": "300 graded move signals: following sharp-money moves won 39% (clearly worse), so it is not used to pick"
+      },
+      {
+        "key": "mr_ml_longshot",
+        "label": "Moneyline longshot (+250 or longer)",
+        "status": "trial",
+        "started": "2026-12-15",
+        "control": "no note and full size",
+        "rule": "rolled back if, after 30+ flagged plays since 2026-12-15, the flagged plays out-earn the rest by 2+ ROI points",
+        "evidence": "see market_study in results.json",
+        "control_rec": {
+          "plays": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "units": "+0.00",
+          "roi": "",
+          "clv_pct": "",
+          "clv_plays": 0,
+          "units_sized": "",
+          "staked_sized": ""
+        },
+        "trial_rec": {
+          "plays": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "units": "+0.00",
+          "roi": "",
+          "clv_pct": "",
+          "clv_plays": 0,
+          "units_sized": "+0.00",
+          "staked_sized": "0.00"
+        }
+      },
+      {
+        "key": "mr_prime_fav",
+        "label": "Primetime favorite against the spread (NBA, NFL)",
+        "status": "trial",
+        "started": "2026-12-15",
+        "control": "no note and full size",
+        "rule": "rolled back if, after 30+ flagged plays since 2026-12-15, the flagged plays out-earn the rest by 2+ ROI points",
+        "evidence": "see market_study in results.json",
+        "control_rec": {
+          "plays": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "units": "+0.00",
+          "roi": "",
+          "clv_pct": "",
+          "clv_plays": 0,
+          "units_sized": "",
+          "staked_sized": ""
+        },
+        "trial_rec": {
+          "plays": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "units": "+0.00",
+          "roi": "",
+          "clv_pct": "",
+          "clv_plays": 0,
+          "units_sized": "+0.00",
+          "staked_sized": "0.00"
+        }
+      },
+      {
+        "key": "mr_prime_dog",
+        "label": "Primetime underdog against the spread (NBA, NFL)",
+        "status": "trial",
+        "started": "2026-12-15",
+        "control": "plays without this note",
+        "rule": "rolled back if, after 30+ flagged plays since 2026-12-15, the flagged plays trail the rest by 2+ ROI points",
+        "evidence": "see market_study in results.json",
+        "control_rec": {
+          "plays": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "units": "+0.00",
+          "roi": "",
+          "clv_pct": "",
+          "clv_plays": 0,
+          "units_sized": "",
+          "staked_sized": ""
+        },
+        "trial_rec": {
+          "plays": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "units": "+0.00",
+          "roi": "",
+          "clv_pct": "",
+          "clv_plays": 0,
+          "units_sized": "",
+          "staked_sized": ""
+        }
+      },
+      {
+        "key": "mr_against_big_move",
+        "label": "Betting against a big line move (NBA, NFL)",
+        "status": "trial",
+        "started": "2026-12-15",
+        "control": "no note and full size",
+        "rule": "rolled back if, after 30+ flagged plays since 2026-12-15, the flagged plays out-earn the rest by 2+ ROI points",
+        "evidence": "see market_study in results.json",
+        "control_rec": {
+          "plays": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "units": "+0.00",
+          "roi": "",
+          "clv_pct": "",
+          "clv_plays": 0,
+          "units_sized": "",
+          "staked_sized": ""
+        },
+        "trial_rec": {
+          "plays": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "units": "+0.00",
+          "roi": "",
+          "clv_pct": "",
+          "clv_plays": 0,
+          "units_sized": "+0.00",
+          "staked_sized": "0.00"
+        }
+      },
+      {
+        "key": "mr_hook7_dog",
+        "label": "Football underdog at +7.5",
+        "status": "trial",
+        "started": "2026-12-15",
+        "control": "plays without this note",
+        "rule": "rolled back if, after 30+ flagged plays since 2026-12-15, the flagged plays trail the rest by 2+ ROI points",
+        "evidence": "see market_study in results.json",
+        "control_rec": {
+          "plays": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "units": "+0.00",
+          "roi": "",
+          "clv_pct": "",
+          "clv_plays": 0,
+          "units_sized": "",
+          "staked_sized": ""
+        },
+        "trial_rec": {
+          "plays": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "units": "+0.00",
+          "roi": "",
+          "clv_pct": "",
+          "clv_plays": 0,
+          "units_sized": "",
+          "staked_sized": ""
+        }
+      },
+      {
+        "key": "mr_pop_dog",
+        "label": "Popular team as the underdog (spread)",
+        "status": "trial",
+        "started": "2026-12-15",
+        "control": "plays without this note",
+        "rule": "rolled back if, after 30+ flagged plays since 2026-12-15, the flagged plays trail the rest by 2+ ROI points",
+        "evidence": "see market_study in results.json",
+        "control_rec": {
+          "plays": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "units": "+0.00",
+          "roi": "",
+          "clv_pct": "",
+          "clv_plays": 0,
+          "units_sized": "",
+          "staked_sized": ""
+        },
+        "trial_rec": {
+          "plays": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "units": "+0.00",
+          "roi": "",
+          "clv_pct": "",
+          "clv_plays": 0,
+          "units_sized": "",
+          "staked_sized": ""
+        }
+      },
+      {
+        "key": "mr_bigger_bettors_with",
+        "label": "Bigger bettors on this side (money % well above bets %)",
+        "status": "trial",
+        "started": "2026-12-15",
+        "control": "plays without this note",
+        "rule": "rolled back if, after 30+ flagged plays since 2026-12-15, the flagged plays trail the rest by 2+ ROI points",
+        "evidence": "see market_study in results.json",
+        "control_rec": {
+          "plays": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "units": "+0.00",
+          "roi": "",
+          "clv_pct": "",
+          "clv_plays": 0,
+          "units_sized": "",
+          "staked_sized": ""
+        },
+        "trial_rec": {
+          "plays": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "units": "+0.00",
+          "roi": "",
+          "clv_pct": "",
+          "clv_plays": 0,
+          "units_sized": "",
+          "staked_sized": ""
+        }
+      },
+      {
+        "key": "mr_bigger_bettors_against",
+        "label": "Bigger bettors on the other side",
+        "status": "trial",
+        "started": "2026-12-15",
+        "control": "no note and full size",
+        "rule": "rolled back if, after 30+ flagged plays since 2026-12-15, the flagged plays out-earn the rest by 2+ ROI points",
+        "evidence": "see market_study in results.json",
+        "control_rec": {
+          "plays": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "units": "+0.00",
+          "roi": "",
+          "clv_pct": "",
+          "clv_plays": 0,
+          "units_sized": "",
+          "staked_sized": ""
+        },
+        "trial_rec": {
+          "plays": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "units": "+0.00",
+          "roi": "",
+          "clv_pct": "",
+          "clv_plays": 0,
+          "units_sized": "+0.00",
+          "staked_sized": "0.00"
+        }
+      },
+      {
+        "key": "nba_player_lineup",
+        "label": "NBA player-based lineup ratings",
+        "status": "trial",
+        "started": "2026-12-15",
+        "control": "old team-only ratings + old injury model",
+        "rule": "rolled back automatically if, after 150+ graded games, its log loss is worse than the old model's by 0.003+",
+        "evidence": "2026-27 test (343 games): log loss 0.630 to 0.618, Brier 0.2195 to 0.2148, CLV from the opener +0.41 to +0.56 pts; ATS vs close about 50% either way"
+      },
+      {
+        "key": "nhl_goalie_gsax",
+        "label": "NHL starting-goalie GSAx",
+        "status": "trial",
+        "started": "2026-12-15",
+        "control": "old model (save-percentage goalie adjustment only)",
+        "rule": "rolled back automatically if, after 200+ graded games, its log loss is worse than the old model's by 0.003+",
+        "evidence": "2026-27 test (448 games): log loss 0.6606 to 0.6591, Brier 0.2341 to 0.2334 (small gain)"
+      },
+      {
+        "key": "nfl_epa",
+        "label": "NFL EPA/play ratings",
+        "status": "trial",
+        "started": "2026-12-15",
+        "control": "old points-only ratings",
+        "rule": "rolled back automatically if, after 60+ graded games, its log loss is worse than the old model's by 0.003+",
+        "evidence": "2026-27 test (206 games): margin error down, ATS slightly better, log loss slightly worse (0.6276 to 0.6287): mixed"
+      },
+      {
+        "key": "sharp_pinnacle",
+        "label": "Picks priced against Pinnacle's sharp line",
+        "status": "trial",
+        "started": "2026-12-15",
+        "control": "old ranking (EV only)",
+        "rule": "rolled back automatically if, after 50+ graded boosted plays, their ROI trails the other candidates by 5+ points",
+        "evidence": "Pinnacle lines only logged from Dec 15: no graded history yet"
+      },
+      {
+        "key": "soft_book_lag",
+        "label": "Soft book lagging the sharp line",
+        "status": "trial",
+        "started": "2026-12-15",
+        "control": "old ranking (EV only)",
+        "rule": "rolled back automatically if, after 50+ graded boosted plays, their ROI trails the other candidates by 5+ points",
+        "evidence": "Dec 3-14 snapshots: stale numbers after a move beat the close 63-73% (+0.8 to +1.0 pts) in NBA/NCAAB; win-loss mixed"
+      },
+      {
+        "key": "move_timing",
+        "label": "Line-move prediction (bet now vs wait)",
+        "status": "trial",
+        "started": "2026-12-15",
+        "control": "old ranking (EV only)",
+        "rule": "rolled back automatically if, after 50+ graded boosted plays, their ROI trails the other candidates by 5+ points",
+        "evidence": "2026-27 test: when the model called a 1+ pt move it was right 76% (NBA) / 88% (NCAAB), small samples"
+      },
+      {
+        "key": "ncaab_tier",
+        "label": "Small-college focus (mid/low-major NCAAB weighted up)",
+        "status": "trial",
+        "started": "2026-12-15",
+        "control": "old ranking (EV only)",
+        "rule": "rolled back automatically if, after 50+ graded boosted plays, their ROI trails the other candidates by 5+ points",
+        "evidence": "2026-27 test: betting the model at the opener in mid-majors +13% ROI (86 games), low-majors -1%, majors -1%; tracked plays: majors -3.3%, mid -0.5%, low -7.3%"
       }
     ]
   },
   "model_compare": {
-    "model_version": "locksAI 2026-12-15 (trial: edge sizing, learned per-sport gates, 2-4 leg parlay rules)",
+    "model_version": "locksAI 2026-12-15 (trial: edge sizing, learned per-sport gates, 2-4 leg parlay rules, market-behavior rules)",
     "since": "2026-12-15",
     "note": "Same graded plays, two ways: the old model (every play, flat 1 unit) vs the new model (learned gates, bet size by edge). 'since' is when the new model went live; 'history' replays both on earlier plays, but the learned gates were fit on those same plays, so 'history' flatters the new model; only the live numbers since that date are a fair test. Small samples: expect noise for weeks.",
     "control": {
@@ -2531,6 +2862,222 @@
           "clv_plays": 0,
           "units_sized": "",
           "staked_sized": ""
+        }
+      },
+      "mr_ml_longshot": {
+        "label": "Moneyline longshot (+250 or longer)",
+        "control": {
+          "plays": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "units": "+0.00",
+          "roi": "",
+          "clv_pct": "",
+          "clv_plays": 0,
+          "units_sized": "",
+          "staked_sized": ""
+        },
+        "trial": {
+          "plays": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "units": "+0.00",
+          "roi": "",
+          "clv_pct": "",
+          "clv_plays": 0,
+          "units_sized": "+0.00",
+          "staked_sized": "0.00"
+        }
+      },
+      "mr_prime_fav": {
+        "label": "Primetime favorite against the spread (NBA, NFL)",
+        "control": {
+          "plays": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "units": "+0.00",
+          "roi": "",
+          "clv_pct": "",
+          "clv_plays": 0,
+          "units_sized": "",
+          "staked_sized": ""
+        },
+        "trial": {
+          "plays": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "units": "+0.00",
+          "roi": "",
+          "clv_pct": "",
+          "clv_plays": 0,
+          "units_sized": "+0.00",
+          "staked_sized": "0.00"
+        }
+      },
+      "mr_prime_dog": {
+        "label": "Primetime underdog against the spread (NBA, NFL)",
+        "control": {
+          "plays": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "units": "+0.00",
+          "roi": "",
+          "clv_pct": "",
+          "clv_plays": 0,
+          "units_sized": "",
+          "staked_sized": ""
+        },
+        "trial": {
+          "plays": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "units": "+0.00",
+          "roi": "",
+          "clv_pct": "",
+          "clv_plays": 0,
+          "units_sized": "",
+          "staked_sized": ""
+        }
+      },
+      "mr_against_big_move": {
+        "label": "Betting against a big line move (NBA, NFL)",
+        "control": {
+          "plays": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "units": "+0.00",
+          "roi": "",
+          "clv_pct": "",
+          "clv_plays": 0,
+          "units_sized": "",
+          "staked_sized": ""
+        },
+        "trial": {
+          "plays": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "units": "+0.00",
+          "roi": "",
+          "clv_pct": "",
+          "clv_plays": 0,
+          "units_sized": "+0.00",
+          "staked_sized": "0.00"
+        }
+      },
+      "mr_hook7_dog": {
+        "label": "Football underdog at +7.5",
+        "control": {
+          "plays": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "units": "+0.00",
+          "roi": "",
+          "clv_pct": "",
+          "clv_plays": 0,
+          "units_sized": "",
+          "staked_sized": ""
+        },
+        "trial": {
+          "plays": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "units": "+0.00",
+          "roi": "",
+          "clv_pct": "",
+          "clv_plays": 0,
+          "units_sized": "",
+          "staked_sized": ""
+        }
+      },
+      "mr_pop_dog": {
+        "label": "Popular team as the underdog (spread)",
+        "control": {
+          "plays": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "units": "+0.00",
+          "roi": "",
+          "clv_pct": "",
+          "clv_plays": 0,
+          "units_sized": "",
+          "staked_sized": ""
+        },
+        "trial": {
+          "plays": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "units": "+0.00",
+          "roi": "",
+          "clv_pct": "",
+          "clv_plays": 0,
+          "units_sized": "",
+          "staked_sized": ""
+        }
+      },
+      "mr_bigger_bettors_with": {
+        "label": "Bigger bettors on this side (money % well above bets %)",
+        "control": {
+          "plays": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "units": "+0.00",
+          "roi": "",
+          "clv_pct": "",
+          "clv_plays": 0,
+          "units_sized": "",
+          "staked_sized": ""
+        },
+        "trial": {
+          "plays": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "units": "+0.00",
+          "roi": "",
+          "clv_pct": "",
+          "clv_plays": 0,
+          "units_sized": "",
+          "staked_sized": ""
+        }
+      },
+      "mr_bigger_bettors_against": {
+        "label": "Bigger bettors on the other side",
+        "control": {
+          "plays": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "units": "+0.00",
+          "roi": "",
+          "clv_pct": "",
+          "clv_plays": 0,
+          "units_sized": "",
+          "staked_sized": ""
+        },
+        "trial": {
+          "plays": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "units": "+0.00",
+          "roi": "",
+          "clv_pct": "",
+          "clv_plays": 0,
+          "units_sized": "+0.00",
+          "staked_sized": "0.00"
         }
       }
     },
@@ -2690,5 +3237,748 @@
         }
       }
     }
+  },
+  "timing_guide": [
+    {
+      "sport": "NBA",
+      "market": "spread",
+      "when": "Early: take a number you like the day before or the morning of, not at tip-off.",
+      "why": "41.0% of NBA spreads still move at 24 hours (about 0.55 points) and 55.0% at 12 hours; only 0.51 points are left at 3 hours. The locksAI side at the opening number returned -0.6% vs -2.8% at the close on the same 832 games (average closing-line gain +0.6 points). Closing lines are more accurate than openers (14.4 vs 14.08 average points off the final margin), so waiting means paying for a slightly sharper number.",
+      "confidence": "low to medium"
+    },
+    {
+      "sport": "NBA",
+      "market": "total",
+      "when": "Early, especially if the number is already moving your way.",
+      "why": "Totals move more than spreads: about 1.9 points are still to come at 24 hours and 1.2 at 12 hours, and the move continues the same way 55.0% of the time at 12 hours.",
+      "confidence": "low"
+    },
+    {
+      "sport": "NBA",
+      "market": "moneyline",
+      "when": "Early for underdogs and favorites alike; avoid longshots (+250 or longer) at any time.",
+      "why": "About 1.3 win-chance points are still to come at 24 hours and 0.8 at 3 hours.",
+      "confidence": "low"
+    },
+    {
+      "sport": "NCAAB",
+      "market": "spread",
+      "when": "Early: take a number you like the day before or the morning of, not at tip-off.",
+      "why": "57.0% of NCAAB spreads still move at 24 hours (about 0.88 points) and 53.0% at 12 hours; only 0.40 points are left at 3 hours. The locksAI side at the opening number returned -1.4% vs -4.9% at the close on the same 2366 games (average closing-line gain +0.39 points). Closing lines are more accurate than openers (11.48 vs 11.45 average points off the final margin), so waiting means paying for a slightly sharper number.",
+      "confidence": "low to medium"
+    },
+    {
+      "sport": "NCAAB",
+      "market": "total",
+      "when": "Early, especially if the number is already moving your way.",
+      "why": "Totals move more than spreads: about 1.2 points are still to come at 24 hours and 1.1 at 12 hours, and the move continues the same way 66.0% of the time at 12 hours.",
+      "confidence": "low"
+    },
+    {
+      "sport": "NCAAB",
+      "market": "moneyline",
+      "when": "Early for underdogs and favorites alike; avoid longshots (+250 or longer) at any time.",
+      "why": "About 1.7 win-chance points are still to come at 24 hours and 0.5 at 3 hours.",
+      "confidence": "low"
+    },
+    {
+      "sport": "NFL",
+      "market": "spread",
+      "when": "Early in the week, as soon as the number posts and you have checked injuries. Do not wait for game day.",
+      "why": "The NFL spread barely moves in the last 24 hours (about 0.17 points left at 24h). The opener is where the value is: the locksAI side at the opening number won 62.4% (ROI +19.2%, average closing-line gain +2.46 points, 157 games) vs ROI +7.1% on the same games at the close.",
+      "confidence": "low to medium: one season of openers, 157 games"
+    },
+    {
+      "sport": "NFL",
+      "market": "total",
+      "when": "Early in the week; totals move a little late.",
+      "why": "Totals have about 0.4 points left at 24 hours; weather is the main late mover.",
+      "confidence": "low: 16 games of snapshots"
+    },
+    {
+      "sport": "NHL",
+      "market": "moneyline",
+      "when": "After both starting goalies are confirmed (the pregame recheck 45 minutes before the puck drop is the last check).",
+      "why": "The puck line almost never moves; the price does. About 1.5 win-chance points are still to come at 24 hours, 1.3 at 12 hours and 0.5 at 3 hours, and early moves continue the same way 71.0% of the time at 12 hours. Goalie news is the main reason; we have no goalie-timing history, so that part is not tested.",
+      "confidence": "low"
+    },
+    {
+      "sport": "NHL",
+      "market": "total",
+      "when": "Any time; totals barely move.",
+      "why": "Only about 0.12 goals left at 24 hours.",
+      "confidence": "low"
+    },
+    {
+      "sport": "NCAAF",
+      "market": "all",
+      "when": "No timing evidence yet (bowl and playoff games only this season).",
+      "why": "Too few games with snapshots.",
+      "confidence": "none"
+    },
+    {
+      "sport": "All",
+      "market": "player props",
+      "when": "Props history is only about 4 days, so no timing advice yet.",
+      "why": "Not enough graded props.",
+      "confidence": "none"
+    }
+  ],
+  "market_study": {
+    "asof": "2026-12-15",
+    "note": "Study of why books set and move lines the way they do, tested on two seasons of closing and opening lines (NBA, NHL, NCAAB, NFL, NCAAF) and 12 days of public bet and money splits. Every number is an estimate from a small history; nothing here is a guarantee. Rules marked live trial are scored against the old model and rolled back automatically if they do worse.",
+    "live_rules": [
+      {
+        "key": "ml_longshot",
+        "label": "Moneyline longshot (+250 or longer)",
+        "effect": "cuts the bet size and warns",
+        "status": "trial",
+        "sports": "all",
+        "text": "moneyline longshot: +250 or longer lost 24% per bet over 4,446 games in five sports (winning 14.0% of the time), because books charge the most on longshots",
+        "evidence": "621-3824, -1057.64 units, ROI -23.8% over 4,446 bets in 2 seasons; both seasons negative; heavy favorites lost only 2.5%"
+      },
+      {
+        "key": "prime_fav",
+        "label": "Primetime favorite against the spread (NBA, NFL)",
+        "effect": "cuts the bet size and warns",
+        "status": "trial",
+        "sports": "nba, nfl",
+        "text": "primetime favorite: casual national-TV money leans to favorites, and NBA and NFL primetime favorites covered only 44.6% (446 games)",
+        "evidence": "198-246, -66.51 units, ROI -14.9%, t -3.33; negative in both seasons; primetime is a start-time proxy, not a TV schedule"
+      },
+      {
+        "key": "prime_dog",
+        "label": "Primetime underdog against the spread (NBA, NFL)",
+        "effect": "adds a note",
+        "status": "trial",
+        "sports": "nba, nfl",
+        "text": "primetime underdog: the other side of the casual-money tilt covered 55.4% in the NBA and NFL (446 games); small edge, unproven",
+        "evidence": "246-198, +24.79 units, ROI +5.6%, t 1.24; positive in both seasons"
+      },
+      {
+        "key": "against_big_move",
+        "label": "Betting against a big line move (NBA, NFL)",
+        "effect": "cuts the bet size and warns",
+        "status": "trial",
+        "sports": "nba, nfl",
+        "text": "the line has moved 2+ points (NFL 1.5+) against this side since the open; betting against a big NBA or NFL move lost 11% per bet over 816 games",
+        "evidence": "380-432, -87.88 units, ROI -10.8%, t -3.24; negative in both seasons; moves toward a side held up at about break-even (+1.4%)"
+      },
+      {
+        "key": "hook7_dog",
+        "label": "Football underdog at +7.5",
+        "effect": "adds a note",
+        "status": "trial",
+        "sports": "nfl, ncaaf",
+        "text": "football underdog at +7.5: the half point over a touchdown covered 63.8% of the time (69 games, small sample)",
+        "evidence": "44-25, +14.51 units, ROI +21.0%, t 1.9; positive in both seasons; a flat +7 did worse (21-37-7, ROI -27.7%)"
+      },
+      {
+        "key": "pop_dog",
+        "label": "Popular team as the underdog (spread)",
+        "effect": "adds a note",
+        "status": "trial",
+        "sports": "nba, nfl, ncaab, ncaaf",
+        "text": "popular team getting points: these covered 55.7% over 579 games in four sports; small edge, unproven",
+        "evidence": "319-254, +35.82 units, ROI +6.2%, t 1.58; positive in both seasons and in all four sports; the popular-team list is fixed, not fitted"
+      },
+      {
+        "key": "bigger_bettors_with",
+        "label": "Bigger bettors on this side (money % well above bets %)",
+        "effect": "adds a note",
+        "status": "trial",
+        "sports": "all",
+        "text": "bigger bettors are on this side: its share of the money is 10+ points above its share of the bets",
+        "evidence": "38-17, +17.55 units, ROI +31.9% over only 55 games with splits since Dec 3 (mostly NCAAB); one of four split rules tried, so treat as unproven"
+      },
+      {
+        "key": "bigger_bettors_against",
+        "label": "Bigger bettors on the other side",
+        "effect": "cuts the bet size and warns",
+        "status": "trial",
+        "sports": "all",
+        "text": "bigger bettors are on the other side: this side has 10+ points more of the bets than of the money",
+        "evidence": "the same 55 games: the opposite side went 17-38; sample is tiny, scored live against all plays"
+      }
+    ],
+    "tested": [
+      {
+        "rule": "Favorite against the spread",
+        "sport": "NBA",
+        "bets": "1649",
+        "record": "810-831-8",
+        "units": "-95.9",
+        "roi": "-5.8%",
+        "verdict": "clear loser, lesson only"
+      },
+      {
+        "rule": "Underdog against the spread",
+        "sport": "NBA",
+        "bets": "1649",
+        "record": "831-810-8",
+        "units": "-56.9",
+        "roi": "-3.5%",
+        "verdict": "no edge, lesson only"
+      },
+      {
+        "rule": "Big favorite (spread 9+) against the spread",
+        "sport": "NBA",
+        "bets": "493",
+        "record": "238-252-3",
+        "units": "-36.2",
+        "roi": "-7.4%",
+        "verdict": "no edge, lesson only"
+      },
+      {
+        "rule": "Heavy moneyline favorite (-300 or shorter)",
+        "sport": "NBA",
+        "bets": "641",
+        "record": "529-112-0",
+        "units": "-12.5",
+        "roi": "-2.0%",
+        "verdict": "no edge, lesson only"
+      },
+      {
+        "rule": "Moneyline longshot (+250 or longer)",
+        "sport": "NBA",
+        "bets": "611",
+        "record": "105-506-0",
+        "units": "-106.6",
+        "roi": "-17.4%",
+        "verdict": "live trial"
+      },
+      {
+        "rule": "Popular team as the favorite (back it)",
+        "sport": "NBA",
+        "bets": "395",
+        "record": "200-193-2",
+        "units": "-11.2",
+        "roi": "-2.8%",
+        "verdict": "no edge, lesson only"
+      },
+      {
+        "rule": "Popular team as the favorite (fade it)",
+        "sport": "NBA",
+        "bets": "395",
+        "record": "193-200-2",
+        "units": "-25.5",
+        "roi": "-6.4%",
+        "verdict": "no edge, lesson only"
+      },
+      {
+        "rule": "Popular team as the underdog (back it)",
+        "sport": "NBA",
+        "bets": "388",
+        "record": "212-174-2",
+        "units": "+18.7",
+        "roi": "+4.8%",
+        "verdict": "live trial"
+      },
+      {
+        "rule": "Favorite in a primetime window (back it)",
+        "sport": "NBA",
+        "bets": "352",
+        "record": "157-194-1",
+        "units": "-51.9",
+        "roi": "-14.7%",
+        "verdict": "live trial"
+      },
+      {
+        "rule": "Underdog in a primetime window (back it)",
+        "sport": "NBA",
+        "bets": "352",
+        "record": "194-157-1",
+        "units": "+18.9",
+        "roi": "+5.4%",
+        "verdict": "live trial"
+      },
+      {
+        "rule": "Back the team that lost its last game by 15+",
+        "sport": "NBA",
+        "bets": "465",
+        "record": "244-218-3",
+        "units": "+3.1",
+        "roi": "+0.7%",
+        "verdict": "no edge, lesson only"
+      },
+      {
+        "rule": "Fade the team that won its last game by 15+",
+        "sport": "NBA",
+        "bets": "482",
+        "record": "222-256-4",
+        "units": "-54.8",
+        "roi": "-11.4%",
+        "verdict": "clear loser, lesson only"
+      },
+      {
+        "rule": "Back the team that failed to cover last game (the other side covered)",
+        "sport": "NBA",
+        "bets": "851",
+        "record": "403-445-3",
+        "units": "-79.7",
+        "roi": "-9.4%",
+        "verdict": "clear loser, lesson only"
+      },
+      {
+        "rule": "Follow a spread move of 2+ points (bet the side the line moved toward, at the close)",
+        "sport": "NBA",
+        "bets": "655",
+        "record": "343-311-1",
+        "units": "-0.2",
+        "roi": "+0.0%",
+        "verdict": "no edge, lesson only"
+      },
+      {
+        "rule": "Fade a spread move of 2+ points (bet the other side, at the close)",
+        "sport": "NBA",
+        "bets": "655",
+        "record": "311-343-1",
+        "units": "-61.1",
+        "roi": "-9.3%",
+        "verdict": "live trial"
+      },
+      {
+        "rule": "Line moved 2+ points toward the FAVORITE: back the favorite at the close",
+        "sport": "NBA",
+        "bets": "182",
+        "record": "103-79-0",
+        "units": "+14.0",
+        "roi": "+7.7%",
+        "verdict": "no edge, lesson only"
+      },
+      {
+        "rule": "Line moved 2+ points toward the FAVORITE: back the underdog at the close",
+        "sport": "NBA",
+        "bets": "182",
+        "record": "79-103-0",
+        "units": "-31.4",
+        "roi": "-17.3%",
+        "verdict": "clear loser, lesson only"
+      },
+      {
+        "rule": "Bet the locksAI side when its margin differs from the line by 2+ points (close)",
+        "sport": "NBA",
+        "bets": "950",
+        "record": "472-475-3",
+        "units": "-47.1",
+        "roi": "-5.0%",
+        "verdict": "no edge, lesson only"
+      },
+      {
+        "rule": "Bet the locksAI side when its margin differs from the line by 4+ points (close)",
+        "sport": "NBA",
+        "bets": "459",
+        "record": "224-233-2",
+        "units": "-29.9",
+        "roi": "-6.5%",
+        "verdict": "no edge, lesson only"
+      },
+      {
+        "rule": "Bet the locksAI side at the OPENING number (gap 2+ points)",
+        "sport": "NBA",
+        "bets": "832",
+        "record": "432-398-2",
+        "units": "-5.3",
+        "roi": "-0.6%",
+        "verdict": "no edge, lesson only"
+      },
+      {
+        "rule": "Same games, bet at the CLOSING number instead",
+        "sport": "NBA",
+        "bets": "832",
+        "record": "423-407-2",
+        "units": "-23.6",
+        "roi": "-2.8%",
+        "verdict": "no edge, lesson only"
+      },
+      {
+        "rule": "Heavy moneyline favorite (-300 or shorter)",
+        "sport": "NHL",
+        "bets": "57",
+        "record": "44-13-0",
+        "units": "-0.4",
+        "roi": "-0.8%",
+        "verdict": "no edge, lesson only"
+      },
+      {
+        "rule": "Moneyline longshot (+250 or longer)",
+        "sport": "NHL",
+        "bets": "45",
+        "record": "10-35-0",
+        "units": "-6.5",
+        "roi": "-14.6%",
+        "verdict": "live trial"
+      },
+      {
+        "rule": "Popular team as the favorite (moneyline)",
+        "sport": "NHL",
+        "bets": "355",
+        "record": "190-165-0",
+        "units": "-36.5",
+        "roi": "-10.3%",
+        "verdict": "clear loser, lesson only"
+      },
+      {
+        "rule": "Popular team as the favorite (fade, moneyline)",
+        "sport": "NHL",
+        "bets": "355",
+        "record": "165-190-0",
+        "units": "+10.3",
+        "roi": "+2.9%",
+        "verdict": "no edge, lesson only"
+      },
+      {
+        "rule": "Back the team that lost its last game by 3+ (moneyline)",
+        "sport": "NHL",
+        "bets": "547",
+        "record": "269-278-0",
+        "units": "-11.7",
+        "roi": "-2.1%",
+        "verdict": "no edge, lesson only"
+      },
+      {
+        "rule": "Fade the team that won its last game by 3+ (moneyline)",
+        "sport": "NHL",
+        "bets": "568",
+        "record": "270-298-0",
+        "units": "-20.5",
+        "roi": "-3.6%",
+        "verdict": "no edge, lesson only"
+      },
+      {
+        "rule": "Favorite against the spread",
+        "sport": "NCAAB",
+        "bets": "7209",
+        "record": "3425-3769-15",
+        "units": "-658.4",
+        "roi": "-9.1%",
+        "verdict": "clear loser, lesson only"
+      },
+      {
+        "rule": "Underdog against the spread",
+        "sport": "NCAAB",
+        "bets": "7209",
+        "record": "3769-3425-15",
+        "units": "-6.6",
+        "roi": "-0.1%",
+        "verdict": "no edge, lesson only"
+      },
+      {
+        "rule": "Big favorite (spread 10+) against the spread",
+        "sport": "NCAAB",
+        "bets": "2374",
+        "record": "1119-1250-5",
+        "units": "-237.9",
+        "roi": "-10.0%",
+        "verdict": "clear loser, lesson only"
+      },
+      {
+        "rule": "Heavy moneyline favorite (-300 or shorter)",
+        "sport": "NCAAB",
+        "bets": "3344",
+        "record": "2892-452-0",
+        "units": "-87.2",
+        "roi": "-2.6%",
+        "verdict": "no edge, lesson only"
+      },
+      {
+        "rule": "Moneyline longshot (+250 or longer)",
+        "sport": "NCAAB",
+        "bets": "3210",
+        "record": "417-2793-0",
+        "units": "-832.4",
+        "roi": "-25.9%",
+        "verdict": "live trial"
+      },
+      {
+        "rule": "Popular team as the favorite (back it)",
+        "sport": "NCAAB",
+        "bets": "532",
+        "record": "260-271-1",
+        "units": "-35.4",
+        "roi": "-6.7%",
+        "verdict": "no edge, lesson only"
+      },
+      {
+        "rule": "Popular team as the favorite (fade it)",
+        "sport": "NCAAB",
+        "bets": "532",
+        "record": "271-260-1",
+        "units": "-13.9",
+        "roi": "-2.6%",
+        "verdict": "no edge, lesson only"
+      },
+      {
+        "rule": "Popular team as the underdog (back it)",
+        "sport": "NCAAB",
+        "bets": "71",
+        "record": "41-30-0",
+        "units": "+7.2",
+        "roi": "+10.2%",
+        "verdict": "live trial"
+      },
+      {
+        "rule": "Favorite in a primetime window (back it)",
+        "sport": "NCAAB",
+        "bets": "1162",
+        "record": "555-604-3",
+        "units": "-100.5",
+        "roi": "-8.6%",
+        "verdict": "live trial"
+      },
+      {
+        "rule": "Underdog in a primetime window (back it)",
+        "sport": "NCAAB",
+        "bets": "1162",
+        "record": "604-555-3",
+        "units": "-8.1",
+        "roi": "-0.7%",
+        "verdict": "live trial"
+      },
+      {
+        "rule": "Back the team that lost its last game by 15+",
+        "sport": "NCAAB",
+        "bets": "1859",
+        "record": "918-937-4",
+        "units": "-103.1",
+        "roi": "-5.5%",
+        "verdict": "clear loser, lesson only"
+      },
+      {
+        "rule": "Fade the team that won its last game by 15+",
+        "sport": "NCAAB",
+        "bets": "1877",
+        "record": "911-962-4",
+        "units": "-134.0",
+        "roi": "-7.1%",
+        "verdict": "clear loser, lesson only"
+      },
+      {
+        "rule": "Back the team that failed to cover last game (the other side covered)",
+        "sport": "NCAAB",
+        "bets": "3113",
+        "record": "1555-1557-1",
+        "units": "-145.3",
+        "roi": "-4.7%",
+        "verdict": "no edge, lesson only"
+      },
+      {
+        "rule": "Follow a spread move of 2+ points (bet the side the line moved toward, at the close)",
+        "sport": "NCAAB",
+        "bets": "2071",
+        "record": "975-1094-2",
+        "units": "-199.8",
+        "roi": "-9.6%",
+        "verdict": "clear loser, lesson only"
+      },
+      {
+        "rule": "Fade a spread move of 2+ points (bet the other side, at the close)",
+        "sport": "NCAAB",
+        "bets": "2071",
+        "record": "1094-975-2",
+        "units": "+9.3",
+        "roi": "+0.5%",
+        "verdict": "live trial"
+      },
+      {
+        "rule": "Line moved 2+ points toward the FAVORITE: back the favorite at the close",
+        "sport": "NCAAB",
+        "bets": "812",
+        "record": "375-436-1",
+        "units": "-93.9",
+        "roi": "-11.6%",
+        "verdict": "clear loser, lesson only"
+      },
+      {
+        "rule": "Line moved 2+ points toward the FAVORITE: back the underdog at the close",
+        "sport": "NCAAB",
+        "bets": "812",
+        "record": "436-375-1",
+        "units": "+19.2",
+        "roi": "+2.4%",
+        "verdict": "no edge, lesson only"
+      },
+      {
+        "rule": "Favorite against the spread, small-conference (both teams outside the market top 150)",
+        "sport": "NCAAB",
+        "bets": "2879",
+        "record": "1366-1507-6",
+        "units": "-265.3",
+        "roi": "-9.2%",
+        "verdict": "clear loser, lesson only"
+      },
+      {
+        "rule": "Underdog against the spread, small-conference (both teams outside the market top 150)",
+        "sport": "NCAAB",
+        "bets": "2879",
+        "record": "1507-1366-6",
+        "units": "-0.7",
+        "roi": "+0.0%",
+        "verdict": "no edge, lesson only"
+      },
+      {
+        "rule": "Bet the locksAI side when its margin differs from the line by 2+ points (close)",
+        "sport": "NCAAB",
+        "bets": "3239",
+        "record": "1692-1540-7",
+        "units": "-10.9",
+        "roi": "-0.3%",
+        "verdict": "no edge, lesson only"
+      },
+      {
+        "rule": "Bet the locksAI side when its margin differs from the line by 4+ points (close)",
+        "sport": "NCAAB",
+        "bets": "1105",
+        "record": "621-482-2",
+        "units": "+80.5",
+        "roi": "+7.3%",
+        "verdict": "no edge, lesson only"
+      },
+      {
+        "rule": "Bet the locksAI side at the OPENING number (gap 2+ points)",
+        "sport": "NCAAB",
+        "bets": "2366",
+        "record": "1222-1143-1",
+        "units": "-32.1",
+        "roi": "-1.4%",
+        "verdict": "no edge, lesson only"
+      },
+      {
+        "rule": "Same games, bet at the CLOSING number instead",
+        "sport": "NCAAB",
+        "bets": "2366",
+        "record": "1178-1185-3",
+        "units": "-116.2",
+        "roi": "-4.9%",
+        "verdict": "no edge, lesson only"
+      },
+      {
+        "rule": "Favorite against the spread",
+        "sport": "NFL",
+        "bets": "490",
+        "record": "244-240-6",
+        "units": "-18.8",
+        "roi": "-3.8%",
+        "verdict": "no edge, lesson only"
+      },
+      {
+        "rule": "Underdog against the spread",
+        "sport": "NFL",
+        "bets": "490",
+        "record": "240-244-6",
+        "units": "-26.4",
+        "roi": "-5.4%",
+        "verdict": "no edge, lesson only"
+      },
+      {
+        "rule": "Big favorite (spread 9+) against the spread",
+        "sport": "NFL",
+        "bets": "65",
+        "record": "37-28-0",
+        "units": "+5.3",
+        "roi": "+8.2%",
+        "verdict": "no edge, lesson only"
+      },
+      {
+        "rule": "Heavy moneyline favorite (-300 or shorter)",
+        "sport": "NFL",
+        "bets": "155",
+        "record": "123-31-1",
+        "units": "-5.3",
+        "roi": "-3.4%",
+        "verdict": "no edge, lesson only"
+      },
+      {
+        "rule": "Moneyline longshot (+250 or longer)",
+        "sport": "NFL",
+        "bets": "140",
+        "record": "30-109-1",
+        "units": "-5.8",
+        "roi": "-4.2%",
+        "verdict": "live trial"
+      },
+      {
+        "rule": "Underdog at +3 (the key number)",
+        "sport": "NFL",
+        "bets": "58",
+        "record": "30-26-2",
+        "units": "+1.4",
+        "roi": "+2.5%",
+        "verdict": "no edge, lesson only"
+      },
+      {
+        "rule": "Underdog at +3.5 (the hook over the key number)",
+        "sport": "NFL",
+        "bets": "74",
+        "record": "33-41-0",
+        "units": "-11.4",
+        "roi": "-15.5%",
+        "verdict": "no edge, lesson only"
+      },
+      {
+        "rule": "Underdog at +7 (the key number)",
+        "sport": "NFL",
+        "bets": "26",
+        "record": "10-12-4",
+        "units": "-3.0",
+        "roi": "-11.7%",
+        "verdict": "no edge, lesson only"
+      },
+      {
+        "rule": "Underdog at +7.5 (the hook over the key number)",
+        "sport": "NFL",
+        "bets": "29",
+        "record": "19-10-0",
+        "units": "+7.0",
+        "roi": "+24.1%",
+        "verdict": "live trial"
+      },
+      {
+        "rule": "Follow a line move that crossed 3 or 7",
+        "sport": "NFL",
+        "bets": "78",
+        "record": "33-41-4",
+        "units": "-10.9",
+        "roi": "-13.9%",
+        "verdict": "no edge, lesson only"
+      }
+    ],
+    "line_accuracy": [
+      {
+        "sport": "NBA",
+        "games": "1591",
+        "spread_error_open": "14.4",
+        "spread_error_close": "14.08",
+        "avg_move_points": "1.75"
+      },
+      {
+        "sport": "NHL",
+        "games": "1709",
+        "spread_error_open": "2.8",
+        "spread_error_close": "2.75",
+        "avg_move_points": "0.35"
+      },
+      {
+        "sport": "NCAAB",
+        "games": "6667",
+        "spread_error_open": "11.48",
+        "spread_error_close": "11.45",
+        "avg_move_points": "1.34"
+      },
+      {
+        "sport": "NFL",
+        "games": "290",
+        "spread_error_open": "12.62",
+        "spread_error_close": "12.09",
+        "avg_move_points": "2.33"
+      },
+      {
+        "sport": "NCAAF",
+        "games": "46",
+        "spread_error_open": "14.95",
+        "spread_error_close": "14.2",
+        "avg_move_points": "2.57"
+      }
+    ]
   }
 }
