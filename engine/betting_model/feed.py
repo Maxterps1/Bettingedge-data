@@ -22,7 +22,7 @@ DEFAULT_DIR = Path(__import__("os").environ.get("BE_DATA_REPO", "/workspace/bett
 SPORT_LABEL = {"nba": "NBA", "nhl": "NHL", "ncaab": "NCAAB", "nfl": "NFL", "ncaaf": "NCAAF"}
 
 PICK_KEYS = ["sport", "game", "tip_time", "pick", "line", "price", "book", "checked_at", "confidence", "edge", "reasoning", "risk"]
-PICK_OPTIONAL = ["units", "sharp_signal", "bet_timing"]   # 2026-12-15: optional, after PICK_KEYS, in this order (PICKS_FORMAT.md)
+PICK_OPTIONAL = ["units", "sharp_signal", "bet_timing", "trial_features", "signal_notes"]   # 2026-12-15/16: optional, after PICK_KEYS, in this order (PICKS_FORMAT.md)
 RESULTS_OPTIONAL = ("scorecard", "trials", "model_compare", "timing_guide", "market_study", "calibration", "pinnacle_anchor")            # 2026-12-15: optional trailing results.json keys (PICKS_FORMAT.md)
 PREGAME_KEYS = ["date", "sport", "game", "pick", "tip_time", "status", "reason", "checked_at"]
 FLAG_KEYS = ["sport", "game", "model_line", "market_line", "gap", "note"]
@@ -365,6 +365,11 @@ def validate(name: str, doc: dict) -> list[str]:
             _check(list(p)[:len(PICK_KEYS)] == PICK_KEYS and list(p)[len(PICK_KEYS):] == [k for k in PICK_OPTIONAL if k in p],
                    f"picks[{i}]: keys {list(p)}", e)
             _check(p.get("bet_timing", "") in ("now", "wait", ""), f"picks[{i}]: bet_timing", e)
+            _check("trial_features" not in p or (isinstance(p["trial_features"], str) and re.fullmatch(r"[a-z0-9_]+(,[a-z0-9_]+)*", p["trial_features"]) is not None),
+                   f"picks[{i}]: trial_features comma list", e)
+            _check("signal_notes" not in p or (isinstance(p["signal_notes"], str) and plain(p["signal_notes"]) == p["signal_notes"]
+                                               and len(p["signal_notes"]) <= 280 and "..." not in p["signal_notes"]),
+                   f"picks[{i}]: signal_notes plain text, 280 max", e)
             _check("units" not in p or re.fullmatch(r"|\d+(?:\.\d+)?", str(p.get("units"))) is not None, f"picks[{i}]: units", e)
             _check("sharp_signal" not in p or (isinstance(p["sharp_signal"], str) and plain(p["sharp_signal"]) == p["sharp_signal"]),
                    f"picks[{i}]: sharp_signal plain text", e)

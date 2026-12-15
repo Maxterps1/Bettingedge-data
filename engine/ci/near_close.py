@@ -134,8 +134,34 @@ def snapshot(repo: Path, now: dt.datetime, sports: list[str], window: int = WIND
         except ValueError:
             pass
     doc = closing.build(Path(repo), None, now)
+    doc = carry_published_closes(Path(repo) / "closing.json", doc, now)
     _atomic_write(Path(repo) / "closing.json", json.dumps(doc, indent=2, ensure_ascii=False) + "\n")
     return {"games": len(uniq), "file_rows": n, "closing_games": len(doc["games"])}
+
+
+def _start_utc(g: dict):
+    try:
+        t = dt.datetime.fromisoformat(str(g.get("start_time")))
+    except ValueError:
+        return None
+    return (t if t.tzinfo else t.replace(tzinfo=PT)).astimezone(dt.timezone.utc)
+
+
+def carry_published_closes(path: Path, doc: dict, now: dt.datetime, days: int = 3) -> dict:
+    """Dec 15 2026 audit: the Actions runner has no lines.sqlite, so closing.build() only knows the near-close files and a
+    snapshot run replaced the box's closing.json (about 200 games from the last 3 days) with a handful of rows. Keep every
+    game already published that started within the last <days> days and is not rebuilt in this run."""
+    try:
+        old = json.loads(Path(path).read_text()).get("games") or []
+    except Exception:
+        return doc
+    have = {(g.get("sport"), g.get("game")) for g in doc.get("games", [])}
+    cut = now - dt.timedelta(days=days)
+    keep = [g for g in old if (g.get("sport"), g.get("game")) not in have and _start_utc(g) and cut <= _start_utc(g) <= now]
+    if not keep:
+        return doc
+    merged = sorted(keep + list(doc.get("games", [])), key=lambda g: _start_utc(g) or now)
+    return {**doc, "games": merged}
 
 
 def main() -> int:

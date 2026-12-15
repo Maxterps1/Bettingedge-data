@@ -25,6 +25,7 @@ import argparse
 import datetime as dt
 import json
 import os
+import re
 import sys
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -109,6 +110,13 @@ def to_pick(r: dict, now: dt.datetime, note: str = "", public_row: dict | None =
     if sig:
         out["sharp_signal"] = plain(sig)                          # information only (sharp.py VALIDATED = False)
     out["bet_timing"] = r.get("bet_timing") or ""                 # "now" | "wait" | "" (line-move predictor, pick_signals.py)
+    # trial model tags for the site (Dec 16 prompt: "Trial model" tag + collapsed "Model notes"); omitted when the pick has none
+    feats = ",".join(x for x in str(r.get("trial_signals") or "").split(",") if re.fullmatch(r"[a-z0-9_]+", x))
+    if feats:
+        out["trial_features"] = feats
+    notes = cap_text(plain(str(r.get("signal_notes") or "")).replace("...", ""))
+    if notes and feats:
+        out["signal_notes"] = notes
     return out
 
 

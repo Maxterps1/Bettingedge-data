@@ -83,3 +83,18 @@ def test_box_status_message_is_fresh(tmp_path):
     subprocess.run([sys.executable, str(ROOT / "ci" / "write_status.py"), "--source", "github-actions", "--message", "m", "--repo", str(tmp_path)],
                    check=True, capture_output=True, text=True)
     assert json.loads((tmp_path / "status.json").read_text())["message"] == "m"
+
+
+def test_near_close_keeps_published_closes(tmp_path):
+    import near_close
+    now = dt.datetime(2026, 12, 15, 20, 0, tzinfo=dt.timezone.utc)
+    old = {"games": [
+        {"sport": "NBA", "game": "A at B", "start_time": "2026-12-14T16:00-08:00", "close_total": 220.5},     # kept
+        {"sport": "NBA", "game": "C at D", "start_time": "2026-12-10T16:00-08:00", "close_total": 1.0},       # older than 3 days: dropped
+        {"sport": "NBA", "game": "E at F", "start_time": "2026-12-15T10:00-08:00", "close_total": 1.0}]}    # rebuilt below
+    (tmp_path / "closing.json").write_text(json.dumps(old))
+    new = {"updated_at": "x", "note": "n", "games": [{"sport": "NBA", "game": "E at F", "start_time": "2026-12-15T10:00-08:00", "close_total": 9.5}]}
+    out = near_close.carry_published_closes(tmp_path / "closing.json", new, now)
+    assert [(g["game"], g["close_total"]) for g in out["games"]] == [("A at B", 220.5), ("E at F", 9.5)]
+    assert near_close.carry_published_closes(tmp_path / "missing.json", new, now) == new
+

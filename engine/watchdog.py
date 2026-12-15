@@ -70,10 +70,57 @@ def check_feeds(repo: Path, items):
     pk = repo / "picks.json"
     if pk.exists():
         d = json.loads(pk.read_text())
-        today = dt.datetime.now(dt.timezone(dt.timedelta(hours=-8))).date().isoformat()
-        if d.get("date") != today and dt.datetime.now(dt.timezone(dt.timedelta(hours=-8))).hour >= 11:
+        from zoneinfo import ZoneInfo   # Pacific time with DST (a fixed UTC-8 offset was an hour off in summer)
+        now_pt = dt.datetime.now(ZoneInfo("America/Los_Angeles"))
+        today = now_pt.date().isoformat()
+        if d.get("date") != today and now_pt.hour >= 11:
             add(items, "WARN", "picks", f"picks.json is for {d.get('date')}, not today ({today}) after 11 AM PT")
+        elif d.get("date") != today and (now_pt.hour, now_pt.minute) >= (0, 50):
+            add(items, "WARN", "picks", f"picks.json is still for {d.get('date')} at {now_pt:%-I:%M %p} PT: the midnight card ({today}) has not been posted (the site's Today tab would show yesterday's card until 10 AM)")
     return docs
+
+
+REPO_SIZE_WARN_MB, REPO_SIZE_CRIT_MB = 350, 900   # GitHub asks repos to stay well under 1 GB
+
+
+def check_repo_size(repo: Path, items):
+    """Snapshots (near_close gz, closing.json, backup_lines) are rewritten on every commit, so history grows by roughly
+    5-8 MB a day while the pregame workflow snapshots (Dec 15 2026 audit). Warn early; the fix is an orphan-branch reset."""
+    r = subprocess.run(["git", "-C", str(repo), "count-objects", "-v"], capture_output=True, text=True).stdout
+    kb = sum(int(l.split(":")[1]) for l in r.splitlines() if l.split(":")[0] in ("size", "size-pack"))
+    mb = kb / 1024
+    if mb > REPO_SIZE_CRIT_MB:
+        add(items, "CRITICAL", "repo", f"data repo is {mb:.0f} MB (limit guidance 1 GB): reset history to a single commit")
+    elif mb > REPO_SIZE_WARN_MB:
+        add(items, "WARN", "repo", f"data repo is {mb:.0f} MB and growing about 5-8 MB a day: plan a history reset before 900 MB")
+    else:
+        add(items, "INFO", "repo", f"data repo size {mb:.0f} MB (warn at {REPO_SIZE_WARN_MB} MB)")
+
+
+def check_side_feeds_started(repo: Path, items):
+    """Started or finished games must not stay in injuries / props / public / moves (pruned by feed.prune_started_feeds)."""
+    try:
+        from betting_model import feed
+    except Exception:
+        return
+    tips = feed._board_tips(repo)
+    for name, keys in (("injuries.json", ["games"]), ("player_props.json", ["props"]), ("public.json", ["games"]),
+                       ("moves.json", ["moves", "opening_value"])):
+        p = repo / name
+        if not p.exists():
+            continue
+        try:
+            doc = json.loads(p.read_text())
+        except ValueError:
+            continue
+        n = 0
+        for k in keys:
+            for r in doc.get(k) or []:
+                t = feed._tip_any(r.get("tip_time"), NOW) or tips.get(feed._game_key(r.get("sport"), r.get("game")))
+                if t is not None and t <= NOW:
+                    n += 1
+        if n:
+            add(items, "WARN", "started", f"{name}: {n} row(s) for games that already started (pruned at the next refresh)")
 
 
 def check_names(docs, items):
@@ -322,6 +369,8 @@ def main():
     check_names(docs, items)
     check_content(docs, items)
     check_git(repo, items)
+    check_repo_size(repo, items)
+    check_side_feeds_started(repo, items)
     check_sources(items)
     check_tracking(items)
     check_calibration(items)

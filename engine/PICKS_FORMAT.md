@@ -140,6 +140,14 @@ All new fields are optional. The site must hide any field that is missing or emp
   62% of money on 41% of bets (info only, not used in the pick)". Information only: in a test on 300 graded line-move
   signals, following "sharp money" moves did worse (39% wins), so it is not a confidence input (sharp.py VALIDATED = False).
 
+
+### picks.json: trial tags (added 2026-12-16, optional, after bet_timing in this order)
+- `trial_features` (comma list of lowercase tokens, e.g. "move_timing_now,sharp_pinnacle"): the live trial signals that touched
+  this pick (pick_signals.py). Present only when at least one applied. The site shows a small "Trial model" tag; "move_timing_now"
+  / "move_timing_wait" also mean bet now / wait when `bet_timing` is empty.
+- `signal_notes` (plain text, at most 280 characters, no ellipsis): what each trial signal did, shown collapsed as "Model notes".
+  Present only together with `trial_features`.
+
 ### picks.json: optional top-level `no_bet_note` (text)
 Present only when `picks` is empty: a clean "nothing worth betting" message. Cards never force picks; fewer than 4
 (or none) is normal.
