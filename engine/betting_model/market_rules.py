@@ -395,7 +395,12 @@ def feed_blocks() -> tuple[list, dict] | None:
         live.append({"key": key, "label": meta["label"], "effect": "cuts the bet size and warns" if meta["effect"] == "caution" else "adds a note",
                      "status": st, "sports": meta["sports"], "text": ev.get("text") or meta["text"], "evidence": ev.get("evidence", "")})
     tested = []
-    for t in (d.get("tested") or [])[:60]:
+    def _prio(t):                          # pooled and split rows first, then live trials, timing, clear losers, the rest
+        v = str(t.get("verdict"))
+        return (0 if ("+" in str(t.get("sport")) or str(t.get("sport")) == "ALL") else 1,
+                0 if v.startswith("live trial") else 1 if v.startswith("timing") else 2 if v.startswith("clear") else 3)
+
+    for t in sorted(d.get("tested") or [], key=_prio)[:60]:
         tested.append({"rule": _s(t.get("rule")), "sport": _s(t.get("sport")), "bets": _s(t.get("bets")), "record": _s(t.get("record")),
                        "units": f"{float(t.get('units') or 0):+.1f}", "roi": f"{float(t.get('roi') or 0):+.1f}%",
                        "verdict": _s(t.get("verdict"))})

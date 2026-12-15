@@ -510,18 +510,31 @@ def build_study(res: dict, live: dict, asof: str) -> dict:
     keep_keys = {"fav_ats", "dog_ats", "big_fav_ats", "ml_longshot", "ml_heavy_fav", "prime_fav", "prime_dog", "move_follow", "move_fade", "pop_fav_back", "pop_fav_fade",
                  "pop_dog_back", "bounce_back", "fade_hot", "back_failed_cover", "key3_dog", "key7_dog", "hook3_dog", "hook7_dog", "key_cross_follow", "key_cross_fade",
                  "model_gap2_open", "model_gap2_open_at_close", "steam_fav_follow", "steam_fav_fade", "tier_weak_fav", "tier_weak_dog", "model_gap2_all", "model_gap4_all"}
-    live_map = {"ml_longshot": "ml_longshot", "prime_fav": "prime_fav", "prime_dog": "prime_dog", "move_fade": "against_big_move", "hook7_dog": "hook7_dog", "pop_dog_back": "pop_dog"}
+    live_sports = {"ml_longshot": None, "prime_fav": ("NBA", "NFL"), "prime_dog": ("NBA", "NFL"), "move_fade": ("NBA", "NFL"),
+                   "hook7_dog": ("NFL", "NCAAF"), "pop_dog_back": ("NBA", "NFL", "NCAAB", "NCAAF")}
+
+    def verdict_for(key, sport, roi, tt, u25, u26):
+        sports = live_sports.get(key, ())
+        if key in live_sports and (sports is None or any(s in str(sport).split("+") or s == str(sport) for s in sports)):
+            return "live trial"
+        if key.startswith("model_gap2_open"):
+            return "timing guide: take the early number"
+        if roi > 0 and ((u25 is not None and u25 < 0) or (u26 is not None and u26 < 0)):
+            return "positive in only one season, lesson only"
+        if roi <= -8 and (tt or 0) <= -2:
+            return "clear loser, lesson only"
+        return "no edge, lesson only"
+
     for r in rules:
         if r.get("n", 0) and r["key"] in keep_keys:
-            verdict = "live trial" if r["key"] in live_map else ("clear loser, lesson only" if r["roi"] <= -5 and (r.get("t") or 0) <= -2 else
-                                                                 "no edge, lesson only")
+            verdict = verdict_for(r["key"], r["sport"], r["roi"], r.get("t"), r.get("u_2025-26"), r.get("u_2026-27"))
             tested.append({"rule": r["label"], "sport": r["sport"], "bets": r["n"], "record": f"{r['w']}-{r['l']}-{r['p']}", "units": r["units"], "roi": r["roi"],
                            "t": r.get("t"), "clv_pts": r.get("clv_pts"), "units_2025_26": r.get("u_2025-26"), "units_2026_27": r.get("u_2026-27"), "verdict": verdict})
     for r in pooled:
         k = r["key"][:-7]
         tested.append({"rule": r["label"], "sport": r["sport"], "bets": r["n"], "record": f"{r['w']}-{r['l']}-{r['p']}", "units": r["units"], "roi": r["roi"], "t": r.get("t"),
                        "clv_pts": None, "units_2025_26": r.get("u_2025-26"), "units_2026_27": r.get("u_2026-27"),
-                       "verdict": "live trial" if k in live_map else ("clear loser, lesson only" if r["roi"] <= -5 and (r.get("t") or 0) <= -2 else "no edge, lesson only")})
+                       "verdict": verdict_for(k, r["sport"], r["roi"], r.get("t"), r.get("u_2025-26"), r.get("u_2026-27"))})
     for s in live["splits"]:
         if s["key"] == "_sample":
             continue

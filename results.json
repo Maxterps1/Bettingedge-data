@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T06:37:13Z",
+  "updated_at": "2026-12-15T06:38:56Z",
   "record": {
     "wins": 39,
     "losses": 61,
@@ -2763,8 +2763,17 @@
         "evidence": "2026-27 test: when the model called a 1+ pt move it was right 76% (NBA) / 88% (NCAAB), small samples"
       },
       {
+        "key": "ncaab_low_major",
+        "label": "Low-major NCAAB (tracking only, no boost)",
+        "status": "tracking only",
+        "started": "2026-12-15",
+        "control": "all other NCAAB candidates",
+        "rule": "rolled back automatically if, after 50+ graded boosted plays, their ROI trails the other candidates by 5+ points",
+        "evidence": "2026-27 test: low-majors -0.6% at the opener (121 games), -6.1% vs close at edge 4+ (63): no boost; re-checked weekly"
+      },
+      {
         "key": "ncaab_tier",
-        "label": "Small-college focus (mid/low-major NCAAB weighted up)",
+        "label": "Mid-major NCAAB weighted up (x1.15)",
         "status": "trial",
         "started": "2026-12-15",
         "control": "old ranking (EV only)",
@@ -3403,40 +3412,148 @@
     ],
     "tested": [
       {
-        "rule": "Favorite against the spread",
-        "sport": "NBA",
-        "bets": "1649",
-        "record": "810-831-8",
-        "units": "-95.9",
-        "roi": "-5.8%",
+        "rule": "Moneyline longshots (+250 or longer), all sports",
+        "sport": "NBA+NHL+NCAAB+NFL+NCAAF",
+        "bets": "4446",
+        "record": "621-3824-1",
+        "units": "-1057.6",
+        "roi": "-23.8%",
+        "verdict": "live trial"
+      },
+      {
+        "rule": "Primetime favorites against the spread, NBA + NFL",
+        "sport": "NBA+NFL",
+        "bets": "446",
+        "record": "198-246-2",
+        "units": "-66.5",
+        "roi": "-14.9%",
+        "verdict": "live trial"
+      },
+      {
+        "rule": "Primetime underdogs against the spread, NBA + NFL",
+        "sport": "NBA+NFL",
+        "bets": "446",
+        "record": "246-198-2",
+        "units": "+24.8",
+        "roi": "+5.6%",
+        "verdict": "live trial"
+      },
+      {
+        "rule": "Betting against a big line move, NBA + NFL",
+        "sport": "NBA+NFL",
+        "bets": "816",
+        "record": "380-432-4",
+        "units": "-87.9",
+        "roi": "-10.8%",
+        "verdict": "live trial"
+      },
+      {
+        "rule": "Football underdog at +7.5",
+        "sport": "NFL+NCAAF",
+        "bets": "69",
+        "record": "44-25-0",
+        "units": "+14.5",
+        "roi": "+21.0%",
+        "verdict": "live trial"
+      },
+      {
+        "rule": "Popular team as the underdog, spread, 4 sports",
+        "sport": "NBA+NFL+NCAAB+NCAAF",
+        "bets": "579",
+        "record": "319-254-6",
+        "units": "+35.8",
+        "roi": "+6.2%",
+        "verdict": "live trial"
+      },
+      {
+        "rule": "Back the side where money % beats bets % by 10+ points (spread)",
+        "sport": "ALL",
+        "bets": "55",
+        "record": "38-17-0",
+        "units": "+17.6",
+        "roi": "+31.9%",
+        "verdict": "live trial (tiny sample)"
+      },
+      {
+        "rule": "Football underdog at exactly +7",
+        "sport": "NFL+NCAAF",
+        "bets": "65",
+        "record": "21-37-7",
+        "units": "-18.0",
+        "roi": "-27.7%",
         "verdict": "clear loser, lesson only"
       },
       {
-        "rule": "Underdog against the spread",
-        "sport": "NBA",
-        "bets": "1649",
-        "record": "831-810-8",
-        "units": "-56.9",
-        "roi": "-3.5%",
+        "rule": "Heavy moneyline favorites (-300 or shorter), all sports",
+        "sport": "NBA+NHL+NCAAB+NFL+NCAAF",
+        "bets": "4645",
+        "record": "3975-669-1",
+        "units": "-114.1",
+        "roi": "-2.5%",
         "verdict": "no edge, lesson only"
       },
       {
-        "rule": "Big favorite (spread 9+) against the spread",
-        "sport": "NBA",
-        "bets": "493",
-        "record": "238-252-3",
-        "units": "-36.2",
-        "roi": "-7.4%",
+        "rule": "Betting with a big line move, NBA + NFL",
+        "sport": "NBA+NFL",
+        "bets": "816",
+        "record": "432-380-4",
+        "units": "+11.8",
+        "roi": "+1.4%",
+        "verdict": "positive in only one season, lesson only"
+      },
+      {
+        "rule": "Fading a popular favorite, spread, 4 sports",
+        "sport": "NBA+NFL+NCAAB+NCAAF",
+        "bets": "1201",
+        "record": "598-597-6",
+        "units": "-54.8",
+        "roi": "-4.6%",
         "verdict": "no edge, lesson only"
       },
       {
-        "rule": "Heavy moneyline favorite (-300 or shorter)",
-        "sport": "NBA",
-        "bets": "641",
-        "record": "529-112-0",
-        "units": "-12.5",
-        "roi": "-2.0%",
+        "rule": "Every favorite against the spread, 4 sports",
+        "sport": "NBA+NFL+NCAAB+NCAAF",
+        "bets": "10340",
+        "record": "4982-5314-44",
+        "units": "-789.4",
+        "roi": "-7.6%",
         "verdict": "no edge, lesson only"
+      },
+      {
+        "rule": "Every underdog against the spread, 4 sports",
+        "sport": "NBA+NFL+NCAAB+NCAAF",
+        "bets": "10340",
+        "record": "5314-4982-44",
+        "units": "-162.1",
+        "roi": "-1.6%",
+        "verdict": "no edge, lesson only"
+      },
+      {
+        "rule": "Fade the side with 65%+ of bets (spread)",
+        "sport": "ALL",
+        "bets": "46",
+        "record": "26-20-0",
+        "units": "+3.6",
+        "roi": "+7.9%",
+        "verdict": "tracking only, tiny sample"
+      },
+      {
+        "rule": "Fade the side where money % beats bets % by 10+ points (spread)",
+        "sport": "ALL",
+        "bets": "55",
+        "record": "17-38-0",
+        "units": "-22.6",
+        "roi": "-41.0%",
+        "verdict": "tracking only, tiny sample"
+      },
+      {
+        "rule": "Under when 65%+ of bets are on the Over",
+        "sport": "ALL",
+        "bets": "108",
+        "record": "56-51-0",
+        "units": "-0.1",
+        "roi": "-0.1%",
+        "verdict": "tracking only, tiny sample"
       },
       {
         "rule": "Moneyline longshot (+250 or longer)",
@@ -3446,24 +3563,6 @@
         "units": "-106.6",
         "roi": "-17.4%",
         "verdict": "live trial"
-      },
-      {
-        "rule": "Popular team as the favorite (back it)",
-        "sport": "NBA",
-        "bets": "395",
-        "record": "200-193-2",
-        "units": "-11.2",
-        "roi": "-2.8%",
-        "verdict": "no edge, lesson only"
-      },
-      {
-        "rule": "Popular team as the favorite (fade it)",
-        "sport": "NBA",
-        "bets": "395",
-        "record": "193-200-2",
-        "units": "-25.5",
-        "roi": "-6.4%",
-        "verdict": "no edge, lesson only"
       },
       {
         "rule": "Popular team as the underdog (back it)",
@@ -3493,13 +3592,175 @@
         "verdict": "live trial"
       },
       {
-        "rule": "Back the team that lost its last game by 15+",
+        "rule": "Fade a spread move of 2+ points (bet the other side, at the close)",
         "sport": "NBA",
-        "bets": "465",
-        "record": "244-218-3",
-        "units": "+3.1",
-        "roi": "+0.7%",
-        "verdict": "no edge, lesson only"
+        "bets": "655",
+        "record": "311-343-1",
+        "units": "-61.1",
+        "roi": "-9.3%",
+        "verdict": "live trial"
+      },
+      {
+        "rule": "Moneyline longshot (+250 or longer)",
+        "sport": "NHL",
+        "bets": "45",
+        "record": "10-35-0",
+        "units": "-6.5",
+        "roi": "-14.6%",
+        "verdict": "live trial"
+      },
+      {
+        "rule": "Moneyline longshot (+250 or longer)",
+        "sport": "NCAAB",
+        "bets": "3210",
+        "record": "417-2793-0",
+        "units": "-832.4",
+        "roi": "-25.9%",
+        "verdict": "live trial"
+      },
+      {
+        "rule": "Popular team as the underdog (back it)",
+        "sport": "NCAAB",
+        "bets": "71",
+        "record": "41-30-0",
+        "units": "+7.2",
+        "roi": "+10.2%",
+        "verdict": "live trial"
+      },
+      {
+        "rule": "Moneyline longshot (+250 or longer)",
+        "sport": "NFL",
+        "bets": "140",
+        "record": "30-109-1",
+        "units": "-5.8",
+        "roi": "-4.2%",
+        "verdict": "live trial"
+      },
+      {
+        "rule": "Underdog at +7.5 (the hook over the key number)",
+        "sport": "NFL",
+        "bets": "29",
+        "record": "19-10-0",
+        "units": "+7.0",
+        "roi": "+24.1%",
+        "verdict": "live trial"
+      },
+      {
+        "rule": "Popular team as the underdog (back it)",
+        "sport": "NFL",
+        "bets": "99",
+        "record": "53-43-3",
+        "units": "+5.2",
+        "roi": "+5.3%",
+        "verdict": "live trial"
+      },
+      {
+        "rule": "Favorite in a primetime window (back it)",
+        "sport": "NFL",
+        "bets": "94",
+        "record": "41-52-1",
+        "units": "-14.7",
+        "roi": "-15.6%",
+        "verdict": "live trial"
+      },
+      {
+        "rule": "Underdog in a primetime window (back it)",
+        "sport": "NFL",
+        "bets": "94",
+        "record": "52-41-1",
+        "units": "+5.9",
+        "roi": "+6.3%",
+        "verdict": "live trial"
+      },
+      {
+        "rule": "Fade a spread move of 1.5+ points (bet the other side, at the close)",
+        "sport": "NFL",
+        "bets": "161",
+        "record": "69-89-3",
+        "units": "-26.8",
+        "roi": "-16.6%",
+        "verdict": "live trial"
+      },
+      {
+        "rule": "Moneyline longshot (+250 or longer)",
+        "sport": "NCAAF",
+        "bets": "440",
+        "record": "59-381-0",
+        "units": "-106.3",
+        "roi": "-24.2%",
+        "verdict": "live trial"
+      },
+      {
+        "rule": "Underdog at +7.5 (the hook over the key number)",
+        "sport": "NCAAF",
+        "bets": "40",
+        "record": "25-15-0",
+        "units": "+7.5",
+        "roi": "+18.9%",
+        "verdict": "live trial"
+      },
+      {
+        "rule": "Popular team as the underdog (back it)",
+        "sport": "NCAAF",
+        "bets": "21",
+        "record": "13-7-1",
+        "units": "+4.6",
+        "roi": "+22.0%",
+        "verdict": "live trial"
+      },
+      {
+        "rule": "Bet the locksAI side at the OPENING number (gap 2+ points)",
+        "sport": "NBA",
+        "bets": "832",
+        "record": "432-398-2",
+        "units": "-5.3",
+        "roi": "-0.6%",
+        "verdict": "timing guide: take the early number"
+      },
+      {
+        "rule": "Same games, bet at the CLOSING number instead",
+        "sport": "NBA",
+        "bets": "832",
+        "record": "423-407-2",
+        "units": "-23.6",
+        "roi": "-2.8%",
+        "verdict": "timing guide: take the early number"
+      },
+      {
+        "rule": "Bet the locksAI side at the OPENING number (gap 2+ points)",
+        "sport": "NCAAB",
+        "bets": "2366",
+        "record": "1222-1143-1",
+        "units": "-32.1",
+        "roi": "-1.4%",
+        "verdict": "timing guide: take the early number"
+      },
+      {
+        "rule": "Same games, bet at the CLOSING number instead",
+        "sport": "NCAAB",
+        "bets": "2366",
+        "record": "1178-1185-3",
+        "units": "-116.2",
+        "roi": "-4.9%",
+        "verdict": "timing guide: take the early number"
+      },
+      {
+        "rule": "Bet the locksAI side at the OPENING number (gap 2+ points)",
+        "sport": "NFL",
+        "bets": "157",
+        "record": "98-59-0",
+        "units": "+30.1",
+        "roi": "+19.2%",
+        "verdict": "timing guide: take the early number"
+      },
+      {
+        "rule": "Same games, bet at the CLOSING number instead",
+        "sport": "NFL",
+        "bets": "157",
+        "record": "87-68-2",
+        "units": "+11.1",
+        "roi": "+7.1%",
+        "verdict": "timing guide: take the early number"
       },
       {
         "rule": "Fade the team that won its last game by 15+",
@@ -3520,33 +3781,6 @@
         "verdict": "clear loser, lesson only"
       },
       {
-        "rule": "Follow a spread move of 2+ points (bet the side the line moved toward, at the close)",
-        "sport": "NBA",
-        "bets": "655",
-        "record": "343-311-1",
-        "units": "-0.2",
-        "roi": "+0.0%",
-        "verdict": "no edge, lesson only"
-      },
-      {
-        "rule": "Fade a spread move of 2+ points (bet the other side, at the close)",
-        "sport": "NBA",
-        "bets": "655",
-        "record": "311-343-1",
-        "units": "-61.1",
-        "roi": "-9.3%",
-        "verdict": "live trial"
-      },
-      {
-        "rule": "Line moved 2+ points toward the FAVORITE: back the favorite at the close",
-        "sport": "NBA",
-        "bets": "182",
-        "record": "103-79-0",
-        "units": "+14.0",
-        "roi": "+7.7%",
-        "verdict": "no edge, lesson only"
-      },
-      {
         "rule": "Line moved 2+ points toward the FAVORITE: back the underdog at the close",
         "sport": "NBA",
         "bets": "182",
@@ -3554,60 +3788,6 @@
         "units": "-31.4",
         "roi": "-17.3%",
         "verdict": "clear loser, lesson only"
-      },
-      {
-        "rule": "Bet the locksAI side when its margin differs from the line by 2+ points (close)",
-        "sport": "NBA",
-        "bets": "950",
-        "record": "472-475-3",
-        "units": "-47.1",
-        "roi": "-5.0%",
-        "verdict": "no edge, lesson only"
-      },
-      {
-        "rule": "Bet the locksAI side when its margin differs from the line by 4+ points (close)",
-        "sport": "NBA",
-        "bets": "459",
-        "record": "224-233-2",
-        "units": "-29.9",
-        "roi": "-6.5%",
-        "verdict": "no edge, lesson only"
-      },
-      {
-        "rule": "Bet the locksAI side at the OPENING number (gap 2+ points)",
-        "sport": "NBA",
-        "bets": "832",
-        "record": "432-398-2",
-        "units": "-5.3",
-        "roi": "-0.6%",
-        "verdict": "no edge, lesson only"
-      },
-      {
-        "rule": "Same games, bet at the CLOSING number instead",
-        "sport": "NBA",
-        "bets": "832",
-        "record": "423-407-2",
-        "units": "-23.6",
-        "roi": "-2.8%",
-        "verdict": "no edge, lesson only"
-      },
-      {
-        "rule": "Heavy moneyline favorite (-300 or shorter)",
-        "sport": "NHL",
-        "bets": "57",
-        "record": "44-13-0",
-        "units": "-0.4",
-        "roi": "-0.8%",
-        "verdict": "no edge, lesson only"
-      },
-      {
-        "rule": "Moneyline longshot (+250 or longer)",
-        "sport": "NHL",
-        "bets": "45",
-        "record": "10-35-0",
-        "units": "-6.5",
-        "roi": "-14.6%",
-        "verdict": "live trial"
       },
       {
         "rule": "Popular team as the favorite (moneyline)",
@@ -3619,33 +3799,6 @@
         "verdict": "clear loser, lesson only"
       },
       {
-        "rule": "Popular team as the favorite (fade, moneyline)",
-        "sport": "NHL",
-        "bets": "355",
-        "record": "165-190-0",
-        "units": "+10.3",
-        "roi": "+2.9%",
-        "verdict": "no edge, lesson only"
-      },
-      {
-        "rule": "Back the team that lost its last game by 3+ (moneyline)",
-        "sport": "NHL",
-        "bets": "547",
-        "record": "269-278-0",
-        "units": "-11.7",
-        "roi": "-2.1%",
-        "verdict": "no edge, lesson only"
-      },
-      {
-        "rule": "Fade the team that won its last game by 3+ (moneyline)",
-        "sport": "NHL",
-        "bets": "568",
-        "record": "270-298-0",
-        "units": "-20.5",
-        "roi": "-3.6%",
-        "verdict": "no edge, lesson only"
-      },
-      {
         "rule": "Favorite against the spread",
         "sport": "NCAAB",
         "bets": "7209",
@@ -3653,15 +3806,6 @@
         "units": "-658.4",
         "roi": "-9.1%",
         "verdict": "clear loser, lesson only"
-      },
-      {
-        "rule": "Underdog against the spread",
-        "sport": "NCAAB",
-        "bets": "7209",
-        "record": "3769-3425-15",
-        "units": "-6.6",
-        "roi": "-0.1%",
-        "verdict": "no edge, lesson only"
       },
       {
         "rule": "Big favorite (spread 10+) against the spread",
@@ -3673,94 +3817,13 @@
         "verdict": "clear loser, lesson only"
       },
       {
-        "rule": "Heavy moneyline favorite (-300 or shorter)",
-        "sport": "NCAAB",
-        "bets": "3344",
-        "record": "2892-452-0",
-        "units": "-87.2",
-        "roi": "-2.6%",
-        "verdict": "no edge, lesson only"
-      },
-      {
-        "rule": "Moneyline longshot (+250 or longer)",
-        "sport": "NCAAB",
-        "bets": "3210",
-        "record": "417-2793-0",
-        "units": "-832.4",
-        "roi": "-25.9%",
-        "verdict": "live trial"
-      },
-      {
-        "rule": "Popular team as the favorite (back it)",
-        "sport": "NCAAB",
-        "bets": "532",
-        "record": "260-271-1",
-        "units": "-35.4",
-        "roi": "-6.7%",
-        "verdict": "no edge, lesson only"
-      },
-      {
-        "rule": "Popular team as the favorite (fade it)",
-        "sport": "NCAAB",
-        "bets": "532",
-        "record": "271-260-1",
-        "units": "-13.9",
-        "roi": "-2.6%",
-        "verdict": "no edge, lesson only"
-      },
-      {
-        "rule": "Popular team as the underdog (back it)",
-        "sport": "NCAAB",
-        "bets": "71",
-        "record": "41-30-0",
-        "units": "+7.2",
-        "roi": "+10.2%",
-        "verdict": "live trial"
-      },
-      {
         "rule": "Favorite in a primetime window (back it)",
         "sport": "NCAAB",
         "bets": "1162",
         "record": "555-604-3",
         "units": "-100.5",
         "roi": "-8.6%",
-        "verdict": "live trial"
-      },
-      {
-        "rule": "Underdog in a primetime window (back it)",
-        "sport": "NCAAB",
-        "bets": "1162",
-        "record": "604-555-3",
-        "units": "-8.1",
-        "roi": "-0.7%",
-        "verdict": "live trial"
-      },
-      {
-        "rule": "Back the team that lost its last game by 15+",
-        "sport": "NCAAB",
-        "bets": "1859",
-        "record": "918-937-4",
-        "units": "-103.1",
-        "roi": "-5.5%",
         "verdict": "clear loser, lesson only"
-      },
-      {
-        "rule": "Fade the team that won its last game by 15+",
-        "sport": "NCAAB",
-        "bets": "1877",
-        "record": "911-962-4",
-        "units": "-134.0",
-        "roi": "-7.1%",
-        "verdict": "clear loser, lesson only"
-      },
-      {
-        "rule": "Back the team that failed to cover last game (the other side covered)",
-        "sport": "NCAAB",
-        "bets": "3113",
-        "record": "1555-1557-1",
-        "units": "-145.3",
-        "roi": "-4.7%",
-        "verdict": "no edge, lesson only"
       },
       {
         "rule": "Follow a spread move of 2+ points (bet the side the line moved toward, at the close)",
@@ -3772,15 +3835,6 @@
         "verdict": "clear loser, lesson only"
       },
       {
-        "rule": "Fade a spread move of 2+ points (bet the other side, at the close)",
-        "sport": "NCAAB",
-        "bets": "2071",
-        "record": "1094-975-2",
-        "units": "+9.3",
-        "roi": "+0.5%",
-        "verdict": "live trial"
-      },
-      {
         "rule": "Line moved 2+ points toward the FAVORITE: back the favorite at the close",
         "sport": "NCAAB",
         "bets": "812",
@@ -3788,15 +3842,6 @@
         "units": "-93.9",
         "roi": "-11.6%",
         "verdict": "clear loser, lesson only"
-      },
-      {
-        "rule": "Line moved 2+ points toward the FAVORITE: back the underdog at the close",
-        "sport": "NCAAB",
-        "bets": "812",
-        "record": "436-375-1",
-        "units": "+19.2",
-        "roi": "+2.4%",
-        "verdict": "no edge, lesson only"
       },
       {
         "rule": "Favorite against the spread, small-conference (both teams outside the market top 150)",
@@ -3808,138 +3853,102 @@
         "verdict": "clear loser, lesson only"
       },
       {
-        "rule": "Underdog against the spread, small-conference (both teams outside the market top 150)",
-        "sport": "NCAAB",
-        "bets": "2879",
-        "record": "1507-1366-6",
-        "units": "-0.7",
-        "roi": "+0.0%",
-        "verdict": "no edge, lesson only"
-      },
-      {
-        "rule": "Bet the locksAI side when its margin differs from the line by 2+ points (close)",
-        "sport": "NCAAB",
-        "bets": "3239",
-        "record": "1692-1540-7",
-        "units": "-10.9",
-        "roi": "-0.3%",
-        "verdict": "no edge, lesson only"
-      },
-      {
-        "rule": "Bet the locksAI side when its margin differs from the line by 4+ points (close)",
-        "sport": "NCAAB",
-        "bets": "1105",
-        "record": "621-482-2",
-        "units": "+80.5",
-        "roi": "+7.3%",
-        "verdict": "no edge, lesson only"
-      },
-      {
-        "rule": "Bet the locksAI side at the OPENING number (gap 2+ points)",
-        "sport": "NCAAB",
-        "bets": "2366",
-        "record": "1222-1143-1",
-        "units": "-32.1",
-        "roi": "-1.4%",
-        "verdict": "no edge, lesson only"
-      },
-      {
-        "rule": "Same games, bet at the CLOSING number instead",
-        "sport": "NCAAB",
-        "bets": "2366",
-        "record": "1178-1185-3",
-        "units": "-116.2",
-        "roi": "-4.9%",
-        "verdict": "no edge, lesson only"
+        "rule": "Underdog at +7 (the key number)",
+        "sport": "NCAAF",
+        "bets": "39",
+        "record": "11-25-3",
+        "units": "-15.0",
+        "roi": "-38.4%",
+        "verdict": "clear loser, lesson only"
       },
       {
         "rule": "Favorite against the spread",
-        "sport": "NFL",
-        "bets": "490",
-        "record": "244-240-6",
-        "units": "-18.8",
-        "roi": "-3.8%",
+        "sport": "NBA",
+        "bets": "1649",
+        "record": "810-831-8",
+        "units": "-95.9",
+        "roi": "-5.8%",
         "verdict": "no edge, lesson only"
       },
       {
         "rule": "Underdog against the spread",
-        "sport": "NFL",
-        "bets": "490",
-        "record": "240-244-6",
-        "units": "-26.4",
-        "roi": "-5.4%",
+        "sport": "NBA",
+        "bets": "1649",
+        "record": "831-810-8",
+        "units": "-56.9",
+        "roi": "-3.5%",
         "verdict": "no edge, lesson only"
       },
       {
         "rule": "Big favorite (spread 9+) against the spread",
-        "sport": "NFL",
-        "bets": "65",
-        "record": "37-28-0",
-        "units": "+5.3",
-        "roi": "+8.2%",
+        "sport": "NBA",
+        "bets": "493",
+        "record": "238-252-3",
+        "units": "-36.2",
+        "roi": "-7.4%",
         "verdict": "no edge, lesson only"
       },
       {
         "rule": "Heavy moneyline favorite (-300 or shorter)",
-        "sport": "NFL",
-        "bets": "155",
-        "record": "123-31-1",
-        "units": "-5.3",
-        "roi": "-3.4%",
+        "sport": "NBA",
+        "bets": "641",
+        "record": "529-112-0",
+        "units": "-12.5",
+        "roi": "-2.0%",
         "verdict": "no edge, lesson only"
       },
       {
-        "rule": "Moneyline longshot (+250 or longer)",
-        "sport": "NFL",
-        "bets": "140",
-        "record": "30-109-1",
-        "units": "-5.8",
-        "roi": "-4.2%",
-        "verdict": "live trial"
-      },
-      {
-        "rule": "Underdog at +3 (the key number)",
-        "sport": "NFL",
-        "bets": "58",
-        "record": "30-26-2",
-        "units": "+1.4",
-        "roi": "+2.5%",
+        "rule": "Popular team as the favorite (back it)",
+        "sport": "NBA",
+        "bets": "395",
+        "record": "200-193-2",
+        "units": "-11.2",
+        "roi": "-2.8%",
         "verdict": "no edge, lesson only"
       },
       {
-        "rule": "Underdog at +3.5 (the hook over the key number)",
-        "sport": "NFL",
-        "bets": "74",
-        "record": "33-41-0",
-        "units": "-11.4",
-        "roi": "-15.5%",
+        "rule": "Popular team as the favorite (fade it)",
+        "sport": "NBA",
+        "bets": "395",
+        "record": "193-200-2",
+        "units": "-25.5",
+        "roi": "-6.4%",
         "verdict": "no edge, lesson only"
       },
       {
-        "rule": "Underdog at +7 (the key number)",
-        "sport": "NFL",
-        "bets": "26",
-        "record": "10-12-4",
-        "units": "-3.0",
-        "roi": "-11.7%",
+        "rule": "Back the team that lost its last game by 15+",
+        "sport": "NBA",
+        "bets": "465",
+        "record": "244-218-3",
+        "units": "+3.1",
+        "roi": "+0.7%",
+        "verdict": "positive in only one season, lesson only"
+      },
+      {
+        "rule": "Follow a spread move of 2+ points (bet the side the line moved toward, at the close)",
+        "sport": "NBA",
+        "bets": "655",
+        "record": "343-311-1",
+        "units": "-0.2",
+        "roi": "+0.0%",
         "verdict": "no edge, lesson only"
       },
       {
-        "rule": "Underdog at +7.5 (the hook over the key number)",
-        "sport": "NFL",
-        "bets": "29",
-        "record": "19-10-0",
-        "units": "+7.0",
-        "roi": "+24.1%",
-        "verdict": "live trial"
+        "rule": "Line moved 2+ points toward the FAVORITE: back the favorite at the close",
+        "sport": "NBA",
+        "bets": "182",
+        "record": "103-79-0",
+        "units": "+14.0",
+        "roi": "+7.7%",
+        "verdict": "positive in only one season, lesson only"
       },
       {
-        "rule": "Follow a line move that crossed 3 or 7",
-        "sport": "NFL",
-        "bets": "78",
-        "record": "33-41-4",
-        "units": "-10.9",
-        "roi": "-13.9%",
+        "rule": "Bet the locksAI side when its margin differs from the line by 2+ points (close)",
+        "sport": "NBA",
+        "bets": "950",
+        "record": "472-475-3",
+        "units": "-47.1",
+        "roi": "-5.0%",
         "verdict": "no edge, lesson only"
       }
     ],
