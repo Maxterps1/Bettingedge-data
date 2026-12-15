@@ -89,7 +89,7 @@ Rollback:
 ## 2026-12-15 model upgrade trials (old model kept as control, auto-rollback)
 - LIVE TRIALS: NBA lineup-weighted player ratings (replace the NBA injury adj), NHL starting-goalie GSAx (half weight),
   NFL EPA ratings; pick ranking signals in best_bets (10 AM card, midnight parlay, bet alerts): Pinnacle no-vig EV,
-  soft-book lag, line-move timing, NCAAB mid/low-major focus. Graded nightly vs the old model (model_trials.py,
+  soft-book lag, line-move timing, NCAAB mid-major focus (low-major tracked, no boost). Graded nightly vs the old model (model_trials.py,
   trials.py items), rolled back automatically. Report: reports/model_upgrade_2026-12-15.md.
 - Not live (tested, no gain): NCAAB/NHL-skater player ratings, sharp-book median anchor, steam/RLM/splits as move
   predictors, situational travel/altitude/schedule features.

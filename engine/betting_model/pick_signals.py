@@ -14,7 +14,8 @@ Signals (multipliers on EV for ranking only; gates and the EV bar are unchanged)
   move_timing      predicted open-to-close spread move (NBA/NCAAB linear model, trained 2025-26, tested 2026-27): toward
                    the pick by 0.5+ = "bet now" x1.05; against by 0.5+ = "wait, the line may improve" (no boost).
                    Test: |pred| >= 1 called the direction 76% (NBA, 45 games) / 88% (NCAAB, 19 games), +1.6 / +3.0 pts.
-  ncaab_tier       NCAAB mid-major x1.15, low-major x1.10 (owner priority; backtest: mid-majors best at the opener).
+  ncaab_tier       NCAAB mid-major x1.15 (backtest: mid-majors best at the opener). Low-major x1.0 (no boost: -0.6% at the
+                   open, -6.1% vs close in the 2026-27 test), tagged ncaab_low_major_tracking so the weekly retune re-checks it.
 Steam / reverse line moves / sharp-vs-public splits: tested as move predictors (191 games) and showed no signal for
 spreads, and graded sharp-money moves won 39%, so they are not boosts (information only).
 """
@@ -33,7 +34,7 @@ SIGNALS = {
     "sharp_pinnacle": {"label": "Priced against Pinnacle's sharp line", "up": 1.15, "down": 0.85},
     "soft_book_lag": {"label": "Soft book lagging the sharp line", "up": 1.10},
     "move_timing": {"label": "Line-move prediction (bet now vs wait)", "up": 1.05},
-    "ncaab_tier": {"label": "Small-college focus (mid/low-major NCAAB)", "mid": 1.15, "low": 1.10},
+    "ncaab_tier": {"label": "Small-college focus (mid-major NCAAB weighted up; low-major tracked only)", "mid": 1.15, "low": 1.0},
 }
 MOVE_COEF = {"nba": (-0.142, 0.104), "ncaab": (-0.094, 0.161)}     # move = a*gap + c (b2b/size terms ~0, dropped)
 POINT_PROB = {"nba": 0.030, "ncaab": 0.030, "nfl": 0.030, "ncaaf": 0.025, "nhl": 0.0}   # prob per half-point x2
@@ -169,9 +170,11 @@ def score(r: dict, odds: dict | None, state: dict) -> dict:
             t = None
         if t:
             r["ncaab_tier"] = t
-            if t in ("mid", "low") and live("ncaab_tier", state):
-                mult *= SIGNALS["ncaab_tier"][t]
-                sig.append(f"ncaab_{t}_major")
+            if t == "mid" and live("ncaab_tier", state):
+                mult *= SIGNALS["ncaab_tier"]["mid"]
+                sig.append("ncaab_mid_major")
+            elif t == "low":
+                sig.append("ncaab_low_major_tracking")       # tracked as its own row, no ranking boost
     return {"mult": round(mult, 4), "signals": sig, "notes": notes, "ev_vs_pinnacle": ev_pin}
 
 

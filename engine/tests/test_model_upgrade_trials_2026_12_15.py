@@ -103,3 +103,15 @@ def test_nfl_epa_walk_forward_is_pregame_only():
     wf = nfl_epa.walk_forward(tg).set_index("nfl_game_id")
     assert wf.loc["g1", "epa_net_home"] == 0.0            # nothing known before the first game
     assert wf.loc["g2", "home_off"] > 0                    # second game sees the first game only
+
+
+def test_ncaab_low_major_not_boosted_mid_major_boosted(monkeypatch, tmp_path):
+    import betting_model.ncaab_tiers as nt
+    monkeypatch.setattr(pick_signals, "STATE", tmp_path / "s.json")
+    r = {"sport": "ncaab", "matchup": "A at B", "market": "moneyline", "side": "B", "price": -110, "ev_best": 0.05}
+    monkeypatch.setattr(nt, "game_tier", lambda h, a, *x: "low")
+    s = pick_signals.score(dict(r), None, {})
+    assert s["mult"] == 1.0 and "ncaab_low_major_tracking" in s["signals"]
+    monkeypatch.setattr(nt, "game_tier", lambda h, a, *x: "mid")
+    s = pick_signals.score(dict(r), None, {})
+    assert s["mult"] == 1.15 and "ncaab_mid_major" in s["signals"]

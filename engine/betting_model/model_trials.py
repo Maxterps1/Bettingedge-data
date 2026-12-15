@@ -165,7 +165,9 @@ ITEMS = {
                       "Dec 3-14 snapshots: stale numbers after a move beat the close 63-73% (+0.8 to +1.0 pts) in NBA/NCAAB; win-loss mixed"),
     "move_timing": ("signal", "Line-move prediction (bet now vs wait)", "old ranking (EV only)",
                     "2026-27 test: when the model called a 1+ pt move it was right 76% (NBA) / 88% (NCAAB), small samples"),
-    "ncaab_tier": ("signal", "Small-college focus (mid/low-major NCAAB weighted up)", "old ranking (EV only)",
+    "ncaab_low_major": ("signal", "Low-major NCAAB (tracking only, no boost)", "all other NCAAB candidates",
+                        "2026-27 test: low-majors -0.6% at the opener (121 games), -6.1% vs close at edge 4+ (63): no boost; re-checked weekly"),
+    "ncaab_tier": ("signal", "Mid-major NCAAB weighted up (x1.15)", "old ranking (EV only)",
                    "2026-27 test: betting the model at the opener in mid-majors +13% ROI (86 games), low-majors -1%, majors -1%; tracked plays: majors -3.3%, mid -0.5%, low -7.3%"),
 }
 
@@ -188,6 +190,8 @@ def items(today: dt.date | None = None, write_state: bool = True) -> list[dict]:
     changed = False
     for key, (kind, label, control, evidence) in ITEMS.items():
         st = state.get(key, {}).get("status", "trial")
+        if key == "ncaab_low_major" and st == "trial":
+            st = "tracking only"
         crec = trec = None
         extra = {}
         if kind == "model":
@@ -203,14 +207,16 @@ def items(today: dt.date | None = None, write_state: bool = True) -> list[dict]:
             rule = f"rolled back automatically if, after {MIN_GAMES.get(sport, 150)}+ graded games, its log loss is worse than the old model's by {LL_TOL}+"
         else:
             if not gs.empty:
-                tag = {"ncaab_tier": "ncaab_", "move_timing": "move_timing_now", "sharp_pinnacle": "sharp_pinnacle+",
+                tag = {"ncaab_tier": "ncaab_mid_major", "ncaab_low_major": "ncaab_low_major_tracking", "move_timing": "move_timing_now", "sharp_pinnacle": "sharp_pinnacle+",
                        "soft_book_lag": "soft_book_lag"}[key]
                 boosted = gs[gs.signals.fillna("").str.contains(tag, regex=False)]
                 rest = gs[~gs.index.isin(boosted.index)]
-                if key == "ncaab_tier":
+                if key in ("ncaab_tier", "ncaab_low_major"):
                     rest = rest[rest.sport == "ncaab"]
                 trec, crec = _rec(boosted), _rec(rest)
                 a, b = _roi(trec), _roi(crec)
+                if key == "ncaab_low_major":
+                    st = "tracking only"
                 if st == "trial" and trec["plays"] >= MIN_PLAYS and a is not None and b is not None and a < b - ROI_GAP:
                     st = "rolled back"
                     state[key] = {"status": st, "at": dt.date.today().isoformat(),
