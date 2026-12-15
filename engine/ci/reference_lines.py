@@ -177,6 +177,12 @@ def main() -> int:
         print("reference_lines: every source failed, odds_check.json left as is:", "; ".join(status))
         return 0
     n = attach(doc, by)
+    try:   # 2026-12-15: keep every Pinnacle/Bovada snapshot (openers and closers) for book_intel.py
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+        from betting_model.book_intel import log_reference
+        log_reference(doc)
+    except Exception as e:
+        print("reference_lines: sharp line log skipped:", repr(e)[:120])
     tmp = path.with_suffix(".json.tmp")
     tmp.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
     os.replace(tmp, path)

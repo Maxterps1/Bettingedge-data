@@ -288,7 +288,10 @@ def return_probs(eng: Availability, min_cases: int = 30) -> dict[int, float]:
 # --------------------------------------------------------------------------------------------- params
 def load_injury_params(sport: str) -> dict:
     if PARAMS_FILE.exists():
-        return json.loads(PARAMS_FILE.read_text()).get(sport, {}).get("injury", {}) or {}
+        ip = json.loads(PARAMS_FILE.read_text()).get(sport, {}).get("injury", {}) or {}
+        if ip.get("rolled_back"):   # trial guard (trial_guard.py) rolled this adjustment back: control model
+            ip = {**ip, "adopted": False}
+        return ip
     return {}
 
 

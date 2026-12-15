@@ -33,7 +33,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 import best_bets as bb  # noqa: E402
-from betting_model import pick_gates, sharp, sizing  # noqa: E402
+from betting_model import market_rules, pick_gates, sharp, sizing  # noqa: E402
 from betting_model.feed import PICK_KEYS, cap_text, checked_at_text, plain, validate  # noqa: E402
 
 PT = ZoneInfo("America/Los_Angeles")
@@ -89,7 +89,8 @@ def to_pick(r: dict, now: dt.datetime, note: str = "", public_row: dict | None =
     else:
         reasoning += " The model number differs from the market by enough to pass the standard edge rules."
     warns = [f"{w}" for _, w in pick_gates.warned(gates)] if gates else []
-    risk = " ".join(x for x in (("; ".join(warns) + ".") if warns else "", note,
+    mkt_note = market_rules.flag_text(r.get("mkt_flags"))                 # market-behavior trial rules (market_rules.py)
+    risk = " ".join(x for x in (("; ".join(warns) + ".") if warns else "", note, (mkt_note + ".") if mkt_note else "",
                                 "Closing lines beat locksAI in backtests; recheck injuries" + (", goalies" if sport == "NHL" else "")
                                 + " and the line before betting.") if x)
     conf = CONF.get(str(r.get("confidence")), "Low")
@@ -102,8 +103,13 @@ def to_pick(r: dict, now: dt.datetime, note: str = "", public_row: dict | None =
          "confidence": conf, "edge": cap_text(edge), "reasoning": cap_text(reasoning),
          "risk": cap_text(risk)}
     out = {k: p[k] for k in PICK_KEYS}
-    u = sizing.units_for(r.get("ev_best"), r.get("price"))      # 2026-12-15: bet size by edge (sizing.py)
+    u = market_rules.adjust_units(sizing.units_for(r.get("ev_best"), r.get("price")), r.get("mkt_flags"))   # bet size by edge (sizing.py), trimmed by caution rules
     out["units"] = sizing.units_text(u) if u is not None else ""
+    if r.get("trial_signals") or r.get("trial_features"):    # 2026-12-15 trial labels (pick_signals.py / trial_model.py)
+        out["model_version"] = r.get("model_version") or "locksAI 2026-12-15 trial"
+        out["trial_features"] = ",".join(x for x in (r.get("trial_features"), r.get("trial_signals")) if x)
+        if r.get("signal_notes"):
+            out["signal_notes"] = cap_text(str(r["signal_notes"]))
     sig = sharp.sharp_signal(public_row, r["market"], side.lower() == "over" if total else side == home.strip())
     if sig:
         out["sharp_signal"] = plain(sig)                          # information only (sharp.py VALIDATED = False)

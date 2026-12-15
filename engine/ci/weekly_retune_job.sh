@@ -52,6 +52,11 @@ if [ "$RUNNER" = "locksai-box" ]; then
 fi
 step rollback_check 30m $PY weekly_retune.py --asof "$D" --rollback-check $APPLY
 step retune 45m $PY weekly_retune.py --asof "$D" $APPLY
+# trial guard (Dec 14 2026): injury / weather adjustments on trial vs the shadow control on games since the trial start
+step trial_guard 15m $PY trial_guard.py --asof "$D" $APPLY
+# 2026-12-15 model upgrade trials: refresh the book lead/lag report, then grade trials vs the old model (auto-rollback)
+step book_intel 20m $PY -c "from betting_model import book_intel; book_intel.run()"
+step model_trials 20m $PY -c "from betting_model import model_trials; print(model_trials.items())"
 # per-sport totals Under re-check on history (walk-forward model totals, then the strict out-of-sample rule test)
 step totals_backtest 60m $PY totals_backtest.py --asof "$D" --sports nba,nhl,ncaab,nfl,ncaaf
 if [ "$MODE" = "dry-run" ]; then

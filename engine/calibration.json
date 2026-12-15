@@ -45,8 +45,8 @@
     },
     "tuned_on": "2025-26 walk-forward (1316 games)",
     "injury": {
-      "adopted": false,
-      "k": 0.4935,
+      "adopted": true,
+      "k": 0.4958,
       "k_goalie": 0.0,
       "repl_mult": 0.7,
       "fitted_on": "2025-26 walk-forward (1316 games)",
@@ -69,7 +69,10 @@
         }
       },
       "asof": "2026-12-03",
-      "previous": null
+      "previous": null,
+      "trial": true,
+      "trial_started": "2026-12-14",
+      "trial_test": "2026-27 to 2026-12-14, 343 games: log loss 0.63361 -> 0.63360, Brier 0.22090 -> 0.22073, MAE 11.3482 -> 11.2578 (flat, not worse)"
     },
     "factors": {
       "home_away_split": {
@@ -191,7 +194,10 @@
         }
       },
       "asof": "2026-12-03",
-      "previous": null
+      "previous": null,
+      "trial": true,
+      "trial_started": "2026-12-14",
+      "trial_test": "2026-27 to 2026-12-14, 440 games: log loss 0.66492 -> 0.66377, Brier 0.23619 -> 0.23560, MAE 2.0780 -> 2.0715"
     },
     "factors": {
       "home_away_split": {
@@ -288,8 +294,8 @@
     },
     "tuned_on": "2025-26 walk-forward (5723 games)",
     "injury": {
-      "adopted": false,
-      "k": 0.6829,
+      "adopted": true,
+      "k": 0.6854,
       "k_goalie": 0.0,
       "repl_mult": 1.0,
       "fitted_on": "2025-26 walk-forward (5723 games)",
@@ -312,7 +318,10 @@
         }
       },
       "asof": "2026-12-03",
-      "previous": null
+      "previous": null,
+      "trial": true,
+      "trial_started": "2026-12-14",
+      "trial_test": "2026-27 to 2026-12-14, 1651 games: log loss 0.45777 -> 0.45715, Brier 0.15559 -> 0.15511, MAE 9.6968 -> 9.7004"
     },
     "factors": {
       "home_away_split": {
@@ -497,6 +506,73 @@
         },
         "tested": "2025-26 fit, 2026-27 to 2026-12-03 test"
       }
+    },
+    "qb_value": {
+      "adopted": true,
+      "coef": 2.5,
+      "coef_fitted_2025_26": 4.2175,
+      "max_adj": 9.0,
+      "tested": "2025-26 fit (110 QB-change games), 2026-27 to 2026-12-14 test (83 QB-change games)",
+      "variant": "starter value minus recent-starter baseline, every game",
+      "test_all": {
+        "base": {
+          "n": 204,
+          "logloss": 0.61816,
+          "brier": 0.21663,
+          "mae": 9.8495,
+          "mean_abs_gap_to_close": 2.597,
+          "games_gap_over_4": 41,
+          "games_with_close": 204
+        },
+        "with": {
+          "n": 204,
+          "logloss": 0.61418,
+          "brier": 0.21424,
+          "mae": 9.7637,
+          "mean_abs_gap_to_close": 2.521,
+          "games_gap_over_4": 41,
+          "games_with_close": 204
+        }
+      },
+      "test_qb_games": {
+        "base": {
+          "n": 83,
+          "logloss": 0.67899,
+          "brier": 0.24347,
+          "mae": 11.4134,
+          "mean_abs_gap_to_close": 2.664,
+          "games_gap_over_4": 16,
+          "games_with_close": 83
+        },
+        "with": {
+          "n": 83,
+          "logloss": 0.67411,
+          "brier": 0.23974,
+          "mae": 11.259,
+          "mean_abs_gap_to_close": 2.566,
+          "games_gap_over_4": 17,
+          "games_with_close": 83
+        }
+      },
+      "trial": true,
+      "trial_started": "2026-12-14"
+    },
+    "pos_injury": {
+      "trial": true,
+      "scale": 1.0,
+      "trial_started": "2026-12-14",
+      "tested": "nflverse 2025 injury reports fit, 2026 to 2026-12-14 test",
+      "test_base_with_qb": {
+        "logloss": 0.61418,
+        "brier": 0.21424,
+        "mae": 9.764
+      },
+      "test_with": {
+        "logloss": 0.60902,
+        "brier": 0.21182,
+        "mae": 9.804
+      },
+      "note": "trial: out-of-sample log loss and Brier improved, margin MAE slightly worse (9.764 to 9.804); first half of 2026 slightly worse, second half better"
     }
   },
   "ncaaf": {
@@ -633,6 +709,33 @@
         },
         "tested": "2025-26 fit, 2026-27 to 2026-12-03 test"
       }
+    },
+    "weather_margin": {
+      "adopted": true,
+      "coef": -0.5724,
+      "feature": "sign(model margin) * max(wind mph - 10, 0), outdoor games only",
+      "tested": "2025 fit, 2026 to 2026-12-14 test",
+      "test_base": {
+        "logloss": 0.54203,
+        "brier": 0.17706,
+        "mae": 13.893
+      },
+      "test_with": {
+        "logloss": 0.53926,
+        "brier": 0.17676,
+        "mae": 13.8845
+      },
+      "train_base": {
+        "logloss": 0.51258,
+        "mae": 13.3207
+      },
+      "train_with": {
+        "logloss": 0.51276,
+        "mae": 13.2875
+      },
+      "note": "adopted on out-of-sample log loss, Brier and MAE; the 2025 fit season log loss was slightly worse (0.51258 to 0.51276)",
+      "trial": true,
+      "trial_started": "2026-12-14"
     }
   }
 }

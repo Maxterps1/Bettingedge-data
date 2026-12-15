@@ -101,7 +101,8 @@ def _doc(**over):
 def test_validate_lookahead_ok_and_rejects_bad_rows():
     s = _snap(1, "nfl", 4)
     row = la.game_row(s, {"proj_margin": 1.0, "proj_total": 40.0, "p_home_win": 0.5}, None, [])
-    assert list(row) == la.GAME_KEYS and row["lookahead"] == "yes"
+    assert list(row)[:len(la.GAME_KEYS)] == la.GAME_KEYS and row["lookahead"] == "yes"   # optional trailing notes allowed (Dec 14 2026)
+    assert list(row)[len(la.GAME_KEYS):] in ([], la.NOTE_KEYS)
     assert feed.validate_extra("lookahead", _doc(games=[row])) == []
     bad = dict(row, lookahead="no")
     assert feed.validate_extra("lookahead", _doc(games=[bad]))

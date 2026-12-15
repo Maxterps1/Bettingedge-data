@@ -163,6 +163,12 @@ def finalize(sport: str, tgt: pd.DataFrame, prm: dict) -> pd.DataFrame:
         sm = pd.to_numeric(t["stats_margin"], errors="coerce")
         t["proj_margin"] = np.where(sm.notna(), (1 - sb["weight"]) * t["proj_margin"] + sb["weight"] * (sm + sb["offset"]),
                                     t["proj_margin"])
+    if any(c.startswith("trial_") for c in t.columns):   # live trial features (trial_model.py); absent in backtests
+        try:
+            from .trial_model import apply_margin_trials
+            t = apply_margin_trials(sport, t, prm)
+        except Exception as e:  # never break a projection on a trial
+            log.warning("trial margin skipped for %s: %r", sport, e)
     t["proj_total"] = np.asarray(total, float) + prm.get("total_bias", 0.0)
     if "adj_total" in t:   # adopted total factors (football weather); absent for the other sports
         t["proj_total"] = t["proj_total"] + pd.to_numeric(t["adj_total"], errors="coerce").fillna(0.0).to_numpy(float)
@@ -174,4 +180,11 @@ def finalize(sport: str, tgt: pd.DataFrame, prm: dict) -> pd.DataFrame:
                            for h, a_ in zip(t["lam_home"], t["lam_away"])]
     else:
         t["p_home_win"] = [normal_win_prob(m, prm["margin_sigma"]) for m in t["proj_margin"]]
+    if "proj_margin_control" in t:     # old model kept as a shadow control (trial_model.py)
+        try:
+            from .trial_model import control_probs, log_rows
+            t = control_probs(sport, t, prm)
+            log_rows(sport, t)
+        except Exception as e:
+            log.warning("trial control log skipped for %s: %r", sport, e)
     return t

@@ -26,6 +26,7 @@ FOOTBALL = ("nfl", "ncaaf")
 BASE_DAYS = 2                 # today + tomorrow: the site's window, handled by the normal monitor path
 MAX_GAMES = 300
 STATE_KEEP_DAYS = 25          # sent_state entries for week-ahead games live this long (normal entries: 4 days)
+NOTE_KEYS = ["injury_adj", "injury_notes", "weather_note", "model_trial"]   # optional trailing keys
 GAME_KEYS = ["sport", "game", "tip_time", "lookahead", "days_ahead", "market_spread", "open_spread", "market_total", "open_total",
              "market_win_prob_home", "open_win_prob_home", "books_quoted", "opener_source", "first_seen", "moved",
              "locksai_margin", "locksai_total", "locksai_win_prob_home"]
@@ -233,7 +234,7 @@ def game_row(s: dict, p: dict | None, first: dict | None, move_notes: list[str])
         except Exception:
             fs = ""
     open_known = s.get("open_spread_home") is not None or s.get("open_total") is not None or s.get("open_p_home") is not None
-    return {k: plain(v) for k, v in {
+    row = {k: plain(v) for k, v in {
         "sport": SPORT_LABEL[sport], "game": game_label(s["away"], s["home"]), "tip_time": tip_time(s.get("start_utc")) or "",
         "lookahead": "yes", "days_ahead": "" if s.get("days_ahead") is None else str(s["days_ahead"]),
         "market_spread": _signed(s.get("spread_home")), "open_spread": _signed(s.get("open_spread_home")),
@@ -244,6 +245,17 @@ def game_row(s: dict, p: dict | None, first: dict | None, move_notes: list[str])
         "first_seen": fs, "moved": "; ".join(move_notes),
         "locksai_margin": ml_m or "not available", "locksai_total": lt or "not available",
         "locksai_win_prob_home": lw or "not available"}.items()}
+    if True:   # optional trailing notes (Dec 14 2026), always all three so every row has the same keys
+        for k in NOTE_KEYS:
+            v = p.get(k) if p is not None else None
+            missing = v is None or (not isinstance(v, str) and pd.isna(v))
+            if k == "model_trial":
+                from .feed import trial_label
+                row[k] = trial_label(row["sport"])
+            else:
+                _t = "" if missing else (f"{float(v):+.1f}" if k == "injury_adj" else plain(str(v)))
+                row[k] = _t if len(_t) <= 600 else _t[:597].rstrip() + "..."
+    return row
 
 
 def ufc_row(s: dict, move_notes: list[str]) -> dict:

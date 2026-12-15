@@ -166,6 +166,25 @@ REC = {"plays": int, "wins": int, "losses": int, "pushes": int, "units": "+1.23"
   is the units staked on those plays. "" when no play in the row had a logged edge.
 - `lessons` (existing) stays the "What's working" list.
 
+### results.json: optional timing_guide and market_study; trials gain mr_ rows (added 2026-12-15, betting_model/market_rules.py)
+Output of the "why do books set lines this way" study (market_theory_backtest.py + market_theory_live.py, results in
+history/market_rules.json). Optional trailing keys; read every field as optional and hide what is missing.
+```
+"timing_guide": [{"sport": "NBA"|"NCAAB"|"NFL"|"NHL"|"NCAAF"|"All", "market": "spread"|"total"|"moneyline"|"all"|"player props",
+                  "when": "when to bet, plain text", "why": "the numbers behind it", "confidence": "low"|"low to medium"|"none"}]
+"market_study": {"asof": "2026-12-15", "note": "...",
+  "live_rules": [{"key": "ml_longshot", "label": "...", "effect": "cuts the bet size and warns"|"adds a note",
+                  "status": "trial"|"rolled back", "sports": "all"|"nba, nfl", "text": "plain rule text", "evidence": "W-L, units, ROI, t"}],
+  "tested": [{"rule", "sport", "bets", "record", "units", "roi", "verdict": "live trial"|"no edge, lesson only"|"clear loser, lesson only"|...}],  # max 60
+  "line_accuracy": [{"sport", "games", "spread_error_open", "spread_error_close", "avg_move_points"}]}
+```
+- results.lessons now holds up to 16 lines (4 new market-study lessons are added).
+- results.trials.items gains one row per market rule, key "mr_<rule>" (mr_ml_longshot, mr_prime_fav, mr_prime_dog, mr_against_big_move,
+  mr_hook7_dog, mr_pop_dog, mr_bigger_bettors_with, mr_bigger_bettors_against), same fields as the other trial rows.
+  A "caution" rule halves the bet size (floor 0.5u) and adds a warning to the pick's risk text; a "support" rule only adds a note.
+  Each is scored on graded plays (control = no change) and rolled back automatically (history/trials_state.json).
+- Daily picks (picks.json) get the warning inside their existing "risk" text and the trimmed "units"; no new pick keys.
+
 ### pregame.json (new feed, written by pregame_recheck.py from .github/workflows/locksai-pregame.yml every 15 min)
 ```
 {"updated_at": "...Z", "checks": [{"date": "2026-12-15", "sport": "NBA"|"NHL", "game": "Away at Home", "pick": "...",
@@ -209,3 +228,24 @@ REC is the scorecard record (plays, wins, losses, pushes, units, roi, clv_pct, c
 control = every daily pick, bet alert and flagged play at flat 1 unit. trial = the same plays minus those the learned
 per-sport gates reject (where the edge was logged), sized by edge, so its roi = units won / units staked.
 `control_rec` / `trial_rec` are omitted for trials without a graded record yet (parlay_rules, sharp_signal).
+
+
+## Added 2026-12-14: injury / weather notes and trial label (football_week.json and lookahead.json)
+
+Optional trailing keys, appended in this order after the standard keys of each `football_week.json` game row and each
+`lookahead.json` games row. All are plain text strings (max 600 characters). Rows without them keep the old layout.
+The site must hide any field that is missing or empty and never invent values.
+
+- `injury_adj` (text, e.g. "+0.8", "-1.2", "+0.0"): injury adjustment applied to the home margin, home view, in points
+  (NFL: QB plus non-QB positional injuries; NBA/NCAAB: injuries; NHL: goalies and skaters). "" when none.
+- `injury_notes` (plain text): which players drive it, most important first; parts on trial start with a label such as
+  "QB adj ... (home view, trial)" or "injury adj ... (trial)". "" when none.
+- `weather_note` (plain text): kickoff forecast (temperature, wind, precipitation) or "indoors ...", plus any weather
+  adjustment to the total, and for NCAAF outdoor games the wind spread adjustment marked "(... wind, trial)".
+- `model_trial` (plain text): trial label for the sport, e.g. "trial adjustments live: QB injury, non-QB injuries;
+  shadow control tracked". "" when the sport has no trial adjustment live. Show it as a small label when not empty.
+
+Trial adjustments (started 2026-12-14) are live projections, not proven edges. A shadow control (the model without the
+trial adjustments) is logged in history/trial_shadow.csv and compared weekly by trial_guard.py in the weekly retune job;
+a trial that does worse than the control (win log loss worse by more than 0.002 over at least 40 graded games) is
+rolled back automatically.

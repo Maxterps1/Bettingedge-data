@@ -1,0 +1,241 @@
+"""Nightly head-to-head of the 2026-12-15 model trials against the old model (shadow control), with auto-rollback.
+Registered in trials.py (results.json "trials" items), run by the nightly settle (results_feed to trials.build) and by
+the weekly self-learning job.
+
+Model trials (trial_model.py): graded per game from history/trial_model_log.sqlite (both the old and the trial home-win
+probability and margin were logged before tip). Rolled back when, after MIN_GAMES graded games, the trial's log loss
+is worse than the old model's by more than LL_TOL.
+Pick signals (pick_signals.py): every candidate is logged with its signals (history/pick_signals.sqlite) and graded at
+its logged line and price. A signal is rolled back when, after MIN_PLAYS graded boosted plays, their ROI trails the
+non-boosted candidates' ROI by more than ROI_GAP points AND they did not beat the closing line more often.
+Also compares the daily top 4 by the old ranking vs the trial ranking.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import sqlite3
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parent.parent
+STATE = ROOT / "history" / "trials_state.json"
+SINCE = "2026-12-15"
+MIN_GAMES = {"nba": 150, "nhl": 200, "nfl": 60}
+LL_TOL = 0.003
+MIN_PLAYS = 50
+ROI_GAP = 5.0
+
+
+def _results(sport: str, dates: list[str]) -> pd.DataFrame:
+    from .data import fetch_games
+    if not dates:
+        return pd.DataFrame()
+    g = fetch_games(sport, min(dates), max(dates))
+    return g[g.completed] if not g.empty else g
+
+
+def _ll(p, y):
+    p = np.clip(np.asarray(p, float), 1e-6, 1 - 1e-6)
+    return float(-np.mean(y * np.log(p) + (1 - y) * np.log(1 - p)))
+
+
+def grade_model(db: Path | None = None) -> dict:
+    from .trial_model import LOG_DB, MARGIN_TRIALS
+    db = db or LOG_DB
+    if not db.exists():
+        return {}
+    con = sqlite3.connect(db)
+    d = pd.read_sql("SELECT * FROM g", con)
+    con.close()
+    out = {}
+    for key, cfg in MARGIN_TRIALS.items():
+        x = d[(d.sport == cfg["sport"]) & d.features.str.contains(key, na=False)]
+        if x.empty:
+            out[key] = {"games": 0}
+            continue
+        res = _results(cfg["sport"], sorted(x.date.unique()))
+        if res.empty:
+            out[key] = {"games": 0}
+            continue
+        x = x.merge(res[["game_id", "home_score", "away_score"]], on="game_id")
+        if x.empty:
+            out[key] = {"games": 0}
+            continue
+        y = (x.home_score > x.away_score).to_numpy(float)
+        act = (x.home_score - x.away_score).to_numpy(float)
+        r = {"games": int(len(x)), "logloss_control": round(_ll(x.p_control, y), 4), "logloss_trial": round(_ll(x.p_trial, y), 4),
+             "brier_control": round(float(np.mean((x.p_control - y) ** 2)), 4),
+             "brier_trial": round(float(np.mean((x.p_trial - y) ** 2)), 4),
+             "margin_mae_control": round(float(np.mean(np.abs(act - x.margin_control))), 2),
+             "margin_mae_trial": round(float(np.mean(np.abs(act - x.margin_trial))), 2)}
+        s = x.dropna(subset=["spread_home"])
+        if len(s):
+            cov = (s.home_score - s.away_score + s.spread_home).to_numpy(float)
+            for nm, col in (("control", "margin_control"), ("trial", "margin_trial")):
+                e = (s[col] + s.spread_home).to_numpy(float)
+                sel = (np.abs(e) >= 2) & (cov != 0)
+                w = int(((np.sign(e) * cov)[sel] > 0).sum())
+                r[f"ats_{nm}_edge2"] = f"{w}-{int(sel.sum()) - w}"
+        out[key] = r
+    return out
+
+
+def _grade_play(r, g) -> tuple[str | None, float]:
+    hs, as_ = float(g.home_score), float(g.away_score)
+    side, mk, lv, price = str(r.side), r.market, r.line_value, r.price
+    is_home = side == str(g.home_name)
+    if mk == "moneyline":
+        m = (hs - as_) * (1 if is_home else -1)
+    elif mk in ("spread", "puck line"):
+        if lv is None or pd.isna(lv):
+            return None, 0.0
+        m = (hs - as_) * (1 if is_home else -1) + float(lv)
+    elif mk == "total":
+        if lv is None or pd.isna(lv):
+            return None, 0.0
+        m = (hs + as_ - float(lv)) * (1 if side.lower().startswith("over") else -1)
+    else:
+        return None, 0.0
+    if m == 0:
+        return "P", 0.0
+    if price is None or pd.isna(price):
+        price = -110.0
+    win = (price / 100) if price > 0 else (100 / abs(price))
+    return ("W", round(win, 3)) if m > 0 else ("L", -1.0)
+
+
+def grade_signals(db: Path | None = None, today: dt.date | None = None) -> pd.DataFrame:
+    from .pick_signals import LOG_DB
+    db = db or LOG_DB
+    if not db.exists():
+        return pd.DataFrame()
+    con = sqlite3.connect(db)
+    d = pd.read_sql("SELECT * FROM c", con)
+    con.close()
+    today = today or dt.date.today()
+    d = d[d.date < today.isoformat()]
+    rows = []
+    for sp, x in d.groupby("sport"):
+        res = _results(sp, sorted(x.date.unique()))
+        if res.empty:
+            continue
+        res = res.assign(_k=(res.away_name + " at " + res.home_name).str.lower())
+        by = {(k, dd): g for k, dd, g in zip(res._k, res.date, res.itertuples())}
+        for r in x.itertuples():
+            g = by.get((str(r.matchup).lower(), r.date))
+            if g is None:
+                continue
+            result, units = _grade_play(r, g)
+            if result:
+                rows.append({**r._asdict(), "result": result, "units": units})
+    return pd.DataFrame(rows)
+
+
+def _rec(x: pd.DataFrame) -> dict:
+    if x is None or x.empty:
+        return {"plays": 0, "wins": 0, "losses": 0, "pushes": 0, "units": "+0.00", "roi": "", "clv_pct": "", "clv_plays": 0,
+                "units_sized": "", "staked_sized": ""}
+    w, l, p = int((x.result == "W").sum()), int((x.result == "L").sum()), int((x.result == "P").sum())
+    u = float(x.units.sum())
+    n = w + l + p
+    return {"plays": n, "wins": w, "losses": l, "pushes": p, "units": f"{u:+.2f}", "roi": f"{100 * u / n:+.1f}%" if n else "",
+            "clv_pct": "", "clv_plays": 0, "units_sized": "", "staked_sized": ""}
+
+
+def _roi(rec):
+    try:
+        return float(str(rec["roi"]).rstrip("%"))
+    except (KeyError, ValueError):
+        return None
+
+
+ITEMS = {
+    "nba_player_lineup": ("model", "NBA player-based lineup ratings", "old team-only ratings + old injury model",
+                          "2026-27 test (343 games): log loss 0.630 to 0.618, Brier 0.2195 to 0.2148, CLV from the opener +0.41 to +0.56 pts; ATS vs close about 50% either way"),
+    "nhl_goalie_gsax": ("model", "NHL starting-goalie GSAx", "old model (save-percentage goalie adjustment only)",
+                        "2026-27 test (448 games): log loss 0.6606 to 0.6591, Brier 0.2341 to 0.2334 (small gain)"),
+    "nfl_epa": ("model", "NFL EPA/play ratings", "old points-only ratings",
+                "2026-27 test (206 games): margin error down, ATS slightly better, log loss slightly worse (0.6276 to 0.6287): mixed"),
+    "sharp_pinnacle": ("signal", "Picks priced against Pinnacle's sharp line", "old ranking (EV only)",
+                       "Pinnacle lines only logged from Dec 15: no graded history yet"),
+    "soft_book_lag": ("signal", "Soft book lagging the sharp line", "old ranking (EV only)",
+                      "Dec 3-14 snapshots: stale numbers after a move beat the close 63-73% (+0.8 to +1.0 pts) in NBA/NCAAB; win-loss mixed"),
+    "move_timing": ("signal", "Line-move prediction (bet now vs wait)", "old ranking (EV only)",
+                    "2026-27 test: when the model called a 1+ pt move it was right 76% (NBA) / 88% (NCAAB), small samples"),
+    "ncaab_tier": ("signal", "Small-college focus (mid/low-major NCAAB weighted up)", "old ranking (EV only)",
+                   "2026-27 test: betting the model at the opener in mid-majors +13% ROI (86 games), low-majors -1%, majors -1%; tracked plays: majors -3.3%, mid -0.5%, low -7.3%"),
+}
+
+
+def items(today: dt.date | None = None, write_state: bool = True) -> list[dict]:
+    """trials.py items for the 2026-12-15 model trials and pick signals, with the rollback check applied."""
+    try:
+        state = json.loads(STATE.read_text())
+    except Exception:
+        state = {}
+    try:
+        gm = grade_model()
+    except Exception:
+        gm = {}
+    try:
+        gs = grade_signals(today=today)
+    except Exception:
+        gs = pd.DataFrame()
+    out = []
+    changed = False
+    for key, (kind, label, control, evidence) in ITEMS.items():
+        st = state.get(key, {}).get("status", "trial")
+        crec = trec = None
+        extra = {}
+        if kind == "model":
+            r = gm.get(key, {})
+            extra = {k: v for k, v in r.items()}
+            sport = key.split("_")[0]
+            if st == "trial" and r.get("games", 0) >= MIN_GAMES.get(sport, 150) and \
+                    r["logloss_trial"] > r["logloss_control"] + LL_TOL:
+                st = "rolled back"
+                state[key] = {"status": st, "at": dt.date.today().isoformat(),
+                              "why": f"log loss {r['logloss_trial']} vs old model {r['logloss_control']} over {r['games']} games"}
+                changed = True
+            rule = f"rolled back automatically if, after {MIN_GAMES.get(sport, 150)}+ graded games, its log loss is worse than the old model's by {LL_TOL}+"
+        else:
+            if not gs.empty:
+                tag = {"ncaab_tier": "ncaab_", "move_timing": "move_timing_now", "sharp_pinnacle": "sharp_pinnacle+",
+                       "soft_book_lag": "soft_book_lag"}[key]
+                boosted = gs[gs.signals.fillna("").str.contains(tag, regex=False)]
+                rest = gs[~gs.index.isin(boosted.index)]
+                if key == "ncaab_tier":
+                    rest = rest[rest.sport == "ncaab"]
+                trec, crec = _rec(boosted), _rec(rest)
+                a, b = _roi(trec), _roi(crec)
+                if st == "trial" and trec["plays"] >= MIN_PLAYS and a is not None and b is not None and a < b - ROI_GAP:
+                    st = "rolled back"
+                    state[key] = {"status": st, "at": dt.date.today().isoformat(),
+                                  "why": f"boosted plays ROI {a:+.1f}% vs others {b:+.1f}% over {trec['plays']} plays"}
+                    changed = True
+            rule = f"rolled back automatically if, after {MIN_PLAYS}+ graded boosted plays, their ROI trails the other candidates by {ROI_GAP:g}+ points"
+        it = {"key": key, "label": label, "status": st, "started": SINCE, "control": control, "rule": rule, "evidence": evidence}
+        if crec is not None:
+            it["control_rec"], it["trial_rec"] = crec, trec
+        if extra.get("games"):
+            it["live_test"] = extra
+        out.append(it)
+    if not gs.empty:
+        # daily top 4: old ranking vs trial ranking
+        top_c = gs[gs.rank_control <= 4]
+        top_t = gs[gs.rank_trial <= 4]
+        out.append({"key": "trial_ranking_top4", "label": "Daily top 4 by the trial ranking vs the old ranking", "status": "trial",
+                    "started": SINCE, "control": "top 4 by EV (old ranking)", "rule": "tracking only",
+                    "evidence": "every candidate both rankings saw, graded at its logged line and price",
+                    "control_rec": _rec(top_c), "trial_rec": _rec(top_t)})
+    if write_state and changed:
+        try:
+            cur = json.loads(STATE.read_text()) if STATE.exists() else {}
+            cur.update({k: v for k, v in state.items() if k in ITEMS})
+            STATE.write_text(json.dumps(cur, indent=1) + "\n")
+        except Exception:
+            pass
+    return out

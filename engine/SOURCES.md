@@ -23,3 +23,9 @@ Caesars publishes no props there, so props use FanDuel direct, then Action Netwo
 
 `odds_check.json` (data repo) lists, per game, every book and source line, the consensus, the spread/total range, both
 split sources, and a status: agree / books split / source conflict (rules in `betting_model/source_merge.py`).
+
+## Added 2026-12-15 (model upgrade trials)
+- nflverse play-by-play (github.com/nflverse/nflverse-data releases, CC-BY 4.0): NFL EPA/play team ratings (nfl_epa.py).
+- ESPN public box scores (already cached): player-based lineup ratings and goalie GSAx (player_ratings.py) with MoneyPuck xG.
+- BartTorvik super_sked (already cached): NCAAB conferences for the mid/low-major focus (ncaab_tiers.py).
+- Pinnacle / Bovada public reference lines (ci/reference_lines.py): now also logged per snapshot (history/sharp_lines.sqlite).

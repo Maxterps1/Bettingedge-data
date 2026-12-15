@@ -22,11 +22,11 @@ import datetime as dt
 import json
 from pathlib import Path
 
-from . import scorecard, sizing
+from . import market_rules, scorecard, sizing
 
 ROOT = Path(__file__).resolve().parent.parent
 STATE = ROOT / "history" / "trials_state.json"
-MODEL_VERSION = "locksAI 2026-12-15 (trial: edge sizing, learned per-sport gates, 2-4 leg parlay rules)"
+MODEL_VERSION = "locksAI 2026-12-15 (trial: edge sizing, learned per-sport gates, 2-4 leg parlay rules, market-behavior rules)"
 SINCE = "2026-12-15"
 SOURCES = ("daily_pick", "bet_alert", "locksai_flag")
 MIN_PLAYS = 50          # rollback is judged only after this many trial-era plays
@@ -48,6 +48,18 @@ TRIALS = {
 }
 
 
+# Market-behavior rules from the "why books set lines this way" study (market_rules.py, market_theory_backtest.py).
+# Each is its own trial so it can be rolled back alone. caution = bet size halved + warning; support = note only.
+for _k, _m in market_rules.DEFAULTS.items():
+    TRIALS["mr_" + _k] = {
+        "label": _m["label"],
+        "control": "no note and full size" if _m["effect"] == "caution" else "plays without this note",
+        "rule": (f"rolled back if, after {market_rules.MIN_PLAYS_ROLLBACK}+ flagged plays since {SINCE}, "
+                 + ("the flagged plays out-earn the rest by " if _m["effect"] == "caution" else "the flagged plays trail the rest by ")
+                 + f"{market_rules.ROLLBACK_ROI_GAP:g}+ ROI points"),
+        "evidence": "see market_study in results.json"}
+
+
 def load_state() -> dict:
     try:
         return json.loads(STATE.read_text())
@@ -65,6 +77,12 @@ def _rows() -> list[dict]:
         from . import learn
     except Exception:
         learn = None
+    try:                                   # which market rules apply to each graded play (market_rules.py)
+        for r, h in zip(rows, market_rules.row_hits(rows)):
+            r["mr_hits"] = h
+    except Exception:
+        for r in rows:
+            r["mr_hits"] = set()
     for r in rows:
         r["ev"] = None
         if r.get("stake") is not None:
@@ -109,23 +127,30 @@ def build(today: dt.date | None = None, write_state: bool = True) -> tuple[dict,
     new = [r for r in rows if str(r["date"]) >= SINCE]
     old = [r for r in rows if str(r["date"]) < SINCE]
 
-    def pair(rs):
+    def pair(rs, use_rules=False):
         return (_block("Old model (control): every play, flat 1 unit", rs, False),
-                _block("New model (trial): learned gates + bet size by edge", [r for r in rs if r["trial_keep"]], True))
+                _block("New model (trial): learned gates + bet size by edge", [(market_rules.trim_row(r) if use_rules else r) for r in rs if r["trial_keep"]], True))
 
-    c_new, t_new = pair(new)
+    c_new, t_new = pair(new, True)       # the live test includes the market rules; the replay (history) stays as first published
     c_old, t_old = pair(old)
     feats = {
         "edge_sizing": {"label": TRIALS["edge_sizing"]["label"], "control": _rec_units(new, False), "trial": _rec_units(new, True)},
         "learned_gates": {"label": TRIALS["learned_gates"]["label"], "control": _rec_units(new, False),
                           "trial": _rec_units([r for r in new if r["trial_keep"]], False)},
     }
+    try:
+        feats.update(market_rules.trial_features(new, _rec_units))
+    except Exception as ex:
+        print("market rules scoring skipped:", repr(ex)[:120])
     state = load_state()
     items = []
     for key, t in TRIALS.items():
         st = state.get(key, {}).get("status") or ("info only" if key == "sharp_signal" else "trial")
         f = feats.get(key)
-        if f and st == "trial" and f["trial"]["plays"] >= MIN_PLAYS:
+        if key.startswith("mr_") and f and st == "trial" and f.get("rollback"):
+            st = "rolled back"
+            state[key] = {"status": st, "at": dt.date.today().isoformat(), "why": f.get("why", "")}
+        elif f and st == "trial" and not key.startswith("mr_") and f["trial"]["plays"] >= MIN_PLAYS:
             a, b = _roi(f["trial"]), _roi(f["control"])
             if a is not None and b is not None and a < b - ROLLBACK_ROI_GAP:
                 st = "rolled back"
@@ -140,6 +165,11 @@ def build(today: dt.date | None = None, write_state: bool = True) -> tuple[dict,
             STATE.write_text(json.dumps(state, indent=1) + "\n")
         except OSError:
             pass
+    try:   # 2026-12-15 model upgrade trials (player ratings, book signals, line-move timing, NCAAB tiers): model_trials.py
+        from . import model_trials
+        items.extend(model_trials.items(today, write_state=write_state))
+    except Exception:
+        pass
     trials = {"model_version": MODEL_VERSION,
               "note": "Trial changes are live but unproven. Each is scored against the old behavior and rolled back automatically if it does worse.",
               "items": [{k: v for k, v in i.items() if v is not None} for i in items]}
@@ -148,5 +178,5 @@ def build(today: dt.date | None = None, write_state: bool = True) -> tuple[dict,
                         "gates, bet size by edge). 'since' is when the new model went live; 'history' replays both on "
                         "earlier plays, but the learned gates were fit on those same plays, so 'history' flatters the new model; "
                         "only the live numbers since that date are a fair test. Small samples: expect noise for weeks."),
-               "control": c_new, "trial": t_new, "features": feats, "history": {"control": c_old, "trial": t_old}}
+               "control": c_new, "trial": t_new, "features": {k: {kk: vv for kk, vv in v.items() if kk in ("label", "control", "trial")} for k, v in feats.items()}, "history": {"control": c_old, "trial": t_old}}
     return trials, compare

@@ -23,7 +23,7 @@ SPORT_LABEL = {"nba": "NBA", "nhl": "NHL", "ncaab": "NCAAB", "nfl": "NFL", "ncaa
 
 PICK_KEYS = ["sport", "game", "tip_time", "pick", "line", "price", "book", "checked_at", "confidence", "edge", "reasoning", "risk"]
 PICK_OPTIONAL = ["units", "sharp_signal"]   # 2026-12-15: optional, after PICK_KEYS, in this order (PICKS_FORMAT.md)
-RESULTS_OPTIONAL = ("scorecard", "trials", "model_compare")            # 2026-12-15: optional trailing results.json keys (PICKS_FORMAT.md)
+RESULTS_OPTIONAL = ("scorecard", "trials", "model_compare", "timing_guide", "market_study")            # 2026-12-15: optional trailing results.json keys (PICKS_FORMAT.md)
 PREGAME_KEYS = ["date", "sport", "game", "pick", "tip_time", "status", "reason", "checked_at"]
 FLAG_KEYS = ["sport", "game", "model_line", "market_line", "gap", "note"]
 GAME_KEYS = ["sport", "game", "tip_time", "locksai_margin", "locksai_total", "locksai_win_prob_home",
@@ -262,7 +262,39 @@ def build_model(all_markets: pd.DataFrame, flagged: pd.DataFrame, record: dict) 
             "flags": build_flags(all_markets, flagged)}
 
 
-def build_games(proj: pd.DataFrame, drop_started: bool = False, now: dt.datetime | None = None) -> dict:
+NOTE_KEYS = ["injury_adj", "injury_notes", "weather_note", "model_trial"]   # optional, appended after the standard keys
+
+
+def trial_label(sport_label: str) -> str:
+    """'trial: ...' text for a feed row when a trial adjustment is live for that sport (calibration flags), else ''."""
+    import json
+    from .config import ROOT
+    try:
+        cal = json.loads((ROOT / "calibration.json").read_text())
+    except Exception:
+        return ""
+    s = {"NFL": "nfl", "NCAAF": "ncaaf", "NBA": "nba", "NHL": "nhl", "NCAAB": "ncaab"}.get(str(sport_label).upper())
+    c = cal.get(s, {}) if s else {}
+    parts = []
+    if s == "nfl":
+        if (c.get("qb_value") or {}).get("adopted") and not (c.get("qb_value") or {}).get("rolled_back"):
+            parts.append("QB injury")
+        pi = c.get("pos_injury") or {}
+        if pi.get("trial") and not pi.get("rolled_back"):
+            parts.append("non-QB injuries")
+    elif s == "ncaaf":
+        wm = c.get("weather_margin") or {}
+        if wm.get("adopted") and not wm.get("rolled_back"):
+            parts.append("wind spread")
+    else:
+        ij = c.get("injury") or {}
+        if ij.get("trial") and ij.get("adopted") and not ij.get("rolled_back"):
+            parts.append("injuries/goalies" if s == "nhl" else "injuries")
+    return ("trial adjustments live: " + ", ".join(parts) + "; shadow control tracked") if parts else ""
+
+
+def build_games(proj: pd.DataFrame, drop_started: bool = False, now: dt.datetime | None = None,
+                note_cols: bool = False) -> dict:
     """games.json rows, earliest first. drop_started=True removes games whose tip time has already passed."""
     games = []
     now_ts = pd.Timestamp(now or dt.datetime.now(dt.timezone.utc))
@@ -287,6 +319,18 @@ def build_games(proj: pd.DataFrame, drop_started: bool = False, now: dt.datetime
                 "market_total": _num(g.get("total"), 1),
                 "agreement": agreement(g["sport"], g["proj_margin"], g.get("spread_home")),
             })
+            if note_cols:   # optional trailing note fields (football_week.json): only when the projection carries them
+                row = games[-1]
+                for c in NOTE_KEYS:
+                    v = g.get(c)
+                    missing = v is None or (not isinstance(v, str) and pd.isna(v))
+                    if c == "model_trial":
+                        row[c] = trial_label(row["sport"])
+                    elif c == "injury_adj":
+                        row[c] = "" if missing else f"{float(v):+.1f}"
+                    else:
+                        _t = "" if missing else plain(str(v))
+                        row[c] = _t if len(_t) <= 600 else _t[:597].rstrip() + "..."
     return {"updated_at": now_utc_iso(), "games": games}
 
 
@@ -339,7 +383,13 @@ def validate(name: str, doc: dict) -> list[str]:
     elif name == "games":
         _check(isinstance(doc.get("games"), list), "games: games list", e)
         for i, g in enumerate(doc.get("games", [])):
-            _check(list(g) == GAME_KEYS or list(g) == GAME_KEYS + EDGE_KEYS, f"games[{i}]: keys", e)
+            keys = list(g)
+            base_ok = keys in (GAME_KEYS, GAME_KEYS + EDGE_KEYS)
+            noted = keys[-len(NOTE_KEYS):] == NOTE_KEYS and keys[:-len(NOTE_KEYS)] in (GAME_KEYS, GAME_KEYS + EDGE_KEYS)
+            _check(base_ok or noted, f"games[{i}]: keys", e)
+            if noted:
+                for k in NOTE_KEYS:
+                    _check(isinstance(g.get(k), str) and plain(g[k]) == g[k] and len(g[k]) <= 600, f"games[{i}]: {k} plain text", e)
             if "edge_rank" in g:
                 _check(isinstance(g["edge_rank"], int) and g["edge_rank"] >= 1, f"games[{i}]: edge_rank", e)
                 _check(isinstance(g.get("edge_score"), int) and 0 <= g["edge_score"] <= 100, f"games[{i}]: edge_score", e)
@@ -892,7 +942,7 @@ PROP_KEYS_OLD = ["sport", "game", "player", "stat", "projection", "market_line",
 PROP_KEYS = ["sport", "game", "player", "stat", "projection", "market_line", "line", "side", "price", "book",
              "model_projection", "edge", "label", "note"]
 PROP_STRS = [k for k in PROP_KEYS if k not in ("line", "model_projection")]
-CAPS = {"props": 300, "moves": 40, "opening_value": 20, "recent": 120, "lessons": 12, "move_playbook": 80, "games": 400}
+CAPS = {"props": 300, "moves": 40, "opening_value": 20, "recent": 120, "lessons": 16, "move_playbook": 80, "games": 400}
 
 
 def _is_plain(v) -> bool:
@@ -939,9 +989,27 @@ def validate_extra(name: str, doc: dict) -> list[str]:
     elif name == "results":
         _keys = [k for k in doc if k not in RESULTS_OPTIONAL]
         _check(_keys in (RESULTS_BASE_KEYS, RESULTS_BASE_KEYS + RESULTS_NEW_KEYS,
-                                  RESULTS_BASE_KEYS + RESULTS_NEW_KEYS + RESULTS_ALERT_KEY), f"results: top keys {list(doc)}", e)
+                                  RESULTS_BASE_KEYS + RESULTS_NEW_KEYS + RESULTS_ALERT_KEY),
+               f"results: top keys {list(doc)}", e)
         for _k in ("trials", "model_compare"):
             _check(_k not in doc or (isinstance(doc[_k], dict) and _is_plain(doc[_k].get("model_version"))), f"results.{_k}", e)
+        if "timing_guide" in doc:
+            _check(isinstance(doc["timing_guide"], list) and len(doc["timing_guide"]) <= 24, "results.timing_guide", e)
+            for i, g in enumerate(doc["timing_guide"] if isinstance(doc["timing_guide"], list) else []):
+                _strs(g, ["sport", "market", "when", "why", "confidence"], f"results.timing_guide[{i}]", e)
+        if "market_study" in doc:
+            ms = doc["market_study"]
+            _check(isinstance(ms, dict) and list(ms) == ["asof", "note", "live_rules", "tested", "line_accuracy"], "results.market_study keys", e)
+            if isinstance(ms, dict):
+                _check(_is_plain(ms.get("asof")) and _is_plain(ms.get("note")), "results.market_study text", e)
+                _check(isinstance(ms.get("live_rules"), list) and len(ms["live_rules"]) <= 16, "results.market_study.live_rules", e)
+                for i, g in enumerate(ms.get("live_rules") or []):
+                    _strs(g, ["key", "label", "effect", "status", "sports", "text", "evidence"], f"results.market_study.live_rules[{i}]", e)
+                _check(isinstance(ms.get("tested"), list) and len(ms["tested"]) <= 60, "results.market_study.tested", e)
+                for i, g in enumerate(ms.get("tested") or []):
+                    _strs(g, ["rule", "sport", "bets", "record", "units", "roi", "verdict"], f"results.market_study.tested[{i}]", e)
+                for i, g in enumerate(ms.get("line_accuracy") or []):
+                    _strs(g, ["sport", "games", "spread_error_open", "spread_error_close", "avg_move_points"], f"results.market_study.line_accuracy[{i}]", e)
         if "scorecard" in doc:
             sc = doc["scorecard"]
             _check(isinstance(sc, dict) and list(sc) == ["note", "categories"], "results.scorecard keys", e)
@@ -1026,7 +1094,12 @@ def validate_extra(name: str, doc: dict) -> list[str]:
             _check(isinstance(doc.get(k), dict) and all(_is_plain(v) for v in doc[k].values()), f"lookahead.{k}", e)
         _check(len(doc.get("games", [])) <= la.MAX_GAMES, "lookahead.games cap", e)
         for i, g in enumerate(doc.get("games", [])):
-            _strs(g, la.GAME_KEYS, f"lookahead.games[{i}]", e)
+            if isinstance(g, dict) and list(g) == la.GAME_KEYS + la.NOTE_KEYS:
+                _strs({k: g[k] for k in la.GAME_KEYS}, la.GAME_KEYS, f"lookahead.games[{i}]", e)
+                for k in la.NOTE_KEYS:
+                    _check(_is_plain(g.get(k)) and len(g.get(k) or "") <= 600, f"lookahead.games[{i}].{k} plain string", e)
+            else:
+                _strs(g, la.GAME_KEYS, f"lookahead.games[{i}]", e)
             _check(g.get("lookahead") == "yes", f"lookahead.games[{i}].lookahead marker", e)
         for i, g in enumerate(doc.get("ufc", [])):
             _strs(g, la.UFC_KEYS, f"lookahead.ufc[{i}]", e)

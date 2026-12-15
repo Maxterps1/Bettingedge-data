@@ -57,8 +57,13 @@ def lessons(summ: dict, pb: list[dict], recal: dict, inj: dict) -> list[str]:
         fw = float(b["follow_win_pct"].rstrip("%"))
         side = "following" if fw >= 50 else "fading"
         L.append(f"{b['sport']} {b['type']}: {side} at the closing number won {max(fw, 100 - fw):.1f}% (n={b['samples']}).")
+    try:                                   # 2026-12-15 market study: why books set lines this way (market_rules.py)
+        from . import market_rules
+        L.extend(market_rules.lessons_for_feed(4))
+    except Exception:
+        pass
     L.append("Big moves mostly happen for a reason the closing line already prices; the value is in getting the number before it moves.")
-    return [_clean(x) for x in L if x][:12]
+    return [_clean(x) for x in L if x][:16]
 
 
 RECORD_LABELS = {
@@ -125,6 +130,10 @@ def build_results(today: dt.date) -> tuple[dict, dict]:
         doc["scorecard"] = scorecard.build()
         from . import trials                # trial changes + new-vs-old model head-to-head (2026-12-15)
         doc["trials"], doc["model_compare"] = trials.build(today)
+        from . import market_rules          # timing guide + market study (2026-12-15)
+        _blocks = market_rules.feed_blocks()
+        if _blocks:
+            doc["timing_guide"], doc["market_study"] = _blocks
     except Exception as ex:               # never block results.json on the extra block
         print("scorecard skipped:", repr(ex)[:120])
     return doc, {"summary": summ, "recal": recal, "n_live_moves": n_live, "playbook": pb}

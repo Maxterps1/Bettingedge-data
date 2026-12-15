@@ -85,6 +85,11 @@ for sport in args.sports.split(","):
         sections.append(f"## {sport.upper()}\n\nNo games on {date}.\n")
         continue
     comp = apply_inputs(sport, comp, date)
+    try:   # live trial features, old model kept as control (betting_model/trial_model.py, 2026-12-15)
+        from betting_model.trial_model import attach as _trial_attach
+        comp = _trial_attach(sport, games, comp, date)
+    except Exception as e:
+        print(f"trial features skipped for {sport}: {e!r}")
     goalie_info = {}
     inj_params = load_injury_params(sport)
     ga = None
@@ -133,6 +138,22 @@ for sport in args.sports.split(","):
         print(f"injury model failed softly for {sport}: {e!r}")
         inj_df, inj_notes = pd.DataFrame(columns=["game_id", "inj_adj_home", "inj_adj_home_unadopted"]), []
     notes_by_gid = {n["game_id"]: n["notes"] for n in inj_notes}
+    if sport not in FOOTBALL and len(inj_df):   # display columns (Dec 14 2026): injury_adj / injury_notes
+        comp["injury_adj"], comp["injury_notes"] = 0.0, ""
+        comp["shadow_margin_adj"] = 0.0
+        _adopted = bool(inj_params.get("adopted")) or sport == "nhl"
+        _trial = bool(inj_params.get("trial")) and not inj_params.get("rolled_back")
+        for _, r in inj_df.iterrows():
+            idx = comp.index[comp.game_id == r.game_id]
+            if not len(idx):
+                continue
+            comp.at[idx[0], "injury_adj"] = float(r.inj_adj_home if _adopted else r.inj_adj_home_unadopted)
+            nts = notes_by_gid.get(r.game_id, [])
+            txt = "; ".join(f"{n['team']}: {n['player']} ({n['status']}, {n['impact']})" for n in nts[:4])
+            if _adopted and _trial:
+                comp.at[idx[0], "shadow_margin_adj"] = -float(r.inj_adj_home)
+                txt = (f"{'injury/goalie' if sport == 'nhl' else 'injury'} adj {float(r.inj_adj_home):+.2f} (trial): " + txt) if txt else f"{'injury/goalie' if sport == 'nhl' else 'injury'} adj {float(r.inj_adj_home):+.2f} (trial)"
+            comp.at[idx[0], "injury_notes"] = txt if _adopted else (("injury tilt not applied (not adopted): " + txt) if txt else "")
     for _, r in inj_df.iterrows():
         i = comp.index[comp.game_id == r.game_id][0]
         if abs(r.inj_adj_home) > 1e-9:
@@ -228,7 +249,8 @@ for sport in args.sports.split(","):
     keep = ["sport", "game_id", "start_utc", "away_name", "home_name", "away_abbr", "home_abbr", "proj_away", "proj_home", "proj_margin",
             "proj_total", "p_home_win", "spread_home", "total", "p_ml_home_mkt", "market_source", "gp_home", "gp_away",
             "ridge_home", "ridge_away"]
-    keep += [c for c in ("xg_home", "xg_away", "trank_margin_home", "bpi_home_win", "adj_home") if c in p]
+    keep += [c for c in ("xg_home", "xg_away", "trank_margin_home", "bpi_home_win", "adj_home",
+                         "injury_adj", "injury_notes", "weather_adj", "weather_note", "shadow_margin_adj") if c in p]
     pc = p[keep].copy()
     pc["warnings"] = pc.game_id.map(warn)
     if goalie_info:
@@ -276,6 +298,11 @@ proj = pd.concat(proj_all, ignore_index=True) if proj_all else pd.DataFrame()
 allm.to_csv(outdir / f"all_markets_{date}.csv", index=False)
 flg.to_csv(outdir / f"flagged_{date}.csv", index=False)
 proj.to_csv(outdir / f"projections_{date}.csv", index=False)
+try:  # trial shadow control log (trial_guard.py)
+    import trial_guard
+    trial_guard.log_shadow([proj])
+except Exception as e:
+    print(f"trial shadow log skipped: {e!r}")
 
 gen = dt.datetime.now(TZ).strftime("%Y-%m-%d %-I:%M %p PT")
 L = [f"# locksAI edge report: {date}", "",

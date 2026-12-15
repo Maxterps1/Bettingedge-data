@@ -37,7 +37,7 @@ from betting_model.config import REPORTS, SPORTS  # noqa: E402
 from betting_model.edges import flag, market_rows  # noqa: E402
 from betting_model.market_join import _row_market, _spread_for_home, _teams  # noqa: E402
 from betting_model.model import load_params  # noqa: E402
-from betting_model import pick_gates, sizing  # noqa: E402
+from betting_model import market_rules, pick_gates, sizing  # noqa: E402
 from betting_model.odds import no_vig, parse_american  # noqa: E402
 
 PT = ZoneInfo("America/Los_Angeles")
@@ -250,6 +250,7 @@ def build_candidates(docs: dict, model_run: pd.DataFrame, now: dt.datetime, spor
     games = (docs.get("games") or {}).get("games", [])
     odds_by = {norm(g["game"]): g for g in (docs.get("odds_check") or {}).get("games", [])}
     inj_by = {norm(g["game"]): g for g in (docs.get("injuries") or {}).get("games", [])}
+    pub_by = {norm(g["game"]): g for g in (docs.get("public") or {}).get("games", []) if isinstance(g, dict) and g.get("game")}
     mv_by: dict[str, list] = {}
     for m in (docs.get("moves") or {}).get("moves", []):
         mv_by.setdefault(norm(m["game"]), []).append(m)
@@ -360,10 +361,18 @@ def build_candidates(docs: dict, model_run: pd.DataFrame, now: dt.datetime, spor
             r["gates_ok"] = pick_gates.all_pass(r["gates"])
             for gname, gwhy in pick_gates.failed(r["gates"]) + pick_gates.warned(r["gates"]):
                 risks.append(f"gate {gname}: {gwhy}")
+            r["mkt_flags"] = market_rules.live_flags(r, mv_by.get(k, []), pub_by.get(k))     # market-behavior trial rules
+            if r["mkt_flags"]:
+                risks.append("market rules: " + market_rules.flag_text(r["mkt_flags"]))
             r["risks"] = " | ".join(risks) or "none listed"
             r["in_model_json"] = k in flagged_feed
             cands.append(r)
-    cands.sort(key=lambda r: (-r["ev_best"], -CONF_RANK.get(str(r.get("confidence")), 0)))
+    cands.sort(key=lambda r: (-r["ev_best"], -CONF_RANK.get(str(r.get("confidence")), 0)))   # control ranking
+    try:   # 2026-12-15 trial signals + trial ranking (betting_model/pick_signals.py); control rank kept as rank_control
+        from betting_model import pick_signals
+        cands = pick_signals.apply(cands, odds_by, norm, now)
+    except Exception as e:
+        warns.append(f"trial pick signals skipped: {e!r}"[:160])
     return cands, exclusions, warns
 
 
@@ -407,7 +416,7 @@ def render(cands: list[dict], exclusions: list[dict], warns: list[str], top: int
             rows.append([str(i), r["sport_up"], r["tip"].astimezone(PT).strftime("%a %I:%M %p"), r["matchup"], bet,
                          fmt_price(r["price"]), str(r["book"]), f"{100 * r['p_model_raw']:.1f}%",
                          f"{100 * r['p_market_fair']:.1f}%", f"{100 * r['p_blended']:.1f}%", f"{100 * r['ev_best']:+.1f}%",
-                         sizing.units_text(sizing.units_for(r["ev_best"], r["price"])) or "-",
+                         sizing.units_text(market_rules.adjust_units(sizing.units_for(r["ev_best"], r["price"]), r.get("mkt_flags"))) or "-",
                          str(r.get("confidence", "")), r["row_source"], gates_label(r)])
         w = [max(len(row[c]) for row in rows) for c in range(len(hdr))]
         for j, row in enumerate(rows):
@@ -422,6 +431,12 @@ def render(cands: list[dict], exclusions: list[dict], warns: list[str], top: int
             out.append(f"{i}. Risks: {r['risks']}" + ("  [also flagged in model.json]" if r["in_model_json"] else ""))
             if r.get("gates"):
                 out.append(f"   Gates: {pick_gates.summary(r['gates'])}")
+            if r.get("trial_signals") or r.get("signal_notes"):
+                out.append(f"   Trial signals (rank {r.get('rank_trial')}, old rank {r.get('rank_control')}): "
+                           f"{r.get('trial_signals') or 'none'}" + (f" | {r['signal_notes']}" if r.get("signal_notes") else ""))
+            if r.get("trial_features"):
+                out.append(f"   Model: {r.get('model_version', '')} [{r['trial_features']}], old-model home margin "
+                           f"{r.get('model_margin_home_control')}")
         if len(cands) > top:
             out.append(f"({len(cands) - top} more passed the rules; use --top to see them)")
     if exclusions:

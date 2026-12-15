@@ -37,6 +37,9 @@ def market_rows(sport: str, g: pd.Series, prm: dict | None = None, weight: float
     base = {"sport": sport, "game_id": g["game_id"], "date": g["date"], "start_utc": g["start_utc"],
             "matchup": f"{g['away_name']} @ {g['home_name']}", "market_source": g.get("market_source"),
             "model_margin_home": round(mm, 2), "model_total": round(mt, 2)}
+    if g.get("trial_features"):     # live trial (trial_model.py): label the row, keep the old model's margin next to it
+        base.update({"model_version": g.get("model_version", ""), "trial_features": g.get("trial_features"),
+                     "model_margin_home_control": round(float(g.get("proj_margin_control", mm)), 2)})
 
     def add(market, side, line, line_value, p_model, p_fair, push, best_price, best_book, med_price, diff):
         if not _ok(p_model, p_fair, best_price):

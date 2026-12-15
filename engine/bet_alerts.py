@@ -38,7 +38,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
-from betting_model import pick_gates  # noqa: E402
+from betting_model import market_rules, pick_gates  # noqa: E402
 from betting_model.config import MOVE_THRESHOLDS  # noqa: E402
 from betting_model.odds import no_vig  # noqa: E402
 
@@ -438,9 +438,13 @@ def value_alerts(cands: list[dict], quote_fn, now: dt.datetime, skipped: list, o
                 skipped.append((label, pick_gates.short_fail(gates)))
                 continue
         bet = _bet_text(mk, toward, home, away, line)
+        _mr = market_rules.flag_text(r.get("mkt_flags"))
         reason = (f"locksAI model run: {100 * float(r['p_model_raw']):.1f}% raw, {100 * float(r['p_blended']):.1f}% after blending with "
                   f"the market, vs {100 * (mkt_p if mkt_p is not None else float(r['p_market_fair'])):.1f}% no-vig market; "
-                  f"EV {100 * ev:+.1f}% at {price:+.0f}. Historically the closing market has beaten locksAI, so treat this as a lean.")
+                  f"EV {100 * ev:+.1f}% at {price:+.0f}. Historically the closing market has beaten locksAI, so treat this as a lean."
+                  + (f" Market rules: {_mr}." if _mr else ""))
+        if r.get("signal_notes"):     # 2026-12-15 trial signals (pick_signals.py)
+            reason += " Trial signals: " + str(r["signal_notes"])[:160]
         out.append(_mk(r["sport_up"], label, tip.isoformat(timespec="minutes"), bet, mk, toward, line, price, book, reason,
                        "Medium", now, kind="value", playbook=None, model_prob=float(r["p_blended"]),
                        market_prob=mkt_p if mkt_p is not None else float(r["p_market_fair"]), ev=ev))

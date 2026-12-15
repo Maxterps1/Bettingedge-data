@@ -1,0 +1,1678 @@
+{
+ "generated": "2026-12-15T06:25:22Z",
+ "sports": {
+  "nba": {
+   "books": {
+    "spread": {
+     "DraftKings": {
+      "moves_seen": 106,
+      "moved_first_pct": 22.6,
+      "avg_lag_snapshots": 0.25,
+      "avg_off_consensus": 0.086,
+      "avg_error_vs_close_3h_plus": 0.721,
+      "n_lines": 1081
+     },
+     "FanDuel": {
+      "moves_seen": 55,
+      "moved_first_pct": 25.5,
+      "avg_lag_snapshots": 1.58,
+      "avg_off_consensus": 0.179,
+      "avg_error_vs_close_3h_plus": 0.581,
+      "n_lines": 703
+     },
+     "BetRivers": {
+      "moves_seen": 104,
+      "moved_first_pct": 35.6,
+      "avg_lag_snapshots": 1.09,
+      "avg_off_consensus": 0.29,
+      "avg_error_vs_close_3h_plus": 0.717,
+      "n_lines": 1074
+     },
+     "BetMGM": {
+      "moves_seen": 58,
+      "moved_first_pct": 29.3,
+      "avg_lag_snapshots": 0.26,
+      "avg_off_consensus": 0.222,
+      "avg_error_vs_close_3h_plus": 0.793,
+      "n_lines": 632
+     },
+     "bet365": {
+      "moves_seen": 100,
+      "moved_first_pct": 15.0,
+      "avg_lag_snapshots": 0.57,
+      "avg_off_consensus": 0.054,
+      "avg_error_vs_close_3h_plus": 0.679,
+      "n_lines": 1049
+     },
+     "Caesars": {
+      "moves_seen": 102,
+      "moved_first_pct": 16.7,
+      "avg_lag_snapshots": 0.18,
+      "avg_off_consensus": 0.054,
+      "avg_error_vs_close_3h_plus": 0.71,
+      "n_lines": 1025
+     },
+     "Unibet": {
+      "moves_seen": 95,
+      "moved_first_pct": 23.2,
+      "avg_lag_snapshots": 1.61,
+      "avg_off_consensus": 0.11,
+      "avg_error_vs_close_3h_plus": 0.774,
+      "n_lines": 1033
+     }
+    },
+    "total": {
+     "DraftKings": {
+      "moves_seen": 176,
+      "moved_first_pct": 23.9,
+      "avg_lag_snapshots": 0.38,
+      "avg_off_consensus": 0.262,
+      "avg_error_vs_close_3h_plus": 1.323,
+      "n_lines": 1081
+     },
+     "FanDuel": {
+      "moves_seen": 97,
+      "moved_first_pct": 27.8,
+      "avg_lag_snapshots": 2.29,
+      "avg_off_consensus": 0.336,
+      "avg_error_vs_close_3h_plus": 1.19,
+      "n_lines": 703
+     },
+     "BetRivers": {
+      "moves_seen": 173,
+      "moved_first_pct": 29.5,
+      "avg_lag_snapshots": 1.1,
+      "avg_off_consensus": 0.395,
+      "avg_error_vs_close_3h_plus": 1.31,
+      "n_lines": 1074
+     },
+     "BetMGM": {
+      "moves_seen": 59,
+      "moved_first_pct": 22.0,
+      "avg_lag_snapshots": 0.39,
+      "avg_off_consensus": 0.146,
+      "avg_error_vs_close_3h_plus": 1.375,
+      "n_lines": 431
+     },
+     "bet365": {
+      "moves_seen": 167,
+      "moved_first_pct": 17.4,
+      "avg_lag_snapshots": 0.5,
+      "avg_off_consensus": 0.102,
+      "avg_error_vs_close_3h_plus": 1.161,
+      "n_lines": 1049
+     },
+     "Caesars": {
+      "moves_seen": 174,
+      "moved_first_pct": 24.1,
+      "avg_lag_snapshots": 0.16,
+      "avg_off_consensus": 0.124,
+      "avg_error_vs_close_3h_plus": 1.217,
+      "n_lines": 1037
+     },
+     "Unibet": {
+      "moves_seen": 160,
+      "moved_first_pct": 18.1,
+      "avg_lag_snapshots": 0.66,
+      "avg_off_consensus": 0.174,
+      "avg_error_vs_close_3h_plus": 1.205,
+      "n_lines": 980
+     }
+    }
+   },
+   "games": 48,
+   "snapshots": 172,
+   "spread_sharp_books": [
+    "FanDuel",
+    "bet365",
+    "Caesars"
+   ],
+   "spread_anchor_test": {
+    "sharp_books": [
+     "FanDuel",
+     "bet365",
+     "Caesars"
+    ],
+    "snapshots": 778,
+    "mae_all_books": 0.683,
+    "mae_sharp_books": 0.66
+   },
+   "spread_lag_after_move": {
+    "events": 106,
+    "games": 29,
+    "avg_gain_vs_anchor": 1.3,
+    "avg_clv_pts": 0.764,
+    "beat_close_pct": 64.2,
+    "matched_close_pct": 29.2,
+    "lost_to_close_pct": 6.6,
+    "graded": 41,
+    "W": 17,
+    "L": 24,
+    "units_at_-110": -8.5,
+    "by_book": {
+     "BetMGM": {
+      "n": 8,
+      "avg_clv": 1.25
+     },
+     "BetRivers": {
+      "n": 24,
+      "avg_clv": 0.56
+     },
+     "Caesars": {
+      "n": 11,
+      "avg_clv": 0.86
+     },
+     "DraftKings": {
+      "n": 13,
+      "avg_clv": 0.92
+     },
+     "FanDuel": {
+      "n": 12,
+      "avg_clv": 0.67
+     },
+     "Unibet": {
+      "n": 21,
+      "avg_clv": 0.64
+     },
+     "bet365": {
+      "n": 17,
+      "avg_clv": 0.85
+     }
+    }
+   },
+   "spread_lag_vs_sharp": {
+    "events": 70,
+    "games": 26,
+    "avg_gain_vs_anchor": 1.46,
+    "avg_clv_pts": 0.871,
+    "beat_close_pct": 62.9,
+    "matched_close_pct": 31.4,
+    "lost_to_close_pct": 5.7,
+    "graded": 33,
+    "W": 16,
+    "L": 17,
+    "units_at_-110": -2.5,
+    "by_book": {
+     "BetMGM": {
+      "n": 7,
+      "avg_clv": 1.43
+     },
+     "BetRivers": {
+      "n": 21,
+      "avg_clv": 0.64
+     },
+     "DraftKings": {
+      "n": 8,
+      "avg_clv": 0.88
+     },
+     "FanDuel": {
+      "n": 9,
+      "avg_clv": 0.94
+     },
+     "Unibet": {
+      "n": 13,
+      "avg_clv": 0.88
+     },
+     "bet365": {
+      "n": 10,
+      "avg_clv": 0.9
+     }
+    }
+   },
+   "spread_off_market_any": {
+    "events": 186,
+    "games": 42,
+    "avg_gain_vs_anchor": 1.19,
+    "avg_clv_pts": 0.629,
+    "beat_close_pct": 55.9,
+    "matched_close_pct": 36.0,
+    "lost_to_close_pct": 8.1,
+    "graded": 75,
+    "W": 40,
+    "L": 35,
+    "units_at_-110": 1.4,
+    "by_book": {
+     "BetMGM": {
+      "n": 31,
+      "avg_clv": 0.68
+     },
+     "BetRivers": {
+      "n": 42,
+      "avg_clv": 0.61
+     },
+     "Caesars": {
+      "n": 21,
+      "avg_clv": 0.62
+     },
+     "DraftKings": {
+      "n": 32,
+      "avg_clv": 0.53
+     },
+     "FanDuel": {
+      "n": 15,
+      "avg_clv": 0.53
+     },
+     "Unibet": {
+      "n": 26,
+      "avg_clv": 0.63
+     },
+     "bet365": {
+      "n": 19,
+      "avg_clv": 0.84
+     }
+    }
+   },
+   "total_sharp_books": [
+    "bet365",
+    "FanDuel",
+    "Unibet"
+   ],
+   "total_anchor_test": {
+    "sharp_books": [
+     "bet365",
+     "FanDuel",
+     "Unibet"
+    ],
+    "snapshots": 781,
+    "mae_all_books": 1.069,
+    "mae_sharp_books": 1.045
+   },
+   "total_lag_after_move": {
+    "events": 168,
+    "games": 40,
+    "avg_gain_vs_anchor": 1.06,
+    "avg_clv_pts": 0.768,
+    "beat_close_pct": 59.5,
+    "matched_close_pct": 20.2,
+    "lost_to_close_pct": 20.2,
+    "graded": 59,
+    "W": 34,
+    "L": 25,
+    "units_at_-110": 5.9,
+    "by_book": {
+     "BetMGM": {
+      "n": 11,
+      "avg_clv": 0.77
+     },
+     "BetRivers": {
+      "n": 40,
+      "avg_clv": 0.95
+     },
+     "Caesars": {
+      "n": 13,
+      "avg_clv": 0.54
+     },
+     "DraftKings": {
+      "n": 15,
+      "avg_clv": 1.53
+     },
+     "FanDuel": {
+      "n": 26,
+      "avg_clv": 0.75
+     },
+     "Unibet": {
+      "n": 34,
+      "avg_clv": 0.69
+     },
+     "bet365": {
+      "n": 29,
+      "avg_clv": 0.33
+     }
+    }
+   },
+   "total_lag_vs_sharp": {
+    "events": 114,
+    "games": 40,
+    "avg_gain_vs_anchor": 1.08,
+    "avg_clv_pts": 1.136,
+    "beat_close_pct": 70.2,
+    "matched_close_pct": 9.6,
+    "lost_to_close_pct": 20.2,
+    "graded": 43,
+    "W": 22,
+    "L": 21,
+    "units_at_-110": -1.0,
+    "by_book": {
+     "BetMGM": {
+      "n": 9,
+      "avg_clv": 1.17
+     },
+     "BetRivers": {
+      "n": 36,
+      "avg_clv": 1.29
+     },
+     "Caesars": {
+      "n": 6,
+      "avg_clv": 1.25
+     },
+     "DraftKings": {
+      "n": 11,
+      "avg_clv": 1.82
+     },
+     "FanDuel": {
+      "n": 20,
+      "avg_clv": 0.75
+     },
+     "Unibet": {
+      "n": 23,
+      "avg_clv": 0.76
+     },
+     "bet365": {
+      "n": 9,
+      "avg_clv": 1.39
+     }
+    }
+   },
+   "total_off_market_any": {
+    "events": 310,
+    "games": 47,
+    "avg_gain_vs_anchor": 1.02,
+    "avg_clv_pts": 0.698,
+    "beat_close_pct": 59.0,
+    "matched_close_pct": 20.0,
+    "lost_to_close_pct": 21.0,
+    "graded": 110,
+    "W": 63,
+    "L": 47,
+    "units_at_-110": 10.3,
+    "by_book": {
+     "BetMGM": {
+      "n": 28,
+      "avg_clv": 0.45
+     },
+     "BetRivers": {
+      "n": 65,
+      "avg_clv": 1.02
+     },
+     "Caesars": {
+      "n": 43,
+      "avg_clv": 0.38
+     },
+     "DraftKings": {
+      "n": 51,
+      "avg_clv": 0.94
+     },
+     "FanDuel": {
+      "n": 33,
+      "avg_clv": 0.68
+     },
+     "Unibet": {
+      "n": 50,
+      "avg_clv": 0.74
+     },
+     "bet365": {
+      "n": 40,
+      "avg_clv": 0.34
+     }
+    }
+   }
+  },
+  "ncaab": {
+   "books": {
+    "spread": {
+     "DraftKings": {
+      "moves_seen": 547,
+      "moved_first_pct": 17.7,
+      "avg_lag_snapshots": 0.23,
+      "avg_off_consensus": 0.103,
+      "avg_error_vs_close_3h_plus": 0.755,
+      "n_lines": 6236
+     },
+     "FanDuel": {
+      "moves_seen": 283,
+      "moved_first_pct": 24.0,
+      "avg_lag_snapshots": 1.33,
+      "avg_off_consensus": 0.207,
+      "avg_error_vs_close_3h_plus": 0.761,
+      "n_lines": 3765
+     },
+     "BetRivers": {
+      "moves_seen": 472,
+      "moved_first_pct": 21.8,
+      "avg_lag_snapshots": 1.72,
+      "avg_off_consensus": 0.298,
+      "avg_error_vs_close_3h_plus": 0.9,
+      "n_lines": 5888
+     },
+     "BetMGM": {
+      "moves_seen": 447,
+      "moved_first_pct": 21.0,
+      "avg_lag_snapshots": 0.47,
+      "avg_off_consensus": 0.131,
+      "avg_error_vs_close_3h_plus": 0.671,
+      "n_lines": 5529
+     },
+     "bet365": {
+      "moves_seen": 449,
+      "moved_first_pct": 11.8,
+      "avg_lag_snapshots": 0.6,
+      "avg_off_consensus": 0.067,
+      "avg_error_vs_close_3h_plus": 0.75,
+      "n_lines": 5675
+     },
+     "Caesars": {
+      "moves_seen": 529,
+      "moved_first_pct": 31.8,
+      "avg_lag_snapshots": 0.53,
+      "avg_off_consensus": 0.211,
+      "avg_error_vs_close_3h_plus": 0.837,
+      "n_lines": 6346
+     }
+    },
+    "total": {
+     "DraftKings": {
+      "moves_seen": 744,
+      "moved_first_pct": 20.4,
+      "avg_lag_snapshots": 0.31,
+      "avg_off_consensus": 0.136,
+      "avg_error_vs_close_3h_plus": 1.107,
+      "n_lines": 6298
+     },
+     "FanDuel": {
+      "moves_seen": 377,
+      "moved_first_pct": 17.8,
+      "avg_lag_snapshots": 1.59,
+      "avg_off_consensus": 0.253,
+      "avg_error_vs_close_3h_plus": 1.272,
+      "n_lines": 3765
+     },
+     "BetRivers": {
+      "moves_seen": 633,
+      "moved_first_pct": 22.7,
+      "avg_lag_snapshots": 1.77,
+      "avg_off_consensus": 0.385,
+      "avg_error_vs_close_3h_plus": 1.298,
+      "n_lines": 5888
+     },
+     "BetMGM": {
+      "moves_seen": 604,
+      "moved_first_pct": 18.0,
+      "avg_lag_snapshots": 0.28,
+      "avg_off_consensus": 0.11,
+      "avg_error_vs_close_3h_plus": 1.063,
+      "n_lines": 5537
+     },
+     "bet365": {
+      "moves_seen": 624,
+      "moved_first_pct": 14.4,
+      "avg_lag_snapshots": 0.63,
+      "avg_off_consensus": 0.107,
+      "avg_error_vs_close_3h_plus": 1.149,
+      "n_lines": 5757
+     },
+     "Caesars": {
+      "moves_seen": 695,
+      "moved_first_pct": 28.5,
+      "avg_lag_snapshots": 0.4,
+      "avg_off_consensus": 0.212,
+      "avg_error_vs_close_3h_plus": 1.152,
+      "n_lines": 6174
+     }
+    }
+   },
+   "games": 311,
+   "snapshots": 179,
+   "spread_sharp_books": [
+    "BetMGM",
+    "bet365",
+    "DraftKings"
+   ],
+   "spread_anchor_test": {
+    "sharp_books": [
+     "BetMGM",
+     "bet365",
+     "DraftKings"
+    ],
+    "snapshots": 5112,
+    "mae_all_books": 0.667,
+    "mae_sharp_books": 0.667
+   },
+   "spread_lag_after_move": {
+    "events": 377,
+    "games": 172,
+    "avg_gain_vs_anchor": 1.23,
+    "avg_clv_pts": 1.005,
+    "beat_close_pct": 72.7,
+    "matched_close_pct": 23.3,
+    "lost_to_close_pct": 4.0,
+    "graded": 204,
+    "W": 105,
+    "L": 99,
+    "units_at_-110": -3.6,
+    "by_book": {
+     "BetMGM": {
+      "n": 43,
+      "avg_clv": 0.73
+     },
+     "BetRivers": {
+      "n": 149,
+      "avg_clv": 1.19
+     },
+     "Caesars": {
+      "n": 19,
+      "avg_clv": 0.72
+     },
+     "DraftKings": {
+      "n": 36,
+      "avg_clv": 1.0
+     },
+     "FanDuel": {
+      "n": 64,
+      "avg_clv": 0.92
+     },
+     "bet365": {
+      "n": 66,
+      "avg_clv": 0.92
+     }
+    }
+   },
+   "spread_lag_vs_sharp": {
+    "events": 427,
+    "games": 182,
+    "avg_gain_vs_anchor": 1.23,
+    "avg_clv_pts": 1.031,
+    "beat_close_pct": 73.1,
+    "matched_close_pct": 21.8,
+    "lost_to_close_pct": 5.2,
+    "graded": 228,
+    "W": 111,
+    "L": 117,
+    "units_at_-110": -16.1,
+    "by_book": {
+     "BetMGM": {
+      "n": 52,
+      "avg_clv": 0.69
+     },
+     "BetRivers": {
+      "n": 168,
+      "avg_clv": 1.12
+     },
+     "Caesars": {
+      "n": 19,
+      "avg_clv": 0.92
+     },
+     "DraftKings": {
+      "n": 43,
+      "avg_clv": 1.31
+     },
+     "FanDuel": {
+      "n": 65,
+      "avg_clv": 0.91
+     },
+     "bet365": {
+      "n": 80,
+      "avg_clv": 1.04
+     }
+    }
+   },
+   "spread_off_market_any": {
+    "events": 825,
+    "games": 271,
+    "avg_gain_vs_anchor": 1.22,
+    "avg_clv_pts": 0.746,
+    "beat_close_pct": 62.4,
+    "matched_close_pct": 26.7,
+    "lost_to_close_pct": 10.9,
+    "graded": 428,
+    "W": 214,
+    "L": 214,
+    "units_at_-110": -19.5,
+    "by_book": {
+     "BetMGM": {
+      "n": 123,
+      "avg_clv": 0.52
+     },
+     "BetRivers": {
+      "n": 240,
+      "avg_clv": 1.07
+     },
+     "Caesars": {
+      "n": 100,
+      "avg_clv": 0.55
+     },
+     "DraftKings": {
+      "n": 148,
+      "avg_clv": 0.51
+     },
+     "FanDuel": {
+      "n": 122,
+      "avg_clv": 0.64
+     },
+     "bet365": {
+      "n": 92,
+      "avg_clv": 0.91
+     }
+    }
+   },
+   "total_sharp_books": [
+    "BetMGM",
+    "DraftKings",
+    "bet365"
+   ],
+   "total_anchor_test": {
+    "sharp_books": [
+     "BetMGM",
+     "DraftKings",
+     "bet365"
+    ],
+    "snapshots": 5117,
+    "mae_all_books": 1.029,
+    "mae_sharp_books": 1.016
+   },
+   "total_lag_after_move": {
+    "events": 575,
+    "games": 226,
+    "avg_gain_vs_anchor": 1.13,
+    "avg_clv_pts": 1.045,
+    "beat_close_pct": 71.5,
+    "matched_close_pct": 16.9,
+    "lost_to_close_pct": 11.7,
+    "graded": 299,
+    "W": 158,
+    "L": 141,
+    "units_at_-110": 2.6,
+    "by_book": {
+     "BetMGM": {
+      "n": 63,
+      "avg_clv": 0.54
+     },
+     "BetRivers": {
+      "n": 218,
+      "avg_clv": 1.28
+     },
+     "Caesars": {
+      "n": 36,
+      "avg_clv": 1.26
+     },
+     "DraftKings": {
+      "n": 55,
+      "avg_clv": 0.61
+     },
+     "FanDuel": {
+      "n": 88,
+      "avg_clv": 1.04
+     },
+     "bet365": {
+      "n": 115,
+      "avg_clv": 1.02
+     }
+    }
+   },
+   "total_lag_vs_sharp": {
+    "events": 573,
+    "games": 231,
+    "avg_gain_vs_anchor": 1.13,
+    "avg_clv_pts": 1.024,
+    "beat_close_pct": 70.5,
+    "matched_close_pct": 16.8,
+    "lost_to_close_pct": 12.7,
+    "graded": 288,
+    "W": 156,
+    "L": 132,
+    "units_at_-110": 9.8,
+    "by_book": {
+     "BetMGM": {
+      "n": 66,
+      "avg_clv": 0.45
+     },
+     "BetRivers": {
+      "n": 225,
+      "avg_clv": 1.24
+     },
+     "Caesars": {
+      "n": 40,
+      "avg_clv": 1.02
+     },
+     "DraftKings": {
+      "n": 37,
+      "avg_clv": 0.7
+     },
+     "FanDuel": {
+      "n": 86,
+      "avg_clv": 1.07
+     },
+     "bet365": {
+      "n": 119,
+      "avg_clv": 1.01
+     }
+    }
+   },
+   "total_off_market_any": {
+    "events": 1144,
+    "games": 285,
+    "avg_gain_vs_anchor": 1.09,
+    "avg_clv_pts": 0.766,
+    "beat_close_pct": 63.7,
+    "matched_close_pct": 20.0,
+    "lost_to_close_pct": 16.3,
+    "graded": 583,
+    "W": 311,
+    "L": 271,
+    "units_at_-110": 11.7,
+    "by_book": {
+     "BetMGM": {
+      "n": 159,
+      "avg_clv": 0.33
+     },
+     "BetRivers": {
+      "n": 305,
+      "avg_clv": 1.11
+     },
+     "Caesars": {
+      "n": 159,
+      "avg_clv": 0.8
+     },
+     "DraftKings": {
+      "n": 217,
+      "avg_clv": 0.42
+     },
+     "FanDuel": {
+      "n": 139,
+      "avg_clv": 0.94
+     },
+     "bet365": {
+      "n": 165,
+      "avg_clv": 0.83
+     }
+    }
+   }
+  },
+  "nhl": {
+   "books": {
+    "spread": {
+     "DraftKings": {
+      "moves_seen": 3,
+      "moved_first_pct": 0.0,
+      "avg_lag_snapshots": 0.0,
+      "avg_off_consensus": 0.0,
+      "avg_error_vs_close_3h_plus": 0.03,
+      "n_lines": 1803
+     },
+     "FanDuel": {
+      "moves_seen": 2,
+      "moved_first_pct": 0.0,
+      "avg_lag_snapshots": 0.0,
+      "avg_off_consensus": 0.0,
+      "avg_error_vs_close_3h_plus": 0.055,
+      "n_lines": 1064
+     },
+     "BetRivers": {
+      "moves_seen": 3,
+      "moved_first_pct": 0.0,
+      "avg_lag_snapshots": 0.0,
+      "avg_off_consensus": 0.0,
+      "avg_error_vs_close_3h_plus": 0.042,
+      "n_lines": 1743
+     },
+     "BetMGM": {
+      "moves_seen": 2,
+      "moved_first_pct": 0.0,
+      "avg_lag_snapshots": 0.0,
+      "avg_off_consensus": 0.013,
+      "avg_error_vs_close_3h_plus": 0.035,
+      "n_lines": 1654
+     },
+     "bet365": {
+      "moves_seen": 2,
+      "moved_first_pct": 0.0,
+      "avg_lag_snapshots": 0.0,
+      "avg_off_consensus": 0.009,
+      "avg_error_vs_close_3h_plus": 0.056,
+      "n_lines": 1656
+     },
+     "Unibet": {
+      "moves_seen": 4,
+      "moved_first_pct": 0.0,
+      "avg_lag_snapshots": 0.0,
+      "avg_off_consensus": 0.025,
+      "avg_error_vs_close_3h_plus": 0.047,
+      "n_lines": 1791
+     }
+    },
+    "total": {
+     "DraftKings": {
+      "moves_seen": 41,
+      "moved_first_pct": 26.8,
+      "avg_lag_snapshots": 2.07,
+      "avg_off_consensus": 0.094,
+      "avg_error_vs_close_3h_plus": 0.185,
+      "n_lines": 1853
+     },
+     "FanDuel": {
+      "moves_seen": 33,
+      "moved_first_pct": 36.4,
+      "avg_lag_snapshots": 1.45,
+      "avg_off_consensus": 0.087,
+      "avg_error_vs_close_3h_plus": 0.168,
+      "n_lines": 1092
+     },
+     "BetRivers": {
+      "moves_seen": 40,
+      "moved_first_pct": 20.0,
+      "avg_lag_snapshots": 2.65,
+      "avg_off_consensus": 0.11,
+      "avg_error_vs_close_3h_plus": 0.206,
+      "n_lines": 1784
+     },
+     "BetMGM": {
+      "moves_seen": 36,
+      "moved_first_pct": 61.1,
+      "avg_lag_snapshots": 1.0,
+      "avg_off_consensus": 0.231,
+      "avg_error_vs_close_3h_plus": 0.226,
+      "n_lines": 1710
+     },
+     "bet365": {
+      "moves_seen": 38,
+      "moved_first_pct": 31.6,
+      "avg_lag_snapshots": 2.32,
+      "avg_off_consensus": 0.099,
+      "avg_error_vs_close_3h_plus": 0.188,
+      "n_lines": 1679
+     },
+     "Caesars": {
+      "moves_seen": 39,
+      "moved_first_pct": 48.7,
+      "avg_lag_snapshots": 0.92,
+      "avg_off_consensus": 0.149,
+      "avg_error_vs_close_3h_plus": 0.165,
+      "n_lines": 1772
+     },
+     "Unibet": {
+      "moves_seen": 41,
+      "moved_first_pct": 48.8,
+      "avg_lag_snapshots": 0.68,
+      "avg_off_consensus": 0.18,
+      "avg_error_vs_close_3h_plus": 0.178,
+      "n_lines": 1839
+     }
+    }
+   },
+   "games": 77,
+   "snapshots": 179,
+   "total_sharp_books": [
+    "Caesars",
+    "FanDuel",
+    "Unibet"
+   ],
+   "total_anchor_test": {
+    "sharp_books": [
+     "Caesars",
+     "FanDuel",
+     "Unibet"
+    ],
+    "snapshots": 1323,
+    "mae_all_books": 0.114,
+    "mae_sharp_books": 0.14
+   },
+   "total_lag_after_move": {
+    "events": 65,
+    "games": 20,
+    "avg_gain_vs_anchor": 0.55,
+    "avg_clv_pts": 0.281,
+    "beat_close_pct": 72.3,
+    "matched_close_pct": 20.0,
+    "lost_to_close_pct": 7.7,
+    "graded": 21,
+    "W": 17,
+    "L": 4,
+    "units_at_-110": 11.5,
+    "by_book": {
+     "BetMGM": {
+      "n": 6,
+      "avg_clv": 0.0
+     },
+     "BetRivers": {
+      "n": 18,
+      "avg_clv": 0.43
+     },
+     "Caesars": {
+      "n": 7,
+      "avg_clv": 0.14
+     },
+     "DraftKings": {
+      "n": 12,
+      "avg_clv": 0.31
+     },
+     "Unibet": {
+      "n": 9,
+      "avg_clv": 0.17
+     },
+     "bet365": {
+      "n": 12,
+      "avg_clv": 0.31
+     }
+    }
+   },
+   "total_lag_vs_sharp": {
+    "events": 129,
+    "games": 46,
+    "avg_gain_vs_anchor": 0.52,
+    "avg_clv_pts": 0.192,
+    "beat_close_pct": 45.0,
+    "matched_close_pct": 53.5,
+    "lost_to_close_pct": 1.6,
+    "graded": 32,
+    "W": 20,
+    "L": 9,
+    "units_at_-110": 9.2,
+    "by_book": {
+     "BetMGM": {
+      "n": 23,
+      "avg_clv": 0.39
+     },
+     "BetRivers": {
+      "n": 26,
+      "avg_clv": 0.26
+     },
+     "Caesars": {
+      "n": 28,
+      "avg_clv": 0.1
+     },
+     "DraftKings": {
+      "n": 22,
+      "avg_clv": 0.11
+     },
+     "Unibet": {
+      "n": 6,
+      "avg_clv": 0.21
+     },
+     "bet365": {
+      "n": 21,
+      "avg_clv": 0.12
+     }
+    }
+   },
+   "total_off_market_any": {
+    "events": 319,
+    "games": 70,
+    "avg_gain_vs_anchor": 0.53,
+    "avg_clv_pts": 0.351,
+    "beat_close_pct": 75.5,
+    "matched_close_pct": 20.1,
+    "lost_to_close_pct": 4.4,
+    "graded": 107,
+    "W": 54,
+    "L": 44,
+    "units_at_-110": 5.1,
+    "by_book": {
+     "BetMGM": {
+      "n": 65,
+      "avg_clv": 0.3
+     },
+     "BetRivers": {
+      "n": 39,
+      "avg_clv": 0.49
+     },
+     "Caesars": {
+      "n": 52,
+      "avg_clv": 0.28
+     },
+     "DraftKings": {
+      "n": 40,
+      "avg_clv": 0.38
+     },
+     "FanDuel": {
+      "n": 15,
+      "avg_clv": 0.43
+     },
+     "Unibet": {
+      "n": 75,
+      "avg_clv": 0.32
+     },
+     "bet365": {
+      "n": 33,
+      "avg_clv": 0.4
+     }
+    }
+   }
+  },
+  "nfl": {
+   "books": {
+    "spread": {
+     "DraftKings": {
+      "moves_seen": 30,
+      "moved_first_pct": 46.7,
+      "avg_lag_snapshots": 5.9,
+      "avg_off_consensus": 0.121,
+      "avg_error_vs_close_3h_plus": 0.291,
+      "n_lines": 1332
+     },
+     "FanDuel": {
+      "moves_seen": 30,
+      "moved_first_pct": 33.3,
+      "avg_lag_snapshots": 14.77,
+      "avg_off_consensus": 0.199,
+      "avg_error_vs_close_3h_plus": 0.458,
+      "n_lines": 1332
+     },
+     "BetRivers": {
+      "moves_seen": 30,
+      "moved_first_pct": 20.0,
+      "avg_lag_snapshots": 3.6,
+      "avg_off_consensus": 0.228,
+      "avg_error_vs_close_3h_plus": 0.45,
+      "n_lines": 1332
+     },
+     "BetMGM": {
+      "moves_seen": 30,
+      "moved_first_pct": 43.3,
+      "avg_lag_snapshots": 0.47,
+      "avg_off_consensus": 0.107,
+      "avg_error_vs_close_3h_plus": 0.338,
+      "n_lines": 1332
+     },
+     "bet365": {
+      "moves_seen": 30,
+      "moved_first_pct": 40.0,
+      "avg_lag_snapshots": 5.2,
+      "avg_off_consensus": 0.122,
+      "avg_error_vs_close_3h_plus": 0.345,
+      "n_lines": 1332
+     },
+     "Caesars": {
+      "moves_seen": 30,
+      "moved_first_pct": 20.0,
+      "avg_lag_snapshots": 1.5,
+      "avg_off_consensus": 0.058,
+      "avg_error_vs_close_3h_plus": 0.357,
+      "n_lines": 1332
+     },
+     "Unibet": {
+      "moves_seen": 30,
+      "moved_first_pct": 43.3,
+      "avg_lag_snapshots": 1.03,
+      "avg_off_consensus": 0.168,
+      "avg_error_vs_close_3h_plus": 0.343,
+      "n_lines": 1332
+     }
+    },
+    "total": {
+     "DraftKings": {
+      "moves_seen": 53,
+      "moved_first_pct": 30.2,
+      "avg_lag_snapshots": 1.57,
+      "avg_off_consensus": 0.074,
+      "avg_error_vs_close_3h_plus": 0.616,
+      "n_lines": 1332
+     },
+     "FanDuel": {
+      "moves_seen": 53,
+      "moved_first_pct": 35.8,
+      "avg_lag_snapshots": 11.38,
+      "avg_off_consensus": 0.396,
+      "avg_error_vs_close_3h_plus": 0.847,
+      "n_lines": 1332
+     },
+     "BetRivers": {
+      "moves_seen": 53,
+      "moved_first_pct": 26.4,
+      "avg_lag_snapshots": 4.04,
+      "avg_off_consensus": 0.262,
+      "avg_error_vs_close_3h_plus": 0.691,
+      "n_lines": 1332
+     },
+     "BetMGM": {
+      "moves_seen": 53,
+      "moved_first_pct": 49.1,
+      "avg_lag_snapshots": 2.49,
+      "avg_off_consensus": 0.156,
+      "avg_error_vs_close_3h_plus": 0.554,
+      "n_lines": 1332
+     },
+     "bet365": {
+      "moves_seen": 53,
+      "moved_first_pct": 24.5,
+      "avg_lag_snapshots": 1.92,
+      "avg_off_consensus": 0.071,
+      "avg_error_vs_close_3h_plus": 0.655,
+      "n_lines": 1332
+     },
+     "Caesars": {
+      "moves_seen": 53,
+      "moved_first_pct": 30.2,
+      "avg_lag_snapshots": 1.3,
+      "avg_off_consensus": 0.076,
+      "avg_error_vs_close_3h_plus": 0.601,
+      "n_lines": 1332
+     },
+     "Unibet": {
+      "moves_seen": 53,
+      "moved_first_pct": 26.4,
+      "avg_lag_snapshots": 1.64,
+      "avg_off_consensus": 0.104,
+      "avg_error_vs_close_3h_plus": 0.635,
+      "n_lines": 1332
+     }
+    }
+   },
+   "games": 16,
+   "snapshots": 133,
+   "spread_sharp_books": [
+    "DraftKings",
+    "BetMGM",
+    "Unibet"
+   ],
+   "spread_anchor_test": {
+    "sharp_books": [
+     "DraftKings",
+     "BetMGM",
+     "Unibet"
+    ],
+    "snapshots": 300,
+    "mae_all_books": 0.09,
+    "mae_sharp_books": 0.137
+   },
+   "spread_lag_after_move": {
+    "events": 21,
+    "games": 6,
+    "avg_gain_vs_anchor": 0.7,
+    "avg_clv_pts": 0.595,
+    "beat_close_pct": 61.9,
+    "matched_close_pct": 33.3,
+    "lost_to_close_pct": 4.8,
+    "graded": 21,
+    "W": 10,
+    "L": 11,
+    "units_at_-110": -1.9,
+    "by_book": {}
+   },
+   "spread_lag_vs_sharp": {
+    "events": 61,
+    "games": 11,
+    "avg_gain_vs_anchor": 0.57,
+    "avg_clv_pts": 0.541,
+    "beat_close_pct": 57.4,
+    "matched_close_pct": 42.6,
+    "lost_to_close_pct": 0.0,
+    "graded": 61,
+    "W": 16,
+    "L": 45,
+    "units_at_-110": -30.5,
+    "by_book": {
+     "BetRivers": {
+      "n": 12,
+      "avg_clv": 0.62
+     },
+     "Caesars": {
+      "n": 10,
+      "avg_clv": 0.5
+     },
+     "DraftKings": {
+      "n": 5,
+      "avg_clv": 0.7
+     },
+     "FanDuel": {
+      "n": 11,
+      "avg_clv": 0.59
+     },
+     "Unibet": {
+      "n": 6,
+      "avg_clv": 0.33
+     },
+     "bet365": {
+      "n": 13,
+      "avg_clv": 0.35
+     }
+    }
+   },
+   "spread_off_market_any": {
+    "events": 104,
+    "games": 16,
+    "avg_gain_vs_anchor": 0.58,
+    "avg_clv_pts": 0.337,
+    "beat_close_pct": 58.7,
+    "matched_close_pct": 26.9,
+    "lost_to_close_pct": 14.4,
+    "graded": 99,
+    "W": 55,
+    "L": 43,
+    "units_at_-110": 7.0,
+    "by_book": {
+     "BetMGM": {
+      "n": 17,
+      "avg_clv": 0.06
+     },
+     "BetRivers": {
+      "n": 23,
+      "avg_clv": 0.48
+     },
+     "Caesars": {
+      "n": 10,
+      "avg_clv": 0.3
+     },
+     "DraftKings": {
+      "n": 12,
+      "avg_clv": 0.08
+     },
+     "FanDuel": {
+      "n": 12,
+      "avg_clv": 0.58
+     },
+     "Unibet": {
+      "n": 15,
+      "avg_clv": 0.37
+     },
+     "bet365": {
+      "n": 15,
+      "avg_clv": 0.43
+     }
+    }
+   },
+   "total_sharp_books": [
+    "BetMGM",
+    "Caesars",
+    "DraftKings"
+   ],
+   "total_anchor_test": {
+    "sharp_books": [
+     "BetMGM",
+     "Caesars",
+     "DraftKings"
+    ],
+    "snapshots": 300,
+    "mae_all_books": 0.347,
+    "mae_sharp_books": 0.35
+   },
+   "total_lag_after_move": {
+    "events": 24,
+    "games": 9,
+    "avg_gain_vs_anchor": 1.0,
+    "avg_clv_pts": 0.896,
+    "beat_close_pct": 79.2,
+    "matched_close_pct": 8.3,
+    "lost_to_close_pct": 12.5,
+    "graded": 23,
+    "W": 13,
+    "L": 10,
+    "units_at_-110": 1.8,
+    "by_book": {
+     "BetRivers": {
+      "n": 10,
+      "avg_clv": 0.65
+     },
+     "FanDuel": {
+      "n": 9,
+      "avg_clv": 0.89
+     }
+    }
+   },
+   "total_lag_vs_sharp": {
+    "events": 36,
+    "games": 13,
+    "avg_gain_vs_anchor": 1.01,
+    "avg_clv_pts": 0.847,
+    "beat_close_pct": 77.8,
+    "matched_close_pct": 13.9,
+    "lost_to_close_pct": 8.3,
+    "graded": 32,
+    "W": 15,
+    "L": 17,
+    "units_at_-110": -3.4,
+    "by_book": {
+     "BetRivers": {
+      "n": 14,
+      "avg_clv": 0.82
+     },
+     "FanDuel": {
+      "n": 13,
+      "avg_clv": 0.81
+     }
+    }
+   },
+   "total_off_market_any": {
+    "events": 45,
+    "games": 14,
+    "avg_gain_vs_anchor": 1.0,
+    "avg_clv_pts": 0.789,
+    "beat_close_pct": 77.8,
+    "matched_close_pct": 13.3,
+    "lost_to_close_pct": 8.9,
+    "graded": 42,
+    "W": 22,
+    "L": 20,
+    "units_at_-110": -0.0,
+    "by_book": {
+     "BetRivers": {
+      "n": 17,
+      "avg_clv": 0.82
+     },
+     "FanDuel": {
+      "n": 13,
+      "avg_clv": 0.81
+     },
+     "Unibet": {
+      "n": 6,
+      "avg_clv": 0.42
+     }
+    }
+   }
+  },
+  "ncaaf": {
+   "books": {
+    "spread": {
+     "DraftKings": {
+      "moves_seen": 75,
+      "moved_first_pct": 18.7,
+      "avg_lag_snapshots": 0.96,
+      "avg_off_consensus": 0.108,
+      "avg_error_vs_close_3h_plus": 0.627,
+      "n_lines": 4418
+     },
+     "FanDuel": {
+      "moves_seen": 74,
+      "moved_first_pct": 20.3,
+      "avg_lag_snapshots": 7.61,
+      "avg_off_consensus": 0.329,
+      "avg_error_vs_close_3h_plus": 0.483,
+      "n_lines": 4359
+     },
+     "BetRivers": {
+      "moves_seen": 75,
+      "moved_first_pct": 45.3,
+      "avg_lag_snapshots": 13.4,
+      "avg_off_consensus": 0.452,
+      "avg_error_vs_close_3h_plus": 0.529,
+      "n_lines": 4418
+     },
+     "BetMGM": {
+      "moves_seen": 74,
+      "moved_first_pct": 23.0,
+      "avg_lag_snapshots": 2.89,
+      "avg_off_consensus": 0.172,
+      "avg_error_vs_close_3h_plus": 0.675,
+      "n_lines": 4379
+     },
+     "bet365": {
+      "moves_seen": 73,
+      "moved_first_pct": 17.8,
+      "avg_lag_snapshots": 2.55,
+      "avg_off_consensus": 0.199,
+      "avg_error_vs_close_3h_plus": 0.695,
+      "n_lines": 4385
+     },
+     "Caesars": {
+      "moves_seen": 73,
+      "moved_first_pct": 13.7,
+      "avg_lag_snapshots": 0.85,
+      "avg_off_consensus": 0.09,
+      "avg_error_vs_close_3h_plus": 0.627,
+      "n_lines": 4299
+     }
+    },
+    "total": {
+     "DraftKings": {
+      "moves_seen": 57,
+      "moved_first_pct": 24.6,
+      "avg_lag_snapshots": 2.95,
+      "avg_off_consensus": 0.108,
+      "avg_error_vs_close_3h_plus": 0.326,
+      "n_lines": 4418
+     },
+     "FanDuel": {
+      "moves_seen": 57,
+      "moved_first_pct": 36.8,
+      "avg_lag_snapshots": 6.65,
+      "avg_off_consensus": 0.224,
+      "avg_error_vs_close_3h_plus": 0.259,
+      "n_lines": 4418
+     },
+     "BetRivers": {
+      "moves_seen": 57,
+      "moved_first_pct": 40.4,
+      "avg_lag_snapshots": 6.39,
+      "avg_off_consensus": 0.219,
+      "avg_error_vs_close_3h_plus": 0.2,
+      "n_lines": 4418
+     },
+     "BetMGM": {
+      "moves_seen": 57,
+      "moved_first_pct": 15.8,
+      "avg_lag_snapshots": 0.49,
+      "avg_off_consensus": 0.059,
+      "avg_error_vs_close_3h_plus": 0.286,
+      "n_lines": 4379
+     },
+     "bet365": {
+      "moves_seen": 57,
+      "moved_first_pct": 36.8,
+      "avg_lag_snapshots": 6.0,
+      "avg_off_consensus": 0.121,
+      "avg_error_vs_close_3h_plus": 0.206,
+      "n_lines": 4418
+     },
+     "Caesars": {
+      "moves_seen": 57,
+      "moved_first_pct": 17.5,
+      "avg_lag_snapshots": 3.32,
+      "avg_off_consensus": 0.11,
+      "avg_error_vs_close_3h_plus": 0.328,
+      "n_lines": 4418
+     }
+    }
+   },
+   "games": 46,
+   "snapshots": 138,
+   "spread_sharp_books": [
+    "FanDuel",
+    "BetRivers",
+    "Caesars"
+   ],
+   "spread_anchor_test": {
+    "sharp_books": [
+     "FanDuel",
+     "BetRivers",
+     "Caesars"
+    ],
+    "snapshots": 30,
+    "mae_all_books": 0.567,
+    "mae_sharp_books": 0.592
+   },
+   "spread_lag_after_move": {
+    "events": 52,
+    "games": 19,
+    "avg_gain_vs_anchor": 1.35,
+    "avg_clv_pts": 0.543,
+    "beat_close_pct": 51.9,
+    "matched_close_pct": 34.6,
+    "lost_to_close_pct": 13.5,
+    "graded": 0,
+    "W": 0,
+    "L": 0,
+    "units_at_-110": 0.0,
+    "by_book": {
+     "BetMGM": {
+      "n": 5,
+      "avg_clv": 0.5
+     },
+     "BetRivers": {
+      "n": 19,
+      "avg_clv": 0.16
+     },
+     "FanDuel": {
+      "n": 13,
+      "avg_clv": 0.46
+     },
+     "bet365": {
+      "n": 9,
+      "avg_clv": 0.64
+     }
+    }
+   },
+   "spread_lag_vs_sharp": {
+    "events": 47,
+    "games": 23,
+    "avg_gain_vs_anchor": 1.31,
+    "avg_clv_pts": 0.133,
+    "beat_close_pct": 46.8,
+    "matched_close_pct": 36.2,
+    "lost_to_close_pct": 17.0,
+    "graded": 0,
+    "W": 0,
+    "L": 0,
+    "units_at_-110": 0.0,
+    "by_book": {
+     "BetRivers": {
+      "n": 18,
+      "avg_clv": -0.19
+     },
+     "FanDuel": {
+      "n": 12,
+      "avg_clv": 0.38
+     },
+     "bet365": {
+      "n": 7,
+      "avg_clv": 0.43
+     }
+    }
+   },
+   "spread_off_market_any": {
+    "events": 90,
+    "games": 31,
+    "avg_gain_vs_anchor": 1.34,
+    "avg_clv_pts": 0.75,
+    "beat_close_pct": 67.8,
+    "matched_close_pct": 22.2,
+    "lost_to_close_pct": 10.0,
+    "graded": 0,
+    "W": 0,
+    "L": 0,
+    "units_at_-110": 0.0,
+    "by_book": {
+     "BetMGM": {
+      "n": 10,
+      "avg_clv": 1.1
+     },
+     "BetRivers": {
+      "n": 32,
+      "avg_clv": 0.36
+     },
+     "Caesars": {
+      "n": 7,
+      "avg_clv": 1.57
+     },
+     "DraftKings": {
+      "n": 11,
+      "avg_clv": 1.05
+     },
+     "FanDuel": {
+      "n": 18,
+      "avg_clv": 0.44
+     },
+     "bet365": {
+      "n": 12,
+      "avg_clv": 1.21
+     }
+    }
+   },
+   "total_sharp_books": [
+    "BetRivers",
+    "bet365",
+    "FanDuel"
+   ],
+   "total_anchor_test": {
+    "sharp_books": [
+     "BetRivers",
+     "bet365",
+     "FanDuel"
+    ],
+    "snapshots": 30,
+    "mae_all_books": 1.8,
+    "mae_sharp_books": 1.8
+   },
+   "total_lag_after_move": {
+    "events": 62,
+    "games": 17,
+    "avg_gain_vs_anchor": 1.13,
+    "avg_clv_pts": 0.387,
+    "beat_close_pct": 32.3,
+    "matched_close_pct": 59.7,
+    "lost_to_close_pct": 8.1,
+    "graded": 0,
+    "W": 0,
+    "L": 0,
+    "units_at_-110": 0.0,
+    "by_book": {
+     "BetRivers": {
+      "n": 17,
+      "avg_clv": 0.24
+     },
+     "DraftKings": {
+      "n": 9,
+      "avg_clv": 0.44
+     },
+     "FanDuel": {
+      "n": 14,
+      "avg_clv": 0.36
+     },
+     "bet365": {
+      "n": 14,
+      "avg_clv": 0.29
+     }
+    }
+   },
+   "total_lag_vs_sharp": {
+    "events": 28,
+    "games": 13,
+    "avg_gain_vs_anchor": 1.2,
+    "avg_clv_pts": 0.214,
+    "beat_close_pct": 25.0,
+    "matched_close_pct": 64.3,
+    "lost_to_close_pct": 10.7,
+    "graded": 0,
+    "W": 0,
+    "L": 0,
+    "units_at_-110": 0.0,
+    "by_book": {
+     "BetRivers": {
+      "n": 9,
+      "avg_clv": -0.11
+     },
+     "FanDuel": {
+      "n": 8,
+      "avg_clv": 0.5
+     }
+    }
+   },
+   "total_off_market_any": {
+    "events": 114,
+    "games": 34,
+    "avg_gain_vs_anchor": 1.06,
+    "avg_clv_pts": 0.719,
+    "beat_close_pct": 61.4,
+    "matched_close_pct": 33.3,
+    "lost_to_close_pct": 5.3,
+    "graded": 0,
+    "W": 0,
+    "L": 0,
+    "units_at_-110": 0.0,
+    "by_book": {
+     "BetMGM": {
+      "n": 17,
+      "avg_clv": 1.0
+     },
+     "BetRivers": {
+      "n": 27,
+      "avg_clv": 0.44
+     },
+     "Caesars": {
+      "n": 10,
+      "avg_clv": 1.2
+     },
+     "DraftKings": {
+      "n": 20,
+      "avg_clv": 0.9
+     },
+     "FanDuel": {
+      "n": 23,
+      "avg_clv": 0.57
+     },
+     "bet365": {
+      "n": 17,
+      "avg_clv": 0.59
+     }
+    }
+   }
+  }
+ }
+}

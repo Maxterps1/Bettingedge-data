@@ -44,6 +44,11 @@ def _project(sport: str, date: str, today: dt.date, games: pd.DataFrame | None =
         return comp
     if "adj_home" not in comp:
         comp = apply_inputs(sport, comp, date)
+    try:   # live trial features, old model kept as control (betting_model/trial_model.py, 2026-12-15)
+        from betting_model.trial_model import attach as _trial_attach
+        comp = _trial_attach(sport, games, comp, date)
+    except Exception as e:
+        print(f"trial features skipped for {sport}: {e!r}", file=sys.stderr)
     if sport in FOOTBALL:
         try:
             from betting_model.football import apply_live
@@ -71,8 +76,37 @@ def _project(sport: str, date: str, today: dt.date, games: pd.DataFrame | None =
         from betting_model.injuries import live_adjustments, load_injury_params
         from betting_model import players
         inj = load_injury_params(sport)
-        if inj.get("adopted") or sport == "nhl":
-            live_adjustments(sport, games, comp, date, inj)
+        if inj.get("adopted") or (sport == "nhl" and not inj.get("rolled_back")):
+            # Dec 14 2026 fix: the returned adjustment was discarded, so tomorrow's NHL games (and the site's games.json
+            # rows for them) missed the adopted goalie/skater adjustment that run_daily.py applies to today's games.
+            idf, inotes = live_adjustments(sport, games, comp, date, inj)
+            by_gid = {str(n["game_id"]): n["notes"] for n in inotes}
+            comp["injury_adj"], comp["injury_notes"] = 0.0, ""
+            comp["shadow_margin_adj"] = 0.0
+            for _, r in idf.iterrows():
+                idx = comp.index[comp.game_id == r.game_id]
+                if not len(idx):
+                    continue
+                if inj.get("trial"):
+                    comp.at[idx[0], "shadow_margin_adj"] = -float(r.inj_adj_home)
+                comp.at[idx[0], "injury_adj"] = float(r.inj_adj_home)
+                nts = by_gid.get(str(r.game_id), [])
+                txt = "; ".join(f"{n['team']}: {n['player']} ({n['status']}, {n['impact']})" for n in nts[:4])
+                if inj.get("trial"):
+                    txt = (f"{'injury/goalie' if sport == 'nhl' else 'injury'} adj {float(r.inj_adj_home):+.2f} (trial): " + txt) if txt else ""
+                comp.at[idx[0], "injury_notes"] = txt
+        elif sport in ("nba", "ncaab"):
+            idf, inotes = live_adjustments(sport, games, comp, date, inj)
+            by_gid = {str(n["game_id"]): n["notes"] for n in inotes}
+            comp["injury_adj"], comp["injury_notes"] = 0.0, ""
+            for _, r in idf.iterrows():
+                idx = comp.index[comp.game_id == r.game_id]
+                if not len(idx):
+                    continue
+                nts = by_gid.get(str(r.game_id), [])
+                txt = "; ".join(f"{n['team']}: {n['player']} ({n['status']}, {n['impact']})" for n in nts[:4])
+                comp.at[idx[0], "injury_adj"] = float(r.inj_adj_home_unadopted)
+                comp.at[idx[0], "injury_notes"] = ("injury tilt not applied (not adopted): " + txt) if txt else ""
     except Exception:
         pass
     out = finalize(sport, comp, prm)
@@ -222,7 +256,7 @@ def lookahead_games(date: str, football: pd.DataFrame | None = None) -> pd.DataF
             if not (games["date"] == d).any():
                 continue
             try:
-                p = _project(sport, d, today, games, injuries=False)
+                p = _project(sport, d, today, games, injuries=True)   # trial injury adj also on week-ahead games (Dec 14 2026)
             except Exception as e:
                 print(f"lookahead projection failed {sport} {d}: {e!r}", file=sys.stderr)
                 continue
@@ -242,6 +276,11 @@ def save_lookahead_projections(date: str, frame: pd.DataFrame) -> Path | None:
     d.mkdir(parents=True, exist_ok=True)
     p = d / f"lookahead_projections_{date}.csv"
     frame.to_csv(p, index=False)
+    try:  # trial shadow control log (trial_guard.py)
+        import trial_guard
+        trial_guard.log_shadow([frame])
+    except Exception as e:
+        print(f"trial shadow log skipped: {e!r}", file=sys.stderr)
     return p
 
 
@@ -250,7 +289,7 @@ def write_football_week(date: str, out_dir: Path, frame: pd.DataFrame | None = N
     import json
     import os
     from betting_model.feed import validate
-    doc = build_games(football_week(date, frame), drop_started=True)
+    doc = build_games(football_week(date, frame), drop_started=True, note_cols=True)
     problems = validate("games", doc)
     if problems:
         raise ValueError("football_week failed validation: " + "; ".join(problems))

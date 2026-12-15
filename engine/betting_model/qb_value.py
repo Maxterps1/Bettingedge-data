@@ -236,10 +236,9 @@ def live_team(book: QBBook, tid, team_name: str, inj: dict, depth: list | None =
         weight = 1.0
     elif ust in PLAY_PROB:
         weight = 1.0 - PLAY_PROB[ust]
-    elif depth and depth[0][0] != u and healthy and healthy[0][0] != u:
-        weight, alt = 1.0, healthy[0]      # depth chart names a different starter (benching, trade)
-        ust = "not first on the depth chart"
     else:
+        # Depth-chart order alone is NOT used (Dec 14 2026): ESPN depth charts lag (Colts still listed Daniel Jones first
+        # after he was replaced; Cardinals listed a third-stringer first), and the backtest judges actual starters only.
         weight = 0.0
     aid, aname = alt if (alt and weight) else (None, None)
     v_alt = book.value(aid) if weight else book.value(u)

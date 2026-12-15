@@ -347,15 +347,25 @@ def apply_live(sport: str, games: pd.DataFrame, comp: pd.DataFrame, date: str, p
     if sport == "nfl" and qbp.get("adopted"):
         fac.pop("qb_change", None)          # the QB value adjustment replaces the yes/no QB-change factor
     qb_adj = {}
-    if sport == "nfl":
+    if sport == "nfl" and not qbp.get("rolled_back"):
         try:
             from .qb_value import live_adjustments as qb_live
             qb_adj = qb_live(games, comp, inj, qbp)
         except Exception as e:
             print(f"NFL QB adjustment failed softly: {e!r}")
+    pos_adj = {}
+    if sport == "nfl":
+        try:
+            from .nfl_pos_inj import live_adjustments as pos_live
+            pos_adj = pos_live(comp, inj, prm.get("pos_injury") or {})
+        except Exception as e:
+            print(f"NFL positional injury adjustment failed softly: {e!r}")
     for c in ("injury_adj", "weather_adj"):
         comp[c] = 0.0
+    comp["shadow_margin_adj"] = 0.0   # control model = live margin minus the trial adjustments
     comp["injury_notes"], comp["weather_note"] = "", ""
+    if sport == "ncaaf":
+        comp["injury_notes"] = "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment"
     x = comp[["game_id"]].merge(ff, on="game_id", how="left")
     indoor = dict(zip(games.game_id, games.get("indoor", pd.Series(False, index=games.index)).fillna(False).astype(bool)))
     info = {}
@@ -386,10 +396,36 @@ def apply_live(sport: str, games: pd.DataFrame, comp: pd.DataFrame, date: str, p
         if q and q["notes"]:
             comp.at[idx, "adj_home"] = float(comp.at[idx, "adj_home"]) + q["adj_home"]
             comp.at[idx, "injury_adj"] = q["adj_home"]
-            comp.at[idx, "injury_notes"] = " | ".join(q["notes"])
+            if qbp.get("trial"):
+                comp.at[idx, "shadow_margin_adj"] = float(comp.at[idx, "shadow_margin_adj"]) - q["adj_home"]
+            comp.at[idx, "injury_notes"] = (f"QB adj {q['adj_home']:+.1f} pts (home view{', trial' if qbp.get('trial') else ''}): "
+                                            + "; ".join(q["notes"]))
             if abs(q["adj_home"]) > 1e-9:
                 comp.at[idx, "adj_notes"] = str(comp.at[idx, "adj_notes"]) + f"starting QB {q['adj_home']:+.2f} pts (home view); "
             txt.append("; ".join(q["notes"]))
+        # NCAAF wind-against-the-favourite spread adjustment (adopted only if calibration says so; see weather_margin_backtest.py)
+        wm = prm.get("weather_margin") or {}
+        if sport == "ncaaf" and wm.get("adopted") and not wm.get("rolled_back") and not indoor.get(r.game_id):
+            wv = float(getattr(r, "wind", 0) or 0)
+            if wv > 0 and idx in comp.index:
+                base_m = float(comp.at[idx, "ridge_home"]) - float(comp.at[idx, "ridge_away"]) + float(comp.at[idx, "adj_home"])
+                a = float(wm.get("coef", 0.0)) * (1.0 if base_m > 0 else -1.0 if base_m < 0 else 0.0) * wv
+                if abs(a) > 1e-9:
+                    comp.at[idx, "adj_home"] = float(comp.at[idx, "adj_home"]) + a
+                    comp.at[idx, "adj_notes"] = str(comp.at[idx, "adj_notes"]) + f"wind vs favourite {a:+.2f} pts (margin); "
+                    comp.at[idx, "weather_note"] = str(comp.at[idx, "weather_note"]) + f"; spread {a:+.1f} pts (home view, wind, trial)"
+                    if wm.get("trial", True):
+                        comp.at[idx, "shadow_margin_adj"] = float(comp.at[idx, "shadow_margin_adj"]) - a
+        pa = pos_adj.get(r.game_id)
+        if pa and pa["notes"]:
+            comp.at[idx, "shadow_margin_adj"] = float(comp.at[idx, "shadow_margin_adj"]) - pa["adj_home"]
+            comp.at[idx, "adj_home"] = float(comp.at[idx, "adj_home"]) + pa["adj_home"]
+            comp.at[idx, "injury_adj"] = float(comp.at[idx, "injury_adj"]) + pa["adj_home"]
+            tag = "" if abs(pa["adj_home"]) > 1e-9 else f" [trial off, would be {pa['raw_home']:+.1f}]"
+            prev = str(comp.at[idx, "injury_notes"] or "")
+            comp.at[idx, "injury_notes"] = (prev + " / " if prev else "") + f"non-QB injury adj {pa['adj_home']:+.1f} pts (home view, trial){tag}: {pa['notes']}"
+            if abs(pa["adj_home"]) > 1e-9:
+                comp.at[idx, "adj_notes"] = str(comp.at[idx, "adj_notes"]) + f"non-QB injuries {pa['adj_home']:+.2f} pts (home view, trial); "
         info[r.game_id] = "; ".join(txt)
     entries = []
     for r in comp.itertuples(index=False):
