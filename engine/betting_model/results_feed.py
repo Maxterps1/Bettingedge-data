@@ -120,6 +120,11 @@ def build_results(today: dt.date) -> tuple[dict, dict]:
            "lessons": lessons(summ, pb, recal, inj), "move_playbook": pb[:80],
            "record_label": record_label(summ), "records": build_records(summ),
            "open_bet_alerts": open_bet_alerts()}
+    try:                                   # 2026-12-15: per-sport + combined records, CLV %, sized units, status
+        from . import scorecard
+        doc["scorecard"] = scorecard.build()
+    except Exception as ex:               # never block results.json on the extra block
+        print("scorecard skipped:", repr(ex)[:120])
     return doc, {"summary": summ, "recal": recal, "n_live_moves": n_live, "playbook": pb}
 
 

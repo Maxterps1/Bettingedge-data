@@ -10,11 +10,12 @@ MSG="${1:?commit message}"; shift || true
 REPO="${BE_DATA_REPO:-/workspace/bettingedge-data-repo}"
 BM="$(cd "$(dirname "$0")/.." && pwd)"
 if [ $# -gt 0 ]; then FEEDS="$*"; else
-  FEEDS="games.json football_week.json lookahead.json odds_check.json injuries.json player_props.json model.json ufc.json moves.json public.json health.json results.json"; fi
+  FEEDS="games.json football_week.json lookahead.json odds_check.json injuries.json player_props.json model.json ufc.json moves.json public.json health.json results.json pregame.json"; fi
 cd "$REPO" || exit 1
 git pull --rebase --autostash -q || { git rebase --abort 2>/dev/null; echo "box_push: pull before commit failed, continuing"; }
 python3 "$BM/ci/engine_sync.py" export --repo "$REPO"
 python3 "$BM/ci/write_status.py" --source locksai-box --repo "$REPO" >/dev/null
+timeout 180 python3 "$BM/ci/reference_lines.py" --repo "$REPO" >/dev/null 2>&1 || echo "box_push: reference_lines failed (continuing)"   # 2026-12-15
 # Guard (same as the GitHub Actions backup): never publish feeds older than origin/main, missing a whole sport, or
 # missing upcoming games of a sport on a Pacific date (e.g. a today-only games.json from run_daily.py).
 git fetch -q origin main 2>/dev/null || true

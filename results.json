@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T05:40:14Z",
+  "updated_at": "2026-12-15T06:15:06Z",
   "record": {
     "wins": 39,
     "losses": 61,
@@ -1264,7 +1264,10 @@
   "lessons": [
     "Settled daily picks + flagged plays 39-61-0, -13.21 units. Under 300 plays this is mostly noise.",
     "Average closing line value +0.87 over 95 daily picks and flagged plays. Beating the close is the best early sign of an edge.",
-    "Walk-forward check over 0 months: keeping only sport/market pairs with positive past CLV would have made +0.00u vs +0.00u for all plays; no change.",
+    "Our graded plays by sport: NCAAB 75-89 (-8.4%), NHL 9-20 (-26.1%), NBA 12-10 (+12.5%). Every sample is still too small to call.",
+    "On trial, skip bet types that keep losing (NBA spread underdogs, NCAAB spread favorites, NHL moneyline underdogs): on 157 later plays it never saw, kept plays went -7.3% vs -10.7% for all (+7.07u), but most of that came from one day, so it only lowers confidence and does not block plays.",
+    "On trial, require at least a 5% model edge: on 157 later plays it never saw, kept plays went -8.3% vs -10.7% for all (+7.67u), but most of that came from one day, so it only lowers confidence and does not block plays.",
+    "Rule adopted, require at least a 4% model edge in NCAAB: on 111 later plays it never saw, kept plays went -4.3% vs -14.5% for all (+12.48u).",
     "NBA injury model: shown for information only, not used in numbers (2026-27 test log loss 0.63286 without vs 0.63692 with).",
     "NHL injury model: used (2026-27 test log loss 0.66972 without vs 0.6693 with).",
     "NCAAB injury model: shown for information only, not used in numbers (2026-27 test log loss 0.45275 without vs 0.45231 with).",
@@ -1967,7 +1970,7 @@
       "last7": "1-1-0, -0.06 units"
     },
     "totals_leans": {
-      "label": "Totals leans (NCAAB Under, unproven, tracking only, 1 unit each at -110)",
+      "label": "Totals leans (Unders, all sports combined, unproven, tracking only, 1 unit each at -110)",
       "plays": 40,
       "wins": 22,
       "losses": 18,
@@ -1977,5 +1980,358 @@
       "last7": "22-18-0, +2.00 units"
     }
   },
-  "open_bet_alerts": []
+  "open_bet_alerts": [],
+  "scorecard": {
+    "note": "CLV % = share of graded plays whose number or price beat the closing line (a faster sign of real edge than win-loss). units = flat 1 unit per play; units_sized = the same plays sized by edge (0.5u to 2u), blank when no edge was logged. Small samples: treat every record as early.",
+    "categories": {
+      "daily_picks": {
+        "label": "Daily picks (10 AM and midnight cards)",
+        "status": "picks",
+        "status_note": "Posted as picks.",
+        "combined": {
+          "plays": 12,
+          "wins": 5,
+          "losses": 7,
+          "pushes": 0,
+          "units": "-2.46",
+          "roi": "-20.5%",
+          "clv_pct": "42%",
+          "clv_plays": 12,
+          "units_sized": "-0.75",
+          "staked_sized": "0.75"
+        },
+        "by_sport": {
+          "NCAAB": {
+            "plays": 11,
+            "wins": 5,
+            "losses": 6,
+            "pushes": 0,
+            "units": "-1.45",
+            "roi": "-13.2%",
+            "clv_pct": "45%",
+            "clv_plays": 11,
+            "units_sized": "-0.75",
+            "staked_sized": "0.75"
+          },
+          "NFL": {
+            "plays": 1,
+            "wins": 0,
+            "losses": 1,
+            "pushes": 0,
+            "units": "-1.00",
+            "roi": "-100.0%",
+            "clv_pct": "0%",
+            "clv_plays": 1,
+            "units_sized": "",
+            "staked_sized": ""
+          }
+        }
+      },
+      "bet_alerts": {
+        "label": "Bet alerts",
+        "status": "picks",
+        "status_note": "Posted as picks.",
+        "combined": {
+          "plays": 2,
+          "wins": 1,
+          "losses": 1,
+          "pushes": 0,
+          "units": "-0.06",
+          "roi": "-3.2%",
+          "clv_pct": "50%",
+          "clv_plays": 2,
+          "units_sized": "",
+          "staked_sized": ""
+        },
+        "by_sport": {
+          "NCAAB": {
+            "plays": 2,
+            "wins": 1,
+            "losses": 1,
+            "pushes": 0,
+            "units": "-0.06",
+            "roi": "-3.2%",
+            "clv_pct": "50%",
+            "clv_plays": 2,
+            "units_sized": "",
+            "staked_sized": ""
+          }
+        }
+      },
+      "totals_leans": {
+        "label": "Totals leans (Unders)",
+        "status": "tracking only",
+        "status_note": "Tracking only, not picks: logged so locksAI can learn what works.",
+        "combined": {
+          "plays": 40,
+          "wins": 22,
+          "losses": 18,
+          "pushes": 0,
+          "units": "+2.00",
+          "roi": "+5.0%",
+          "clv_pct": "18%",
+          "clv_plays": 39,
+          "units_sized": "",
+          "staked_sized": ""
+        },
+        "by_sport": {
+          "NCAAB": {
+            "plays": 40,
+            "wins": 22,
+            "losses": 18,
+            "pushes": 0,
+            "units": "+2.00",
+            "roi": "+5.0%",
+            "clv_pct": "18%",
+            "clv_plays": 39,
+            "units_sized": "",
+            "staked_sized": ""
+          }
+        }
+      },
+      "props_unders": {
+        "label": "Player props Unders",
+        "status": "tracking only",
+        "status_note": "Tracking only, not picks: logged so locksAI can learn what works.",
+        "combined": {
+          "plays": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "units": "+0.00",
+          "roi": "",
+          "clv_pct": "",
+          "clv_plays": 0,
+          "units_sized": "",
+          "staked_sized": ""
+        },
+        "by_sport": {}
+      },
+      "flagged_plays": {
+        "label": "locksAI flagged plays (paper)",
+        "status": "tracking only",
+        "status_note": "Tracking only, not picks: logged so locksAI can learn what works.",
+        "combined": {
+          "plays": 88,
+          "wins": 34,
+          "losses": 54,
+          "pushes": 0,
+          "units": "-10.76",
+          "roi": "-12.2%",
+          "clv_pct": "40%",
+          "clv_plays": 83,
+          "units_sized": "-7.26",
+          "staked_sized": "70.75"
+        },
+        "by_sport": {
+          "NBA": {
+            "plays": 6,
+            "wins": 4,
+            "losses": 2,
+            "pushes": 0,
+            "units": "+3.47",
+            "roi": "+57.9%",
+            "clv_pct": "60%",
+            "clv_plays": 5,
+            "units_sized": "+2.15",
+            "staked_sized": "3.50"
+          },
+          "NCAAB": {
+            "plays": 65,
+            "wins": 25,
+            "losses": 40,
+            "pushes": 0,
+            "units": "-10.10",
+            "roi": "-15.5%",
+            "clv_pct": "38%",
+            "clv_plays": 61,
+            "units_sized": "-6.08",
+            "staked_sized": "57.00"
+          },
+          "NCAAF": {
+            "plays": 2,
+            "wins": 2,
+            "losses": 0,
+            "pushes": 0,
+            "units": "+2.38",
+            "roi": "+119.2%",
+            "clv_pct": "50%",
+            "clv_plays": 2,
+            "units_sized": "+1.43",
+            "staked_sized": "1.25"
+          },
+          "NFL": {
+            "plays": 3,
+            "wins": 0,
+            "losses": 3,
+            "pushes": 0,
+            "units": "-3.00",
+            "roi": "-100.0%",
+            "clv_pct": "67%",
+            "clv_plays": 3,
+            "units_sized": "-3.00",
+            "staked_sized": "3.00"
+          },
+          "NHL": {
+            "plays": 12,
+            "wins": 3,
+            "losses": 9,
+            "pushes": 0,
+            "units": "-3.52",
+            "roi": "-29.3%",
+            "clv_pct": "33%",
+            "clv_plays": 12,
+            "units_sized": "-1.76",
+            "staked_sized": "6.00"
+          }
+        }
+      },
+      "opening_value_signals": {
+        "label": "Opening-line value signals",
+        "status": "tracking only",
+        "status_note": "Tracking only, not picks: logged so locksAI can learn what works.",
+        "combined": {
+          "plays": 82,
+          "wins": 37,
+          "losses": 45,
+          "pushes": 0,
+          "units": "-9.99",
+          "roi": "-12.2%",
+          "clv_pct": "38%",
+          "clv_plays": 76,
+          "units_sized": "",
+          "staked_sized": ""
+        },
+        "by_sport": {
+          "NBA": {
+            "plays": 16,
+            "wins": 8,
+            "losses": 8,
+            "pushes": 0,
+            "units": "-0.72",
+            "roi": "-4.5%",
+            "clv_pct": "42%",
+            "clv_plays": 12,
+            "units_sized": "",
+            "staked_sized": ""
+          },
+          "NCAAB": {
+            "plays": 46,
+            "wins": 22,
+            "losses": 24,
+            "pushes": 0,
+            "units": "-4.13",
+            "roi": "-9.0%",
+            "clv_pct": "45%",
+            "clv_plays": 44,
+            "units_sized": "",
+            "staked_sized": ""
+          },
+          "NFL": {
+            "plays": 3,
+            "wins": 1,
+            "losses": 2,
+            "pushes": 0,
+            "units": "-1.09",
+            "roi": "-36.4%",
+            "clv_pct": "0%",
+            "clv_plays": 3,
+            "units_sized": "",
+            "staked_sized": ""
+          },
+          "NHL": {
+            "plays": 17,
+            "wins": 6,
+            "losses": 11,
+            "pushes": 0,
+            "units": "-4.05",
+            "roi": "-23.8%",
+            "clv_pct": "24%",
+            "clv_plays": 17,
+            "units_sized": "",
+            "staked_sized": ""
+          }
+        }
+      },
+      "move_signals": {
+        "label": "Big line-move signals",
+        "status": "tracking only",
+        "status_note": "Tracking only, not picks: logged so locksAI can learn what works.",
+        "combined": {
+          "plays": 304,
+          "wins": 150,
+          "losses": 150,
+          "pushes": 4,
+          "units": "+2.19",
+          "roi": "+0.7%",
+          "clv_pct": "26%",
+          "clv_plays": 284,
+          "units_sized": "",
+          "staked_sized": ""
+        },
+        "by_sport": {
+          "NBA": {
+            "plays": 40,
+            "wins": 24,
+            "losses": 16,
+            "pushes": 0,
+            "units": "+5.98",
+            "roi": "+15.0%",
+            "clv_pct": "36%",
+            "clv_plays": 28,
+            "units_sized": "",
+            "staked_sized": ""
+          },
+          "NCAAB": {
+            "plays": 197,
+            "wins": 93,
+            "losses": 104,
+            "pushes": 0,
+            "units": "-0.99",
+            "roi": "-0.5%",
+            "clv_pct": "26%",
+            "clv_plays": 190,
+            "units_sized": "",
+            "staked_sized": ""
+          },
+          "NCAAF": {
+            "plays": 3,
+            "wins": 0,
+            "losses": 3,
+            "pushes": 0,
+            "units": "-3.00",
+            "roi": "-100.0%",
+            "clv_pct": "0%",
+            "clv_plays": 3,
+            "units_sized": "",
+            "staked_sized": ""
+          },
+          "NFL": {
+            "plays": 15,
+            "wins": 9,
+            "losses": 6,
+            "pushes": 0,
+            "units": "+1.80",
+            "roi": "+12.0%",
+            "clv_pct": "7%",
+            "clv_plays": 15,
+            "units_sized": "",
+            "staked_sized": ""
+          },
+          "NHL": {
+            "plays": 49,
+            "wins": 24,
+            "losses": 21,
+            "pushes": 4,
+            "units": "-1.61",
+            "roi": "-3.3%",
+            "clv_pct": "25%",
+            "clv_plays": 48,
+            "units_sized": "",
+            "staked_sized": ""
+          }
+        }
+      }
+    }
+  }
 }

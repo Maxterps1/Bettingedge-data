@@ -22,6 +22,9 @@ DEFAULT_DIR = Path(__import__("os").environ.get("BE_DATA_REPO", "/workspace/bett
 SPORT_LABEL = {"nba": "NBA", "nhl": "NHL", "ncaab": "NCAAB", "nfl": "NFL", "ncaaf": "NCAAF"}
 
 PICK_KEYS = ["sport", "game", "tip_time", "pick", "line", "price", "book", "checked_at", "confidence", "edge", "reasoning", "risk"]
+PICK_OPTIONAL = ["units", "sharp_signal"]   # 2026-12-15: optional, after PICK_KEYS, in this order (PICKS_FORMAT.md)
+RESULTS_OPTIONAL = ("scorecard",)            # 2026-12-15: optional trailing results.json keys (PICKS_FORMAT.md)
+PREGAME_KEYS = ["date", "sport", "game", "pick", "tip_time", "status", "reason", "checked_at"]
 FLAG_KEYS = ["sport", "game", "model_line", "market_line", "gap", "note"]
 GAME_KEYS = ["sport", "game", "tip_time", "locksai_margin", "locksai_total", "locksai_win_prob_home",
              "market_spread", "market_total", "agreement"]
@@ -301,7 +304,11 @@ def validate(name: str, doc: dict) -> list[str]:
         _check(re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(doc.get("date", ""))) is not None, "picks: date", e)
         _check(isinstance(doc.get("picks"), list), "picks: picks list", e)
         for i, p in enumerate(doc.get("picks", [])):
-            _check(list(p) == PICK_KEYS, f"picks[{i}]: keys {list(p)}", e)
+            _check(list(p)[:len(PICK_KEYS)] == PICK_KEYS and list(p)[len(PICK_KEYS):] == [k for k in PICK_OPTIONAL if k in p],
+                   f"picks[{i}]: keys {list(p)}", e)
+            _check("units" not in p or re.fullmatch(r"|\d+(?:\.\d+)?", str(p.get("units"))) is not None, f"picks[{i}]: units", e)
+            _check("sharp_signal" not in p or (isinstance(p["sharp_signal"], str) and plain(p["sharp_signal"]) == p["sharp_signal"]),
+                   f"picks[{i}]: sharp_signal plain text", e)
             _check(isinstance(p.get("price"), str) and re.fullmatch(r"[+-]\d+", str(p.get("price") or "")), f"picks[{i}]: price", e)
             _check(isinstance(p.get("line"), str) and re.fullmatch(r"|[+-]?\d+(?:\.\d+)?", str(p.get("line") or "")), f"picks[{i}]: line", e)
             for k in ("sport", "game", "pick", "book", "checked_at", "confidence", "edge", "reasoning", "risk"):
@@ -869,6 +876,7 @@ RECENT_OPTIONAL = ("note",)
 RESULTS_BASE_KEYS = ["updated_at", "record", "last7", "by_sport", "clv_avg", "recent", "lessons", "move_playbook"]
 RESULTS_NEW_KEYS = ["record_label", "records"]
 RESULTS_ALERT_KEY = ["open_bet_alerts"]
+SCORE_KEYS = ["plays", "wins", "losses", "pushes", "units", "roi", "clv_pct", "clv_plays", "units_sized", "staked_sized"]
 OPEN_ALERT_KEYS = ["sport", "game", "tip_time", "bet", "line", "price", "book", "reason", "confidence", "alerted_at"]
 RECORD_CATEGORIES = ("daily_picks", "flagged_plays", "move_signals", "opening_value_signals", "bet_alerts", "totals_leans")
 CAT_KEYS = ["label", "plays", "wins", "losses", "pushes", "units", "roi", "last7"]
@@ -929,8 +937,17 @@ def validate_extra(name: str, doc: dict) -> list[str]:
             for k in PUBLIC_KEYS[3:9]:
                 _check(g.get(k) == "" or re.fullmatch(r"\d{1,3}%", str(g.get(k, "x"))) is not None, f"public.games[{i}].{k} pct", e)
     elif name == "results":
-        _check(list(doc) in (RESULTS_BASE_KEYS, RESULTS_BASE_KEYS + RESULTS_NEW_KEYS,
+        _keys = [k for k in doc if k not in RESULTS_OPTIONAL]
+        _check(_keys in (RESULTS_BASE_KEYS, RESULTS_BASE_KEYS + RESULTS_NEW_KEYS,
                                   RESULTS_BASE_KEYS + RESULTS_NEW_KEYS + RESULTS_ALERT_KEY), f"results: top keys {list(doc)}", e)
+        if "scorecard" in doc:
+            sc = doc["scorecard"]
+            _check(isinstance(sc, dict) and list(sc) == ["note", "categories"], "results.scorecard keys", e)
+            for c, v in ((sc.get("categories") or {}) if isinstance(sc, dict) else {}).items():
+                _check(list(v) == ["label", "status", "status_note", "combined", "by_sport"], f"results.scorecard.{c} keys", e)
+                _check(v.get("status") in ("picks", "tracking only"), f"results.scorecard.{c}.status", e)
+                for s, rr in [("combined", v.get("combined") or {})] + list((v.get("by_sport") or {}).items()):
+                    _strs(rr, SCORE_KEYS, f"results.scorecard.{c}.{s}", e, ints=("plays", "wins", "losses", "pushes", "clv_plays"))
         if "open_bet_alerts" in doc:
             _check(isinstance(doc["open_bet_alerts"], list) and len(doc["open_bet_alerts"]) <= 12, "results.open_bet_alerts", e)
             for i, r in enumerate(doc["open_bet_alerts"] if isinstance(doc["open_bet_alerts"], list) else []):
@@ -960,6 +977,12 @@ def validate_extra(name: str, doc: dict) -> list[str]:
         _check(len(doc.get("move_playbook", [])) <= CAPS["move_playbook"], "results.move_playbook cap", e)
         for i, r in enumerate(doc.get("move_playbook", [])):
             _strs(r, PLAYBOOK_KEYS, f"results.move_playbook[{i}]", e, ints=("samples",))
+    elif name == "pregame":
+        _check(list(doc) == ["updated_at", "checks"], "pregame: top keys", e)
+        _check(len(doc.get("checks", [])) <= 60, "pregame: cap", e)
+        for i, c in enumerate(doc.get("checks", [])):
+            _strs(c, PREGAME_KEYS, f"pregame.checks[{i}]", e)
+            _check(c.get("status") in ("ok", "pulled", "downgraded"), f"pregame.checks[{i}].status", e)
     elif name == "health":
         _check(list(doc) == ["updated_at", "sources", "coverage", "history", "clv", "changes", "next_improvements"],
                f"health: top keys {list(doc)}", e)

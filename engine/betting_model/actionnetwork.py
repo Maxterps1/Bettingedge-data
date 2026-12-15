@@ -29,8 +29,8 @@ from .odds import american_to_decimal, decimal_to_american, no_vig, overround
 
 log = logging.getLogger("actionnetwork")
 BOOKS = {15: "Consensus", 30: "Open", 68: "DraftKings", 69: "FanDuel", 71: "BetRivers", 75: "BetMGM",
-         79: "bet365", 123: "Caesars", 247: "Unibet"}
-REAL_BOOKS = [68, 69, 71, 75, 79, 123, 247]
+         79: "bet365", 123: "Caesars", 247: "Unibet", 2988: "Fanatics", 1903: "Bally Bet", 2724: "Hard Rock"}
+REAL_BOOKS = [68, 69, 71, 75, 79, 123, 247, 2988, 1903, 2724]   # Fanatics, Bally Bet, Hard Rock added 2026-12-15 (free on the same AN endpoint)
 AN_LEAGUE = {"nba": "nba", "nhl": "nhl", "ncaab": "ncaab", "nfl": "nfl", "ncaaf": "ncaaf"}
 URL = "https://api.actionnetwork.com/web/v2/scoreboard/{lg}?bookIds={books}&date={d}&periods=event{extra}"
 # Football: the scoreboard ignores `date` (it returns the current week); history needs season + week.

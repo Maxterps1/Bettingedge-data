@@ -33,7 +33,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 import best_bets as bb  # noqa: E402
-from betting_model import pick_gates  # noqa: E402
+from betting_model import pick_gates, sharp, sizing  # noqa: E402
 from betting_model.feed import PICK_KEYS, cap_text, checked_at_text, plain, validate  # noqa: E402
 
 PT = ZoneInfo("America/Los_Angeles")
@@ -55,7 +55,7 @@ def _num_text(v, signed: bool) -> str:
     return (f"+{s}" if f > 0 else s) if signed else s
 
 
-def to_pick(r: dict, now: dt.datetime, note: str = "") -> dict | None:
+def to_pick(r: dict, now: dt.datetime, note: str = "", public_row: dict | None = None) -> dict | None:
     total = r["market"] == "total"
     line = _num_text(r["line"], signed=not total)
     if not line:
@@ -101,7 +101,13 @@ def to_pick(r: dict, now: dt.datetime, note: str = "") -> dict | None:
          "book": plain(r["book"]), "checked_at": checked_at_text(now.astimezone(PT)),
          "confidence": conf, "edge": cap_text(edge), "reasoning": cap_text(reasoning),
          "risk": cap_text(risk)}
-    return {k: p[k] for k in PICK_KEYS}
+    out = {k: p[k] for k in PICK_KEYS}
+    u = sizing.units_for(r.get("ev_best"), r.get("price"))      # 2026-12-15: bet size by edge (sizing.py)
+    out["units"] = sizing.units_text(u) if u is not None else ""
+    sig = sharp.sharp_signal(public_row, r["market"], side.lower() == "over" if total else side == home.strip())
+    if sig:
+        out["sharp_signal"] = plain(sig)                          # information only (sharp.py VALIDATED = False)
+    return out
 
 
 def _f(v):
@@ -196,9 +202,11 @@ def build(repo: Path, now: dt.datetime, max_n: int = 4, card: str = "midnight", 
     if use_gates and len(kept) < max_n:
         note = (f"Only {len(kept)} of up to {max_n} plays passed every cross-check today, so this card is short on purpose."
                 if kept else "")
+    pub_by = {" ".join(str(g.get("game", "")).replace(" @ ", " at ").lower().split()): g
+              for g in (docs.get("public") or {}).get("games", [])}
     picks = []
     for r in kept:
-        p = to_pick(r, now, note)
+        p = to_pick(r, now, note, pub_by.get(" ".join(str(r["matchup"]).lower().split())))
         if p:
             if r["market"] == "total" and p["confidence"] != "Low":
                 p["confidence"] = "Low"          # totals and overs: Low confidence at most
@@ -211,8 +219,12 @@ def build(repo: Path, now: dt.datetime, max_n: int = 4, card: str = "midnight", 
                        "note": note or (f"No play passed every cross-check; the card is empty on purpose (nothing forced)."
                                         if use_gates and not picks else ""),
                        "gates": {r["matchup"]: {k: v["status"] for k, v in (r.get("gates") or {}).items()} for r in kept}})
-    return {"date": today, "updated_at": now.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-            "picks": picks, "source": SOURCE, "card": card}
+    doc = {"date": today, "updated_at": now.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+           "picks": picks, "source": SOURCE, "card": card}
+    if not picks:                       # 2026-12-15: clean "nothing worth betting" card (PICKS_FORMAT.md no_bet_note)
+        doc["no_bet_note"] = ("Nothing worth betting on this card: no play cleared every check. "
+                              "locksAI does not force picks; passing is a normal, good result.")
+    return doc
 
 
 def box_card_today(repo: Path, now: dt.datetime, card: str) -> str | None:

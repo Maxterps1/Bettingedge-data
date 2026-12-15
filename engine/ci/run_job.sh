@@ -38,6 +38,7 @@ refresh() {   # the 3-hourly model refresh (box routine 4 / A refresh block)
 }
 live() {      # the hourly monitor block
   step $PY monitor.py --out "$REPO"
+  step timeout 180 $PY ci/reference_lines.py --repo "$REPO"     # Pinnacle/Bovada reference lines (2026-12-15)
   step $PY bet_alerts.py --repo "$REPO" --offline
 }
 

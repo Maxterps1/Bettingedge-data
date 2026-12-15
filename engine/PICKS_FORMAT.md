@@ -126,3 +126,67 @@ moves.json keys plus days_ahead; `opening_value` uses the moves.json opening_val
 `ufc` rows: sport, event, fight, tip_time, days_ahead, fighter_a, fighter_b, opener_a/b, market_a/b (American prices), opener and market
 win chance for fighter A, books_quoted, moved, model_view, note. Books post NBA, NHL and NCAAB lines only about a day ahead, so those
 sports appear here only once a line exists. Information only, never picks.
+
+
+## Added 2026-12-15: bet sizing, sharp signal, scorecard, pregame recheck, reference lines
+
+All new fields are optional. The site must hide any field that is missing or empty and never invent values.
+
+### picks.json: two optional keys per pick, appended after the 12 standard keys (in this order)
+- `units` (text, e.g. "1.25", or ""): suggested bet size in units (1 unit = 1% of bankroll), from betting_model/sizing.py:
+  quarter Kelly on the play's EV at its price, rounded to 0.25u, minimum 0.5u, maximum 2u. About 0.5u at a 2% edge,
+  0.75u at 3%, 1.5u at 5%+. "" when no edge was logged. It changes only the stake, never which plays are posted.
+- `sharp_signal` (plain text, optional): Action Network public split for the bet's side, e.g. "Sharp lean with this side:
+  62% of money on 41% of bets (info only, not used in the pick)". Information only: in a test on 300 graded line-move
+  signals, following "sharp money" moves did worse (39% wins), so it is not a confidence input (sharp.py VALIDATED = False).
+
+### picks.json: optional top-level `no_bet_note` (text)
+Present only when `picks` is empty: a clean "nothing worth betting" message. Cards never force picks; fewer than 4
+(or none) is normal.
+
+### results.json: optional trailing `scorecard` object (after the existing keys)
+```
+"scorecard": {
+  "note": "what clv_pct / units_sized mean",
+  "categories": {
+    "<key>": {"label": "...", "status": "picks" | "tracking only", "status_note": "...",
+              "combined": REC, "by_sport": {"NBA": REC, "NHL": REC, ...}}
+  }
+}
+REC = {"plays": int, "wins": int, "losses": int, "pushes": int, "units": "+1.23", "roi": "+4.5%",
+       "clv_pct": "45%" or "", "clv_plays": int, "units_sized": "+0.80" or "", "staked_sized": "12.50" or ""}
+```
+- category keys: `daily_picks`, `bet_alerts` (status "picks"); `totals_leans`, `props_unders`, `flagged_plays`
+  (locksai_flag), `opening_value_signals` (opening_value), `move_signals` (status "tracking only" =
+  "Tracking only, not picks"). `totals_leans` and `props_unders` are always present (may have 0 plays).
+- `clv_pct`: share of graded plays with a recorded close whose number or price beat the closing line (clv > 0);
+  `clv_plays` is how many plays had a close. "" when none.
+- `units` is flat 1 unit per play. `units_sized` is the same plays at the edge-based size (sizing.py) where the play's
+  EV was logged (flagged plays from bets.sqlite; daily picks from their `units` or "EV about x%" text); `staked_sized`
+  is the units staked on those plays. "" when no play in the row had a logged edge.
+- `lessons` (existing) stays the "What's working" list.
+
+### pregame.json (new feed, written by pregame_recheck.py from .github/workflows/locksai-pregame.yml every 15 min)
+```
+{"updated_at": "...Z", "checks": [{"date": "2026-12-15", "sport": "NBA"|"NHL", "game": "Away at Home", "pick": "...",
+  "tip_time": "...", "status": "ok"|"pulled"|"downgraded", "reason": "plain text", "checked_at": "6:50 PM PT"}]}
+```
+Join to picks.json on (game, pick). About 45 minutes before tip it re-pulls NHL starting goalies (Daily Faceoff) and NBA
+late scratches (official NBA injury report + ESPN) and compares them with injuries.json as of the pick. "pulled" = the
+picked team lost its starting goalie or a key player (about 1+ point of impact): do not bet it. "downgraded" = an
+opponent change, a total affected, a late scratch of unknown impact, or a goalie still unconfirmed: recheck the line.
+A source outage never pulls a pick. picks.json itself is never changed. Only today's checks are kept.
+
+### odds_check.json: two optional keys per game
+- `reference_lines`: list of {book, via, spread, spread_odds, total, over_odds, under_odds, moneyline_home,
+  moneyline_away, spread_other_odds} from Pinnacle (the sharp market reference) and Bovada, both public no-login odds.
+  Offshore books: REFERENCE ONLY, never used as a pick's best price and not legal in most US states. `spread` is the
+  home team's line; `spread_odds` is the home price and `spread_other_odds` the away price.
+- `pinnacle_no_vig_home` (text, e.g. "48%" or ""): Pinnacle's moneyline win chance for the home team with the
+  bookmaker margin removed.
+- Line shopping (`lines`, best price) now also includes Fanatics, Bally Bet and Hard Rock via Action Network.
+
+### Nightly parlay (parlay.py, chat only, logged to the picks log as <date>_locksai_parlay.json)
+2 to 4 legs, spreads and totals that pass every gate, never two legs from one game, one book when 2+ legs share their
+best-price book. Adds `ev` and `rules` to the logged file; `model_hit_prob` is the product of each leg's
+market-weighted win chance.

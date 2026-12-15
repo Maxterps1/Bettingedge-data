@@ -37,13 +37,13 @@ from betting_model.config import REPORTS, SPORTS  # noqa: E402
 from betting_model.edges import flag, market_rows  # noqa: E402
 from betting_model.market_join import _row_market, _spread_for_home, _teams  # noqa: E402
 from betting_model.model import load_params  # noqa: E402
-from betting_model import pick_gates  # noqa: E402
+from betting_model import pick_gates, sizing  # noqa: E402
 from betting_model.odds import no_vig, parse_american  # noqa: E402
 
 PT = ZoneInfo("America/Los_Angeles")
 RAW = "https://raw.githubusercontent.com/Maxterps1/Bettingedge-data/main/"
 LOCAL_REPO = Path(__import__("os").environ.get("BE_DATA_REPO", "/workspace/bettingedge-data-repo"))
-FEEDS = ["games", "odds_check", "model", "picks", "moves", "injuries"]
+FEEDS = ["games", "odds_check", "model", "picks", "moves", "injuries", "public"]
 CONF_RANK = {"medium": 3, "lean": 2, "low": 1}
 MAX_FEED_AGE_H = {"games": 6.0, "odds_check": 6.0, "model": 6.0, "moves": 3.0, "injuries": 12.0}
 MIN_EV_DEFAULT = 0.025
@@ -400,13 +400,14 @@ def render(cands: list[dict], exclusions: list[dict], warns: list[str], top: int
         out.append("Nothing worth betting right now: no unstarted game passes the flag rules with a quoted line.")
         out.append("That is a normal result; in backtests the closing market beat locksAI in every sport.")
     else:
-        hdr = ["#", "Sport", "Tip PT", "Game", "Bet", "Price", "Book", "Model", "Market", "Blend", "EV", "Conf", "Source", "Gates"]
+        hdr = ["#", "Sport", "Tip PT", "Game", "Bet", "Price", "Book", "Model", "Market", "Blend", "EV", "Units", "Conf", "Source", "Gates"]
         rows = [hdr]
         for i, r in enumerate(cands[:top], 1):
             bet = f"{r['side']} {r['line']}" if r["market"] != "moneyline" else f"{r['side']} ML"
             rows.append([str(i), r["sport_up"], r["tip"].astimezone(PT).strftime("%a %I:%M %p"), r["matchup"], bet,
                          fmt_price(r["price"]), str(r["book"]), f"{100 * r['p_model_raw']:.1f}%",
                          f"{100 * r['p_market_fair']:.1f}%", f"{100 * r['p_blended']:.1f}%", f"{100 * r['ev_best']:+.1f}%",
+                         sizing.units_text(sizing.units_for(r["ev_best"], r["price"])) or "-",
                          str(r.get("confidence", "")), r["row_source"], gates_label(r)])
         w = [max(len(row[c]) for row in rows) for c in range(len(hdr))]
         for j, row in enumerate(rows):

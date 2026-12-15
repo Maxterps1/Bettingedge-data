@@ -39,8 +39,8 @@ ET = ZoneInfo("America/New_York")
 ESPN = "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard"
 AN = "https://api.actionnetwork.com/web/v2/scoreboard/ufc?bookIds={books}&date={d}&periods=event"
 AN_BOOKS = {15: "Consensus", 30: "Open", 68: "DraftKings", 69: "FanDuel", 71: "BetRivers", 75: "BetMGM",
-            79: "bet365", 123: "Caesars", 247: "Unibet"}
-REAL = [123, 69, 68, 75, 79, 71, 247]           # display order: Caesars first, then FanDuel, DraftKings
+            79: "bet365", 123: "Caesars", 247: "Unibet", 2988: "Fanatics", 1903: "Bally Bet", 2724: "Hard Rock"}
+REAL = [123, 69, 68, 75, 79, 71, 247, 2988, 1903, 2724]           # display order: Caesars first, then FanDuel, DraftKings
 PARAMS_FILE = ROOT / "calibration_ufc.json"
 PAPER_FILE = ROOT / "bets" / "ufc_paper.json"
 FIRST_YEAR = 2008

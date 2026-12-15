@@ -99,7 +99,7 @@ def backtest(sport: str, pg: pd.DataFrame, games: pd.DataFrame, test_from: str) 
 
 
 AN_BOOK_NAMES = {"68": "DraftKings", "69": "FanDuel", "71": "BetRivers", "75": "BetMGM", "79": "bet365", "123": "Caesars",
-                 "247": "Unibet"}
+                 "247": "Unibet", "2988": "Fanatics", "1903": "Bally Bet", "2724": "Hard Rock"}
 AN_QUOTES: dict = {}  # (sport, stat) -> {player: [{"book", "line", "over", "under"}]} from the latest an_lines call
 
 

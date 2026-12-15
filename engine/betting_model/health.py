@@ -38,10 +38,10 @@ EXCLUDE = {"Action Network odds, openers and public splits": ["props"]}
 LEGACY_NAMES = {"ESPN injury reports (NBA, NHL)": "ESPN injury reports (NBA, NHL, NFL, NCAAF)"}
 # Intentionally unused (blocked, paid, or not depended on). Status is 'unavailable'
 # so the site only alerts on degraded/down for sources we actually need.
-ALWAYS_DOWN = {"Caesars Sportsbook direct feed": "blocks scripts (HTTP 403); Caesars game lines come via Action Network instead",
-               "DraftKings Sportsbook direct feed": "blocks scripts (HTTP 403); DraftKings lines come via Action Network and ESPN",
-               "VSIN DraftKings betting splits": "blocks scripts (HTTP 403); Action Network splits are used",
-               "KenPom": "paywalled; not used"}
+ALWAYS_DOWN = {"Caesars Sportsbook direct feed": "Not needed: Caesars blocks scripts (HTTP 403, rechecked Dec 15, 2026); Caesars lines come via Action Network",
+               "DraftKings Sportsbook direct feed": "Not needed: DraftKings blocks scripts (HTTP 403, rechecked Dec 15, 2026); DraftKings lines come via Action Network and ESPN",
+               "VSIN DraftKings betting splits": "Not needed: VSIN's splits page blocks scripts (HTTP 403, rechecked Dec 15, 2026); public bet and money splits come from Action Network and ScoresAndOdds",
+               "KenPom": "Not needed: paywalled; free college ratings (T-Rank/Barttorvik, ESPN BPI) are used instead"}
 
 
 def _now_pt() -> str:

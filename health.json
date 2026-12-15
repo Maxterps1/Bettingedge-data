@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T05:40:15Z",
+  "updated_at": "2026-12-15T06:15:06Z",
   "sources": [
     {
       "name": "ESPN scoreboards and scores",
@@ -107,25 +107,25 @@
       "name": "Caesars Sportsbook direct feed",
       "status": "unavailable",
       "last_ok": "",
-      "note": "blocks scripts (HTTP 403); Caesars game lines come via Action Network instead"
+      "note": "Not needed: Caesars blocks scripts (HTTP 403, rechecked Dec 15, 2026); Caesars lines come via Action Network"
     },
     {
       "name": "DraftKings Sportsbook direct feed",
       "status": "unavailable",
       "last_ok": "",
-      "note": "blocks scripts (HTTP 403); DraftKings lines come via Action Network and ESPN"
+      "note": "Not needed: DraftKings blocks scripts (HTTP 403, rechecked Dec 15, 2026); DraftKings lines come via Action Network and ESPN"
     },
     {
       "name": "VSIN DraftKings betting splits",
       "status": "unavailable",
       "last_ok": "",
-      "note": "blocks scripts (HTTP 403); Action Network splits are used"
+      "note": "Not needed: VSIN's splits page blocks scripts (HTTP 403, rechecked Dec 15, 2026); public bet and money splits come from Action Network and ScoresAndOdds"
     },
     {
       "name": "KenPom",
       "status": "unavailable",
       "last_ok": "",
-      "note": "paywalled; not used"
+      "note": "Not needed: paywalled; free college ratings (T-Rank/Barttorvik, ESPN BPI) are used instead"
     }
   ],
   "coverage": {
