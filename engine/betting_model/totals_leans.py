@@ -44,7 +44,12 @@ EVIDENCE = ("Backtest 2025-26 and 2026-27, closing totals, -110: NCAAB Unders wi
             "(635-588, n=1223); out of sample in 2026-27 they won 51.4% (197-186, n=383). Break-even is 52.4%, so no "
             "proven edge. NBA showed no usable pattern and NCAAB model Overs lost.")
 NOTE = (f"Totals leans are {STATUS}. Rule: NCAAB, Under, locksAI total 4 to 10 points below the market total. "
-        + EVIDENCE + " Not a bet recommendation; results are tracked as their own category.")
+        + EVIDENCE + " Not a bet recommendation; results are tracked as their own category."
+        + " Rows marked 'trial: spotlight Under' are a separate low-confidence trial (NBA and NCAAB for now): the Under only"
+        + " in select games where the public tends to bet the Over (popular teams, national TV, primetime, heavy public"
+        + " over tickets, a total that rose from the open). Small held-out samples (NBA 37 games, NCAAB 55) looked better"
+        + " than every Under but are not proven; the trial is compared with the broad leans and switched off automatically"
+        + " if it does clearly worse.")
 
 
 def _f(x) -> float | None:
@@ -151,6 +156,24 @@ def refresh_totals_leans(out_dir: Path | str, log_path: Path | None = None, now:
     try:  # an ADOPTED per-sport minimum-gap rule from the weekly self-learning step only trims what is shown
         from .learn import lean_allowed
         leans = [l for l in leans if lean_allowed("totals_lean", l["sport"], _f(l["gap"]))[0]]
+    except Exception:
+        pass
+    try:  # spotlight Under leans (trial): every candidate logged; shown only for sports whose trial is live
+        from . import spotlight_leans
+        real = log_path is not None and Path(log_path) == LOG_FILE
+        spot = spotlight_leans.build(load(gp) or {}, load(out_dir / "football_week.json"), now or dt.datetime.now(dt.timezone.utc),
+                                     None if real else {}, None if real else {})
+        spot_log = spotlight_leans.LOG_FILE if real else (Path(log_path).parent / "totals_spotlight_log.json" if log_path else None)
+        logged += spotlight_leans.log(spot, spot_log, now)
+        have = {(l["sport"], l["game"]): l for l in leans}
+        for s in spot:
+            if not s["_meta"].get("live"):
+                continue
+            row = {k: v for k, v in s.items() if k != "_meta"}
+            if (s["sport"], s["game"]) in have:
+                have[(s["sport"], s["game"])]["status"] += "; also a spotlight trial game"
+            elif len(leans) < MAX_LEANS:
+                leans.append(row)
     except Exception:
         pass
     doc = json.loads(mp.read_text())

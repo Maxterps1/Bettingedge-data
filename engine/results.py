@@ -33,6 +33,8 @@ def settle(date: dt.date, out: Path, write_feed: bool = True) -> dict:
         imported["totals_leans_new"] = tracking.import_totals_leans()
         from betting_model import props_under
         imported["props_under_new"] = props_under.import_rows()
+        from betting_model import spotlight_leans
+        imported["spotlight_new"] = spotlight_leans.import_rows()
     except Exception as e:
         print(f"pick import failed (settlement continues): {e!r}")
         imported["import_error"] = repr(e)[:120]
@@ -42,6 +44,11 @@ def settle(date: dt.date, out: Path, write_feed: bool = True) -> dict:
         n += props_under.settle(date)
     except Exception as e:
         print(f"props under settle skipped: {e!r}")
+    try:  # spotlight Unders trial vs the broad totals leans (control): auto-rollback per sport if it trails
+        from betting_model import spotlight_leans
+        spotlight_leans.check_rollback()
+    except Exception as e:
+        print(f"spotlight trial check skipped: {e!r}")
     doc, extra = build_results(date)
     REPORTS.mkdir(exist_ok=True)
     rp = REPORTS / f"results_{date}.md"

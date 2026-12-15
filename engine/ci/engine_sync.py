@@ -39,6 +39,7 @@ STATE = ["history/tracking.sqlite", "bets/bets.sqlite", "bets/ufc_paper.json", "
          "history/learned_rules.json", "history/learn_log.jsonl", "history/trials_state.json",
          # player-prop Under log (props_under.py) and the per-sport totals Under backtest rules (totals_under_backtest.py)
          "alerts/props_under_log.json", "history/totals_lean_rules.json",
+         "alerts/totals_spotlight_log.json", "history/spotlight_rules.json", "history/spotlight_trial_state.json",
          # model parameters: only the weekly retune (box or backup) changes them; the box adopts a backup retune
          "calibration.json", "CHANGELOG.md", "history/move_samples_backfill.jsonl"]
 GITIGNORE = """# rebuilt on every run; never committed (the Actions cache keeps them between runs)

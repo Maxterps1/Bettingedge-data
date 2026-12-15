@@ -26,6 +26,8 @@ from .config import ROOT
 PT = ZoneInfo("America/Los_Angeles")
 LOG_FILE = ROOT / "alerts" / "props_under_log.json"
 SOURCE = "props_under_lean"
+SPOT_SOURCE = "props_spotlight_lean"   # trial (2026-12-15): star-player Unders in popular / national-TV games, tracking only
+STAR_PCTL = 0.85                       # "star" = prop line in the top 15% of that sport+stat's lines that day
 STAT_COL = {("nba", "points"): "pts", ("nba", "rebounds"): "reb", ("nba", "assists"): "ast", ("nba", "threes made"): "fg3",
             ("ncaab", "points"): "pts", ("ncaab", "rebounds"): "reb", ("ncaab", "assists"): "ast",
             ("nhl", "shots on goal"): "sog", ("nhl", "goals"): "goals", ("nhl", "assists"): "assists"}
@@ -118,7 +120,42 @@ def refresh(out_dir: Path | str, log_path: Path | None = None, now: dt.datetime 
             r["learned_ok"] = lean_allowed(SOURCE, r["sport"], r.get("model_gap"))[0]
     except Exception:
         pass
+    if log_path is not None:
+        try:
+            tag_spotlight(rows)
+        except Exception:
+            pass
     return {"rows": len(rows), "logged": log_unders(rows, log_path, now)}
+
+
+def tag_spotlight(rows: list[dict], broadcasts: dict | None = None) -> None:
+    """Mark star-player props in spotlight games (popular team or national TV). Tracking only: the 'public likes the
+    star's Over' idea has only a few days of graded props, so nothing is shown until it builds a record."""
+    from . import spotlight
+    by = {}
+    for r in rows:
+        if r.get("line") is not None:
+            by.setdefault((r["sport"], str(r["stat"]).lower()), []).append(float(r["line"]))
+    cut = {k: sorted(v)[min(len(v) - 1, int(STAR_PCTL * len(v)))] for k, v in by.items() if len(v) >= 5}
+    bc_cache = {}
+    for r in rows:
+        k = (r["sport"], str(r["stat"]).lower())
+        star = k in cut and r.get("line") is not None and float(r["line"]) >= cut[k]
+        away, _, home = _game(r.get("game", "")).partition(" at ")
+        pop = spotlight.popular_count(r["sport"], home, away) if r["sport"] in spotlight.POPULAR else 0
+        if broadcasts is not None:
+            bc = broadcasts.get((r["sport"], _game(r.get("game", ""))))
+        else:
+            key = (r["sport"], r["date"])
+            if key not in bc_cache:
+                try:
+                    bc_cache[key] = spotlight.live_broadcasts(r["sport"], dt.date.fromisoformat(r["date"]))
+                except Exception:
+                    bc_cache[key] = {}
+            bc = bc_cache[key].get(_game(r.get("game", "")))
+        nat = spotlight.national_tv(bc)
+        r["spotlight"] = {"star": bool(star), "popular": int(pop), "national": int(nat),
+                          "hit": bool(star and (pop or nat))}
 
 
 # --------------------------------------------------------------------------------------------- tracking + grading
@@ -140,6 +177,14 @@ def import_rows(path: Path | None = None) -> int:
                                                "model_projection": a.get("model_projection"), "gap": a.get("model_gap"),
                                                "price_assumed": a.get("price_assumed")}),
                            "note": "props under lean (unproven, tracking only)"})
+        if (a.get("spotlight") or {}).get("hit"):
+            n += tracking.add({"key": f"propspot|{k}", "source": SPOT_SOURCE, "date": str(a.get("date", ""))[:10],
+                               "sport": a.get("sport", ""), "game": a.get("game", ""), "market": "prop", "toward": "under",
+                               "side_text": f"{a.get('player')} Under {a['line']:g} {a.get('stat')}", "line": float(a["line"]),
+                               "price": float(a.get("price") or -110), "detected_at": a.get("logged_at", ""),
+                               "tags": json.dumps({"player": a.get("player"), "stat": a.get("stat"), "gap": a.get("model_gap"),
+                                                   "spotlight": a.get("spotlight")}),
+                               "note": "props spotlight Under (trial idea, tracking only)"})
     return n
 
 
@@ -182,7 +227,7 @@ def settle(today: dt.date, fetch: bool = True) -> int:
     """Grade open props_under_lean rows whose game is final. Never touches other sources."""
     from . import tracking
     con = tracking.connect()
-    df = pd.read_sql("SELECT * FROM tracked WHERE source=? AND result IS NULL", con, params=[SOURCE])
+    df = pd.read_sql("SELECT * FROM tracked WHERE source IN (?, ?) AND result IS NULL", con, params=[SOURCE, SPOT_SOURCE])
     cache, n = {}, 0
     for r in df.itertuples(index=False):
         try:

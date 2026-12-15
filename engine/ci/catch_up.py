@@ -102,6 +102,8 @@ def grade(today: dt.date, settle=True) -> dict:
         out["imported"]["totals_leans"] = tracking.import_totals_leans()
         from betting_model import props_under
         out["imported"]["props_under"] = props_under.import_rows()
+        from betting_model import spotlight_leans
+        out["imported"]["spotlight"] = spotlight_leans.import_rows()
         try:
             out["imported"]["flags"] = tracking.import_flags()
         except Exception as e:

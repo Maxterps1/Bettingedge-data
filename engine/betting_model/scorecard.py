@@ -29,6 +29,7 @@ CATEGORIES = {
     "totals_lean": ("totals_leans", "Totals leans (Unders)", "tracking only"),
     "props_under_lean": ("props_unders", "Player props Unders", "tracking only"),
     "totals_spotlight_lean": ("spotlight_unders", "Spotlight Unders (trial: public-overs games)", "trial"),
+    "props_spotlight_lean": ("props_spotlight_unders", "Star-player prop Unders in spotlight games", "tracking only"),
     "locksai_flag": ("flagged_plays", "locksAI flagged plays (paper)", "tracking only"),
     "opening_value": ("opening_value_signals", "Opening-line value signals", "tracking only"),
     "big_move": ("move_signals", "Big line-move signals", "tracking only"),

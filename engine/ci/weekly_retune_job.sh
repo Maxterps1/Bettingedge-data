@@ -59,6 +59,12 @@ if [ "$MODE" = "dry-run" ]; then
 else
   step totals_under_backtest 15m $PY totals_under_backtest.py --asof "$D" --csv "reports/totals_backtest_$D.csv" --write-rules
 fi
+# spotlight Unders (select public-overs games): re-scores the trial and re-marks which sports may be shown live
+if [ -z "$APPLY" ]; then
+  step spotlight_backtest 30m $PY spotlight_backtest.py --asof "$D"
+else
+  step spotlight_backtest 30m $PY spotlight_backtest.py --asof "$D" --write-rules
+fi
 # self-learning from every graded play (walk-forward, rollback guard inside; writes history/learned_rules.json on apply)
 if [ "$MODE" = "dry-run" ]; then
   step learn 10m $PY -m betting_model.learn --asof "$D"

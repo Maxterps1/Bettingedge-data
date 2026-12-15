@@ -1,0 +1,46 @@
+{
+ "asof": "2026-12-15",
+ "trial_rule": "live if held-out spotlight games >= 30 and ROI not more than 3 points below every Under, held-out ROI above -5%, and at least 2 spotlight factors required",
+ "sports": {
+  "nba": {
+   "adopted": null,
+   "tracking_min_score": 3,
+   "trial_live": true,
+   "test_n": 37,
+   "test_roi": 28.9,
+   "all_unders_test_roi": 0.2
+  },
+  "nhl": {
+   "adopted": null,
+   "tracking_min_score": 3,
+   "trial_live": false,
+   "test_n": 23,
+   "test_roi": -23.9,
+   "all_unders_test_roi": -8.7
+  },
+  "ncaab": {
+   "adopted": null,
+   "tracking_min_score": 3,
+   "trial_live": true,
+   "test_n": 55,
+   "test_roi": 7.3,
+   "all_unders_test_roi": -3.0
+  },
+  "nfl": {
+   "adopted": null,
+   "tracking_min_score": 3,
+   "trial_live": false,
+   "test_n": 60,
+   "test_roi": -9.1,
+   "all_unders_test_roi": -12.4
+  },
+  "ncaaf": {
+   "adopted": null,
+   "tracking_min_score": 1,
+   "trial_live": false,
+   "test_n": 532,
+   "test_roi": -4.4,
+   "all_unders_test_roi": -5.6
+  }
+ }
+}
