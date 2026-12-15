@@ -23,6 +23,14 @@ import urllib.request
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+
+def _atomic_write(path, text):
+    """Write via a temp file and rename, so a crash or a concurrent reader never sees a half-written feed."""
+    import os as _os
+    tmp = Path(str(path) + ".tmp")
+    tmp.write_text(text)
+    _os.replace(tmp, path)
+
 ROOT = Path(__file__).resolve().parent.parent
 PT = ZoneInfo("America/Los_Angeles")
 SPORTS = ["nba", "nhl", "ncaab", "nfl", "ncaaf"]
@@ -126,7 +134,7 @@ def snapshot(repo: Path, now: dt.datetime, sports: list[str], window: int = WIND
         except ValueError:
             pass
     doc = closing.build(Path(repo), None, now)
-    (Path(repo) / "closing.json").write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n")
+    _atomic_write(Path(repo) / "closing.json", json.dumps(doc, indent=2, ensure_ascii=False) + "\n")
     return {"games": len(uniq), "file_rows": n, "closing_games": len(doc["games"])}
 
 

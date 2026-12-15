@@ -26,6 +26,10 @@ def main() -> int:
     except Exception:
         old = {}
     msg = a.message if a.message is not None else str(old.get("message", ""))
+    if a.message is None and a.source == "locksai-box":
+        # Dec 15 2026: the box kept the backup's old text ("Automatic backup refresh 8:45 PM PT") on a 12:15 AM box update
+        from zoneinfo import ZoneInfo
+        msg = f"locksAI update {dt.datetime.now(ZoneInfo('America/Los_Angeles')).strftime('%-I:%M %p')} PT"
     doc = {"updated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "message": msg,
            "source": a.source}
     tmp = p.with_suffix(".json.tmp")

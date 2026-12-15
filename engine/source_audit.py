@@ -21,6 +21,14 @@ from betting_model.actionnetwork import BOOKS
 from betting_model.config import REPORTS
 from betting_model.fetch import FAILURES, SUCCESSES
 
+
+def _atomic_write(path, text):
+    """Write via a temp file and rename, so a crash or a concurrent reader never sees a half-written feed."""
+    import os as _os
+    tmp = Path(str(path) + ".tmp")
+    tmp.write_text(text)
+    _os.replace(tmp, path)
+
 PT = ZoneInfo("America/Los_Angeles")
 UA = {"User-Agent": "Mozilla/5.0 (personal research model; contact: none)"}
 
@@ -181,7 +189,7 @@ def main():
     (REPORTS / f"source_audit_{a.date}.md").write_text("\n".join(md))
     if not a.no_write:
         repo = Path(a.repo)
-        (repo / "odds_check.json").write_text(json.dumps(doc, indent=1, ensure_ascii=False))
+        _atomic_write(repo / "odds_check.json", json.dumps(doc, indent=1, ensure_ascii=False))
         try:  # odds_check was just refreshed: fill blank market lines in games.json / football_week.json from it
             from betting_model.market_join import fill_repo
             print("market join:", json.dumps(fill_repo(repo)))
@@ -191,7 +199,7 @@ def main():
         h = json.loads(hp.read_text()) if hp.exists() else {}
         h["sources"] = health.build({}, {}, [])["sources"]
         h["updated_at"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-        hp.write_text(json.dumps(h, indent=1, ensure_ascii=False))
+        _atomic_write(hp, json.dumps(h, indent=1, ensure_ascii=False))
     print("\n".join(md))
 
 

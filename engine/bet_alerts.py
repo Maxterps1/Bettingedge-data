@@ -33,6 +33,14 @@ import re
 import statistics
 import sys
 from pathlib import Path
+
+
+def _atomic_write(path, text):
+    """Write via a temp file and rename, so a crash or a concurrent reader never sees a half-written feed."""
+    import os as _os
+    tmp = Path(str(path) + ".tmp")
+    tmp.write_text(text)
+    _os.replace(tmp, path)
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent
@@ -519,7 +527,7 @@ def write_open_to_results(repo: Path, rows: list[dict]) -> bool:
     if errs:
         print("results.json not updated, validation failed:", errs[:3])
         return False
-    p.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n")
+    _atomic_write(p, json.dumps(doc, indent=2, ensure_ascii=False) + "\n")
     return True
 
 

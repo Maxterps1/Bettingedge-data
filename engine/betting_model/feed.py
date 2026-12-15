@@ -488,6 +488,7 @@ def prune_started_feeds(out_dir: Path = DEFAULT_DIR, now: dt.datetime | None = N
     out_dir = Path(out_dir)
     now = now or dt.datetime.now(dt.timezone.utc)
     stats = {"games_dropped": 0, "football_dropped": 0, "flags_dropped": 0}
+    tips = _board_tips(out_dir)   # before games.json / football_week.json lose their started rows
     kept_games = None
     kept_football = set()
     for name, stat in (("games.json", "games_dropped"), ("football_week.json", "football_dropped")):
@@ -534,7 +535,88 @@ def prune_started_feeds(out_dir: Path = DEFAULT_DIR, now: dt.datetime | None = N
             stats["flags_dropped"] = len(flags) - len(keep)
             doc["flags"] = keep
             _write_json(p, doc)
+    stats.update(prune_started_side_feeds(out_dir, now, tips))
     return stats
+
+
+ODDS_CHECK_GRACE_H = 2   # odds_check keeps a game this long after its start (Pinnacle close logging); the board feeds drop it at the start
+_PUBLIC_TIP_FMT = "%a %b %d, %I:%M %p"
+
+
+def _tip_any(tip, now: dt.datetime):
+    """Tip time from an ISO string (naive = Pacific) or the public.json text 'Tue Dec 15, 2:30 PM PT'."""
+    t = _tip_dt(tip)
+    if t is not None:
+        return t
+    m = re.fullmatch(r"\s*(\w{3} \w{3} \d{1,2}, \d{1,2}:\d{2} [AP]M) PT\s*", str(tip or ""))
+    if m:
+        try:
+            for yr in (now.astimezone(TZ).year, now.astimezone(TZ).year + 1):
+                x = dt.datetime.strptime(f"{m.group(1)} {yr}", _PUBLIC_TIP_FMT + " %Y").replace(tzinfo=TZ)
+                if x.strftime("%a") == m.group(1)[:3] and abs((x - now).days) < 200:
+                    return x
+        except ValueError:
+            return None
+    return None
+
+
+def prune_started_side_feeds(out_dir: Path, now: dt.datetime, tips: dict | None = None) -> dict:
+    """Started or finished games also leave injuries.json, player_props.json, public.json, moves.json (moves and
+    opening_value) and, two hours after the start, odds_check.json. games.json only drops them on a rebuild, so between
+    refreshes the Dec 14 NBA props and injury notes stayed on the board after those games were final (found Dec 15).
+    Tip time = the row's own tip_time, else the game's tip time in games / football_week / lookahead / odds_check
+    (rows with no known tip time are kept). Writes a file only when something changed; updated_at is left alone."""
+    out_dir = Path(out_dir)
+    if tips is None:
+        tips = _board_tips(out_dir)
+    stats = {}
+
+    def started(row, grace_h=0):
+        t = _tip_any(row.get("tip_time"), now) if isinstance(row, dict) else None
+        if t is None and isinstance(row, dict):
+            t = tips.get(_game_key(row.get("sport"), row.get("game")))
+        return t is not None and t + dt.timedelta(hours=grace_h) <= now
+
+    for name, keys, grace in (("injuries.json", ["games"], 0), ("player_props.json", ["props"], 0),
+                              ("public.json", ["games"], 0), ("moves.json", ["moves", "opening_value"], 0),
+                              ("odds_check.json", ["games"], ODDS_CHECK_GRACE_H)):
+        p = out_dir / name
+        if not p.exists():
+            continue
+        try:
+            doc = json.loads(p.read_text())
+        except ValueError:
+            continue
+        dropped = 0
+        for k in keys:
+            rows = doc.get(k)
+            if not isinstance(rows, list):
+                continue
+            keep = [r for r in rows if not started(r, grace)]
+            if len(keep) != len(rows):
+                dropped += len(rows) - len(keep)
+                doc[k] = keep
+        if dropped:
+            _write_json(p, doc)
+            stats[name.replace(".json", "") + "_started_dropped"] = dropped
+    return stats
+
+
+def _board_tips(out_dir: Path) -> dict:
+    tips = {}
+    for name in ("odds_check.json", "lookahead.json", "football_week.json", "games.json"):
+        p = Path(out_dir) / name
+        if not p.exists():
+            continue
+        try:
+            rows = json.loads(p.read_text()).get("games", [])
+        except ValueError:
+            continue
+        for g in rows:
+            t = _tip_dt(g.get("tip_time")) if isinstance(g, dict) else None
+            if t is not None:
+                tips[_game_key(g.get("sport"), g.get("game"))] = t
+    return tips
 
 
 def sync_model_record(out_dir: Path, record: dict) -> bool:

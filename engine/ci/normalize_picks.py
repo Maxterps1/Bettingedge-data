@@ -9,6 +9,14 @@ import json
 import sys
 from pathlib import Path
 
+
+def _atomic_write(path, text):
+    """Write via a temp file and rename, so a crash or a concurrent reader never sees a half-written feed."""
+    import os as _os
+    tmp = Path(str(path) + ".tmp")
+    tmp.write_text(text)
+    _os.replace(tmp, path)
+
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from betting_model.feed import NO_BET_NOTE  # noqa: E402
 
@@ -18,7 +26,7 @@ def normalize(repo: Path) -> bool:
     doc = json.loads(p.read_text())
     if isinstance(doc, dict) and doc.get("picks") == [] and not str(doc.get("no_bet_note") or "").strip():
         doc["no_bet_note"] = NO_BET_NOTE
-        p.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n")
+        _atomic_write(p, json.dumps(doc, indent=2, ensure_ascii=False) + "\n")
         return True
     return False
 

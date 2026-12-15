@@ -11,6 +11,7 @@ straight up and also show the average closing no-vig probability so the win % ca
 from __future__ import annotations
 
 import datetime as dt
+import math
 import statistics
 from collections import defaultdict
 
@@ -151,8 +152,10 @@ def build_playbook(samples: list[dict]) -> list[dict]:
         if n < PLAYBOOK_MIN_SAMPLES:
             note.append(f"insufficient data (n={n}, need {PLAYBOOK_MIN_SAMPLES})")
         if market == "moneyline" and ss:
-            pc = statistics.mean(s.get("p_close", 0.5) for s in ss)
-            note.append(f"followed side's average closing no-vig chance {100 * pc:.1f}%")
+            # a missing or NaN closing price must not print "nan%" on the Results page: average only usable values
+            pcs = [v for v in (s.get("p_close", 0.5) for s in ss) if isinstance(v, (int, float)) and math.isfinite(v)]
+            if pcs:
+                note.append(f"followed side's average closing no-vig chance {100 * statistics.mean(pcs):.1f}%")
         else:
             if ow + ol:
                 note.append(f"same side at the opening number won {100 * ow / (ow + ol):.1f}%")

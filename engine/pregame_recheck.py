@@ -28,6 +28,14 @@ import subprocess
 import sys
 from pathlib import Path
 
+
+def _atomic_write(path, text):
+    """Write via a temp file and rename, so a crash or a concurrent reader never sees a half-written feed."""
+    import os as _os
+    tmp = Path(str(path) + ".tmp")
+    tmp.write_text(text)
+    _os.replace(tmp, path)
+
 ROOT = Path(__file__).resolve().parent
 PT = dt.timezone(dt.timedelta(hours=-8))
 SPORTS = ("NBA", "NHL")
@@ -210,7 +218,7 @@ def run(repo: Path, now: dt.datetime, window: int, fetchers: dict | None = None)
     doc = {"updated_at": now.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
            "checks": sorted(keep.values(), key=lambda c: c["tip_time"])[:60]}
     if due or not out_path.exists() or old.get("checks") != doc["checks"]:
-        out_path.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
+        _atomic_write(out_path, json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
     return doc
 
 

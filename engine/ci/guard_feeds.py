@@ -36,6 +36,14 @@ import re
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+
+def _atomic_write(path, text):
+    """Write via a temp file and rename, so a crash or a concurrent reader never sees a half-written feed."""
+    import os as _os
+    tmp = Path(str(path) + ".tmp")
+    tmp.write_text(text)
+    _os.replace(tmp, path)
+
 PT = ZoneInfo("America/Los_Angeles")
 DAY_LISTS = {"games": ["games"], "football_week": ["games"]}
 
@@ -299,6 +307,27 @@ def public_row_blank(row: dict) -> bool:
             return False
     return True
 
+BACKUP_SOURCES = ("github-backup", "auto (github-actions)")
+
+
+def keep_posted_picks(old: dict, new: dict) -> bool:
+    """True when the picks.json already on <ref> must not be replaced by the working copy (Dec 15 2026 audit): a backup
+    job that started before the box posted a card, or a slow job, must never overwrite the box's card for the same day,
+    a backup midnight card must not replace the backup 10 AM card, and an older date never replaces a newer one.
+    The box itself (no backup source) is never blocked by a backup card."""
+    od, nd = str(old.get("date") or ""), str(new.get("date") or "")
+    if od and nd and nd < od:
+        return True
+    if od and od == nd:
+        old_backup = str(old.get("source", "locksai-box")) in BACKUP_SOURCES
+        new_backup = str(new.get("source", "locksai-box")) in BACKUP_SOURCES
+        if new_backup and not old_backup:
+            return True
+        if new_backup and old_backup and old.get("card") == "10am" and new.get("card") == "midnight":
+            return True
+    return False
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--ref", default="origin/main")
@@ -316,12 +345,17 @@ def main() -> int:
         try:
             new = json.loads(p.read_text())
         except Exception:
-            p.write_text(old_raw)
+            _atomic_write(p, old_raw)
             print(f"guard: {name}.json unreadable, restored {a.ref} copy")
+            continue
+        if name == "picks" and keep_posted_picks(old, new):
+            _atomic_write(p, old_raw)
+            print(f"guard: picks.json on {a.ref} ({old.get('source', 'locksai-box')} card {old.get('card', '')} for {old.get('date')}) "
+                  f"outranks this run's ({new.get('source', 'locksai-box')} card {new.get('card', '')} for {new.get('date')}); restored")
             continue
         to, tn = ts(old), ts(new)
         if to and tn and tn < to:
-            p.write_text(old_raw)
+            _atomic_write(p, old_raw)
             print(f"guard: {name}.json is older ({new.get('updated_at')}) than {a.ref} ({old.get('updated_at')}); restored")
             continue
         changed = False
@@ -357,7 +391,7 @@ def main() -> int:
             changed = True
             print(f"guard: model.json lost its totals_leans section; restored it from {a.ref}")
         if changed:
-            p.write_text(json.dumps(new, indent=2, ensure_ascii=False) + "\n")
+            _atomic_write(p, json.dumps(new, indent=2, ensure_ascii=False) + "\n")
     return 0
 
 
