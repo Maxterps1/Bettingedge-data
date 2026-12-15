@@ -44,6 +44,10 @@ def log_shadow(frames: list[pd.DataFrame]) -> int:
             except Exception:
                 pass
             adj = float(getattr(r, "shadow_margin_adj", 0.0) or 0.0)
+            if pd.isna(adj):
+                adj = 0.0
+            if str(r.sport).lower() == "nba":
+                adj = 0.0   # NBA injuries are handled by the lineup-ratings trial (its own control log)
             rows.append({"sport": str(r.sport).lower(), "game_id": str(r.game_id), "start_utc": str(r.start_utc),
                          "home_name": r.home_name, "away_name": r.away_name, "proj_margin": float(r.proj_margin),
                          "shadow_margin_adj": adj, "logged_at": now.isoformat(timespec="seconds")})

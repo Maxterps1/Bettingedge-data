@@ -288,6 +288,13 @@ def trial_label(sport_label: str) -> str:
             parts.append("wind spread")
     else:
         ij = c.get("injury") or {}
+        if s == "nba":
+            try:
+                from .trial_model import live_features
+                if "nba_player_lineup" in live_features("nba"):
+                    return "trial adjustments live: NBA lineup ratings (includes injuries); shadow control tracked"
+            except Exception:
+                pass
         if ij.get("trial") and ij.get("adopted") and not ij.get("rolled_back"):
             parts.append("injuries/goalies" if s == "nhl" else "injuries")
     return ("trial adjustments live: " + ", ".join(parts) + "; shadow control tracked") if parts else ""

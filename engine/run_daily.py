@@ -48,6 +48,15 @@ outdir.mkdir(parents=True, exist_ok=True)
 manual = pd.read_csv(args.lines_csv, comment="#") if args.lines_csv else None
 
 
+def _nba_lineup_live() -> bool:
+    """The NBA lineup-ratings trial (trial_model.py) replaces the NBA injury adjustment (no double count)."""
+    try:
+        from betting_model.trial_model import live_features
+        return "nba_player_lineup" in live_features("nba")
+    except Exception:
+        return False
+
+
 def fmt_odds(x):
     return "" if x is None or (isinstance(x, float) and math.isnan(x)) else f"{x:+.0f}"
 
@@ -150,9 +159,14 @@ for sport in args.sports.split(","):
             comp.at[idx[0], "injury_adj"] = float(r.inj_adj_home if _adopted else r.inj_adj_home_unadopted)
             nts = notes_by_gid.get(r.game_id, [])
             txt = "; ".join(f"{n['team']}: {n['player']} ({n['status']}, {n['impact']})" for n in nts[:4])
-            if _adopted and _trial:
+            _nba_rep = sport == "nba" and _nba_lineup_live()
+            if _adopted and _trial and not _nba_rep:
                 comp.at[idx[0], "shadow_margin_adj"] = -float(r.inj_adj_home)
-                txt = (f"{'injury/goalie' if sport == 'nhl' else 'injury'} adj {float(r.inj_adj_home):+.2f} (trial): " + txt) if txt else f"{'injury/goalie' if sport == 'nhl' else 'injury'} adj {float(r.inj_adj_home):+.2f} (trial)"
+                if _nba_rep:
+                    txt = (f"injury adj {float(r.inj_adj_home):+.2f} not applied (replaced by the NBA lineup-ratings trial): " + txt) if txt else ""
+                else:
+                    txt = (f"{'injury/goalie' if sport == 'nhl' else 'injury'} adj {float(r.inj_adj_home):+.2f} (trial): " + txt) if txt else\
+                 f"{'injury/goalie' if sport == 'nhl' else 'injury'} adj {float(r.inj_adj_home):+.2f} (trial)"
             comp.at[idx[0], "injury_notes"] = txt if _adopted else (("injury tilt not applied (not adopted): " + txt) if txt else "")
     for _, r in inj_df.iterrows():
         i = comp.index[comp.game_id == r.game_id][0]

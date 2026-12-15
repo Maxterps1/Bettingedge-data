@@ -83,16 +83,19 @@ def _project(sport: str, date: str, today: dt.date, games: pd.DataFrame | None =
             by_gid = {str(n["game_id"]): n["notes"] for n in inotes}
             comp["injury_adj"], comp["injury_notes"] = 0.0, ""
             comp["shadow_margin_adj"] = 0.0
+            nba_replaced = sport == "nba" and _nba_lineup_live()
             for _, r in idf.iterrows():
                 idx = comp.index[comp.game_id == r.game_id]
                 if not len(idx):
                     continue
-                if inj.get("trial"):
+                if inj.get("trial") and not nba_replaced:
                     comp.at[idx[0], "shadow_margin_adj"] = -float(r.inj_adj_home)
                 comp.at[idx[0], "injury_adj"] = float(r.inj_adj_home)
                 nts = by_gid.get(str(r.game_id), [])
                 txt = "; ".join(f"{n['team']}: {n['player']} ({n['status']}, {n['impact']})" for n in nts[:4])
-                if inj.get("trial"):
+                if nba_replaced:
+                    txt = (f"injury adj {float(r.inj_adj_home):+.2f} not applied (replaced by the NBA lineup-ratings trial): " + txt) if txt else ""
+                elif inj.get("trial"):
                     txt = (f"{'injury/goalie' if sport == 'nhl' else 'injury'} adj {float(r.inj_adj_home):+.2f} (trial): " + txt) if txt else ""
                 comp.at[idx[0], "injury_notes"] = txt
         elif sport in ("nba", "ncaab"):
@@ -266,6 +269,15 @@ def lookahead_games(date: str, football: pd.DataFrame | None = None) -> pd.DataF
     if out.empty:
         return out
     return out.drop_duplicates(subset=["sport", "game_id"]).copy()
+
+
+def _nba_lineup_live() -> bool:
+    """The NBA lineup-ratings trial (trial_model.py) replaces the NBA injury adjustment, so it is not counted twice."""
+    try:
+        from betting_model.trial_model import live_features
+        return "nba_player_lineup" in live_features("nba")
+    except Exception:
+        return False
 
 
 def save_lookahead_projections(date: str, frame: pd.DataFrame) -> Path | None:
