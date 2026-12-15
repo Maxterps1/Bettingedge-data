@@ -193,7 +193,10 @@ def test_rule_selects_ncaab_unders_4_to_10_below_market():
     assert leans(lean_game("134.0", "140.0"))                # gap 6
     assert leans(lean_game("129.0", "140.0")) == []          # gap 11: treated as a data problem
     assert leans(lean_game("146.0", "140.0")) == []          # Over side: no rule for it
-    assert leans(lean_game("134.0", "140.0", sport="NBA")) == []
+    # since 2026-12-15 every major sport is tracked with its own gap (NBA 6 to 15)
+    assert leans(lean_game("134.0", "140.0", sport="NBA"))[0]["sport"] == "NBA"
+    assert leans(lean_game("135.0", "140.0", sport="NBA")) == []
+    assert leans(lean_game("134.0", "140.0", sport="UFC")) == []
 
 
 def test_rule_excludes_split_thin_wide_started_and_unpriced():

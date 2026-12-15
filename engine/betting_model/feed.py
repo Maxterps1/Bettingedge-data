@@ -793,6 +793,12 @@ def refresh_edge_and_leans(out_dir: Path = DEFAULT_DIR, now: dt.datetime | None 
         stats["totals_leans"] = totals_leans.refresh_totals_leans(out_dir, totals_leans.LOG_FILE if real else None, now)
     except Exception as e:
         stats["totals_leans"] = f"skipped: {e!r}"[:160]
+    try:  # player-props Under check (tracking only): log today's props as Unders for nightly box-score grading
+        from . import props_under
+        real = out_dir.resolve() == Path(DEFAULT_DIR).resolve()
+        stats["props_under"] = props_under.refresh(out_dir, props_under.LOG_FILE if real else None, now)
+    except Exception as e:
+        stats["props_under"] = f"skipped: {e!r}"[:160]
     return stats
 
 

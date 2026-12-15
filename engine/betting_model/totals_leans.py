@@ -1,4 +1,4 @@
-"""Totals leans: a tracking-only list of basketball totals where locksAI is far from the market total.
+"""Totals leans: a tracking-only list of totals (all major sports since 2026-12-15) where locksAI is under the market.
 
 THIS IS NOT A PROVEN EDGE. totals_backtest.py (reports/totals_backtest_2026-12-08.*) walk-forward tested the locksAI
 total against closing totals: no NBA bucket beats the 52.4% break-even at -110, and NCAAB model Overs lose. The only
@@ -28,6 +28,18 @@ PT = ZoneInfo("America/Los_Angeles")
 LOG_FILE = ROOT / "alerts" / "totals_leans_log.json"
 STATUS = "unproven, tracking only"
 RULE = {"sport": "NCAAB", "side": "Under", "min_gap": 4.0, "max_gap": 10.0, "min_books": 3, "max_book_range": 1.5}
+# Since 2026-12-15 every major sport is tracked, each as its own category (results.json lean_records). Gaps: the
+# minimum chosen on 2025-26 by totals_under_backtest.py where it chose one (NBA 6, NCAAB 4, NCAAF 5), else a modest
+# floor (NHL 0.5 goals, NFL 3 points). NONE of these passed the out-of-sample bar (reports/totals_under_backtest_*.json):
+# NHL, NFL and NCAAF model unders LOST in 2026-27. They are tracked only because the owner wants each sport's live record.
+RULES = {
+    "NCAAB": RULE,
+    "NBA": {"sport": "NBA", "side": "Under", "min_gap": 6.0, "max_gap": 15.0, "min_books": 3, "max_book_range": 1.5},
+    "NHL": {"sport": "NHL", "side": "Under", "min_gap": 0.5, "max_gap": 1.5, "min_books": 3, "max_book_range": 0.5},
+    "NFL": {"sport": "NFL", "side": "Under", "min_gap": 3.0, "max_gap": 10.0, "min_books": 3, "max_book_range": 1.5},
+    "NCAAF": {"sport": "NCAAF", "side": "Under", "min_gap": 5.0, "max_gap": 14.0, "min_books": 3, "max_book_range": 2.0},
+}
+MAX_LEANS = 40
 EVIDENCE = ("Backtest 2025-26 and 2026-27, closing totals, -110: NCAAB Unders with a model gap of 4+ points won 51.9% "
             "(635-588, n=1223); out of sample in 2026-27 they won 51.4% (197-186, n=383). Break-even is 52.4%, so no "
             "proven edge. NBA showed no usable pattern and NCAAB model Overs lost.")
@@ -54,33 +66,41 @@ def _tip(s):
     return t if t.tzinfo else t.replace(tzinfo=PT)
 
 
-def build_leans(games_doc: dict, odds_doc: dict | None, now: dt.datetime | None = None) -> list[dict]:
-    """Current leans from games.json + odds_check.json, earliest tip first. All values are plain strings."""
+def build_leans(games_doc: dict, odds_doc: dict | None, now: dt.datetime | None = None,
+                football_doc: dict | None = None) -> list[dict]:
+    """Current leans from games.json (+ football_week.json) and odds_check.json, earliest tip first. Plain strings."""
     now = now or dt.datetime.now(dt.timezone.utc)
     odds_by = {_norm(g.get("game", "")): g for g in (odds_doc or {}).get("games", [])}
-    out = []
-    for g in (games_doc or {}).get("games", []):
-        if str(g.get("sport", "")).upper() != RULE["sport"]:
+    out, seen = [], set()
+    for g in list((games_doc or {}).get("games", [])) + list((football_doc or {}).get("games", [])):
+        sport = str(g.get("sport", "")).upper()
+        rule = RULES.get(sport)
+        if rule is None or (sport, _norm(g.get("game", ""))) in seen:
             continue
+        seen.add((sport, _norm(g.get("game", ""))))
         tip = _tip(g.get("tip_time"))
         mt, ml = _f(g.get("market_total")), _f(g.get("locksai_total"))
         if tip is None or tip <= now or mt is None or ml is None:
             continue
         gap = mt - ml          # positive = locksAI total is below the market: Under side
-        if not (RULE["min_gap"] <= gap <= RULE["max_gap"]):
+        if not (rule["min_gap"] <= gap <= rule["max_gap"]):
             continue
         o = odds_by.get(_norm(g.get("game", "")))
-        if not o or str(o.get("status")) == "books split":
-            continue
-        nb, rng = _f(o.get("books_quoted")), _f(o.get("total_range"))
-        if nb is None or nb < RULE["min_books"] or (rng is not None and rng > RULE["max_book_range"]):
-            continue
-        out.append({"sport": "NCAAB", "game": g["game"], "tip_time": g["tip_time"], "side": "Under",
+        if not o:
+            if sport not in ("NFL", "NCAAF"):     # football_week.json market totals are already a consensus line
+                continue
+        else:
+            if str(o.get("status")) == "books split":
+                continue
+            nb, rng = _f(o.get("books_quoted")), _f(o.get("total_range"))
+            if nb is None or nb < rule["min_books"] or (rng is not None and rng > rule["max_book_range"]):
+                continue
+        out.append({"sport": sport, "game": g["game"], "tip_time": g["tip_time"], "side": "Under",
                     "line": f"{mt:g}", "price": "-110", "book": "assumed -110 (under price not in feed)",
                     "model_total": f"{ml:.1f}", "market_total": f"{mt:g}", "gap": f"{gap:.1f}",
                     "confidence": "low", "status": STATUS})
-    out.sort(key=lambda r: (r["tip_time"], r["game"]))
-    return out
+    out.sort(key=lambda r: (str(_tip(r["tip_time"])), r["game"]))
+    return out[:MAX_LEANS]
 
 
 def log_leans(leans: list[dict], path: Path | None = LOG_FILE, now: dt.datetime | None = None) -> int:
@@ -99,7 +119,7 @@ def log_leans(leans: list[dict], path: Path | None = LOG_FILE, now: dt.datetime 
         key = f"{day}|{_norm(l['game'])}|under"
         if key in log:
             continue
-        log[key] = {"date": day, "sport": "ncaab", "game": l["game"], "market": "total", "toward": "under",
+        log[key] = {"date": day, "sport": str(l.get("sport", "NCAAB")).lower(), "game": l["game"], "market": "total", "toward": "under",
                     "line": float(l["line"]), "price": -110.0, "bet": f"Under {l['line']}",
                     "model_total": float(l["model_total"]), "gap": float(l["gap"]),
                     "logged_at": now.astimezone(PT).isoformat(timespec="seconds")}
@@ -126,8 +146,13 @@ def refresh_totals_leans(out_dir: Path | str, log_path: Path | None = None, now:
         except Exception:
             return None
 
-    leans = build_leans(load(gp) or {}, load(out_dir / "odds_check.json"), now)
-    logged = log_leans(leans, log_path, now)
+    leans = build_leans(load(gp) or {}, load(out_dir / "odds_check.json"), now, load(out_dir / "football_week.json"))
+    logged = log_leans(leans, log_path, now)      # every candidate is tracked (so the learned rule can be re-checked)
+    try:  # an ADOPTED per-sport minimum-gap rule from the weekly self-learning step only trims what is shown
+        from .learn import lean_allowed
+        leans = [l for l in leans if lean_allowed("totals_lean", l["sport"], _f(l["gap"]))[0]]
+    except Exception:
+        pass
     doc = json.loads(mp.read_text())
     if doc.get("totals_leans") == leans and doc.get("totals_leans_note") == NOTE:
         return {"leans": len(leans), "logged": logged, "changed": False}

@@ -688,6 +688,152 @@
       "params": {
         "block_low_conf_flags": true
       }
+    },
+    {
+      "rule": "lean_min_gap:totals_lean@nba",
+      "scope": "nba",
+      "scope_plays": 0,
+      "adopt": false,
+      "probation": false,
+      "why": [
+        "only 0 graded rows (need 20)"
+      ],
+      "params": {
+        "min_gap": null
+      }
+    },
+    {
+      "rule": "lean_min_gap:totals_lean@nhl",
+      "scope": "nhl",
+      "scope_plays": 0,
+      "adopt": false,
+      "probation": false,
+      "why": [
+        "only 0 graded rows (need 20)"
+      ],
+      "params": {
+        "min_gap": null
+      }
+    },
+    {
+      "rule": "lean_min_gap:totals_lean@ncaab",
+      "one_day_share_high": true,
+      "adopt": false,
+      "probation": false,
+      "why": [
+        "gain +1.09u under 2.0u",
+        "only 3 plays blocked (need 8)"
+      ],
+      "oos_days": 5,
+      "oos_plays": 22,
+      "kept": 19,
+      "base_units": 0.91,
+      "kept_units": 2.0,
+      "gain_units": 1.09,
+      "base_roi": 4.1,
+      "kept_roi": 10.5,
+      "half_gains": [
+        0.09,
+        1.0
+      ],
+      "boot_p_gain": 0.932,
+      "scope": "ncaab",
+      "scope_plays": 40,
+      "params": {
+        "min_gap": 5.55
+      }
+    },
+    {
+      "rule": "lean_min_gap:totals_lean@nfl",
+      "scope": "nfl",
+      "scope_plays": 0,
+      "adopt": false,
+      "probation": false,
+      "why": [
+        "only 0 graded rows (need 20)"
+      ],
+      "params": {
+        "min_gap": null
+      }
+    },
+    {
+      "rule": "lean_min_gap:totals_lean@ncaaf",
+      "scope": "ncaaf",
+      "scope_plays": 0,
+      "adopt": false,
+      "probation": false,
+      "why": [
+        "only 0 graded rows (need 20)"
+      ],
+      "params": {
+        "min_gap": null
+      }
+    },
+    {
+      "rule": "lean_min_gap:props_under_lean@nba",
+      "scope": "nba",
+      "scope_plays": 0,
+      "adopt": false,
+      "probation": false,
+      "why": [
+        "only 0 graded rows (need 20)"
+      ],
+      "params": {
+        "min_gap": null
+      }
+    },
+    {
+      "rule": "lean_min_gap:props_under_lean@nhl",
+      "scope": "nhl",
+      "scope_plays": 0,
+      "adopt": false,
+      "probation": false,
+      "why": [
+        "only 0 graded rows (need 20)"
+      ],
+      "params": {
+        "min_gap": null
+      }
+    },
+    {
+      "rule": "lean_min_gap:props_under_lean@ncaab",
+      "scope": "ncaab",
+      "scope_plays": 0,
+      "adopt": false,
+      "probation": false,
+      "why": [
+        "only 0 graded rows (need 20)"
+      ],
+      "params": {
+        "min_gap": null
+      }
+    },
+    {
+      "rule": "lean_min_gap:props_under_lean@nfl",
+      "scope": "nfl",
+      "scope_plays": 0,
+      "adopt": false,
+      "probation": false,
+      "why": [
+        "only 0 graded rows (need 20)"
+      ],
+      "params": {
+        "min_gap": null
+      }
+    },
+    {
+      "rule": "lean_min_gap:props_under_lean@ncaaf",
+      "scope": "ncaaf",
+      "scope_plays": 0,
+      "adopt": false,
+      "probation": false,
+      "why": [
+        "only 0 graded rows (need 20)"
+      ],
+      "params": {
+        "min_gap": null
+      }
     }
-  ]
+  ],
+  "n_lean_rows": 40
 }

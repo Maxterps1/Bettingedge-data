@@ -156,4 +156,4 @@ def test_run_reports_every_sport_scope(tmp_path):
     res = learn.run(dt.date(2026, 12, 9), tracking=_db(tmp_path, _rows()), bets=tmp_path / "none.sqlite",
                     rules_path=tmp_path / "r.json", log_path=tmp_path / "l.jsonl")
     scopes = {s["scope"] for s in res["results"]}
-    assert scopes == {"all", "nba", "nhl", "ncaab"}
+    assert {"all", "nba", "nhl", "ncaab"} <= scopes          # (+ nfl / ncaaf for the lean rules since 2026-12-15)

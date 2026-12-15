@@ -67,7 +67,7 @@ RECORD_LABELS = {
     "move_signals": "Big-move signals (alerts, not bets)",
     "opening_value_signals": "Opening-line value signals (alerts, not bets)",
     "bet_alerts": "Bet alerts (actionable line-move and value alerts, 1 unit each)",
-    "totals_leans": "Totals leans (NCAAB Under, unproven, tracking only, 1 unit each at -110)",
+    "totals_leans": "Totals leans (Unders, all sports combined, unproven, tracking only, 1 unit each at -110)",
 }
 
 

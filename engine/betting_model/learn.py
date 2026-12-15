@@ -36,6 +36,10 @@ LOG_FILE = ROOT / "history" / "learn_log.jsonl"
 TRACKING = ROOT / "history" / "tracking.sqlite"
 BETS = ROOT / "bets" / "bets.sqlite"
 PLAY_SOURCES = ("daily_pick", "locksai_flag", "opening_value", "totals_lean", "bet_alert")
+# tracking-only leans that also learn a per-sport minimum model gap (tags.gap: + = model on the Under side)
+LEAN_SOURCES = ("totals_lean", "props_under_lean")
+LEAN_SPORTS = ("nba", "nhl", "ncaab", "nfl", "ncaaf")
+LEAN_MIN_ROWS = 20
 MIN_TRAIN_DAYS = 2
 MIN_GAIN_U = 2.0
 MIN_BOOT = 0.80
@@ -72,11 +76,18 @@ def segment(sport: str, market: str, toward: str, line, price) -> str:
     return f"{str(sport).lower()}|{side_type(market, toward, line, price)}"
 
 
-def load_plays(tracking: Path = TRACKING, bets: Path = BETS) -> pd.DataFrame:
+def load_plays(tracking: Path = TRACKING, bets: Path = BETS, sources: tuple = PLAY_SOURCES) -> pd.DataFrame:
     con = sqlite3.connect(tracking)
     t = pd.read_sql("SELECT * FROM tracked", con)
     con.close()
-    t = t[t.source.isin(PLAY_SOURCES) & t.result.isin(["W", "L", "P"])].copy()
+    t = t[t.source.isin(sources) & t.result.isin(["W", "L", "P"])].copy()
+    def _gap(s):
+        try:
+            v = json.loads(s or "{}").get("gap")
+            return float(v) if v is not None else np.nan
+        except (ValueError, TypeError, AttributeError):
+            return np.nan
+    t["lean_gap"] = t.tags.map(_gap) if len(t) else np.nan
     t["model_ev"], t["conf"] = np.nan, ""
     if Path(bets).exists() and len(t):
         bc = sqlite3.connect(bets)
@@ -152,13 +163,20 @@ def _keep_conf(test: pd.DataFrame, p: dict) -> pd.Series:
 
 SCOPES = ("all", "nba", "nhl", "ncaab")        # each sport learns separately (plus one pooled scope)
 PER_SPORT_RULES = ("flag_min_ev", "source_blocks", "low_conf_flags")   # segment blocks already carry the sport
-NICE = {"segment_blocks": "skip bet types that keep losing", "flag_min_ev": "require a bigger model edge",
+NICE = {"lean_min_gap": "require a minimum model gap for the Under lean",
+        "segment_blocks": "skip bet types that keep losing", "flag_min_ev": "require a bigger model edge",
         "source_blocks": "drop a losing pick source", "low_conf_flags": "skip low-confidence flagged plays"}
 
 
 def base_name(rule: str) -> tuple[str, str]:
+    """'flag_min_ev@nba' -> ('flag_min_ev', 'nba'); 'lean_min_gap:totals_lean@nhl' -> ('lean_min_gap', 'nhl')."""
     name, _, scope = str(rule).partition("@")
-    return name, scope or "all"
+    return name.split(":")[0], scope or "all"
+
+
+def lean_source(rule: str) -> str | None:
+    name = str(rule).partition("@")[0]
+    return name.split(":", 1)[1] if ":" in name else None
 
 
 def scoped(plays: pd.DataFrame, scope: str) -> pd.DataFrame:
@@ -178,11 +196,31 @@ def nice(rule: str, params: dict | None = None) -> str:
     return txt + ("" if scope == "all" else f" in {scope.upper()}")
 
 
+def _fit_lean_gap(train: pd.DataFrame) -> dict:
+    g = train.lean_gap.dropna()
+    if len(g) < LEAN_MIN_ROWS:
+        return {"min_gap": None}
+    best, best_u = None, train.units.sum()
+    for thr in sorted({round(float(q), 2) for q in g.quantile([0.25, 0.5, 0.75])}):
+        kept = train[train.lean_gap >= thr]
+        if len(kept) >= 15 and kept.units.sum() > best_u + 1e-9:
+            best, best_u = thr, kept.units.sum()
+    return {"min_gap": best}
+
+
+def _keep_lean_gap(test: pd.DataFrame, p: dict) -> pd.Series:
+    thr = p.get("min_gap")
+    if thr is None:
+        return pd.Series(True, index=test.index)
+    return ~(test.lean_gap.notna() & (test.lean_gap < thr))
+
+
 RULES = {
     "segment_blocks": (_fit_segments, _keep_segments),
     "flag_min_ev": (_fit_ev, _keep_ev),
     "source_blocks": (_fit_sources, _keep_sources),
     "low_conf_flags": (_fit_conf, _keep_conf),
+    "lean_min_gap": (_fit_lean_gap, _keep_lean_gap),      # only run per lean source and sport, never pooled
 }
 
 
@@ -288,7 +326,8 @@ def rollback_check(plays: pd.DataFrame, rules: dict) -> list[dict]:
     for name, r in list((rules.get("adopted") or {}).items()):
         since = r.get("adopted_on", "9999")
         bname, scope = base_name(name)
-        post = scoped(plays, scope)
+        src = lean_source(name)
+        post = scoped(plays if src is None else plays[plays.source == src], scope)
         post = post[post.date >= since]
         if bname not in RULES or post.empty:
             continue
@@ -308,19 +347,32 @@ def run(asof: dt.date, apply: bool = False, tracking: Path = TRACKING, bets: Pat
         rules_path: Path | None = None, log_path: Path = LOG_FILE) -> dict:
     import os
     rules_path = Path(rules_path or os.environ.get("LOCKSAI_LEARNED_RULES", str(RULES_FILE)))
-    plays = load_plays(tracking, bets)
+    every = load_plays(tracking, bets, tuple(dict.fromkeys(PLAY_SOURCES + LEAN_SOURCES)))
+    plays = every[every.source.isin(PLAY_SOURCES)]
     rules = load_rules(rules_path)
     rules.setdefault("adopted", {})
-    rolled = rollback_check(plays, rules)
+    rolled = rollback_check(every, rules)
     results = []
     for scope in SCOPES:
         sub = scoped(plays, scope)
         for name in RULES:
-            if scope != "all" and name not in PER_SPORT_RULES:
+            if name == "lean_min_gap" or (scope != "all" and name not in PER_SPORT_RULES):
                 continue
             s = score(walk_forward(sub, name))
             s["rule"] = name if scope == "all" else f"{name}@{scope}"
             s["scope"], s["scope_plays"] = scope, int(len(sub))
+            results.append(s)
+    for src in LEAN_SOURCES:                 # tracking-only leans: each sport learns its own minimum model gap
+        for sport in LEAN_SPORTS:
+            sub = every[(every.source == src) & (every.sport.astype(str).str.lower() == sport)]
+            name = f"lean_min_gap:{src}@{sport}"
+            if len(sub) < LEAN_MIN_ROWS:
+                results.append({"rule": name, "scope": sport, "scope_plays": int(len(sub)), "adopt": False,
+                                "probation": False, "why": [f"only {len(sub)} graded rows (need {LEAN_MIN_ROWS})"],
+                                "params": {"min_gap": None}})
+                continue
+            s = score(walk_forward(sub, "lean_min_gap"))
+            s["rule"], s["scope"], s["scope_plays"] = name, sport, int(len(sub))
             results.append(s)
     changes = []
     if apply:
@@ -328,7 +380,7 @@ def run(asof: dt.date, apply: bool = False, tracking: Path = TRACKING, bets: Pat
             prev = rules["adopted"].pop(rb["rule"], None)
             changes.append({"action": "rollback", **rb, "previous": prev})
         rules.setdefault("probation", {})
-        for rb in rollback_check(plays, {"adopted": rules["probation"]}):
+        for rb in rollback_check(every, {"adopted": rules["probation"]}):
             prev = rules["probation"].pop(rb["rule"], None)
             changes.append({"action": "rollback", "tier": "probation", **rb, "previous": prev})
         for s in results:
@@ -359,6 +411,7 @@ def run(asof: dt.date, apply: bool = False, tracking: Path = TRACKING, bets: Pat
                 pass
         rules["updated"] = asof.isoformat()
         rules["n_plays"] = int(len(plays))
+        rules["n_lean_rows"] = int((every.source.isin(LEAN_SOURCES)).sum())
         rules["lessons"] = lessons_lines({"results": results, "plays": plays})[:4]
         rules["by_sport"] = {sc: segment_table(scoped(plays, sc), ["source", "seg"]) for sc in SCOPES if sc != "all"}
         rules["evaluated"] = [{k: v for k, v in s.items() if k != "params"} | {"params": s["params"]} for s in results]
@@ -440,3 +493,17 @@ def main(argv=None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+
+def lean_allowed(source: str, sport: str, gap, rules: dict | None = None) -> tuple[bool, str]:
+    """Adopted per-sport minimum-gap rule for a tracking-only lean (probation rules never filter)."""
+    rules = load_rules() if rules is None else rules
+    r = (rules.get("adopted") or {}).get(f"lean_min_gap:{source}@{str(sport).lower()}")
+    thr = ((r or {}).get("params") or {}).get("min_gap")
+    if thr is None or gap is None:
+        return True, ""
+    try:
+        ok = float(gap) >= float(thr)
+    except (TypeError, ValueError):
+        return True, ""
+    return ok, "" if ok else f"model gap {float(gap):g} under the learned {float(thr):g} for {str(sport).upper()}"

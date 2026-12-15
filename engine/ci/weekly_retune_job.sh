@@ -52,6 +52,13 @@ if [ "$RUNNER" = "locksai-box" ]; then
 fi
 step rollback_check 30m $PY weekly_retune.py --asof "$D" --rollback-check $APPLY
 step retune 45m $PY weekly_retune.py --asof "$D" $APPLY
+# per-sport totals Under re-check on history (walk-forward model totals, then the strict out-of-sample rule test)
+step totals_backtest 60m $PY totals_backtest.py --asof "$D" --sports nba,nhl,ncaab,nfl,ncaaf
+if [ "$MODE" = "dry-run" ]; then
+  step totals_under_backtest 15m $PY totals_under_backtest.py --asof "$D" --csv "reports/totals_backtest_$D.csv"
+else
+  step totals_under_backtest 15m $PY totals_under_backtest.py --asof "$D" --csv "reports/totals_backtest_$D.csv" --write-rules
+fi
 # self-learning from every graded play (walk-forward, rollback guard inside; writes history/learned_rules.json on apply)
 if [ "$MODE" = "dry-run" ]; then
   step learn 10m $PY -m betting_model.learn --asof "$D"

@@ -31,10 +31,17 @@ def settle(date: dt.date, out: Path, write_feed: bool = True) -> dict:
         imported["flags_new"] = tracking.import_flags()
         imported["bet_alerts_new"] = tracking.import_bet_alerts()
         imported["totals_leans_new"] = tracking.import_totals_leans()
+        from betting_model import props_under
+        imported["props_under_new"] = props_under.import_rows()
     except Exception as e:
         print(f"pick import failed (settlement continues): {e!r}")
         imported["import_error"] = repr(e)[:120]
     n = tracking.settle(date)
+    try:  # player-prop Unders: graded from ESPN box scores; a failure here must not stop results.json
+        from betting_model import props_under
+        n += props_under.settle(date)
+    except Exception as e:
+        print(f"props under settle skipped: {e!r}")
     doc, extra = build_results(date)
     REPORTS.mkdir(exist_ok=True)
     rp = REPORTS / f"results_{date}.md"

@@ -361,6 +361,8 @@ def settle(today: dt.date) -> int:
     df = pd.read_sql("SELECT * FROM tracked WHERE result IS NULL", con)
     cache, n = {}, 0
     for _, r in df.iterrows():
+        if r["source"] == "props_under_lean":     # player props are graded from box scores (props_under.settle)
+            continue
         d = dt.date.fromisoformat(str(r["date"])[:10])
         if d >= today + dt.timedelta(days=1):
             continue
