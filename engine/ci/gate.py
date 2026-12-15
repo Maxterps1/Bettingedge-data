@@ -18,6 +18,8 @@ Per job, in every mode except off:
            Sunday's retune: engine/history/weekly_retune_status.json (written by ci/weekly_retune_job.sh) has
            asof = this Sunday (PT), mode "apply" and ok true -> skip. A dry-run or failed status does not count.
 A box commit is any commit on main whose author is not ACTIONS_AUTHOR. status.json "source" is shown for information.
+--stale-only (the hourly workflow's extra :40 cron, a safety net for GitHub's delayed or dropped :10 runs): run only
+  when the newest feed (status.json / games.json updated_at) is at least STALE_ONLY_MIN (100) minutes old.
 --force (manual dispatch) skips the box and time-window checks but not mode off.
 Prints the decision and writes run=true|false to $GITHUB_OUTPUT when set. Always exits 0.
 """
@@ -38,6 +40,21 @@ BACKUP_SOURCES = ("github-backup", "auto (github-actions)")
 MODES = ("auto", "on", "off")
 WINDOW_HOUR = {"midnight": 0, "nightly": 3}
 WEEKLY_HOURS = range(4, 8)          # 04:00-07:59 PT Sunday
+STALE_ONLY_MIN = 100
+
+
+def newest_feed_age_min(repo: Path, now: dt.datetime) -> float | None:
+    ages = []
+    for f in ("status.json", "games.json"):
+        try:
+            ts = json.loads((repo / f).read_text()).get("updated_at")
+            t = dt.datetime.fromisoformat(str(ts).replace("Z", "+00:00"))
+            if t.tzinfo is None:
+                t = t.replace(tzinfo=dt.timezone.utc)
+            ages.append((now - t).total_seconds() / 60)
+        except Exception:
+            continue
+    return min(ages) if ages else None
 
 
 def last_box_commit(repo: Path) -> dt.datetime | None:
@@ -85,10 +102,14 @@ def weekly_retune_done(repo: Path, day: dt.date) -> tuple[bool, str]:
     return True, f"this Sunday's retune ({sunday}) completed (runner={who})"
 
 
-def decide(job: str, repo: Path, now: dt.datetime, force: bool = False) -> tuple[bool, str]:
+def decide(job: str, repo: Path, now: dt.datetime, force: bool = False, stale_only: bool = False) -> tuple[bool, str]:
     mode, reason = read_mode(repo)
     if mode == "off":
         return False, f"skip: control.json actions_mode=off ({reason})"
+    if stale_only and not force:
+        age = newest_feed_age_min(repo, now)
+        if age is not None and age < STALE_ONLY_MIN:
+            return False, f"skip: safety-net run, feeds are fresh ({age:.0f} min old, runs at {STALE_ONLY_MIN} min)"
     box = last_box_commit(repo)
     age_h = (now - box).total_seconds() / 3600 if box else None
     box_txt = f"last box commit {box.astimezone(PT):%b %d %I:%M %p PT} ({age_h:.1f} h ago)" if box else "no box commit found"
@@ -144,10 +165,11 @@ def main() -> int:
     ap.add_argument("--job", required=True, choices=sorted(BOX_FRESH_H))
     ap.add_argument("--repo", default=os.environ.get("BE_DATA_REPO", "."))
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--stale-only", action="store_true", help="safety-net cron: run only when the feeds are stale")
     ap.add_argument("--now", help="ISO time for tests")
     a = ap.parse_args()
     now = dt.datetime.fromisoformat(a.now) if a.now else dt.datetime.now(dt.timezone.utc)
-    run, why = decide(a.job, Path(a.repo), now, a.force)
+    run, why = decide(a.job, Path(a.repo), now, a.force, a.stale_only)
     print(why)
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a") as f:

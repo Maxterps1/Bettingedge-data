@@ -47,3 +47,15 @@ history/source_status.json, last_coverage.json, playbook.json, picks-log/, state
 Actions cache only (not committed): data_cache/, reports/, history/lines.sqlite.
 The box exports its state here on every push (ci/box_push.sh) and adopts the Actions state when it comes back
 (ci/box_pre.sh), so the win-loss record stays continuous.
+
+## Self-learning and safety nets (added 2026-12-14)
+- betting_model/learn.py: weekly walk-forward self-learning from every graded play (tracking.sqlite), pooled and per sport
+  (NBA, NHL, NCAAB). Runs in ci/weekly_retune_job.sh (step "learn"). Rules go to history/learned_rules.json (state, synced
+  both ways); pick_gates gate "learned": adopted rule = fail, probation rule = warn. Rollback when blocked plays beat kept
+  plays after adoption. Decisions in history/learn_log.jsonl.
+- locksai-hourly has a second cron at :40 that runs only when the feeds are 100+ min old (gate.py --stale-only), a safety
+  net for GitHub's delayed or dropped :10 runs. Public repo: standard runners are free.
+- All actions are pinned to commit SHAs (checkout v4.4.0, setup-python v5.6.0, cache v4.3.0). Workflow permissions are
+  contents: write only (every other scope none). The only secret is NTFY_TOPIC (optional); the push uses GITHUB_TOKEN.
+- watchdog.py: CRITICAL for daily picks / flagged plays unsettled 3+ days, WARN for any tracked row 36+ h past game day,
+  WARN when self-learning is 9+ days old, WARN/CRITICAL for 2/3 consecutive failed runs of a backup workflow (public API).

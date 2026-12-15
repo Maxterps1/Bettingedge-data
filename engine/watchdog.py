@@ -29,6 +29,10 @@ SOURCE_MAX_HOURS = {"Action Network": 4, "ESPN scoreboards": 4, "FanDuel": 6, "E
 # after 90 minutes without a locksAI push, so gaps of about 4 hours between updates are normal.
 # Freshness limits in minutes: (warn, critical) = (4.5 h, 6 h) for every feed.
 FRESH_WARN_MIN, FRESH_CRIT_MIN = 270, 360
+UNSETTLED_H = 36                     # tracked rows this far past game day should be graded
+LEARN_MAX_DAYS = 9                   # weekly self-learning (betting_model/learn.py) should have run within this
+ACTIONS_REPO = "Maxterps1/Bettingedge-data"
+ACTIONS_FAIL_WARN, ACTIONS_FAIL_CRIT = 2, 3   # consecutive failed runs of one backup workflow
 FEEDS_CHECKED = ["games.json", "football_week.json", "odds_check.json", "injuries.json", "player_props.json",
                  "model.json", "ufc.json", "results.json", "moves.json", "public.json", "health.json"]
 
@@ -182,7 +186,14 @@ def check_tracking(items):
         plays = df[df.source.isin(["daily_pick", "locksai_flag"])]
         old_open = plays[plays.result.isna() & (plays.date < (NOW - dt.timedelta(days=3)).date().isoformat())]
         if len(old_open):
-            add(items, "WARN", "settle", f"{len(old_open)} play(s) older than 3 days still unsettled")
+            add(items, "CRITICAL", "settle", f"{len(old_open)} daily pick / flagged play(s) older than 3 days still unsettled")
+        # any tracked row (picks, alerts, signals, leans) whose game date is more than UNSETTLED_H hours back
+        pt_now = NOW.astimezone(dt.timezone(dt.timedelta(hours=-8)))
+        cut = (pt_now - dt.timedelta(hours=UNSETTLED_H)).date().isoformat()
+        stuck = df[df.result.isna() & (df.date < cut)]
+        if len(stuck):
+            by = stuck.groupby("source").size().to_dict()
+            add(items, "WARN", "settle", f"{len(stuck)} tracked row(s) more than {UNSETTLED_H} h past game day still unsettled: {by}")
         unparsed = int((df.result == "unparsed").sum())
         if unparsed:
             add(items, "WARN", "settle", f"{unparsed} pick(s) could not be parsed for grading")
@@ -246,6 +257,61 @@ def check_monitor(items):
         add(items, "WARN", "monitor", f"could not read lines.sqlite: {e!r}")
 
 
+def check_learning(items):
+    p = ROOT / "history" / "learned_rules.json"
+    if not p.exists():
+        add(items, "INFO", "learning", "no self-learning run yet (history/learned_rules.json is written by the weekly retune)")
+        return
+    try:
+        d = json.loads(p.read_text())
+        age = (NOW.date() - dt.date.fromisoformat(str(d.get("updated")))).days
+    except Exception as e:
+        add(items, "WARN", "learning", f"learned_rules.json unreadable: {e!r}")
+        return
+    if age > LEARN_MAX_DAYS:
+        add(items, "WARN", "learning", f"self-learning last ran {age} days ago (weekly expected)")
+    n_ad, n_pr = len(d.get("adopted") or {}), len(d.get("probation") or {})
+    add(items, "INFO", "learning", f"self-learning: {n_ad} adopted rule(s), {n_pr} on probation, {d.get('n_plays')} graded plays")
+
+
+def actions_streaks(runs: list[dict]) -> dict:
+    """Consecutive failures (newest first) per workflow name from a GitHub 'workflow_runs' list. Skipped/cancelled runs
+    are ignored; a success ends the streak."""
+    out, done = {}, set()
+    for r in sorted(runs, key=lambda r: str(r.get("created_at", "")), reverse=True):
+        name = str(r.get("name", "?"))
+        if name in done or r.get("status") != "completed":
+            continue
+        c = r.get("conclusion")
+        if c == "failure" or c == "timed_out":
+            out[name] = out.get(name, 0) + 1
+        elif c == "success":
+            out.setdefault(name, 0)
+            done.add(name)
+    return out
+
+
+def check_actions(items):
+    """Public GitHub API (no token): consecutive failed backup runs. Network trouble is INFO only."""
+    import os
+    if os.environ.get("WATCHDOG_NO_NET"):
+        return
+    try:
+        import urllib.request
+        req = urllib.request.Request(f"https://api.github.com/repos/{ACTIONS_REPO}/actions/runs?per_page=60",
+                                     headers={"Accept": "application/vnd.github+json", "User-Agent": "locksai-watchdog"})
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            runs = json.loads(resp.read().decode()).get("workflow_runs") or []
+    except Exception as e:
+        add(items, "INFO", "actions", f"could not read GitHub Actions run history ({type(e).__name__})")
+        return
+    for name, n in sorted(actions_streaks(runs).items()):
+        if n >= ACTIONS_FAIL_CRIT:
+            add(items, "CRITICAL", "actions", f"{name}: last {n} runs failed")
+        elif n >= ACTIONS_FAIL_WARN:
+            add(items, "WARN", "actions", f"{name}: last {n} runs failed")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", default=__import__("os").environ.get("BE_DATA_REPO", "/workspace/bettingedge-data-repo"))
@@ -260,6 +326,8 @@ def main():
     check_tracking(items)
     check_calibration(items)
     check_monitor(items)
+    check_learning(items)
+    check_actions(items)
     order = {"CRITICAL": 0, "WARN": 1, "INFO": 2}
     items.sort(key=lambda i: order[i["level"]])
     crit = [i for i in items if i["level"] == "CRITICAL"]

@@ -1,0 +1,693 @@
+{
+  "adopted": {
+    "flag_min_ev@ncaab": {
+      "params": {
+        "flag_min_ev": 0.04
+      },
+      "adopted_on": "2026-12-14",
+      "oos": {
+        "oos_plays": 111,
+        "kept": 83,
+        "gain_units": 12.48,
+        "base_roi": -14.5,
+        "kept_roi": -4.3,
+        "boot_p_gain": 0.985
+      }
+    }
+  },
+  "probation": {
+    "segment_blocks": {
+      "params": {
+        "blocked_segments": [
+          "nba|spread_dog",
+          "ncaab|spread_fav",
+          "nhl|ml_dog"
+        ]
+      },
+      "adopted_on": "2026-12-14",
+      "oos": {
+        "oos_plays": 157,
+        "kept": 133,
+        "gain_units": 7.07,
+        "base_roi": -10.7,
+        "kept_roi": -7.3,
+        "boot_p_gain": 0.741
+      }
+    },
+    "flag_min_ev": {
+      "params": {
+        "flag_min_ev": 0.05
+      },
+      "adopted_on": "2026-12-14",
+      "oos": {
+        "oos_plays": 157,
+        "kept": 109,
+        "gain_units": 7.67,
+        "base_roi": -10.7,
+        "kept_roi": -8.3,
+        "boot_p_gain": 0.685
+      }
+    },
+    "low_conf_flags@ncaab": {
+      "params": {
+        "block_low_conf_flags": true
+      },
+      "adopted_on": "2026-12-14",
+      "oos": {
+        "oos_plays": 111,
+        "kept": 85,
+        "gain_units": 8.99,
+        "base_roi": -14.5,
+        "kept_roi": -8.3,
+        "boot_p_gain": 0.733
+      }
+    }
+  },
+  "updated": "2026-12-14",
+  "n_plays": 224,
+  "lessons": [
+    "Our graded plays by sport: NCAAB 75-89 (-8.4%), NHL 9-20 (-26.1%), NBA 12-10 (+12.5%). Every sample is still too small to call.",
+    "On trial, skip bet types that keep losing (NBA spread underdogs, NCAAB spread favorites, NHL moneyline underdogs): on 157 later plays it never saw, kept plays went -7.3% vs -10.7% for all (+7.07u), but most of that came from one day, so it only lowers confidence and does not block plays.",
+    "On trial, require at least a 5% model edge: on 157 later plays it never saw, kept plays went -8.3% vs -10.7% for all (+7.67u), but most of that came from one day, so it only lowers confidence and does not block plays.",
+    "Rule adopted, require at least a 4% model edge in NCAAB: on 111 later plays it never saw, kept plays went -4.3% vs -14.5% for all (+12.48u)."
+  ],
+  "by_sport": {
+    "nba": [
+      {
+        "segment": "opening_value|nba|spread_dog",
+        "n": 10,
+        "w": 4,
+        "l": 6,
+        "units": -2.36,
+        "roi": -23.6,
+        "win_ci95": "17-69%",
+        "clv_avg": 0.25,
+        "beat_close_pct": 30.0
+      },
+      {
+        "segment": "opening_value|nba|spread_fav",
+        "n": 6,
+        "w": 4,
+        "l": 2,
+        "units": 1.65,
+        "roi": 27.4,
+        "win_ci95": "30-90%",
+        "clv_avg": 0.5,
+        "beat_close_pct": 33.0
+      },
+      {
+        "segment": "locksai_flag|nba|ml_dog",
+        "n": 5,
+        "w": 3,
+        "l": 2,
+        "units": 2.64,
+        "roi": 52.8,
+        "win_ci95": "23-88%",
+        "clv_avg": -2.09,
+        "beat_close_pct": 40.0
+      },
+      {
+        "segment": "locksai_flag|nba|ml_fav",
+        "n": 1,
+        "w": 1,
+        "l": 0,
+        "units": 0.83,
+        "roi": 83.3,
+        "win_ci95": "21-100%",
+        "clv_avg": 2.22,
+        "beat_close_pct": 100.0
+      }
+    ],
+    "nhl": [
+      {
+        "segment": "opening_value|nhl|ml_dog",
+        "n": 12,
+        "w": 4,
+        "l": 8,
+        "units": -2.54,
+        "roi": -21.2,
+        "win_ci95": "14-61%",
+        "clv_avg": -4.96,
+        "beat_close_pct": 17.0
+      },
+      {
+        "segment": "locksai_flag|nhl|ml_dog",
+        "n": 10,
+        "w": 2,
+        "l": 8,
+        "units": -4.62,
+        "roi": -46.2,
+        "win_ci95": "6-51%",
+        "clv_avg": 1.15,
+        "beat_close_pct": 40.0
+      },
+      {
+        "segment": "opening_value|nhl|ml_fav",
+        "n": 5,
+        "w": 2,
+        "l": 3,
+        "units": -1.51,
+        "roi": -30.2,
+        "win_ci95": "12-77%",
+        "clv_avg": -1.39,
+        "beat_close_pct": 40.0
+      },
+      {
+        "segment": "locksai_flag|nhl|spread_fav",
+        "n": 2,
+        "w": 1,
+        "l": 1,
+        "units": 1.1,
+        "roi": 55.0,
+        "win_ci95": "9-91%",
+        "clv_avg": 0.0,
+        "beat_close_pct": 0.0
+      }
+    ],
+    "ncaab": [
+      {
+        "segment": "totals_lean|ncaab|under",
+        "n": 40,
+        "w": 22,
+        "l": 18,
+        "units": 2.0,
+        "roi": 5.0,
+        "win_ci95": "40-69%",
+        "clv_avg": -0.38,
+        "beat_close_pct": 18.0
+      },
+      {
+        "segment": "opening_value|ncaab|spread_dog",
+        "n": 39,
+        "w": 18,
+        "l": 21,
+        "units": -4.68,
+        "roi": -12.0,
+        "win_ci95": "32-61%",
+        "clv_avg": 0.46,
+        "beat_close_pct": 46.0
+      },
+      {
+        "segment": "locksai_flag|ncaab|spread_dog",
+        "n": 30,
+        "w": 15,
+        "l": 15,
+        "units": -0.98,
+        "roi": -3.3,
+        "win_ci95": "33-67%",
+        "clv_avg": 0.24,
+        "beat_close_pct": 20.0
+      },
+      {
+        "segment": "locksai_flag|ncaab|ml_dog",
+        "n": 20,
+        "w": 8,
+        "l": 12,
+        "units": 2.06,
+        "roi": 10.3,
+        "win_ci95": "22-61%",
+        "clv_avg": 2.94,
+        "beat_close_pct": 80.0
+      },
+      {
+        "segment": "opening_value|ncaab|spread_fav",
+        "n": 7,
+        "w": 4,
+        "l": 3,
+        "units": 0.55,
+        "roi": 7.9,
+        "win_ci95": "25-84%",
+        "clv_avg": 0.29,
+        "beat_close_pct": 29.0
+      },
+      {
+        "segment": "daily_pick|ncaab|spread_dog",
+        "n": 6,
+        "w": 4,
+        "l": 2,
+        "units": 1.64,
+        "roi": 27.3,
+        "win_ci95": "30-90%",
+        "clv_avg": 0.83,
+        "beat_close_pct": 67.0
+      },
+      {
+        "segment": "locksai_flag|ncaab|spread_fav",
+        "n": 6,
+        "w": 1,
+        "l": 5,
+        "units": -4.11,
+        "roi": -68.5,
+        "win_ci95": "3-56%",
+        "clv_avg": 0.0,
+        "beat_close_pct": 0.0
+      },
+      {
+        "segment": "daily_pick|ncaab|spread_fav",
+        "n": 5,
+        "w": 1,
+        "l": 4,
+        "units": -3.09,
+        "roi": -61.8,
+        "win_ci95": "4-62%",
+        "clv_avg": -0.6,
+        "beat_close_pct": 20.0
+      },
+      {
+        "segment": "locksai_flag|ncaab|over",
+        "n": 4,
+        "w": 1,
+        "l": 3,
+        "units": -2.06,
+        "roi": -51.6,
+        "win_ci95": "5-70%",
+        "clv_avg": -0.25,
+        "beat_close_pct": 25.0
+      },
+      {
+        "segment": "locksai_flag|ncaab|under",
+        "n": 4,
+        "w": 0,
+        "l": 4,
+        "units": -4.0,
+        "roi": -100.0,
+        "win_ci95": "0-49%",
+        "clv_avg": -0.67,
+        "beat_close_pct": 0.0
+      },
+      {
+        "segment": "bet_alert|ncaab|spread_fav",
+        "n": 2,
+        "w": 1,
+        "l": 1,
+        "units": -0.06,
+        "roi": -3.2,
+        "win_ci95": "9-91%",
+        "clv_avg": 0.5,
+        "beat_close_pct": 50.0
+      },
+      {
+        "segment": "locksai_flag|ncaab|ml_fav",
+        "n": 1,
+        "w": 0,
+        "l": 1,
+        "units": -1.0,
+        "roi": -100.0,
+        "win_ci95": "0-79%",
+        "clv_avg": -0.32,
+        "beat_close_pct": 0.0
+      }
+    ]
+  },
+  "evaluated": [
+    {
+      "rule": "segment_blocks",
+      "one_day_share_high": true,
+      "adopt": false,
+      "probation": true,
+      "why": [
+        "bootstrap P(gain>0) 0.74 under 0.8"
+      ],
+      "oos_days": 6,
+      "oos_plays": 157,
+      "kept": 133,
+      "base_units": -16.76,
+      "kept_units": -9.69,
+      "gain_units": 7.07,
+      "base_roi": -10.7,
+      "kept_roi": -7.3,
+      "half_gains": [
+        0.85,
+        6.22
+      ],
+      "boot_p_gain": 0.741,
+      "scope": "all",
+      "scope_plays": 224,
+      "params": {
+        "blocked_segments": [
+          "nba|spread_dog",
+          "ncaab|spread_fav",
+          "nhl|ml_dog"
+        ]
+      }
+    },
+    {
+      "rule": "flag_min_ev",
+      "one_day_share_high": true,
+      "adopt": false,
+      "probation": true,
+      "why": [
+        "bootstrap P(gain>0) 0.69 under 0.8"
+      ],
+      "oos_days": 6,
+      "oos_plays": 157,
+      "kept": 109,
+      "base_units": -16.76,
+      "kept_units": -9.09,
+      "gain_units": 7.67,
+      "base_roi": -10.7,
+      "kept_roi": -8.3,
+      "half_gains": [
+        0.25,
+        7.42
+      ],
+      "boot_p_gain": 0.685,
+      "scope": "all",
+      "scope_plays": 224,
+      "params": {
+        "flag_min_ev": 0.05
+      }
+    },
+    {
+      "rule": "source_blocks",
+      "one_day_share_high": true,
+      "adopt": false,
+      "probation": false,
+      "why": [
+        "kept ROI -13.2% not above baseline -10.7%",
+        "gain not in both halves (-1.98u, +5.71u)",
+        "bootstrap P(gain>0) 0.62 under 0.8"
+      ],
+      "oos_days": 6,
+      "oos_plays": 157,
+      "kept": 99,
+      "base_units": -16.76,
+      "kept_units": -13.03,
+      "gain_units": 3.73,
+      "base_roi": -10.7,
+      "kept_roi": -13.2,
+      "half_gains": [
+        -1.98,
+        5.71
+      ],
+      "boot_p_gain": 0.621,
+      "scope": "all",
+      "scope_plays": 224,
+      "params": {
+        "blocked_sources": [
+          "opening_value"
+        ]
+      }
+    },
+    {
+      "rule": "low_conf_flags",
+      "one_day_share_high": true,
+      "adopt": false,
+      "probation": false,
+      "why": [
+        "gain not in both halves (-1.03u, +7.42u)",
+        "bootstrap P(gain>0) 0.65 under 0.8"
+      ],
+      "oos_days": 6,
+      "oos_plays": 157,
+      "kept": 116,
+      "base_units": -16.76,
+      "kept_units": -10.37,
+      "gain_units": 6.39,
+      "base_roi": -10.7,
+      "kept_roi": -8.9,
+      "half_gains": [
+        -1.03,
+        7.42
+      ],
+      "boot_p_gain": 0.649,
+      "scope": "all",
+      "scope_plays": 224,
+      "params": {
+        "block_low_conf_flags": true
+      }
+    },
+    {
+      "rule": "flag_min_ev@nba",
+      "one_day_share_high": false,
+      "adopt": false,
+      "probation": false,
+      "why": [
+        "gain -5.47u under 2.0u",
+        "kept ROI 1.9% not above baseline 30.3%",
+        "gain not in both halves (-4.43u, -1.04u)",
+        "bootstrap P(gain>0) 0.00 under 0.8",
+        "only 4 plays blocked (need 8)"
+      ],
+      "oos_days": 4,
+      "oos_plays": 19,
+      "kept": 15,
+      "base_units": 5.76,
+      "kept_units": 0.28,
+      "gain_units": -5.47,
+      "base_roi": 30.3,
+      "kept_roi": 1.9,
+      "half_gains": [
+        -4.43,
+        -1.04
+      ],
+      "boot_p_gain": 0.0,
+      "scope": "nba",
+      "scope_plays": 22,
+      "params": {
+        "flag_min_ev": 0.0
+      }
+    },
+    {
+      "rule": "source_blocks@nba",
+      "one_day_share_high": false,
+      "adopt": false,
+      "probation": false,
+      "why": [
+        "gain +0.00u under 2.0u",
+        "kept ROI 30.3% not above baseline 30.3%",
+        "gain not in both halves (+0.00u, +0.00u)",
+        "bootstrap P(gain>0) 0.00 under 0.8",
+        "only 0 plays blocked (need 8)"
+      ],
+      "oos_days": 4,
+      "oos_plays": 19,
+      "kept": 19,
+      "base_units": 5.76,
+      "kept_units": 5.76,
+      "gain_units": 0.0,
+      "base_roi": 30.3,
+      "kept_roi": 30.3,
+      "half_gains": [
+        0.0,
+        0.0
+      ],
+      "boot_p_gain": 0.0,
+      "scope": "nba",
+      "scope_plays": 22,
+      "params": {
+        "blocked_sources": []
+      }
+    },
+    {
+      "rule": "low_conf_flags@nba",
+      "one_day_share_high": false,
+      "adopt": false,
+      "probation": false,
+      "why": [
+        "gain +0.00u under 2.0u",
+        "kept ROI 30.3% not above baseline 30.3%",
+        "gain not in both halves (+0.00u, +0.00u)",
+        "bootstrap P(gain>0) 0.00 under 0.8",
+        "only 0 plays blocked (need 8)"
+      ],
+      "oos_days": 4,
+      "oos_plays": 19,
+      "kept": 19,
+      "base_units": 5.76,
+      "kept_units": 5.76,
+      "gain_units": 0.0,
+      "base_roi": 30.3,
+      "kept_roi": 30.3,
+      "half_gains": [
+        0.0,
+        0.0
+      ],
+      "boot_p_gain": 0.0,
+      "scope": "nba",
+      "scope_plays": 22,
+      "params": {
+        "block_low_conf_flags": false
+      }
+    },
+    {
+      "rule": "flag_min_ev@nhl",
+      "one_day_share_high": false,
+      "adopt": false,
+      "probation": false,
+      "why": [
+        "gain -0.58u under 2.0u",
+        "kept ROI -38.1% not above baseline -25.0%",
+        "gain not in both halves (-1.48u, +0.90u)",
+        "bootstrap P(gain>0) 0.41 under 0.8",
+        "only 14 plays kept (need 15)",
+        "only 5 plays blocked (need 8)"
+      ],
+      "oos_days": 6,
+      "oos_plays": 19,
+      "kept": 14,
+      "base_units": -4.76,
+      "kept_units": -5.34,
+      "gain_units": -0.58,
+      "base_roi": -25.0,
+      "kept_roi": -38.1,
+      "half_gains": [
+        -1.48,
+        0.9
+      ],
+      "boot_p_gain": 0.408,
+      "scope": "nhl",
+      "scope_plays": 29,
+      "params": {
+        "flag_min_ev": 0.03
+      }
+    },
+    {
+      "rule": "source_blocks@nhl",
+      "one_day_share_high": false,
+      "adopt": false,
+      "probation": false,
+      "why": [
+        "gain +0.00u under 2.0u",
+        "kept ROI -25.0% not above baseline -25.0%",
+        "gain not in both halves (+0.00u, +0.00u)",
+        "bootstrap P(gain>0) 0.00 under 0.8",
+        "only 0 plays blocked (need 8)"
+      ],
+      "oos_days": 6,
+      "oos_plays": 19,
+      "kept": 19,
+      "base_units": -4.76,
+      "kept_units": -4.76,
+      "gain_units": 0.0,
+      "base_roi": -25.0,
+      "kept_roi": -25.0,
+      "half_gains": [
+        0.0,
+        0.0
+      ],
+      "boot_p_gain": 0.0,
+      "scope": "nhl",
+      "scope_plays": 29,
+      "params": {
+        "blocked_sources": []
+      }
+    },
+    {
+      "rule": "low_conf_flags@nhl",
+      "one_day_share_high": false,
+      "adopt": false,
+      "probation": false,
+      "why": [
+        "gain +0.00u under 2.0u",
+        "kept ROI -25.0% not above baseline -25.0%",
+        "gain not in both halves (+0.00u, +0.00u)",
+        "bootstrap P(gain>0) 0.00 under 0.8",
+        "only 0 plays blocked (need 8)"
+      ],
+      "oos_days": 6,
+      "oos_plays": 19,
+      "kept": 19,
+      "base_units": -4.76,
+      "kept_units": -4.76,
+      "gain_units": 0.0,
+      "base_roi": -25.0,
+      "kept_roi": -25.0,
+      "half_gains": [
+        0.0,
+        0.0
+      ],
+      "boot_p_gain": 0.0,
+      "scope": "nhl",
+      "scope_plays": 29,
+      "params": {
+        "block_low_conf_flags": false
+      }
+    },
+    {
+      "rule": "flag_min_ev@ncaab",
+      "one_day_share_high": true,
+      "adopt": true,
+      "probation": false,
+      "why": [],
+      "oos_days": 6,
+      "oos_plays": 111,
+      "kept": 83,
+      "base_units": -16.05,
+      "kept_units": -3.57,
+      "gain_units": 12.48,
+      "base_roi": -14.5,
+      "kept_roi": -4.3,
+      "half_gains": [
+        3.16,
+        9.32
+      ],
+      "boot_p_gain": 0.985,
+      "scope": "ncaab",
+      "scope_plays": 164,
+      "params": {
+        "flag_min_ev": 0.04
+      }
+    },
+    {
+      "rule": "source_blocks@ncaab",
+      "one_day_share_high": false,
+      "adopt": false,
+      "probation": false,
+      "why": [
+        "gain -1.73u under 2.0u",
+        "kept ROI -16.3% not above baseline -14.5%",
+        "gain not in both halves (+0.00u, -1.73u)",
+        "bootstrap P(gain>0) 0.00 under 0.8",
+        "only 2 plays blocked (need 8)"
+      ],
+      "oos_days": 6,
+      "oos_plays": 111,
+      "kept": 109,
+      "base_units": -16.05,
+      "kept_units": -17.78,
+      "gain_units": -1.73,
+      "base_roi": -14.5,
+      "kept_roi": -16.3,
+      "half_gains": [
+        0.0,
+        -1.73
+      ],
+      "boot_p_gain": 0.0,
+      "scope": "ncaab",
+      "scope_plays": 164,
+      "params": {
+        "blocked_sources": [
+          "opening_value"
+        ]
+      }
+    },
+    {
+      "rule": "low_conf_flags@ncaab",
+      "one_day_share_high": true,
+      "adopt": false,
+      "probation": true,
+      "why": [
+        "bootstrap P(gain>0) 0.73 under 0.8"
+      ],
+      "oos_days": 6,
+      "oos_plays": 111,
+      "kept": 85,
+      "base_units": -16.05,
+      "kept_units": -7.06,
+      "gain_units": 8.99,
+      "base_roi": -14.5,
+      "kept_roi": -8.3,
+      "half_gains": [
+        1.05,
+        7.95
+      ],
+      "boot_p_gain": 0.733,
+      "scope": "ncaab",
+      "scope_plays": 164,
+      "params": {
+        "block_low_conf_flags": true
+      }
+    }
+  ]
+}

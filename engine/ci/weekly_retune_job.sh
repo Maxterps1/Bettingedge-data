@@ -8,7 +8,8 @@
 #       the data repo, so the box-only steps box_pre (pull + adopt + catch-up) and box_push are skipped; the workflow
 #       commits with engine/ci/actions_commit.sh instead.
 #
-# Steps: box_pre, rollback check, retune, playbook backfill, tests, box_push (results.json health.json).
+# Steps: box_pre, rollback check, retune, learn (self-learning from graded plays), playbook backfill, tests,
+# box_push (results.json health.json).
 # Exit code: 0 if every step passed, 1 otherwise (the status file lists which step failed).
 set -uo pipefail
 BM="$(cd "$(dirname "$0")/.." && pwd)"
@@ -51,6 +52,12 @@ if [ "$RUNNER" = "locksai-box" ]; then
 fi
 step rollback_check 30m $PY weekly_retune.py --asof "$D" --rollback-check $APPLY
 step retune 45m $PY weekly_retune.py --asof "$D" $APPLY
+# self-learning from every graded play (walk-forward, rollback guard inside; writes history/learned_rules.json on apply)
+if [ "$MODE" = "dry-run" ]; then
+  step learn 10m $PY -m betting_model.learn --asof "$D"
+else
+  step learn 10m $PY -m betting_model.learn --asof "$D" --apply
+fi
 if [ "$MODE" = "dry-run" ]; then
   SB="$BM/history/sandbox/weekly_retune_dryrun_$D"; mkdir -p "$SB"
   cp -p history/playbook.json history/move_samples_backfill.jsonl "$SB"/ 2>/dev/null

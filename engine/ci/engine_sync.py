@@ -35,6 +35,8 @@ STATE = ["history/tracking.sqlite", "bets/bets.sqlite", "bets/ufc_paper.json", "
          "history/last_coverage.json", "history/playbook.json",
          # weekly retune decision log (rollback guard reads it) and last-run status: kept across box resets
          "history/retune_log.jsonl", "history/weekly_retune_status.json",
+         # self-learning rules (pick_gates 'learned' gate) and their decision log (rollback reads it)
+         "history/learned_rules.json", "history/learn_log.jsonl",
          # model parameters: only the weekly retune (box or backup) changes them; the box adopts a backup retune
          "calibration.json", "CHANGELOG.md", "history/move_samples_backfill.jsonl"]
 GITIGNORE = """# rebuilt on every run; never committed (the Actions cache keeps them between runs)
@@ -54,7 +56,7 @@ ci/.last_message
 """
 
 
-JSONL_UNION = {"history/retune_log.jsonl"}
+JSONL_UNION = {"history/retune_log.jsonl", "history/learn_log.jsonl"}
 
 
 def _union_jsonl(ours: str, theirs: str) -> str:

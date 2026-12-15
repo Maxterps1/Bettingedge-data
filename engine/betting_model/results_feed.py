@@ -39,7 +39,13 @@ def lessons(summ: dict, pb: list[dict], recal: dict, inj: dict) -> list[str]:
         L.append(f"Settled daily picks + flagged plays {r['wins']}-{r['losses']}-{r['pushes']}, {r['units']} units. Under 300 plays this is mostly noise.")
     if summ.get("clv_avg"):
         L.append(f"Average closing line value {summ['clv_avg']} over {summ['clv_samples']} daily picks and flagged plays. Beating the close is the best early sign of an edge.")
-    L.append(recal.get("text", ""))
+    if "over 0 months" not in str(recal.get("text", "")):
+        L.append(recal.get("text", ""))
+    try:  # weekly walk-forward self-learning (betting_model/learn.py): adopted / probation / rejected rules
+        from . import learn
+        L.extend(str(x) for x in (learn.load_rules().get("lessons") or [])[:4])
+    except Exception:
+        pass
     for sport, v in inj.items():
         if not v:
             continue

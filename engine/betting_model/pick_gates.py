@@ -21,6 +21,8 @@ Gates (names are the keys of the dict returned by evaluate()):
                 (college injury reports are not available). A stale injury feed fails.
   goalie        NHL only: both starting goalies listed as Confirmed. Unconfirmed, partly listed or no goalie data fails
   price         the price is -120 or better (near -110 or plus money)
+  learned       our own graded record (betting_model/learn.py, weekly walk-forward self-learning): an adopted rule fails,
+                a probation rule warns. No rules file = pass
 One pick per game (and so no same-game correlated pair) is enforced by select_one_per_game().
 """
 from __future__ import annotations
@@ -36,7 +38,7 @@ MAX_INJURY_AGE_H = 12.0
 IMPACT_MIN = {"nba": 0.3, "ncaab": 0.3, "nhl": 0.05, "nfl": 0.5, "ncaaf": 0.5}     # points (goals for NHL)
 LARGE_OUT = {"nba": 2.0, "ncaab": 2.0, "nhl": 0.15, "nfl": 2.0, "ncaaf": 2.0}
 NEEDS_INJURY_DATA = ("nba", "nhl", "nfl", "ncaaf")       # missing injuries.json row = fail (NCAAB: warn)
-GATES = ("started", "books", "agreement", "other_models", "injury", "goalie", "price")
+GATES = ("started", "books", "agreement", "other_models", "injury", "goalie", "price", "learned")
 UNCERTAIN = re.compile(r"gtd|day-to-day|questionable|doubtful", re.I)
 OUT = re.compile(r"\bout\b|injured reserve|suspen", re.I)
 
@@ -218,10 +220,21 @@ def gate_price(price) -> dict:
     return _g("pass", f"{p:+.0f}")
 
 
+def gate_learned(sport: str, market: str, side: str, line, price, ev=None, away: str = "", home: str = "") -> dict:
+    try:
+        from . import learn
+        s = str(side or "").lower()
+        toward = "over" if s.startswith("over") else "under" if s.startswith("under") else             ("home" if side == home else "away")
+        status, why = learn.check(sport, market, toward, line, price, ev)
+    except Exception as e:  # never let the learning layer break the card
+        return _g("pass", f"learned rules unavailable ({type(e).__name__})")
+    return _g(status, why)
+
+
 # ------------------------------------------------------------------------------------------------ evaluate
 def evaluate(*, sport: str, market: str, side: str, line, price, tip, now, away: str, home: str, odds_row: dict | None,
              inj_row: dict | None, p_model, p_market, market_real: bool, p_blended=None, external_check: str = "",
-             warnings: str = "", injuries_age_h: float | None = None) -> dict[str, dict]:
+             warnings: str = "", injuries_age_h: float | None = None, ev=None) -> dict[str, dict]:
     """All gates for one candidate. `sport` lowercase; `market` spread | puck line | total | moneyline."""
     sport = str(sport).lower()
     market = "spread" if market == "puck line" else market
@@ -233,6 +246,7 @@ def evaluate(*, sport: str, market: str, side: str, line, price, tip, now, away:
         "injury": gate_injury(sport, inj_row, injuries_age_h, warnings),
         "goalie": gate_goalie(sport, inj_row, away, home, warnings),
         "price": gate_price(price),
+        "learned": gate_learned(sport, market, side, line, price, ev, away, home),
     }
 
 
@@ -285,7 +299,7 @@ def candidate_gates(r: dict, odds_row: dict | None, inj_row: dict | None, now, i
                     market_real=r.get("row_source") == "model run" or r["market"] == "moneyline", p_blended=r.get("p_blended"),
                     external_check=str(r.get("external_check") if r.get("external_check") == r.get("external_check") else ""),
                     warnings=str(r.get("warnings") if r.get("warnings") == r.get("warnings") else ""),
-                    injuries_age_h=injuries_age_h)
+                    injuries_age_h=injuries_age_h, ev=r.get("ev_best"))
 
 
 def select_one_per_game(cands: list[dict], max_n: int | None = None) -> tuple[list[dict], list[tuple[str, str]]]:
