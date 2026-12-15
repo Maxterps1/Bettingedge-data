@@ -2,6 +2,9 @@
 # NHL starting goalies (Daily Faceoff) and NBA late scratches (official NBA injury report + ESPN) and mark each pick
 # ok / pulled / downgraded in pregame.json. picks.json is never changed. Free: GitHub Actions on this public repo;
 # a run with nothing due exits right after the checkout. control.json actions_mode "off" stops it too.
+# Added 2026-12-15: near-close odds snapshots. Within about 3 hours of any NBA/NHL/NCAAB/NFL/NCAAF game's start, each 15-minute run also
+# takes a free Action Network odds snapshot (engine/ci/near_close.py), appends it to engine/history/near_close/<date>.json.gz (the box merges
+# those into lines.sqlite) and refreshes closing.json. Games not close = the step exits after one small stdlib check. Public repo: Actions are free.
 name: "locksAI: pregame recheck"
 
 on:
@@ -34,34 +37,44 @@ jobs:
           MODE=$(python3 -c "import json;print(json.load(open('control.json')).get('actions_mode','auto'))" 2>/dev/null || echo auto)
           if [ "$MODE" = "off" ]; then echo "actions_mode off: skipping"; echo "run=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           python3 engine/pregame_recheck.py --due --repo .
+          python3 engine/ci/near_close.py --due || echo "snap=false" >> "$GITHUB_OUTPUT"
 
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0 (pinned)
-        if: steps.due.outputs.run == 'true'
+        if: steps.due.outputs.run == 'true' || steps.due.outputs.snap == 'true'
         with:
           python-version: "3.13"
           cache: pip
           cache-dependency-path: engine/ci/requirements-lock.txt
 
       - name: Install
-        if: steps.due.outputs.run == 'true'
+        if: steps.due.outputs.run == 'true' || steps.due.outputs.snap == 'true'
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils >/dev/null
+          if [ "${{ steps.due.outputs.run }}" = "true" ]; then sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils >/dev/null; fi
           pip install -q -r engine/ci/requirements-lock.txt
+
+      - name: Near-close odds snapshots (games starting within about 3 hours)
+        if: steps.due.outputs.snap == 'true'
+        continue-on-error: true
+        env:
+          SNAP_SPORTS: ${{ steps.due.outputs.snap_sports }}
+        run: python engine/ci/near_close.py --repo . --sports "$SNAP_SPORTS"
 
       - name: Recheck goalies and late scratches
         if: steps.due.outputs.run == 'true'
         run: python engine/pregame_recheck.py --repo .
 
-      - name: Commit pregame.json (explicit paths, rebase, never force)
-        if: steps.due.outputs.run == 'true'
+      - name: Commit pregame.json, closing.json and near-close snapshots (explicit paths, rebase, never force)
+        if: steps.due.outputs.run == 'true' || steps.due.outputs.snap == 'true'
         run: |
           python engine/manifest.py --repo . || exit 1
           python engine/ci/validate_feeds.py --repo . || { echo "feed validation failed: nothing committed"; exit 1; }
           git config user.name "locksAI bot"
           git config user.email "locksai-bot@users.noreply.github.com"
           git add -- pregame.json manifest.json
+          [ -e closing.json ] && git add -- closing.json
+          [ -d engine/history/near_close ] && git add -- engine/history/near_close   # also records pruned old files
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
-          git commit -q -m "Pregame recheck $(date '+%-I:%M %p') PT (GitHub Actions)"
+          git commit -q -m "Pregame recheck / near-close snapshots $(date '+%-I:%M %p') PT (GitHub Actions)"
           for attempt in 1 2 3; do
             if git push -q origin HEAD:main; then echo "pushed"; exit 0; fi
             git fetch -q origin main
