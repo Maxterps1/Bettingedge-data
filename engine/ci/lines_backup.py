@@ -82,12 +82,38 @@ def import_rows(path: Path = FILE, db: Path | None = None) -> dict:
     return n
 
 
+def import_near_close(repo: Path, db: Path | None = None) -> dict:
+    """Merge the Actions near-close snapshot files (engine/history/near_close/*.json.gz) into history/lines.sqlite (INSERT OR IGNORE)."""
+    import glob
+    from betting_model import linehistory
+    if db is not None:
+        linehistory.DB = db
+    con = linehistory.connect()
+    n = {"files": 0, "cons": 0, "snaps": 0}
+    for f in sorted(glob.glob(str(Path(repo) / "engine" / "history" / "near_close" / "*.json.gz"))):
+        try:
+            doc = load(Path(f))
+        except Exception:
+            continue
+        n["files"] += 1
+        for tbl, cols in (("cons", doc["cons_cols"]), ("snaps", doc["book_cols"])):
+            before = con.execute(f"SELECT count(*) FROM {tbl}").fetchone()[0]
+            con.executemany(f"INSERT OR IGNORE INTO {tbl} ({','.join(cols)}) VALUES ({','.join('?' * len(cols))})", doc[tbl])
+            n[tbl] += con.execute(f"SELECT count(*) FROM {tbl}").fetchone()[0] - before
+    con.commit()
+    con.close()
+    return n
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["export", "import"])
+    ap.add_argument("cmd", choices=["export", "import", "import-near-close"])
     ap.add_argument("--repo", default=".")
     ap.add_argument("--file", default=str(FILE))
     a = ap.parse_args()
+    if a.cmd == "import-near-close":
+        print("near-close import:", import_near_close(Path(a.repo)))
+        return 0
     if a.cmd == "export":
         print("backup lines export:", export(Path(a.repo), out=Path(a.file)))
     else:

@@ -30,13 +30,19 @@ def connect() -> sqlite3.Connection:
     return con
 
 
-def store(ts: str, snaps: list[dict]) -> None:
-    con = connect()
+def rows_for(ts: str, snaps: list[dict]) -> tuple[list, list]:
+    """(cons rows, per-book rows) for one snapshot run, in CONS_COLS / BOOK_COLS order."""
     crow, brow = [], []
     for s in snaps:
         crow.append([ts] + [s.get(c) for c in CONS_COLS[1:]])
         for bk, b in s.get("books", {}).items():
             brow.append([ts, s["sport"], s["an_id"], int(bk)] + [b.get(c) for c in BOOK_COLS[4:]])
+    return crow, brow
+
+
+def store(ts: str, snaps: list[dict]) -> None:
+    con = connect()
+    crow, brow = rows_for(ts, snaps)
     con.executemany(f"INSERT OR REPLACE INTO cons VALUES ({','.join('?' * len(CONS_COLS))})", crow)
     con.executemany(f"INSERT OR REPLACE INTO snaps VALUES ({','.join('?' * len(BOOK_COLS))})", brow)
     con.commit()

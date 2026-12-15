@@ -57,6 +57,20 @@ step trial_guard 15m $PY trial_guard.py --asof "$D" $APPLY
 # 2026-12-15 model upgrade trials: refresh the book lead/lag report, then grade trials vs the old model (auto-rollback)
 step book_intel 20m $PY -c "from betting_model import book_intel; book_intel.run()"
 step model_trials 20m $PY -c "from betting_model import model_trials; print(model_trials.items())"
+# 2026-12-15: probability calibration check (rows -> buckets, Brier / log loss / ECE, out-of-sample shrink fit, rollback), weak-market
+# check (first-half lines, props) and the Pinnacle-as-anchor test (runs the real test once 14+ days of Pinnacle closes exist)
+step calibration_rows 40m $PY calibration_backtest.py --asof "$D"
+if [ "$MODE" = "dry-run" ]; then
+  step calibration_fit 10m $PY -c "from betting_model import prob_calibration as pc; b = pc.build(write_fit=False); print(b['summary']['verdict'])"
+else
+  step calibration_fit 10m $PY -c "from betting_model import prob_calibration as pc; b = pc.build(); print(b['summary']['verdict']); print('rollback:', pc.check_rollback())"
+fi
+step weak_markets 30m $PY weak_markets_backtest.py --asof "$D"
+if [ "$MODE" = "dry-run" ]; then
+  step pinnacle_anchor 10m $PY -c "from betting_model import pinnacle_anchor as pa; print(pa.run(write=False))"
+else
+  step pinnacle_anchor 10m $PY -c "from betting_model import pinnacle_anchor as pa; print(pa.run())"
+fi
 # per-sport totals Under re-check on history (walk-forward model totals, then the strict out-of-sample rule test)
 step totals_backtest 60m $PY totals_backtest.py --asof "$D" --sports nba,nhl,ncaab,nfl,ncaaf
 if [ "$MODE" = "dry-run" ]; then

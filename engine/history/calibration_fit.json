@@ -1,0 +1,151 @@
+{
+ "status": "trial",
+ "fit_season": "2025-26",
+ "test_season": "2026-27",
+ "fitted_at": "2026-12-15",
+ "fit": {
+  "nba": {
+   "moneyline": {
+    "fit_games": 1295,
+    "test_games": 354,
+    "k": 0.8,
+    "adopted": true,
+    "k_fit": 0.8,
+    "test_logloss_raw": 0.598,
+    "test_logloss_calibrated": 0.5977,
+    "test_logloss_market": 0.5967,
+    "test_brier_raw": 0.2063,
+    "test_brier_calibrated": 0.2061,
+    "test_ece_raw": 0.048,
+    "test_ece_calibrated": 0.05
+   },
+   "spread_total": {
+    "fit_games": 2576,
+    "test_games": 708,
+    "k": 0.3,
+    "adopted": true,
+    "k_fit": 0.3,
+    "test_logloss_raw": 0.6929,
+    "test_logloss_calibrated": 0.6923,
+    "test_logloss_market": 0.6921,
+    "test_brier_raw": 0.2499,
+    "test_brier_calibrated": 0.2496,
+    "test_ece_raw": 0.025,
+    "test_ece_calibrated": 0.025
+   }
+  },
+  "ncaab": {
+   "moneyline": {
+    "fit_games": 5318,
+    "test_games": 1651,
+    "k": 1.0,
+    "adopted": false,
+    "k_fit": 0.0,
+    "test_logloss_raw": 0.4678,
+    "test_logloss_calibrated": 0.4696,
+    "test_logloss_market": 0.4696,
+    "test_brier_raw": 0.1581,
+    "test_brier_calibrated": 0.1582,
+    "test_ece_raw": 0.036,
+    "test_ece_calibrated": 0.039
+   },
+   "spread_total": {
+    "fit_games": 10894,
+    "test_games": 3424,
+    "k": 0.1,
+    "adopted": true,
+    "k_fit": 0.1,
+    "test_logloss_raw": 0.6939,
+    "test_logloss_calibrated": 0.6932,
+    "test_logloss_market": 0.6931,
+    "test_brier_raw": 0.2504,
+    "test_brier_calibrated": 0.25,
+    "test_ece_raw": 0.017,
+    "test_ece_calibrated": 0.017
+   }
+  },
+  "ncaaf": {
+   "moneyline": {
+    "fit_games": 68,
+    "test_games": 815,
+    "k": 1.0,
+    "adopted": false,
+    "note": "fewer than 150 fit games; k left at 1"
+   },
+   "spread_total": {
+    "fit_games": 196,
+    "test_games": 1770,
+    "k": 0.0,
+    "adopted": true,
+    "k_fit": 0.0,
+    "test_logloss_raw": 0.696,
+    "test_logloss_calibrated": 0.6933,
+    "test_logloss_market": 0.6933,
+    "test_brier_raw": 0.2514,
+    "test_brier_calibrated": 0.2501,
+    "test_ece_raw": 0.044,
+    "test_ece_calibrated": 0.022
+   }
+  },
+  "nfl": {
+   "moneyline": {
+    "fit_games": 283,
+    "test_games": 205,
+    "k": 1.0,
+    "adopted": false,
+    "k_fit": 0.0,
+    "test_logloss_raw": 0.6064,
+    "test_logloss_calibrated": 0.6067,
+    "test_logloss_market": 0.6067,
+    "test_brier_raw": 0.2094,
+    "test_brier_calibrated": 0.2093,
+    "test_ece_raw": 0.049,
+    "test_ece_calibrated": 0.024
+   },
+   "spread_total": {
+    "fit_games": 565,
+    "test_games": 406,
+    "k": 0.0,
+    "adopted": true,
+    "k_fit": 0.0,
+    "test_logloss_raw": 0.6961,
+    "test_logloss_calibrated": 0.6923,
+    "test_logloss_market": 0.6923,
+    "test_brier_raw": 0.2515,
+    "test_brier_calibrated": 0.2496,
+    "test_ece_raw": 0.03,
+    "test_ece_calibrated": 0.021
+   }
+  },
+  "nhl": {
+   "moneyline": {
+    "fit_games": 1366,
+    "test_games": 448,
+    "k": 1.0,
+    "adopted": false,
+    "k_fit": 1.0,
+    "test_logloss_raw": 0.6509,
+    "test_logloss_calibrated": 0.6509,
+    "test_logloss_market": 0.6492,
+    "test_brier_raw": 0.2295,
+    "test_brier_calibrated": 0.2295,
+    "test_ece_raw": 0.048,
+    "test_ece_calibrated": 0.048
+   },
+   "spread_total": {
+    "fit_games": 2707,
+    "test_games": 896,
+    "k": 1.0,
+    "adopted": false,
+    "k_fit": 1.0,
+    "test_logloss_raw": 0.6699,
+    "test_logloss_calibrated": 0.6699,
+    "test_logloss_market": 0.6698,
+    "test_brier_raw": 0.2386,
+    "test_brier_calibrated": 0.2386,
+    "test_ece_raw": 0.034,
+    "test_ece_calibrated": 0.034
+   }
+  }
+ }
+}

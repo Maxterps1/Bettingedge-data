@@ -264,6 +264,11 @@ def run(args):
             print(f"lookahead UFC snapshots skipped: {e!r}")
     snaps = [s for s in snaps if not s.get("lookahead") or la_mod.has_lines(s)]   # nothing to track before a line exists
     linehistory.store(ts, snaps + ufc_snaps)
+    try:   # NCAAB first-half total leans (tracking only, weak-market check 2026-12-15)
+        from betting_model import first_half_leans
+        first_half_leans.log_today()
+    except Exception as e:
+        print(f"first-half leans log skipped: {e!r}")
     proj = load_projections(dstr)
     proj_rows = proj.to_dict("records") if len(proj) else []
     proj_rows += la_mod.load_lookahead_projections(today)

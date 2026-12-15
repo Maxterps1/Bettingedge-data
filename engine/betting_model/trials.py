@@ -28,6 +28,7 @@ ROOT = Path(__file__).resolve().parent.parent
 STATE = ROOT / "history" / "trials_state.json"
 MODEL_VERSION = "locksAI 2026-12-15 (trial: edge sizing, learned per-sport gates, 2-4 leg parlay rules, market-behavior rules)"
 SINCE = "2026-12-15"
+FREEZE_UNTIL = "2026-12-29"   # owner-approved trial freeze (2026-12-15): no new model trials until this date, except prob_calibration
 SOURCES = ("daily_pick", "bet_alert", "locksai_flag")
 MIN_PLAYS = 50          # rollback is judged only after this many trial-era plays
 ROLLBACK_ROI_GAP = 2.0  # percentage points of ROI the trial may trail the control before it is rolled back
@@ -170,9 +171,18 @@ def build(today: dt.date | None = None, write_state: bool = True) -> tuple[dict,
         items.extend(model_trials.items(today, write_state=write_state))
     except Exception:
         pass
+    note = "Trial changes are live but unproven. Each is scored against the old behavior and rolled back automatically if it does worse."
+    today_d = today or dt.date.today()
+    freeze = None
+    if today_d.isoformat() < FREEZE_UNTIL:
+        freeze = {"until": FREEZE_UNTIL, "note": ("Trial freeze: no new model trials are added until Dec 29, 2026 so the ~20 running trials can build a record. "
+                                                  "The one exception is the probability calibration check.")}
+        note += " " + freeze["note"]
     trials = {"model_version": MODEL_VERSION,
-              "note": "Trial changes are live but unproven. Each is scored against the old behavior and rolled back automatically if it does worse.",
+              "note": note,
               "items": [{k: v for k, v in i.items() if v is not None} for i in items]}
+    if freeze:
+        trials["freeze"] = freeze
     compare = {"model_version": MODEL_VERSION, "since": SINCE,
                "note": ("Same graded plays, two ways: the old model (every play, flat 1 unit) vs the new model (learned "
                         "gates, bet size by edge). 'since' is when the new model went live; 'history' replays both on "

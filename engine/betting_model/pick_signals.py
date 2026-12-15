@@ -16,6 +16,9 @@ Signals (multipliers on EV for ranking only; gates and the EV bar are unchanged)
                    Test: |pred| >= 1 called the direction 76% (NBA, 45 games) / 88% (NCAAB, 19 games), +1.6 / +3.0 pts.
   ncaab_tier       NCAAB mid-major x1.15 (backtest: mid-majors best at the opener). Low-major x1.0 (no boost: -0.6% at the
                    open, -6.1% vs close in the 2026-27 test), tagged ncaab_low_major_tracking so the weekly retune re-checks it.
+  prob_calibration (2026-12-15, prob_calibration.py) p_calibrated = p_market + k*(p_blended - p_market), k fit per sport and market
+                   group on 2025-26 and tested on 2026-27. Ranks by calibrated EV; plays still +EV after calibration are tagged
+                   cal_keep, the rest cal_drop (only where k < 1). Which plays are posted is not changed.
 Steam / reverse line moves / sharp-vs-public splits: tested as move predictors (191 games) and showed no signal for
 spreads, and graded sharp-money moves won 39%, so they are not boosts (information only).
 """
@@ -35,6 +38,7 @@ SIGNALS = {
     "soft_book_lag": {"label": "Soft book lagging the sharp line", "up": 1.10},
     "move_timing": {"label": "Line-move prediction (bet now vs wait)", "up": 1.05},
     "ncaab_tier": {"label": "Small-college focus (mid-major NCAAB weighted up; low-major tracked only)", "mid": 1.15, "low": 1.0},
+    "prob_calibration": {"label": "Calibrated win chance (model gap shrunk toward the market)"},
 }
 MOVE_COEF = {"nba": (-0.142, 0.104), "ncaab": (-0.094, 0.161)}     # move = a*gap + c (b2b/size terms ~0, dropped)
 POINT_PROB = {"nba": 0.030, "ncaab": 0.030, "nfl": 0.030, "ncaaf": 0.025, "nhl": 0.0}   # prob per half-point x2
@@ -178,6 +182,33 @@ def score(r: dict, odds: dict | None, state: dict) -> dict:
     return {"mult": round(mult, 4), "signals": sig, "notes": notes, "ev_vs_pinnacle": ev_pin}
 
 
+def calibrate_candidate(r: dict, state: dict) -> dict:
+    """Calibration trial for one candidate: sets p_calibrated / ev_calibrated / cal_k on the row (always, so the control and the
+    trial can be compared) and returns {"ev": calibrated EV if the trial is live and k < 1 else None, "signals", "note"}."""
+    out = {"ev": None, "signals": [], "note": ""}
+    try:
+        from . import prob_calibration as pc
+        from .odds import expected_value
+        sp, mk = str(r.get("sport", "")).lower(), str(r.get("market", ""))
+        pb, pm, price = r.get("p_blended"), r.get("p_market_fair"), r.get("price")
+        if pb is None or pm is None or price is None:
+            return out
+        k = pc.k_for(sp, mk)
+        p_push = float(r.get("p_push") or 0.0)
+        scale = max(1e-6, 1 - p_push)           # the model and market numbers include the push share; calibrate on the no-push scale
+        p_cal = float(pc.shrink(float(pb) / scale, float(pm) / scale, k)) * scale
+        ev_cal = expected_value(p_cal, float(price), p_push)
+        r["cal_k"], r["p_calibrated"], r["ev_calibrated"] = k, round(p_cal, 4), round(ev_cal, 4)
+        if k < 1.0 and live("prob_calibration", state):
+            out["ev"] = ev_cal
+            out["signals"] = ["cal_keep" if ev_cal >= 0 else "cal_drop"]
+            out["note"] = (f"calibrated win chance {100 * p_cal:.1f}% (blend {100 * float(pb):.1f}%), calibrated EV {100 * ev_cal:+.1f}%: "
+                           + ("still positive after calibration" if ev_cal >= 0 else "the model-vs-market gap shrinks to little or nothing once calibrated"))
+    except Exception:
+        pass
+    return out
+
+
 def apply(cands: list[dict], odds_by: dict, norm, now: dt.datetime) -> list[dict]:
     """Annotate, log, and re-rank candidates (trial). Control order = EV, then confidence (the old ranking)."""
     if not cands:
@@ -189,11 +220,18 @@ def apply(cands: list[dict], odds_by: dict, norm, now: dt.datetime) -> list[dict
             s = score(r, odds_by.get(norm(r.get("matchup", ""))), state)
         except Exception as e:     # never break picks on a trial signal
             s = {"mult": 1.0, "signals": [], "notes": [f"trial signals skipped ({type(e).__name__})"], "ev_vs_pinnacle": None}
+        _cal = calibrate_candidate(r, state)
+        if _cal["signals"]:
+            s["signals"] = list(s["signals"]) + _cal["signals"]
+        if _cal["note"]:
+            s["notes"] = list(s["notes"]) + [_cal["note"]]
+        r["bet_timing"] = "now" if "move_timing_now" in s["signals"] else ("wait" if "move_timing_wait" in s["signals"] else "")
         r["trial_mult"] = s["mult"]
         r["trial_signals"] = ",".join(s["signals"])
         r["signal_notes"] = " | ".join(s["notes"])
         r["ev_vs_pinnacle"] = s["ev_vs_pinnacle"]
-        r["trial_score"] = round(float(r.get("ev_best") or 0) * s["mult"], 5)
+        base_ev = _cal["ev"] if _cal["ev"] is not None else float(r.get("ev_best") or 0)
+        r["trial_score"] = round(base_ev * s["mult"], 5)
     order = sorted(cands, key=lambda r: (-r["trial_score"], -r["rank_control"] * 0))
     for i, r in enumerate(order):
         r["rank_trial"] = i + 1

@@ -167,6 +167,8 @@ ITEMS = {
                     "2026-27 test: when the model called a 1+ pt move it was right 76% (NBA) / 88% (NCAAB), small samples"),
     "ncaab_low_major": ("signal", "Low-major NCAAB (tracking only, no boost)", "all other NCAAB candidates",
                         "2026-27 test: low-majors -0.6% at the opener (121 games), -6.1% vs close at edge 4+ (63): no boost; re-checked weekly"),
+    "prob_calibration": ("signal", "Calibrated win chance (model gap shrunk toward the market; ranking only)", "old ranking by uncalibrated EV",
+                         "2025-26 fit, 2026-27 test (36k game-markets): raw model probabilities overconfident (ECE 0.084), pick probabilities near calibrated (0.020); shrink helps or ties out of sample in NBA, NCAAB, NFL, NCAAF spreads and totals"),
     "ncaab_tier": ("signal", "Mid-major NCAAB weighted up (x1.15)", "old ranking (EV only)",
                    "2026-27 test: betting the model at the opener in mid-majors +13% ROI (86 games), low-majors -1%, majors -1%; tracked plays: majors -3.3%, mid -0.5%, low -7.3%"),
 }
@@ -208,11 +210,13 @@ def items(today: dt.date | None = None, write_state: bool = True) -> list[dict]:
         else:
             if not gs.empty:
                 tag = {"ncaab_tier": "ncaab_mid_major", "ncaab_low_major": "ncaab_low_major_tracking", "move_timing": "move_timing_now", "sharp_pinnacle": "sharp_pinnacle+",
-                       "soft_book_lag": "soft_book_lag"}[key]
+                       "soft_book_lag": "soft_book_lag", "prob_calibration": "cal_keep"}[key]
                 boosted = gs[gs.signals.fillna("").str.contains(tag, regex=False)]
                 rest = gs[~gs.index.isin(boosted.index)]
                 if key in ("ncaab_tier", "ncaab_low_major"):
                     rest = rest[rest.sport == "ncaab"]
+                if key == "prob_calibration":      # kept plays vs the plays calibration would have dropped
+                    rest = gs[gs.signals.fillna("").str.contains("cal_drop", regex=False)]
                 trec, crec = _rec(boosted), _rec(rest)
                 a, b = _roi(trec), _roi(crec)
                 if key == "ncaab_low_major":

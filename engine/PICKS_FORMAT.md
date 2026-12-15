@@ -249,3 +249,99 @@ Trial adjustments (started 2026-12-14) are live projections, not proven edges. A
 trial adjustments) is logged in history/trial_shadow.csv and compared weekly by trial_guard.py in the weekly retune job;
 a trial that does worse than the control (win log loss worse by more than 0.002 over at least 40 graded games) is
 rolled back automatically.
+
+
+## Added 2026-12-15 (later): freshness, bet timing, closing lines, calibration, Pinnacle anchor test, trial freeze
+
+All new fields are optional. The site must hide any field that is missing or empty and never invent values.
+
+### Freshness: every published feed has a top-level `updated_at`
+Every JSON file in the data repo root (picks, model, games, football_week, lookahead, odds_check, injuries, player_props, moves, public,
+results, health, ufc, pregame, closing, status, control, manifest) has a top-level `updated_at`: an ISO 8601 UTC timestamp ending in
+"Z", e.g. "2026-12-15T07:52:22Z". It is when that feed's content was built. `manifest.json` has it too (equal to its
+`generated_at`). `ci/validate_feeds.py` fails a feed that lacks it. The site shows "Last updated <time>" from this field (use the page's
+own feed, or manifest.json `feeds[].updated_at` and `status` for all feeds at once).
+
+### picks.json: `bet_timing` on each pick (appended after `units` and `sharp_signal`, in that order)
+- `bet_timing` (text): "now", "wait" or "". From the line-move predictor (pick_signals.py move_timing, NBA and NCAAB spreads only):
+  "now" = the model expects the line to move toward this side, so bet early; "wait" = the line may move away from this side's backers,
+  a better number may come; "" = no call. Show a small "Bet now" / "Wait" tag, hide when "". Information for timing only; it never
+  changes which plays are posted.
+
+### picks.json: top-level `no_bet_note` is always present when `picks` is empty
+Text: "Nothing worth betting on this card: no play cleared every check. locksAI does not force picks; passing is a normal, good result."
+Written by feed.build_picks, ci/early_picks.py and (box pushes of picks.json) ci/normalize_picks.py. Absent when there are picks.
+
+### closing.json (new feed): the last line and price before each game started
+```
+{"updated_at": "...Z", "note": "...",
+ "games": [{"sport": "NCAAB", "game": "Away at Home", "start_time": "2026-12-15T14:00-08:00",
+            "snapshot_at": "2026-12-15T21:51:03Z", "minutes_before_start": 9, "books_quoted": 9,
+            "close_spread_home": 1.5, "close_spread_odds_home": -115, "close_spread_odds_away": -106.5,
+            "close_total": 151.5, "close_over_odds": -110, "close_under_odds": -110,
+            "close_ml_home": 101, "close_ml_away": -122, "close_win_prob_home": 0.4752}]}
+```
+Games that started in the last 3 days. Numbers are JSON numbers or null (hide when null). `close_spread_home` is the home team's
+spread (negative = home favoured); `close_spread_odds_*` the consensus prices; `close_win_prob_home` the no-vig consensus home win
+chance. `minutes_before_start` says how close the last snapshot was (a close taken more than about 30 minutes early is approximate).
+A user-logged bet compares its own line and price with these to show "beat the close": spread bets: your number minus the close from your
+side; totals: over bettors beat the close when the close total is higher than the number they took, under bettors when it is lower;
+moneyline: compare implied probabilities of your price and the close price.
+Source: free Action Network snapshots taken about every 15 minutes inside the last 3 hours before a game (GitHub Actions pregame workflow,
+engine/history/near_close/*.json.gz) plus the box's line history. Cadence in manifest.json: 1440 minutes (it only changes around games).
+
+### results.json: `close_line` and `close_price` on each `recent[]` row (optional, after `units`; `note` stays last)
+Text, "" when unknown. `close_line`: the closing number for the pick's side ("+36.5", "-4", or the total "151.5"). `close_price`: the
+closing American price for that side ("-112"), filled for spread and moneyline picks when the closing consensus price was stored.
+Compare with the pick's own line and price to show beat the close on a graded pick.
+
+### results.json: `scorecard.categories.props_spotlight_unders` is always present (empty record until graded)
+Also new: `first_half_leans` ("College basketball first-half total leans", tracking only; see Weak markets below).
+
+### results.json: optional `calibration` block (trailing key; rebuilt weekly, trial status and live paper-bet buckets refreshed nightly)
+```
+"calibration": {
+  "updated_at": "...Z", "note": "...", "method": "p_calibrated = p_market + k x (p_blended - p_market) ...",
+  "summary": {"verdict": "plain English finding", "model_raw": {"fit": S, "test": S}, "pick_probability": {"fit": S, "test": S},
+              "adopted_groups": 5, "fit_season": "2025-26", "test_season": "2026-27", "games": 35945},
+  "gap_buckets_all": [{"bin": "gap 2-4 pts", "n": 2699, "blend_predicted": 0.519, "market_predicted": 0.493, "actual": 0.488}, ...],
+  "trial": {"key": "prob_calibration", "status": "trial"|"rolled back", "rule": "..."},
+  "live_paper_bets": {"ALL": {n, brier, log_loss, ece, avg_predicted, actual_rate, "buckets": [B]}, "NCAAB": {...}},
+  "sports": {"NBA": {"summary": "plain text", "fit": {"spread_total": {"fit_games", "test_games", "k", "adopted", "k_fit",
+                       "test_logloss_raw", "test_logloss_calibrated", "test_logloss_market", "test_brier_raw", "test_brier_calibrated",
+                       "test_ece_raw", "test_ece_calibrated"}, "moneyline": {...}},
+             "method_comparison": {"spread_total": {"uncalibrated", "shrink_to_market", "platt", "isotonic", "market", "test_games", "platt_slope"}},
+             "gap_buckets": [...],
+             "markets": {"spread"|"total"|"moneyline": {"model_raw": {"fit_season": S, "test_season": S, "buckets": [B]},
+                                                        "pick_probability": {same}, "market": {"fit_season": S, "test_season": S}}}}}}
+S = {"n", "brier", "log_loss", "ece", "avg_predicted", "actual_rate"};  B = {"bin": "45-50%", "predicted": 0.478, "actual": 0.470, "n": 123}
+```
+"model_raw" is locksAI's own probability; "pick_probability" is the model/market blend picks use; "market" is the no-vig book number.
+Lower brier, log_loss and ece are better. `k` (0 to 1) is the calibration factor: 1 = unchanged, 0 = trust the market fully. Spreads, puck lines and
+totals share one k per sport ("spread_total"); moneylines have their own. A group is only adopted (k < 1) when its 2026-27 test log loss is not
+worse than the uncalibrated blend.
+Trial (pick_signals.py, key `prob_calibration`): candidates get `p_calibrated`, `ev_calibrated`, `cal_k`; the trial ranking uses calibrated EV;
+plays still +EV after calibration carry the signal `cal_keep`, the rest `cal_drop` (candidate tags in best_bets.py and the tracking log). Which plays are posted is not
+changed. Status and the record of kept vs dropped plays are in results.json `trials.items[key=prob_calibration]`.
+
+### results.json: `trials.freeze` and a freeze sentence in `trials.note`
+`trials.freeze` = {"until": "2026-12-29", "note": "..."} while the owner-approved trial freeze is on (no new model trials until Dec 29, 2026, except the
+calibration trial). Absent afterwards. Show the note in the trials section.
+
+### results.json: optional `pinnacle_anchor` block (trailing key; weekly retune)
+`{"updated_at", "status": "pending"|"tested"|"error", "needed_days": 14, "days_so_far": 0, "games_with_close": 0, "first_snapshot": "2026-12-15",
+"eligible_on": "2026-12-29", "note": "...", "result": {...}}`. Pending until 14 game days have a Pinnacle closing snapshot; then `result` =
+{"games", "closing_prediction": {"games", "win_prob_mae_pinnacle_anchor", "win_prob_mae_consensus_anchor", "spread_mae_*", "total_mae_*"},
+"results": {"games", "log_loss_pinnacle_anchor", "log_loss_consensus_anchor", "log_loss_pinnacle_close", "brier_*", "spread_abs_error_*",
+"total_abs_error_*"}, "verdict"}. Show "Pending" with days_so_far of needed_days while pending.
+
+### Weak markets (first-half lines, props): tracking only
+First-half lines are free from Action Network (periods=firsthalf): NCAAB since Nov 22, 2025, NBA since Oct 24, 2026, NHL none found. Results in
+history/weak_markets.json. NCAAB first-half total leans (when the posted 1H total is 1+ points from 0.472 x the full-game total) are logged as
+`first_half_lean` and appear in scorecard.categories.first_half_leans (status "tracking only"). Player props: 4 days of prop-line history
+only; the existing props Under tracking continues.
+
+### Near-close snapshots (GitHub Actions pregame workflow)
+Every 15 minutes, if any game starts within 3 hours and 10 minutes, a free odds snapshot (consensus + every book) is appended to
+engine/history/near_close/<Pacific date>.json.gz (same rows as history/lines.sqlite) and closing.json is refreshed. The box merges the files into
+lines.sqlite in box_pre.sh (ci/lines_backup.py import-near-close). Files older than 30 days are pruned.

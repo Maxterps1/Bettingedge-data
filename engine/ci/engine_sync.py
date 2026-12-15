@@ -41,7 +41,8 @@ STATE = ["history/tracking.sqlite", "bets/bets.sqlite", "bets/ufc_paper.json", "
          # injury / weather trial shadow control (trial_guard.py, Dec 14 2026)
          "history/trial_shadow.csv", "history/trial_log.jsonl",
          "history/trial_model_log.sqlite", "history/pick_signals.sqlite", "history/sharp_lines.sqlite",
-         "history/book_intel.json", "history/player_value.json",
+         "history/book_intel.json", "history/player_value.json", "history/calibration_fit.json", "history/calibration_block.json",
+         "history/pinnacle_anchor.json", "history/weak_markets.json",
          # player-prop Under log (props_under.py) and the per-sport totals Under backtest rules (totals_under_backtest.py)
          "alerts/props_under_log.json", "history/totals_lean_rules.json",
          "alerts/totals_spotlight_log.json", "history/spotlight_rules.json", "history/spotlight_trial_state.json",

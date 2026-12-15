@@ -30,6 +30,7 @@ CATEGORIES = {
     "props_under_lean": ("props_unders", "Player props Unders", "tracking only"),
     "totals_spotlight_lean": ("spotlight_unders", "Spotlight Unders (trial: public-overs games)", "trial"),
     "props_spotlight_lean": ("props_spotlight_unders", "Star-player prop Unders in spotlight games", "tracking only"),
+    "first_half_lean": ("first_half_leans", "College basketball first-half total leans (weak-market check)", "tracking only"),
     "locksai_flag": ("flagged_plays", "locksAI flagged plays (paper)", "tracking only"),
     "opening_value": ("opening_value_signals", "Opening-line value signals", "tracking only"),
     "big_move": ("move_signals", "Big line-move signals", "tracking only"),
@@ -125,7 +126,7 @@ def build(db: Path = DB) -> dict:
     cats = {}
     for src, (key, label, status) in CATEGORIES.items():
         rs = [r for r in rows if r["source"] == src]
-        if not rs and src not in ("daily_pick", "bet_alert", "totals_lean", "props_under_lean", "totals_spotlight_lean"):
+        if not rs and src not in ("daily_pick", "bet_alert", "totals_lean", "props_under_lean", "totals_spotlight_lean", "props_spotlight_lean", "first_half_lean"):
             continue
         by = {}
         for sp in sorted({str(r["sport"] or "").upper() for r in rs} - {""}):

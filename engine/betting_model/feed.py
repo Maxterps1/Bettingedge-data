@@ -22,8 +22,8 @@ DEFAULT_DIR = Path(__import__("os").environ.get("BE_DATA_REPO", "/workspace/bett
 SPORT_LABEL = {"nba": "NBA", "nhl": "NHL", "ncaab": "NCAAB", "nfl": "NFL", "ncaaf": "NCAAF"}
 
 PICK_KEYS = ["sport", "game", "tip_time", "pick", "line", "price", "book", "checked_at", "confidence", "edge", "reasoning", "risk"]
-PICK_OPTIONAL = ["units", "sharp_signal"]   # 2026-12-15: optional, after PICK_KEYS, in this order (PICKS_FORMAT.md)
-RESULTS_OPTIONAL = ("scorecard", "trials", "model_compare", "timing_guide", "market_study")            # 2026-12-15: optional trailing results.json keys (PICKS_FORMAT.md)
+PICK_OPTIONAL = ["units", "sharp_signal", "bet_timing"]   # 2026-12-15: optional, after PICK_KEYS, in this order (PICKS_FORMAT.md)
+RESULTS_OPTIONAL = ("scorecard", "trials", "model_compare", "timing_guide", "market_study", "calibration", "pinnacle_anchor")            # 2026-12-15: optional trailing results.json keys (PICKS_FORMAT.md)
 PREGAME_KEYS = ["date", "sport", "game", "pick", "tip_time", "status", "reason", "checked_at"]
 FLAG_KEYS = ["sport", "game", "model_line", "market_line", "gap", "note"]
 GAME_KEYS = ["sport", "game", "tip_time", "locksai_margin", "locksai_total", "locksai_win_prob_home",
@@ -149,6 +149,10 @@ def agreement(sport: str, model_margin, market_spread) -> str:
 
 
 # ----------------------------------------------------------------------------- builders
+NO_BET_NOTE = ("Nothing worth betting on this card: no play cleared every check. "
+               "locksAI does not force picks; passing is a normal, good result.")
+
+
 def build_picks(flagged: pd.DataFrame, date: str) -> dict:
     """The 10 AM routine owns published picks.json; this builder matches that format so tests stay honest.
 
@@ -189,7 +193,10 @@ def build_picks(flagged: pd.DataFrame, date: str) -> dict:
                 "reasoning": cap_text(reasoning),
                 "risk": cap_text(risk),
             })
-    return {"date": date, "updated_at": now_utc_iso(), "picks": picks}
+    doc = {"date": date, "updated_at": now_utc_iso(), "picks": picks}
+    if not picks:
+        doc["no_bet_note"] = NO_BET_NOTE
+    return doc
 
 
 FOOTBALL_SPORTS = ("NFL", "NCAAF")
@@ -357,6 +364,7 @@ def validate(name: str, doc: dict) -> list[str]:
         for i, p in enumerate(doc.get("picks", [])):
             _check(list(p)[:len(PICK_KEYS)] == PICK_KEYS and list(p)[len(PICK_KEYS):] == [k for k in PICK_OPTIONAL if k in p],
                    f"picks[{i}]: keys {list(p)}", e)
+            _check(p.get("bet_timing", "") in ("now", "wait", ""), f"picks[{i}]: bet_timing", e)
             _check("units" not in p or re.fullmatch(r"|\d+(?:\.\d+)?", str(p.get("units"))) is not None, f"picks[{i}]: units", e)
             _check("sharp_signal" not in p or (isinstance(p["sharp_signal"], str) and plain(p["sharp_signal"]) == p["sharp_signal"]),
                    f"picks[{i}]: sharp_signal plain text", e)
@@ -928,8 +936,11 @@ OPEN_KEYS = ["sport", "game", "tip_time", "side", "open_line", "current_line", "
 PUBLIC_KEYS = ["sport", "game", "tip_time", "spread_tickets_home", "spread_money_home", "ml_tickets_home",
                "ml_money_home", "total_over_tickets", "total_over_money", "note"]
 REC_KEYS = ["wins", "losses", "pushes", "units", "roi"]
+CLOSING_KEYS = ["sport", "game", "start_time", "snapshot_at", "minutes_before_start", "books_quoted", "close_spread_home",
+                "close_spread_odds_home", "close_spread_odds_away", "close_total", "close_over_odds", "close_under_odds",
+                "close_ml_home", "close_ml_away", "close_win_prob_home"]
 RECENT_KEYS = ["date", "sport", "game", "pick", "result", "clv", "category", "units"]
-RECENT_OPTIONAL = ("note",)
+RECENT_OPTIONAL = ("note", "close_line", "close_price")   # close_line / close_price added 2026-12-15 (PICKS_FORMAT.md)
 RESULTS_BASE_KEYS = ["updated_at", "record", "last7", "by_sport", "clv_avg", "recent", "lessons", "move_playbook"]
 RESULTS_NEW_KEYS = ["record_label", "records"]
 RESULTS_ALERT_KEY = ["open_bet_alerts"]
@@ -1025,6 +1036,12 @@ def validate_extra(name: str, doc: dict) -> list[str]:
                 _check(v.get("status") in ("picks", "tracking only", "trial"), f"results.scorecard.{c}.status", e)
                 for s, rr in [("combined", v.get("combined") or {})] + list((v.get("by_sport") or {}).items()):
                     _strs(rr, SCORE_KEYS, f"results.scorecard.{c}.{s}", e, ints=("plays", "wins", "losses", "pushes", "clv_plays"))
+        if "calibration" in doc:
+            _cal = doc["calibration"]
+            _check(isinstance(_cal, dict) and isinstance(_cal.get("sports"), dict) and _is_plain(_cal.get("note"))
+                   and isinstance(_cal.get("summary"), dict) and _is_plain(_cal["summary"].get("verdict")), "results.calibration", e)
+            for _s, _v in (_cal.get("sports") or {}).items() if isinstance(_cal, dict) else []:
+                _check(isinstance(_v, dict) and _is_plain(_v.get("summary")) and isinstance(_v.get("markets"), dict), f"results.calibration.sports.{_s}", e)
         if "open_bet_alerts" in doc:
             _check(isinstance(doc["open_bet_alerts"], list) and len(doc["open_bet_alerts"]) <= 12, "results.open_bet_alerts", e)
             for i, r in enumerate(doc["open_bet_alerts"] if isinstance(doc["open_bet_alerts"], list) else []):
@@ -1054,6 +1071,16 @@ def validate_extra(name: str, doc: dict) -> list[str]:
         _check(len(doc.get("move_playbook", [])) <= CAPS["move_playbook"], "results.move_playbook cap", e)
         for i, r in enumerate(doc.get("move_playbook", [])):
             _strs(r, PLAYBOOK_KEYS, f"results.move_playbook[{i}]", e, ints=("samples",))
+    elif name == "closing":
+        _check(list(doc) == ["updated_at", "note", "games"], "closing: top keys", e)
+        _check(isinstance(doc.get("games"), list) and len(doc["games"]) <= 400, "closing: games cap", e)
+        _check(_is_plain(doc.get("note")), "closing.note", e)
+        for i, g in enumerate(doc.get("games", []) if isinstance(doc.get("games"), list) else []):
+            _check(list(g) == CLOSING_KEYS, f"closing.games[{i}] keys {list(g)}", e)
+            for k in ("sport", "game", "start_time", "snapshot_at"):
+                _check(_is_plain(g.get(k)), f"closing.games[{i}].{k}", e)
+            for k in CLOSING_KEYS[4:]:
+                _check(g.get(k) is None or (isinstance(g.get(k), (int, float)) and not isinstance(g.get(k), bool)), f"closing.games[{i}].{k} number", e)
     elif name == "pregame":
         _check(list(doc) == ["updated_at", "checks"], "pregame: top keys", e)
         _check(len(doc.get("checks", [])) <= 60, "pregame: cap", e)

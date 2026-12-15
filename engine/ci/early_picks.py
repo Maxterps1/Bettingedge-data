@@ -105,14 +105,10 @@ def to_pick(r: dict, now: dt.datetime, note: str = "", public_row: dict | None =
     out = {k: p[k] for k in PICK_KEYS}
     u = market_rules.adjust_units(sizing.units_for(r.get("ev_best"), r.get("price")), r.get("mkt_flags"))   # bet size by edge (sizing.py), trimmed by caution rules
     out["units"] = sizing.units_text(u) if u is not None else ""
-    if r.get("trial_signals") or r.get("trial_features"):    # 2026-12-15 trial labels (pick_signals.py / trial_model.py)
-        out["model_version"] = r.get("model_version") or "locksAI 2026-12-15 trial"
-        out["trial_features"] = ",".join(x for x in (r.get("trial_features"), r.get("trial_signals")) if x)
-        if r.get("signal_notes"):
-            out["signal_notes"] = cap_text(str(r["signal_notes"]))
     sig = sharp.sharp_signal(public_row, r["market"], side.lower() == "over" if total else side == home.strip())
     if sig:
         out["sharp_signal"] = plain(sig)                          # information only (sharp.py VALIDATED = False)
+    out["bet_timing"] = r.get("bet_timing") or ""                 # "now" | "wait" | "" (line-move predictor, pick_signals.py)
     return out
 
 

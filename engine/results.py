@@ -44,6 +44,11 @@ def settle(date: dt.date, out: Path, write_feed: bool = True) -> dict:
         n += props_under.settle(date)
     except Exception as e:
         print(f"props under settle skipped: {e!r}")
+    try:  # NCAAB first-half total leans (tracking only): grade finished games
+        from betting_model import first_half_leans
+        n += first_half_leans.settle(date)
+    except Exception as e:
+        print(f"first-half leans settle skipped: {e!r}")
     try:  # spotlight Unders trial vs the broad totals leans (control): auto-rollback per sport if it trails
         from betting_model import spotlight_leans
         spotlight_leans.check_rollback()
@@ -54,6 +59,11 @@ def settle(date: dt.date, out: Path, write_feed: bool = True) -> dict:
     rp = REPORTS / f"results_{date}.md"
     rp.write_text(daily_report(date, doc, extra, n, imported))
     out_docs = {"results": doc}
+    try:  # closing line per game (beat the close for user-logged bets): near-close snapshot files + history/lines.sqlite
+        from betting_model import closing, linehistory
+        out_docs["closing"] = closing.build(out, linehistory.DB)
+    except Exception as e:
+        print(f"closing feed skipped: {e!r}")
     ufc_path = None
     try:  # UFC paper picks: grade finished fights, then rebuild ufc.json so its record/recent are current
         from betting_model import ufc

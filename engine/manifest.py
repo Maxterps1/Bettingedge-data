@@ -18,7 +18,7 @@ from pathlib import Path
 # minutes between expected refreshes (see proposed routine design); a feed is "stale" after 2x this
 CADENCE = {"games.json": 180, "football_week.json": 180, "lookahead.json": 360, "odds_check.json": 180, "injuries.json": 180,
            "player_props.json": 180, "model.json": 180, "ufc.json": 180, "results.json": 180,
-           "moves.json": 60, "public.json": 60, "health.json": 60, "picks.json": 1440, "status.json": 1440, "pregame.json": 15}
+           "moves.json": 60, "public.json": 60, "health.json": 60, "picks.json": 1440, "status.json": 1440, "pregame.json": 15, "closing.json": 1440}
 ROWS = ("games", "props", "moves", "picks", "events", "sources")
 
 
@@ -60,12 +60,14 @@ def main():
     key = lambda d: [(f["file"], f.get("version"), f.get("status")) for f in d.get("feeds", [])]
     if out.exists():
         try:
-            if key(json.loads(out.read_text())) == key(doc):
+            _old = json.loads(out.read_text())
+            if key(_old) == key(doc) and _old.get("updated_at"):
                 print("manifest unchanged")
                 return
         except Exception:
             pass
-    doc = {"generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    _now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    doc = {"generated_at": _now, "updated_at": _now,       # updated_at: every feed has one (the site shows "Last updated")
            "note": "Poll this file; refetch a feed only when its version changes. Ages are as of generated_at.", **doc}
     tmp = out.with_suffix(".json.tmp")
     tmp.write_text(json.dumps(doc, indent=1) + "\n")

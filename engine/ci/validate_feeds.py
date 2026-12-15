@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT))
 from betting_model import feed  # noqa: E402
 
 CORE = {"picks", "model", "games"}
-EXTRA = {"injuries", "moves", "public", "results", "health", "player_props", "lookahead", "pregame"}
+EXTRA = {"injuries", "moves", "public", "results", "health", "player_props", "lookahead", "pregame", "closing"}
 
 
 def check(repo: Path) -> dict:
@@ -33,7 +33,7 @@ def check(repo: Path) -> dict:
         else:   # odds_check, ufc, football_week, status, manifest: generic checks
             blob = json.dumps(doc)
             errs = []
-            if isinstance(doc, dict) and name != "manifest" and not str(doc.get("updated_at", "")).endswith("Z"):
+            if isinstance(doc, dict) and not str(doc.get("updated_at", "")).endswith("Z"):   # every feed (manifest.json too) has a top-level updated_at ISO timestamp
                 errs.append(f"{name}: updated_at")
             if feed._SECRETISH.search(blob):
                 errs.append(f"{name}: secret-looking text")

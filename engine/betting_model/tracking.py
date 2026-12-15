@@ -276,6 +276,15 @@ def _units(result: str, price: float) -> float:
     return -1.0 if result == "L" else 0.0
 
 
+def _close_price(v):
+    """Closing American price for the bet's side, or None when missing or not a real American price."""
+    try:
+        f = float(v)
+        return f if f == f and abs(f) >= 100 else None
+    except (TypeError, ValueError):
+        return None
+
+
 def settle_row(r: pd.Series, g: dict) -> dict | None:
     if g.get("home_score") is None:
         return None
@@ -298,6 +307,9 @@ def settle_row(r: pd.Series, g: dict) -> dict | None:
         if ph:
             p = ph if tow == "home" else 1 - ph
             out["close_p"] = round(p, 4)
+            _cp = _close_price(g.get("ml_home") if tow == "home" else g.get("ml_away"))
+            if _cp is not None:
+                out["close_price"] = _cp
             out["clv"] = round(100 * (p / implied_prob(r["price"] or -110) - 1), 2)
             out["clv_text"] = f"{out['clv']:+.1f}%"
     else:
@@ -307,6 +319,9 @@ def settle_row(r: pd.Series, g: dict) -> dict | None:
         if cl is not None:
             close_side = cl if tow == "home" else -cl
             out["close_line"] = close_side
+            _cp = _close_price(g.get("spread_odds_home") if tow == "home" else g.get("spread_odds_away"))
+            if _cp is not None:
+                out["close_price"] = _cp
             out["clv"] = round(line - close_side, 2)
             out["clv_text"] = f"{out['clv']:+.1f} pts"
     res = "P" if abs(v) < 1e-9 else ("W" if v > 0 else "L")
@@ -361,7 +376,7 @@ def settle(today: dt.date) -> int:
     df = pd.read_sql("SELECT * FROM tracked WHERE result IS NULL", con)
     cache, n = {}, 0
     for _, r in df.iterrows():
-        if r["source"] in ("props_under_lean", "props_spotlight_lean"):     # player props are graded from box scores (props_under.settle)
+        if r["source"] in ("props_under_lean", "props_spotlight_lean", "first_half_lean"):     # player props: box scores (props_under.settle); first-half leans: first_half_leans.settle
             continue
         d = dt.date.fromisoformat(str(r["date"])[:10])
         if d >= today + dt.timedelta(days=1):
@@ -449,6 +464,8 @@ def category_rows(df: pd.DataFrame, today: dt.date, days: int = RECENT_DAYS) -> 
                "pick": f"{r.side_text} ({label})",
                "result": {"W": "Win", "L": "Loss", "P": "Push"}[r.result], "clv": r.clv_text or "",
                "category": key, "units": f"{float(r.units or 0):+.2f}"}
+        row["close_line"] = "" if pd.isna(r.close_line) else (f"{float(r.close_line):g}" if r.market == "total" else f"{float(r.close_line):+g}")
+        row["close_price"] = "" if pd.isna(r.close_price) else f"{int(round(float(r.close_price))):+d}"
         if r.key in dup:
             row["note"] = "same game and side as a daily pick; counted in both lists"
         out.append(row)

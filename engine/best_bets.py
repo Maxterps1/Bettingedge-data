@@ -433,7 +433,8 @@ def render(cands: list[dict], exclusions: list[dict], warns: list[str], top: int
                 out.append(f"   Gates: {pick_gates.summary(r['gates'])}")
             if r.get("trial_signals") or r.get("signal_notes"):
                 out.append(f"   Trial signals (rank {r.get('rank_trial')}, old rank {r.get('rank_control')}): "
-                           f"{r.get('trial_signals') or 'none'}" + (f" | {r['signal_notes']}" if r.get("signal_notes") else ""))
+                           f"{r.get('trial_signals') or 'none'}" + (f" | {r['signal_notes']}" if r.get("signal_notes") else "")
+                           + (f" | bet timing: {r['bet_timing']}" if r.get("bet_timing") else ""))
             if r.get("trial_features"):
                 out.append(f"   Model: {r.get('model_version', '')} [{r['trial_features']}], old-model home margin "
                            f"{r.get('model_margin_home_control')}")

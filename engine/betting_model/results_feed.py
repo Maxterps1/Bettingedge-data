@@ -131,6 +131,14 @@ def build_results(today: dt.date) -> tuple[dict, dict]:
         from . import trials                # trial changes + new-vs-old model head-to-head (2026-12-15)
         doc["trials"], doc["model_compare"] = trials.build(today)
         from . import market_rules          # timing guide + market study (2026-12-15)
+        from . import prob_calibration      # calibration check (weekly build, history/calibration_block.json)
+        _cal = prob_calibration.feed_block()
+        if _cal:
+            doc["calibration"] = _cal
+        from . import pinnacle_anchor       # Pinnacle-as-anchor test, pending until 14 days of Pinnacle closes (weekly retune)
+        _pa = pinnacle_anchor.feed_block()
+        if _pa:
+            doc["pinnacle_anchor"] = _pa
         _blocks = market_rules.feed_blocks()
         if _blocks:
             doc["timing_guide"], doc["market_study"] = _blocks

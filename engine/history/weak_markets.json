@@ -1,0 +1,614 @@
+{
+ "asof": "2026-12-15",
+ "source": "Action Network public scoreboard JSON, periods=firsthalf (free, no login)",
+ "coverage": {
+  "ncaab": "from 2025-11-22",
+  "nba": "from 2026-10-24 (2025-26 NBA has no first-half lines)",
+  "nhl": "none found",
+  "nfl_ncaaf": "not tested"
+ },
+ "first_half": {
+  "ncaab": {
+   "games_with_1h_lines": 6554,
+   "line_efficiency": {
+    "h1_spread_mae": 7.42,
+    "h1_total_mae": 8.04,
+    "home_covers_pct": 0.487,
+    "over_pct": 0.487,
+    "avg_h1_over_margin": -0.22,
+    "favorite_covers_pct": 0.481
+   },
+   "model_gap": {
+    "joined_games": 5138,
+    "2025-26": {
+     "games": 3918,
+     "spread_slope_1h_vs_model_gap": 0.008,
+     "spread_corr": 0.002,
+     "spread_model_side_gap>=2": {
+      "bets": 1578,
+      "wins": 778,
+      "losses": 800,
+      "pushes": 0,
+      "win_pct": 0.493,
+      "roi_pct": -7.6,
+      "roi_95ci_pct": [
+       -12.2,
+       -3.1
+      ]
+     },
+     "spread_model_side_gap>=3": {
+      "bets": 805,
+      "wins": 413,
+      "losses": 392,
+      "pushes": 0,
+      "win_pct": 0.513,
+      "roi_pct": -3.8,
+      "roi_95ci_pct": [
+       -9.9,
+       2.5
+      ]
+     },
+     "spread_model_side_gap>=4": {
+      "bets": 392,
+      "wins": 210,
+      "losses": 182,
+      "pushes": 0,
+      "win_pct": 0.536,
+      "roi_pct": 0.3,
+      "roi_95ci_pct": [
+       -8.8,
+       9.8
+      ]
+     },
+     "total_slope_1h_vs_model_gap": -0.135,
+     "total_corr": -0.059,
+     "total_model_side_gap>=2": {
+      "bets": 2452,
+      "wins": 1116,
+      "losses": 1336,
+      "pushes": 0,
+      "win_pct": 0.455,
+      "roi_pct": -14.7,
+      "roi_95ci_pct": [
+       -18.4,
+       -10.9
+      ]
+     },
+     "total_model_side_gap>=4": {
+      "bets": 1299,
+      "wins": 594,
+      "losses": 705,
+      "pushes": 0,
+      "win_pct": 0.457,
+      "roi_pct": -14.3,
+      "roi_95ci_pct": [
+       -19.4,
+       -9.1
+      ]
+     },
+     "total_model_side_gap>=6": {
+      "bets": 609,
+      "wins": 265,
+      "losses": 344,
+      "pushes": 0,
+      "win_pct": 0.435,
+      "roi_pct": -18.5,
+      "roi_95ci_pct": [
+       -26.1,
+       -10.9
+      ]
+     }
+    },
+    "2026-27": {
+     "games": 1220,
+     "spread_slope_1h_vs_model_gap": -0.237,
+     "spread_corr": -0.071,
+     "spread_model_side_gap>=2": {
+      "bets": 573,
+      "wins": 261,
+      "losses": 312,
+      "pushes": 0,
+      "win_pct": 0.455,
+      "roi_pct": -14.3,
+      "roi_95ci_pct": [
+       -21.6,
+       -6.6
+      ]
+     },
+     "spread_model_side_gap>=3": {
+      "bets": 344,
+      "wins": 160,
+      "losses": 184,
+      "pushes": 0,
+      "win_pct": 0.465,
+      "roi_pct": -12.4,
+      "roi_95ci_pct": [
+       -22.8,
+       -2.9
+      ]
+     },
+     "spread_model_side_gap>=4": {
+      "bets": 191,
+      "wins": 88,
+      "losses": 103,
+      "pushes": 0,
+      "win_pct": 0.461,
+      "roi_pct": -13.3,
+      "roi_95ci_pct": [
+       -26.3,
+       -0.3
+      ]
+     },
+     "total_slope_1h_vs_model_gap": -0.056,
+     "total_corr": -0.037,
+     "total_model_side_gap>=2": {
+      "bets": 906,
+      "wins": 436,
+      "losses": 470,
+      "pushes": 0,
+      "win_pct": 0.481,
+      "roi_pct": -9.8,
+      "roi_95ci_pct": [
+       -15.7,
+       -3.7
+      ]
+     },
+     "total_model_side_gap>=4": {
+      "bets": 646,
+      "wins": 309,
+      "losses": 337,
+      "pushes": 0,
+      "win_pct": 0.478,
+      "roi_pct": -10.5,
+      "roi_95ci_pct": [
+       -17.7,
+       -3.4
+      ]
+     },
+     "total_model_side_gap>=6": {
+      "bets": 432,
+      "wins": 213,
+      "losses": 219,
+      "pushes": 0,
+      "win_pct": 0.493,
+      "roi_pct": -7.8,
+      "roi_95ci_pct": [
+       -16.8,
+       0.4
+      ]
+     }
+    }
+   },
+   "line_inconsistency": {
+    "fit_on": "2025-26",
+    "ratio_total": 0.472,
+    "ratio_spread": 0.538,
+    "2025-26": {
+     "games": 4816,
+     "total_inconsistency>=1.0": {
+      "bets": 662,
+      "wins": 357,
+      "losses": 305,
+      "pushes": 0,
+      "win_pct": 0.539,
+      "roi_pct": 0.1,
+      "roi_95ci_pct": [
+       -6.7,
+       7.1
+      ]
+     },
+     "total_inconsistency>=2.0": {
+      "bets": 48,
+      "wins": 23,
+      "losses": 25,
+      "pushes": 0,
+      "win_pct": 0.479,
+      "roi_pct": -10.3,
+      "roi_95ci_pct": [
+       -37.7,
+       16.7
+      ]
+     },
+     "spread_inconsistency>=0.5": {
+      "bets": 1320,
+      "wins": 609,
+      "losses": 711,
+      "pushes": 0,
+      "win_pct": 0.461,
+      "roi_pct": -11.9,
+      "roi_95ci_pct": [
+       -16.7,
+       -6.6
+      ]
+     },
+     "spread_inconsistency>=1.0": {
+      "bets": 311,
+      "wins": 136,
+      "losses": 175,
+      "pushes": 0,
+      "win_pct": 0.437,
+      "roi_pct": -16.6,
+      "roi_95ci_pct": [
+       -26.5,
+       -5.8
+      ]
+     }
+    },
+    "2026-27": {
+     "games": 1738,
+     "total_inconsistency>=1.0": {
+      "bets": 386,
+      "wins": 224,
+      "losses": 162,
+      "pushes": 0,
+      "win_pct": 0.58,
+      "roi_pct": 8.1,
+      "roi_95ci_pct": [
+       -1.1,
+       17.0
+      ]
+     },
+     "total_inconsistency>=2.0": {
+      "bets": 47,
+      "wins": 28,
+      "losses": 19,
+      "pushes": 0,
+      "win_pct": 0.596,
+      "roi_pct": 10.4,
+      "roi_95ci_pct": [
+       -17.1,
+       37.3
+      ]
+     },
+     "spread_inconsistency>=0.5": {
+      "bets": 540,
+      "wins": 269,
+      "losses": 271,
+      "pushes": 0,
+      "win_pct": 0.498,
+      "roi_pct": -5.2,
+      "roi_95ci_pct": [
+       -13.1,
+       2.6
+      ]
+     },
+     "spread_inconsistency>=1.0": {
+      "bets": 176,
+      "wins": 84,
+      "losses": 92,
+      "pushes": 0,
+      "win_pct": 0.477,
+      "roi_pct": -9.0,
+      "roi_95ci_pct": [
+       -23.1,
+       5.9
+      ]
+     }
+    }
+   }
+  },
+  "nba": {
+   "games_with_1h_lines": 349,
+   "line_efficiency": {
+    "h1_spread_mae": 8.86,
+    "h1_total_mae": 9.3,
+    "home_covers_pct": 0.451,
+    "over_pct": 0.478,
+    "avg_h1_over_margin": -1.04,
+    "favorite_covers_pct": 0.494
+   },
+   "model_gap": {
+    "joined_games": 302,
+    "2026-27": {
+     "games": 302,
+     "spread_slope_1h_vs_model_gap": -0.245,
+     "spread_corr": -0.09,
+     "spread_model_side_gap>=2": {
+      "bets": 177,
+      "wins": 86,
+      "losses": 91,
+      "pushes": 0,
+      "win_pct": 0.486,
+      "roi_pct": -7.4,
+      "roi_95ci_pct": [
+       -21.4,
+       6.5
+      ]
+     },
+     "spread_model_side_gap>=3": {
+      "bets": 125,
+      "wins": 56,
+      "losses": 69,
+      "pushes": 0,
+      "win_pct": 0.448,
+      "roi_pct": -14.5,
+      "roi_95ci_pct": [
+       -31.0,
+       2.3
+      ]
+     },
+     "spread_model_side_gap>=4": {
+      "bets": 86,
+      "wins": 35,
+      "losses": 51,
+      "pushes": 0,
+      "win_pct": 0.407,
+      "roi_pct": -22.4,
+      "roi_95ci_pct": [
+       -42.4,
+       -2.5
+      ]
+     },
+     "total_slope_1h_vs_model_gap": -0.22,
+     "total_corr": -0.084,
+     "total_model_side_gap>=2": {
+      "bets": 204,
+      "wins": 83,
+      "losses": 121,
+      "pushes": 0,
+      "win_pct": 0.407,
+      "roi_pct": -22.4,
+      "roi_95ci_pct": [
+       -35.5,
+       -9.5
+      ]
+     },
+     "total_model_side_gap>=4": {
+      "bets": 121,
+      "wins": 50,
+      "losses": 71,
+      "pushes": 0,
+      "win_pct": 0.413,
+      "roi_pct": -21.0,
+      "roi_95ci_pct": [
+       -38.5,
+       -3.9
+      ]
+     },
+     "total_model_side_gap>=6": {
+      "bets": 52,
+      "wins": 20,
+      "losses": 32,
+      "pushes": 0,
+      "win_pct": 0.385,
+      "roi_pct": -26.4,
+      "roi_95ci_pct": [
+       -49.0,
+       -0.7
+      ]
+     }
+    }
+   },
+   "line_inconsistency": {
+    "fit_on": "all games (no separate fit season)",
+    "ratio_total": 0.512,
+    "ratio_spread": 0.538,
+    "2026-27": {
+     "games": 349,
+     "total_inconsistency>=1.0": {
+      "bets": 164,
+      "wins": 86,
+      "losses": 78,
+      "pushes": 0,
+      "win_pct": 0.524,
+      "roi_pct": -0.3,
+      "roi_95ci_pct": [
+       -15.3,
+       14.8
+      ]
+     },
+     "total_inconsistency>=2.0": {
+      "bets": 134,
+      "wins": 67,
+      "losses": 67,
+      "pushes": 0,
+      "win_pct": 0.5,
+      "roi_pct": -4.7,
+      "roi_95ci_pct": [
+       -20.5,
+       11.2
+      ]
+     },
+     "spread_inconsistency>=0.5": {
+      "bets": 67,
+      "wins": 34,
+      "losses": 33,
+      "pushes": 0,
+      "win_pct": 0.507,
+      "roi_pct": -1.9,
+      "roi_95ci_pct": [
+       -25.4,
+       21.0
+      ]
+     },
+     "spread_inconsistency>=1.0": {
+      "bets": 10,
+      "wins": 4,
+      "losses": 6,
+      "pushes": 0,
+      "win_pct": 0.4,
+      "roi_pct": -23.2,
+      "roi_95ci_pct": [
+       NaN,
+       NaN
+      ]
+     }
+    }
+   }
+  }
+ },
+ "props": {
+  "source": "player_props.json git history since 2026-12-03 (no older free prop-line history exists)",
+  "days_of_history": 4,
+  "props_seen": 2641,
+  "graded": 655,
+  "all": {
+   "n": 655,
+   "w": 341,
+   "l": 312,
+   "p": 2,
+   "units": -22.95,
+   "roi": -3.5,
+   "under_win_pct": 52.2
+  },
+  "by_sport_stat": {
+   "nba|assists": {
+    "n": 56,
+    "w": 29,
+    "l": 27,
+    "p": 0,
+    "units": -1.94,
+    "roi": -3.5,
+    "under_win_pct": 51.8
+   },
+   "nba|points": {
+    "n": 56,
+    "w": 32,
+    "l": 24,
+    "p": 0,
+    "units": 5.01,
+    "roi": 8.9,
+    "under_win_pct": 57.1
+   },
+   "nba|rebounds": {
+    "n": 56,
+    "w": 28,
+    "l": 28,
+    "p": 0,
+    "units": -3.73,
+    "roi": -6.7,
+    "under_win_pct": 50.0
+   },
+   "ncaab|assists": {
+    "n": 77,
+    "w": 44,
+    "l": 31,
+    "p": 2,
+    "units": 8.16,
+    "roi": 10.9,
+    "under_win_pct": 58.7
+   },
+   "ncaab|points": {
+    "n": 89,
+    "w": 49,
+    "l": 40,
+    "p": 0,
+    "units": 3.99,
+    "roi": 4.5,
+    "under_win_pct": 55.1
+   },
+   "ncaab|rebounds": {
+    "n": 85,
+    "w": 43,
+    "l": 42,
+    "p": 0,
+    "units": -3.41,
+    "roi": -4.0,
+    "under_win_pct": 50.6
+   },
+   "nhl|shots on goal": {
+    "n": 236,
+    "w": 116,
+    "l": 120,
+    "p": 0,
+    "units": -31.02,
+    "roi": -13.1,
+    "under_win_pct": 49.2
+   }
+  },
+  "by_day": {
+   "2026-12-07": {
+    "n": 166,
+    "w": 77,
+    "l": 89,
+    "p": 0,
+    "units": -24.98,
+    "roi": -15.0,
+    "under_win_pct": 46.4
+   },
+   "2026-12-08": {
+    "n": 386,
+    "w": 206,
+    "l": 179,
+    "p": 1,
+    "units": -2.46,
+    "roi": -0.6,
+    "under_win_pct": 53.5
+   },
+   "2026-12-09": {
+    "n": 97,
+    "w": 54,
+    "l": 42,
+    "p": 1,
+    "units": 3.29,
+    "roi": 3.4,
+    "under_win_pct": 56.2
+   },
+   "2026-12-10": {
+    "n": 6,
+    "w": 4,
+    "l": 2,
+    "p": 0,
+    "units": 1.19,
+    "roi": 19.9,
+    "under_win_pct": 66.7
+   }
+  },
+  "model_gap": {
+   ">=-99": {
+    "n": 655,
+    "w": 341,
+    "l": 312,
+    "p": 2,
+    "units": -22.95,
+    "roi": -3.5,
+    "under_win_pct": 52.2
+   },
+   ">=0": {
+    "n": 356,
+    "w": 200,
+    "l": 156,
+    "p": 0,
+    "units": 4.88,
+    "roi": 1.4,
+    "under_win_pct": 56.2
+   },
+   ">=0.5": {
+    "n": 164,
+    "w": 94,
+    "l": 70,
+    "p": 0,
+    "units": 5.41,
+    "roi": 3.3,
+    "under_win_pct": 57.3
+   },
+   ">=1": {
+    "n": 80,
+    "w": 41,
+    "l": 39,
+    "p": 0,
+    "units": -3.37,
+    "roi": -4.2,
+    "under_win_pct": 51.2
+   },
+   ">=2": {
+    "n": 37,
+    "w": 16,
+    "l": 21,
+    "p": 0,
+    "units": -7.28,
+    "roi": -19.7,
+    "under_win_pct": 43.2
+   }
+  },
+  "model_over_side": {
+   "n": 299,
+   "w": 141,
+   "l": 156,
+   "p": 2,
+   "units": -27.83,
+   "roi": -9.4,
+   "under_win_pct": 47.5
+  }
+ }
+}
