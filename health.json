@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T09:58:07Z",
+  "updated_at": "2026-12-16T10:56:27Z",
   "sources": [
     {
       "name": "ESPN scoreboards and scores",
@@ -28,14 +28,14 @@
     {
       "name": "Action Network odds, openers and public splits",
       "status": "ok",
-      "last_ok": "Dec 16, 1:58 AM PT",
+      "last_ok": "Dec 16, 2:56 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "Action Network player props page",
-      "status": "ok",
+      "status": "down",
       "last_ok": "Dec 15, 2:47 AM PT",
-      "note": "Action Network player props page did not respond; using the last saved copy"
+      "note": "Action Network player props page did not respond; the last saved copy is more than a day old"
     },
     {
       "name": "Daily Faceoff starting goalies",
@@ -57,9 +57,9 @@
     },
     {
       "name": "BartTorvik T-Rank",
-      "status": "ok",
+      "status": "down",
       "last_ok": "Dec 15, 2:47 AM PT",
-      "note": "BartTorvik T-Rank refused the request; using the last saved copy"
+      "note": "BartTorvik T-Rank refused the request; the last saved copy is more than a day old"
     },
     {
       "name": "bettingedge.grok.me public pages",
@@ -81,9 +81,9 @@
     },
     {
       "name": "stats.nba.com (NBA pace and efficiency)",
-      "status": "ok",
+      "status": "down",
       "last_ok": "Dec 15, 2:47 AM PT",
-      "note": "stats.nba.com was slow; using the last saved copy"
+      "note": "stats.nba.com was slow; the last saved copy is more than a day old"
     },
     {
       "name": "ScoresAndOdds public splits (cross-check)",
@@ -132,7 +132,7 @@
     "games_total": 88,
     "games_with_injury_data": 58,
     "games_with_opening_line": 60,
-    "games_with_public_split": 48,
+    "games_with_public_split": 49,
     "games_with_goalie_or_lineup_info": 4,
     "note": "88 games on the board (today and tomorrow, Pacific). The other counts are how many of those games have each kind of data."
   },
