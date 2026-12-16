@@ -1,14 +1,14 @@
 {
- "generated_at": "2026-12-16T02:13:07Z",
- "updated_at": "2026-12-16T02:13:07Z",
+ "generated_at": "2026-12-16T02:59:08Z",
+ "updated_at": "2026-12-16T02:59:08Z",
  "note": "Poll this file; refetch a feed only when its version changes. Ages are as of generated_at.",
  "feeds": [
   {
    "file": "closing.json",
-   "updated_at": "2026-12-16T02:13:07Z",
-   "version": "dbcbb9cd1637",
-   "bytes": 76812,
-   "rows": 140,
+   "updated_at": "2026-12-16T02:59:08Z",
+   "version": "d5b5893533f9",
+   "bytes": 75763,
+   "rows": 138,
    "expected_refresh_minutes": 1440,
    "age_minutes_at_generation": 0,
    "status": "fresh"
@@ -20,7 +20,7 @@
    "bytes": 275,
    "rows": null,
    "expected_refresh_minutes": null,
-   "age_minutes_at_generation": 1233,
+   "age_minutes_at_generation": 1279,
    "status": "fresh"
   },
   {
@@ -30,8 +30,8 @@
    "bytes": 25105,
    "rows": 26,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 330,
-   "status": "fresh"
+   "age_minutes_at_generation": 376,
+   "status": "stale"
   },
   {
    "file": "games.json",
@@ -40,8 +40,8 @@
    "bytes": 49797,
    "rows": 90,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 334,
-   "status": "fresh"
+   "age_minutes_at_generation": 380,
+   "status": "stale"
   },
   {
    "file": "health.json",
@@ -50,8 +50,8 @@
    "bytes": 10762,
    "rows": 21,
    "expected_refresh_minutes": 60,
-   "age_minutes_at_generation": 111,
-   "status": "fresh"
+   "age_minutes_at_generation": 157,
+   "status": "stale"
   },
   {
    "file": "injuries.json",
@@ -60,8 +60,8 @@
    "bytes": 25591,
    "rows": 28,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 340,
-   "status": "fresh"
+   "age_minutes_at_generation": 386,
+   "status": "stale"
   },
   {
    "file": "lookahead.json",
@@ -70,7 +70,7 @@
    "bytes": 135037,
    "rows": 63,
    "expected_refresh_minutes": 360,
-   "age_minutes_at_generation": 111,
+   "age_minutes_at_generation": 157,
    "status": "fresh"
   },
   {
@@ -80,8 +80,8 @@
    "bytes": 12497,
    "rows": null,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 340,
-   "status": "fresh"
+   "age_minutes_at_generation": 386,
+   "status": "stale"
   },
   {
    "file": "moves.json",
@@ -90,8 +90,8 @@
    "bytes": 36334,
    "rows": 31,
    "expected_refresh_minutes": 60,
-   "age_minutes_at_generation": 111,
-   "status": "fresh"
+   "age_minutes_at_generation": 157,
+   "status": "stale"
   },
   {
    "file": "odds_check.json",
@@ -100,8 +100,8 @@
    "bytes": 222457,
    "rows": 127,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 329,
-   "status": "fresh"
+   "age_minutes_at_generation": 375,
+   "status": "stale"
   },
   {
    "file": "picks.json",
@@ -110,7 +110,7 @@
    "bytes": 230,
    "rows": 0,
    "expected_refresh_minutes": 1440,
-   "age_minutes_at_generation": 1070,
+   "age_minutes_at_generation": 1116,
    "status": "fresh"
   },
   {
@@ -120,8 +120,8 @@
    "bytes": 77736,
    "rows": 133,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 340,
-   "status": "fresh"
+   "age_minutes_at_generation": 386,
+   "status": "stale"
   },
   {
    "file": "pregame.json",
@@ -130,7 +130,7 @@
    "bytes": 57,
    "rows": null,
    "expected_refresh_minutes": 15,
-   "age_minutes_at_generation": 1198,
+   "age_minutes_at_generation": 1244,
    "status": "stale"
   },
   {
@@ -140,8 +140,8 @@
    "bytes": 18919,
    "rows": 37,
    "expected_refresh_minutes": 60,
-   "age_minutes_at_generation": 111,
-   "status": "fresh"
+   "age_minutes_at_generation": 157,
+   "status": "stale"
   },
   {
    "file": "results.json",
@@ -150,8 +150,8 @@
    "bytes": 212626,
    "rows": null,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 339,
-   "status": "fresh"
+   "age_minutes_at_generation": 385,
+   "status": "stale"
   },
   {
    "file": "status.json",
@@ -160,7 +160,7 @@
    "bytes": 149,
    "rows": null,
    "expected_refresh_minutes": 1440,
-   "age_minutes_at_generation": 111,
+   "age_minutes_at_generation": 157,
    "status": "fresh"
   },
   {
@@ -170,8 +170,8 @@
    "bytes": 1086,
    "rows": 0,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 339,
-   "status": "fresh"
+   "age_minutes_at_generation": 385,
+   "status": "stale"
   }
  ]
 }

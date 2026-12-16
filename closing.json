@@ -1,58 +1,7 @@
 {
-  "updated_at": "2026-12-16T02:13:07Z",
+  "updated_at": "2026-12-16T02:59:08Z",
   "note": "Last consensus line and price before the game started. snapshot_at is when we saw it and minutes_before_start how close that was to the start; a close taken more than 30 minutes early is only approximate. Missing numbers are null.",
   "games": [
-    {
-      "sport": "UFC",
-      "game": "Jared Gordon at King Green",
-      "start_time": "2026-12-12T18:20-08:00",
-      "snapshot_at": "2026-12-13T00:16:56Z",
-      "minutes_before_start": 123,
-      "books_quoted": 5,
-      "close_spread_home": null,
-      "close_spread_odds_home": null,
-      "close_spread_odds_away": null,
-      "close_total": null,
-      "close_over_odds": null,
-      "close_under_odds": null,
-      "close_ml_home": -225.0,
-      "close_ml_away": 185.0,
-      "close_win_prob_home": 0.6636
-    },
-    {
-      "sport": "NBA",
-      "game": "Denver Nuggets at Utah Jazz",
-      "start_time": "2026-12-12T18:30-08:00",
-      "snapshot_at": "2026-12-13T00:16:56Z",
-      "minutes_before_start": 133,
-      "books_quoted": 6,
-      "close_spread_home": 5.5,
-      "close_spread_odds_home": -103.5,
-      "close_spread_odds_away": -116.0,
-      "close_total": 236.5,
-      "close_over_odds": -107,
-      "close_under_odds": -113,
-      "close_ml_home": 188.0,
-      "close_ml_away": -230.0,
-      "close_win_prob_home": 0.3333
-    },
-    {
-      "sport": "UFC",
-      "game": "Charles Johnson at Brandon Moreno",
-      "start_time": "2026-12-12T18:40-08:00",
-      "snapshot_at": "2026-12-13T00:16:56Z",
-      "minutes_before_start": 143,
-      "books_quoted": 5,
-      "close_spread_home": null,
-      "close_spread_odds_home": null,
-      "close_spread_odds_away": null,
-      "close_total": null,
-      "close_over_odds": null,
-      "close_under_odds": null,
-      "close_ml_home": -250.0,
-      "close_ml_away": 205.0,
-      "close_win_prob_home": 0.6854
-    },
     {
       "sport": "NBA",
       "game": "Atlanta Hawks at Portland Trail Blazers",
@@ -2381,6 +2330,23 @@
       "close_ml_home": -117.0,
       "close_ml_away": -102.0,
       "close_win_prob_home": 0.5163
+    },
+    {
+      "sport": "NHL",
+      "game": "Washington Capitals at Dallas Stars",
+      "start_time": "2026-12-15T18:30-08:00",
+      "snapshot_at": "2026-12-16T02:13:03Z",
+      "minutes_before_start": 17,
+      "books_quoted": 10,
+      "close_spread_home": -1.5,
+      "close_spread_odds_home": 190.0,
+      "close_spread_odds_away": -240.0,
+      "close_total": 5.5,
+      "close_over_odds": -115.0,
+      "close_under_odds": -105.0,
+      "close_ml_home": -128.0,
+      "close_ml_away": 105.0,
+      "close_win_prob_home": 0.5359
     }
   ]
 }
