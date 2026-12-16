@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T14:07:18Z",
+  "updated_at": "2026-12-16T15:02:52Z",
   "model": "locksAI",
   "record": {
     "wins": 47,
@@ -14,19 +14,19 @@
   "flags": [
     {
       "sport": "NCAAB",
-      "game": "Longwood Lancers @ Elon Phoenix",
-      "model_line": "-5.6",
-      "market_line": "-2.5",
-      "gap": 3.1,
-      "note": "spread (home view): model likes Elon Phoenix; flagged play"
-    },
-    {
-      "sport": "NCAAB",
       "game": "Dartmouth Big Green @ Temple Owls",
       "model_line": 163.2,
       "market_line": 150.5,
       "gap": 12.7,
-      "note": "total: model likes the over; informational only, not a flagged play"
+      "note": "total: model likes the over; flagged play"
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Long Island University Sharks @ Louisville Cardinals",
+      "model_line": "-27.7",
+      "market_line": "-33.5",
+      "gap": 5.8,
+      "note": "spread (home view): model likes Long Island University Sharks; flagged play"
     },
     {
       "sport": "NCAAB",
@@ -56,17 +56,17 @@
       "sport": "NCAAB",
       "game": "Coastal Carolina Chanticleers @ Georgia Southern Eagles",
       "model_line": 146.2,
-      "market_line": 153.5,
-      "gap": 7.3,
+      "market_line": 154.5,
+      "gap": 8.3,
       "note": "total: model likes the under; informational only, not a flagged play"
     },
     {
-      "sport": "NBA",
-      "game": "Golden State Warriors @ Indiana Pacers",
-      "model_line": 225.6,
-      "market_line": 232.5,
+      "sport": "NCAAB",
+      "game": "Southern Jaguars @ Oregon Ducks",
+      "model_line": 160.4,
+      "market_line": 153.5,
       "gap": 6.9,
-      "note": "total: model likes the under; informational only, not a flagged play"
+      "note": "total: model likes the over; informational only, not a flagged play"
     },
     {
       "sport": "NCAAB",
@@ -86,22 +86,6 @@
     },
     {
       "sport": "NCAAB",
-      "game": "Southern Jaguars @ Oregon Ducks",
-      "model_line": 160.4,
-      "market_line": 154.5,
-      "gap": 5.9,
-      "note": "total: model likes the over; informational only, not a flagged play"
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Long Island University Sharks @ Louisville Cardinals",
-      "model_line": "-27.7",
-      "market_line": "-33.5",
-      "gap": 5.8,
-      "note": "spread (home view): model likes Long Island University Sharks; informational only, not a flagged play"
-    },
-    {
-      "sport": "NCAAB",
       "game": "Jacksonville Dolphins @ Florida State Seminoles",
       "model_line": "-17.7",
       "market_line": "-23.5",
@@ -110,27 +94,43 @@
     },
     {
       "sport": "NBA",
-      "game": "Sacramento Kings @ Oklahoma City Thunder",
-      "model_line": 220.8,
-      "market_line": 226.5,
-      "gap": 5.7,
-      "note": "total: model likes the under; informational only, not a flagged play"
-    },
-    {
-      "sport": "NCAAB",
-      "game": "South Carolina Upstate Spartans @ Butler Bulldogs",
-      "model_line": 149.8,
-      "market_line": 155.5,
-      "gap": 5.7,
-      "note": "total: model likes the under; informational only, not a flagged play"
-    },
-    {
-      "sport": "NBA",
       "game": "San Antonio Spurs @ Toronto Raptors",
       "model_line": "+6.8",
       "market_line": "+1.5",
       "gap": 5.3,
       "note": "spread (home view): model likes San Antonio Spurs; informational only, not a flagged play"
+    },
+    {
+      "sport": "NBA",
+      "game": "Golden State Warriors @ Indiana Pacers",
+      "model_line": 225.6,
+      "market_line": 230.5,
+      "gap": 4.9,
+      "note": "total: model likes the under; informational only, not a flagged play"
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Charleston Southern Buccaneers @ North Florida Ospreys",
+      "model_line": 158.6,
+      "market_line": 163.5,
+      "gap": 4.9,
+      "note": "total: model likes the under; informational only, not a flagged play"
+    },
+    {
+      "sport": "NBA",
+      "game": "Cleveland Cavaliers @ Orlando Magic",
+      "model_line": 223.3,
+      "market_line": 218.5,
+      "gap": 4.8,
+      "note": "total: model likes the over; informational only, not a flagged play"
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Morehead State Eagles @ Tennessee Volunteers",
+      "model_line": "-27.7",
+      "market_line": "-32.5",
+      "gap": 4.8,
+      "note": "spread (home view): model likes Morehead State Eagles; informational only, not a flagged play"
     },
     {
       "sport": "NFL",
@@ -270,6 +270,20 @@
     },
     {
       "sport": "NCAAB",
+      "game": "Alcorn State Braves at Miami Hurricanes",
+      "tip_time": "2026-12-16T16:00-08:00",
+      "side": "Under",
+      "line": "160.5",
+      "price": "-110",
+      "book": "assumed -110 (under price not in feed)",
+      "model_total": "156.4",
+      "market_total": "160.5",
+      "gap": "4.1",
+      "confidence": "low",
+      "status": "unproven, tracking only"
+    },
+    {
+      "sport": "NCAAB",
       "game": "Charleston Southern Buccaneers at North Florida Ospreys",
       "tip_time": "2026-12-16T16:00-08:00",
       "side": "Under",
@@ -279,34 +293,6 @@
       "model_total": "158.6",
       "market_total": "163.5",
       "gap": "4.9",
-      "confidence": "low",
-      "status": "unproven, tracking only"
-    },
-    {
-      "sport": "NBA",
-      "game": "Golden State Warriors at Indiana Pacers",
-      "tip_time": "2026-12-16T16:00-08:00",
-      "side": "Under",
-      "line": "232.5",
-      "price": "-110",
-      "book": "assumed -110 (under price not in feed)",
-      "model_total": "225.6",
-      "market_total": "232.5",
-      "gap": "6.9",
-      "confidence": "low",
-      "status": "unproven, tracking only"
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Maryland Eastern Shore Hawks at Saint Joseph's Hawks",
-      "tip_time": "2026-12-16T16:00-08:00",
-      "side": "Under",
-      "line": "133.5",
-      "price": "-110",
-      "book": "assumed -110 (under price not in feed)",
-      "model_total": "127.4",
-      "market_total": "133.5",
-      "gap": "6.1",
       "confidence": "low",
       "status": "unproven, tracking only"
     },
