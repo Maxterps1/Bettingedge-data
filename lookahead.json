@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T09:15:41Z",
+  "updated_at": "2026-12-17T09:54:56Z",
   "note": "Week-ahead tracking, separate from games.json: games after tomorrow (UFC cards up to four weeks out) with the line when first seen, the opener where Action Network has one, the current line and locksAI's number where the model can make one. Books post NBA, NHL and NCAAB lines only a day or so ahead, so those sports mostly appear only once their lines are up. Information only, not picks. locksAI numbers for games more than a day out leave out injury and goalie news, and the football model has no injury model.",
   "horizon_days": {
     "NFL": "7",
@@ -1281,7 +1281,7 @@
       "to": "Philadelphia Eagles 16% win chance (no-vig)",
       "change": "+79% relative toward Seattle Seahawks",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 95% of tickets and 86% of money on Seattle Seahawks",
+      "public_vs_sharp": "Moneyline: 96% of tickets and 86% of money on Seattle Seahawks (tickets heavier than money: bigger bettors lean Philadelphia Eagles)",
       "model_view": "locksAI Philadelphia Eagles 8% vs market 16%; locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1371,7 +1371,7 @@
       "to": "Arizona Cardinals +4.5",
       "change": "+6 pts toward New York Jets",
       "why": "crossed key number 3; No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Spread: 53% of tickets and 52% of money on New York Jets",
+      "public_vs_sharp": "Spread: 53% of tickets and 51% of money on New York Jets",
       "model_view": "locksAI has Arizona Cardinals -1.3 (market +4.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
@@ -1416,7 +1416,7 @@
       "to": "Minnesota Vikings 66% win chance (no-vig)",
       "change": "+40% relative toward Minnesota Vikings",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 61% of tickets and 40% of money on Minnesota Vikings (tickets heavier than money: bigger bettors lean Detroit Lions)",
+      "public_vs_sharp": "Moneyline: 62% of tickets and 39% of money on Minnesota Vikings (tickets heavier than money: bigger bettors lean Detroit Lions)",
       "model_view": "locksAI Minnesota Vikings 66% vs market 66%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
@@ -1431,7 +1431,7 @@
       "to": "55.5",
       "change": "+8 pts toward the over",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Total: 63% of tickets and 69% of money on the over",
+      "public_vs_sharp": "Total: 64% of tickets and 69% of money on the over",
       "model_view": "locksAI total 56.7; it agrees with the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
@@ -1461,7 +1461,7 @@
       "to": "39.5",
       "change": "-7 pts toward the under",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 74% of tickets and 68% of money on the over",
+      "public_vs_sharp": "Total: 74% of tickets and 66% of money on the over",
       "model_view": "locksAI total 42.6; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
@@ -1482,6 +1482,21 @@
       "days_ahead": "13"
     },
     {
+      "sport": "NFL",
+      "game": "New York Jets at Arizona Cardinals",
+      "detected_at": "Dec 15, 4:21 PM PT",
+      "tip_time": "2026-12-20T13:05-08:00",
+      "market": "moneyline",
+      "from": "Arizona Cardinals 50% win chance (no-vig)",
+      "to": "Arizona Cardinals 33% win chance (no-vig)",
+      "change": "+34% relative toward New York Jets",
+      "why": "public side (most tickets are on the side the line moved toward)",
+      "public_vs_sharp": "Moneyline: 78% of tickets and 78% of money on New York Jets",
+      "model_view": "locksAI Arizona Cardinals 55% vs market 33%; locksAI is against the move",
+      "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
+      "days_ahead": "3"
+    },
+    {
       "sport": "NCAAF",
       "game": "Baylor Bears at Missouri Tigers",
       "detected_at": "Dec 11, 1:06 AM PT",
@@ -1495,21 +1510,6 @@
       "model_view": "locksAI has Missouri Tigers -2.0 (market -3); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "14"
-    },
-    {
-      "sport": "NFL",
-      "game": "New York Jets at Arizona Cardinals",
-      "detected_at": "Dec 15, 4:21 PM PT",
-      "tip_time": "2026-12-20T13:05-08:00",
-      "market": "moneyline",
-      "from": "Arizona Cardinals 50% win chance (no-vig)",
-      "to": "Arizona Cardinals 33% win chance (no-vig)",
-      "change": "+34% relative toward New York Jets",
-      "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 78% of tickets and 79% of money on New York Jets",
-      "model_view": "locksAI Arizona Cardinals 55% vs market 33%; locksAI is against the move",
-      "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
-      "days_ahead": "3"
     },
     {
       "sport": "NFL",
@@ -1641,7 +1641,7 @@
       "to": "Tampa Bay Buccaneers -6.5",
       "change": "-3 pts toward Tampa Bay Buccaneers",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 64% of tickets and 57% of money on Tampa Bay Buccaneers",
+      "public_vs_sharp": "Spread: 63% of tickets and 57% of money on Tampa Bay Buccaneers",
       "model_view": "locksAI has Tampa Bay Buccaneers -9.1 (market -6.5); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
@@ -1776,7 +1776,7 @@
       "to": "50.5",
       "change": "+4 pts toward the over",
       "why": "sharp-money signal (money % well above tickets % on that side)",
-      "public_vs_sharp": "Total: 55% of tickets and 74% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "public_vs_sharp": "Total: 55% of tickets and 75% of money on the over (money heavier than tickets: bigger bettors lean the over)",
       "model_view": "locksAI total 51.0; it agrees with the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "5"
@@ -1836,7 +1836,7 @@
       "to": "41.5",
       "change": "-4 pts toward the under",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 91% of tickets and 91% of money on the over",
+      "public_vs_sharp": "Total: 92% of tickets and 91% of money on the over",
       "model_view": "locksAI total 49.7; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "14"
@@ -1911,7 +1911,7 @@
       "to": "New York Giants 58% win chance (no-vig)",
       "change": "+17% relative toward Cleveland Browns",
       "why": "sharp-money signal (money % well above tickets % on that side)",
-      "public_vs_sharp": "Moneyline: 55% of tickets and 33% of money on New York Giants (tickets heavier than money: bigger bettors lean Cleveland Browns)",
+      "public_vs_sharp": "Moneyline: 55% of tickets and 32% of money on New York Giants (tickets heavier than money: bigger bettors lean Cleveland Browns)",
       "model_view": "locksAI New York Giants 52% vs market 58%; locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
@@ -1941,7 +1941,7 @@
       "to": "Texas State Bobcats 79% win chance (no-vig)",
       "change": "+16% relative toward Texas State Bobcats",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 96% of tickets and 52% of money on Texas State Bobcats (tickets heavier than money: bigger bettors lean Western Michigan Broncos)",
+      "public_vs_sharp": "Moneyline: 96% of tickets and 53% of money on Texas State Bobcats (tickets heavier than money: bigger bettors lean Western Michigan Broncos)",
       "model_view": "locksAI Texas State Bobcats 81% vs market 79%; locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "4"
