@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T14:59:52Z",
+  "updated_at": "2026-12-17T17:46:49Z",
   "model": "locksAI",
   "record": {
     "wins": 56,
@@ -13,6 +13,14 @@
   },
   "flags": [
     {
+      "sport": "NBA",
+      "game": "Dallas Mavericks @ Philadelphia 76ers",
+      "model_line": "+0.9",
+      "market_line": "-8.5",
+      "gap": 9.4,
+      "note": "spread (home view): model likes Dallas Mavericks; informational only, not a flagged play"
+    },
+    {
       "sport": "NCAAB",
       "game": "Coppin State Eagles @ Liberty Flames",
       "model_line": 143.4,
@@ -21,19 +29,11 @@
       "note": "total: model likes the over; informational only, not a flagged play"
     },
     {
-      "sport": "NBA",
-      "game": "Dallas Mavericks @ Philadelphia 76ers",
-      "model_line": "+1.0",
-      "market_line": "-7.5",
-      "gap": 8.5,
-      "note": "spread (home view): model likes Dallas Mavericks; informational only, not a flagged play"
-    },
-    {
       "sport": "NCAAB",
       "game": "Jackson State Tigers @ Oklahoma Sooners",
       "model_line": 136.3,
-      "market_line": 144.5,
-      "gap": 8.2,
+      "market_line": 143.5,
+      "gap": 7.2,
       "note": "total: model likes the under; informational only, not a flagged play"
     },
     {
@@ -45,14 +45,6 @@
       "note": "total: model likes the under; informational only, not a flagged play"
     },
     {
-      "sport": "NCAAB",
-      "game": "Bethune-Cookman Wildcats @ Iowa Hawkeyes",
-      "model_line": "-19.6",
-      "market_line": "-25.5",
-      "gap": 5.9,
-      "note": "spread (home view): model likes Bethune-Cookman Wildcats; informational only, not a flagged play"
-    },
-    {
       "sport": "NBA",
       "game": "Portland Trail Blazers @ Indiana Pacers",
       "model_line": "-2.9",
@@ -62,11 +54,19 @@
     },
     {
       "sport": "NCAAB",
-      "game": "Jackson State Tigers @ Oklahoma Sooners",
-      "model_line": "-21.8",
-      "market_line": "-26.5",
-      "gap": 4.7,
-      "note": "spread (home view): model likes Jackson State Tigers; informational only, not a flagged play"
+      "game": "Nicholls Colonels @ Houston Christian Huskies",
+      "model_line": 148.5,
+      "market_line": 143.5,
+      "gap": 5.0,
+      "note": "total: model likes the over; informational only, not a flagged play"
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Bethune-Cookman Wildcats @ Iowa Hawkeyes",
+      "model_line": "-19.6",
+      "market_line": "-24.5",
+      "gap": 4.9,
+      "note": "spread (home view): model likes Bethune-Cookman Wildcats; informational only, not a flagged play"
     },
     {
       "sport": "NCAAB",
@@ -86,14 +86,6 @@
     },
     {
       "sport": "NCAAB",
-      "game": "Nicholls Colonels @ Houston Christian Huskies",
-      "model_line": 148.5,
-      "market_line": 144.5,
-      "gap": 4.0,
-      "note": "total: model likes the over; informational only, not a flagged play"
-    },
-    {
-      "sport": "NCAAB",
       "game": "Holy Cross Crusaders @ Texas A&M Aggies",
       "model_line": 159.6,
       "market_line": 163.5,
@@ -107,6 +99,14 @@
       "market_line": 147.5,
       "gap": 3.7,
       "note": "total: model likes the under; informational only, not a flagged play"
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Jackson State Tigers @ Oklahoma Sooners",
+      "model_line": "-21.8",
+      "market_line": "-25.5",
+      "gap": 3.7,
+      "note": "spread (home view): model likes Jackson State Tigers; informational only, not a flagged play"
     },
     {
       "sport": "NCAAB",
@@ -150,6 +150,14 @@
     },
     {
       "sport": "NFL",
+      "game": "Detroit Lions @ Minnesota Vikings",
+      "model_line": 39.2,
+      "market_line": 45.5,
+      "gap": 6.3,
+      "note": "total: model likes the under; informational only, not a flagged play"
+    },
+    {
+      "sport": "NFL",
       "game": "San Francisco 49ers @ Los Angeles Chargers",
       "model_line": "+16.0",
       "market_line": "+10.5",
@@ -163,14 +171,6 @@
       "market_line": 43.5,
       "gap": 5.5,
       "note": "total: model likes the over; informational only, not a flagged play"
-    },
-    {
-      "sport": "NFL",
-      "game": "Detroit Lions @ Minnesota Vikings",
-      "model_line": 39.2,
-      "market_line": 44.5,
-      "gap": 5.3,
-      "note": "total: model likes the under; informational only, not a flagged play"
     },
     {
       "sport": "NFL",
@@ -190,19 +190,27 @@
     },
     {
       "sport": "NCAAF",
-      "game": "Western Michigan Broncos @ Texas State Bobcats",
-      "model_line": 65.7,
-      "market_line": 56.5,
-      "gap": 9.2,
-      "note": "total: model likes the over; informational only, not a flagged play"
-    },
-    {
-      "sport": "NCAAF",
       "game": "UConn Huskies @ Florida Atlantic Owls",
       "model_line": 74.6,
       "market_line": 65.5,
       "gap": 9.1,
       "note": "total: model likes the over; informational only, not a flagged play"
+    },
+    {
+      "sport": "NCAAF",
+      "game": "Western Michigan Broncos @ Texas State Bobcats",
+      "model_line": 65.4,
+      "market_line": 56.5,
+      "gap": 8.9,
+      "note": "total: model likes the over; informational only, not a flagged play"
+    },
+    {
+      "sport": "NCAAF",
+      "game": "UTSA Roadrunners @ Air Force Falcons",
+      "model_line": "+0.2",
+      "market_line": "-8.5",
+      "gap": 8.7,
+      "note": "spread (home view): model likes UTSA Roadrunners; informational only, not a flagged play"
     },
     {
       "sport": "NCAAF",
@@ -227,14 +235,6 @@
       "market_line": 64.5,
       "gap": 6.9,
       "note": "total: model likes the over; informational only, not a flagged play"
-    },
-    {
-      "sport": "NCAAF",
-      "game": "UTSA Roadrunners @ Air Force Falcons",
-      "model_line": "-2.0",
-      "market_line": "-8.5",
-      "gap": 6.5,
-      "note": "spread (home view): model likes UTSA Roadrunners; informational only, not a flagged play"
     },
     {
       "sport": "UFC",
@@ -279,12 +279,12 @@
       "game": "Jackson State Tigers at Oklahoma Sooners",
       "tip_time": "2026-12-17T18:00-08:00",
       "side": "Under",
-      "line": "144.5",
+      "line": "143.5",
       "price": "-110",
       "book": "assumed -110 (under price not in feed)",
       "model_total": "136.3",
-      "market_total": "144.5",
-      "gap": "8.2",
+      "market_total": "143.5",
+      "gap": "7.2",
       "confidence": "low",
       "status": "unproven, tracking only"
     },
@@ -307,12 +307,12 @@
       "game": "Detroit Lions at Minnesota Vikings",
       "tip_time": "2026-12-20T17:20-08:00",
       "side": "Under",
-      "line": "44.5",
+      "line": "45.5",
       "price": "-110",
       "book": "assumed -110 (under price not in feed)",
       "model_total": "39.2",
-      "market_total": "44.5",
-      "gap": "5.3",
+      "market_total": "45.5",
+      "gap": "6.3",
       "confidence": "low",
       "status": "unproven, tracking only"
     },
