@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T02:46:52Z",
+  "updated_at": "2026-12-17T03:26:09Z",
   "note": "Last consensus line and price before the game started. snapshot_at is when we saw it and minutes_before_start how close that was to the start; a close taken more than 30 minutes early is only approximate. Missing numbers are null.",
   "games": [
     {
@@ -2330,6 +2330,23 @@
       "close_ml_home": -106.0,
       "close_ml_away": -110.0,
       "close_win_prob_home": 0.4955
+    },
+    {
+      "sport": "NHL",
+      "game": "San Jose Sharks at Vegas Golden Knights",
+      "start_time": "2026-12-16T19:00-08:00",
+      "snapshot_at": "2026-12-17T02:46:48Z",
+      "minutes_before_start": 13,
+      "books_quoted": 10,
+      "close_spread_home": -1.5,
+      "close_spread_odds_home": 100.0,
+      "close_spread_odds_away": -121.0,
+      "close_total": 6.5,
+      "close_over_odds": -135.0,
+      "close_under_odds": 113.0,
+      "close_ml_home": -245.0,
+      "close_ml_away": 200.0,
+      "close_win_prob_home": 0.6806
     }
   ]
 }
