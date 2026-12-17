@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T08:21:53Z",
+  "updated_at": "2026-12-17T08:40:45Z",
   "moves": [
     {
       "sport": "NFL",
@@ -95,7 +95,7 @@
       "to": "152.5",
       "change": "+4 pts toward the over",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Total: 70% of tickets and 72% of money on the over",
+      "public_vs_sharp": "Total: 79% of tickets and 80% of money on the over",
       "model_view": "locksAI total 152.1; it is against the move (under side)",
       "play_note": "Playbook (total move, public side): following won 49.6% and fading 50.4% (n=792); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
@@ -137,7 +137,7 @@
       "to": "North Dakota Fighting Hawks 51% win chance (no-vig)",
       "change": "+16% relative toward Green Bay Phoenix",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Moneyline: 68% of tickets and 21% of money on North Dakota Fighting Hawks (tickets heavier than money: bigger bettors lean Green Bay Phoenix)",
+      "public_vs_sharp": "Moneyline: 71% of tickets and 24% of money on North Dakota Fighting Hawks (tickets heavier than money: bigger bettors lean Green Bay Phoenix)",
       "model_view": "locksAI North Dakota Fighting Hawks 48% vs market 51%; locksAI agrees with the move",
       "play_note": "Playbook (moneyline move, sharp money): won 22.5% straight up; followed side's average closing no-vig chance 24.2%. Not a guarantee."
     },
@@ -150,9 +150,9 @@
       "from": "Philadelphia 76ers -5.5",
       "to": "Philadelphia 76ers -7.5",
       "change": "-2 pts toward Philadelphia 76ers",
-      "why": "sharp-money signal (money % well above tickets % on that side); injury or goalie news: P.J. Washington (Out, -1.0 pts)",
+      "why": "sharp-money signal (money % well above tickets % on that side); injury or goalie news: P.J. Washington (Out, -0.9 pts)",
       "public_vs_sharp": "Spread: 55% of tickets and 42% of money on Dallas Mavericks (tickets heavier than money: bigger bettors lean Philadelphia 76ers)",
-      "model_view": "locksAI has Philadelphia 76ers +0.7 (market -7.5); locksAI is against the move",
+      "model_view": "locksAI has Philadelphia 76ers +1.0 (market -7.5); locksAI is against the move",
       "play_note": "Playbook (spread move, sharp money): fading at the new number won 55.0% (n=109), a small historical lean to fade. Not a guarantee."
     },
     {
@@ -164,10 +164,10 @@
       "from": "Iowa Hawkeyes -25.5",
       "to": "Iowa Hawkeyes -27.5",
       "change": "-2 pts toward Iowa Hawkeyes",
-      "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "No public split for the spread",
+      "why": "sharp-money signal (money % well above tickets % on that side)",
+      "public_vs_sharp": "Spread: 55% of tickets and 81% of money on Iowa Hawkeyes (money heavier than tickets: bigger bettors agree)",
       "model_view": "locksAI has Iowa Hawkeyes -19.6 (market -27.5); locksAI is against the move",
-      "play_note": "Playbook (spread move, all): fading at the new number won 53.0% (n=1900), a small historical lean to fade. Not a guarantee."
+      "play_note": "Playbook (spread move, sharp money): fading at the new number won 52.5% (n=488), a small historical lean to fade. Not a guarantee."
     },
     {
       "sport": "NFL",
@@ -258,11 +258,24 @@
       "side": "Dallas Mavericks +7.5",
       "open_line": "Philadelphia 76ers -5.5",
       "current_line": "Philadelphia 76ers -7.5",
-      "locksai_line": "Philadelphia 76ers +0.7",
-      "gap": "6.2 pts at the open",
+      "locksai_line": "Philadelphia 76ers +1.0",
+      "gap": "6.5 pts at the open",
       "price": "-106",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
+    },
+    {
+      "sport": "NHL",
+      "game": "St. Louis Blues at Boston Bruins",
+      "tip_time": "Thu Dec 17, 4:00 PM PT",
+      "side": "St. Louis Blues moneyline",
+      "open_line": "Boston Bruins 56% (no-vig)",
+      "current_line": "Boston Bruins 54%",
+      "locksai_line": "Boston Bruins 48%",
+      "gap": "7.9 pct pts",
+      "price": "+110",
+      "still_available": "yes",
+      "note": "NHL opening-value signal is untested in the backtest. Estimate only."
     },
     {
       "sport": "NCAAB",
@@ -276,19 +289,6 @@
       "price": "-110",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 56.5% ATS (n=170, 95% CI 49-64%) in NCAAB; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
-    },
-    {
-      "sport": "NHL",
-      "game": "St. Louis Blues at Boston Bruins",
-      "tip_time": "Thu Dec 17, 4:00 PM PT",
-      "side": "St. Louis Blues moneyline",
-      "open_line": "Boston Bruins 56% (no-vig)",
-      "current_line": "Boston Bruins 54%",
-      "locksai_line": "Boston Bruins 48%",
-      "gap": "7.8 pct pts",
-      "price": "+110",
-      "still_available": "yes",
-      "note": "NHL opening-value signal is untested in the backtest. Estimate only."
     },
     {
       "sport": "NHL",
@@ -336,8 +336,8 @@
       "side": "Indiana Pacers +1.5",
       "open_line": "Indiana Pacers +1.5",
       "current_line": "Indiana Pacers +1.5",
-      "locksai_line": "Indiana Pacers -2.7",
-      "gap": "4.2 pts at the open",
+      "locksai_line": "Indiana Pacers -2.9",
+      "gap": "4.4 pts at the open",
       "price": "-105",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."

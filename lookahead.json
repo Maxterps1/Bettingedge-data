@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T08:21:53Z",
+  "updated_at": "2026-12-17T08:40:45Z",
   "note": "Week-ahead tracking, separate from games.json: games after tomorrow (UFC cards up to four weeks out) with the line when first seen, the opener where Action Network has one, the current line and locksAI's number where the model can make one. Books post NBA, NHL and NCAAB lines only a day or so ahead, so those sports mostly appear only once their lines are up. Information only, not picks. locksAI numbers for games more than a day out leave out injury and goalie news, and the football model has no injury model.",
   "horizon_days": {
     "NFL": "7",
@@ -176,11 +176,11 @@
       "first_seen": "Dec 15, 4:39 AM PT",
       "moved": "total 46.5 to 39.5; moneyline Pittsburgh Steelers 43% win chance (no-vig) to Pittsburgh Steelers 56% win chance (no-vig)",
       "locksai_margin": "Pittsburgh Steelers -6.3",
-      "locksai_total": "42.0",
+      "locksai_total": "42.6",
       "locksai_win_prob_home": "72%",
       "injury_adj": "-0.1",
       "injury_notes": "QB adj -0.0 pts (home view, trial): Baltimore Ravens: QB Jacoby Brissett starting (passing value 5.4 vs recent-starter level 5.1: the team rating was partly built with other QBs); +0.0 pts / non-QB injury adj -0.1 pts (home view, trial): Baltimore Ravens non-QB injuries 1.44: Bilhal Kone CB Injured Reserve (snap share 50%, 0.57), Nate Wiggins CB Questionable (snap share 86%, 0.20), Zay Flowers WR Questionable (snap share 84%, 0.20) ; Pittsburgh Steelers non-QB injuries 1.51: Donte Kent CB Out (snap share 50%, 0.57), Mason McCormick G Injured Reserve (snap share 84%, 0.50), Zach Frazier C Do...",
-      "weather_note": "kickoff forecast 40F, wind 9 mph, precipitation 0.0 mm; total -1.4 pts",
+      "weather_note": "kickoff forecast 42F, wind 11 mph, precipitation 0.0 mm; total -0.8 pts",
       "model_trial": "trial adjustments live: QB injury, non-QB injuries; shadow control tracked"
     },
     {
@@ -309,7 +309,7 @@
       "tip_time": "2026-12-20T10:00-08:00",
       "lookahead": "yes",
       "days_ahead": "3",
-      "market_spread": "-3",
+      "market_spread": "-2.5",
       "open_spread": "-3",
       "market_total": "42.5",
       "open_total": "43.5",
@@ -318,7 +318,7 @@
       "books_quoted": "10",
       "opener_source": "Action Network opener",
       "first_seen": "Dec 15, 4:39 AM PT",
-      "moved": "",
+      "moved": "spread Houston Texans -3 to Houston Texans -2.5",
       "locksai_margin": "Houston Texans +4.7",
       "locksai_total": "43.4",
       "locksai_win_prob_home": "33%",
@@ -348,7 +348,7 @@
       "locksai_win_prob_home": "47%",
       "injury_adj": "+0.6",
       "injury_notes": "non-QB injury adj +0.6 pts (home view, trial): Indianapolis Colts non-QB injuries 1.97: Sauce Gardner CB Injured Reserve (snap share 74%, 0.80), Alec Pierce WR Injured Reserve (snap share 42%, 0.49), Micheal Clemons DE Injured Reserve (snap share 26%, 0.33) ; Tennessee Titans non-QB injuries 1.36: Peter Skoronski G Injured Reserve (snap share 94%, 0.50), Dan Moore Jr. OT Questionable (snap share 90%, 0.25), JC Latham OT Questionable (snap share 91%, 0.25)",
-      "weather_note": "kickoff forecast 51F, wind 7 mph, precipitation 0.0 mm",
+      "weather_note": "kickoff forecast 52F, wind 8 mph, precipitation 0.0 mm",
       "model_trial": "trial adjustments live: QB injury, non-QB injuries; shadow control tracked"
     },
     {
@@ -529,18 +529,18 @@
       "open_spread": "-2.5",
       "market_total": "37.5",
       "open_total": "45.5",
-      "market_win_prob_home": "83%",
+      "market_win_prob_home": "82%",
       "open_win_prob_home": "56%",
       "books_quoted": "10",
       "opener_source": "Action Network opener",
       "first_seen": "Dec 15, 4:39 AM PT",
-      "moved": "spread Kansas City Chiefs -2.5 to Kansas City Chiefs -10.5; total 45.5 to 37.5; moneyline Kansas City Chiefs 56% win chance (no-vig) to Kansas City Chiefs 83% win chance (no-vig)",
+      "moved": "spread Kansas City Chiefs -2.5 to Kansas City Chiefs -10.5; total 45.5 to 37.5; moneyline Kansas City Chiefs 56% win chance (no-vig) to Kansas City Chiefs 82% win chance (no-vig)",
       "locksai_margin": "Kansas City Chiefs -5.9",
-      "locksai_total": "40.7",
+      "locksai_total": "41.1",
       "locksai_win_prob_home": "71%",
       "injury_adj": "+1.0",
       "injury_notes": "QB adj +0.3 pts (home view, trial): New England Patriots: QB Tommy DeVito questionable, expected starter Behren Morton (passing value 4.6 vs recent-starter level 5.4 adj. net yds/dropback), 25% weight; -0.6 pts; Kansas City Chiefs: QB Patrick Mahomes questionable, expected starter Justin Fields (passing value 4.9 vs recent-starter level 6.6 adj. net yds/dropback), 25% weight; -0.3 pts / non-QB injury adj +0.6 pts (home view, trial): New England Patriots non-QB injuries 1.27: A.J. Brown WR Injured Reserve (snap share 64%, 0.74), Harold Landry III LB Out (snap share 44%, 0.25), Caleb Lomu OT...",
-      "weather_note": "kickoff forecast 58F, wind 17 mph, precipitation 0.0 mm; total +0.7 pts",
+      "weather_note": "kickoff forecast 59F, wind 20 mph, precipitation 0.0 mm; total +1.0 pts",
       "model_trial": "trial adjustments live: QB injury, non-QB injuries; shadow control tracked"
     },
     {
@@ -564,7 +564,7 @@
       "locksai_win_prob_home": "85%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 75F, wind 9 mph, precipitation 1.1 mm",
+      "weather_note": "kickoff forecast 76F, wind 8 mph, precipitation 0.0 mm",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -943,12 +943,12 @@
       "opener_source": "Action Network opener",
       "first_seen": "Dec 9, 5:46 AM PT",
       "moved": "spread Clemson Tigers +1.5 to Clemson Tigers -2.5",
-      "locksai_margin": "Clemson Tigers +7.0",
+      "locksai_margin": "Clemson Tigers +5.5",
       "locksai_total": "59.5",
-      "locksai_win_prob_home": "30%",
+      "locksai_win_prob_home": "34%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 62F, wind 8 mph, precipitation 0.0 mm",
+      "weather_note": "kickoff forecast 68F, wind 13 mph, precipitation 0.0 mm; spread +1.5 pts (home view, wind, trial)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -1015,12 +1015,12 @@
       "opener_source": "Action Network opener",
       "first_seen": "Dec 10, 12:06 AM PT",
       "moved": "",
-      "locksai_margin": "Kentucky Wildcats -0.6",
-      "locksai_total": "48.8",
-      "locksai_win_prob_home": "52%",
+      "locksai_margin": "Kentucky Wildcats +1.7",
+      "locksai_total": "49.5",
+      "locksai_win_prob_home": "45%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 41F, wind 3 mph, precipitation 0.0 mm; total -0.7 pts",
+      "weather_note": "kickoff forecast 58F, wind 14 mph, precipitation 0.0 mm; spread -2.3 pts (home view, wind, trial)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -1326,7 +1326,7 @@
       "to": "Kansas City Chiefs -10.5",
       "change": "-8 pts toward Kansas City Chiefs",
       "why": "crossed key numbers 3 and 7; No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Spread: 53% of tickets and 56% of money on Kansas City Chiefs",
+      "public_vs_sharp": "Spread: 54% of tickets and 56% of money on Kansas City Chiefs",
       "model_view": "locksAI has Kansas City Chiefs -5.9 (market -10.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "4"
@@ -1353,11 +1353,11 @@
       "tip_time": "2026-12-21T17:15-08:00",
       "market": "moneyline",
       "from": "Kansas City Chiefs 56% win chance (no-vig)",
-      "to": "Kansas City Chiefs 83% win chance (no-vig)",
+      "to": "Kansas City Chiefs 82% win chance (no-vig)",
       "change": "+46% relative toward Kansas City Chiefs",
       "why": "public side (most tickets are on the side the line moved toward)",
       "public_vs_sharp": "Moneyline: 95% of tickets and 93% of money on Kansas City Chiefs",
-      "model_view": "locksAI Kansas City Chiefs 71% vs market 83%; locksAI is against the move",
+      "model_view": "locksAI Kansas City Chiefs 71% vs market 82%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "4"
     },
@@ -1447,7 +1447,7 @@
       "change": "-8 pts toward the under",
       "why": "reverse line movement (line moved against the side most tickets are on)",
       "public_vs_sharp": "Total: 82% of tickets and 73% of money on the over",
-      "model_view": "locksAI total 40.7; it is against the move (over side)",
+      "model_view": "locksAI total 41.1; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "4"
     },
@@ -1462,7 +1462,7 @@
       "change": "-7 pts toward the under",
       "why": "reverse line movement (line moved against the side most tickets are on)",
       "public_vs_sharp": "Total: 74% of tickets and 68% of money on the over",
-      "model_view": "locksAI total 42.0; it is against the move (over side)",
+      "model_view": "locksAI total 42.6; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
     },
@@ -1504,7 +1504,7 @@
       "market": "moneyline",
       "from": "Arizona Cardinals 50% win chance (no-vig)",
       "to": "Arizona Cardinals 33% win chance (no-vig)",
-      "change": "+33% relative toward New York Jets",
+      "change": "+34% relative toward New York Jets",
       "why": "public side (most tickets are on the side the line moved toward)",
       "public_vs_sharp": "Moneyline: 78% of tickets and 79% of money on New York Jets",
       "model_view": "locksAI Arizona Cardinals 55% vs market 33%; locksAI is against the move",
@@ -1552,7 +1552,7 @@
       "change": "-4 pts toward Clemson Tigers",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
       "public_vs_sharp": "Spread: 76% of tickets and 56% of money on Oklahoma State Cowboys (tickets heavier than money: bigger bettors lean Clemson Tigers)",
-      "model_view": "locksAI has Clemson Tigers +7.0 (market -2.5); locksAI is against the move",
+      "model_view": "locksAI has Clemson Tigers +5.5 (market -2.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "12"
     },
@@ -2173,12 +2173,12 @@
       "sport": "NFL",
       "game": "Jacksonville Jaguars at Houston Texans",
       "tip_time": "Sun Dec 20, 10:00 AM PT",
-      "side": "Jacksonville Jaguars +3",
+      "side": "Jacksonville Jaguars +2.5",
       "open_line": "Houston Texans -3",
-      "current_line": "Houston Texans -3",
+      "current_line": "Houston Texans -2.5",
       "locksai_line": "Houston Texans +4.7",
       "gap": "7.7 pts at the open",
-      "price": "-118",
+      "price": "+100",
       "still_available": "yes",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
@@ -2300,19 +2300,6 @@
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
     {
-      "sport": "NCAAF",
-      "game": "Oklahoma State Cowboys at Clemson Tigers",
-      "tip_time": "Tue Dec 29, 2:30 PM PT",
-      "side": "Oklahoma State Cowboys +2.5",
-      "open_line": "Clemson Tigers +1.5",
-      "current_line": "Clemson Tigers -2.5",
-      "locksai_line": "Clemson Tigers +7.0",
-      "gap": "5.5 pts at the open",
-      "price": "-110",
-      "still_available": "yes",
-      "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
-    },
-    {
       "sport": "NFL",
       "game": "New England Patriots at Kansas City Chiefs",
       "tip_time": "Mon Dec 21, 5:15 PM PT",
@@ -2414,6 +2401,19 @@
       "gap": "4.2 pts at the open",
       "price": "-108",
       "still_available": "no, the line has moved toward locksAI",
+      "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
+    },
+    {
+      "sport": "NCAAF",
+      "game": "Penn State Nittany Lions at Kentucky Wildcats",
+      "tip_time": "Wed Dec 30, 12:00 PM PT",
+      "side": "Penn State Nittany Lions +2.5",
+      "open_line": "Kentucky Wildcats -2.5",
+      "current_line": "Kentucky Wildcats -2.5",
+      "locksai_line": "Kentucky Wildcats +1.7",
+      "gap": "4.2 pts at the open",
+      "price": "-103",
+      "still_available": "yes",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     }
   ],
