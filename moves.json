@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T06:08:15Z",
+  "updated_at": "2026-12-17T07:04:02Z",
   "moves": [
     {
       "sport": "NFL",
@@ -11,7 +11,7 @@
       "to": "Los Angeles Chargers +10.5",
       "change": "+13 pts toward San Francisco 49ers",
       "why": "crossed key numbers 3 and 7; public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 84% of tickets and 71% of money on San Francisco 49ers (tickets heavier than money: bigger bettors lean Los Angeles Chargers)",
+      "public_vs_sharp": "Spread: 84% of tickets and 72% of money on San Francisco 49ers (tickets heavier than money: bigger bettors lean Los Angeles Chargers)",
       "model_view": "locksAI has Los Angeles Chargers +16.0 (market +10.5); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     },
@@ -38,10 +38,24 @@
       "from": "5.5",
       "to": "6.5",
       "change": "+1 goal toward the over",
-      "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "No public split for the total",
+      "why": "public side (most tickets are on the side the line moved toward)",
+      "public_vs_sharp": "Total: 87% of tickets and 88% of money on the over",
       "model_view": "locksAI total 6.2; it is against the move (under side)",
-      "play_note": "Playbook (total move, all): following won 47.8% and fading 52.2% (n=563); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
+      "play_note": "Playbook (total move, public side): following at the new number won 53.0% (n=247), a small historical lean to follow. Not a guarantee."
+    },
+    {
+      "sport": "NBA",
+      "game": "Atlanta Hawks at Denver Nuggets",
+      "detected_at": "Dec 16, 7:47 PM PT",
+      "tip_time": "2026-12-17T18:00-08:00",
+      "market": "spread",
+      "from": "Denver Nuggets -7.5",
+      "to": "Denver Nuggets -4.5",
+      "change": "+3 pts toward Atlanta Hawks",
+      "why": "reverse line movement (line moved against the side most tickets are on); steam (3 or more books moved together within an hour)",
+      "public_vs_sharp": "Spread: 63% of tickets and 69% of money on Denver Nuggets",
+      "model_view": "locksAI has Denver Nuggets -0.5 (market -4.5); locksAI agrees with the move",
+      "play_note": "Playbook (spread move, reverse line movement): following won 51.8% and fading 48.2% (n=195); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
     {
       "sport": "NHL",
@@ -52,10 +66,10 @@
       "from": "Columbus Blue Jackets 51% win chance (no-vig)",
       "to": "Columbus Blue Jackets 60% win chance (no-vig)",
       "change": "+18% relative toward Columbus Blue Jackets",
-      "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 75% of tickets and 78% of money on Columbus Blue Jackets",
+      "why": "sharp-money signal (money % well above tickets % on that side); public side (most tickets are on the side the line moved toward)",
+      "public_vs_sharp": "Moneyline: 75% of tickets and 85% of money on Columbus Blue Jackets (money heavier than tickets: bigger bettors agree)",
       "model_view": "locksAI Columbus Blue Jackets 58% vs market 60%; locksAI is against the move",
-      "play_note": "Playbook (moneyline move, public side): won 54.9% straight up; followed side's average closing no-vig chance 61.6%. Not a guarantee."
+      "play_note": "Playbook (moneyline move, sharp money): won 43.3% straight up; followed side's average closing no-vig chance 50.4%. Not a guarantee."
     },
     {
       "sport": "NCAAB",
@@ -66,10 +80,38 @@
       "from": "North Dakota Fighting Hawks 58% win chance (no-vig)",
       "to": "North Dakota Fighting Hawks 50% win chance (no-vig)",
       "change": "+18% relative toward Green Bay Phoenix",
-      "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "No public split for the moneyline",
+      "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
+      "public_vs_sharp": "Moneyline: 72% of tickets and 21% of money on North Dakota Fighting Hawks (tickets heavier than money: bigger bettors lean Green Bay Phoenix)",
       "model_view": "locksAI North Dakota Fighting Hawks 48% vs market 50%; locksAI agrees with the move",
-      "play_note": "Playbook (moneyline move, public side): won 59.7% straight up; followed side's average closing no-vig chance 62.5%. Not a guarantee."
+      "play_note": "Playbook (moneyline move, sharp money): won 22.5% straight up; followed side's average closing no-vig chance 24.2%. Not a guarantee."
+    },
+    {
+      "sport": "NBA",
+      "game": "Atlanta Hawks at Denver Nuggets",
+      "detected_at": "Dec 16, 11:03 PM PT",
+      "tip_time": "2026-12-17T18:00-08:00",
+      "market": "moneyline",
+      "from": "Denver Nuggets 68% win chance (no-vig)",
+      "to": "Denver Nuggets 63% win chance (no-vig)",
+      "change": "+18% relative toward Atlanta Hawks",
+      "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
+      "public_vs_sharp": "Moneyline: 82% of tickets and 72% of money on Denver Nuggets (tickets heavier than money: bigger bettors lean Atlanta Hawks)",
+      "model_view": "locksAI Denver Nuggets 52% vs market 63%; locksAI agrees with the move",
+      "play_note": "Playbook (moneyline move, sharp money): won 41.1% straight up; followed side's average closing no-vig chance 39.8%. Not a guarantee."
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Manhattan Jaspers at Wagner Seahawks",
+      "detected_at": "Dec 16, 11:03 PM PT",
+      "tip_time": "2026-12-17T16:00-08:00",
+      "market": "moneyline",
+      "from": "Wagner Seahawks 59% win chance (no-vig)",
+      "to": "Wagner Seahawks 53% win chance (no-vig)",
+      "change": "+15% relative toward Manhattan Jaspers",
+      "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
+      "public_vs_sharp": "Moneyline: 72% of tickets and 51% of money on Wagner Seahawks (tickets heavier than money: bigger bettors lean Manhattan Jaspers)",
+      "model_view": "locksAI Wagner Seahawks 60% vs market 53%; locksAI is against the move",
+      "play_note": "Playbook (moneyline move, sharp money): won 22.5% straight up; followed side's average closing no-vig chance 24.2%. Not a guarantee."
     },
     {
       "sport": "NBA",
@@ -81,23 +123,9 @@
       "to": "Philadelphia 76ers -7.5",
       "change": "-2 pts toward Philadelphia 76ers",
       "why": "sharp-money signal (money % well above tickets % on that side)",
-      "public_vs_sharp": "Spread: 51% of tickets and 35% of money on Dallas Mavericks (tickets heavier than money: bigger bettors lean Philadelphia 76ers)",
+      "public_vs_sharp": "Spread: 53% of tickets and 39% of money on Dallas Mavericks (tickets heavier than money: bigger bettors lean Philadelphia 76ers)",
       "model_view": "locksAI has Philadelphia 76ers +3.3 (market -7.5); locksAI is against the move",
       "play_note": "Playbook (spread move, sharp money): fading at the new number won 55.0% (n=109), a small historical lean to fade. Not a guarantee."
-    },
-    {
-      "sport": "NBA",
-      "game": "Atlanta Hawks at Denver Nuggets",
-      "detected_at": "Dec 16, 7:47 PM PT",
-      "tip_time": "2026-12-17T18:00-08:00",
-      "market": "spread",
-      "from": "Denver Nuggets -7.5",
-      "to": "Denver Nuggets -5.5",
-      "change": "+2 pts toward Atlanta Hawks",
-      "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Spread: 61% of tickets and 66% of money on Denver Nuggets",
-      "model_view": "locksAI has Denver Nuggets -0.5 (market -5.5); locksAI agrees with the move",
-      "play_note": "Playbook (spread move, reverse line movement): following won 51.8% and fading 48.2% (n=195); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
     {
       "sport": "NCAAB",
@@ -109,7 +137,7 @@
       "to": "151.5",
       "change": "+3 pts toward the over",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Total: 72% of tickets and 71% of money on the over",
+      "public_vs_sharp": "Total: 72% of tickets and 72% of money on the over",
       "model_view": "locksAI total 152.1; it agrees with the move (over side)",
       "play_note": "Playbook (total move, public side): following won 49.6% and fading 50.4% (n=792); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
@@ -136,8 +164,8 @@
       "from": "47.5",
       "to": "50.5",
       "change": "+3 pts toward the over",
-      "why": "sharp-money signal (money % well above tickets % on that side); public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Total: 68% of tickets and 78% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "why": "public side (most tickets are on the side the line moved toward)",
+      "public_vs_sharp": "Total: 68% of tickets and 77% of money on the over",
       "model_view": "locksAI total 48.6; it is against the move (under side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     }
@@ -165,7 +193,7 @@
       "current_line": "Philadelphia 76ers -7.5",
       "locksai_line": "Philadelphia 76ers +3.3",
       "gap": "8.8 pts at the open",
-      "price": "-105",
+      "price": "-106",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
@@ -186,12 +214,12 @@
       "sport": "NBA",
       "game": "Atlanta Hawks at Denver Nuggets",
       "tip_time": "Thu Dec 17, 6:00 PM PT",
-      "side": "Atlanta Hawks +5.5",
+      "side": "Atlanta Hawks +4.5",
       "open_line": "Denver Nuggets -7.5",
-      "current_line": "Denver Nuggets -5.5",
+      "current_line": "Denver Nuggets -4.5",
       "locksai_line": "Denver Nuggets -0.5",
       "gap": "7.0 pts at the open",
-      "price": "-110",
+      "price": "-103",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
