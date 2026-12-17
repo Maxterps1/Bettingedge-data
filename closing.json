@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T22:51:43Z",
+  "updated_at": "2026-12-17T23:33:31Z",
   "note": "Last consensus line and price before the game started. snapshot_at is when we saw it and minutes_before_start how close that was to the start; a close taken more than 30 minutes early is only approximate. Missing numbers are null.",
   "games": [
     {
@@ -2330,6 +2330,23 @@
       "close_ml_home": -10000.0,
       "close_ml_away": 3343.0,
       "close_win_prob_home": 0.9684
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Illinois State Redbirds at Murray State Racers",
+      "start_time": "2026-12-17T15:00-08:00",
+      "snapshot_at": "2026-12-17T22:51:38Z",
+      "minutes_before_start": 8,
+      "books_quoted": 9,
+      "close_spread_home": -8.5,
+      "close_spread_odds_home": -109.5,
+      "close_spread_odds_away": -110.5,
+      "close_total": 151.5,
+      "close_over_odds": -110,
+      "close_under_odds": -110,
+      "close_ml_home": -420.0,
+      "close_ml_away": 325.0,
+      "close_win_prob_home": 0.7748
     }
   ]
 }
