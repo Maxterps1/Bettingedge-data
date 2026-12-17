@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-17T02:57:39Z",
+  "updated_at": "2026-12-17T05:54:38Z",
   "model": "locksAI",
   "record": {
-    "wins": 49,
-    "losses": 76,
+    "wins": 56,
+    "losses": 77,
     "pushes": 0,
     "last7": {
-      "wins": 28,
-      "losses": 47,
+      "wins": 35,
+      "losses": 48,
       "pushes": 0
     }
   },
@@ -79,9 +79,9 @@
     {
       "sport": "NCAAF",
       "game": "Western Michigan Broncos @ Texas State Bobcats",
-      "model_line": 65.7,
+      "model_line": 65.9,
       "market_line": 56.5,
-      "gap": 9.2,
+      "gap": 9.4,
       "note": "total: model likes the over; informational only, not a flagged play"
     },
     {
@@ -199,12 +199,12 @@
       "game": "Jackson State Tigers at Oklahoma Sooners",
       "tip_time": "2026-12-17T18:00-08:00",
       "side": "Under",
-      "line": "145.5",
+      "line": "144.5",
       "price": "-110",
       "book": "assumed -110 (under price not in feed)",
-      "model_total": "135.9",
-      "market_total": "145.5",
-      "gap": "9.6",
+      "model_total": "136.3",
+      "market_total": "144.5",
+      "gap": "8.2",
       "confidence": "low",
       "status": "unproven, tracking only"
     },
@@ -249,20 +249,6 @@
       "gap": "5.3",
       "confidence": "low",
       "status": "unproven, tracking only"
-    },
-    {
-      "sport": "NBA",
-      "game": "Dallas Mavericks at Philadelphia 76ers",
-      "tip_time": "2026-12-17T16:00-08:00",
-      "side": "Under",
-      "line": "224.5",
-      "price": "-110",
-      "book": "assumed -110 (under price not in feed)",
-      "model_total": "223.5",
-      "market_total": "224.5",
-      "gap": "1.0",
-      "confidence": "low",
-      "status": "trial: spotlight Under (public-overs game), low confidence, not proven; why: popular, public"
     }
   ],
   "totals_leans_note": "Totals leans are unproven, tracking only. Rule: NCAAB, Under, locksAI total 4 to 10 points below the market total. Backtest 2025-26 and 2026-27, closing totals, -110: NCAAB Unders with a model gap of 4+ points won 51.9% (635-588, n=1223); out of sample in 2026-27 they won 51.4% (197-186, n=383). Break-even is 52.4%, so no proven edge. NBA showed no usable pattern and NCAAB model Overs lost. Not a bet recommendation; results are tracked as their own category. Rows marked 'trial: spotlight Under' are a separate low-confidence trial (NBA and NCAAB for now): the Under only in select games where the public tends to bet the Over (popular teams, national TV, primetime, heavy public over tickets, a total that rose from the open). Small held-out samples (NBA 37 games, NCAAB 55) looked better than every Under but are not proven; the trial is compared with the broad leans and switched off automatically if it does clearly worse."
