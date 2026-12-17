@@ -1,10 +1,17 @@
 {
-  "updated_at": "2026-12-17T17:46:49Z",
+  "updated_at": "2026-12-17T19:24:23Z",
   "games": [
     {
       "sport": "NBA",
       "game": "Dallas Mavericks at Philadelphia 76ers",
       "notes": [
+        {
+          "team": "Dallas Mavericks",
+          "player": "Kyrie Irving",
+          "status": "Out",
+          "play_prob": "4%",
+          "impact": "-1.5 pts"
+        },
         {
           "team": "Dallas Mavericks",
           "player": "P.J. Washington",
@@ -13,11 +20,11 @@
           "impact": "-0.9 pts"
         },
         {
-          "team": "Dallas Mavericks",
-          "player": "Kyrie Irving",
+          "team": "Philadelphia 76ers",
+          "player": "Jabari Walker",
           "status": "GTD",
           "play_prob": "44%",
-          "impact": "-0.7 pts"
+          "impact": "-0.2 pts"
         },
         {
           "team": "Philadelphia 76ers",
@@ -68,6 +75,13 @@
           "impact": "-0.6 pts"
         },
         {
+          "team": "Indiana Pacers",
+          "player": "Tyrese Haliburton",
+          "status": "Out",
+          "play_prob": "4%",
+          "impact": "-0.6 pts"
+        },
+        {
           "team": "Portland Trail Blazers",
           "player": "Jrue Holiday",
           "status": "GTD",
@@ -76,10 +90,10 @@
         },
         {
           "team": "Indiana Pacers",
-          "player": "Tyrese Haliburton",
+          "player": "T.J. McConnell",
           "status": "GTD",
           "play_prob": "44%",
-          "impact": "+0.3 pts"
+          "impact": "-0.1 pts"
         },
         {
           "team": "Indiana Pacers",
@@ -494,6 +508,13 @@
       "game": "Dallas Stars at Edmonton Oilers",
       "notes": [
         {
+          "team": "Dallas Stars",
+          "player": "Casey DeSmith (G)",
+          "status": "Starter Confirmed",
+          "play_prob": "97%",
+          "impact": "-0.20 goals"
+        },
+        {
           "team": "Edmonton Oilers",
           "player": "Zach Hyman",
           "status": "Injured Reserve",
@@ -513,13 +534,6 @@
           "status": "Out",
           "play_prob": "12%",
           "impact": "-0.01 goals"
-        },
-        {
-          "team": "Dallas Stars",
-          "player": "Jake Oettinger (G)",
-          "status": "Starter Unconfirmed",
-          "play_prob": "60%",
-          "impact": "+0.03 goals"
         },
         {
           "team": "Edmonton Oilers",
@@ -585,16 +599,23 @@
         },
         {
           "team": "Utah Mammoth",
+          "player": "Karel Vejmelka (G)",
+          "status": "Starter Likely",
+          "play_prob": "85%",
+          "impact": "+0.02 goals"
+        },
+        {
+          "team": "Utah Mammoth",
           "player": "Michael Carcone",
           "status": "Injured Reserve",
           "play_prob": "6%",
           "impact": "-0.01 goals"
         },
         {
-          "team": "Utah Mammoth",
-          "player": "Karel Vejmelka (G)",
-          "status": "Starter Unconfirmed",
-          "play_prob": "60%",
+          "team": "Carolina Hurricanes",
+          "player": "Brandon Bussi (G)",
+          "status": "Starter Likely",
+          "play_prob": "85%",
           "impact": "+0.02 goals"
         },
         {
@@ -603,13 +624,6 @@
           "status": "Not on report, missed last 1 game (estimate)",
           "play_prob": "30%",
           "impact": "-0.01 goals"
-        },
-        {
-          "team": "Carolina Hurricanes",
-          "player": "Brandon Bussi (G)",
-          "status": "Starter Unconfirmed",
-          "play_prob": "60%",
-          "impact": "+0.01 goals"
         }
       ]
     },
