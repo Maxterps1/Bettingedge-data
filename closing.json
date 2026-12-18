@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T17:37:46Z",
+  "updated_at": "2026-12-18T18:19:49Z",
   "note": "Last consensus line and price before the game started. snapshot_at is when we saw it and minutes_before_start how close that was to the start; a close taken more than 30 minutes early is only approximate. Missing numbers are null.",
   "games": [
     {
@@ -2381,6 +2381,23 @@
       "close_ml_home": -125.0,
       "close_ml_away": 105.0,
       "close_win_prob_home": 0.5325
+    },
+    {
+      "sport": "NHL",
+      "game": "Chicago Blackhawks at Ottawa Senators",
+      "start_time": "2026-12-18T10:00-08:00",
+      "snapshot_at": "2026-12-18T17:37:43Z",
+      "minutes_before_start": 22,
+      "books_quoted": 10,
+      "close_spread_home": -1.5,
+      "close_spread_odds_home": -129.5,
+      "close_spread_odds_away": 106.0,
+      "close_total": 5.5,
+      "close_over_odds": -120.5,
+      "close_under_odds": 100.5,
+      "close_ml_home": -358.0,
+      "close_ml_away": 280.0,
+      "close_win_prob_home": 0.7479
     }
   ]
 }
