@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-18T01:58:13Z",
- "updated_at": "2026-12-18T01:58:13Z",
+ "generated_at": "2026-12-18T02:57:15Z",
+ "updated_at": "2026-12-18T02:57:15Z",
  "note": "Poll this file; refetch a feed only when its version changes. Ages are as of generated_at.",
  "feeds": [
   {
@@ -10,7 +10,7 @@
    "bytes": 78237,
    "rows": 142,
    "expected_refresh_minutes": 1440,
-   "age_minutes_at_generation": 4,
+   "age_minutes_at_generation": 63,
    "status": "fresh"
   },
   {
@@ -20,7 +20,7 @@
    "bytes": 275,
    "rows": null,
    "expected_refresh_minutes": null,
-   "age_minutes_at_generation": 4098,
+   "age_minutes_at_generation": 4157,
    "status": "fresh"
   },
   {
@@ -30,24 +30,24 @@
    "bytes": 27690,
    "rows": 30,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 300,
+   "age_minutes_at_generation": 359,
    "status": "fresh"
   },
   {
    "file": "games.json",
    "updated_at": "2026-12-17T20:55:03Z",
-   "version": "8e7b19aa5966",
-   "bytes": 37106,
-   "rows": 61,
+   "version": "12b32019491d",
+   "bytes": 36611,
+   "rows": 55,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 303,
-   "status": "fresh"
+   "age_minutes_at_generation": 362,
+   "status": "stale"
   },
   {
    "file": "health.json",
-   "updated_at": "2026-12-18T01:58:07Z",
-   "version": "6842ee57a13d",
-   "bytes": 10689,
+   "updated_at": "2026-12-18T02:57:09Z",
+   "version": "69c76fc4e0f4",
+   "bytes": 10632,
    "rows": 21,
    "expected_refresh_minutes": 60,
    "age_minutes_at_generation": 0,
@@ -56,18 +56,18 @@
   {
    "file": "injuries.json",
    "updated_at": "2026-12-17T20:51:08Z",
-   "version": "7cbbe4226005",
-   "bytes": 5990,
-   "rows": 6,
+   "version": "8f89f21788b0",
+   "bytes": 58,
+   "rows": 0,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 307,
-   "status": "fresh"
+   "age_minutes_at_generation": 366,
+   "status": "stale"
   },
   {
    "file": "lookahead.json",
-   "updated_at": "2026-12-18T01:58:07Z",
-   "version": "718475c7d657",
-   "bytes": 128631,
+   "updated_at": "2026-12-18T02:57:09Z",
+   "version": "4927adbd675b",
+   "bytes": 128512,
    "rows": 59,
    "expected_refresh_minutes": 360,
    "age_minutes_at_generation": 0,
@@ -76,31 +76,31 @@
   {
    "file": "model.json",
    "updated_at": "2026-12-17T20:51:08Z",
-   "version": "a5202c4a4789",
-   "bytes": 10856,
+   "version": "7bed9bebbae6",
+   "bytes": 9966,
    "rows": null,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 307,
-   "status": "fresh"
+   "age_minutes_at_generation": 366,
+   "status": "stale"
   },
   {
    "file": "moves.json",
-   "updated_at": "2026-12-18T01:58:07Z",
-   "version": "2d2fd1f6def7",
-   "bytes": 16919,
-   "rows": 11,
+   "updated_at": "2026-12-18T02:57:09Z",
+   "version": "e0f480d35f24",
+   "bytes": 13924,
+   "rows": 8,
    "expected_refresh_minutes": 60,
    "age_minutes_at_generation": 0,
    "status": "fresh"
   },
   {
    "file": "odds_check.json",
-   "updated_at": "2026-12-17T23:43:18Z",
-   "version": "245551b0ece0",
-   "bytes": 209555,
-   "rows": 96,
+   "updated_at": "2026-12-18T02:57:04Z",
+   "version": "fc94fb313dfc",
+   "bytes": 200996,
+   "rows": 83,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 135,
+   "age_minutes_at_generation": 0,
    "status": "fresh"
   },
   {
@@ -110,18 +110,18 @@
    "bytes": 272,
    "rows": 0,
    "expected_refresh_minutes": 1440,
-   "age_minutes_at_generation": 385,
+   "age_minutes_at_generation": 444,
    "status": "fresh"
   },
   {
    "file": "player_props.json",
    "updated_at": "2026-12-17T20:51:08Z",
-   "version": "0aaa4dababd8",
-   "bytes": 34614,
-   "rows": 60,
+   "version": "7ceb3fb75100",
+   "bytes": 58,
+   "rows": 0,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 307,
-   "status": "fresh"
+   "age_minutes_at_generation": 366,
+   "status": "stale"
   },
   {
    "file": "pregame.json",
@@ -130,15 +130,15 @@
    "bytes": 57,
    "rows": null,
    "expected_refresh_minutes": 15,
-   "age_minutes_at_generation": 4063,
+   "age_minutes_at_generation": 4122,
    "status": "stale"
   },
   {
    "file": "public.json",
-   "updated_at": "2026-12-18T01:58:07Z",
-   "version": "bebdccb5f4f8",
-   "bytes": 16197,
-   "rows": 34,
+   "updated_at": "2026-12-18T02:57:09Z",
+   "version": "aa418d6a4d0b",
+   "bytes": 14245,
+   "rows": 30,
    "expected_refresh_minutes": 60,
    "age_minutes_at_generation": 0,
    "status": "fresh"
@@ -150,13 +150,13 @@
    "bytes": 224391,
    "rows": null,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 307,
-   "status": "fresh"
+   "age_minutes_at_generation": 366,
+   "status": "stale"
   },
   {
    "file": "status.json",
-   "updated_at": "2026-12-18T01:58:12Z",
-   "version": "d8c1325ab091",
+   "updated_at": "2026-12-18T02:57:14Z",
+   "version": "69ba43e6a907",
    "bytes": 149,
    "rows": null,
    "expected_refresh_minutes": 1440,
@@ -170,8 +170,8 @@
    "bytes": 1086,
    "rows": 0,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 307,
-   "status": "fresh"
+   "age_minutes_at_generation": 366,
+   "status": "stale"
   }
  ]
 }
