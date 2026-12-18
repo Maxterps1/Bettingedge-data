@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T10:55:05Z",
+  "updated_at": "2026-12-18T11:25:36Z",
   "moves": [
     {
       "sport": "NCAAF",
@@ -30,6 +30,20 @@
       "play_note": "Playbook (moneyline move, reverse line movement): won 21.9% straight up; followed side's average closing no-vig chance 21.8%. Not a guarantee."
     },
     {
+      "sport": "NCAAF",
+      "game": "UConn Huskies at Florida Atlantic Owls",
+      "detected_at": "Dec 17, 11:05 PM PT",
+      "tip_time": "2026-12-18T08:00-08:00",
+      "market": "moneyline",
+      "from": "Florida Atlantic Owls 36% win chance (no-vig)",
+      "to": "Florida Atlantic Owls 47% win chance (no-vig)",
+      "change": "+31% relative toward Florida Atlantic Owls",
+      "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
+      "public_vs_sharp": "Moneyline: 71% of tickets and 26% of money on UConn Huskies (tickets heavier than money: bigger bettors lean Florida Atlantic Owls)",
+      "model_view": "locksAI Florida Atlantic Owls 49% vs market 47%; locksAI agrees with the move",
+      "play_note": "No playbook history for this kind of move yet. Treat it as information only."
+    },
+    {
       "sport": "NBA",
       "game": "Oklahoma City Thunder at Charlotte Hornets",
       "detected_at": "Dec 17, 2:41 PM PT",
@@ -56,20 +70,6 @@
       "public_vs_sharp": "Spread: 59% of tickets and 54% of money on Los Angeles Lakers",
       "model_view": "locksAI has Minnesota Timberwolves -4.1 (market -2.5); locksAI agrees with the move",
       "play_note": "Playbook (spread move, all): following at the new number won 52.6% (n=647), a small historical lean to follow. Not a guarantee."
-    },
-    {
-      "sport": "NCAAF",
-      "game": "UConn Huskies at Florida Atlantic Owls",
-      "detected_at": "Dec 9, 1:40 AM PT",
-      "tip_time": "2026-12-18T08:00-08:00",
-      "market": "moneyline",
-      "from": "Florida Atlantic Owls 36% win chance (no-vig)",
-      "to": "Florida Atlantic Owls 47% win chance (no-vig)",
-      "change": "+29% relative toward Florida Atlantic Owls",
-      "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Moneyline: 71% of tickets and 26% of money on UConn Huskies (tickets heavier than money: bigger bettors lean Florida Atlantic Owls)",
-      "model_view": "locksAI Florida Atlantic Owls 49% vs market 47%; locksAI agrees with the move",
-      "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     },
     {
       "sport": "NCAAB",
@@ -206,7 +206,7 @@
       "current_line": "Air Force Falcons -9.5",
       "locksai_line": "Air Force Falcons -3.7",
       "gap": "4.8 pts at the open",
-      "price": "-110",
+      "price": "-115",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 56.5% ATS (n=170, 95% CI 49-64%) in NCAAB; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },

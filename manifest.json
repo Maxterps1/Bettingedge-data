@@ -1,16 +1,16 @@
 {
- "generated_at": "2026-12-18T10:55:11Z",
- "updated_at": "2026-12-18T10:55:11Z",
+ "generated_at": "2026-12-18T11:25:50Z",
+ "updated_at": "2026-12-18T11:25:50Z",
  "note": "Poll this file; refetch a feed only when its version changes. Ages are as of generated_at.",
  "feeds": [
   {
    "file": "closing.json",
-   "updated_at": "2026-12-18T01:53:54Z",
-   "version": "5b0485c5a6b0",
-   "bytes": 78237,
-   "rows": 142,
+   "updated_at": "2026-12-18T11:21:27Z",
+   "version": "36afe80d4ef6",
+   "bytes": 76037,
+   "rows": 138,
    "expected_refresh_minutes": 1440,
-   "age_minutes_at_generation": 541,
+   "age_minutes_at_generation": 4,
    "status": "fresh"
   },
   {
@@ -20,7 +20,7 @@
    "bytes": 275,
    "rows": null,
    "expected_refresh_minutes": null,
-   "age_minutes_at_generation": 4635,
+   "age_minutes_at_generation": 4665,
    "status": "fresh"
   },
   {
@@ -30,24 +30,24 @@
    "bytes": 27690,
    "rows": 30,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 837,
+   "age_minutes_at_generation": 867,
    "status": "stale"
   },
   {
    "file": "games.json",
    "updated_at": "2026-12-17T20:55:03Z",
-   "version": "0b2509325d34",
-   "bytes": 37213,
+   "version": "ece65f310c79",
+   "bytes": 37258,
    "rows": 55,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 840,
+   "age_minutes_at_generation": 871,
    "status": "stale"
   },
   {
    "file": "health.json",
-   "updated_at": "2026-12-18T10:55:05Z",
-   "version": "1b618b2de422",
-   "bytes": 10632,
+   "updated_at": "2026-12-18T11:25:36Z",
+   "version": "3532afe977d9",
+   "bytes": 10689,
    "rows": 21,
    "expected_refresh_minutes": 60,
    "age_minutes_at_generation": 0,
@@ -60,13 +60,13 @@
    "bytes": 58,
    "rows": 0,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 844,
+   "age_minutes_at_generation": 875,
    "status": "stale"
   },
   {
    "file": "lookahead.json",
-   "updated_at": "2026-12-18T10:55:05Z",
-   "version": "2c03f34f2cc5",
+   "updated_at": "2026-12-18T11:25:36Z",
+   "version": "a661768ce970",
    "bytes": 115099,
    "rows": 53,
    "expected_refresh_minutes": 360,
@@ -76,18 +76,18 @@
   {
    "file": "model.json",
    "updated_at": "2026-12-17T20:51:08Z",
-   "version": "bd340ef06901",
+   "version": "4e6444b78697",
    "bytes": 10872,
    "rows": null,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 844,
+   "age_minutes_at_generation": 875,
    "status": "stale"
   },
   {
    "file": "moves.json",
-   "updated_at": "2026-12-18T10:55:05Z",
-   "version": "69c6e65d5f80",
-   "bytes": 17115,
+   "updated_at": "2026-12-18T11:25:36Z",
+   "version": "2d21c0758ab1",
+   "bytes": 17117,
    "rows": 12,
    "expected_refresh_minutes": 60,
    "age_minutes_at_generation": 0,
@@ -95,9 +95,9 @@
   },
   {
    "file": "odds_check.json",
-   "updated_at": "2026-12-18T10:55:01Z",
-   "version": "1291c7134eab",
-   "bytes": 252117,
+   "updated_at": "2026-12-18T11:25:31Z",
+   "version": "74b05bedd1f3",
+   "bytes": 254265,
    "rows": 179,
    "expected_refresh_minutes": 180,
    "age_minutes_at_generation": 0,
@@ -110,7 +110,7 @@
    "bytes": 276,
    "rows": 0,
    "expected_refresh_minutes": 1440,
-   "age_minutes_at_generation": 146,
+   "age_minutes_at_generation": 176,
    "status": "fresh"
   },
   {
@@ -120,7 +120,7 @@
    "bytes": 58,
    "rows": 0,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 844,
+   "age_minutes_at_generation": 875,
    "status": "stale"
   },
   {
@@ -130,14 +130,14 @@
    "bytes": 57,
    "rows": null,
    "expected_refresh_minutes": 15,
-   "age_minutes_at_generation": 4600,
+   "age_minutes_at_generation": 4631,
    "status": "stale"
   },
   {
    "file": "public.json",
-   "updated_at": "2026-12-18T10:55:05Z",
-   "version": "304c48b15780",
-   "bytes": 22709,
+   "updated_at": "2026-12-18T11:25:36Z",
+   "version": "668b10eeeafe",
+   "bytes": 22657,
    "rows": 47,
    "expected_refresh_minutes": 60,
    "age_minutes_at_generation": 0,
@@ -145,19 +145,19 @@
   },
   {
    "file": "results.json",
-   "updated_at": "2026-12-17T20:51:17Z",
-   "version": "f1f58d5db1b6",
-   "bytes": 224391,
+   "updated_at": "2026-12-18T11:21:26Z",
+   "version": "0875bce1106d",
+   "bytes": 225809,
    "rows": null,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 844,
-   "status": "stale"
+   "age_minutes_at_generation": 4,
+   "status": "fresh"
   },
   {
    "file": "status.json",
-   "updated_at": "2026-12-18T10:55:10Z",
-   "version": "25e9c02c8a0e",
-   "bytes": 149,
+   "updated_at": "2026-12-18T11:25:50Z",
+   "version": "7b681296af9a",
+   "bytes": 157,
    "rows": null,
    "expected_refresh_minutes": 1440,
    "age_minutes_at_generation": 0,
@@ -165,13 +165,13 @@
   },
   {
    "file": "ufc.json",
-   "updated_at": "2026-12-17T20:51:18Z",
-   "version": "3782b4ab2ac7",
+   "updated_at": "2026-12-18T11:21:28Z",
+   "version": "a0898dc463ce",
    "bytes": 1086,
    "rows": 0,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 844,
-   "status": "stale"
+   "age_minutes_at_generation": 4,
+   "status": "fresh"
   }
  ]
 }
