@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T19:25:40Z",
+  "updated_at": "2026-12-18T20:48:23Z",
   "record": {
     "wins": 60,
     "losses": 79,
@@ -992,6 +992,42 @@
     },
     {
       "date": "2026-12-18",
+      "sport": "NCAAF",
+      "game": "UConn Huskies at Florida Atlantic Owls",
+      "pick": "follow Florida Atlantic Owls moneyline (move signal)",
+      "result": "Loss",
+      "clv": "+0.4%",
+      "category": "move_signals",
+      "units": "-1.00",
+      "close_line": "",
+      "close_price": "-106"
+    },
+    {
+      "date": "2026-12-18",
+      "sport": "NCAAF",
+      "game": "UConn Huskies at Florida Atlantic Owls",
+      "pick": "follow Florida Atlantic Owls spread (move signal)",
+      "result": "Loss",
+      "clv": "+1.0 pts",
+      "category": "move_signals",
+      "units": "-1.00",
+      "close_line": "+1.5",
+      "close_price": "-115"
+    },
+    {
+      "date": "2026-12-18",
+      "sport": "NCAAF",
+      "game": "UConn Huskies at Florida Atlantic Owls",
+      "pick": "follow the over total (move signal)",
+      "result": "Loss",
+      "clv": "+1.0 pts",
+      "category": "move_signals",
+      "units": "-1.00",
+      "close_line": "69.5",
+      "close_price": ""
+    },
+    {
+      "date": "2026-12-18",
       "sport": "NCAAB",
       "game": "Charlotte 49ers at UIC Flames",
       "pick": "follow the under total (move signal)",
@@ -1457,42 +1493,6 @@
       "units": "-1.00",
       "close_line": "",
       "close_price": "+575"
-    },
-    {
-      "date": "2026-12-16",
-      "sport": "NBA",
-      "game": "San Antonio Spurs at Toronto Raptors",
-      "pick": "follow Toronto Raptors spread (move signal)",
-      "result": "Loss",
-      "clv": "-6.0 pts",
-      "category": "move_signals",
-      "units": "-1.00",
-      "close_line": "+2.5",
-      "close_price": "-107"
-    },
-    {
-      "date": "2026-12-16",
-      "sport": "NBA",
-      "game": "San Antonio Spurs at Toronto Raptors",
-      "pick": "follow Toronto Raptors moneyline (move signal)",
-      "result": "Loss",
-      "clv": "-28.9%",
-      "category": "move_signals",
-      "units": "-1.00",
-      "close_line": "",
-      "close_price": "+120"
-    },
-    {
-      "date": "2026-12-16",
-      "sport": "NBA",
-      "game": "San Antonio Spurs at Toronto Raptors",
-      "pick": "follow Toronto Raptors moneyline (move signal)",
-      "result": "Loss",
-      "clv": "-29.8%",
-      "category": "move_signals",
-      "units": "-1.00",
-      "close_line": "",
-      "close_price": "+120"
     }
   ],
   "lessons": [
@@ -1869,58 +1869,58 @@
     {
       "type": "moneyline move, all",
       "sport": "NCAAF",
-      "samples": 3,
+      "samples": 4,
       "follow_win_pct": "0.0%",
       "fade_win_pct": "100.0%",
-      "note": "insufficient data (n=3, need 30); followed side's average closing no-vig chance 41.1%"
+      "note": "insufficient data (n=4, need 30); followed side's average closing no-vig chance 43.2%"
     },
     {
       "type": "moneyline move, reverse line movement",
       "sport": "NCAAF",
-      "samples": 3,
+      "samples": 4,
       "follow_win_pct": "0.0%",
       "fade_win_pct": "100.0%",
-      "note": "insufficient data (n=3, need 30); followed side's average closing no-vig chance 41.1%"
+      "note": "insufficient data (n=4, need 30); followed side's average closing no-vig chance 43.2%"
     },
     {
       "type": "moneyline move, sharp money",
       "sport": "NCAAF",
-      "samples": 3,
+      "samples": 4,
       "follow_win_pct": "0.0%",
       "fade_win_pct": "100.0%",
-      "note": "insufficient data (n=3, need 30); followed side's average closing no-vig chance 41.1%"
+      "note": "insufficient data (n=4, need 30); followed side's average closing no-vig chance 43.2%"
     },
     {
       "type": "moneyline move, big (1.5x threshold+)",
       "sport": "NCAAF",
-      "samples": 1,
+      "samples": 2,
       "follow_win_pct": "0.0%",
       "fade_win_pct": "100.0%",
-      "note": "insufficient data (n=1, need 30); followed side's average closing no-vig chance 39.2%"
+      "note": "insufficient data (n=2, need 30); followed side's average closing no-vig chance 44.3%"
     },
     {
       "type": "spread move, all",
       "sport": "NCAAF",
-      "samples": 6,
+      "samples": 7,
       "follow_win_pct": "0.0%",
       "fade_win_pct": "100.0%",
-      "note": "insufficient data (n=6, need 30); same side at the opening number won 0.0%; break-even at -110 is 52.4%"
+      "note": "insufficient data (n=7, need 30); same side at the opening number won 0.0%; break-even at -110 is 52.4%"
     },
     {
       "type": "spread move, big (1.5x threshold+)",
       "sport": "NCAAF",
-      "samples": 3,
+      "samples": 4,
       "follow_win_pct": "0.0%",
       "fade_win_pct": "100.0%",
-      "note": "insufficient data (n=3, need 30); same side at the opening number won 0.0%; break-even at -110 is 52.4%"
+      "note": "insufficient data (n=4, need 30); same side at the opening number won 0.0%; break-even at -110 is 52.4%"
     },
     {
       "type": "spread move, no clear cause",
       "sport": "NCAAF",
-      "samples": 3,
+      "samples": 4,
       "follow_win_pct": "0.0%",
       "fade_win_pct": "100.0%",
-      "note": "insufficient data (n=3, need 30); same side at the opening number won 0.0%; break-even at -110 is 52.4%"
+      "note": "insufficient data (n=4, need 30); same side at the opening number won 0.0%; break-even at -110 is 52.4%"
     },
     {
       "type": "spread move, sharp money",
@@ -1940,6 +1940,14 @@
     },
     {
       "type": "total move, all",
+      "sport": "NCAAF",
+      "samples": 2,
+      "follow_win_pct": "0.0%",
+      "fade_win_pct": "100.0%",
+      "note": "insufficient data (n=2, need 30); same side at the opening number won 0.0%; break-even at -110 is 52.4%"
+    },
+    {
+      "type": "total move, no clear cause",
       "sport": "NCAAF",
       "samples": 1,
       "follow_win_pct": "0.0%",
@@ -2145,14 +2153,6 @@
       "follow_win_pct": "100.0%",
       "fade_win_pct": "0.0%",
       "note": "insufficient data (n=5, need 30); followed side's average closing no-vig chance 58.8%"
-    },
-    {
-      "type": "spread move, all",
-      "sport": "NHL",
-      "samples": 4,
-      "follow_win_pct": "25.0%",
-      "fade_win_pct": "75.0%",
-      "note": "insufficient data (n=4, need 30); same side at the opening number won 25.0%; break-even at -110 is 52.4%"
     }
   ],
   "record_label": "Daily picks + flagged plays only: 139 settled plays since tracking began Dec 3, 2026. 8 flagged play bets the same side as a daily pick, so it appears in both lists. Move and opening-line signals are alerts, not bets, and bet alerts have their own record; neither is in this record. Totals leans are unproven and tracked on their own too.",
@@ -2179,23 +2179,23 @@
     },
     "move_signals": {
       "label": "Big-move signals (alerts, not bets)",
-      "plays": 447,
+      "plays": 450,
       "wins": 213,
-      "losses": 230,
+      "losses": 233,
       "pushes": 4,
-      "units": "-21.17",
-      "roi": "-4.8%",
-      "last7": "129-141-0, -23.38 units"
+      "units": "-24.17",
+      "roi": "-5.4%",
+      "last7": "129-144-0, -26.38 units"
     },
     "opening_value_signals": {
       "label": "Opening-line value signals (alerts, not bets)",
-      "plays": 134,
+      "plays": 135,
       "wins": 65,
-      "losses": 68,
+      "losses": 69,
       "pushes": 1,
-      "units": "-5.47",
-      "roi": "-4.1%",
-      "last7": "46-45-1, -1.19 units"
+      "units": "-6.47",
+      "roi": "-4.8%",
+      "last7": "46-46-1, -2.19 units"
     },
     "bet_alerts": {
       "label": "Bet alerts (actionable line-move and value alerts, 1 unit each)",
@@ -2629,14 +2629,14 @@
         "status": "tracking only",
         "status_note": "Tracking only, not picks: logged so locksAI can learn what works.",
         "combined": {
-          "plays": 134,
+          "plays": 135,
           "wins": 65,
-          "losses": 68,
+          "losses": 69,
           "pushes": 1,
-          "units": "-5.47",
-          "roi": "-4.1%",
-          "clv_pct": "42%",
-          "clv_plays": 128,
+          "units": "-6.47",
+          "roi": "-4.8%",
+          "clv_pct": "43%",
+          "clv_plays": 129,
           "units_sized": "",
           "staked_sized": ""
         },
@@ -2666,14 +2666,14 @@
             "staked_sized": ""
           },
           "NCAAF": {
-            "plays": 1,
+            "plays": 2,
             "wins": 0,
-            "losses": 0,
+            "losses": 1,
             "pushes": 1,
-            "units": "+0.00",
-            "roi": "+0.0%",
-            "clv_pct": "0%",
-            "clv_plays": 1,
+            "units": "-1.00",
+            "roi": "-50.0%",
+            "clv_pct": "50%",
+            "clv_plays": 2,
             "units_sized": "",
             "staked_sized": ""
           },
@@ -2708,14 +2708,14 @@
         "status": "tracking only",
         "status_note": "Tracking only, not picks: logged so locksAI can learn what works.",
         "combined": {
-          "plays": 447,
+          "plays": 450,
           "wins": 213,
-          "losses": 230,
+          "losses": 233,
           "pushes": 4,
-          "units": "-21.17",
-          "roi": "-4.7%",
-          "clv_pct": "29%",
-          "clv_plays": 427,
+          "units": "-24.17",
+          "roi": "-5.4%",
+          "clv_pct": "30%",
+          "clv_plays": 430,
           "units_sized": "",
           "staked_sized": ""
         },
@@ -2745,14 +2745,14 @@
             "staked_sized": ""
           },
           "NCAAF": {
-            "plays": 10,
+            "plays": 13,
             "wins": 0,
-            "losses": 10,
+            "losses": 13,
             "pushes": 0,
-            "units": "-10.00",
+            "units": "-13.00",
             "roi": "-100.0%",
-            "clv_pct": "40%",
-            "clv_plays": 10,
+            "clv_pct": "54%",
+            "clv_plays": 13,
             "units_sized": "",
             "staked_sized": ""
           },
