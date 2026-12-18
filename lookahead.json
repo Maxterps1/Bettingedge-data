@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T17:58:41Z",
+  "updated_at": "2026-12-18T18:54:08Z",
   "note": "Week-ahead tracking, separate from games.json: games after tomorrow (UFC cards up to four weeks out) with the line when first seen, the opener where Action Network has one, the current line and locksAI's number where the model can make one. Books post NBA, NHL and NCAAB lines only a day or so ahead, so those sports mostly appear only once their lines are up. Information only, not picks. locksAI numbers for games more than a day out leave out injury and goalie news, and the football model has no injury model.",
   "horizon_days": {
     "NFL": "7",
@@ -333,7 +333,7 @@
       "tip_time": "2026-12-21T08:00-08:00",
       "lookahead": "yes",
       "days_ahead": "3",
-      "market_spread": "+6.5",
+      "market_spread": "+7",
       "open_spread": "+3.5",
       "market_total": "51.5",
       "open_total": "52.5",
@@ -342,7 +342,7 @@
       "books_quoted": "8",
       "opener_source": "Action Network opener",
       "first_seen": "Dec 9, 5:46 AM PT",
-      "moved": "spread Middle Tennessee Blue Raiders +3.5 to Middle Tennessee Blue Raiders +6.5; moneyline Middle Tennessee Blue Raiders 41% win chance (no-vig) to Middle Tennessee Blue Raiders 31% win chance (no-vig)",
+      "moved": "spread Middle Tennessee Blue Raiders +3.5 to Middle Tennessee Blue Raiders +7; moneyline Middle Tennessee Blue Raiders 41% win chance (no-vig) to Middle Tennessee Blue Raiders 31% win chance (no-vig)",
       "locksai_margin": "Middle Tennessee Blue Raiders +2.5",
       "locksai_total": "57.1",
       "locksai_win_prob_home": "43%",
@@ -1329,7 +1329,7 @@
       "to": "Missouri Tigers 58% win chance (no-vig)",
       "change": "+65% relative toward Baylor Bears",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Moneyline: 96% of tickets and 80% of money on Missouri Tigers (tickets heavier than money: bigger bettors lean Baylor Bears)",
+      "public_vs_sharp": "Moneyline: 96% of tickets and 81% of money on Missouri Tigers (tickets heavier than money: bigger bettors lean Baylor Bears)",
       "model_view": "locksAI Missouri Tigers 56% vs market 58%; locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "13"
@@ -1374,7 +1374,7 @@
       "to": "Texas State Bobcats -13.5",
       "change": "-7 pts toward Texas State Bobcats",
       "why": "sharp-money signal (money % well above tickets % on that side); public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 63% of tickets and 77% of money on Texas State Bobcats (money heavier than tickets: bigger bettors agree)",
+      "public_vs_sharp": "Spread: 62% of tickets and 78% of money on Texas State Bobcats (money heavier than tickets: bigger bettors agree)",
       "model_view": "locksAI has Texas State Bobcats -8.8 (market -13.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
@@ -1404,7 +1404,7 @@
       "to": "Minnesota Vikings -4.5",
       "change": "-6 pts toward Minnesota Vikings",
       "why": "crossed key number 3; reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Spread: 79% of tickets and 80% of money on Detroit Lions",
+      "public_vs_sharp": "Spread: 79% of tickets and 77% of money on Detroit Lions",
       "model_view": "locksAI has Minnesota Vikings -4.3 (market -4.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1508,8 +1508,8 @@
       "from": "46.5",
       "to": "39.5",
       "change": "-7 pts toward the under",
-      "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 73% of tickets and 63% of money on the over (tickets heavier than money: bigger bettors lean the under)",
+      "why": "reverse line movement (line moved against the side most tickets are on)",
+      "public_vs_sharp": "Total: 72% of tickets and 63% of money on the over",
       "model_view": "locksAI total 42.5; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1569,7 +1569,7 @@
       "to": "48.5",
       "change": "-6 pts toward the under",
       "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Total: 59% of tickets and 74% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "public_vs_sharp": "Total: 58% of tickets and 73% of money on the over (money heavier than tickets: bigger bettors lean the over)",
       "model_view": "locksAI total 51.3; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "5"
@@ -1635,6 +1635,21 @@
       "days_ahead": "15"
     },
     {
+      "sport": "NCAAF",
+      "game": "Appalachian State Mountaineers at Middle Tennessee Blue Raiders",
+      "detected_at": "Dec 14, 2:15 PM PT",
+      "tip_time": "2026-12-21T08:00-08:00",
+      "market": "spread",
+      "from": "Middle Tennessee Blue Raiders +3.5",
+      "to": "Middle Tennessee Blue Raiders +7",
+      "change": "+3.5 pts toward Appalachian State Mountaineers",
+      "why": "sharp-money signal (money % well above tickets % on that side)",
+      "public_vs_sharp": "Spread: 54% of tickets and 78% of money on Appalachian State Mountaineers (money heavier than tickets: bigger bettors agree)",
+      "model_view": "locksAI has Middle Tennessee Blue Raiders +2.5 (market +7); locksAI is against the move",
+      "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
+      "days_ahead": "3"
+    },
+    {
       "sport": "NFL",
       "game": "Atlanta Falcons at Washington Commanders",
       "detected_at": "Dec 15, 12:29 AM PT",
@@ -1689,7 +1704,7 @@
       "to": "Tampa Bay Buccaneers -6.5",
       "change": "-3 pts toward Tampa Bay Buccaneers",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 62% of tickets and 62% of money on Tampa Bay Buccaneers",
+      "public_vs_sharp": "Spread: 62% of tickets and 63% of money on Tampa Bay Buccaneers",
       "model_view": "locksAI has Tampa Bay Buccaneers -8.4 (market -6.5); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1711,21 +1726,6 @@
     },
     {
       "sport": "NCAAF",
-      "game": "Appalachian State Mountaineers at Middle Tennessee Blue Raiders",
-      "detected_at": "Dec 14, 2:15 PM PT",
-      "tip_time": "2026-12-21T08:00-08:00",
-      "market": "spread",
-      "from": "Middle Tennessee Blue Raiders +3.5",
-      "to": "Middle Tennessee Blue Raiders +6.5",
-      "change": "+3 pts toward Appalachian State Mountaineers",
-      "why": "sharp-money signal (money % well above tickets % on that side)",
-      "public_vs_sharp": "Spread: 55% of tickets and 78% of money on Appalachian State Mountaineers (money heavier than tickets: bigger bettors agree)",
-      "model_view": "locksAI has Middle Tennessee Blue Raiders +2.5 (market +6.5); locksAI is against the move",
-      "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
-      "days_ahead": "3"
-    },
-    {
-      "sport": "NCAAF",
       "game": "Toledo Rockets at Georgia Southern Eagles",
       "detected_at": "Dec 16, 8:50 AM PT",
       "tip_time": "2026-12-22T14:00-08:00",
@@ -1734,7 +1734,7 @@
       "to": "Georgia Southern Eagles -10.5",
       "change": "-3 pts toward Georgia Southern Eagles",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Spread: 75% of tickets and 57% of money on Toledo Rockets (tickets heavier than money: bigger bettors lean Georgia Southern Eagles)",
+      "public_vs_sharp": "Spread: 76% of tickets and 58% of money on Toledo Rockets (tickets heavier than money: bigger bettors lean Georgia Southern Eagles)",
       "model_view": "locksAI has Georgia Southern Eagles -14.0 (market -10.5); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "4"
@@ -1779,7 +1779,7 @@
       "to": "49.5",
       "change": "-4 pts toward the under",
       "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Total: 56% of tickets and 71% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "public_vs_sharp": "Total: 56% of tickets and 70% of money on the over (money heavier than tickets: bigger bettors lean the over)",
       "model_view": "locksAI total 56.8; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "12"
@@ -1824,7 +1824,7 @@
       "to": "Los Angeles Rams -3.5",
       "change": "+2.5 pts toward Dallas Cowboys",
       "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Spread: 52% of tickets and 46% of money on Dallas Cowboys",
+      "public_vs_sharp": "Spread: 52% of tickets and 47% of money on Dallas Cowboys",
       "model_view": "locksAI has Los Angeles Rams -3.8 (market -3.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1891,6 +1891,21 @@
     },
     {
       "sport": "NCAAF",
+      "game": "Appalachian State Mountaineers at Middle Tennessee Blue Raiders",
+      "detected_at": "Dec 17, 10:51 AM PT",
+      "tip_time": "2026-12-21T08:00-08:00",
+      "market": "moneyline",
+      "from": "Middle Tennessee Blue Raiders 41% win chance (no-vig)",
+      "to": "Middle Tennessee Blue Raiders 31% win chance (no-vig)",
+      "change": "+17% relative toward Appalachian State Mountaineers",
+      "why": "public side (most tickets are on the side the line moved toward)",
+      "public_vs_sharp": "Moneyline: 92% of tickets and 81% of money on Appalachian State Mountaineers (tickets heavier than money: bigger bettors lean Middle Tennessee Blue Raiders)",
+      "model_view": "locksAI Middle Tennessee Blue Raiders 43% vs market 31%; locksAI is against the move",
+      "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
+      "days_ahead": "3"
+    },
+    {
+      "sport": "NCAAF",
       "game": "Minnesota Golden Gophers at UCF Knights",
       "detected_at": "Dec 9, 1:40 AM PT",
       "tip_time": "2026-12-26T16:30-08:00",
@@ -1903,21 +1918,6 @@
       "model_view": "locksAI UCF Knights 57% vs market 59%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "8"
-    },
-    {
-      "sport": "NCAAF",
-      "game": "Appalachian State Mountaineers at Middle Tennessee Blue Raiders",
-      "detected_at": "Dec 17, 10:51 AM PT",
-      "tip_time": "2026-12-21T08:00-08:00",
-      "market": "moneyline",
-      "from": "Middle Tennessee Blue Raiders 41% win chance (no-vig)",
-      "to": "Middle Tennessee Blue Raiders 31% win chance (no-vig)",
-      "change": "+16% relative toward Appalachian State Mountaineers",
-      "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 92% of tickets and 82% of money on Appalachian State Mountaineers (tickets heavier than money: bigger bettors lean Middle Tennessee Blue Raiders)",
-      "model_view": "locksAI Middle Tennessee Blue Raiders 43% vs market 31%; locksAI is against the move",
-      "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
-      "days_ahead": "3"
     },
     {
       "sport": "NFL",
@@ -1959,7 +1959,7 @@
       "to": "42.5",
       "change": "-3 pts toward the under",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 76% of tickets and 81% of money on the over",
+      "public_vs_sharp": "Total: 76% of tickets and 82% of money on the over",
       "model_view": "locksAI total 43.2; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1974,7 +1974,7 @@
       "to": "40.5",
       "change": "-3 pts toward the under",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 72% of tickets and 45% of money on the over (tickets heavier than money: bigger bettors lean the under)",
+      "public_vs_sharp": "Total: 72% of tickets and 46% of money on the over (tickets heavier than money: bigger bettors lean the under)",
       "model_view": "locksAI total 43.4; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -2064,7 +2064,7 @@
       "to": "South Carolina Gamecocks -14.5",
       "change": "-2 pts toward South Carolina Gamecocks",
       "why": "sharp-money signal (money % well above tickets % on that side); public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 74% of tickets and 93% of money on South Carolina Gamecocks (money heavier than tickets: bigger bettors agree)",
+      "public_vs_sharp": "Spread: 75% of tickets and 93% of money on South Carolina Gamecocks (money heavier than tickets: bigger bettors agree)",
       "model_view": "locksAI has South Carolina Gamecocks -19.2 (market -14.5); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "11"
@@ -2124,7 +2124,7 @@
       "to": "Houston Texans -3.5",
       "change": "-0.5 pts toward Houston Texans",
       "why": "crossed key number 3; reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Spread: 78% of tickets and 73% of money on Jacksonville Jaguars",
+      "public_vs_sharp": "Spread: 78% of tickets and 69% of money on Jacksonville Jaguars",
       "model_view": "locksAI has Houston Texans +1.3 (market -3.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
