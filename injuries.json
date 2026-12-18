@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T14:57:52Z",
+  "updated_at": "2026-12-18T17:46:47Z",
   "games": [
     {
       "sport": "NBA",
@@ -110,6 +110,13 @@
         },
         {
           "team": "New York Knicks",
+          "player": "Miles McBride",
+          "status": "Out",
+          "play_prob": "4%",
+          "impact": "-0.2 pts"
+        },
+        {
+          "team": "New York Knicks",
           "player": "Andre Drummond",
           "status": "Not on report, missed last 2 games (estimate)",
           "play_prob": "33%",
@@ -117,17 +124,10 @@
         },
         {
           "team": "New York Knicks",
-          "player": "Miles McBride",
-          "status": "GTD",
-          "play_prob": "42%",
-          "impact": "-0.1 pts"
-        },
-        {
-          "team": "New York Knicks",
           "player": "Mohamed Diawara",
-          "status": "GTD",
-          "play_prob": "42%",
-          "impact": "-0.0 pts"
+          "status": "Out",
+          "play_prob": "4%",
+          "impact": "-0.1 pts"
         },
         {
           "team": "New York Knicks",
@@ -221,9 +221,16 @@
         {
           "team": "Brooklyn Nets",
           "player": "Moritz Wagner",
+          "status": "Not on report, missed last 9 games (estimate)",
+          "play_prob": "6%",
+          "impact": "-0.4 pts"
+        },
+        {
+          "team": "Brooklyn Nets",
+          "player": "Egor Demin",
           "status": "GTD",
           "play_prob": "42%",
-          "impact": "-0.1 pts"
+          "impact": "-0.2 pts"
         },
         {
           "team": "Brooklyn Nets",
@@ -363,13 +370,6 @@
           "impact": "-0.3 pts"
         },
         {
-          "team": "Phoenix Suns",
-          "player": "Luke Kennard",
-          "status": "Out",
-          "play_prob": "4%",
-          "impact": "-0.3 pts"
-        },
-        {
           "team": "Milwaukee Bucks",
           "player": "Kyle Kuzma",
           "status": "GTD",
@@ -382,6 +382,13 @@
           "status": "Out",
           "play_prob": "4%",
           "impact": "-0.3 pts"
+        },
+        {
+          "team": "Phoenix Suns",
+          "player": "Luke Kennard",
+          "status": "GTD",
+          "play_prob": "42%",
+          "impact": "-0.1 pts"
         }
       ]
     },
@@ -591,16 +598,16 @@
         {
           "team": "Chicago Blackhawks",
           "player": "Drew Commesso (G)",
-          "status": "Starter Likely",
-          "play_prob": "85%",
-          "impact": "+0.23 goals"
+          "status": "Starter Confirmed",
+          "play_prob": "97%",
+          "impact": "+0.27 goals"
         },
         {
           "team": "Ottawa Senators",
           "player": "Linus Ullmark (G)",
-          "status": "Starter Likely",
-          "play_prob": "85%",
-          "impact": "+0.19 goals"
+          "status": "Starter Confirmed",
+          "play_prob": "97%",
+          "impact": "+0.21 goals"
         },
         {
           "team": "Chicago Blackhawks",
@@ -637,13 +644,6 @@
       "game": "Nashville Predators at New York Rangers",
       "notes": [
         {
-          "team": "Nashville Predators",
-          "player": "Justus Annunen (G)",
-          "status": "Starter Unconfirmed",
-          "play_prob": "60%",
-          "impact": "-0.11 goals"
-        },
-        {
           "team": "New York Rangers",
           "player": "Gabe Perreault",
           "status": "Injured Reserve",
@@ -660,8 +660,8 @@
         {
           "team": "New York Rangers",
           "player": "Oliver Bjorkstrand",
-          "status": "Injured Reserve",
-          "play_prob": "8%",
+          "status": "Not on report, missed last 13 games (estimate)",
+          "play_prob": "4%",
           "impact": "-0.02 goals"
         },
         {
@@ -670,6 +670,20 @@
           "status": "Not on report, missed last 20 games (estimate)",
           "play_prob": "4%",
           "impact": "-0.02 goals"
+        },
+        {
+          "team": "New York Rangers",
+          "player": "Joonas Korpisalo (G)",
+          "status": "Starter Confirmed",
+          "play_prob": "97%",
+          "impact": "-0.06 goals"
+        },
+        {
+          "team": "Nashville Predators",
+          "player": "Juuse Saros (G)",
+          "status": "Starter Confirmed",
+          "play_prob": "97%",
+          "impact": "+0.05 goals"
         },
         {
           "team": "Nashville Predators",
@@ -684,13 +698,6 @@
           "status": "Injured Reserve",
           "play_prob": "8%",
           "impact": "-0.02 goals"
-        },
-        {
-          "team": "New York Rangers",
-          "player": "Joonas Korpisalo (G)",
-          "status": "Starter Unconfirmed",
-          "play_prob": "60%",
-          "impact": "-0.03 goals"
         }
       ]
     },
@@ -830,25 +837,25 @@
           "impact": "-0.06 goals"
         },
         {
+          "team": "Montreal Canadiens",
+          "player": "Jakub Dobes (G)",
+          "status": "Starter Confirmed",
+          "play_prob": "97%",
+          "impact": "-0.11 goals"
+        },
+        {
+          "team": "Buffalo Sabres",
+          "player": "Colten Ellis (G)",
+          "status": "Starter Likely",
+          "play_prob": "85%",
+          "impact": "-0.10 goals"
+        },
+        {
           "team": "Buffalo Sabres",
           "player": "Noah Ostlund",
           "status": "Injured Reserve",
           "play_prob": "8%",
           "impact": "-0.04 goals"
-        },
-        {
-          "team": "Buffalo Sabres",
-          "player": "Colten Ellis (G)",
-          "status": "Starter Unconfirmed",
-          "play_prob": "60%",
-          "impact": "-0.07 goals"
-        },
-        {
-          "team": "Montreal Canadiens",
-          "player": "Jakub Dobes (G)",
-          "status": "Starter Unconfirmed",
-          "play_prob": "60%",
-          "impact": "-0.07 goals"
         },
         {
           "team": "Montreal Canadiens",
@@ -962,17 +969,17 @@
         },
         {
           "team": "Colorado Avalanche",
+          "player": "Scott Wedgewood (G)",
+          "status": "Starter Confirmed",
+          "play_prob": "97%",
+          "impact": "-0.07 goals"
+        },
+        {
+          "team": "Colorado Avalanche",
           "player": "Logan O'Connor",
           "status": "Out",
           "play_prob": "12%",
           "impact": "-0.02 goals"
-        },
-        {
-          "team": "Colorado Avalanche",
-          "player": "Scott Wedgewood (G)",
-          "status": "Starter Unconfirmed",
-          "play_prob": "60%",
-          "impact": "-0.04 goals"
         },
         {
           "team": "Carolina Hurricanes",
@@ -1063,33 +1070,6 @@
           "status": "Out",
           "play_prob": "12%",
           "impact": "-0.02 goals"
-        }
-      ]
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Charlotte 49ers at UIC Flames",
-      "notes": [
-        {
-          "team": "UIC Flames",
-          "player": "Elijah Garrett",
-          "status": "Not on report, missed last 3 games (estimate)",
-          "play_prob": "23%",
-          "impact": "+0.1 pts"
-        },
-        {
-          "team": "Charlotte 49ers",
-          "player": "Jordi Rodriguez-Stegemeijer",
-          "status": "Not on report, missed last 3 games (estimate)",
-          "play_prob": "23%",
-          "impact": "+0.1 pts"
-        },
-        {
-          "team": "Charlotte 49ers",
-          "player": "Miguel Allen",
-          "status": "Not on report, missed last 1 game (estimate)",
-          "play_prob": "41%",
-          "impact": "+0.0 pts"
         }
       ]
     },
