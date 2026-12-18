@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T07:05:39Z",
+  "updated_at": "2026-12-18T08:15:34Z",
   "moves": [
     {
       "sport": "NCAAF",
@@ -11,7 +11,7 @@
       "to": "Florida Atlantic Owls +1.5",
       "change": "-5 pts toward Florida Atlantic Owls",
       "why": "sharp-money signal (money % well above tickets % on that side)",
-      "public_vs_sharp": "Spread: 56% of tickets and 75% of money on Florida Atlantic Owls (money heavier than tickets: bigger bettors agree)",
+      "public_vs_sharp": "Spread: 56% of tickets and 77% of money on Florida Atlantic Owls (money heavier than tickets: bigger bettors agree)",
       "model_view": "locksAI has Florida Atlantic Owls +0.2 (market +1.5); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     },
@@ -52,8 +52,8 @@
       "from": "Charlotte Hornets +8.5",
       "to": "Charlotte Hornets +4.5",
       "change": "-4 pts toward Charlotte Hornets",
-      "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Spread: 79% of tickets and 84% of money on Oklahoma City Thunder",
+      "why": "reverse line movement (line moved against the side most tickets are on); steam (3 or more books moved together within an hour)",
+      "public_vs_sharp": "Spread: 80% of tickets and 84% of money on Oklahoma City Thunder",
       "model_view": "locksAI has Charlotte Hornets +6.8 (market +4.5); locksAI is against the move",
       "play_note": "Playbook (spread move, reverse line movement): following won 51.8% and fading 48.2% (n=195); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
@@ -81,7 +81,7 @@
       "to": "69.5",
       "change": "+4 pts toward the over",
       "why": "sharp-money signal (money % well above tickets % on that side)",
-      "public_vs_sharp": "Total: 46% of tickets and 65% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "public_vs_sharp": "Total: 46% of tickets and 67% of money on the over (money heavier than tickets: bigger bettors lean the over)",
       "model_view": "locksAI total 74.6; it agrees with the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     },
@@ -122,10 +122,10 @@
       "from": "147.5",
       "to": "150.5",
       "change": "+3 pts toward the over",
-      "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 39% of tickets and 33% of money on the over",
+      "why": "No clear cause found (no injury or public-money explanation)",
+      "public_vs_sharp": "Total: 41% of tickets and 34% of money on the over",
       "model_view": "locksAI total 145.6; it is against the move (under side)",
-      "play_note": "Playbook (total move, reverse line movement): following won 50.2% and fading 49.8% (n=965); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
+      "play_note": "Playbook (total move, all): following won 49.0% and fading 51.0% (n=2353); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
     {
       "sport": "NCAAB",
@@ -137,7 +137,7 @@
       "to": "162.5",
       "change": "+3 pts toward the over",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 15% of tickets and 13% of money on the over",
+      "public_vs_sharp": "Total: 16% of tickets and 13% of money on the over",
       "model_view": "locksAI total 164.9; it agrees with the move (over side)",
       "play_note": "Playbook (total move, reverse line movement): following won 50.2% and fading 49.8% (n=965); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
@@ -180,7 +180,7 @@
       "current_line": "Detroit Pistons -1.5",
       "locksai_line": "Detroit Pistons -8.2",
       "gap": "6.7 pts at the open",
-      "price": "-103",
+      "price": "-102",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
@@ -245,7 +245,7 @@
       "current_line": "Alabama Crimson Tide -16.5",
       "locksai_line": "Alabama Crimson Tide -22.5",
       "gap": "6.0 pts at the open",
-      "price": "-109",
+      "price": "-110",
       "still_available": "yes",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
@@ -271,7 +271,7 @@
       "current_line": "Southern Illinois Salukis -7.5",
       "locksai_line": "Southern Illinois Salukis -4.5",
       "gap": "4.0 pts at the open",
-      "price": "-106",
+      "price": "-108",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 56.5% ATS (n=170, 95% CI 49-64%) in NCAAB; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
@@ -284,7 +284,7 @@
       "current_line": "BYU Cougars +1.5",
       "locksai_line": "BYU Cougars -2.6",
       "gap": "5.1 pts at the open",
-      "price": "-114",
+      "price": "-112",
       "still_available": "yes",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
@@ -336,7 +336,7 @@
       "current_line": "Stony Brook Seawolves -15.5",
       "locksai_line": "Stony Brook Seawolves -11.5",
       "gap": "3.0 pts at the open",
-      "price": "-110",
+      "price": "-112",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 56.5% ATS (n=170, 95% CI 49-64%) in NCAAB; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     }
