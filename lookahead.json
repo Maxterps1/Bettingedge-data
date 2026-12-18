@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T12:06:37Z",
+  "updated_at": "2026-12-18T12:58:41Z",
   "note": "Week-ahead tracking, separate from games.json: games after tomorrow (UFC cards up to four weeks out) with the line when first seen, the opener where Action Network has one, the current line and locksAI's number where the model can make one. Books post NBA, NHL and NCAAB lines only a day or so ahead, so those sports mostly appear only once their lines are up. Information only, not picks. locksAI numbers for games more than a day out leave out injury and goalie news, and the football model has no injury model.",
   "horizon_days": {
     "NFL": "7",
@@ -265,7 +265,7 @@
       "open_spread": "-6",
       "market_total": "51.5",
       "open_total": "52.5",
-      "market_win_prob_home": "64%",
+      "market_win_prob_home": "65%",
       "open_win_prob_home": "68%",
       "books_quoted": "10",
       "opener_source": "Action Network opener",
@@ -673,7 +673,7 @@
       "open_spread": "+2.5",
       "market_total": "47.5",
       "open_total": "50.5",
-      "market_win_prob_home": "39%",
+      "market_win_prob_home": "40%",
       "open_win_prob_home": "46%",
       "books_quoted": "8",
       "opener_source": "Action Network opener",
@@ -863,7 +863,7 @@
       "days_ahead": "12",
       "market_spread": "-2.5",
       "open_spread": "-2.5",
-      "market_total": "45.5",
+      "market_total": "44.5",
       "open_total": "46.5",
       "market_win_prob_home": "57%",
       "open_win_prob_home": "58%",
@@ -1329,7 +1329,7 @@
       "to": "Missouri Tigers 58% win chance (no-vig)",
       "change": "+65% relative toward Baylor Bears",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Moneyline: 96% of tickets and 75% of money on Missouri Tigers (tickets heavier than money: bigger bettors lean Baylor Bears)",
+      "public_vs_sharp": "Moneyline: 96% of tickets and 76% of money on Missouri Tigers (tickets heavier than money: bigger bettors lean Baylor Bears)",
       "model_view": "locksAI Missouri Tigers 56% vs market 58%; locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "13"
@@ -1374,7 +1374,7 @@
       "to": "Texas State Bobcats -13.5",
       "change": "-7 pts toward Texas State Bobcats",
       "why": "sharp-money signal (money % well above tickets % on that side); public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 62% of tickets and 79% of money on Texas State Bobcats (money heavier than tickets: bigger bettors agree)",
+      "public_vs_sharp": "Spread: 61% of tickets and 79% of money on Texas State Bobcats (money heavier than tickets: bigger bettors agree)",
       "model_view": "locksAI has Texas State Bobcats -8.8 (market -13.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
@@ -1464,7 +1464,7 @@
       "to": "Minnesota Vikings 65% win chance (no-vig)",
       "change": "+39% relative toward Minnesota Vikings",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 60% of tickets and 39% of money on Minnesota Vikings (tickets heavier than money: bigger bettors lean Detroit Lions)",
+      "public_vs_sharp": "Moneyline: 60% of tickets and 40% of money on Minnesota Vikings (tickets heavier than money: bigger bettors lean Detroit Lions)",
       "model_view": "locksAI Minnesota Vikings 66% vs market 65%; locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1689,7 +1689,7 @@
       "to": "Tampa Bay Buccaneers -6.5",
       "change": "-3 pts toward Tampa Bay Buccaneers",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 63% of tickets and 62% of money on Tampa Bay Buccaneers",
+      "public_vs_sharp": "Spread: 63% of tickets and 63% of money on Tampa Bay Buccaneers",
       "model_view": "locksAI has Tampa Bay Buccaneers -9.0 (market -6.5); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1830,6 +1830,21 @@
       "days_ahead": "2"
     },
     {
+      "sport": "NCAAF",
+      "game": "Arizona State Sun Devils at Washington Huskies",
+      "detected_at": "Dec 17, 1:45 PM PT",
+      "tip_time": "2026-12-22T17:30-08:00",
+      "market": "moneyline",
+      "from": "Washington Huskies 62% win chance (no-vig)",
+      "to": "Washington Huskies 72% win chance (no-vig)",
+      "change": "+17% relative toward Washington Huskies",
+      "why": "public side (most tickets are on the side the line moved toward)",
+      "public_vs_sharp": "Moneyline: 95% of tickets and 90% of money on Washington Huskies",
+      "model_view": "locksAI Washington Huskies 73% vs market 72%; locksAI agrees with the move",
+      "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
+      "days_ahead": "4"
+    },
+    {
       "sport": "NFL",
       "game": "Cleveland Browns at New York Giants",
       "detected_at": "Dec 15, 12:29 AM PT",
@@ -1846,21 +1861,6 @@
     },
     {
       "sport": "NCAAF",
-      "game": "Arizona State Sun Devils at Washington Huskies",
-      "detected_at": "Dec 17, 1:45 PM PT",
-      "tip_time": "2026-12-22T17:30-08:00",
-      "market": "moneyline",
-      "from": "Washington Huskies 62% win chance (no-vig)",
-      "to": "Washington Huskies 72% win chance (no-vig)",
-      "change": "+17% relative toward Washington Huskies",
-      "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 95% of tickets and 90% of money on Washington Huskies",
-      "model_view": "locksAI Washington Huskies 73% vs market 72%; locksAI agrees with the move",
-      "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
-      "days_ahead": "4"
-    },
-    {
-      "sport": "NCAAF",
       "game": "Western Michigan Broncos at Texas State Bobcats",
       "detected_at": "Dec 14, 6:56 PM PT",
       "tip_time": "2026-12-21T11:30-08:00",
@@ -1869,7 +1869,7 @@
       "to": "Texas State Bobcats 80% win chance (no-vig)",
       "change": "+17% relative toward Texas State Bobcats",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 97% of tickets and 57% of money on Texas State Bobcats (tickets heavier than money: bigger bettors lean Western Michigan Broncos)",
+      "public_vs_sharp": "Moneyline: 97% of tickets and 58% of money on Texas State Bobcats (tickets heavier than money: bigger bettors lean Western Michigan Broncos)",
       "model_view": "locksAI Texas State Bobcats 75% vs market 80%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
@@ -1899,7 +1899,7 @@
       "to": "Middle Tennessee Blue Raiders 31% win chance (no-vig)",
       "change": "+16% relative toward Appalachian State Mountaineers",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 92% of tickets and 83% of money on Appalachian State Mountaineers",
+      "public_vs_sharp": "Moneyline: 92% of tickets and 82% of money on Appalachian State Mountaineers (tickets heavier than money: bigger bettors lean Middle Tennessee Blue Raiders)",
       "model_view": "locksAI Middle Tennessee Blue Raiders 43% vs market 31%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
@@ -1914,7 +1914,7 @@
       "to": "Washington Commanders -5.5",
       "change": "-2 pts toward Washington Commanders",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 73% of tickets and 73% of money on Washington Commanders",
+      "public_vs_sharp": "Spread: 73% of tickets and 74% of money on Washington Commanders",
       "model_view": "locksAI has Washington Commanders -6.3 (market -5.5); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -2149,7 +2149,7 @@
       "current_line": "Tampa Bay Buccaneers -6.5",
       "locksai_line": "Tampa Bay Buccaneers -9.0",
       "gap": "5.5 pts at the open",
-      "price": "-112",
+      "price": "-110",
       "still_available": "no, the line has moved toward locksAI",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
@@ -2318,7 +2318,7 @@
       "current_line": "Washington Huskies -8.5",
       "locksai_line": "Washington Huskies -8.3",
       "gap": "4.8 pts at the open",
-      "price": "-108",
+      "price": "-109",
       "still_available": "no, the line has moved toward locksAI",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
