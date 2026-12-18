@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T17:47:02Z",
+  "updated_at": "2026-12-18T19:25:40Z",
   "record": {
     "wins": 60,
     "losses": 79,
@@ -991,6 +991,18 @@
       "close_price": ""
     },
     {
+      "date": "2026-12-18",
+      "sport": "NCAAB",
+      "game": "Charlotte 49ers at UIC Flames",
+      "pick": "follow the under total (move signal)",
+      "result": "Win",
+      "clv": "-0.0 pts",
+      "category": "move_signals",
+      "units": "+0.91",
+      "close_line": "138.5",
+      "close_price": ""
+    },
+    {
       "date": "2026-12-17",
       "sport": "NBA",
       "game": "Dallas Mavericks at Philadelphia 76ers",
@@ -1481,18 +1493,6 @@
       "units": "-1.00",
       "close_line": "",
       "close_price": "+120"
-    },
-    {
-      "date": "2026-12-16",
-      "sport": "NBA",
-      "game": "San Antonio Spurs at Toronto Raptors",
-      "pick": "follow Toronto Raptors spread (move signal)",
-      "result": "Loss",
-      "clv": "-7.0 pts",
-      "category": "move_signals",
-      "units": "-1.00",
-      "close_line": "+2.5",
-      "close_price": "-107"
     }
   ],
   "lessons": [
@@ -1813,18 +1813,18 @@
     {
       "type": "total move, all",
       "sport": "NCAAB",
-      "samples": 2469,
-      "follow_win_pct": "49.0%",
-      "fade_win_pct": "51.0%",
+      "samples": 2470,
+      "follow_win_pct": "49.1%",
+      "fade_win_pct": "50.9%",
       "note": "same side at the opening number won 59.6%; break-even at -110 is 52.4%"
     },
     {
       "type": "total move, reverse line movement",
       "sport": "NCAAB",
-      "samples": 1012,
-      "follow_win_pct": "49.9%",
-      "fade_win_pct": "50.1%",
-      "note": "same side at the opening number won 60.5%; break-even at -110 is 52.4%"
+      "samples": 1013,
+      "follow_win_pct": "50.0%",
+      "fade_win_pct": "50.0%",
+      "note": "same side at the opening number won 60.6%; break-even at -110 is 52.4%"
     },
     {
       "type": "total move, public side",
@@ -1853,18 +1853,18 @@
     {
       "type": "total move, sharp money",
       "sport": "NCAAB",
-      "samples": 401,
-      "follow_win_pct": "49.9%",
-      "fade_win_pct": "50.1%",
-      "note": "same side at the opening number won 61.2%; break-even at -110 is 52.4%"
+      "samples": 402,
+      "follow_win_pct": "50.0%",
+      "fade_win_pct": "50.0%",
+      "note": "same side at the opening number won 61.3%; break-even at -110 is 52.4%"
     },
     {
       "type": "total move, steam",
       "sport": "NCAAB",
-      "samples": 75,
-      "follow_win_pct": "56.0%",
-      "fade_win_pct": "44.0%",
-      "note": "same side at the opening number won 56.0%; break-even at -110 is 52.4%"
+      "samples": 76,
+      "follow_win_pct": "56.6%",
+      "fade_win_pct": "43.4%",
+      "note": "same side at the opening number won 56.6%; break-even at -110 is 52.4%"
     },
     {
       "type": "moneyline move, all",
@@ -2179,13 +2179,13 @@
     },
     "move_signals": {
       "label": "Big-move signals (alerts, not bets)",
-      "plays": 446,
-      "wins": 212,
+      "plays": 447,
+      "wins": 213,
       "losses": 230,
       "pushes": 4,
-      "units": "-22.08",
-      "roi": "-5.0%",
-      "last7": "128-141-0, -24.29 units"
+      "units": "-21.17",
+      "roi": "-4.8%",
+      "last7": "129-141-0, -23.38 units"
     },
     "opening_value_signals": {
       "label": "Opening-line value signals (alerts, not bets)",
@@ -2708,14 +2708,14 @@
         "status": "tracking only",
         "status_note": "Tracking only, not picks: logged so locksAI can learn what works.",
         "combined": {
-          "plays": 446,
-          "wins": 212,
+          "plays": 447,
+          "wins": 213,
           "losses": 230,
           "pushes": 4,
-          "units": "-22.08",
-          "roi": "-5.0%",
+          "units": "-21.17",
+          "roi": "-4.7%",
           "clv_pct": "29%",
-          "clv_plays": 426,
+          "clv_plays": 427,
           "units_sized": "",
           "staked_sized": ""
         },
@@ -2733,14 +2733,14 @@
             "staked_sized": ""
           },
           "NCAAB": {
-            "plays": 293,
-            "wins": 134,
+            "plays": 294,
+            "wins": 135,
             "losses": 159,
             "pushes": 0,
-            "units": "-18.26",
-            "roi": "-6.2%",
+            "units": "-17.35",
+            "roi": "-5.9%",
             "clv_pct": "30%",
-            "clv_plays": 286,
+            "clv_plays": 287,
             "units_sized": "",
             "staked_sized": ""
           },

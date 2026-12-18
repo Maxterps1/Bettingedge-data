@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T18:54:08Z",
+  "updated_at": "2026-12-18T19:34:48Z",
   "moves": [
     {
       "sport": "NFL",
@@ -25,7 +25,7 @@
       "to": "Philadelphia Eagles 16% win chance (no-vig)",
       "change": "+80% relative toward Seattle Seahawks",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 96% of tickets and 83% of money on Seattle Seahawks (tickets heavier than money: bigger bettors lean Philadelphia Eagles)",
+      "public_vs_sharp": "Moneyline: 96% of tickets and 84% of money on Seattle Seahawks (tickets heavier than money: bigger bettors lean Philadelphia Eagles)",
       "model_view": "locksAI Philadelphia Eagles 7% vs market 16%; locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     },
@@ -37,11 +37,25 @@
       "market": "moneyline",
       "from": "Texas Longhorns 91% win chance (no-vig)",
       "to": "Texas Longhorns 87% win chance (no-vig)",
-      "change": "+38% relative toward Boise State Broncos",
+      "change": "+40% relative toward Boise State Broncos",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
       "public_vs_sharp": "Moneyline: 95% of tickets and 82% of money on Texas Longhorns (tickets heavier than money: bigger bettors lean Boise State Broncos)",
       "model_view": "locksAI Texas Longhorns 95% vs market 87%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
+    },
+    {
+      "sport": "NBA",
+      "game": "Oklahoma City Thunder at Charlotte Hornets",
+      "detected_at": "Dec 17, 2:41 PM PT",
+      "tip_time": "2026-12-18T16:00-08:00",
+      "market": "spread",
+      "from": "Charlotte Hornets +8.5",
+      "to": "Charlotte Hornets +3.5",
+      "change": "-5 pts toward Charlotte Hornets",
+      "why": "reverse line movement (line moved against the side most tickets are on)",
+      "public_vs_sharp": "Spread: 77% of tickets and 77% of money on Oklahoma City Thunder",
+      "model_view": "locksAI has Charlotte Hornets +6.6 (market +3.5); locksAI is against the move",
+      "play_note": "Playbook (spread move, reverse line movement): following won 51.8% and fading 48.2% (n=195); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
     {
       "sport": "NBA",
@@ -73,20 +87,6 @@
     },
     {
       "sport": "NBA",
-      "game": "Oklahoma City Thunder at Charlotte Hornets",
-      "detected_at": "Dec 17, 2:41 PM PT",
-      "tip_time": "2026-12-18T16:00-08:00",
-      "market": "spread",
-      "from": "Charlotte Hornets +8.5",
-      "to": "Charlotte Hornets +4.5",
-      "change": "-4 pts toward Charlotte Hornets",
-      "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Spread: 77% of tickets and 77% of money on Oklahoma City Thunder",
-      "model_view": "locksAI has Charlotte Hornets +6.6 (market +4.5); locksAI is against the move",
-      "play_note": "Playbook (spread move, reverse line movement): following won 51.8% and fading 48.2% (n=195); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
-    },
-    {
-      "sport": "NBA",
       "game": "Golden State Warriors at Toronto Raptors",
       "detected_at": "Dec 18, 9:46 AM PT",
       "tip_time": "2026-12-18T16:00-08:00",
@@ -96,7 +96,7 @@
       "change": "+4 pts toward Golden State Warriors",
       "why": "public side (most tickets are on the side the line moved toward); injury or goalie news: Scottie Barnes (Out, -3.4 pts)",
       "public_vs_sharp": "Spread: 65% of tickets and 68% of money on Golden State Warriors",
-      "model_view": "locksAI has Toronto Raptors +0.7 (market +2.5); locksAI is against the move",
+      "model_view": "locksAI has Toronto Raptors +1.6 (market +2.5); locksAI is against the move",
       "play_note": "Playbook (spread move, public side): following won 52.3% and fading 47.7% (n=176); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
     {
@@ -170,20 +170,6 @@
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     },
     {
-      "sport": "NCAAB",
-      "game": "Missouri Tigers at Indiana Hoosiers",
-      "detected_at": "Dec 17, 1:00 PM PT",
-      "tip_time": "2026-12-18T14:30-08:00",
-      "market": "moneyline",
-      "from": "Indiana Hoosiers 82% win chance (no-vig)",
-      "to": "Indiana Hoosiers 78% win chance (no-vig)",
-      "change": "+23% relative toward Missouri Tigers",
-      "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Moneyline: 97% of tickets and 97% of money on Indiana Hoosiers",
-      "model_view": "locksAI Indiana Hoosiers 79% vs market 78%; locksAI is against the move",
-      "play_note": "Playbook (moneyline move, reverse line movement): won 21.9% straight up; followed side's average closing no-vig chance 21.8%. Not a guarantee."
-    },
-    {
       "sport": "NFL",
       "game": "Seattle Seahawks at Philadelphia Eagles",
       "detected_at": "Dec 15, 12:29 AM PT",
@@ -212,6 +198,20 @@
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     },
     {
+      "sport": "NCAAB",
+      "game": "Missouri Tigers at Indiana Hoosiers",
+      "detected_at": "Dec 17, 1:00 PM PT",
+      "tip_time": "2026-12-18T14:30-08:00",
+      "market": "moneyline",
+      "from": "Indiana Hoosiers 82% win chance (no-vig)",
+      "to": "Indiana Hoosiers 78% win chance (no-vig)",
+      "change": "+22% relative toward Missouri Tigers",
+      "why": "reverse line movement (line moved against the side most tickets are on)",
+      "public_vs_sharp": "Moneyline: 97% of tickets and 97% of money on Indiana Hoosiers",
+      "model_view": "locksAI Indiana Hoosiers 79% vs market 78%; locksAI is against the move",
+      "play_note": "Playbook (moneyline move, reverse line movement): won 21.9% straight up; followed side's average closing no-vig chance 21.8%. Not a guarantee."
+    },
+    {
       "sport": "NBA",
       "game": "Golden State Warriors at Toronto Raptors",
       "detected_at": "Dec 18, 3:53 AM PT",
@@ -226,18 +226,18 @@
       "play_note": "Playbook (total move, public side): following at the new number won 52.8% (n=358), a small historical lean to follow. Not a guarantee."
     },
     {
-      "sport": "NCAAF",
-      "game": "Cincinnati Bearcats at Alabama Crimson Tide",
-      "detected_at": "Dec 9, 1:40 AM PT",
-      "tip_time": "2026-12-18T11:30-08:00",
-      "market": "spread",
-      "from": "Alabama Crimson Tide -16.5",
-      "to": "Alabama Crimson Tide -14",
-      "change": "+2.5 pts toward Cincinnati Bearcats",
-      "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Spread: 76% of tickets and 84% of money on Alabama Crimson Tide",
-      "model_view": "locksAI has Alabama Crimson Tide -22.5 (market -14); locksAI is against the move",
-      "play_note": "No playbook history for this kind of move yet. Treat it as information only."
+      "sport": "NCAAB",
+      "game": "Alabama State Hornets at Air Force Falcons",
+      "detected_at": "Dec 17, 8:54 PM PT",
+      "tip_time": "2026-12-18T17:30-08:00",
+      "market": "total",
+      "from": "153.5",
+      "to": "157.5",
+      "change": "+4 pts toward the over",
+      "why": "sharp-money signal (money % well above tickets % on that side); public side (most tickets are on the side the line moved toward)",
+      "public_vs_sharp": "Total: 68% of tickets and 78% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "model_view": "locksAI total 152.7; it is against the move (under side)",
+      "play_note": "Playbook (total move, sharp money): following won 50.4% and fading 49.6% (n=365); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
     {
       "sport": "NCAAF",
@@ -254,20 +254,6 @@
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     },
     {
-      "sport": "NBA",
-      "game": "Chicago Bulls at San Antonio Spurs",
-      "detected_at": "Dec 18, 5:58 AM PT",
-      "tip_time": "2026-12-18T17:00-08:00",
-      "market": "moneyline",
-      "from": "San Antonio Spurs 85% win chance (no-vig)",
-      "to": "San Antonio Spurs 82% win chance (no-vig)",
-      "change": "+18% relative toward Chicago Bulls",
-      "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Moneyline: 94% of tickets and 93% of money on San Antonio Spurs",
-      "model_view": "locksAI San Antonio Spurs 83% vs market 82%; locksAI is against the move",
-      "play_note": "Playbook (moneyline move, reverse line movement): won 37.7% straight up; followed side's average closing no-vig chance 33.5%. Not a guarantee."
-    },
-    {
       "sport": "NCAAB",
       "game": "Mississippi Valley State Delta Devils at Tulane Green Wave",
       "detected_at": "Dec 18, 7:44 AM PT",
@@ -280,6 +266,20 @@
       "public_vs_sharp": "Moneyline: 99% of tickets and 97% of money on Tulane Green Wave",
       "model_view": "locksAI Tulane Green Wave 88% vs market 88%; locksAI is against the move",
       "play_note": "Playbook (moneyline move, reverse line movement): won 21.9% straight up; followed side's average closing no-vig chance 21.8%. Not a guarantee."
+    },
+    {
+      "sport": "NBA",
+      "game": "Chicago Bulls at San Antonio Spurs",
+      "detected_at": "Dec 18, 5:58 AM PT",
+      "tip_time": "2026-12-18T17:00-08:00",
+      "market": "moneyline",
+      "from": "San Antonio Spurs 85% win chance (no-vig)",
+      "to": "San Antonio Spurs 82% win chance (no-vig)",
+      "change": "+17% relative toward Chicago Bulls",
+      "why": "reverse line movement (line moved against the side most tickets are on)",
+      "public_vs_sharp": "Moneyline: 94% of tickets and 93% of money on San Antonio Spurs",
+      "model_view": "locksAI San Antonio Spurs 83% vs market 82%; locksAI is against the move",
+      "play_note": "Playbook (moneyline move, reverse line movement): won 37.7% straight up; followed side's average closing no-vig chance 33.5%. Not a guarantee."
     },
     {
       "sport": "NCAAB",
@@ -395,20 +395,6 @@
     },
     {
       "sport": "NCAAB",
-      "game": "Alabama State Hornets at Air Force Falcons",
-      "detected_at": "Dec 17, 8:54 PM PT",
-      "tip_time": "2026-12-18T17:30-08:00",
-      "market": "total",
-      "from": "153.5",
-      "to": "156.5",
-      "change": "+3 pts toward the over",
-      "why": "sharp-money signal (money % well above tickets % on that side); public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Total: 68% of tickets and 78% of money on the over (money heavier than tickets: bigger bettors lean the over)",
-      "model_view": "locksAI total 152.7; it is against the move (under side)",
-      "play_note": "Playbook (total move, sharp money): following won 50.4% and fading 49.6% (n=365); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
-    },
-    {
-      "sport": "NCAAB",
       "game": "Iowa State Cyclones at Missouri State Bears",
       "detected_at": "Dec 18, 6:57 AM PT",
       "tip_time": "2026-12-18T18:30-08:00",
@@ -471,8 +457,8 @@
       "side": "Anaheim Ducks moneyline",
       "open_line": "Minnesota Wild 66% (no-vig)",
       "current_line": "Minnesota Wild 63%",
-      "locksai_line": "Minnesota Wild 55%",
-      "gap": "10.8 pct pts",
+      "locksai_line": "Minnesota Wild 58%",
+      "gap": "7.5 pct pts",
       "price": "+155",
       "still_available": "yes",
       "note": "NHL opening-value signal is untested in the backtest. Estimate only."
@@ -489,19 +475,6 @@
       "price": "-110",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 56.5% ATS (n=170, 95% CI 49-64%) in NCAAB; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
-    },
-    {
-      "sport": "NCAAF",
-      "game": "Cincinnati Bearcats at Alabama Crimson Tide",
-      "tip_time": "Fri Dec 18, 11:30 AM PT",
-      "side": "Alabama Crimson Tide -14",
-      "open_line": "Alabama Crimson Tide -16.5",
-      "current_line": "Alabama Crimson Tide -14",
-      "locksai_line": "Alabama Crimson Tide -22.5",
-      "gap": "6.0 pts at the open",
-      "price": "-109",
-      "still_available": "yes",
-      "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
     {
       "sport": "NCAAB",
@@ -546,13 +519,13 @@
       "sport": "NCAAF",
       "game": "Indiana Hoosiers at BYU Cougars",
       "tip_time": "Fri Dec 18, 5:00 PM PT",
-      "side": "BYU Cougars +1.5",
+      "side": "BYU Cougars +1",
       "open_line": "BYU Cougars +2.5",
-      "current_line": "BYU Cougars +1.5",
+      "current_line": "BYU Cougars +1",
       "locksai_line": "BYU Cougars -2.6",
       "gap": "5.1 pts at the open",
-      "price": "-112",
-      "still_available": "yes",
+      "price": "-107",
+      "still_available": "no, the line has moved toward locksAI",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
     {
@@ -608,26 +581,13 @@
       "note": "Backtest at openers with a 4+ pt gap: 56.5% ATS (n=170, 95% CI 49-64%) in NCAAB; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
     {
-      "sport": "NHL",
-      "game": "Utah Mammoth at Edmonton Oilers",
-      "tip_time": "Sat Dec 19, 12:30 PM PT",
-      "side": "Utah Mammoth moneyline",
-      "open_line": "Edmonton Oilers 56% (no-vig)",
-      "current_line": "Edmonton Oilers 53%",
-      "locksai_line": "Edmonton Oilers 52%",
-      "gap": "4.3 pct pts",
-      "price": "+103",
-      "still_available": "no, the market has moved toward locksAI",
-      "note": "NHL opening-value signal is untested in the backtest. Estimate only."
-    },
-    {
       "sport": "NBA",
-      "game": "Los Angeles Lakers at Minnesota Timberwolves",
-      "tip_time": "Fri Dec 18, 5:00 PM PT",
-      "side": "Minnesota Timberwolves -3.5",
-      "open_line": "Minnesota Timberwolves +1.5",
-      "current_line": "Minnesota Timberwolves -3.5",
-      "locksai_line": "Minnesota Timberwolves -1.6",
+      "game": "Golden State Warriors at Toronto Raptors",
+      "tip_time": "Fri Dec 18, 4:00 PM PT",
+      "side": "Golden State Warriors -2.5",
+      "open_line": "Toronto Raptors -1.5",
+      "current_line": "Toronto Raptors +2.5",
+      "locksai_line": "Toronto Raptors +1.6",
       "gap": "3.1 pts at the open",
       "price": "-110",
       "still_available": "no, the line has moved toward locksAI",
@@ -645,6 +605,19 @@
       "price": "-112",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 56.5% ATS (n=170, 95% CI 49-64%) in NCAAB; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
+    },
+    {
+      "sport": "NBA",
+      "game": "Los Angeles Lakers at Minnesota Timberwolves",
+      "tip_time": "Fri Dec 18, 5:00 PM PT",
+      "side": "Minnesota Timberwolves -3.5",
+      "open_line": "Minnesota Timberwolves +1.5",
+      "current_line": "Minnesota Timberwolves -3.5",
+      "locksai_line": "Minnesota Timberwolves -1.6",
+      "gap": "3.1 pts at the open",
+      "price": "-108",
+      "still_available": "no, the line has moved toward locksAI",
+      "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     }
   ]
 }
