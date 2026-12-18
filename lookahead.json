@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T12:58:41Z",
+  "updated_at": "2026-12-18T13:59:01Z",
   "note": "Week-ahead tracking, separate from games.json: games after tomorrow (UFC cards up to four weeks out) with the line when first seen, the opener where Action Network has one, the current line and locksAI's number where the model can make one. Books post NBA, NHL and NCAAB lines only a day or so ahead, so those sports mostly appear only once their lines are up. Information only, not picks. locksAI numbers for games more than a day out leave out injury and goalie news, and the football model has no injury model.",
   "horizon_days": {
     "NFL": "7",
@@ -165,16 +165,16 @@
       "tip_time": "2026-12-20T10:00-08:00",
       "lookahead": "yes",
       "days_ahead": "2",
-      "market_spread": "-3",
+      "market_spread": "-3.5",
       "open_spread": "-3",
       "market_total": "41.5",
       "open_total": "43.5",
-      "market_win_prob_home": "60%",
+      "market_win_prob_home": "61%",
       "open_win_prob_home": "58%",
       "books_quoted": "10",
       "opener_source": "Action Network opener",
       "first_seen": "Dec 15, 4:39 AM PT",
-      "moved": "",
+      "moved": "spread Houston Texans -3 to Houston Texans -3.5",
       "locksai_margin": "Houston Texans +5.0",
       "locksai_total": "43.4",
       "locksai_win_prob_home": "32%",
@@ -1374,7 +1374,7 @@
       "to": "Texas State Bobcats -13.5",
       "change": "-7 pts toward Texas State Bobcats",
       "why": "sharp-money signal (money % well above tickets % on that side); public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 61% of tickets and 79% of money on Texas State Bobcats (money heavier than tickets: bigger bettors agree)",
+      "public_vs_sharp": "Spread: 62% of tickets and 79% of money on Texas State Bobcats (money heavier than tickets: bigger bettors agree)",
       "model_view": "locksAI has Texas State Bobcats -8.8 (market -13.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
@@ -1479,7 +1479,7 @@
       "to": "Washington Huskies -8.5",
       "change": "-5 pts toward Washington Huskies",
       "why": "sharp-money signal (money % well above tickets % on that side); public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 66% of tickets and 81% of money on Washington Huskies (money heavier than tickets: bigger bettors agree)",
+      "public_vs_sharp": "Spread: 66% of tickets and 80% of money on Washington Huskies (money heavier than tickets: bigger bettors agree)",
       "model_view": "locksAI has Washington Huskies -8.3 (market -8.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "4"
@@ -1629,7 +1629,7 @@
       "to": "41.5",
       "change": "-5 pts toward the under",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 70% of tickets and 76% of money on the over",
+      "public_vs_sharp": "Total: 70% of tickets and 77% of money on the over",
       "model_view": "locksAI total 42.6; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1644,7 +1644,7 @@
       "to": "49.5",
       "change": "-5 pts toward the under",
       "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Total: 58% of tickets and 73% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "public_vs_sharp": "Total: 58% of tickets and 74% of money on the over (money heavier than tickets: bigger bettors lean the over)",
       "model_view": "locksAI total 51.3; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "5"
@@ -1824,7 +1824,7 @@
       "to": "Los Angeles Rams -3.5",
       "change": "+2.5 pts toward Dallas Cowboys",
       "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Spread: 52% of tickets and 45% of money on Dallas Cowboys",
+      "public_vs_sharp": "Spread: 52% of tickets and 46% of money on Dallas Cowboys",
       "model_view": "locksAI has Los Angeles Rams -3.8 (market -3.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1899,7 +1899,7 @@
       "to": "Middle Tennessee Blue Raiders 31% win chance (no-vig)",
       "change": "+16% relative toward Appalachian State Mountaineers",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 92% of tickets and 82% of money on Appalachian State Mountaineers (tickets heavier than money: bigger bettors lean Middle Tennessee Blue Raiders)",
+      "public_vs_sharp": "Moneyline: 92% of tickets and 83% of money on Appalachian State Mountaineers",
       "model_view": "locksAI Middle Tennessee Blue Raiders 43% vs market 31%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
@@ -1988,8 +1988,8 @@
       "from": "51.5",
       "to": "54.5",
       "change": "+3 pts toward the over",
-      "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 40% of tickets and 65% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "why": "sharp-money signal (money % well above tickets % on that side)",
+      "public_vs_sharp": "Total: 41% of tickets and 65% of money on the over (money heavier than tickets: bigger bettors lean the over)",
       "model_view": "locksAI total 55.3; it agrees with the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "5"
@@ -2079,7 +2079,7 @@
       "to": "New York Giants -3",
       "change": "+1.5 pts toward Cleveland Browns",
       "why": "crossed key number 3; public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 74% of tickets and 73% of money on Cleveland Browns",
+      "public_vs_sharp": "Spread: 75% of tickets and 73% of money on Cleveland Browns",
       "model_view": "locksAI has New York Giants +0.2 (market -3); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -2096,6 +2096,21 @@
       "why": "crossed key number 3; public side (most tickets are on the side the line moved toward)",
       "public_vs_sharp": "Spread: 61% of tickets and 65% of money on Cincinnati Bengals",
       "model_view": "locksAI has Carolina Panthers +5.6 (market +3.5); locksAI agrees with the move",
+      "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
+      "days_ahead": "2"
+    },
+    {
+      "sport": "NFL",
+      "game": "Jacksonville Jaguars at Houston Texans",
+      "detected_at": "Dec 15, 7:02 AM PT",
+      "tip_time": "2026-12-20T10:00-08:00",
+      "market": "spread",
+      "from": "Houston Texans -3",
+      "to": "Houston Texans -3.5",
+      "change": "-0.5 pts toward Houston Texans",
+      "why": "crossed key number 3; reverse line movement (line moved against the side most tickets are on)",
+      "public_vs_sharp": "Spread: 79% of tickets and 86% of money on Jacksonville Jaguars",
+      "model_view": "locksAI has Houston Texans +5.0 (market -3.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
     }
@@ -2118,12 +2133,12 @@
       "sport": "NFL",
       "game": "Jacksonville Jaguars at Houston Texans",
       "tip_time": "Sun Dec 20, 10:00 AM PT",
-      "side": "Jacksonville Jaguars +3",
+      "side": "Jacksonville Jaguars +3.5",
       "open_line": "Houston Texans -3",
-      "current_line": "Houston Texans -3",
+      "current_line": "Houston Texans -3.5",
       "locksai_line": "Houston Texans +5.0",
       "gap": "8.0 pts at the open",
-      "price": "-104",
+      "price": "-120",
       "still_available": "yes",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
@@ -2318,7 +2333,7 @@
       "current_line": "Washington Huskies -8.5",
       "locksai_line": "Washington Huskies -8.3",
       "gap": "4.8 pts at the open",
-      "price": "-109",
+      "price": "-108",
       "still_available": "no, the line has moved toward locksAI",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
