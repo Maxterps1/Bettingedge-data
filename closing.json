@@ -1,41 +1,7 @@
 {
-  "updated_at": "2026-12-18T00:01:22Z",
+  "updated_at": "2026-12-18T00:56:46Z",
   "note": "Last consensus line and price before the game started. snapshot_at is when we saw it and minutes_before_start how close that was to the start; a close taken more than 30 minutes early is only approximate. Missing numbers are null.",
   "games": [
-    {
-      "sport": "NHL",
-      "game": "Edmonton Oilers at Montreal Canadiens",
-      "start_time": "2026-12-14T16:30-08:00",
-      "snapshot_at": "2026-12-15T00:18:58Z",
-      "minutes_before_start": 11,
-      "books_quoted": 7,
-      "close_spread_home": -1.5,
-      "close_spread_odds_home": 200.0,
-      "close_spread_odds_away": -250.0,
-      "close_total": 5.5,
-      "close_over_odds": -115,
-      "close_under_odds": -105,
-      "close_ml_home": -120.0,
-      "close_ml_away": 100.0,
-      "close_win_prob_home": 0.5217
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Charleston Cougars at Belmont Bruins",
-      "start_time": "2026-12-14T16:30-08:00",
-      "snapshot_at": "2026-12-15T00:18:58Z",
-      "minutes_before_start": 11,
-      "books_quoted": 6,
-      "close_spread_home": 1.5,
-      "close_spread_odds_home": -122.0,
-      "close_spread_odds_away": 100.0,
-      "close_total": 152.5,
-      "close_over_odds": -110.0,
-      "close_under_odds": -110.0,
-      "close_ml_home": -106.0,
-      "close_ml_away": -113.0,
-      "close_win_prob_home": 0.4919
-    },
     {
       "sport": "NBA",
       "game": "Golden State Warriors at Memphis Grizzlies",
@@ -2415,6 +2381,40 @@
       "close_ml_home": -247.0,
       "close_ml_away": 200.0,
       "close_win_prob_home": 0.6812
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Middle Tennessee Blue Raiders at UAB Blazers",
+      "start_time": "2026-12-17T16:30-08:00",
+      "snapshot_at": "2026-12-18T00:01:19Z",
+      "minutes_before_start": 29,
+      "books_quoted": 9,
+      "close_spread_home": -5.5,
+      "close_spread_odds_home": -110.0,
+      "close_spread_odds_away": -110.0,
+      "close_total": 149.5,
+      "close_over_odds": -110,
+      "close_under_odds": -110,
+      "close_ml_home": -220.0,
+      "close_ml_away": 180.0,
+      "close_win_prob_home": 0.6581
+    },
+    {
+      "sport": "NHL",
+      "game": "Toronto Maple Leafs at New Jersey Devils",
+      "start_time": "2026-12-17T16:30-08:00",
+      "snapshot_at": "2026-12-18T00:01:19Z",
+      "minutes_before_start": 29,
+      "books_quoted": 10,
+      "close_spread_home": -1.5,
+      "close_spread_odds_home": 114.0,
+      "close_spread_odds_away": -135.0,
+      "close_total": 6.5,
+      "close_over_odds": -2.0,
+      "close_under_odds": -119.0,
+      "close_ml_home": -220.0,
+      "close_ml_away": 180.0,
+      "close_win_prob_home": 0.6575
     }
   ]
 }
