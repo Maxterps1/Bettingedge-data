@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-18T02:57:15Z",
- "updated_at": "2026-12-18T02:57:15Z",
+ "generated_at": "2026-12-18T03:53:11Z",
+ "updated_at": "2026-12-18T03:53:11Z",
  "note": "Poll this file; refetch a feed only when its version changes. Ages are as of generated_at.",
  "feeds": [
   {
@@ -10,7 +10,7 @@
    "bytes": 78237,
    "rows": 142,
    "expected_refresh_minutes": 1440,
-   "age_minutes_at_generation": 63,
+   "age_minutes_at_generation": 119,
    "status": "fresh"
   },
   {
@@ -20,7 +20,7 @@
    "bytes": 275,
    "rows": null,
    "expected_refresh_minutes": null,
-   "age_minutes_at_generation": 4157,
+   "age_minutes_at_generation": 4213,
    "status": "fresh"
   },
   {
@@ -30,8 +30,8 @@
    "bytes": 27690,
    "rows": 30,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 359,
-   "status": "fresh"
+   "age_minutes_at_generation": 415,
+   "status": "stale"
   },
   {
    "file": "games.json",
@@ -40,13 +40,13 @@
    "bytes": 36611,
    "rows": 55,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 362,
+   "age_minutes_at_generation": 418,
    "status": "stale"
   },
   {
    "file": "health.json",
-   "updated_at": "2026-12-18T02:57:09Z",
-   "version": "69c76fc4e0f4",
+   "updated_at": "2026-12-18T03:53:05Z",
+   "version": "8efdc60524b7",
    "bytes": 10632,
    "rows": 21,
    "expected_refresh_minutes": 60,
@@ -60,14 +60,14 @@
    "bytes": 58,
    "rows": 0,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 366,
+   "age_minutes_at_generation": 422,
    "status": "stale"
   },
   {
    "file": "lookahead.json",
-   "updated_at": "2026-12-18T02:57:09Z",
-   "version": "4927adbd675b",
-   "bytes": 128512,
+   "updated_at": "2026-12-18T03:53:04Z",
+   "version": "27d61c778221",
+   "bytes": 128342,
    "rows": 59,
    "expected_refresh_minutes": 360,
    "age_minutes_at_generation": 0,
@@ -80,15 +80,15 @@
    "bytes": 9966,
    "rows": null,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 366,
+   "age_minutes_at_generation": 422,
    "status": "stale"
   },
   {
    "file": "moves.json",
-   "updated_at": "2026-12-18T02:57:09Z",
-   "version": "e0f480d35f24",
-   "bytes": 13924,
-   "rows": 8,
+   "updated_at": "2026-12-18T03:53:04Z",
+   "version": "1501a591d170",
+   "bytes": 13203,
+   "rows": 7,
    "expected_refresh_minutes": 60,
    "age_minutes_at_generation": 0,
    "status": "fresh"
@@ -96,11 +96,11 @@
   {
    "file": "odds_check.json",
    "updated_at": "2026-12-18T02:57:04Z",
-   "version": "fc94fb313dfc",
-   "bytes": 200996,
-   "rows": 83,
+   "version": "65cf96e9a2e1",
+   "bytes": 184123,
+   "rows": 74,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 0,
+   "age_minutes_at_generation": 56,
    "status": "fresh"
   },
   {
@@ -110,7 +110,7 @@
    "bytes": 272,
    "rows": 0,
    "expected_refresh_minutes": 1440,
-   "age_minutes_at_generation": 444,
+   "age_minutes_at_generation": 500,
    "status": "fresh"
   },
   {
@@ -120,7 +120,7 @@
    "bytes": 58,
    "rows": 0,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 366,
+   "age_minutes_at_generation": 422,
    "status": "stale"
   },
   {
@@ -130,15 +130,15 @@
    "bytes": 57,
    "rows": null,
    "expected_refresh_minutes": 15,
-   "age_minutes_at_generation": 4122,
+   "age_minutes_at_generation": 4178,
    "status": "stale"
   },
   {
    "file": "public.json",
-   "updated_at": "2026-12-18T02:57:09Z",
-   "version": "aa418d6a4d0b",
-   "bytes": 14245,
-   "rows": 30,
+   "updated_at": "2026-12-18T03:53:04Z",
+   "version": "e4d0429338ef",
+   "bytes": 15240,
+   "rows": 32,
    "expected_refresh_minutes": 60,
    "age_minutes_at_generation": 0,
    "status": "fresh"
@@ -150,13 +150,13 @@
    "bytes": 224391,
    "rows": null,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 366,
+   "age_minutes_at_generation": 422,
    "status": "stale"
   },
   {
    "file": "status.json",
-   "updated_at": "2026-12-18T02:57:14Z",
-   "version": "69ba43e6a907",
+   "updated_at": "2026-12-18T03:53:10Z",
+   "version": "9ddf22906752",
    "bytes": 149,
    "rows": null,
    "expected_refresh_minutes": 1440,
@@ -170,7 +170,7 @@
    "bytes": 1086,
    "rows": 0,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 366,
+   "age_minutes_at_generation": 422,
    "status": "stale"
   }
  ]
