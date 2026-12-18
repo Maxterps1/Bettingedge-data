@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T09:57:39Z",
+  "updated_at": "2026-12-18T10:55:05Z",
   "moves": [
     {
       "sport": "NCAAF",
@@ -11,7 +11,7 @@
       "to": "Florida Atlantic Owls +1.5",
       "change": "-5 pts toward Florida Atlantic Owls",
       "why": "sharp-money signal (money % well above tickets % on that side)",
-      "public_vs_sharp": "Spread: 57% of tickets and 77% of money on Florida Atlantic Owls (money heavier than tickets: bigger bettors agree)",
+      "public_vs_sharp": "Spread: 57% of tickets and 81% of money on Florida Atlantic Owls (money heavier than tickets: bigger bettors agree)",
       "model_view": "locksAI has Florida Atlantic Owls +0.2 (market +1.5); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     },
@@ -25,23 +25,9 @@
       "to": "Vanderbilt Commodores 96% win chance (no-vig)",
       "change": "+33% relative toward Southern Indiana Screaming Eagles",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Moneyline: 99% of tickets and 100% of money on Vanderbilt Commodores",
+      "public_vs_sharp": "Moneyline: 96% of tickets and 100% of money on Vanderbilt Commodores",
       "model_view": "locksAI Vanderbilt Commodores 100% vs market 96%; locksAI is against the move",
       "play_note": "Playbook (moneyline move, reverse line movement): won 21.9% straight up; followed side's average closing no-vig chance 21.8%. Not a guarantee."
-    },
-    {
-      "sport": "NCAAF",
-      "game": "UConn Huskies at Florida Atlantic Owls",
-      "detected_at": "Dec 17, 11:05 PM PT",
-      "tip_time": "2026-12-18T08:00-08:00",
-      "market": "moneyline",
-      "from": "Florida Atlantic Owls 36% win chance (no-vig)",
-      "to": "Florida Atlantic Owls 47% win chance (no-vig)",
-      "change": "+30% relative toward Florida Atlantic Owls",
-      "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Moneyline: 71% of tickets and 27% of money on UConn Huskies (tickets heavier than money: bigger bettors lean Florida Atlantic Owls)",
-      "model_view": "locksAI Florida Atlantic Owls 49% vs market 47%; locksAI agrees with the move",
-      "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     },
     {
       "sport": "NBA",
@@ -66,10 +52,24 @@
       "from": "Minnesota Timberwolves +1.5",
       "to": "Minnesota Timberwolves -2.5",
       "change": "-4 pts toward Minnesota Timberwolves",
-      "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Spread: 61% of tickets and 54% of money on Los Angeles Lakers",
+      "why": "No clear cause found (no injury or public-money explanation)",
+      "public_vs_sharp": "Spread: 59% of tickets and 54% of money on Los Angeles Lakers",
       "model_view": "locksAI has Minnesota Timberwolves -4.1 (market -2.5); locksAI agrees with the move",
-      "play_note": "Playbook (spread move, reverse line movement): following won 51.8% and fading 48.2% (n=195); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
+      "play_note": "Playbook (spread move, all): following at the new number won 52.6% (n=647), a small historical lean to follow. Not a guarantee."
+    },
+    {
+      "sport": "NCAAF",
+      "game": "UConn Huskies at Florida Atlantic Owls",
+      "detected_at": "Dec 9, 1:40 AM PT",
+      "tip_time": "2026-12-18T08:00-08:00",
+      "market": "moneyline",
+      "from": "Florida Atlantic Owls 36% win chance (no-vig)",
+      "to": "Florida Atlantic Owls 47% win chance (no-vig)",
+      "change": "+29% relative toward Florida Atlantic Owls",
+      "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
+      "public_vs_sharp": "Moneyline: 71% of tickets and 26% of money on UConn Huskies (tickets heavier than money: bigger bettors lean Florida Atlantic Owls)",
+      "model_view": "locksAI Florida Atlantic Owls 49% vs market 47%; locksAI agrees with the move",
+      "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     },
     {
       "sport": "NCAAB",
@@ -81,7 +81,7 @@
       "to": "Indiana Hoosiers 79% win chance (no-vig)",
       "change": "+20% relative toward Missouri Tigers",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Moneyline: 97% of tickets and 98% of money on Indiana Hoosiers",
+      "public_vs_sharp": "Moneyline: 95% of tickets and 97% of money on Indiana Hoosiers",
       "model_view": "locksAI Indiana Hoosiers 78% vs market 79%; locksAI agrees with the move",
       "play_note": "Playbook (moneyline move, reverse line movement): won 21.9% straight up; followed side's average closing no-vig chance 21.8%. Not a guarantee."
     },
@@ -95,7 +95,7 @@
       "to": "150.5",
       "change": "+3 pts toward the over",
       "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Total: 44% of tickets and 36% of money on the over",
+      "public_vs_sharp": "Total: 45% of tickets and 43% of money on the over",
       "model_view": "locksAI total 145.6; it is against the move (under side)",
       "play_note": "Playbook (total move, all): following won 49.0% and fading 51.0% (n=2353); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
@@ -109,9 +109,23 @@
       "to": "162.5",
       "change": "+3 pts toward the over",
       "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Total: 41% of tickets and 38% of money on the over",
+      "public_vs_sharp": "Total: 47% of tickets and 44% of money on the over",
       "model_view": "locksAI total 164.9; it agrees with the move (over side)",
       "play_note": "Playbook (total move, all): following won 49.0% and fading 51.0% (n=2353); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
+    },
+    {
+      "sport": "NCAAB",
+      "game": "High Point Panthers at LSU Tigers",
+      "detected_at": "Dec 18, 2:55 AM PT",
+      "tip_time": "2026-12-18T17:00-08:00",
+      "market": "spread",
+      "from": "LSU Tigers -9.5",
+      "to": "LSU Tigers -7.5",
+      "change": "+2 pts toward High Point Panthers",
+      "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
+      "public_vs_sharp": "Spread: 77% of tickets and 61% of money on LSU Tigers (tickets heavier than money: bigger bettors lean High Point Panthers)",
+      "model_view": "locksAI has LSU Tigers -9.1 (market -7.5); locksAI is against the move",
+      "play_note": "Playbook (spread move, sharp money): fading at the new number won 52.5% (n=488), a small historical lean to fade. Not a guarantee."
     },
     {
       "sport": "NCAAB",
@@ -123,7 +137,7 @@
       "to": "156.5",
       "change": "+3 pts toward the over",
       "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Total: 57% of tickets and 54% of money on the over",
+      "public_vs_sharp": "Total: 59% of tickets and 55% of money on the over",
       "model_view": "locksAI total 152.9; it is against the move (under side)",
       "play_note": "Playbook (total move, all): following won 49.0% and fading 51.0% (n=2353); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
@@ -150,7 +164,7 @@
       "from": "65.5",
       "to": "68.5",
       "change": "+3 pts toward the over",
-      "why": "sharp-money signal (money % well above tickets % on that side); steam (3 or more books moved together within an hour)",
+      "why": "sharp-money signal (money % well above tickets % on that side)",
       "public_vs_sharp": "Total: 46% of tickets and 66% of money on the over (money heavier than tickets: bigger bettors lean the over)",
       "model_view": "locksAI total 74.6; it agrees with the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
@@ -166,7 +180,7 @@
       "current_line": "Detroit Pistons -1.5",
       "locksai_line": "Detroit Pistons -8.2",
       "gap": "6.7 pts at the open",
-      "price": "-104",
+      "price": "-102",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
