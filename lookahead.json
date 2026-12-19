@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T17:55:58Z",
+  "updated_at": "2026-12-19T18:46:28Z",
   "note": "Week-ahead tracking, separate from games.json: games after tomorrow (UFC cards up to four weeks out) with the line when first seen, the opener where Action Network has one, the current line and locksAI's number where the model can make one. Books post NBA, NHL and NCAAB lines only a day or so ahead, so those sports mostly appear only once their lines are up. Information only, not picks. locksAI numbers for games more than a day out leave out injury and goalie news, and the football model has no injury model.",
   "horizon_days": {
     "NFL": "7",
@@ -829,30 +829,6 @@
       "injury_notes": "",
       "weather_note": "",
       "model_trial": "trial adjustments live: injuries; shadow control tracked"
-    },
-    {
-      "sport": "NHL",
-      "game": "Calgary Flames at Florida Panthers",
-      "tip_time": "2026-12-19T10:00-08:00",
-      "lookahead": "yes",
-      "days_ahead": "2",
-      "market_spread": "",
-      "open_spread": "-1.5",
-      "market_total": "",
-      "open_total": "6.5",
-      "market_win_prob_home": "",
-      "open_win_prob_home": "66%",
-      "books_quoted": "0",
-      "opener_source": "Action Network opener",
-      "first_seen": "Dec 17, 8:50 AM PT",
-      "moved": "",
-      "locksai_margin": "Florida Panthers -0.9",
-      "locksai_total": "6.4",
-      "locksai_win_prob_home": "63%",
-      "injury_adj": "+0.0",
-      "injury_notes": "injury/goalie adj +0.04 (trial): Florida Panthers: Matthew Tkachuk (Day-To-Day, -0.06 goals); Calgary Flames: Maxim Tsyplakov (Not on report, missed last 2 games (estimate), -0.01 goals); Calgary Flames: Kevin Bahl (Injured Reserve, -0.01 goals); Florida Panthers: Radko Gudas (Not on report, missed last 3 games (estimate), -0.01 goals)",
-      "weather_note": "",
-      "model_trial": "trial adjustments live: injuries/goalies; shadow control tracked"
     },
     {
       "sport": "NHL",
