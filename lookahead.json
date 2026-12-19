@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T08:28:46Z",
+  "updated_at": "2026-12-19T09:00:28Z",
   "note": "Week-ahead tracking, separate from games.json: games after tomorrow (UFC cards up to four weeks out) with the line when first seen, the opener where Action Network has one, the current line and locksAI's number where the model can make one. Books post NBA, NHL and NCAAB lines only a day or so ahead, so those sports mostly appear only once their lines are up. Information only, not picks. locksAI numbers for games more than a day out leave out injury and goalie news, and the football model has no injury model.",
   "horizon_days": {
     "NFL": "7",
@@ -270,12 +270,12 @@
       "opener_source": "Action Network opener",
       "first_seen": "Dec 9, 5:46 AM PT",
       "moved": "",
-      "locksai_margin": "UNLV Rebels +0.6",
+      "locksai_margin": "UNLV Rebels -0.0",
       "locksai_total": "51.0",
-      "locksai_win_prob_home": "48%",
+      "locksai_win_prob_home": "50%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 76F, wind 12 mph, precipitation 0.1 mm; spread -1.4 pts (home view, wind, trial)",
+      "weather_note": "kickoff forecast 78F, wind 11 mph, precipitation 0.1 mm; spread -0.8 pts (home view, wind, trial)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -1199,7 +1199,7 @@
       "to": "48.5",
       "change": "-6 pts toward the under",
       "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Total: 57% of tickets and 72% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "public_vs_sharp": "Total: 57% of tickets and 73% of money on the over (money heavier than tickets: bigger bettors lean the over)",
       "model_view": "locksAI total 51.3; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "4"
@@ -1484,7 +1484,7 @@
       "to": "Air Force Falcons -9.5",
       "change": "-2 pts toward Air Force Falcons",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Spread: 82% of tickets and 41% of money on UTSA Roadrunners (tickets heavier than money: bigger bettors lean Air Force Falcons)",
+      "public_vs_sharp": "Spread: 83% of tickets and 42% of money on UTSA Roadrunners (tickets heavier than money: bigger bettors lean Air Force Falcons)",
       "model_view": "locksAI has Air Force Falcons -0.1 (market -9.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "4"
@@ -1529,7 +1529,7 @@
       "to": "47.5",
       "change": "-3 pts toward the under",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 73% of tickets and 46% of money on the over (tickets heavier than money: bigger bettors lean the under)",
+      "public_vs_sharp": "Total: 74% of tickets and 46% of money on the over (tickets heavier than money: bigger bettors lean the under)",
       "model_view": "locksAI total 42.5; it agrees with the move (under side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "7"
