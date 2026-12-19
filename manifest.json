@@ -1,16 +1,16 @@
 {
- "generated_at": "2026-12-19T06:03:23Z",
- "updated_at": "2026-12-19T06:03:23Z",
+ "generated_at": "2026-12-19T06:55:24Z",
+ "updated_at": "2026-12-19T06:55:24Z",
  "note": "Poll this file; refetch a feed only when its version changes. Ages are as of generated_at.",
  "feeds": [
   {
    "file": "closing.json",
-   "updated_at": "2026-12-19T05:49:05Z",
-   "version": "d597780272fe",
-   "bytes": 78718,
+   "updated_at": "2026-12-19T03:41:09Z",
+   "version": "c788f3925a65",
+   "bytes": 78738,
    "rows": 143,
    "expected_refresh_minutes": 1440,
-   "age_minutes_at_generation": 14,
+   "age_minutes_at_generation": 194,
    "status": "fresh"
   },
   {
@@ -20,7 +20,7 @@
    "bytes": 275,
    "rows": null,
    "expected_refresh_minutes": null,
-   "age_minutes_at_generation": 5783,
+   "age_minutes_at_generation": 5835,
    "status": "fresh"
   },
   {
@@ -30,7 +30,7 @@
    "bytes": 27635,
    "rows": 30,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 2,
+   "age_minutes_at_generation": 54,
    "status": "fresh"
   },
   {
@@ -40,13 +40,13 @@
    "bytes": 67970,
    "rows": 101,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 8,
+   "age_minutes_at_generation": 60,
    "status": "fresh"
   },
   {
    "file": "health.json",
-   "updated_at": "2026-12-19T06:03:16Z",
-   "version": "b2770ed3e448",
+   "updated_at": "2026-12-19T06:55:17Z",
+   "version": "0cce06337b0d",
    "bytes": 10707,
    "rows": 21,
    "expected_refresh_minutes": 60,
@@ -60,14 +60,14 @@
    "bytes": 58,
    "rows": 0,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 15,
+   "age_minutes_at_generation": 67,
    "status": "fresh"
   },
   {
    "file": "lookahead.json",
-   "updated_at": "2026-12-19T06:03:16Z",
-   "version": "a15cf883dfa0",
-   "bytes": 117651,
+   "updated_at": "2026-12-19T06:55:17Z",
+   "version": "aa4727fb8076",
+   "bytes": 117780,
    "rows": 54,
    "expected_refresh_minutes": 360,
    "age_minutes_at_generation": 0,
@@ -80,15 +80,15 @@
    "bytes": 14353,
    "rows": null,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 15,
+   "age_minutes_at_generation": 67,
    "status": "fresh"
   },
   {
    "file": "moves.json",
-   "updated_at": "2026-12-19T06:03:16Z",
-   "version": "db680f851945",
-   "bytes": 29733,
-   "rows": 30,
+   "updated_at": "2026-12-19T06:55:17Z",
+   "version": "972cae2554e8",
+   "bytes": 31033,
+   "rows": 32,
    "expected_refresh_minutes": 60,
    "age_minutes_at_generation": 0,
    "status": "fresh"
@@ -96,11 +96,11 @@
   {
    "file": "odds_check.json",
    "updated_at": "2026-12-19T06:03:07Z",
-   "version": "ea0630e9023a",
-   "bytes": 326241,
+   "version": "522b813118d9",
+   "bytes": 326242,
    "rows": 112,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 0,
+   "age_minutes_at_generation": 52,
    "status": "fresh"
   },
   {
@@ -110,7 +110,7 @@
    "bytes": 272,
    "rows": 0,
    "expected_refresh_minutes": 1440,
-   "age_minutes_at_generation": 629,
+   "age_minutes_at_generation": 681,
    "status": "fresh"
   },
   {
@@ -120,7 +120,7 @@
    "bytes": 58,
    "rows": 0,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 15,
+   "age_minutes_at_generation": 67,
    "status": "fresh"
   },
   {
@@ -130,15 +130,15 @@
    "bytes": 57,
    "rows": null,
    "expected_refresh_minutes": 15,
-   "age_minutes_at_generation": 5748,
+   "age_minutes_at_generation": 5800,
    "status": "stale"
   },
   {
    "file": "public.json",
-   "updated_at": "2026-12-19T06:03:16Z",
-   "version": "9c104a11de27",
-   "bytes": 29048,
-   "rows": 62,
+   "updated_at": "2026-12-19T06:55:17Z",
+   "version": "faef3a71d622",
+   "bytes": 30551,
+   "rows": 65,
    "expected_refresh_minutes": 60,
    "age_minutes_at_generation": 0,
    "status": "fresh"
@@ -150,13 +150,13 @@
    "bytes": 227148,
    "rows": null,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 14,
+   "age_minutes_at_generation": 66,
    "status": "fresh"
   },
   {
    "file": "status.json",
-   "updated_at": "2026-12-19T06:03:23Z",
-   "version": "d2ede0a990a6",
+   "updated_at": "2026-12-19T06:55:24Z",
+   "version": "c10b0a7fc3a6",
    "bytes": 150,
    "rows": null,
    "expected_refresh_minutes": 1440,
@@ -170,7 +170,7 @@
    "bytes": 1086,
    "rows": 0,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 14,
+   "age_minutes_at_generation": 66,
    "status": "fresh"
   }
  ]
