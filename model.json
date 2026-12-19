@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T08:50:17Z",
+  "updated_at": "2026-12-19T11:20:50Z",
   "model": "locksAI",
   "record": {
     "wins": 70,
@@ -93,6 +93,14 @@
       "note": "total: model likes the over; informational only, not a flagged play"
     },
     {
+      "sport": "NBA",
+      "game": "Los Angeles Lakers @ Denver Nuggets",
+      "model_line": "+1.4",
+      "market_line": "-5.5",
+      "gap": 7.0,
+      "note": "spread (home view): model likes Los Angeles Lakers; informational only, not a flagged play"
+    },
+    {
       "sport": "NCAAB",
       "game": "SMU Mustangs @ UNLV Rebels",
       "model_line": 163.3,
@@ -118,19 +126,19 @@
     },
     {
       "sport": "NFL",
-      "game": "Chicago Bears @ Buffalo Bills",
-      "model_line": 48.9,
-      "market_line": 56.5,
-      "gap": 7.6,
-      "note": "total: model likes the under; informational only, not a flagged play"
-    },
-    {
-      "sport": "NFL",
       "game": "New York Jets @ Arizona Cardinals",
       "model_line": "-1.5",
       "market_line": "+5.5",
       "gap": 7.0,
       "note": "spread (home view): model likes Arizona Cardinals; informational only, not a flagged play"
+    },
+    {
+      "sport": "NFL",
+      "game": "Chicago Bears @ Buffalo Bills",
+      "model_line": 49.0,
+      "market_line": 55.5,
+      "gap": 6.5,
+      "note": "total: model likes the under; informational only, not a flagged play"
     },
     {
       "sport": "NFL",
@@ -183,9 +191,9 @@
     {
       "sport": "NCAAF",
       "game": "Western Michigan Broncos @ Texas State Bobcats",
-      "model_line": 66.0,
+      "model_line": 66.1,
       "market_line": 56.5,
-      "gap": 9.5,
+      "gap": 9.6,
       "note": "total: model likes the over; informational only, not a flagged play"
     },
     {
@@ -227,22 +235,6 @@
       "market_line": "-7.5",
       "gap": 6.5,
       "note": "spread (home view): model likes Georgia Southern Eagles; informational only, not a flagged play"
-    },
-    {
-      "sport": "NBA",
-      "game": "Orlando Magic @ Brooklyn Nets",
-      "model_line": 220.8,
-      "market_line": 212.5,
-      "gap": 8.3,
-      "note": "total: model likes the over; informational only, not a flagged play"
-    },
-    {
-      "sport": "NBA",
-      "game": "Utah Jazz @ Boston Celtics",
-      "model_line": 216.0,
-      "market_line": 223.5,
-      "gap": 7.5,
-      "note": "total: model likes the under; informational only, not a flagged play"
     },
     {
       "sport": "UFC",
@@ -304,9 +296,9 @@
       "line": "39.5",
       "price": "-110",
       "book": "assumed -110 (under price not in feed)",
-      "model_total": "35.4",
+      "model_total": "35.2",
       "market_total": "39.5",
-      "gap": "4.1",
+      "gap": "4.3",
       "confidence": "low",
       "status": "unproven, tracking only"
     },
@@ -357,12 +349,26 @@
       "game": "Chicago Bears at Buffalo Bills",
       "tip_time": "2026-12-19T17:20-08:00",
       "side": "Under",
-      "line": "56.5",
+      "line": "55.5",
       "price": "-110",
       "book": "assumed -110 (under price not in feed)",
-      "model_total": "48.9",
-      "market_total": "56.5",
-      "gap": "7.6",
+      "model_total": "49.0",
+      "market_total": "55.5",
+      "gap": "6.5",
+      "confidence": "low",
+      "status": "unproven, tracking only"
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Cal State Bakersfield Roadrunners at Loyola Marymount Lions",
+      "tip_time": "2026-12-19T18:00-08:00",
+      "side": "Under",
+      "line": "150.5",
+      "price": "-110",
+      "book": "assumed -110 (under price not in feed)",
+      "model_total": "146.0",
+      "market_total": "150.5",
+      "gap": "4.5",
       "confidence": "low",
       "status": "unproven, tracking only"
     },
@@ -441,12 +447,12 @@
       "game": "North Carolina Tar Heels at Kentucky Wildcats",
       "tip_time": "2026-12-19T11:30-08:00",
       "side": "Under",
-      "line": "151.5",
+      "line": "150.5",
       "price": "-110",
       "book": "assumed -110 (under price not in feed)",
       "model_total": "147.6",
-      "market_total": "151.5",
-      "gap": "3.9",
+      "market_total": "150.5",
+      "gap": "2.9",
       "confidence": "low",
       "status": "trial: spotlight Under (public-overs game), low confidence, not proven; why: popular, national, public"
     },
@@ -477,6 +483,20 @@
       "gap": "3.6",
       "confidence": "low",
       "status": "trial: spotlight Under (public-overs game), low confidence, not proven; why: national, primetime, moved_up"
+    },
+    {
+      "sport": "NBA",
+      "game": "Los Angeles Lakers at Denver Nuggets",
+      "tip_time": "2026-12-19T18:00-08:00",
+      "side": "Under",
+      "line": "232.5",
+      "price": "-110",
+      "book": "assumed -110 (under price not in feed)",
+      "model_total": "232.5",
+      "market_total": "232.5",
+      "gap": "0.0",
+      "confidence": "low",
+      "status": "trial: spotlight Under (public-overs game), low confidence, not proven; why: popular, public"
     },
     {
       "sport": "NCAAB",
