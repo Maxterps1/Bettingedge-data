@@ -1,24 +1,7 @@
 {
-  "updated_at": "2026-12-19T03:41:09Z",
+  "updated_at": "2026-12-19T14:06:08Z",
   "note": "Last consensus line and price before the game started. snapshot_at is when we saw it and minutes_before_start how close that was to the start; a close taken more than 30 minutes early is only approximate. Missing numbers are null.",
   "games": [
-    {
-      "sport": "NBA",
-      "game": "Denver Nuggets at Portland Trail Blazers",
-      "start_time": "2026-12-15T20:00-08:00",
-      "snapshot_at": "2026-12-16T03:42:28Z",
-      "minutes_before_start": 18,
-      "books_quoted": 10,
-      "close_spread_home": 1.5,
-      "close_spread_odds_home": -106.0,
-      "close_spread_odds_away": -116.0,
-      "close_total": 234.5,
-      "close_over_odds": -110,
-      "close_under_odds": -110,
-      "close_ml_home": 110.0,
-      "close_ml_away": -130.0,
-      "close_win_prob_home": 0.4561
-    },
     {
       "sport": "NCAAB",
       "game": "Norfolk State Spartans at Columbia Lions",
@@ -2432,6 +2415,23 @@
       "close_ml_home": -175.0,
       "close_ml_away": 145.0,
       "close_win_prob_home": 0.6092
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Southern University Jaguars at Pacific Tigers",
+      "start_time": "2026-12-18T20:00-08:00",
+      "snapshot_at": "2026-12-19T03:41:06Z",
+      "minutes_before_start": 19,
+      "books_quoted": 9,
+      "close_spread_home": -13.5,
+      "close_spread_odds_home": -117.5,
+      "close_spread_odds_away": -103.0,
+      "close_total": 145.5,
+      "close_over_odds": -110,
+      "close_under_odds": -110,
+      "close_ml_home": -1250.0,
+      "close_ml_away": 760.0,
+      "close_win_prob_home": 0.8884
     }
   ]
 }
