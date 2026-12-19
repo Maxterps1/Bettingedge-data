@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T11:20:50Z",
+  "updated_at": "2026-12-19T11:44:09Z",
   "model": "locksAI",
   "record": {
     "wins": 70,
@@ -166,6 +166,14 @@
     },
     {
       "sport": "NFL",
+      "game": "Los Angeles Rams @ Seattle Seahawks",
+      "model_line": 35.3,
+      "market_line": 40.5,
+      "gap": 5.2,
+      "note": "total: model likes the under; informational only, not a flagged play"
+    },
+    {
+      "sport": "NFL",
       "game": "Denver Broncos @ Las Vegas Raiders",
       "model_line": 50.6,
       "market_line": 45.5,
@@ -179,14 +187,6 @@
       "market_line": "-2.5",
       "gap": 4.6,
       "note": "spread (home view): model likes Pittsburgh Steelers; informational only, not a flagged play"
-    },
-    {
-      "sport": "NFL",
-      "game": "Los Angeles Rams @ Seattle Seahawks",
-      "model_line": 35.9,
-      "market_line": 40.5,
-      "gap": 4.6,
-      "note": "total: model likes the under; informational only, not a flagged play"
     },
     {
       "sport": "NCAAF",
@@ -422,9 +422,9 @@
       "line": "40.5",
       "price": "-110",
       "book": "assumed -110 (under price not in feed)",
-      "model_total": "35.9",
+      "model_total": "35.3",
       "market_total": "40.5",
-      "gap": "4.6",
+      "gap": "5.2",
       "confidence": "low",
       "status": "unproven, tracking only"
     },
