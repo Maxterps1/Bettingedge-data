@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T11:28:42Z",
+  "updated_at": "2026-12-20T11:59:29Z",
   "note": "Week-ahead tracking, separate from games.json: games after tomorrow (UFC cards up to four weeks out) with the line when first seen, the opener where Action Network has one, the current line and locksAI's number where the model can make one. Books post NBA, NHL and NCAAB lines only a day or so ahead, so those sports mostly appear only once their lines are up. Information only, not picks. locksAI numbers for games more than a day out leave out injury and goalie news, and the football model has no injury model.",
   "horizon_days": {
     "NFL": "7",
@@ -53,12 +53,12 @@
       "opener_source": "Action Network opener",
       "first_seen": "Dec 9, 5:46 AM PT",
       "moved": "spread Georgia Southern Eagles -7.5 to Georgia Southern Eagles -10.5",
-      "locksai_margin": "Georgia Southern Eagles -14.0",
+      "locksai_margin": "Georgia Southern Eagles -13.1",
       "locksai_total": "49.3",
-      "locksai_win_prob_home": "85%",
+      "locksai_win_prob_home": "84%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 65F, wind 9 mph, precipitation 0.4 mm",
+      "weather_note": "kickoff forecast 69F, wind 12 mph, precipitation 0.1 mm; spread -0.9 pts (home view, wind, trial)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -154,7 +154,7 @@
       "locksai_win_prob_home": "76%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 62F, wind 8 mph, precipitation 0.0 mm",
+      "weather_note": "kickoff forecast 62F, wind 5 mph, precipitation 0.0 mm",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -394,7 +394,7 @@
       "locksai_win_prob_home": "62%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 71F, wind 5 mph, precipitation 0.0 mm",
+      "weather_note": "kickoff forecast 70F, wind 8 mph, precipitation 0.0 mm",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -442,7 +442,7 @@
       "locksai_win_prob_home": "30%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 78F, wind 9 mph, precipitation 0.0 mm",
+      "weather_note": "kickoff forecast 67F, wind 10 mph, precipitation 0.0 mm",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -725,12 +725,12 @@
       "opener_source": "Action Network opener",
       "first_seen": "Dec 13, 1:11 AM PT",
       "moved": "spread Wisconsin Badgers +5.5 to Wisconsin Badgers +3; moneyline Wisconsin Badgers 31% win chance (no-vig) to Wisconsin Badgers 41% win chance (no-vig)",
-      "locksai_margin": "Wisconsin Badgers +1.3",
+      "locksai_margin": "Wisconsin Badgers -0.0",
       "locksai_total": "34.7",
-      "locksai_win_prob_home": "46%",
+      "locksai_win_prob_home": "50%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 67F, wind 9 mph, precipitation 0.0 mm",
+      "weather_note": "kickoff forecast 67F, wind 12 mph, precipitation 0.0 mm; spread +1.4 pts (home view, wind, trial)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -1060,7 +1060,7 @@
       "to": "Miami (OH) RedHawks +3",
       "change": "+5.5 pts toward Delaware Fightin Blue Hens",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Spread: 71% of tickets and 49% of money on Miami (OH) RedHawks (tickets heavier than money: bigger bettors lean Delaware Fightin Blue Hens)",
+      "public_vs_sharp": "Spread: 72% of tickets and 49% of money on Miami (OH) RedHawks (tickets heavier than money: bigger bettors lean Delaware Fightin Blue Hens)",
       "model_view": "locksAI has Miami (OH) RedHawks -2.6 (market +3); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1105,7 +1105,7 @@
       "to": "48.5",
       "change": "-6 pts toward the under",
       "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Total: 58% of tickets and 72% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "public_vs_sharp": "Total: 59% of tickets and 73% of money on the over (money heavier than tickets: bigger bettors lean the over)",
       "model_view": "locksAI total 51.3; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
@@ -1166,7 +1166,7 @@
       "change": "+30% relative toward Wisconsin Badgers",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
       "public_vs_sharp": "Moneyline: 98% of tickets and 49% of money on Oklahoma Sooners (tickets heavier than money: bigger bettors lean Wisconsin Badgers)",
-      "model_view": "locksAI Wisconsin Badgers 46% vs market 41%; locksAI agrees with the move",
+      "model_view": "locksAI Wisconsin Badgers 50% vs market 41%; locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "13"
     },
@@ -1180,7 +1180,7 @@
       "to": "Miami (OH) RedHawks 43% win chance (no-vig)",
       "change": "+28% relative toward Delaware Fightin Blue Hens",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 78% of tickets and 47% of money on Delaware Fightin Blue Hens (tickets heavier than money: bigger bettors lean Miami (OH) RedHawks)",
+      "public_vs_sharp": "Moneyline: 78% of tickets and 48% of money on Delaware Fightin Blue Hens (tickets heavier than money: bigger bettors lean Miami (OH) RedHawks)",
       "model_view": "locksAI Miami (OH) RedHawks 58% vs market 43%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1225,8 +1225,8 @@
       "to": "Georgia Southern Eagles -10.5",
       "change": "-3 pts toward Georgia Southern Eagles",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Spread: 72% of tickets and 55% of money on Toledo Rockets (tickets heavier than money: bigger bettors lean Georgia Southern Eagles)",
-      "model_view": "locksAI has Georgia Southern Eagles -14.0 (market -10.5); locksAI agrees with the move",
+      "public_vs_sharp": "Spread: 71% of tickets and 55% of money on Toledo Rockets (tickets heavier than money: bigger bettors lean Georgia Southern Eagles)",
+      "model_view": "locksAI has Georgia Southern Eagles -13.1 (market -10.5); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
     },
@@ -1316,7 +1316,7 @@
       "change": "-2.5 pts toward Wisconsin Badgers",
       "why": "No clear cause found (no injury or public-money explanation)",
       "public_vs_sharp": "Public split not available",
-      "model_view": "locksAI has Wisconsin Badgers +1.3 (market +3); locksAI agrees with the move",
+      "model_view": "locksAI has Wisconsin Badgers -0.0 (market +3); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "13"
     },
@@ -1345,7 +1345,7 @@
       "to": "49.5",
       "change": "+3 pts toward the over",
       "why": "sharp-money signal (money % well above tickets % on that side); public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Total: 60% of tickets and 75% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "public_vs_sharp": "Total: 61% of tickets and 75% of money on the over (money heavier than tickets: bigger bettors lean the over)",
       "model_view": "locksAI total 51.0; it agrees with the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1375,7 +1375,7 @@
       "to": "54.5",
       "change": "+3 pts toward the over",
       "why": "sharp-money signal (money % well above tickets % on that side)",
-      "public_vs_sharp": "Total: 45% of tickets and 68% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "public_vs_sharp": "Total: 46% of tickets and 68% of money on the over (money heavier than tickets: bigger bettors lean the over)",
       "model_view": "locksAI total 55.3; it agrees with the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
@@ -1390,7 +1390,7 @@
       "to": "43.5",
       "change": "+3 pts toward the over",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Total: 81% of tickets and 86% of money on the over",
+      "public_vs_sharp": "Total: 81% of tickets and 85% of money on the over",
       "model_view": "locksAI total 48.0; it agrees with the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
@@ -1483,19 +1483,6 @@
     },
     {
       "sport": "NCAAF",
-      "game": "Toledo Rockets at Georgia Southern Eagles",
-      "tip_time": "Tue Dec 22, 2:00 PM PT",
-      "side": "Georgia Southern Eagles -10.5",
-      "open_line": "Georgia Southern Eagles -7.5",
-      "current_line": "Georgia Southern Eagles -10.5",
-      "locksai_line": "Georgia Southern Eagles -14.0",
-      "gap": "6.5 pts at the open",
-      "price": "-112",
-      "still_available": "no, the line has moved toward locksAI",
-      "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
-    },
-    {
-      "sport": "NCAAF",
       "game": "UTSA Roadrunners at Air Force Falcons",
       "tip_time": "Wed Dec 23, 2:30 PM PT",
       "side": "UTSA Roadrunners +9.5",
@@ -1517,6 +1504,32 @@
       "locksai_line": "Northwestern Wildcats -4.1",
       "gap": "5.6 pts at the open",
       "price": "-110",
+      "still_available": "no, the line has moved toward locksAI",
+      "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
+    },
+    {
+      "sport": "NCAAF",
+      "game": "Toledo Rockets at Georgia Southern Eagles",
+      "tip_time": "Tue Dec 22, 2:00 PM PT",
+      "side": "Georgia Southern Eagles -10.5",
+      "open_line": "Georgia Southern Eagles -7.5",
+      "current_line": "Georgia Southern Eagles -10.5",
+      "locksai_line": "Georgia Southern Eagles -13.1",
+      "gap": "5.6 pts at the open",
+      "price": "-112",
+      "still_available": "no, the line has moved toward locksAI",
+      "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
+    },
+    {
+      "sport": "NCAAF",
+      "game": "Oklahoma Sooners at Wisconsin Badgers",
+      "tip_time": "Sat Jan 2, 9:00 AM PT",
+      "side": "Wisconsin Badgers +3",
+      "open_line": "Wisconsin Badgers +5.5",
+      "current_line": "Wisconsin Badgers +3",
+      "locksai_line": "Wisconsin Badgers -0.0",
+      "gap": "5.5 pts at the open",
+      "price": "-109",
       "still_available": "no, the line has moved toward locksAI",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
@@ -1596,19 +1609,6 @@
       "gap": "4.2 pts at the open",
       "price": "-108",
       "still_available": "yes",
-      "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
-    },
-    {
-      "sport": "NCAAF",
-      "game": "Oklahoma Sooners at Wisconsin Badgers",
-      "tip_time": "Sat Jan 2, 9:00 AM PT",
-      "side": "Wisconsin Badgers +3",
-      "open_line": "Wisconsin Badgers +5.5",
-      "current_line": "Wisconsin Badgers +3",
-      "locksai_line": "Wisconsin Badgers +1.3",
-      "gap": "4.2 pts at the open",
-      "price": "-109",
-      "still_available": "no, the line has moved toward locksAI",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     }
   ],
