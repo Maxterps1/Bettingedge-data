@@ -30,14 +30,6 @@
     },
     {
       "sport": "NFL",
-      "game": "Chicago Bears @ Buffalo Bills",
-      "model_line": 48.9,
-      "market_line": 55.5,
-      "gap": 6.6,
-      "note": "total: model likes the under; informational only, not a flagged play"
-    },
-    {
-      "sport": "NFL",
       "game": "New York Jets @ Arizona Cardinals",
       "model_line": "-1.5",
       "market_line": "+5.0",
@@ -91,6 +83,14 @@
       "market_line": "-2.5",
       "gap": 4.6,
       "note": "spread (home view): model likes Pittsburgh Steelers; informational only, not a flagged play"
+    },
+    {
+      "sport": "NFL",
+      "game": "New England Patriots @ Kansas City Chiefs",
+      "model_line": "-6.1",
+      "market_line": "-10.5",
+      "gap": 4.4,
+      "note": "spread (home view): model likes New England Patriots; informational only, not a flagged play"
     },
     {
       "sport": "NCAAF",
@@ -150,34 +150,6 @@
     }
   ],
   "totals_leans": [
-    {
-      "sport": "NFL",
-      "game": "Chicago Bears at Buffalo Bills",
-      "tip_time": "2026-12-19T17:20-08:00",
-      "side": "Under",
-      "line": "55.5",
-      "price": "-110",
-      "book": "assumed -110 (under price not in feed)",
-      "model_total": "48.9",
-      "market_total": "55.5",
-      "gap": "6.6",
-      "confidence": "low",
-      "status": "unproven, tracking only"
-    },
-    {
-      "sport": "NCAAB",
-      "game": "DePaul Blue Demons at St. John's Red Storm",
-      "tip_time": "2026-12-19T17:30-08:00",
-      "side": "Under",
-      "line": "146.5",
-      "price": "-110",
-      "book": "assumed -110 (under price not in feed)",
-      "model_total": "141.9",
-      "market_total": "146.5",
-      "gap": "4.6",
-      "confidence": "low",
-      "status": "unproven, tracking only; also a spotlight trial game"
-    },
     {
       "sport": "NCAAB",
       "game": "Clemson Tigers at Cincinnati Bearcats",
