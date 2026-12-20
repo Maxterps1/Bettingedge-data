@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T11:45:29Z",
+  "updated_at": "2026-12-20T14:58:49Z",
   "model": "locksAI",
   "record": {
     "wins": 92,
@@ -30,11 +30,27 @@
     },
     {
       "sport": "NCAAB",
+      "game": "Army Black Knights @ Rutgers Scarlet Knights",
+      "model_line": "-25.4",
+      "market_line": "-21.5",
+      "gap": 3.9,
+      "note": "spread (home view): model likes Rutgers Scarlet Knights; flagged play"
+    },
+    {
+      "sport": "NCAAB",
       "game": "New Haven Chargers @ Boston College Eagles",
       "model_line": "-20.9",
       "market_line": "-24.5",
       "gap": 3.6,
       "note": "spread (home view): model likes New Haven Chargers; flagged play"
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Bethune-Cookman Wildcats @ North Texas Mean Green",
+      "model_line": "-7.2",
+      "market_line": "-10.5",
+      "gap": 3.4,
+      "note": "spread (home view): model likes Bethune-Cookman Wildcats; flagged play"
     },
     {
       "sport": "NCAAB",
@@ -56,8 +72,8 @@
       "sport": "NCAAB",
       "game": "Central Connecticut Blue Devils @ Fordham Rams",
       "model_line": 127.5,
-      "market_line": 135.5,
-      "gap": 8.0,
+      "market_line": 134.5,
+      "gap": 7.0,
       "note": "total: model likes the under; informational only, not a flagged play"
     },
     {
@@ -78,11 +94,11 @@
     },
     {
       "sport": "NCAAB",
-      "game": "Illinois Fighting Illini @ Missouri Tigers",
-      "model_line": 175.6,
-      "market_line": 170.5,
-      "gap": 5.1,
-      "note": "total: model likes the over; informational only, not a flagged play"
+      "game": "New Haven Chargers @ Boston College Eagles",
+      "model_line": 122.3,
+      "market_line": 127.5,
+      "gap": 5.2,
+      "note": "total: model likes the under; informational only, not a flagged play"
     },
     {
       "sport": "NFL",
@@ -159,9 +175,9 @@
     {
       "sport": "NCAAF",
       "game": "Western Michigan Broncos @ Texas State Bobcats",
-      "model_line": 66.0,
+      "model_line": 66.1,
       "market_line": 56.5,
-      "gap": 9.5,
+      "gap": 9.6,
       "note": "total: model likes the over; informational only, not a flagged play"
     },
     {
@@ -183,9 +199,9 @@
     {
       "sport": "NCAAF",
       "game": "UTSA Roadrunners @ Air Force Falcons",
-      "model_line": "-1.4",
+      "model_line": "-0.8",
       "market_line": "-8.5",
-      "gap": 7.1,
+      "gap": 7.7,
       "note": "spread (home view): model likes UTSA Roadrunners; informational only, not a flagged play"
     },
     {
@@ -216,20 +232,6 @@
   "totals_leans": [
     {
       "sport": "NCAAB",
-      "game": "New Haven Chargers at Boston College Eagles",
-      "tip_time": "2026-12-20T09:00-08:00",
-      "side": "Under",
-      "line": "126.5",
-      "price": "-110",
-      "book": "assumed -110 (under price not in feed)",
-      "model_total": "122.3",
-      "market_total": "126.5",
-      "gap": "4.2",
-      "confidence": "low",
-      "status": "unproven, tracking only"
-    },
-    {
-      "sport": "NCAAB",
       "game": "Delaware Blue Hens at Bryant Bulldogs",
       "tip_time": "2026-12-20T10:00-08:00",
       "side": "Under",
@@ -247,12 +249,12 @@
       "game": "Central Connecticut Blue Devils at Fordham Rams",
       "tip_time": "2026-12-20T11:00-08:00",
       "side": "Under",
-      "line": "135.5",
+      "line": "134.5",
       "price": "-110",
       "book": "assumed -110 (under price not in feed)",
       "model_total": "127.5",
-      "market_total": "135.5",
-      "gap": "8.0",
+      "market_total": "134.5",
+      "gap": "7.0",
       "confidence": "low",
       "status": "unproven, tracking only"
     },
