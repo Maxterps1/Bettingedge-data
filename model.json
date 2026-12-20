@@ -1,25 +1,17 @@
 {
-  "updated_at": "2026-12-20T18:00:23Z",
+  "updated_at": "2026-12-20T19:22:02Z",
   "model": "locksAI",
   "record": {
-    "wins": 92,
-    "losses": 95,
+    "wins": 93,
+    "losses": 96,
     "pushes": 0,
     "last7": {
-      "wins": 57,
-      "losses": 35,
+      "wins": 58,
+      "losses": 36,
       "pushes": 0
     }
   },
   "flags": [
-    {
-      "sport": "NCAAB",
-      "game": "Sacred Heart Pioneers @ Dartmouth Big Green",
-      "model_line": 168.8,
-      "market_line": 154.5,
-      "gap": 14.3,
-      "note": "total: model likes the over; flagged play"
-    },
     {
       "sport": "NCAAB",
       "game": "UC Irvine Anteaters @ Hawai'i Rainbow Warriors",
@@ -37,19 +29,11 @@
       "note": "total: model likes the under; informational only, not a flagged play"
     },
     {
-      "sport": "NCAAB",
-      "game": "Niagara Purple Eagles @ Duquesne Dukes",
-      "model_line": 149.8,
-      "market_line": 141.5,
-      "gap": 8.3,
-      "note": "total: model likes the over; informational only, not a flagged play"
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Central Connecticut Blue Devils @ Fordham Rams",
-      "model_line": 127.5,
-      "market_line": 135.5,
-      "gap": 8.0,
+      "sport": "NBA",
+      "game": "Oklahoma City Thunder @ Atlanta Hawks",
+      "model_line": 222.1,
+      "market_line": 228.5,
+      "gap": 6.4,
       "note": "total: model likes the under; informational only, not a flagged play"
     },
     {
@@ -94,11 +78,27 @@
     },
     {
       "sport": "NBA",
-      "game": "Oklahoma City Thunder @ Atlanta Hawks",
-      "model_line": 222.1,
-      "market_line": 226.5,
-      "gap": 4.4,
+      "game": "Detroit Pistons @ Boston Celtics",
+      "model_line": 210.3,
+      "market_line": 214.5,
+      "gap": 4.2,
       "note": "total: model likes the under; informational only, not a flagged play"
+    },
+    {
+      "sport": "NCAAB",
+      "game": "UConn Huskies @ Virginia Cavaliers",
+      "model_line": 145.6,
+      "market_line": 141.5,
+      "gap": 4.1,
+      "note": "total: model likes the over; informational only, not a flagged play"
+    },
+    {
+      "sport": "NBA",
+      "game": "Washington Wizards @ Brooklyn Nets",
+      "model_line": 227.6,
+      "market_line": 223.5,
+      "gap": 4.0,
+      "note": "total: model likes the over; informational only, not a flagged play"
     },
     {
       "sport": "NFL",
@@ -126,6 +126,14 @@
     },
     {
       "sport": "NFL",
+      "game": "Los Angeles Rams @ Seattle Seahawks",
+      "model_line": 35.4,
+      "market_line": 41.5,
+      "gap": 6.1,
+      "note": "total: model likes the under; informational only, not a flagged play"
+    },
+    {
+      "sport": "NFL",
       "game": "New York Jets @ Arizona Cardinals",
       "model_line": "-1.5",
       "market_line": "+4.5",
@@ -139,14 +147,6 @@
       "market_line": 43.5,
       "gap": 5.4,
       "note": "total: model likes the over; informational only, not a flagged play"
-    },
-    {
-      "sport": "NFL",
-      "game": "Los Angeles Rams @ Seattle Seahawks",
-      "model_line": 35.4,
-      "market_line": 40.5,
-      "gap": 5.1,
-      "note": "total: model likes the under; informational only, not a flagged play"
     },
     {
       "sport": "NFL",
@@ -224,20 +224,6 @@
   "totals_leans": [
     {
       "sport": "NCAAB",
-      "game": "Central Connecticut Blue Devils at Fordham Rams",
-      "tip_time": "2026-12-20T11:00-08:00",
-      "side": "Under",
-      "line": "135.5",
-      "price": "-110",
-      "book": "assumed -110 (under price not in feed)",
-      "model_total": "127.5",
-      "market_total": "135.5",
-      "gap": "8.0",
-      "confidence": "low",
-      "status": "unproven, tracking only"
-    },
-    {
-      "sport": "NCAAB",
       "game": "Bethune-Cookman Wildcats at North Texas Mean Green",
       "tip_time": "2026-12-20T13:00-08:00",
       "side": "Under",
@@ -263,6 +249,20 @@
       "gap": "9.9",
       "confidence": "low",
       "status": "unproven, tracking only"
+    },
+    {
+      "sport": "NBA",
+      "game": "Oklahoma City Thunder at Atlanta Hawks",
+      "tip_time": "2026-12-20T16:00-08:00",
+      "side": "Under",
+      "line": "228.5",
+      "price": "-110",
+      "book": "assumed -110 (under price not in feed)",
+      "model_total": "222.1",
+      "market_total": "228.5",
+      "gap": "6.4",
+      "confidence": "low",
+      "status": "unproven, tracking only; also a spotlight trial game"
     },
     {
       "sport": "NFL",
@@ -297,12 +297,12 @@
       "game": "Los Angeles Rams at Seattle Seahawks",
       "tip_time": "2026-12-25T17:15-08:00",
       "side": "Under",
-      "line": "40.5",
+      "line": "41.5",
       "price": "-110",
       "book": "assumed -110 (under price not in feed)",
       "model_total": "35.4",
-      "market_total": "40.5",
-      "gap": "5.1",
+      "market_total": "41.5",
+      "gap": "6.1",
       "confidence": "low",
       "status": "unproven, tracking only"
     },
@@ -336,29 +336,15 @@
     },
     {
       "sport": "NBA",
-      "game": "Oklahoma City Thunder at Atlanta Hawks",
-      "tip_time": "2026-12-20T16:00-08:00",
-      "side": "Under",
-      "line": "226.5",
-      "price": "-110",
-      "book": "assumed -110 (under price not in feed)",
-      "model_total": "222.1",
-      "market_total": "226.5",
-      "gap": "4.4",
-      "confidence": "low",
-      "status": "trial: spotlight Under (public-overs game), low confidence, not proven; why: popular, public, moved_up"
-    },
-    {
-      "sport": "NBA",
       "game": "Detroit Pistons at Boston Celtics",
       "tip_time": "2026-12-20T17:00-08:00",
       "side": "Under",
-      "line": "213.5",
+      "line": "214.5",
       "price": "-110",
       "book": "assumed -110 (under price not in feed)",
       "model_total": "210.3",
-      "market_total": "213.5",
-      "gap": "3.2",
+      "market_total": "214.5",
+      "gap": "4.2",
       "confidence": "low",
       "status": "trial: spotlight Under (public-overs game), low confidence, not proven; why: popular, public, moved_up"
     },
