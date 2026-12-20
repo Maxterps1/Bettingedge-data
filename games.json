@@ -2,57 +2,6 @@
   "updated_at": "2026-12-20T19:26:37Z",
   "games": [
     {
-      "sport": "NHL",
-      "game": "Dallas Stars at Winnipeg Jets",
-      "tip_time": "2026-12-20T14:00-08:00",
-      "locksai_margin": "Winnipeg Jets -0.6",
-      "locksai_total": "6.2",
-      "locksai_win_prob_home": "60%",
-      "market_spread": "+1.5",
-      "market_total": "5.5",
-      "agreement": "disagree",
-      "edge_rank": 13,
-      "edge_score": 38,
-      "edge_market": "total",
-      "edge_side": "Over 5.5",
-      "edge_points": 0.7,
-      "edge_note": "locksAI is 0.7 goals from the market total on Over 5.5 (raw 59% vs market 50%); score cut for unconfirmed goalie or injury news."
-    },
-    {
-      "sport": "NHL",
-      "game": "Tampa Bay Lightning at Detroit Red Wings",
-      "tip_time": "2026-12-20T14:00-08:00",
-      "locksai_margin": "Detroit Red Wings -0.3",
-      "locksai_total": "6.0",
-      "locksai_win_prob_home": "55%",
-      "market_spread": "+1.5",
-      "market_total": "6.5",
-      "agreement": "disagree",
-      "edge_rank": 21,
-      "edge_score": 21,
-      "edge_market": "spread",
-      "edge_side": "Red Wings +1.5",
-      "edge_points": 1.8,
-      "edge_note": "locksAI is 1.8 points from the market spread on Red Wings +1.5 (raw 73% vs market 50%); score cut for an unusually large model gap, unconfirmed goalie or injury news, books split."
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Utah Tech Trailblazers at Cal State Fullerton Titans",
-      "tip_time": "2026-12-20T14:00-08:00",
-      "locksai_margin": "Cal State Fullerton Titans -8.9",
-      "locksai_total": "170.6",
-      "locksai_win_prob_home": "79%",
-      "market_spread": "-9.5",
-      "market_total": "168.5",
-      "agreement": "agree",
-      "edge_rank": 20,
-      "edge_score": 21,
-      "edge_market": "total",
-      "edge_side": "Over 168.5",
-      "edge_points": 2.1,
-      "edge_note": "locksAI is 2.1 points from the market total on Over 168.5 (raw 55% vs market 50%); score cut for model Overs not paying in the backtest."
-    },
-    {
       "sport": "NCAAB",
       "game": "North Dakota Fighting Hawks at Montana State Bobcats",
       "tip_time": "2026-12-20T15:00-08:00",
@@ -62,12 +11,12 @@
       "market_spread": "-10.5",
       "market_total": "149.5",
       "agreement": "agree",
-      "edge_rank": 15,
-      "edge_score": 31,
+      "edge_rank": 14,
+      "edge_score": 25,
       "edge_market": "spread",
       "edge_side": "Montana State -10.5",
       "edge_points": 1.2,
-      "edge_note": "locksAI is 1.2 points from the market spread on Montana State -10.5 (raw 54% vs market 50%); no reliability concerns found."
+      "edge_note": "locksAI is 1.2 points from the market spread on Montana State -10.5 (raw 54% vs market 50%); score cut for stale odds feed."
     },
     {
       "sport": "NCAAB",
@@ -80,11 +29,11 @@
       "market_total": "157.5",
       "agreement": "agree",
       "edge_rank": 11,
-      "edge_score": 39,
+      "edge_score": 31,
       "edge_market": "total",
       "edge_side": "Over 157.5",
       "edge_points": 4.6,
-      "edge_note": "locksAI is 4.6 points from the market total on Over 157.5 (raw 61% vs market 50%); score cut for model Overs not paying in the backtest, books differ by a point or more."
+      "edge_note": "locksAI is 4.6 points from the market total on Over 157.5 (raw 61% vs market 50%); score cut for model Overs not paying in the backtest, books differ by a point or more, stale odds feed."
     },
     {
       "sport": "NBA",
@@ -97,11 +46,11 @@
       "market_total": "237.5",
       "agreement": "disagree",
       "edge_rank": 7,
-      "edge_score": 57,
+      "edge_score": 46,
       "edge_market": "spread",
       "edge_side": "Jazz +7.5",
       "edge_points": 3.7,
-      "edge_note": "locksAI is 3.7 points from the market spread on Jazz +7.5 (raw 61% vs market 50%); no reliability concerns found."
+      "edge_note": "locksAI is 3.7 points from the market spread on Jazz +7.5 (raw 61% vs market 50%); score cut for stale odds feed."
     },
     {
       "sport": "NBA",
@@ -113,12 +62,12 @@
       "market_spread": "-13.5",
       "market_total": "232.5",
       "agreement": "lean",
-      "edge_rank": 17,
-      "edge_score": 27,
+      "edge_rank": 16,
+      "edge_score": 22,
       "edge_market": "total",
       "edge_side": "Under 232.5",
       "edge_points": 3.1,
-      "edge_note": "locksAI is 3.1 points from the market total on Under 232.5 (raw 57% vs market 50%); score cut for uncertain injury news, books differ by a point or more."
+      "edge_note": "locksAI is 3.1 points from the market total on Under 232.5 (raw 57% vs market 50%); score cut for uncertain injury news, books differ by a point or more, stale odds feed."
     },
     {
       "sport": "NHL",
@@ -131,11 +80,11 @@
       "market_total": "6.5",
       "agreement": "disagree",
       "edge_rank": 4,
-      "edge_score": 67,
+      "edge_score": 54,
       "edge_market": "spread",
       "edge_side": "Kings +1.5",
       "edge_points": 1.2,
-      "edge_note": "locksAI is 1.2 points from the market spread on Kings +1.5 (raw 64% vs market 50%); no reliability concerns found."
+      "edge_note": "locksAI is 1.2 points from the market spread on Kings +1.5 (raw 64% vs market 50%); score cut for stale odds feed."
     },
     {
       "sport": "NHL",
@@ -147,12 +96,12 @@
       "market_spread": "-1.5",
       "market_total": "5.5",
       "agreement": "disagree",
-      "edge_rank": 18,
-      "edge_score": 26,
+      "edge_rank": 17,
+      "edge_score": 21,
       "edge_market": "spread",
       "edge_side": "Rangers +1.5",
       "edge_points": 1.5,
-      "edge_note": "locksAI is 1.5 points from the market spread on Rangers +1.5 (raw 68% vs market 50%); score cut for an unusually large model gap, unconfirmed goalie or injury news, books split."
+      "edge_note": "locksAI is 1.5 points from the market spread on Rangers +1.5 (raw 68% vs market 50%); score cut for an unusually large model gap, unconfirmed goalie or injury news, books split, stale odds feed."
     },
     {
       "sport": "NHL",
@@ -165,11 +114,11 @@
       "market_total": "6.5",
       "agreement": "disagree",
       "edge_rank": 9,
-      "edge_score": 47,
+      "edge_score": 38,
       "edge_market": "spread",
       "edge_side": "Predators +1.5",
       "edge_points": 0.9,
-      "edge_note": "locksAI is 0.9 points from the market spread on Predators +1.5 (raw 59% vs market 50%); no reliability concerns found."
+      "edge_note": "locksAI is 0.9 points from the market spread on Predators +1.5 (raw 59% vs market 50%); score cut for stale odds feed."
     },
     {
       "sport": "NBA",
@@ -182,11 +131,11 @@
       "market_total": "228.5",
       "agreement": "lean",
       "edge_rank": 8,
-      "edge_score": 52,
+      "edge_score": 42,
       "edge_market": "total",
       "edge_side": "Under 228.5",
       "edge_points": 6.4,
-      "edge_note": "locksAI is 6.4 points from the market total on Under 228.5 (raw 64% vs market 50%); score cut for uncertain injury news, books differ by a point or more."
+      "edge_note": "locksAI is 6.4 points from the market total on Under 228.5 (raw 64% vs market 50%); score cut for uncertain injury news, books differ by a point or more, stale odds feed."
     },
     {
       "sport": "NHL",
@@ -199,11 +148,11 @@
       "market_total": "6.5",
       "agreement": "disagree",
       "edge_rank": 6,
-      "edge_score": 61,
+      "edge_score": 49,
       "edge_market": "spread",
       "edge_side": "Ducks +1.5",
       "edge_points": 1.4,
-      "edge_note": "locksAI is 1.4 points from the market spread on Ducks +1.5 (raw 67% vs market 50%); score cut for an unusually large model gap, unconfirmed goalie or injury news."
+      "edge_note": "locksAI is 1.4 points from the market spread on Ducks +1.5 (raw 67% vs market 50%); score cut for an unusually large model gap, unconfirmed goalie or injury news, stale odds feed."
     },
     {
       "sport": "NCAAB",
@@ -216,11 +165,11 @@
       "market_total": "140.5",
       "agreement": "disagree",
       "edge_rank": 2,
-      "edge_score": 97,
+      "edge_score": 77,
       "edge_market": "spread",
       "edge_side": "San Diego +13.5",
       "edge_points": 6.2,
-      "edge_note": "locksAI is 6.2 points from the market spread on San Diego +13.5 (raw 71% vs market 50%); score cut for a huge 13.5-point spread."
+      "edge_note": "locksAI is 6.2 points from the market spread on San Diego +13.5 (raw 71% vs market 50%); score cut for a huge 13.5-point spread, stale odds feed."
     },
     {
       "sport": "NCAAB",
@@ -233,11 +182,11 @@
       "market_total": "144.5",
       "agreement": "lean",
       "edge_rank": 3,
-      "edge_score": 76,
+      "edge_score": 61,
       "edge_market": "spread",
       "edge_side": "Omaha +9.5",
       "edge_points": 3.4,
-      "edge_note": "locksAI is 3.4 points from the market spread on Omaha +9.5 (raw 62% vs market 50%); score cut for books differ by a point or more."
+      "edge_note": "locksAI is 3.4 points from the market spread on Omaha +9.5 (raw 62% vs market 50%); score cut for books differ by a point or more, stale odds feed."
     },
     {
       "sport": "NBA",
@@ -249,12 +198,12 @@
       "market_spread": "+10.5",
       "market_total": "225.5",
       "agreement": "disagree",
-      "edge_rank": 16,
-      "edge_score": 30,
+      "edge_rank": 15,
+      "edge_score": 24,
       "edge_market": "spread",
       "edge_side": "Spurs -10.5",
       "edge_points": 2.8,
-      "edge_note": "locksAI is 2.8 points from the market spread on Spurs -10.5 (raw 59% vs market 50%); score cut for uncertain injury news, books differ by a point or more."
+      "edge_note": "locksAI is 2.8 points from the market spread on Spurs -10.5 (raw 59% vs market 50%); score cut for uncertain injury news, books differ by a point or more, stale odds feed."
     },
     {
       "sport": "NCAAB",
@@ -267,11 +216,11 @@
       "market_total": "170.5",
       "agreement": "agree",
       "edge_rank": 10,
-      "edge_score": 40,
+      "edge_score": 32,
       "edge_market": "total",
       "edge_side": "Over 170.5",
       "edge_points": 5.1,
-      "edge_note": "locksAI is 5.1 points from the market total on Over 170.5 (raw 62% vs market 50%); score cut for model Overs not paying in the backtest, uncertain injury news, books differ by a point or more."
+      "edge_note": "locksAI is 5.1 points from the market total on Over 170.5 (raw 62% vs market 50%); score cut for model Overs not paying in the backtest, uncertain injury news, books differ by a point or more, stale odds feed."
     },
     {
       "sport": "NBA",
@@ -283,12 +232,12 @@
       "market_spread": "-8.5",
       "market_total": "214.5",
       "agreement": "agree",
-      "edge_rank": 14,
-      "edge_score": 32,
+      "edge_rank": 13,
+      "edge_score": 25,
       "edge_market": "total",
       "edge_side": "Under 214.5",
       "edge_points": 4.2,
-      "edge_note": "locksAI is 4.2 points from the market total on Under 214.5 (raw 59% vs market 50%); score cut for uncertain injury news, books differ by a point or more."
+      "edge_note": "locksAI is 4.2 points from the market total on Under 214.5 (raw 59% vs market 50%); score cut for uncertain injury news, books differ by a point or more, stale odds feed."
     },
     {
       "sport": "NHL",
@@ -300,12 +249,12 @@
       "market_spread": "-1.5",
       "market_total": "6.5",
       "agreement": "lean",
-      "edge_rank": 24,
-      "edge_score": 1,
+      "edge_rank": 21,
+      "edge_score": 0,
       "edge_market": "spread",
       "edge_side": "Kraken +1.5",
       "edge_points": 0.3,
-      "edge_note": "locksAI is 0.3 points from the market spread on Kraken +1.5 (raw 50% vs market 50%); score cut for unconfirmed goalie or injury news, books split."
+      "edge_note": "locksAI is 0.3 points from the market spread on Kraken +1.5 (raw 50% vs market 50%); score cut for unconfirmed goalie or injury news, books split, stale odds feed."
     },
     {
       "sport": "NBA",
@@ -317,12 +266,12 @@
       "market_spread": "+3.5",
       "market_total": "232.5",
       "agreement": "lean",
-      "edge_rank": 23,
-      "edge_score": 13,
+      "edge_rank": 20,
+      "edge_score": 10,
       "edge_market": "spread",
       "edge_side": "Warriors -3.5",
       "edge_points": 2.3,
-      "edge_note": "locksAI is 2.3 points from the market spread on Warriors -3.5 (raw 57% vs market 50%); score cut for uncertain injury news, books split."
+      "edge_note": "locksAI is 2.3 points from the market spread on Warriors -3.5 (raw 57% vs market 50%); score cut for uncertain injury news, books split, stale odds feed."
     },
     {
       "sport": "NFL",
@@ -335,11 +284,11 @@
       "market_total": "45.5",
       "agreement": "agree",
       "edge_rank": 5,
-      "edge_score": 66,
+      "edge_score": 53,
       "edge_market": "total",
       "edge_side": "Under 45.5",
       "edge_points": 6.4,
-      "edge_note": "locksAI is 6.4 points from the market total on Under 45.5 (raw 69% vs market 50%); score cut for uncertain injury news."
+      "edge_note": "locksAI is 6.4 points from the market total on Under 45.5 (raw 69% vs market 50%); score cut for uncertain injury news, stale odds feed."
     },
     {
       "sport": "NCAAB",
@@ -351,12 +300,12 @@
       "market_spread": "+6.5",
       "market_total": "141.5",
       "agreement": "agree",
-      "edge_rank": 22,
-      "edge_score": 16,
+      "edge_rank": 19,
+      "edge_score": 13,
       "edge_market": "total",
       "edge_side": "Under 141.5",
       "edge_points": 2.8,
-      "edge_note": "locksAI is 2.8 points from the market total on Under 141.5 (raw 57% vs market 50%); score cut for books split."
+      "edge_note": "locksAI is 2.8 points from the market total on Under 141.5 (raw 57% vs market 50%); score cut for books split, stale odds feed."
     },
     {
       "sport": "NCAAB",
@@ -369,11 +318,11 @@
       "market_total": "140.5",
       "agreement": "lean",
       "edge_rank": 12,
-      "edge_score": 38,
+      "edge_score": 31,
       "edge_market": "spread",
       "edge_side": "Howard +6.5",
       "edge_points": 1.8,
-      "edge_note": "locksAI is 1.8 points from the market spread on Howard +6.5 (raw 56% vs market 50%); score cut for uncertain injury news, books differ by a point or more."
+      "edge_note": "locksAI is 1.8 points from the market spread on Howard +6.5 (raw 56% vs market 50%); score cut for uncertain injury news, books differ by a point or more, stale odds feed."
     },
     {
       "sport": "NBA",
@@ -385,12 +334,12 @@
       "market_spread": "+5.5",
       "market_total": "224.5",
       "agreement": "lean",
-      "edge_rank": 19,
-      "edge_score": 21,
+      "edge_rank": 18,
+      "edge_score": 16,
       "edge_market": "total",
       "edge_side": "Under 224.5",
       "edge_points": 2.7,
-      "edge_note": "locksAI is 2.7 points from the market total on Under 224.5 (raw 56% vs market 50%); score cut for uncertain injury news, books differ by a point or more."
+      "edge_note": "locksAI is 2.7 points from the market total on Under 224.5 (raw 56% vs market 50%); score cut for uncertain injury news, books differ by a point or more, stale odds feed."
     },
     {
       "sport": "NCAAB",
@@ -403,11 +352,11 @@
       "market_total": "141.5",
       "agreement": "disagree",
       "edge_rank": 1,
-      "edge_score": 100,
+      "edge_score": 90,
       "edge_market": "spread",
       "edge_side": "UC Irvine +1.5",
       "edge_points": 4.8,
-      "edge_note": "locksAI is 4.8 points from the market spread on UC Irvine +1.5 (raw 67% vs market 50%); no reliability concerns found."
+      "edge_note": "locksAI is 4.8 points from the market spread on UC Irvine +1.5 (raw 67% vs market 50%); score cut for stale odds feed."
     },
     {
       "sport": "NCAAF",
@@ -420,11 +369,11 @@
       "market_total": "52.5",
       "agreement": "agree",
       "edge_rank": 7,
-      "edge_score": 32,
+      "edge_score": 26,
       "edge_market": "total",
       "edge_side": "Over 52.5",
       "edge_points": 4.6,
-      "edge_note": "locksAI is 4.6 points from the market total on Over 52.5 (raw 62% vs market 50%); score cut for no injury data for this game, games and odds feeds disagree on the number."
+      "edge_note": "locksAI is 4.6 points from the market total on Over 52.5 (raw 62% vs market 50%); score cut for no injury data for this game, stale odds feed, games and odds feeds disagree on the number."
     },
     {
       "sport": "NCAAB",
@@ -503,11 +452,11 @@
       "market_total": "6.5",
       "agreement": "disagree",
       "edge_rank": 5,
-      "edge_score": 52,
+      "edge_score": 41,
       "edge_market": "spread",
       "edge_side": "Maple Leafs +1.5",
       "edge_points": 1.0,
-      "edge_note": "locksAI is 1.0 points from the market spread on Maple Leafs +1.5 (raw 61% vs market 50%); score cut for goalie news not in the feed."
+      "edge_note": "locksAI is 1.0 points from the market spread on Maple Leafs +1.5 (raw 61% vs market 50%); score cut for goalie news not in the feed, stale odds feed."
     },
     {
       "sport": "NCAAF",
@@ -520,11 +469,11 @@
       "market_total": "56.5",
       "agreement": "agree",
       "edge_rank": 2,
-      "edge_score": 59,
+      "edge_score": 47,
       "edge_market": "total",
       "edge_side": "Over 56.5",
       "edge_points": 9.6,
-      "edge_note": "locksAI is 9.6 points from the market total on Over 56.5 (raw 73% vs market 50%); score cut for no injury data for this game, books differ by a point or more."
+      "edge_note": "locksAI is 9.6 points from the market total on Over 56.5 (raw 73% vs market 50%); score cut for no injury data for this game, books differ by a point or more, stale odds feed."
     },
     {
       "sport": "NCAAB",
@@ -878,11 +827,11 @@
       "market_total": "6.5",
       "agreement": "disagree",
       "edge_rank": 1,
-      "edge_score": 63,
+      "edge_score": 51,
       "edge_market": "spread",
       "edge_side": "Blues +1.5",
       "edge_points": 1.2,
-      "edge_note": "locksAI is 1.2 points from the market spread on Blues +1.5 (raw 64% vs market 50%); score cut for goalie news not in the feed."
+      "edge_note": "locksAI is 1.2 points from the market spread on Blues +1.5 (raw 64% vs market 50%); score cut for goalie news not in the feed, stale odds feed."
     },
     {
       "sport": "NHL",
@@ -895,11 +844,11 @@
       "market_total": "5.5",
       "agreement": "disagree",
       "edge_rank": 4,
-      "edge_score": 52,
+      "edge_score": 42,
       "edge_market": "spread",
       "edge_side": "Flyers +1.5",
       "edge_points": 1.6,
-      "edge_note": "locksAI is 1.6 points from the market spread on Flyers +1.5 (raw 70% vs market 50%); score cut for an unusually large model gap, goalie news not in the feed."
+      "edge_note": "locksAI is 1.6 points from the market spread on Flyers +1.5 (raw 70% vs market 50%); score cut for an unusually large model gap, goalie news not in the feed, stale odds feed."
     },
     {
       "sport": "NCAAB",
@@ -1077,11 +1026,11 @@
       "market_total": "37.5",
       "agreement": "disagree",
       "edge_rank": 3,
-      "edge_score": 57,
+      "edge_score": 46,
       "edge_market": "spread",
       "edge_side": "Patriots +10.5",
       "edge_points": 4.4,
-      "edge_note": "locksAI is 4.4 points from the market spread on Patriots +10.5 (raw 66% vs market 50%); score cut for no injury data for this game, books differ by a point or more."
+      "edge_note": "locksAI is 4.4 points from the market spread on Patriots +10.5 (raw 66% vs market 50%); score cut for no injury data for this game, books differ by a point or more, stale odds feed."
     },
     {
       "sport": "NCAAB",
@@ -1105,11 +1054,11 @@
       "market_total": "6.5",
       "agreement": "disagree",
       "edge_rank": 8,
-      "edge_score": 16,
+      "edge_score": 13,
       "edge_market": "spread",
       "edge_side": "Canucks +1.5",
       "edge_points": 0.5,
-      "edge_note": "locksAI is 0.5 points from the market spread on Canucks +1.5 (raw 53% vs market 50%); score cut for goalie news not in the feed."
+      "edge_note": "locksAI is 0.5 points from the market spread on Canucks +1.5 (raw 53% vs market 50%); score cut for goalie news not in the feed, stale odds feed."
     },
     {
       "sport": "NCAAB",
@@ -1133,11 +1082,11 @@
       "market_total": "6.5",
       "agreement": "disagree",
       "edge_rank": 6,
-      "edge_score": 44,
+      "edge_score": 35,
       "edge_market": "spread",
       "edge_side": "Golden Knights +1.5",
       "edge_points": 0.9,
-      "edge_note": "locksAI is 0.9 points from the market spread on Golden Knights +1.5 (raw 59% vs market 50%); score cut for goalie news not in the feed."
+      "edge_note": "locksAI is 0.9 points from the market spread on Golden Knights +1.5 (raw 59% vs market 50%); score cut for goalie news not in the feed, stale odds feed."
     },
     {
       "sport": "NBA",
