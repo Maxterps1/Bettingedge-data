@@ -1,17 +1,25 @@
 {
-  "updated_at": "2026-12-20T02:51:49Z",
+  "updated_at": "2026-12-20T05:48:51Z",
   "model": "locksAI",
   "record": {
-    "wins": 87,
-    "losses": 93,
+    "wins": 92,
+    "losses": 94,
     "pushes": 0,
     "last7": {
-      "wins": 55,
-      "losses": 39,
+      "wins": 60,
+      "losses": 40,
       "pushes": 0
     }
   },
   "flags": [
+    {
+      "sport": "NFL",
+      "game": "Jacksonville Jaguars @ Houston Texans",
+      "model_line": "+1.7",
+      "market_line": "-4.5",
+      "gap": 6.2,
+      "note": "spread (home view): model likes Jacksonville Jaguars; informational only, not a flagged play"
+    },
     {
       "sport": "NFL",
       "game": "New York Jets @ Arizona Cardinals",
@@ -23,17 +31,17 @@
     {
       "sport": "NFL",
       "game": "New York Jets @ Arizona Cardinals",
-      "model_line": 49.0,
+      "model_line": 48.9,
       "market_line": 43.5,
-      "gap": 5.5,
+      "gap": 5.4,
       "note": "total: model likes the over; informational only, not a flagged play"
     },
     {
       "sport": "NFL",
       "game": "Detroit Lions @ Minnesota Vikings",
-      "model_line": 39.2,
+      "model_line": 39.1,
       "market_line": 44.5,
-      "gap": 5.3,
+      "gap": 5.4,
       "note": "total: model likes the under; informational only, not a flagged play"
     },
     {
@@ -46,14 +54,6 @@
     },
     {
       "sport": "NFL",
-      "game": "Jacksonville Jaguars @ Houston Texans",
-      "model_line": "+1.7",
-      "market_line": "-3.5",
-      "gap": 5.2,
-      "note": "spread (home view): model likes Jacksonville Jaguars; informational only, not a flagged play"
-    },
-    {
-      "sport": "NFL",
       "game": "Denver Broncos @ Las Vegas Raiders",
       "model_line": 50.6,
       "market_line": 45.5,
@@ -63,9 +63,9 @@
     {
       "sport": "NFL",
       "game": "Los Angeles Rams @ Seattle Seahawks",
-      "model_line": 35.8,
+      "model_line": 35.9,
       "market_line": 40.5,
-      "gap": 4.7,
+      "gap": 4.6,
       "note": "total: model likes the under; informational only, not a flagged play"
     },
     {
@@ -95,9 +95,9 @@
     {
       "sport": "NCAAF",
       "game": "UTSA Roadrunners @ Air Force Falcons",
-      "model_line": "+0.1",
+      "model_line": "-1.4",
       "market_line": "-8.5",
-      "gap": 8.6,
+      "gap": 7.1,
       "note": "spread (home view): model likes UTSA Roadrunners; informational only, not a flagged play"
     },
     {
@@ -158,9 +158,23 @@
       "line": "136.5",
       "price": "-110",
       "book": "assumed -110 (under price not in feed)",
-      "model_total": "130.6",
+      "model_total": "130.5",
       "market_total": "136.5",
-      "gap": "5.9",
+      "gap": "6.0",
+      "confidence": "low",
+      "status": "unproven, tracking only"
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Central Connecticut Blue Devils at Fordham Rams",
+      "tip_time": "2026-12-20T11:00-08:00",
+      "side": "Under",
+      "line": "135.5",
+      "price": "-110",
+      "book": "assumed -110 (under price not in feed)",
+      "model_total": "127.5",
+      "market_total": "135.5",
+      "gap": "8.0",
       "confidence": "low",
       "status": "unproven, tracking only"
     },
@@ -172,9 +186,9 @@
       "line": "142.5",
       "price": "-110",
       "book": "assumed -110 (under price not in feed)",
-      "model_total": "136.5",
+      "model_total": "136.4",
       "market_total": "142.5",
-      "gap": "6.0",
+      "gap": "6.1",
       "confidence": "low",
       "status": "unproven, tracking only"
     },
@@ -186,9 +200,9 @@
       "line": "44.5",
       "price": "-110",
       "book": "assumed -110 (under price not in feed)",
-      "model_total": "39.2",
+      "model_total": "39.1",
       "market_total": "44.5",
-      "gap": "5.3",
+      "gap": "5.4",
       "confidence": "low",
       "status": "unproven, tracking only"
     },
@@ -200,9 +214,9 @@
       "line": "141.5",
       "price": "-110",
       "book": "assumed -110 (under price not in feed)",
-      "model_total": "137.3",
+      "model_total": "137.2",
       "market_total": "141.5",
-      "gap": "4.2",
+      "gap": "4.3",
       "confidence": "low",
       "status": "unproven, tracking only"
     },
@@ -228,11 +242,67 @@
       "line": "40.5",
       "price": "-110",
       "book": "assumed -110 (under price not in feed)",
-      "model_total": "35.8",
+      "model_total": "35.9",
       "market_total": "40.5",
-      "gap": "4.7",
+      "gap": "4.6",
       "confidence": "low",
       "status": "unproven, tracking only"
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Houston Cougars at Florida State Seminoles",
+      "tip_time": "2026-12-20T10:00-08:00",
+      "side": "Under",
+      "line": "150.5",
+      "price": "-110",
+      "book": "assumed -110 (under price not in feed)",
+      "model_total": "150.5",
+      "market_total": "150.5",
+      "gap": "0.0",
+      "confidence": "low",
+      "status": "trial: spotlight Under (public-overs game), low confidence, not proven; why: popular, national, public"
+    },
+    {
+      "sport": "NBA",
+      "game": "Oklahoma City Thunder at Atlanta Hawks",
+      "tip_time": "2026-12-20T16:00-08:00",
+      "side": "Under",
+      "line": "224.5",
+      "price": "-110",
+      "book": "assumed -110 (under price not in feed)",
+      "model_total": "222.1",
+      "market_total": "224.5",
+      "gap": "2.4",
+      "confidence": "low",
+      "status": "trial: spotlight Under (public-overs game), low confidence, not proven; why: popular, public, moved_up"
+    },
+    {
+      "sport": "NBA",
+      "game": "Golden State Warriors at Milwaukee Bucks",
+      "tip_time": "2026-12-20T17:00-08:00",
+      "side": "Under",
+      "line": "231.5",
+      "price": "-110",
+      "book": "assumed -110 (under price not in feed)",
+      "model_total": "230.2",
+      "market_total": "231.5",
+      "gap": "1.3",
+      "confidence": "low",
+      "status": "trial: spotlight Under (public-overs game), low confidence, not proven; why: popular, public, moved_up"
+    },
+    {
+      "sport": "NBA",
+      "game": "Detroit Pistons at Boston Celtics",
+      "tip_time": "2026-12-20T17:00-08:00",
+      "side": "Under",
+      "line": "212.5",
+      "price": "-110",
+      "book": "assumed -110 (under price not in feed)",
+      "model_total": "210.3",
+      "market_total": "212.5",
+      "gap": "2.2",
+      "confidence": "low",
+      "status": "trial: spotlight Under (public-overs game), low confidence, not proven; why: popular, public, moved_up"
     }
   ],
   "totals_leans_note": "Totals leans are unproven, tracking only. Rule: NCAAB, Under, locksAI total 4 to 10 points below the market total. Backtest 2025-26 and 2026-27, closing totals, -110: NCAAB Unders with a model gap of 4+ points won 51.9% (635-588, n=1223); out of sample in 2026-27 they won 51.4% (197-186, n=383). Break-even is 52.4%, so no proven edge. NBA showed no usable pattern and NCAAB model Overs lost. Not a bet recommendation; results are tracked as their own category. Rows marked 'trial: spotlight Under' are a separate low-confidence trial (NBA and NCAAB for now): the Under only in select games where the public tends to bet the Over (popular teams, national TV, primetime, heavy public over tickets, a total that rose from the open). Small held-out samples (NBA 37 games, NCAAB 55) looked better than every Under but are not proven; the trial is compared with the broad leans and switched off automatically if it does clearly worse."
