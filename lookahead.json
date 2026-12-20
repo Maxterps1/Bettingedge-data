@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T19:44:19Z",
+  "updated_at": "2026-12-20T21:00:32Z",
   "note": "Week-ahead tracking, separate from games.json: games after tomorrow (UFC cards up to four weeks out) with the line when first seen, the opener where Action Network has one, the current line and locksAI's number where the model can make one. Books post NBA, NHL and NCAAB lines only a day or so ahead, so those sports mostly appear only once their lines are up. Information only, not picks. locksAI numbers for games more than a day out leave out injury and goalie news, and the football model has no injury model.",
   "horizon_days": {
     "NFL": "7",
@@ -23,12 +23,12 @@
       "open_spread": "-2.5",
       "market_total": "55.5",
       "open_total": "54.5",
-      "market_win_prob_home": "43%",
+      "market_win_prob_home": "44%",
       "open_win_prob_home": "55%",
       "books_quoted": "8",
       "opener_source": "Action Network opener",
       "first_seen": "Dec 9, 5:46 AM PT",
-      "moved": "moneyline Miami (OH) RedHawks 55% win chance (no-vig) to Miami (OH) RedHawks 43% win chance (no-vig)",
+      "moved": "moneyline Miami (OH) RedHawks 55% win chance (no-vig) to Miami (OH) RedHawks 44% win chance (no-vig)",
       "locksai_margin": "Miami (OH) RedHawks -2.6",
       "locksai_total": "59.2",
       "locksai_win_prob_home": "58%",
@@ -499,7 +499,7 @@
       "tip_time": "2026-12-30T12:00-08:00",
       "lookahead": "yes",
       "days_ahead": "10",
-      "market_spread": "-2.5",
+      "market_spread": "-3",
       "open_spread": "-2.5",
       "market_total": "44.5",
       "open_total": "46.5",
@@ -695,7 +695,7 @@
       "open_spread": "+3.5",
       "market_total": "51.5",
       "open_total": "51.5",
-      "market_win_prob_home": "39%",
+      "market_win_prob_home": "40%",
       "open_win_prob_home": "40%",
       "books_quoted": "8",
       "opener_source": "Action Network opener",
@@ -948,30 +948,6 @@
       "injury_notes": "injury/goalie adj -0.13 (trial): Vegas Golden Knights: Brett Howden (Injured Reserve, -0.04 goals); Vegas Golden Knights: Victor Olofsson (Not on report, missed last 2 games (estimate), -0.04 goals); Carolina Hurricanes: Jesperi Kotkaniemi (Not on report, missed last 4 games (estimate), -0.03 goals); Vegas Golden Knights: Dylan Coghlan (Not on report, missed last 5 games (estimate), -0.02 goals)",
       "weather_note": "",
       "model_trial": "trial adjustments live: injuries/goalies; shadow control tracked"
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Virginia Cavaliers at Connecticut Huskies",
-      "tip_time": "2026-12-20T12:00-08:00",
-      "lookahead": "yes",
-      "days_ahead": "2",
-      "market_spread": "-2.5",
-      "open_spread": "",
-      "market_total": "",
-      "open_total": "",
-      "market_win_prob_home": "",
-      "open_win_prob_home": "",
-      "books_quoted": "1",
-      "opener_source": "first line we saw",
-      "first_seen": "Dec 16, 12:07 AM PT",
-      "moved": "",
-      "locksai_margin": "not available",
-      "locksai_total": "not available",
-      "locksai_win_prob_home": "not available",
-      "injury_adj": "",
-      "injury_notes": "",
-      "weather_note": "",
-      "model_trial": "trial adjustments live: injuries; shadow control tracked"
     }
   ],
   "moves": [
@@ -1045,7 +1021,7 @@
       "to": "Washington Huskies -8.5",
       "change": "-5 pts toward Washington Huskies",
       "why": "sharp-money signal (money % well above tickets % on that side); public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 70% of tickets and 89% of money on Washington Huskies (money heavier than tickets: bigger bettors agree)",
+      "public_vs_sharp": "Spread: 70% of tickets and 88% of money on Washington Huskies (money heavier than tickets: bigger bettors agree)",
       "model_view": "locksAI has Washington Huskies -8.4 (market -8.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1075,7 +1051,7 @@
       "to": "Auburn Tigers 70% win chance (no-vig)",
       "change": "+33% relative toward Auburn Tigers",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 98% of tickets and 96% of money on Auburn Tigers",
+      "public_vs_sharp": "Moneyline: 99% of tickets and 96% of money on Auburn Tigers",
       "model_view": "locksAI Auburn Tigers 46% vs market 70%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "10"
@@ -1090,7 +1066,7 @@
       "to": "48.5",
       "change": "-6 pts toward the under",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 62% of tickets and 75% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "public_vs_sharp": "Total: 61% of tickets and 74% of money on the over (money heavier than tickets: bigger bettors lean the over)",
       "model_view": "locksAI total 51.3; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
@@ -1162,11 +1138,11 @@
       "tip_time": "2026-12-22T10:30-08:00",
       "market": "moneyline",
       "from": "Miami (OH) RedHawks 55% win chance (no-vig)",
-      "to": "Miami (OH) RedHawks 43% win chance (no-vig)",
-      "change": "+27% relative toward Delaware Fightin Blue Hens",
+      "to": "Miami (OH) RedHawks 44% win chance (no-vig)",
+      "change": "+26% relative toward Delaware Fightin Blue Hens",
       "why": "public side (most tickets are on the side the line moved toward)",
       "public_vs_sharp": "Moneyline: 78% of tickets and 49% of money on Delaware Fightin Blue Hens (tickets heavier than money: bigger bettors lean Miami (OH) RedHawks)",
-      "model_view": "locksAI Miami (OH) RedHawks 58% vs market 43%; locksAI is against the move",
+      "model_view": "locksAI Miami (OH) RedHawks 58% vs market 44%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
     },
@@ -1210,7 +1186,7 @@
       "to": "Georgia Southern Eagles -10.5",
       "change": "-3 pts toward Georgia Southern Eagles",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Spread: 71% of tickets and 55% of money on Toledo Rockets (tickets heavier than money: bigger bettors lean Georgia Southern Eagles)",
+      "public_vs_sharp": "Spread: 71% of tickets and 52% of money on Toledo Rockets (tickets heavier than money: bigger bettors lean Georgia Southern Eagles)",
       "model_view": "locksAI has Georgia Southern Eagles -14.0 (market -10.5); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1225,7 +1201,7 @@
       "to": "64.5",
       "change": "+4 pts toward the over",
       "why": "sharp-money signal (money % well above tickets % on that side)",
-      "public_vs_sharp": "Total: 43% of tickets and 54% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "public_vs_sharp": "Total: 42% of tickets and 54% of money on the over (money heavier than tickets: bigger bettors lean the over)",
       "model_view": "locksAI total 71.0; it agrees with the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
@@ -1255,7 +1231,7 @@
       "to": "61.5",
       "change": "+4 pts toward the over",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 32% of tickets and 56% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "public_vs_sharp": "Total: 34% of tickets and 57% of money on the over (money heavier than tickets: bigger bettors lean the over)",
       "model_view": "locksAI total 61.7; it agrees with the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "11"
@@ -1270,7 +1246,7 @@
       "to": "41.5",
       "change": "-4 pts toward the under",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 89% of tickets and 95% of money on the over",
+      "public_vs_sharp": "Total: 90% of tickets and 95% of money on the over",
       "model_view": "locksAI total 49.7; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "11"
@@ -1330,7 +1306,7 @@
       "to": "49.5",
       "change": "+3 pts toward the over",
       "why": "sharp-money signal (money % well above tickets % on that side); public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Total: 64% of tickets and 78% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "public_vs_sharp": "Total: 63% of tickets and 78% of money on the over (money heavier than tickets: bigger bettors lean the over)",
       "model_view": "locksAI total 51.0; it agrees with the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1345,7 +1321,7 @@
       "to": "Air Force Falcons -9.5",
       "change": "-2 pts toward Air Force Falcons",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Spread: 81% of tickets and 34% of money on UTSA Roadrunners (tickets heavier than money: bigger bettors lean Air Force Falcons)",
+      "public_vs_sharp": "Spread: 81% of tickets and 35% of money on UTSA Roadrunners (tickets heavier than money: bigger bettors lean Air Force Falcons)",
       "model_view": "locksAI has Air Force Falcons -0.8 (market -9.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
@@ -1375,7 +1351,7 @@
       "to": "43.5",
       "change": "+3 pts toward the over",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Total: 82% of tickets and 86% of money on the over",
+      "public_vs_sharp": "Total: 81% of tickets and 86% of money on the over",
       "model_view": "locksAI total 48.0; it agrees with the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
@@ -1390,7 +1366,7 @@
       "to": "47.5",
       "change": "-3 pts toward the under",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 72% of tickets and 53% of money on the over (tickets heavier than money: bigger bettors lean the under)",
+      "public_vs_sharp": "Total: 69% of tickets and 52% of money on the over (tickets heavier than money: bigger bettors lean the under)",
       "model_view": "locksAI total 42.5; it agrees with the move (under side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "6"
@@ -1420,7 +1396,7 @@
       "to": "55.5",
       "change": "-3 pts toward the under",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Total: 40% of tickets and 51% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "public_vs_sharp": "Total: 39% of tickets and 50% of money on the over (money heavier than tickets: bigger bettors lean the over)",
       "model_view": "locksAI total 72.8; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "13"
