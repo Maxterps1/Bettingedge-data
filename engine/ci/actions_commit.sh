@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# 2026-12-19: also commit the trial/sharp logs the backup jobs write (sharp_lines, trial_model_log, pick_signals, trial_shadow);
+# they were only synced by the box, so they stopped updating on GitHub when the box went offline.
 # GitHub Actions only: commit changed feeds + manifest.json + engine tracking state as "locksAI bot", then push.
 #   bash engine/ci/actions_commit.sh <job> "<commit message>"
 # Rules: explicit paths only (never `git add -A`), manifest.py always runs, rebase before push, one retry, never
@@ -8,7 +10,7 @@ set -uo pipefail
 JOB="$1"; MSG="$2"
 cd "${GITHUB_WORKSPACE:-.}"
 FEEDS="games.json football_week.json lookahead.json odds_check.json injuries.json player_props.json model.json ufc.json moves.json public.json health.json results.json status.json picks.json pregame.json"
-STATE="engine/state_stamp.json engine/history/tracking.sqlite engine/bets/bets.sqlite engine/bets/ufc_paper.json engine/alerts/bet_alerts_log.json engine/alerts/bet_alerts_state.json engine/alerts/sent_state.json engine/alerts/totals_leans_log.json engine/alerts/push_log.json engine/alerts/source_health_state.json engine/history/backup_lines.json.gz engine/history/source_status.json engine/history/last_coverage.json engine/history/playbook.json engine/history/pick_gates_last.json engine/history/trials_state.json engine/picks-log"
+STATE="engine/state_stamp.json engine/history/tracking.sqlite engine/bets/bets.sqlite engine/bets/ufc_paper.json engine/alerts/bet_alerts_log.json engine/alerts/bet_alerts_state.json engine/alerts/sent_state.json engine/alerts/totals_leans_log.json engine/alerts/push_log.json engine/alerts/source_health_state.json engine/history/backup_lines.json.gz engine/history/source_status.json engine/history/last_coverage.json engine/history/playbook.json engine/history/pick_gates_last.json engine/history/trials_state.json engine/picks-log engine/history/sharp_lines.sqlite engine/history/trial_model_log.sqlite engine/history/pick_signals.sqlite engine/history/trial_shadow.csv"
 # weekly retune backup only: its outputs (model parameters, changelog, decision log, last-run status)
 [ "$JOB" = "weekly-retune" ] && STATE="$STATE engine/calibration.json engine/CHANGELOG.md engine/history/retune_log.jsonl engine/history/weekly_retune_status.json engine/history/move_samples_backfill.jsonl"
 MODE=$(python3 -c "import json;print(json.load(open('control.json')).get('actions_mode','auto'))" 2>/dev/null || echo auto)
