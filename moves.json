@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T10:40:42Z",
+  "updated_at": "2026-12-20T11:28:42Z",
   "moves": [
     {
       "sport": "NFL",
@@ -135,7 +135,7 @@
       "market": "moneyline",
       "from": "Arizona Cardinals 50% win chance (no-vig)",
       "to": "Arizona Cardinals 33% win chance (no-vig)",
-      "change": "+34% relative toward New York Jets",
+      "change": "+35% relative toward New York Jets",
       "why": "public side (most tickets are on the side the line moved toward)",
       "public_vs_sharp": "Moneyline: 81% of tickets and 68% of money on New York Jets (tickets heavier than money: bigger bettors lean Arizona Cardinals)",
       "model_view": "locksAI Arizona Cardinals 55% vs market 33%; locksAI is against the move",
@@ -179,7 +179,7 @@
       "to": "6.5",
       "change": "+1 goal toward the over",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Total: 85% of tickets and 84% of money on the over",
+      "public_vs_sharp": "Total: 84% of tickets and 85% of money on the over",
       "model_view": "locksAI total 6.0; it is against the move (under side)",
       "play_note": "Playbook (total move, public side): following at the new number won 53.0% (n=247), a small historical lean to follow. Not a guarantee."
     },
@@ -193,7 +193,7 @@
       "to": "Tennessee Volunteers 95% win chance (no-vig)",
       "change": "+27% relative toward Marist Red Foxes",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Moneyline: 99% of tickets and 100% of money on Tennessee Volunteers",
+      "public_vs_sharp": "Moneyline: 98% of tickets and 100% of money on Tennessee Volunteers",
       "model_view": "locksAI Tennessee Volunteers 99% vs market 95%; locksAI is against the move",
       "play_note": "Playbook (moneyline move, reverse line movement): won 21.9% straight up; followed side's average closing no-vig chance 21.8%. Not a guarantee."
     },
@@ -207,7 +207,7 @@
       "to": "160.5",
       "change": "-5 pts toward the under",
       "why": "sharp-money signal (money % well above tickets % on that side)",
-      "public_vs_sharp": "Total: 58% of tickets and 40% of money on the over (tickets heavier than money: bigger bettors lean the under)",
+      "public_vs_sharp": "Total: 56% of tickets and 45% of money on the over (tickets heavier than money: bigger bettors lean the under)",
       "model_view": "locksAI total 162.5; it is against the move (over side)",
       "play_note": "Playbook (total move, sharp money): following won 50.4% and fading 49.6% (n=365); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
@@ -235,7 +235,7 @@
       "to": "Rutgers Scarlet Knights -22.5",
       "change": "+3 pts toward Army Black Knights",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 61% of tickets and 67% of money on Army Black Knights",
+      "public_vs_sharp": "Spread: 60% of tickets and 66% of money on Army Black Knights",
       "model_view": "locksAI has Rutgers Scarlet Knights -25.3 (market -22.5); locksAI is against the move",
       "play_note": "Playbook (spread move, public side): fading at the new number won 54.3% (n=532), a small historical lean to fade. Not a guarantee."
     },
@@ -275,9 +275,9 @@
       "market": "moneyline",
       "from": "Chicago Blackhawks 42% win chance (no-vig)",
       "to": "Chicago Blackhawks 29% win chance (no-vig)",
-      "change": "+21% relative toward Ottawa Senators",
+      "change": "+22% relative toward Ottawa Senators",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 94% of tickets and 90% of money on Ottawa Senators",
+      "public_vs_sharp": "Moneyline: 93% of tickets and 91% of money on Ottawa Senators",
       "model_view": "No locksAI projection for this game yet",
       "play_note": "Playbook (moneyline move, public side): won 54.9% straight up; followed side's average closing no-vig chance 61.6%. Not a guarantee."
     },
@@ -362,7 +362,7 @@
       "change": "+2 pts toward Sacramento Kings",
       "why": "reverse line movement (line moved against the side most tickets are on)",
       "public_vs_sharp": "Spread: 63% of tickets and 72% of money on Miami Heat",
-      "model_view": "locksAI has Miami Heat -14.6 (market -13.5); locksAI is against the move",
+      "model_view": "locksAI has Miami Heat -14.5 (market -13.5); locksAI is against the move",
       "play_note": "Playbook (spread move, reverse line movement): following won 51.8% and fading 48.2% (n=195); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
     {
@@ -533,19 +533,6 @@
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
     {
-      "sport": "NHL",
-      "game": "Philadelphia Flyers at Boston Bruins",
-      "tip_time": "Sun Dec 20, 10:00 AM PT",
-      "side": "Philadelphia Flyers moneyline",
-      "open_line": "Boston Bruins 50% (no-vig)",
-      "current_line": "Boston Bruins 50%",
-      "locksai_line": "Boston Bruins 41%",
-      "gap": "9.0 pct pts",
-      "price": "-110",
-      "still_available": "yes",
-      "note": "NHL opening-value signal is untested in the backtest. Estimate only."
-    },
-    {
       "sport": "NFL",
       "game": "New Orleans Saints at Tampa Bay Buccaneers",
       "tip_time": "Sun Dec 20, 10:00 AM PT",
@@ -554,9 +541,22 @@
       "current_line": "Tampa Bay Buccaneers -6.5",
       "locksai_line": "Tampa Bay Buccaneers -8.9",
       "gap": "5.4 pts at the open",
-      "price": "-114",
+      "price": "-113",
       "still_available": "no, the line has moved toward locksAI",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
+    },
+    {
+      "sport": "NHL",
+      "game": "Philadelphia Flyers at Boston Bruins",
+      "tip_time": "Sun Dec 20, 10:00 AM PT",
+      "side": "Philadelphia Flyers moneyline",
+      "open_line": "Boston Bruins 50% (no-vig)",
+      "current_line": "Boston Bruins 50%",
+      "locksai_line": "Boston Bruins 41%",
+      "gap": "8.6 pct pts",
+      "price": "-110",
+      "still_available": "yes",
+      "note": "NHL opening-value signal is untested in the backtest. Estimate only."
     },
     {
       "sport": "NFL",
@@ -570,19 +570,6 @@
       "price": "-117",
       "still_available": "yes",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
-    },
-    {
-      "sport": "NHL",
-      "game": "Dallas Stars at Winnipeg Jets",
-      "tip_time": "Sun Dec 20, 2:00 PM PT",
-      "side": "Winnipeg Jets moneyline",
-      "open_line": "Winnipeg Jets 45% (no-vig)",
-      "current_line": "Winnipeg Jets 46%",
-      "locksai_line": "Winnipeg Jets 52%",
-      "gap": "7.4 pct pts",
-      "price": "+105",
-      "still_available": "yes",
-      "note": "NHL opening-value signal is untested in the backtest. Estimate only."
     },
     {
       "sport": "NFL",
@@ -599,14 +586,14 @@
     },
     {
       "sport": "NHL",
-      "game": "Los Angeles Kings at Buffalo Sabres",
-      "tip_time": "Sun Dec 20, 3:00 PM PT",
-      "side": "Los Angeles Kings moneyline",
-      "open_line": "Buffalo Sabres 59% (no-vig)",
-      "current_line": "Buffalo Sabres 59%",
-      "locksai_line": "Buffalo Sabres 53%",
-      "gap": "6.5 pct pts",
-      "price": "+135",
+      "game": "Dallas Stars at Winnipeg Jets",
+      "tip_time": "Sun Dec 20, 2:00 PM PT",
+      "side": "Winnipeg Jets moneyline",
+      "open_line": "Winnipeg Jets 45% (no-vig)",
+      "current_line": "Winnipeg Jets 46%",
+      "locksai_line": "Winnipeg Jets 52%",
+      "gap": "7.1 pct pts",
+      "price": "+106",
       "still_available": "yes",
       "note": "NHL opening-value signal is untested in the backtest. Estimate only."
     },
@@ -619,7 +606,7 @@
       "current_line": "Cleveland Cavaliers -7.5",
       "locksai_line": "Cleveland Cavaliers -3.8",
       "gap": "4.7 pts at the open",
-      "price": "-111",
+      "price": "-110",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
@@ -635,6 +622,19 @@
       "price": "-110",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 56.5% ATS (n=170, 95% CI 49-64%) in NCAAB; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
+    },
+    {
+      "sport": "NHL",
+      "game": "Los Angeles Kings at Buffalo Sabres",
+      "tip_time": "Sun Dec 20, 3:00 PM PT",
+      "side": "Los Angeles Kings moneyline",
+      "open_line": "Buffalo Sabres 59% (no-vig)",
+      "current_line": "Buffalo Sabres 59%",
+      "locksai_line": "Buffalo Sabres 53%",
+      "gap": "6.0 pct pts",
+      "price": "+135",
+      "still_available": "yes",
+      "note": "NHL opening-value signal is untested in the backtest. Estimate only."
     },
     {
       "sport": "NFL",

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T10:40:42Z",
+  "updated_at": "2026-12-20T11:28:42Z",
   "note": "Week-ahead tracking, separate from games.json: games after tomorrow (UFC cards up to four weeks out) with the line when first seen, the opener where Action Network has one, the current line and locksAI's number where the model can make one. Books post NBA, NHL and NCAAB lines only a day or so ahead, so those sports mostly appear only once their lines are up. Information only, not picks. locksAI numbers for games more than a day out leave out injury and goalie news, and the football model has no injury model.",
   "horizon_days": {
     "NFL": "7",
@@ -198,11 +198,11 @@
       "first_seen": "Dec 9, 5:46 AM PT",
       "moved": "moneyline Tulane Green Wave 37% win chance (no-vig) to Tulane Green Wave 46% win chance (no-vig)",
       "locksai_margin": "Tulane Green Wave +2.5",
-      "locksai_total": "36.8",
+      "locksai_total": "37.0",
       "locksai_win_prob_home": "43%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 33F, wind 6 mph, precipitation 0.0 mm; total -2.0 pts",
+      "weather_note": "kickoff forecast 34F, wind 7 mph, precipitation 0.0 mm; total -1.8 pts",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -221,12 +221,12 @@
       "opener_source": "Action Network opener",
       "first_seen": "Dec 9, 5:46 AM PT",
       "moved": "",
-      "locksai_margin": "UNLV Rebels -0.4",
+      "locksai_margin": "UNLV Rebels -0.5",
       "locksai_total": "51.0",
       "locksai_win_prob_home": "51%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 79F, wind 11 mph, precipitation 0.1 mm; spread -0.5 pts (home view, wind, trial)",
+      "weather_note": "kickoff forecast 79F, wind 11 mph, precipitation 0.1 mm; spread -0.3 pts (home view, wind, trial)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -1105,7 +1105,7 @@
       "to": "48.5",
       "change": "-6 pts toward the under",
       "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Total: 58% of tickets and 73% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "public_vs_sharp": "Total: 58% of tickets and 72% of money on the over (money heavier than tickets: bigger bettors lean the over)",
       "model_view": "locksAI total 51.3; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
@@ -1180,7 +1180,7 @@
       "to": "Miami (OH) RedHawks 43% win chance (no-vig)",
       "change": "+28% relative toward Delaware Fightin Blue Hens",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 78% of tickets and 46% of money on Delaware Fightin Blue Hens (tickets heavier than money: bigger bettors lean Miami (OH) RedHawks)",
+      "public_vs_sharp": "Moneyline: 78% of tickets and 47% of money on Delaware Fightin Blue Hens (tickets heavier than money: bigger bettors lean Miami (OH) RedHawks)",
       "model_view": "locksAI Miami (OH) RedHawks 58% vs market 43%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1195,7 +1195,7 @@
       "to": "Tulane Green Wave 46% win chance (no-vig)",
       "change": "+25% relative toward Tulane Green Wave",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Moneyline: 81% of tickets and 40% of money on Wyoming Cowboys (tickets heavier than money: bigger bettors lean Tulane Green Wave)",
+      "public_vs_sharp": "Moneyline: 80% of tickets and 41% of money on Wyoming Cowboys (tickets heavier than money: bigger bettors lean Tulane Green Wave)",
       "model_view": "locksAI Tulane Green Wave 43% vs market 46%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "4"
@@ -1240,7 +1240,7 @@
       "to": "64.5",
       "change": "+4 pts toward the over",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 38% of tickets and 45% of money on the over",
+      "public_vs_sharp": "Total: 37% of tickets and 46% of money on the over",
       "model_view": "locksAI total 71.0; it agrees with the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
