@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T03:47:09Z",
+  "updated_at": "2026-12-20T04:47:58Z",
   "moves": [
     {
       "sport": "NFL",
@@ -67,7 +67,7 @@
       "to": "Arizona Cardinals 33% win chance (no-vig)",
       "change": "+34% relative toward New York Jets",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 80% of tickets and 62% of money on New York Jets (tickets heavier than money: bigger bettors lean Arizona Cardinals)",
+      "public_vs_sharp": "Moneyline: 80% of tickets and 63% of money on New York Jets (tickets heavier than money: bigger bettors lean Arizona Cardinals)",
       "model_view": "locksAI Arizona Cardinals 55% vs market 33%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     },
@@ -122,10 +122,24 @@
       "from": "Tennessee Volunteers 96% win chance (no-vig)",
       "to": "Tennessee Volunteers 95% win chance (no-vig)",
       "change": "+27% relative toward Marist Red Foxes",
-      "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "No public split for the moneyline",
+      "why": "reverse line movement (line moved against the side most tickets are on)",
+      "public_vs_sharp": "Moneyline: 99% of tickets and 100% of money on Tennessee Volunteers",
       "model_view": "locksAI Tennessee Volunteers 99% vs market 95%; locksAI is against the move",
-      "play_note": "Playbook (moneyline move, public side): won 59.7% straight up; followed side's average closing no-vig chance 62.5%. Not a guarantee."
+      "play_note": "Playbook (moneyline move, reverse line movement): won 21.9% straight up; followed side's average closing no-vig chance 21.8%. Not a guarantee."
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Army Black Knights at Rutgers Scarlet Knights",
+      "detected_at": "Dec 19, 4:59 PM PT",
+      "tip_time": "2026-12-20T09:00-08:00",
+      "market": "moneyline",
+      "from": "Rutgers Scarlet Knights 96% win chance (no-vig)",
+      "to": "Rutgers Scarlet Knights 95% win chance (no-vig)",
+      "change": "+26% relative toward Army Black Knights",
+      "why": "reverse line movement (line moved against the side most tickets are on)",
+      "public_vs_sharp": "Moneyline: 96% of tickets and 100% of money on Rutgers Scarlet Knights",
+      "model_view": "locksAI Rutgers Scarlet Knights 99% vs market 95%; locksAI is against the move",
+      "play_note": "Playbook (moneyline move, reverse line movement): won 21.9% straight up; followed side's average closing no-vig chance 21.8%. Not a guarantee."
     },
     {
       "sport": "NCAAB",
@@ -136,10 +150,10 @@
       "from": "165.5",
       "to": "160.5",
       "change": "-5 pts toward the under",
-      "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "No public split for the total",
+      "why": "sharp-money signal (money % well above tickets % on that side)",
+      "public_vs_sharp": "Total: 41% of tickets and 19% of money on the over (tickets heavier than money: bigger bettors lean the under)",
       "model_view": "locksAI total 162.4; it is against the move (over side)",
-      "play_note": "Playbook (total move, public side): following won 49.6% and fading 50.4% (n=792); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
+      "play_note": "Playbook (total move, sharp money): following won 50.4% and fading 49.6% (n=365); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
     {
       "sport": "NFL",
@@ -165,22 +179,8 @@
       "to": "Missouri Tigers 6% win chance (no-vig)",
       "change": "+25% relative toward Missouri Tigers",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Moneyline: 97% of tickets and 92% of money on Illinois Fighting Illini",
+      "public_vs_sharp": "Moneyline: 98% of tickets and 92% of money on Illinois Fighting Illini",
       "model_view": "locksAI Missouri Tigers 4% vs market 6%; locksAI is against the move",
-      "play_note": "Playbook (moneyline move, reverse line movement): won 21.9% straight up; followed side's average closing no-vig chance 21.8%. Not a guarantee."
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Army Black Knights at Rutgers Scarlet Knights",
-      "detected_at": "Dec 19, 4:59 PM PT",
-      "tip_time": "2026-12-20T09:00-08:00",
-      "market": "moneyline",
-      "from": "Rutgers Scarlet Knights 96% win chance (no-vig)",
-      "to": "Rutgers Scarlet Knights 95% win chance (no-vig)",
-      "change": "+23% relative toward Army Black Knights",
-      "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Moneyline: 95% of tickets and 100% of money on Rutgers Scarlet Knights",
-      "model_view": "locksAI Rutgers Scarlet Knights 99% vs market 95%; locksAI is against the move",
       "play_note": "Playbook (moneyline move, reverse line movement): won 21.9% straight up; followed side's average closing no-vig chance 21.8%. Not a guarantee."
     },
     {
@@ -235,7 +235,7 @@
       "to": "Chicago Blackhawks 30% win chance (no-vig)",
       "change": "+19% relative toward Ottawa Senators",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 96% of tickets and 82% of money on Ottawa Senators (tickets heavier than money: bigger bettors lean Chicago Blackhawks)",
+      "public_vs_sharp": "Moneyline: 95% of tickets and 84% of money on Ottawa Senators (tickets heavier than money: bigger bettors lean Chicago Blackhawks)",
       "model_view": "No locksAI projection for this game yet",
       "play_note": "Playbook (moneyline move, public side): won 54.9% straight up; followed side's average closing no-vig chance 61.6%. Not a guarantee."
     },
@@ -249,7 +249,7 @@
       "to": "Los Angeles Rams -3.5",
       "change": "+2.5 pts toward Dallas Cowboys",
       "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Spread: 53% of tickets and 54% of money on Dallas Cowboys",
+      "public_vs_sharp": "Spread: 53% of tickets and 53% of money on Dallas Cowboys",
       "model_view": "locksAI has Los Angeles Rams -3.3 (market -3.5); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     },
@@ -291,7 +291,7 @@
       "to": "Miami Heat -13.5",
       "change": "+2 pts toward Sacramento Kings",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Spread: 84% of tickets and 90% of money on Miami Heat",
+      "public_vs_sharp": "Spread: 78% of tickets and 88% of money on Miami Heat (money heavier than tickets: bigger bettors agree)",
       "model_view": "locksAI has Miami Heat -15.7 (market -13.5); locksAI is against the move",
       "play_note": "Playbook (spread move, reverse line movement): following won 51.8% and fading 48.2% (n=195); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
@@ -325,20 +325,6 @@
     },
     {
       "sport": "NCAAB",
-      "game": "North Dakota Fighting Hawks at Montana State Bobcats",
-      "detected_at": "Dec 19, 4:59 PM PT",
-      "tip_time": "2026-12-20T15:00-08:00",
-      "market": "spread",
-      "from": "Montana State Bobcats -9.5",
-      "to": "Montana State Bobcats -11.5",
-      "change": "-2 pts toward Montana State Bobcats",
-      "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "No public split for the spread",
-      "model_view": "locksAI has Montana State Bobcats -11.6 (market -11.5); locksAI agrees with the move",
-      "play_note": "Playbook (spread move, all): fading at the new number won 53.0% (n=1900), a small historical lean to fade. Not a guarantee."
-    },
-    {
-      "sport": "NCAAB",
       "game": "San Diego Toreros at Arizona State Sun Devils",
       "detected_at": "Dec 19, 7:46 PM PT",
       "tip_time": "2026-12-20T16:00-08:00",
@@ -346,7 +332,7 @@
       "from": "Arizona State Sun Devils -11.5",
       "to": "Arizona State Sun Devils -13.5",
       "change": "-2 pts toward Arizona State Sun Devils",
-      "why": "steam (3 or more books moved together within an hour)",
+      "why": "No clear cause found (no injury or public-money explanation)",
       "public_vs_sharp": "No public split for the spread",
       "model_view": "locksAI has Arizona State Sun Devils -7.4 (market -13.5); locksAI is against the move",
       "play_note": "Playbook (spread move, all): fading at the new number won 53.0% (n=1900), a small historical lean to fade. Not a guarantee."
@@ -361,7 +347,7 @@
       "to": "New York Giants -2.5",
       "change": "+2 pts toward Cleveland Browns",
       "why": "crossed key number 3; public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 75% of tickets and 72% of money on Cleveland Browns",
+      "public_vs_sharp": "Spread: 75% of tickets and 74% of money on Cleveland Browns",
       "model_view": "locksAI has New York Giants +1.6 (market -2.5); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     },
@@ -431,7 +417,7 @@
       "to": "Carolina Panthers +3.5",
       "change": "+1 pt toward Cincinnati Bengals",
       "why": "crossed key number 3; public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 65% of tickets and 68% of money on Cincinnati Bengals",
+      "public_vs_sharp": "Spread: 64% of tickets and 66% of money on Cincinnati Bengals",
       "model_view": "locksAI has Carolina Panthers +6.2 (market +3.5); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     }
@@ -472,7 +458,7 @@
       "current_line": "New York Giants -2.5",
       "locksai_line": "New York Giants +1.6",
       "gap": "6.1 pts at the open",
-      "price": "-102",
+      "price": "+100",
       "still_available": "yes",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
@@ -563,7 +549,7 @@
       "current_line": "Cleveland Cavaliers -7.5",
       "locksai_line": "Cleveland Cavaliers -4.0",
       "gap": "4.5 pts at the open",
-      "price": "-104",
+      "price": "-108",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
@@ -615,7 +601,7 @@
       "current_line": "Arizona State Sun Devils -13.5",
       "locksai_line": "Arizona State Sun Devils -7.4",
       "gap": "4.1 pts at the open",
-      "price": "-116",
+      "price": "-108",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 56.5% ATS (n=170, 95% CI 49-64%) in NCAAB; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
@@ -654,7 +640,7 @@
       "current_line": "Atlanta Hawks +1.5",
       "locksai_line": "Atlanta Hawks -1.2",
       "gap": "3.7 pts at the open",
-      "price": "-109",
+      "price": "-105",
       "still_available": "no, the line has moved toward locksAI",
       "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
@@ -680,7 +666,7 @@
       "current_line": "Brooklyn Nets -3.5",
       "locksai_line": "Brooklyn Nets +0.2",
       "gap": "3.7 pts at the open",
-      "price": "-111",
+      "price": "-112",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
@@ -693,7 +679,7 @@
       "current_line": "Minnesota Golden Gophers -36.5",
       "locksai_line": "Minnesota Golden Gophers -34.2",
       "gap": "3.3 pts at the open",
-      "price": "-110",
+      "price": "-113",
       "still_available": "no, the line has moved toward locksAI",
       "note": "Backtest at openers with a 4+ pt gap: 56.5% ATS (n=170, 95% CI 49-64%) in NCAAB; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     }
