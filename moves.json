@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T03:14:21Z",
+  "updated_at": "2026-12-21T03:59:03Z",
   "moves": [
     {
       "sport": "NFL",
@@ -11,7 +11,7 @@
       "to": "Kansas City Chiefs -10.5",
       "change": "-8 pts toward Kansas City Chiefs",
       "why": "crossed key numbers 3 and 7; No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Spread: 53% of tickets and 62% of money on Kansas City Chiefs",
+      "public_vs_sharp": "Spread: 54% of tickets and 62% of money on Kansas City Chiefs",
       "model_view": "locksAI has Kansas City Chiefs -5.7 (market -10.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     },
@@ -25,7 +25,7 @@
       "to": "Texas State Bobcats -13.5",
       "change": "-7 pts toward Texas State Bobcats",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 62% of tickets and 66% of money on Texas State Bobcats",
+      "public_vs_sharp": "Spread: 61% of tickets and 65% of money on Texas State Bobcats",
       "model_view": "locksAI has Texas State Bobcats -9.3 (market -13.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     },
@@ -46,12 +46,12 @@
     {
       "sport": "NFL",
       "game": "New England Patriots at Kansas City Chiefs",
-      "detected_at": "Dec 15, 12:29 AM PT",
+      "detected_at": "Dec 20, 7:58 PM PT",
       "tip_time": "2026-12-21T17:15-08:00",
       "market": "total",
       "from": "45.5",
-      "to": "37",
-      "change": "-8.5 pts toward the under",
+      "to": "36.5",
+      "change": "-9 pts toward the under",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
       "public_vs_sharp": "Total: 81% of tickets and 62% of money on the over (tickets heavier than money: bigger bettors lean the under)",
       "model_view": "locksAI total 40.4; it is against the move (over side)",
@@ -70,6 +70,20 @@
       "public_vs_sharp": "No public split for the total",
       "model_view": "locksAI total 178.7; it is against the move (under side)",
       "play_note": "Playbook (total move, all): following won 49.2% and fading 50.8% (n=2403); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Green Bay Phoenix at South Dakota State Jackrabbits",
+      "detected_at": "Dec 20, 5:34 PM PT",
+      "tip_time": "2026-12-21T17:00-08:00",
+      "market": "spread",
+      "from": "South Dakota State Jackrabbits -8.5",
+      "to": "South Dakota State Jackrabbits -5.5",
+      "change": "+3 pts toward Green Bay Phoenix",
+      "why": "public side (most tickets are on the side the line moved toward); steam (3 or more books moved together within an hour)",
+      "public_vs_sharp": "No public split for the spread",
+      "model_view": "locksAI has South Dakota State Jackrabbits -2.2 (market -5.5); locksAI agrees with the move",
+      "play_note": "Playbook (spread move, public side): fading at the new number won 52.5% (n=533), a small historical lean to fade. Not a guarantee."
     },
     {
       "sport": "NCAAB",
@@ -95,7 +109,7 @@
       "to": "Texas State Bobcats 81% win chance (no-vig)",
       "change": "+18% relative toward Texas State Bobcats",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 97% of tickets and 65% of money on Texas State Bobcats (tickets heavier than money: bigger bettors lean Western Michigan Broncos)",
+      "public_vs_sharp": "Moneyline: 97% of tickets and 66% of money on Texas State Bobcats (tickets heavier than money: bigger bettors lean Western Michigan Broncos)",
       "model_view": "locksAI Texas State Bobcats 76% vs market 81%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     },
@@ -115,20 +129,6 @@
     },
     {
       "sport": "NCAAB",
-      "game": "Detroit Mercy Titans at Michigan Wolverines",
-      "detected_at": "Dec 20, 5:34 PM PT",
-      "tip_time": "2026-12-21T13:00-08:00",
-      "market": "spread",
-      "from": "Michigan Wolverines -37.5",
-      "to": "Michigan Wolverines -35.5",
-      "change": "+2 pts toward Detroit Mercy Titans",
-      "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "No public split for the spread",
-      "model_view": "locksAI has Michigan Wolverines -31.2 (market -35.5); locksAI agrees with the move",
-      "play_note": "Playbook (spread move, public side): fading at the new number won 52.5% (n=533), a small historical lean to fade. Not a guarantee."
-    },
-    {
-      "sport": "NCAAB",
       "game": "VMI Keydets at Virginia Tech Hokies",
       "detected_at": "Dec 20, 5:34 PM PT",
       "tip_time": "2026-12-21T15:00-08:00",
@@ -143,6 +143,20 @@
     },
     {
       "sport": "NCAAB",
+      "game": "California Baptist Lancers at Purdue Boilermakers",
+      "detected_at": "Dec 20, 7:58 PM PT",
+      "tip_time": "2026-12-21T15:00-08:00",
+      "market": "total",
+      "from": "135.5",
+      "to": "138.5",
+      "change": "+3 pts toward the over",
+      "why": "public side (most tickets are on the side the line moved toward); steam (3 or more books moved together within an hour)",
+      "public_vs_sharp": "Total: 83% of tickets and 88% of money on the over",
+      "model_view": "locksAI total 136.0; it is against the move (under side)",
+      "play_note": "Playbook (total move, public side): following won 49.6% and fading 50.4% (n=820); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
+    },
+    {
+      "sport": "NCAAB",
       "game": "Texas Tech Red Raiders at Duke Blue Devils",
       "detected_at": "Dec 20, 1:00 PM PT",
       "tip_time": "2026-12-21T16:00-08:00",
@@ -154,20 +168,6 @@
       "public_vs_sharp": "No public split for the spread",
       "model_view": "locksAI has Duke Blue Devils -0.7 (market -3.5); locksAI is against the move",
       "play_note": "Playbook (spread move, all): following won 47.9% and fading 52.1% (n=1992); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Green Bay Phoenix at South Dakota State Jackrabbits",
-      "detected_at": "Dec 20, 5:34 PM PT",
-      "tip_time": "2026-12-21T17:00-08:00",
-      "market": "spread",
-      "from": "South Dakota State Jackrabbits -8.5",
-      "to": "South Dakota State Jackrabbits -6.5",
-      "change": "+2 pts toward Green Bay Phoenix",
-      "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "No public split for the spread",
-      "model_view": "locksAI has South Dakota State Jackrabbits -2.2 (market -6.5); locksAI agrees with the move",
-      "play_note": "Playbook (spread move, public side): fading at the new number won 52.5% (n=533), a small historical lean to fade. Not a guarantee."
     },
     {
       "sport": "NBA",
@@ -194,7 +194,7 @@
       "current_line": "Cleveland Cavaliers -2.5",
       "locksai_line": "Cleveland Cavaliers +7.6",
       "gap": "10.1 pts at the open",
-      "price": "-108",
+      "price": "-111",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
@@ -207,7 +207,7 @@
       "current_line": "Texas Longhorns -38.5",
       "locksai_line": "Texas Longhorns -30.3",
       "gap": "9.2 pts at the open",
-      "price": "-109",
+      "price": "-110",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 56.5% ATS (n=170, 95% CI 49-64%) in NCAAB; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
@@ -228,12 +228,12 @@
       "sport": "NCAAB",
       "game": "Green Bay Phoenix at South Dakota State Jackrabbits",
       "tip_time": "Mon Dec 21, 5:00 PM PT",
-      "side": "Green Bay Phoenix +6.5",
+      "side": "Green Bay Phoenix +5.5",
       "open_line": "South Dakota State Jackrabbits -8.5",
-      "current_line": "South Dakota State Jackrabbits -6.5",
+      "current_line": "South Dakota State Jackrabbits -5.5",
       "locksai_line": "South Dakota State Jackrabbits -2.2",
       "gap": "6.3 pts at the open",
-      "price": "-115",
+      "price": "-103",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 56.5% ATS (n=170, 95% CI 49-64%) in NCAAB; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
@@ -241,9 +241,9 @@
       "sport": "NCAAB",
       "game": "Detroit Mercy Titans at Michigan Wolverines",
       "tip_time": "Mon Dec 21, 1:00 PM PT",
-      "side": "Detroit Mercy Titans +35.5",
+      "side": "Detroit Mercy Titans +36.5",
       "open_line": "Michigan Wolverines -37.5",
-      "current_line": "Michigan Wolverines -35.5",
+      "current_line": "Michigan Wolverines -36.5",
       "locksai_line": "Michigan Wolverines -31.2",
       "gap": "6.3 pts at the open",
       "price": "-110",
@@ -285,9 +285,22 @@
       "current_line": "Iowa State Cyclones -28.5",
       "locksai_line": "Iowa State Cyclones -24.2",
       "gap": "4.3 pts at the open",
-      "price": "-107",
+      "price": "-110",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 56.5% ATS (n=170, 95% CI 49-64%) in NCAAB; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
+    },
+    {
+      "sport": "NBA",
+      "game": "Memphis Grizzlies at New Orleans Pelicans",
+      "tip_time": "Mon Dec 21, 5:00 PM PT",
+      "side": "Memphis Grizzlies -3.5",
+      "open_line": "New Orleans Pelicans +3.5",
+      "current_line": "New Orleans Pelicans +3.5",
+      "locksai_line": "New Orleans Pelicans +7.7",
+      "gap": "4.2 pts at the open",
+      "price": "-114",
+      "still_available": "yes",
+      "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
     {
       "sport": "NFL",
@@ -311,7 +324,7 @@
       "current_line": "Pepperdine Waves -15.5",
       "locksai_line": "Pepperdine Waves -12.2",
       "gap": "3.3 pts at the open",
-      "price": "-110",
+      "price": "-118",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 56.5% ATS (n=170, 95% CI 49-64%) in NCAAB; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
@@ -324,7 +337,7 @@
       "current_line": "Vegas Golden Knights 41%",
       "locksai_line": "Vegas Golden Knights 41%",
       "gap": "4.3 pct pts",
-      "price": "+136",
+      "price": "+135",
       "still_available": "no, the market has moved toward locksAI",
       "note": "NHL opening-value signal is untested in the backtest. Estimate only."
     },
