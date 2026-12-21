@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T14:24:38Z",
+  "updated_at": "2026-12-21T15:55:10Z",
   "note": "Week-ahead tracking, separate from games.json: games after tomorrow (UFC cards up to four weeks out) with the line when first seen, the opener where Action Network has one, the current line and locksAI's number where the model can make one. Books post NBA, NHL and NCAAB lines only a day or so ahead, so those sports mostly appear only once their lines are up. Information only, not picks. locksAI numbers for games more than a day out leave out injury and goalie news, and the football model has no injury model.",
   "horizon_days": {
     "NFL": "7",
@@ -24,7 +24,7 @@
       "open_spread": "+1.5",
       "market_total": "48.5",
       "open_total": "54.5",
-      "market_win_prob_home": "43%",
+      "market_win_prob_home": "42%",
       "open_win_prob_home": "49%",
       "books_quoted": "8",
       "opener_source": "Action Network opener",
@@ -48,7 +48,7 @@
       "open_spread": "-7.5",
       "market_total": "54.5",
       "open_total": "51.5",
-      "market_win_prob_home": "75%",
+      "market_win_prob_home": "74%",
       "open_win_prob_home": "72%",
       "books_quoted": "8",
       "opener_source": "Action Network opener",
@@ -740,7 +740,7 @@
       "tip_time": "2027-01-01T17:00-08:00",
       "lookahead": "yes",
       "days_ahead": "11",
-      "market_spread": "+3.5",
+      "market_spread": "+3",
       "open_spread": "+3.5",
       "market_total": "51.5",
       "open_total": "51.5",
@@ -1038,7 +1038,7 @@
       "market": "moneyline",
       "from": "Missouri Tigers 74% win chance (no-vig)",
       "to": "Missouri Tigers 57% win chance (no-vig)",
-      "change": "+66% relative toward Baylor Bears",
+      "change": "+67% relative toward Baylor Bears",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
       "public_vs_sharp": "Moneyline: 97% of tickets and 86% of money on Missouri Tigers (tickets heavier than money: bigger bettors lean Baylor Bears)",
       "model_view": "locksAI Missouri Tigers 56% vs market 57%; locksAI agrees with the move",
@@ -1085,7 +1085,7 @@
       "to": "Auburn Tigers 70% win chance (no-vig)",
       "change": "+34% relative toward Auburn Tigers",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 99% of tickets and 97% of money on Auburn Tigers",
+      "public_vs_sharp": "Moneyline: 98% of tickets and 97% of money on Auburn Tigers",
       "model_view": "locksAI Auburn Tigers 46% vs market 70%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "9"
@@ -1130,7 +1130,7 @@
       "to": "North Carolina Tar Heels -6.5",
       "change": "-4 pts toward North Carolina Tar Heels",
       "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Spread: 57% of tickets and 53% of money on Illinois Fighting Illini",
+      "public_vs_sharp": "Spread: 58% of tickets and 53% of money on Illinois Fighting Illini",
       "model_view": "locksAI has North Carolina Tar Heels -1.8 (market -6.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "5"
@@ -1175,7 +1175,7 @@
       "to": "Tulane Green Wave 46% win chance (no-vig)",
       "change": "+25% relative toward Tulane Green Wave",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Moneyline: 79% of tickets and 35% of money on Wyoming Cowboys (tickets heavier than money: bigger bettors lean Tulane Green Wave)",
+      "public_vs_sharp": "Moneyline: 79% of tickets and 36% of money on Wyoming Cowboys (tickets heavier than money: bigger bettors lean Tulane Green Wave)",
       "model_view": "locksAI Tulane Green Wave 43% vs market 46%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
@@ -1190,7 +1190,7 @@
       "to": "North Carolina Tar Heels 67% win chance (no-vig)",
       "change": "+23% relative toward North Carolina Tar Heels",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 97% of tickets and 59% of money on North Carolina Tar Heels (tickets heavier than money: bigger bettors lean Illinois Fighting Illini)",
+      "public_vs_sharp": "Moneyline: 97% of tickets and 60% of money on North Carolina Tar Heels (tickets heavier than money: bigger bettors lean Illinois Fighting Illini)",
       "model_view": "locksAI North Carolina Tar Heels 55% vs market 67%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "5"
@@ -1204,8 +1204,8 @@
       "from": "60.5",
       "to": "64.5",
       "change": "+4 pts toward the over",
-      "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 40% of tickets and 54% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "why": "sharp-money signal (money % well above tickets % on that side)",
+      "public_vs_sharp": "Total: 41% of tickets and 53% of money on the over (money heavier than tickets: bigger bettors lean the over)",
       "model_view": "locksAI total 71.0; it agrees with the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1250,7 +1250,7 @@
       "to": "41.5",
       "change": "-4 pts toward the under",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 89% of tickets and 94% of money on the over",
+      "public_vs_sharp": "Total: 90% of tickets and 94% of money on the over",
       "model_view": "locksAI total 49.7; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "10"
@@ -1280,7 +1280,7 @@
       "to": "UCF Knights 59% win chance (no-vig)",
       "change": "+16% relative toward UCF Knights",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 95% of tickets and 40% of money on UCF Knights (tickets heavier than money: bigger bettors lean Minnesota Golden Gophers)",
+      "public_vs_sharp": "Moneyline: 95% of tickets and 39% of money on UCF Knights (tickets heavier than money: bigger bettors lean Minnesota Golden Gophers)",
       "model_view": "locksAI UCF Knights 57% vs market 59%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "5"
@@ -1295,7 +1295,7 @@
       "to": "Air Force Falcons -9.5",
       "change": "-2 pts toward Air Force Falcons",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Spread: 78% of tickets and 35% of money on UTSA Roadrunners (tickets heavier than money: bigger bettors lean Air Force Falcons)",
+      "public_vs_sharp": "Spread: 78% of tickets and 36% of money on UTSA Roadrunners (tickets heavier than money: bigger bettors lean Air Force Falcons)",
       "model_view": "locksAI has Air Force Falcons -2.0 (market -9.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1310,7 +1310,7 @@
       "to": "54.5",
       "change": "+3 pts toward the over",
       "why": "sharp-money signal (money % well above tickets % on that side)",
-      "public_vs_sharp": "Total: 52% of tickets and 72% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "public_vs_sharp": "Total: 52% of tickets and 73% of money on the over (money heavier than tickets: bigger bettors lean the over)",
       "model_view": "locksAI total 55.3; it agrees with the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1370,7 +1370,7 @@
       "to": "55.5",
       "change": "-3 pts toward the under",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Total: 40% of tickets and 52% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "public_vs_sharp": "Total: 40% of tickets and 51% of money on the over (money heavier than tickets: bigger bettors lean the over)",
       "model_view": "locksAI total 72.8; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "12"
@@ -1555,7 +1555,7 @@
       "current_line": "Central Michigan Chippewas +3.5",
       "locksai_line": "Central Michigan Chippewas -1.7",
       "gap": "4.2 pts at the open",
-      "price": "-107",
+      "price": "-106",
       "still_available": "yes",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     }
