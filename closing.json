@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T02:36:00Z",
+  "updated_at": "2026-12-21T13:30:10Z",
   "note": "Last consensus line and price before the game started. snapshot_at is when we saw it and minutes_before_start how close that was to the start; a close taken more than 30 minutes early is only approximate. Missing numbers are null.",
   "games": [
     {
@@ -3707,6 +3707,40 @@
       "close_ml_home": -295.0,
       "close_ml_away": 238.0,
       "close_win_prob_home": 0.7163
+    },
+    {
+      "sport": "NBA",
+      "game": "Indiana Pacers at Los Angeles Clippers",
+      "start_time": "2026-12-20T19:00-08:00",
+      "snapshot_at": "2026-12-21T02:35:55Z",
+      "minutes_before_start": 24,
+      "books_quoted": 10,
+      "close_spread_home": 4.5,
+      "close_spread_odds_home": -105.0,
+      "close_spread_odds_away": -115.0,
+      "close_total": 225.5,
+      "close_over_odds": -110.0,
+      "close_under_odds": -110.0,
+      "close_ml_home": 160.0,
+      "close_ml_away": -190.0,
+      "close_win_prob_home": 0.3699
+    },
+    {
+      "sport": "NCAAB",
+      "game": "UC Irvine Anteaters at Hawaii Warriors",
+      "start_time": "2026-12-20T19:00-08:00",
+      "snapshot_at": "2026-12-21T02:35:55Z",
+      "minutes_before_start": 24,
+      "books_quoted": 9,
+      "close_spread_home": -1.5,
+      "close_spread_odds_home": -113.5,
+      "close_spread_odds_away": -106.5,
+      "close_total": 140.5,
+      "close_over_odds": -115,
+      "close_under_odds": -109.0,
+      "close_ml_home": -127.0,
+      "close_ml_away": 105.0,
+      "close_win_prob_home": 0.5346
     }
   ]
 }
