@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T11:38:40Z",
+  "updated_at": "2026-12-21T11:58:53Z",
   "model": "locksAI",
   "record": {
     "wins": 102,
@@ -30,14 +30,6 @@
     },
     {
       "sport": "NCAAB",
-      "game": "Detroit Mercy Titans @ Michigan Wolverines",
-      "model_line": "-30.5",
-      "market_line": "-36.5",
-      "gap": 6.0,
-      "note": "spread (home view): model likes Detroit Mercy Titans; flagged play"
-    },
-    {
-      "sport": "NCAAB",
       "game": "Northern Arizona Lumberjacks @ Iowa State Cyclones",
       "model_line": "-23.4",
       "market_line": "-28.5",
@@ -51,14 +43,6 @@
       "market_line": "-3.5",
       "gap": 3.8,
       "note": "spread (home view): model likes Texas Tech Red Raiders; flagged play"
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Santa Clara Broncos @ Boise State Broncos",
-      "model_line": "-0.9",
-      "market_line": "-4.5",
-      "gap": 3.6,
-      "note": "spread (home view): model likes Santa Clara Broncos; flagged play"
     },
     {
       "sport": "NCAAB",
@@ -125,6 +109,22 @@
       "note": "total: model likes the over; informational only, not a flagged play"
     },
     {
+      "sport": "NCAAB",
+      "game": "Loyola Maryland Greyhounds @ High Point Panthers",
+      "model_line": 142.1,
+      "market_line": 148.5,
+      "gap": 6.4,
+      "note": "total: model likes the under; informational only, not a flagged play"
+    },
+    {
+      "sport": "NCAAB",
+      "game": "New Mexico Lobos @ Oregon State Beavers",
+      "model_line": 172.7,
+      "market_line": 166.5,
+      "gap": 6.2,
+      "note": "total: model likes the over; informational only, not a flagged play"
+    },
+    {
       "sport": "NFL",
       "game": "Washington Commanders @ Minnesota Vikings",
       "model_line": 35.5,
@@ -174,19 +174,19 @@
     },
     {
       "sport": "NFL",
-      "game": "New England Patriots @ New York Jets",
-      "model_line": 44.6,
-      "market_line": 40.5,
-      "gap": 4.1,
-      "note": "total: model likes the over; informational only, not a flagged play"
-    },
-    {
-      "sport": "NFL",
       "game": "Cincinnati Bengals @ Indianapolis Colts",
       "model_line": 49.5,
       "market_line": 53.5,
       "gap": 4.0,
       "note": "total: model likes the under; informational only, not a flagged play"
+    },
+    {
+      "sport": "NFL",
+      "game": "New England Patriots @ Kansas City Chiefs",
+      "model_line": 40.4,
+      "market_line": 37.0,
+      "gap": 3.4,
+      "note": "total: model likes the over; informational only, not a flagged play"
     },
     {
       "sport": "NCAAF",
@@ -199,17 +199,17 @@
     {
       "sport": "NCAAF",
       "game": "Western Michigan Broncos @ Texas State Bobcats",
-      "model_line": 66.0,
+      "model_line": 66.2,
       "market_line": 56.5,
-      "gap": 9.5,
+      "gap": 9.7,
       "note": "total: model likes the over; informational only, not a flagged play"
     },
     {
       "sport": "NCAAF",
       "game": "Wyoming Cowboys @ Tulane Green Wave",
-      "model_line": 36.9,
+      "model_line": 37.0,
       "market_line": 45.5,
-      "gap": 8.6,
+      "gap": 8.5,
       "note": "total: model likes the under; informational only, not a flagged play"
     },
     {
@@ -332,9 +332,9 @@
       "line": "45.5",
       "price": "-110",
       "book": "assumed -110 (under price not in feed)",
-      "model_total": "36.9",
+      "model_total": "37.0",
       "market_total": "45.5",
-      "gap": "8.6",
+      "gap": "8.5",
       "confidence": "low",
       "status": "unproven, tracking only"
     },

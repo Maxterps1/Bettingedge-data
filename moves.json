@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T11:51:13Z",
+  "updated_at": "2026-12-21T12:08:03Z",
   "moves": [
     {
       "sport": "NFL",
@@ -22,11 +22,11 @@
       "tip_time": "2026-12-21T11:30-08:00",
       "market": "spread",
       "from": "Texas State Bobcats -6.5",
-      "to": "Texas State Bobcats -13.5",
-      "change": "-7 pts toward Texas State Bobcats",
+      "to": "Texas State Bobcats -14",
+      "change": "-7.5 pts toward Texas State Bobcats",
       "why": "sharp-money signal (money % well above tickets % on that side); public side (most tickets are on the side the line moved toward)",
       "public_vs_sharp": "Spread: 63% of tickets and 78% of money on Texas State Bobcats (money heavier than tickets: bigger bettors agree)",
-      "model_view": "locksAI has Texas State Bobcats -12.1 (market -13.5); locksAI is against the move",
+      "model_view": "locksAI has Texas State Bobcats -11.2 (market -14); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     },
     {
@@ -152,7 +152,7 @@
       "change": "+18% relative toward Texas State Bobcats",
       "why": "public side (most tickets are on the side the line moved toward)",
       "public_vs_sharp": "Moneyline: 97% of tickets and 75% of money on Texas State Bobcats (tickets heavier than money: bigger bettors lean Western Michigan Broncos)",
-      "model_view": "locksAI Texas State Bobcats 82% vs market 81%; locksAI agrees with the move",
+      "model_view": "locksAI Texas State Bobcats 80% vs market 81%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     },
     {
@@ -196,6 +196,20 @@
       "public_vs_sharp": "Spread: 57% of tickets and 58% of money on Miami Heat",
       "model_view": "locksAI has Miami Heat -7.4 (market -7.5); locksAI agrees with the move",
       "play_note": "Playbook (spread move, all): following won 51.8% and fading 48.2% (n=652); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
+    },
+    {
+      "sport": "NCAAB",
+      "game": "LSU New Orleans Privateers at Incarnate Word Cardinals",
+      "detected_at": "Dec 21, 4:07 AM PT",
+      "tip_time": "2026-12-21T09:00-08:00",
+      "market": "spread",
+      "from": "Incarnate Word Cardinals -3.5",
+      "to": "Incarnate Word Cardinals -1.5",
+      "change": "+2 pts toward LSU New Orleans Privateers",
+      "why": "sharp-money signal (money % well above tickets % on that side)",
+      "public_vs_sharp": "Spread: 57% of tickets and 74% of money on LSU New Orleans Privateers (money heavier than tickets: bigger bettors agree)",
+      "model_view": "locksAI has Incarnate Word Cardinals -0.4 (market -1.5); locksAI agrees with the move",
+      "play_note": "Playbook (spread move, sharp money): fading at the new number won 52.5% (n=524), a small historical lean to fade. Not a guarantee."
     },
     {
       "sport": "NCAAB",
@@ -425,7 +439,7 @@
       "current_line": "San Antonio Spurs -14.5",
       "locksai_line": "San Antonio Spurs -19.4",
       "gap": "4.9 pts at the open",
-      "price": "-114",
+      "price": "-115",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
@@ -454,19 +468,6 @@
       "price": "-110",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 56.5% ATS (n=170, 95% CI 49-64%) in NCAAB; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
-    },
-    {
-      "sport": "NCAAF",
-      "game": "Western Michigan Broncos at Texas State Bobcats",
-      "tip_time": "Mon Dec 21, 11:30 AM PT",
-      "side": "Texas State Bobcats -13.5",
-      "open_line": "Texas State Bobcats -6.5",
-      "current_line": "Texas State Bobcats -13.5",
-      "locksai_line": "Texas State Bobcats -12.1",
-      "gap": "5.6 pts at the open",
-      "price": "-114",
-      "still_available": "no, the line has moved toward locksAI",
-      "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
     {
       "sport": "NFL",
@@ -521,17 +522,17 @@
       "note": "Backtest at openers with a 4+ pt gap: 56.5% ATS (n=170, 95% CI 49-64%) in NCAAB; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
     {
-      "sport": "NHL",
-      "game": "Columbus Blue Jackets at Philadelphia Flyers",
-      "tip_time": "Mon Dec 21, 4:00 PM PT",
-      "side": "Philadelphia Flyers moneyline",
-      "open_line": "Philadelphia Flyers 50% (no-vig)",
-      "current_line": "Philadelphia Flyers 49%",
-      "locksai_line": "Philadelphia Flyers 55%",
-      "gap": "4.5 pct pts",
-      "price": "-105",
-      "still_available": "yes",
-      "note": "NHL opening-value signal is untested in the backtest. Estimate only."
+      "sport": "NCAAF",
+      "game": "Western Michigan Broncos at Texas State Bobcats",
+      "tip_time": "Mon Dec 21, 11:30 AM PT",
+      "side": "Texas State Bobcats -14",
+      "open_line": "Texas State Bobcats -6.5",
+      "current_line": "Texas State Bobcats -14",
+      "locksai_line": "Texas State Bobcats -11.2",
+      "gap": "4.7 pts at the open",
+      "price": "-108",
+      "still_available": "no, the line has moved toward locksAI",
+      "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
     {
       "sport": "NCAAB",
@@ -555,20 +556,33 @@
       "current_line": "Arizona Wildcats -26.5",
       "locksai_line": "Arizona Wildcats -25.3",
       "gap": "3.2 pts at the open",
-      "price": "-109",
+      "price": "-106",
       "still_available": "no, the line has moved toward locksAI",
       "note": "Backtest at openers with a 4+ pt gap: 56.5% ATS (n=170, 95% CI 49-64%) in NCAAB; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
+    },
+    {
+      "sport": "NHL",
+      "game": "Columbus Blue Jackets at Philadelphia Flyers",
+      "tip_time": "Mon Dec 21, 4:00 PM PT",
+      "side": "Philadelphia Flyers moneyline",
+      "open_line": "Philadelphia Flyers 50% (no-vig)",
+      "current_line": "Philadelphia Flyers 49%",
+      "locksai_line": "Philadelphia Flyers 54%",
+      "gap": "4.2 pct pts",
+      "price": "-105",
+      "still_available": "yes",
+      "note": "NHL opening-value signal is untested in the backtest. Estimate only."
     },
     {
       "sport": "NCAAB",
       "game": "LSU New Orleans Privateers at Incarnate Word Cardinals",
       "tip_time": "Mon Dec 21, 9:00 AM PT",
-      "side": "LSU New Orleans Privateers +2.5",
+      "side": "LSU New Orleans Privateers +1.5",
       "open_line": "Incarnate Word Cardinals -3.5",
-      "current_line": "Incarnate Word Cardinals -2.5",
+      "current_line": "Incarnate Word Cardinals -1.5",
       "locksai_line": "Incarnate Word Cardinals -0.4",
       "gap": "3.1 pts at the open",
-      "price": "-115",
+      "price": "-105",
       "still_available": "no, the line has moved toward locksAI",
       "note": "Backtest at openers with a 4+ pt gap: 56.5% ATS (n=170, 95% CI 49-64%) in NCAAB; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     }
