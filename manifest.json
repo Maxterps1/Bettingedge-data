@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-21T20:15:47Z",
- "updated_at": "2026-12-21T20:15:47Z",
+ "generated_at": "2026-12-21T20:59:34Z",
+ "updated_at": "2026-12-21T20:59:34Z",
  "note": "Poll this file; refetch a feed only when its version changes. Ages are as of generated_at.",
  "feeds": [
   {
    "file": "closing.json",
-   "updated_at": "2026-12-21T20:15:47Z",
-   "version": "08fa43de44e8",
+   "updated_at": "2026-12-21T20:59:34Z",
+   "version": "f449682dae23",
    "bytes": 125902,
    "rows": 229,
    "expected_refresh_minutes": 1440,
@@ -20,7 +20,7 @@
    "bytes": 275,
    "rows": null,
    "expected_refresh_minutes": null,
-   "age_minutes_at_generation": 9515,
+   "age_minutes_at_generation": 9559,
    "status": "fresh"
   },
   {
@@ -30,8 +30,8 @@
    "bytes": 28102,
    "rows": 30,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 353,
-   "status": "fresh"
+   "age_minutes_at_generation": 397,
+   "status": "stale"
   },
   {
    "file": "games.json",
@@ -40,8 +40,8 @@
    "bytes": 71204,
    "rows": 149,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 355,
-   "status": "fresh"
+   "age_minutes_at_generation": 399,
+   "status": "stale"
   },
   {
    "file": "health.json",
@@ -50,7 +50,7 @@
    "bytes": 10636,
    "rows": 21,
    "expected_refresh_minutes": 60,
-   "age_minutes_at_generation": 25,
+   "age_minutes_at_generation": 69,
    "status": "fresh"
   },
   {
@@ -60,8 +60,8 @@
    "bytes": 52136,
    "rows": 57,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 360,
-   "status": "fresh"
+   "age_minutes_at_generation": 403,
+   "status": "stale"
   },
   {
    "file": "lookahead.json",
@@ -70,7 +70,7 @@
    "bytes": 69744,
    "rows": 40,
    "expected_refresh_minutes": 360,
-   "age_minutes_at_generation": 25,
+   "age_minutes_at_generation": 69,
    "status": "fresh"
   },
   {
@@ -80,8 +80,8 @@
    "bytes": 13525,
    "rows": null,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 360,
-   "status": "fresh"
+   "age_minutes_at_generation": 403,
+   "status": "stale"
   },
   {
    "file": "moves.json",
@@ -90,7 +90,7 @@
    "bytes": 39810,
    "rows": 38,
    "expected_refresh_minutes": 60,
-   "age_minutes_at_generation": 25,
+   "age_minutes_at_generation": 69,
    "status": "fresh"
   },
   {
@@ -100,8 +100,8 @@
    "bytes": 276915,
    "rows": 186,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 351,
-   "status": "fresh"
+   "age_minutes_at_generation": 395,
+   "status": "stale"
   },
   {
    "file": "picks.json",
@@ -110,7 +110,7 @@
    "bytes": 276,
    "rows": 0,
    "expected_refresh_minutes": 1440,
-   "age_minutes_at_generation": 677,
+   "age_minutes_at_generation": 721,
    "status": "fresh"
   },
   {
@@ -120,8 +120,8 @@
    "bytes": 172632,
    "rows": 300,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 360,
-   "status": "fresh"
+   "age_minutes_at_generation": 403,
+   "status": "stale"
   },
   {
    "file": "pregame.json",
@@ -130,7 +130,7 @@
    "bytes": 57,
    "rows": null,
    "expected_refresh_minutes": 15,
-   "age_minutes_at_generation": 9481,
+   "age_minutes_at_generation": 9524,
    "status": "stale"
   },
   {
@@ -140,7 +140,7 @@
    "bytes": 26859,
    "rows": 51,
    "expected_refresh_minutes": 60,
-   "age_minutes_at_generation": 25,
+   "age_minutes_at_generation": 69,
    "status": "fresh"
   },
   {
@@ -150,8 +150,8 @@
    "bytes": 228986,
    "rows": null,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 359,
-   "status": "fresh"
+   "age_minutes_at_generation": 403,
+   "status": "stale"
   },
   {
    "file": "status.json",
@@ -160,7 +160,7 @@
    "bytes": 150,
    "rows": null,
    "expected_refresh_minutes": 1440,
-   "age_minutes_at_generation": 25,
+   "age_minutes_at_generation": 69,
    "status": "fresh"
   },
   {
@@ -170,8 +170,8 @@
    "bytes": 1086,
    "rows": 0,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 359,
-   "status": "fresh"
+   "age_minutes_at_generation": 403,
+   "status": "stale"
   }
  ]
 }
