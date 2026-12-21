@@ -1,24 +1,7 @@
 {
-  "updated_at": "2026-12-21T17:59:17Z",
+  "updated_at": "2026-12-21T18:49:43Z",
   "note": "Last consensus line and price before the game started. snapshot_at is when we saw it and minutes_before_start how close that was to the start; a close taken more than 30 minutes early is only approximate. Missing numbers are null.",
   "games": [
-    {
-      "sport": "NHL",
-      "game": "Chicago Blackhawks at Ottawa Senators",
-      "start_time": "2026-12-18T10:00-08:00",
-      "snapshot_at": "2026-12-18T17:37:43Z",
-      "minutes_before_start": 22,
-      "books_quoted": 10,
-      "close_spread_home": -1.5,
-      "close_spread_odds_home": -129.5,
-      "close_spread_odds_away": 106.0,
-      "close_total": 5.5,
-      "close_over_odds": -120.5,
-      "close_under_odds": 100.5,
-      "close_ml_home": -358.0,
-      "close_ml_away": 280.0,
-      "close_win_prob_home": 0.7479
-    },
     {
       "sport": "NCAAB",
       "game": "Loyola (IL) Ramblers at Florida Atlantic Owls",
@@ -3755,6 +3738,23 @@
       "close_total": 163.5,
       "close_over_odds": -105,
       "close_under_odds": -115,
+      "close_ml_home": null,
+      "close_ml_away": null,
+      "close_win_prob_home": null
+    },
+    {
+      "sport": "NCAAB",
+      "game": "USC Upstate Spartans at Miami (FL) Hurricanes",
+      "start_time": "2026-12-21T10:00-08:00",
+      "snapshot_at": "2026-12-21T17:59:11Z",
+      "minutes_before_start": 1,
+      "books_quoted": 9,
+      "close_spread_home": -40.5,
+      "close_spread_odds_home": -115.0,
+      "close_spread_odds_away": -105.0,
+      "close_total": 151.5,
+      "close_over_odds": -110,
+      "close_under_odds": -110,
       "close_ml_home": null,
       "close_ml_away": null,
       "close_win_prob_home": null
