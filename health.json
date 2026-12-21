@@ -1,82 +1,82 @@
 {
-  "updated_at": "2026-12-21T07:29:06Z",
+  "updated_at": "2026-12-21T08:58:39Z",
   "sources": [
     {
       "name": "ESPN scoreboards and scores",
       "status": "ok",
-      "last_ok": "Dec 20, 9:17 PM PT",
+      "last_ok": "Dec 21, 12:58 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "ESPN injury reports (NBA, NHL, NFL, NCAAF)",
       "status": "ok",
-      "last_ok": "Dec 20, 9:17 PM PT",
+      "last_ok": "Dec 21, 12:58 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "ESPN box scores (player minutes)",
       "status": "ok",
-      "last_ok": "Dec 20, 9:17 PM PT",
+      "last_ok": "Dec 21, 12:58 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "ESPN game summaries (goalie stats, BPI)",
       "status": "ok",
-      "last_ok": "Dec 20, 9:17 PM PT",
+      "last_ok": "Dec 21, 12:58 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "Action Network odds, openers and public splits",
       "status": "ok",
-      "last_ok": "Dec 20, 11:29 PM PT",
+      "last_ok": "Dec 21, 12:58 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "Action Network player props page",
       "status": "ok",
       "last_ok": "Dec 20, 9:17 PM PT",
-      "note": "cached between runs; refreshed when stale"
+      "note": "Action Network player props page did not respond; using the last saved copy"
     },
     {
       "name": "Daily Faceoff starting goalies",
       "status": "ok",
-      "last_ok": "Dec 20, 9:17 PM PT",
+      "last_ok": "Dec 21, 12:58 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "NHL official API",
       "status": "ok",
-      "last_ok": "Dec 20, 9:17 PM PT",
+      "last_ok": "Dec 21, 12:58 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "MoneyPuck expected goals",
       "status": "ok",
-      "last_ok": "Dec 20, 9:17 PM PT",
+      "last_ok": "Dec 21, 12:58 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "BartTorvik T-Rank",
       "status": "ok",
       "last_ok": "Dec 20, 9:17 PM PT",
-      "note": "cached between runs; refreshed when stale"
+      "note": "BartTorvik T-Rank refused the request; using the last saved copy"
     },
     {
       "name": "bettingedge.grok.me public pages",
       "status": "ok",
-      "last_ok": "Dec 20, 9:17 PM PT",
+      "last_ok": "Dec 21, 12:58 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "FanDuel Sportsbook direct (lines and props)",
       "status": "ok",
-      "last_ok": "Dec 20, 9:17 PM PT",
+      "last_ok": "Dec 21, 12:58 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "NBA official injury report",
       "status": "ok",
-      "last_ok": "Dec 20, 9:17 PM PT",
+      "last_ok": "Dec 21, 12:58 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
@@ -88,19 +88,19 @@
     {
       "name": "ScoresAndOdds public splits (cross-check)",
       "status": "ok",
-      "last_ok": "Dec 20, 9:17 PM PT",
+      "last_ok": "Dec 21, 12:58 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "Open-Meteo weather and geocoding (football)",
       "status": "ok",
-      "last_ok": "Dec 20, 9:17 PM PT",
+      "last_ok": "Dec 21, 12:58 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "ESPN UFC fight cards and results",
       "status": "ok",
-      "last_ok": "Dec 20, 9:17 PM PT",
+      "last_ok": "Dec 21, 12:58 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
@@ -129,22 +129,22 @@
     }
   ],
   "coverage": {
-    "games_total": 65,
-    "games_with_injury_data": 0,
-    "games_with_opening_line": 53,
-    "games_with_public_split": 45,
-    "games_with_goalie_or_lineup_info": 0,
-    "note": "65 games on the board (today and tomorrow, Pacific). The other counts are how many of those games have each kind of data."
+    "games_total": 158,
+    "games_with_injury_data": 60,
+    "games_with_opening_line": 55,
+    "games_with_public_split": 51,
+    "games_with_goalie_or_lineup_info": 5,
+    "note": "158 games on the board (today and tomorrow, Pacific). The other counts are how many of those games have each kind of data."
   },
   "history": {
     "backtest_games": 10947,
     "seasons": "2025-26 (tuning) and 2026-27 to date (out-of-sample test)",
-    "settled_picks": 209,
-    "settled_moves": 2521
+    "settled_picks": 210,
+    "settled_moves": 2876
   },
   "clv": {
     "avg": "+0.46",
-    "samples": 204,
+    "samples": 205,
     "note": "Average points (spreads/totals) or percent (moneylines) beaten vs the closing line. Needs a few hundred samples before it means much."
   },
   "changes": [
