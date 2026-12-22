@@ -1,5 +1,8 @@
 # locksAI changelog
 
+## Dec 22, 2026 (Odds API sweep timing)
+- 2026-12-22 | The Odds API free credits now go to the sharpest times of day | Live sweeps only run in two Pacific windows, 8:00-11:30 AM PT (morning lines) and 3:00-5:30 PM PT (pre-tip Pinnacle lines); every other run (midnight early picks, nightly rebuilds, midday and evening checks) reuses the saved rows for 0 credits. A sport with no game still to start on today's Pacific slate (checked on the free ESPN scoreboard, saved Odds API rows from today as fallback, otherwise assumed to have games) is skipped as "skipped: no games today". The morning window keeps a pre-tip reserve of 3 credits per active sport, and sports are swept ncaab, nba, nhl, nfl. Daily cap raised from 12 to 15 with a monthly pace guard: min(15, ceil((remaining - 40) / Pacific days left in the month)), and the 40-credit reserve floor is unchanged. ODDS_API_FORCE=1 or refresh(force=True) ignores the windows and the morning reserve, never the caps. odds_api_status.json gains a sweep_plan block; existing keys unchanged.
+
 ## Dec 22, 2026 (KenPom ratings + The Odds API)
 - 2026-12-22 | KenPom ratings added to the NCAAB rating blend trial and The Odds API added for Pinnacle and US sportsbook lines | KenPom login verified live (365 D-I teams); when KenPom is available the NCAAB blend trial uses KenPom 35%, BartTorvik 35%, ESPN BPI 15%, Haslametrics 15%, otherwise the original 50/25/25 blend, with the BartTorvik-primary model kept as the control. The Odds API free tier (500 requests a month) logs Pinnacle and US book lines for NBA, NCAAB, NHL and NFL, limited to 12 credits a day with a 40-request reserve.
 

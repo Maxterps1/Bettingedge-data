@@ -6,10 +6,23 @@ bookmakers=pinnacle,draftkings,fanduel,betmgm,betrivers,williamhill_us with mark
 x-requests-last = 3 per sport. /v4/sports is free (cost 0).
 
 Budget guards (data_cache/odds_api_budget.json):
-  * DAILY_CREDIT_CAP = 12 credits per Pacific day (4 sports x 3 credits = one full sweep a day)
-  * RESERVE_FLOOR = 40: never spend when x-requests-remaining would drop to 40 or below
+  * DAILY_CREDIT_CAP = 15 credits per Pacific day at most (lowered by the monthly pace guard)
+  * monthly pace guard: daily cap = min(15, ceil((remaining - RESERVE_FLOOR) / Pacific days left in the calendar month,
+    today included)), so the month is spread evenly and never runs dry
+  * RESERVE_FLOOR = 40: never spend when x-requests-remaining would drop below 40
   * TTL_MIN = 60: a sport cached less than 60 minutes ago is reused, no request
   * HARD_MONTHLY_STOP: remaining <= 5 refuses everything
+
+Sweep timing (refresh(), added 2026-12-22):
+  * live sweeps only inside two Pacific windows: morning 8:00-11:30 AM PT and pre-tip 3:00-5:30 PM PT.
+    Outside them (midnight run, nightly rebuilds, evening checks) the saved rows are reused, 0 credits.
+  * the morning window may only spend credits above the pre-tip reserve (3 credits per sport that still has a game
+    left to start today), so the 3:30 PM PT pre-tip Pinnacle sweep is never starved by the morning sweep.
+  * a sport with no game left to start on today's Pacific date (e.g. NFL on Tue/Wed/Fri/Sat) is skipped
+    ("skipped: no games today") and its saved rows are still served. Schedule = free ESPN scoreboard; if the
+    schedule can't be read and the saved Odds API rows are from today, those decide; otherwise assume games.
+  * sports are swept in priority order ncaab, nba, nhl, nfl when credits are limited.
+  * ODDS_API_FORCE=1 (or refresh(force=True)) ignores the windows and the morning reserve, never the caps/floor.
 Key: ODDS_API_KEY from the environment or the private /workspace/betting-model/.env (never committed or printed).
 Without a key (GitHub Actions) every call is a no-op and the cached copy, if any, is returned.
 
@@ -34,7 +47,9 @@ SPORTS = {"nba": "basketball_nba", "ncaab": "basketball_ncaab", "nhl": "icehocke
 BOOKMAKERS = ["pinnacle", "draftkings", "fanduel", "betmgm", "betrivers", "williamhill_us"]
 MARKETS = ["h2h", "spreads", "totals"]
 COST_PER_CALL = 3
-DAILY_CREDIT_CAP = 12
+DAILY_CREDIT_CAP = 15          # ceiling; the pace guard can lower it
+DAILY_CREDIT_CAP_LEGACY = 12   # value before 2026-12-22 (kept for reference)
+MONTHLY_QUOTA = 500
 RESERVE_FLOOR = 40
 HARD_MONTHLY_STOP = 5
 TTL_MIN = 60.0
@@ -42,6 +57,13 @@ BUDGET = CACHE / "odds_api_budget.json"
 LATEST = CACHE / "odds_api_latest.json"
 SHARP_DB = ROOT / "history" / "sharp_lines.sqlite"
 PT = ZoneInfo("America/Los_Angeles")
+# live sweep windows, Pacific minutes of day, [start, end)
+WINDOWS = {"morning": (8 * 60, 11 * 60 + 30), "pre_tip": (15 * 60, 17 * 60 + 30)}
+PRIORITY = ["ncaab", "nba", "nhl", "nfl"]
+HORIZON_H = 24.0          # late evening (after 9 PM PT) only: also count games starting within 24 h
+ESPN = "https://site.api.espn.com/apis/site/v2/sports"
+ESPN_PATHS = {"nba": ("basketball/nba", ""), "ncaab": ("basketball/mens-college-basketball", "&groups=50&limit=500"),
+              "nhl": ("hockey/nhl", ""), "nfl": ("football/nfl", "")}
 BOOK_NAMES = {"pinnacle": "Pinnacle", "draftkings": "DraftKings", "fanduel": "FanDuel", "betmgm": "BetMGM",
               "betrivers": "BetRivers", "williamhill_us": "Caesars"}
 
@@ -100,10 +122,54 @@ def budget(path: Path | None = None) -> dict:
     return b
 
 
-def can_spend(b: dict, cost: int = COST_PER_CALL) -> tuple:
-    """(ok, reason) under the daily cap and reserve floor."""
-    if int(b.get("daily_used", 0)) + cost > DAILY_CREDIT_CAP:
-        return False, f"daily cap reached ({b.get('daily_used', 0)}/{DAILY_CREDIT_CAP} credits today)"
+# ------------------------------------------------------------------------------------------- sweep timing
+def _pt_now(now: dt.datetime | None = None) -> dt.datetime:
+    if now is None:
+        return dt.datetime.now(PT)
+    if now.tzinfo is None:
+        now = now.replace(tzinfo=PT)
+    return now.astimezone(PT)
+
+
+def window_of(now: dt.datetime | None = None) -> str | None:
+    """'morning' (8:00-11:30 AM PT), 'pre_tip' (3:00-5:30 PM PT) or None (outside both, reuse saved rows)."""
+    t = _pt_now(now)
+    m = t.hour * 60 + t.minute
+    for name, (a, b) in WINDOWS.items():
+        if a <= m < b:
+            return name
+    return None
+
+
+def force_enabled(force: bool = False) -> bool:
+    return bool(force) or os.environ.get("ODDS_API_FORCE", "").strip().lower() in {"1", "true", "yes"}
+
+
+def days_left_in_month(now: dt.datetime | None = None) -> int:
+    """Pacific calendar days left in the month, today included."""
+    import calendar
+    d = _pt_now(now).date()
+    return calendar.monthrange(d.year, d.month)[1] - d.day + 1
+
+
+def daily_cap(b: dict, now: dt.datetime | None = None) -> int:
+    """min(DAILY_CREDIT_CAP, (remaining - RESERVE_FLOOR) // days left in the Pacific month); never negative."""
+    rem = b.get("remaining")
+    if rem is None:
+        return DAILY_CREDIT_CAP
+    spare = int(rem) - RESERVE_FLOOR
+    if spare <= 0:
+        return 0
+    days = max(1, days_left_in_month(now))
+    pace = -(-spare // days)          # ceil: even share of the spendable credits per remaining day
+    return max(0, min(DAILY_CREDIT_CAP, pace))
+
+
+def can_spend(b: dict, cost: int = COST_PER_CALL, cap: int | None = None) -> tuple:
+    """(ok, reason) under the daily cap (pace-guarded when given) and reserve floor."""
+    cap = DAILY_CREDIT_CAP if cap is None else int(cap)
+    if int(b.get("daily_used", 0)) + cost > cap:
+        return False, f"daily cap reached ({b.get('daily_used', 0)}/{cap} credits today)"
     rem = b.get("remaining")
     if rem is not None:
         rem = int(rem)
@@ -112,6 +178,71 @@ def can_spend(b: dict, cost: int = COST_PER_CALL) -> tuple:
         if rem - cost < RESERVE_FLOOR:
             return False, f"reserve floor ({rem} left, floor {RESERVE_FLOOR})"
     return True, ""
+
+
+def _parse_iso(s) -> dt.datetime | None:
+    try:
+        t = dt.datetime.fromisoformat(str(s).replace("Z", "+00:00"))
+        return t if t.tzinfo else t.replace(tzinfo=dt.timezone.utc)
+    except (TypeError, ValueError):
+        return None
+
+
+def _counts_today(start: dt.datetime, now_pt: dt.datetime) -> bool:
+    """Not started yet and on today's Pacific date (or starting within HORIZON_H hours, e.g. just after midnight)."""
+    if start < now_pt - dt.timedelta(minutes=10):
+        return False
+    # today's Pacific slate; after 9 PM PT also games starting within HORIZON_H (just after midnight PT)
+    if start.astimezone(PT).date() == now_pt.date():
+        return True
+    return now_pt.hour >= 21 and start <= now_pt + dt.timedelta(hours=HORIZON_H)
+
+
+def _espn_starts(sport: str, day: dt.date, getter=None) -> list | None:
+    """Start times (aware) of ESPN scoreboard events for a date; None on failure. Free, cached 30 min."""
+    path, extra = ESPN_PATHS[sport]
+    url = f"{ESPN}/{path}/scoreboard?dates={day:%Y%m%d}{extra}"
+    try:
+        if getter is None:
+            from .fetch import get_json
+            data = get_json(url, f"espn_{sport}_sb", max_age_s=1800, source=f"ESPN {sport} scoreboard")
+        else:
+            data = getter(url)
+    except Exception:
+        return None
+    if not isinstance(data, dict) or not isinstance(data.get("events"), list):
+        return None
+    out = []
+    for e in data["events"]:
+        t = _parse_iso((e or {}).get("date"))
+        if t is not None:
+            out.append(t)
+    return out
+
+
+def games_left_today(sport: str, now: dt.datetime | None = None, latest_path: Path | None = None,
+                     espn_getter=None) -> tuple:
+    """(count or None, source). Games of `sport` still to start today (PT). None = unknown -> caller assumes games."""
+    now_pt = _pt_now(now)
+    starts, ok = [], False
+    for day in (now_pt.date(), now_pt.date() + dt.timedelta(days=1)):
+        got = _espn_starts(sport, day, espn_getter)
+        if got is not None:
+            ok = True
+            starts += got
+    if ok:
+        return sum(1 for t in starts if _counts_today(t, now_pt)), "espn"
+    # fallback: saved Odds API rows, only if they were pulled today (PT)
+    latest = (_read(latest_path or LATEST).get(sport) or {})
+    ft = _parse_iso(latest.get("fetched_at"))
+    if ft is not None and ft.astimezone(PT).date() == now_pt.date() and isinstance(latest.get("events"), list):
+        n = 0
+        for e in latest["events"]:
+            t = _parse_iso(e.get("start"))
+            if t is not None and _counts_today(t, now_pt):
+                n += 1
+        return n, "saved_odds_api_rows"
+    return None, "unknown"
 
 
 def _fresh(b: dict, sport: str, ttl_min: float) -> bool:
@@ -170,7 +301,7 @@ def parse_response(data) -> list:
 
 # ------------------------------------------------------------------------------------------- fetching
 def fetch_sport(sport: str, ttl_min: float = TTL_MIN, force: bool = False, budget_path: Path | None = None,
-                latest_path: Path | None = None, getter=None) -> dict:
+                latest_path: Path | None = None, getter=None, cap: int | None = None) -> dict:
     """{'sport', 'events': [...], 'source': 'cache'|'live'|'none', 'note'}. Never raises."""
     bp, lp = Path(budget_path or BUDGET), Path(latest_path or LATEST)
     b = budget(bp)
@@ -182,7 +313,7 @@ def fetch_sport(sport: str, ttl_min: float = TTL_MIN, force: bool = False, budge
     if not key:
         return {"sport": sport, "events": cached.get("events") or [], "source": "cache" if cached else "none",
                 "note": "not_configured"}
-    ok, why = can_spend(b)
+    ok, why = can_spend(b, cap=daily_cap(b) if cap is None else cap)
     if not ok:
         b["last_skip"] = {"at": _now(), "sport": sport, "reason": why}
         _write(bp, b)
@@ -260,16 +391,75 @@ def store(results: dict, db: Path | None = None, ts: str | None = None) -> dict:
     return {"pinnacle_rows": n_pin, "book_rows": n_all}
 
 
-def refresh(sports: list | None = None, ttl_min: float = TTL_MIN, store_rows: bool = True) -> dict:
-    """Fetch (or reuse) the active sports and store fresh live pulls. Fail-soft; returns a summary."""
+def _saved(sport: str, latest_path: Path | None, note: str) -> dict:
+    cached = _read(latest_path or LATEST).get(sport) or {}
+    return {"sport": sport, "events": cached.get("events") or [], "source": "cache" if cached else "none",
+            "note": note}
+
+
+def refresh(sports: list | None = None, ttl_min: float = TTL_MIN, store_rows: bool = True, force: bool = False,
+            now: dt.datetime | None = None, budget_path: Path | None = None, latest_path: Path | None = None,
+            status_path: Path | None = None, getter=None, schedule=None, db: Path | None = None) -> dict:
+    """Fetch (or reuse) the active sports and store fresh live pulls. Fail-soft; returns a summary.
+
+    Live Odds API calls only happen inside the Pacific sweep windows (morning 8:00-11:30 AM, pre-tip 3:00-5:30 PM)
+    unless forced, only for sports with games still to start today, and only within the pace-guarded daily cap,
+    keeping a pre-tip reserve during the morning window. Everything else reuses the saved rows (0 credits)."""
     sports = sports or list(SPORTS)
+    bp, lp = Path(budget_path or BUDGET), Path(latest_path or LATEST)
+    sp_path = Path(status_path or (CACHE / "odds_api_status.json"))
+    now_pt = _pt_now(now)
+    forced = force_enabled(force)
+    win = window_of(now_pt)
+    b = budget(bp)
+    cap = daily_cap(b, now_pt)
+    order = [s for s in PRIORITY if s in sports] + [s for s in sports if s not in PRIORITY]
     out = {"configured": configured(), "sports": {}, "live": 0}
+    plan = {"window": win or "outside", "forced": forced, "daily_cap": cap,
+            "days_left_in_month": days_left_in_month(now_pt), "at_pt": now_pt.strftime("%Y-%m-%d %H:%M PT"),
+            "games_left_today": {}, "schedule_source": {}}
     to_store = {}
+    live_ok = configured()
+    results = {}
+
+    # schedule check (free) only when a live call could happen at all
+    left = {}
+    if live_ok and (win or forced):
+        for sp in order:
+            try:
+                n, src = (schedule(sp) if schedule is not None else
+                          games_left_today(sp, now_pt, latest_path=lp))
+            except Exception:
+                n, src = None, "unknown"
+            left[sp] = n
+            plan["games_left_today"][sp] = n
+            plan["schedule_source"][sp] = src
+    active = [sp for sp in order if left.get(sp) is None or left.get(sp, 1) > 0]
+    reserve = COST_PER_CALL * len(active) if (win == "morning" and not forced) else 0
+    plan["pre_tip_reserve"] = reserve
+    morning_limit = max(0, cap - reserve)
+
+    for sp in order:
+        res = None
+        if live_ok and not (win or forced):
+            res = _saved(sp, lp, "skipped: outside sweep windows (8:00-11:30 AM, 3:00-5:30 PM PT); saved rows reused")
+        elif live_ok and sp in left and left[sp] == 0:
+            res = _saved(sp, lp, "skipped: no games today")
+        elif live_ok and win == "morning" and not forced:
+            bb = budget(bp)
+            cached = _read(lp).get(sp) or {}
+            fresh = cached.get("events") is not None and _fresh(bb, sp, ttl_min)
+            if not fresh and int(bb.get("daily_used", 0)) + COST_PER_CALL > morning_limit:
+                res = _saved(sp, lp, f"skipped: morning reserve for the 3:30 PM PT pre-tip sweep "
+                                    f"({bb.get('daily_used', 0)} used, morning limit {morning_limit} of {cap})")
+        if res is None:
+            try:
+                res = fetch_sport(sp, ttl_min=ttl_min, budget_path=bp, latest_path=lp, getter=getter, cap=cap)
+            except Exception as e:
+                res = {"sport": sp, "events": [], "source": "none", "note": f"error ({type(e).__name__})"}
+        results[sp] = res
     for sp in sports:
-        try:
-            res = fetch_sport(sp, ttl_min=ttl_min)
-        except Exception as e:
-            res = {"sport": sp, "events": [], "source": "none", "note": f"error ({type(e).__name__})"}
+        res = results[sp]
         evs = res.get("events") or []
         out["sports"][sp] = {"source": res.get("source"), "note": res.get("note"), "events": len(evs),
                              "with_pinnacle": sum(1 for e in evs if "pinnacle" in e.get("books", {})),
@@ -279,17 +469,17 @@ def refresh(sports: list | None = None, ttl_min: float = TTL_MIN, store_rows: bo
             to_store[sp] = evs
     if store_rows and to_store:
         try:
-            out["stored"] = store(to_store)
+            out["stored"] = store(to_store, db=db)
         except Exception as e:
             out["stored"] = {"error": type(e).__name__}
-    b = budget()
+    b = budget(bp)
     out.update({"remaining": b.get("remaining"), "used": b.get("used"), "daily_used": b.get("daily_used"),
-                "last_fetch": b.get("last_fetch")})
-    st = _read(CACHE / "odds_api_status.json")
+                "last_fetch": b.get("last_fetch"), "sweep_plan": plan})
+    st = _read(sp_path)
     st.update(out)
     st["updated_at"] = _now()
     st["updated_epoch"] = time.time()
-    _write(CACHE / "odds_api_status.json", st)
+    _write(sp_path, st)
     return out
 
 

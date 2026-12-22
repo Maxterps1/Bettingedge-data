@@ -176,11 +176,12 @@ def test_odds_api_budget_daily_cap_and_reserve(monkeypatch, tmp_path):
     # cached within TTL: no new request
     r = odds_api.fetch_sport("nba", getter=getter, **p)
     assert r["source"] == "cache" and len(calls) == 1
-    # daily cap: 4 calls x 3 = 12 credits
+    # daily cap: 5 calls x 3 = 15 credits (raised from 12 on 2026-12-22; pace guard can lower it)
     for sp in ("ncaab", "nhl", "nfl"):
         assert odds_api.fetch_sport(sp, getter=getter, **p)["source"] == "live"
-    r = odds_api.fetch_sport("nba", getter=getter, force=True, **p)
-    assert r["source"] == "cache" and "daily cap" in r["note"] and len(calls) == 4
+    assert odds_api.fetch_sport("nba", getter=getter, force=True, **p)["source"] == "live"
+    r = odds_api.fetch_sport("ncaab", getter=getter, force=True, **p)
+    assert r["source"] == "cache" and "daily cap" in r["note"] and len(calls) == 5
     # reserve floor
     ok, why = odds_api.can_spend({"daily_used": 0, "remaining": 42})
     assert not ok and "reserve" in why
