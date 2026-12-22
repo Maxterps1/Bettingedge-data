@@ -152,6 +152,18 @@ def attach(doc: dict, by_sport: dict[str, list[dict]]) -> int:
     return n
 
 
+def _enrich_odds_api(doc: dict) -> None:
+    """2026-12-22: fill missing Pinnacle reference lines and US book quotes from the saved Odds API rows in
+    history/sharp_lines.sqlite (table odds_api). Reads the database only; never calls The Odds API."""
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+        from betting_model import odds_api_lines
+        st = odds_api_lines.enrich_odds_doc(doc)
+        print("odds_api enrichment:", {k: v for k, v in st.items() if k != "snapshots"})
+    except Exception as e:
+        print(f"odds_api enrichment skipped ({type(e).__name__})")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", default=os.environ.get("BE_DATA_REPO", "/workspace/bettingedge-data-repo"))
@@ -175,8 +187,13 @@ def main() -> int:
                 status.append(f"{name} {sp} failed ({type(e).__name__})")
     if not any(by.values()):
         print("reference_lines: every source failed, odds_check.json left as is:", "; ".join(status))
+        _enrich_odds_api(doc)
+        tmp = path.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
+        tmp.replace(path)
         return 0
     n = attach(doc, by)
+    _enrich_odds_api(doc)
     try:   # 2026-12-15: keep every Pinnacle/Bovada snapshot (openers and closers) for book_intel.py
         sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
         from betting_model.book_intel import log_reference

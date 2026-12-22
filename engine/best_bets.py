@@ -146,6 +146,8 @@ def feed_rows(sport: str, game: dict, odds: dict, prm: dict) -> tuple[list[dict]
         if sh is not None and v is not None and abs(v - sh) < 1e-9:
             team = str(l.get("spread", "")).rsplit(" ", 1)[0].strip()
             keep("sp_home" if team == home else "sp_away", l.get("spread_odds"), l.get("book"))
+            if l.get("spread_other_odds") not in (None, "") and team in (home, away):   # other side (Odds API rows)
+                keep("sp_away" if team == home else "sp_home", l.get("spread_other_odds"), l.get("book"))
         try:
             if tot is not None and abs(float(l.get("total")) - tot) < 1e-9:
                 keep("over", l.get("over_odds"), l.get("book"))
@@ -177,10 +179,19 @@ def feed_rows(sport: str, game: dict, odds: dict, prm: dict) -> tuple[list[dict]
         row["spread_odds_home"], row["spread_odds_away"] = row["best_spread_home_odds"], row["best_spread_away_odds"]
     if tot is not None:
         row["best_over_odds"], row["best_over_book"] = price("over", "total over")
-        row["best_under_odds"], row["best_under_book"] = -110.0, "assumed -110"
-        row["over_odds"], row["under_odds"] = row["best_over_odds"], -110.0
-        if "over" in best:
-            assumed.append("total under")
+        for l in odds.get("lines", []):   # under prices when a book lists them (Odds API rows carry under_odds)
+            try:
+                if tot is not None and abs(float(l.get("total")) - tot) < 1e-9 and l.get("under_odds") not in (None, ""):
+                    keep("under", l.get("under_odds"), l.get("book"))
+            except (TypeError, ValueError):
+                pass
+        if "under" in best:
+            row["best_under_odds"], row["best_under_book"] = best["under"]
+        else:
+            row["best_under_odds"], row["best_under_book"] = -110.0, "assumed -110"
+            if "over" in best:
+                assumed.append("total under")
+        row["over_odds"], row["under_odds"] = row["best_over_odds"], row["best_under_odds"]
     if ml_probs:
         row["best_ml_home_odds"], row["best_ml_home_book"] = price("ml_home", "moneyline")
         row["best_ml_away_odds"], row["best_ml_away_book"] = price("ml_away", "moneyline")
@@ -219,8 +230,12 @@ def current_quote(odds: dict, r: dict) -> tuple[bool, float | None, str | None]:
             quoted = True
             if team == r["side"]:
                 p = parse_american(l.get("spread_odds"))
-                if p is not None and (best is None or p > best):
-                    best, book = p, l.get("book")
+            elif l.get("spread_other_odds") not in (None, "") and r["side"] in (home, away):
+                p = parse_american(l.get("spread_other_odds"))   # the other side's price (Odds API rows carry both)
+            else:
+                p = None
+            if p is not None and (best is None or p > best):
+                best, book = p, l.get("book")
         elif r["market"] == "total":
             try:
                 if abs(float(l.get("total")) - float(r["line_value"])) > 1e-9:
@@ -230,8 +245,12 @@ def current_quote(odds: dict, r: dict) -> tuple[bool, float | None, str | None]:
             quoted = True
             if r["side"] == "Over":
                 p = parse_american(l.get("over_odds"))
-                if p is not None and (best is None or p > best):
-                    best, book = p, l.get("book")
+            elif r["side"] == "Under" and l.get("under_odds") not in (None, ""):
+                p = parse_american(l.get("under_odds"))
+            else:
+                p = None
+            if p is not None and (best is None or p > best):
+                best, book = p, l.get("book")
         else:  # moneyline
             p = parse_american(l.get("moneyline_home" if r["side"] == home else "moneyline_away"))
             if p is not None:
@@ -248,7 +267,14 @@ def build_candidates(docs: dict, model_run: pd.DataFrame, now: dt.datetime, spor
     from betting_model.odds import expected_value
     warns: list[str] = []
     games = (docs.get("games") or {}).get("games", [])
-    odds_by = {norm(g["game"]): g for g in (docs.get("odds_check") or {}).get("games", [])}
+    odds_doc = docs.get("odds_check") or {}
+    try:   # 2026-12-22: saved Odds API rows (history/sharp_lines.sqlite odds_api; no API call): Pinnacle reference where
+        # odds_check has none, missing US books / away-spread / under prices for shopping. In memory only.
+        from betting_model import odds_api_lines
+        odds_doc, _oa_stats = odds_api_lines.enrich_copy(odds_doc, now=now)
+    except Exception:
+        pass
+    odds_by = {norm(g["game"]): g for g in odds_doc.get("games", [])}
     inj_by = {norm(g["game"]): g for g in (docs.get("injuries") or {}).get("games", [])}
     pub_by = {norm(g["game"]): g for g in (docs.get("public") or {}).get("games", []) if isinstance(g, dict) and g.get("game")}
     mv_by: dict[str, list] = {}
