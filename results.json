@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T08:17:31Z",
+  "updated_at": "2026-12-22T08:36:09Z",
   "record": {
     "wins": 109,
     "losses": 114,
@@ -3351,6 +3351,138 @@
         }
       },
       {
+        "key": "shadow_cbb_luck_regression_fade",
+        "label": "CBB KenPom luck regression fade (fading high-luck teams, especially favorites)",
+        "status": "tracking only",
+        "started": "2026-12-22",
+        "control": "all other graded NCAAB spread / moneyline plays",
+        "rule": "shadow-only (never changes picks or bet size): worth a live trial only if, over 30+ graded plays, its ROI beats the other plays by 2+ points and it beats the close more than 52% of the time",
+        "evidence": "tracked graded plays so far: matched 7 (1-6-0, -5.07 units, -72.5% ROI, beat the close 14%) vs other plays 140 (75-65-0, +24.62 units, +17.6% ROI, beat the close 42%); 6 plays could not be checked (needed line or schedule data missing). Shadow-only, added Dec 22, 2026.",
+        "control_rec": {
+          "plays": 140,
+          "wins": 75,
+          "losses": 65,
+          "pushes": 0,
+          "units": "+24.62",
+          "roi": "+17.6%",
+          "clv_pct": "42%",
+          "clv_plays": 137,
+          "units_sized": "+21.04",
+          "staked_sized": "113.00"
+        },
+        "trial_rec": {
+          "plays": 7,
+          "wins": 1,
+          "losses": 6,
+          "pushes": 0,
+          "units": "-5.07",
+          "roi": "-72.5%",
+          "clv_pct": "14%",
+          "clv_plays": 7,
+          "units_sized": "-4.32",
+          "staked_sized": "6.25"
+        }
+      },
+      {
+        "key": "shadow_cbb_pace_mismatch_under",
+        "label": "CBB pace-mismatch Unders (slow-tempo team vs fast-tempo team)",
+        "status": "tracking only",
+        "started": "2026-12-22",
+        "control": "all other graded NCAAB total plays",
+        "rule": "shadow-only (never changes picks or bet size): worth a live trial only if, over 30+ graded plays, its ROI beats the other plays by 2+ points and it beats the close more than 52% of the time",
+        "evidence": "tracked graded plays so far: matched 0 (0-0-0, +0.00 units) vs other plays 16 (5-11-0, -6.28 units, -39.3% ROI, beat the close 13%). Shadow-only, added Dec 22, 2026.",
+        "control_rec": {
+          "plays": 16,
+          "wins": 5,
+          "losses": 11,
+          "pushes": 0,
+          "units": "-6.28",
+          "roi": "-39.3%",
+          "clv_pct": "13%",
+          "clv_plays": 15,
+          "units_sized": "-5.71",
+          "staked_sized": "13.00"
+        },
+        "trial_rec": {
+          "plays": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "units": "+0.00",
+          "roi": "",
+          "clv_pct": "",
+          "clv_plays": 0,
+          "units_sized": "",
+          "staked_sized": ""
+        }
+      },
+      {
+        "key": "shadow_cbb_conf_home_dog",
+        "label": "CBB conference-play home underdogs vs ranked / name-brand visitors",
+        "status": "tracking only",
+        "started": "2026-12-22",
+        "control": "all other graded NCAAB spread / moneyline plays",
+        "rule": "shadow-only (never changes picks or bet size): worth a live trial only if, over 30+ graded plays, its ROI beats the other plays by 2+ points and it beats the close more than 52% of the time",
+        "evidence": "tracked graded plays so far: matched 1 (1-0-0, +0.91 units, +90.9% ROI, beat the close 0%) vs other plays 149 (75-74-0, +15.64 units, +10.5% ROI, beat the close 41%); 3 plays could not be checked (needed line or schedule data missing). Shadow-only, added Dec 22, 2026.",
+        "control_rec": {
+          "plays": 149,
+          "wins": 75,
+          "losses": 74,
+          "pushes": 0,
+          "units": "+15.64",
+          "roi": "+10.5%",
+          "clv_pct": "41%",
+          "clv_plays": 146,
+          "units_sized": "+14.97",
+          "staked_sized": "121.00"
+        },
+        "trial_rec": {
+          "plays": 1,
+          "wins": 1,
+          "losses": 0,
+          "pushes": 0,
+          "units": "+0.91",
+          "roi": "+90.9%",
+          "clv_pct": "0%",
+          "clv_plays": 1,
+          "units_sized": "",
+          "staked_sized": ""
+        }
+      },
+      {
+        "key": "shadow_cbb_small_major_pinnacle_steam",
+        "label": "Mid- and low-major CBB Pinnacle steam (1.5+ pt Pinnacle move) vs slow US books",
+        "status": "tracking only",
+        "started": "2026-12-22",
+        "control": "all other graded mid- and low-major NCAAB plays",
+        "rule": "shadow-only (never changes picks or bet size): worth a live trial only if, over 30+ graded plays, its ROI beats the other plays by 2+ points and it beats the close more than 52% of the time",
+        "evidence": "tracked graded plays so far: matched 0 (0-0-0, +0.00 units) vs other plays 3 (3-0-0, +2.79 units, +93.2% ROI, beat the close 0%); 84 plays could not be checked (needed line or schedule data missing). Shadow-only, added Dec 22, 2026.",
+        "control_rec": {
+          "plays": 3,
+          "wins": 3,
+          "losses": 0,
+          "pushes": 0,
+          "units": "+2.79",
+          "roi": "+93.2%",
+          "clv_pct": "0%",
+          "clv_plays": 3,
+          "units_sized": "+2.79",
+          "staked_sized": "3.00"
+        },
+        "trial_rec": {
+          "plays": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "units": "+0.00",
+          "roi": "",
+          "clv_pct": "",
+          "clv_plays": 0,
+          "units_sized": "",
+          "staked_sized": ""
+        }
+      },
+      {
         "key": "nba_player_lineup",
         "label": "NBA player-based lineup ratings",
         "status": "trial",
@@ -3649,6 +3781,16 @@
           "units_sized": "",
           "staked_sized": ""
         }
+      },
+      {
+        "key": "ncaab_totals_blend",
+        "label": "NCAAB totals blend (KenPom AdjO/AdjD/AdjT 35% + BartTorvik total 35% + Haslametrics 30%, moved halfway)",
+        "status": "trial",
+        "started": "2026-12-22",
+        "control": "old total (BartTorvik total projection with BPI/Haslametrics backup), kept as proj_total_control",
+        "rule": "rolled back automatically if, after 150+ graded games, its average total error is worse than the old model's by 0.3+ points",
+        "evidence": "no graded games yet; logging started Dec 22, 2026",
+        "games": 0
       }
     ],
     "freeze": {

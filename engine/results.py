@@ -60,8 +60,8 @@ def settle(date: dt.date, out: Path, write_feed: bool = True) -> dict:
     rp.write_text(daily_report(date, doc, extra, n, imported))
     try:  # 2026-12-22: Pinnacle closes / US book moves from saved Odds API rows + CLV vs Pinnacle close (no API call)
         from betting_model import odds_api_tracking
-        _oa = odds_api_tracking.record()
-        doc["odds_api_tracking"] = {k: v for k, v in _oa.items() if k not in ("plays", "game_rows")}
+        _oa = odds_api_tracking.record()   # history/odds_api_tracking.json (results.json top-level keys are fixed)
+        print("odds_api tracking:", {k: v for k, v in _oa.items() if k not in ("plays", "game_rows", "note")})
     except Exception as e:
         print(f"odds_api tracking skipped: {e!r}")
     out_docs = {"results": doc}
