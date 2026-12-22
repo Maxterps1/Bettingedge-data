@@ -241,8 +241,12 @@ def trank_predictions(season_year: int = 2027) -> pd.DataFrame:
     games the last nested list appears to hold the prediction made before the game. Only the current string
     is used live; the pre-game snapshot is used (labelled as such) in backtests.
     """
-    j = get_json(f"https://barttorvik.com/{season_year}_super_sked.json", "barttorvik", max_age_s=3 * 3600,
-                 source="BartTorvik super_sked")
+    try:   # Dec 21 2026: browser headers + backoff on intermittent 403s (falls back to the saved copy)
+        from .ncaab_backup import fetch_barttorvik
+        j = fetch_barttorvik(season_year)
+    except Exception:
+        j = get_json(f"https://barttorvik.com/{season_year}_super_sked.json", "barttorvik", max_age_s=3 * 3600,
+                     source="BartTorvik super_sked")
     if not j:
         return pd.DataFrame()
     rows = []

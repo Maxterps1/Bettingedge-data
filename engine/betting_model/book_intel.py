@@ -119,7 +119,7 @@ def log_reference(odds_doc: dict, ts: str | None = None, db: Path = SHARP_DB) ->
         for r in g.get("reference_lines") or []:
             sp = _f(str(r.get("spread", "")).rsplit(" ", 1)[-1]) if r.get("spread") else None
             con.execute("INSERT OR REPLACE INTO ref VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                        (ts, str(g.get("sport", "")).lower(), home.strip(), away.strip(), str(g.get("tip") or g.get("start") or g.get("date") or ""),
+                        (ts, str(g.get("sport", "")).lower(), home.strip(), away.strip(), str(g.get("tip_time") or g.get("tip") or g.get("start") or g.get("date") or ""),
                          r.get("book"), sp, r.get("spread_odds"), r.get("spread_other_odds"), _f(r.get("total")),
                          r.get("over_odds"), r.get("under_odds"), r.get("moneyline_home"), r.get("moneyline_away")))
             n += 1

@@ -132,6 +132,11 @@ def load_sport(sport: str, today: dt.date, with_lines: bool = True, with_extras:
         # prediction for games not yet played
         games["trank_margin_home"] = np.where(games.completed, games["trank_pregame_margin_home"],
                                               games["trank_margin_home"])
+        try:  # ESPN BPI + Haslametrics (+ NCAA NET) backup when BartTorvik is down and its saved copy is stale
+            from .ncaab_backup import apply_backup
+            games = apply_backup(games, today.isoformat())
+        except Exception as e:
+            log.warning("NCAAB backup ratings skipped: %r", e)
     if with_extras and sport == "nba":
         try:  # stats.nba.com point-in-time pace / efficiency (blank when the source is down)
             from .nba_stats import features_for

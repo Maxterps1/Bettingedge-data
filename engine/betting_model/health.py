@@ -138,6 +138,55 @@ def changes(limit: int = 10) -> list[dict]:
                 out.append({"date": m.group(1), "change": c, "reason": r})
     return sorted(out, key=lambda c: c["date"], reverse=True)[:limit]
 
+def _apply_fallback_notes(sources: list[dict]) -> None:
+    """Dec 21 2026: when a primary source is down but an automatic backup supplied fresh data this run, say so
+    (status ok) instead of showing the source as broken or stale."""
+    by = {x["name"]: x for x in sources}
+    try:   # NBA pace / efficiency from ESPN box scores while stats.nba.com times out
+        from .nba_stats import fallback_state
+        fb = fallback_state()
+        row = by.get("stats.nba.com (NBA pace and efficiency)")
+        if row is not None and fb.get("active") and time_fresh(fb.get("built_at"), 12):
+            when = dt.datetime.fromtimestamp(float(fb["built_at"]), TZ).strftime("%b %-d, %-I:%M %p PT")
+            latest = fb.get("latest_game") or ""
+            try:
+                latest = dt.date.fromisoformat(latest).strftime("%b %-d")
+            except ValueError:
+                pass
+            row["status"] = "ok"
+            row["note"] = _clean(f"ESPN fallback active: NBA pace and efficiency computed from ESPN box scores "
+                                 f"({fb.get('teams', 0)} teams, {fb.get('games', 0)} games, latest {latest}; built {when}) "
+                                 "while stats.nba.com is not responding")
+    except Exception:
+        pass
+    try:   # NCAAB ratings backup while BartTorvik refuses requests
+        from .ncaab_backup import backup_state
+        bb = backup_state()
+        row = by.get("BartTorvik T-Rank")
+        if row is not None and bb.get("active") and time_fresh(bb.get("built_at"), 12):
+            row["status"] = "ok"
+            row["note"] = _clean(bb.get("note") or "Backup college ratings in use while BartTorvik is unavailable")
+    except Exception:
+        pass
+    try:   # props from FanDuel direct while the Action Network props page fails or has not posted
+        from .fanduel import props_fallback_state
+        pf = props_fallback_state()
+        row = by.get("Action Network player props page")
+        if row is not None and pf.get("fanduel_lines") and time_fresh(pf.get("built_at"), 12) \
+                and (row["status"] != "ok" or pf.get("an_problem")):
+            row["status"] = "ok"
+            row["note"] = _clean(f"FanDuel direct is supplying player prop lines ({pf['fanduel_lines']} lines this run)"
+                                 + ("; the Action Network props page " + pf["an_problem"] if pf.get("an_problem") else ""))
+    except Exception:
+        pass
+
+
+def time_fresh(ts, hours: float) -> bool:
+    try:
+        return (dt.datetime.now(dt.timezone.utc).timestamp() - float(ts)) < hours * 3600
+    except (TypeError, ValueError):
+        return False
+
 
 FEED_WORDS = {"games": "the games feed", "model": "the model feed", "results": "the results feed",
               "ufc": "the UFC feed", "football_week": "the football week feed", "odds_check": "the odds check feed",
@@ -264,6 +313,7 @@ def build(coverage: dict, summary: dict, next_improvements: list[str]) -> dict:
     for name in SOURCES:
         status, note = _status(st.get(name, {}), name)
         sources.append({"name": name, "status": status, "last_ok": st.get(name, {}).get("last_ok_pt", ""), "note": _clean(note)})
+    _apply_fallback_notes(sources)
     for name, note in ALWAYS_DOWN.items():
         sources.append({"name": name, "status": "unavailable", "last_ok": "", "note": note})
     bt, seasons = backtest_games()

@@ -46,23 +46,99 @@ def _nv_home(a, b):
     return float(no_vig(a, b)[0])
 
 
+CONS_COLS_Q = "SELECT ts, sport, an_id, start_utc, home, away, spread_home, total, p_home FROM cons WHERE start_utc IS NOT NULL"
+
+
+def consensus_snapshots(lines_db: Path = LINES_DB, hist_dir: Path | None = None) -> pd.DataFrame:
+    """Consensus line snapshots from history/lines.sqlite plus the copies committed to the data repo
+    (history/backup_lines.json.gz and history/near_close/*.json.gz). Dec 21 2026: lines.sqlite is not committed and the
+    box copy stopped at Dec 19 while the backup was offline, so the Pinnacle check counted 0 game days even though
+    Pinnacle closing lines were being logged."""
+    import gzip
+    hist_dir = Path(hist_dir or (ROOT / "history"))
+    parts = []
+    if Path(lines_db).exists():
+        try:
+            l = sqlite3.connect(lines_db)
+            parts.append(pd.read_sql(CONS_COLS_Q, l))
+            l.close()
+        except Exception:
+            pass
+    cols = ["ts", "sport", "an_id", "start_utc", "home", "away", "spread_home", "total", "p_home"]
+    dirs = [hist_dir]
+    import os
+    repo_hist = Path(os.environ.get("BE_DATA_REPO", "/workspace/bettingedge-data-repo")) / "engine" / "history"
+    if repo_hist.resolve() != hist_dir.resolve() and repo_hist.exists():
+        dirs.append(repo_hist)     # the box keeps its own history/; the committed backup copies live in the data repo
+    files = [d / "backup_lines.json.gz" for d in dirs] + [f for d in dirs for f in sorted((d / "near_close").glob("*.json.gz"))]
+    for f in files:
+        if not f.exists():
+            continue
+        try:
+            d = json.load(gzip.open(f, "rt"))
+            cc = list(d.get("cons_cols") or [])
+            rows = d.get("cons") or []
+            if cc and rows:
+                df = pd.DataFrame(rows, columns=cc)
+                df = df[[c for c in cols if c in df]]
+                parts.append(df[df.start_utc.notna()])
+        except Exception:
+            continue
+    if not parts:
+        return pd.DataFrame()
+    cons = pd.concat(parts, ignore_index=True).drop_duplicates(["ts", "sport", "an_id"])
+    cons["sport"] = cons.sport.astype(str).str.lower()
+    return cons
+
+
+def attach_starts(pin: pd.DataFrame, games: pd.DataFrame) -> pd.DataFrame:
+    """Give each Pinnacle snapshot the start time of its game: the logged start when present (tip_time, logged from
+    Dec 21 2026), else the consensus game with the same teams whose start is the first one at or after the snapshot
+    (within 4 days). Before, snapshots were joined to every meeting of the same teams."""
+    pin = pin.copy()
+    logged = pd.to_datetime(pin["start"].replace("", None), utc=True, errors="coerce") if "start" in pin else pd.Series(
+        pd.NaT, index=pin.index)
+    pin["start"] = logged
+    idx: dict = {}
+    for g in games.itertuples(index=False):
+        idx.setdefault((g.sport, g.home, g.away), []).append((g.start, g.an_id))
+    starts, ids = [], []
+    for r in pin.itertuples(index=False):
+        cands = sorted(idx.get((r.sport, r.home, r.away), []), key=lambda x: x[0])
+        if pd.notna(r.start):
+            near = [c for c in cands if abs((c[0] - r.start).total_seconds()) <= 6 * 3600]
+            starts.append(r.start)
+            ids.append(near[0][1] if near else None)
+            continue
+        nxt = [c for c in cands if r.t - pd.Timedelta(hours=1) <= c[0] <= r.t + pd.Timedelta(days=4)]
+        starts.append(nxt[0][0] if nxt else pd.NaT)
+        ids.append(nxt[0][1] if nxt else None)
+    pin["start"] = pd.to_datetime(pd.Series(starts, index=pin.index), utc=True)
+    pin["an_id"] = ids
+    return pin
+
+
 def load(sharp_db: Path = SHARP_DB, lines_db: Path = LINES_DB) -> pd.DataFrame:
     """One row per (sport, home, away, start): Pinnacle anchor and close, consensus anchor, all timestamps."""
-    if not Path(sharp_db).exists() or not Path(lines_db).exists():
+    if not Path(sharp_db).exists():
         return pd.DataFrame()
     s = sqlite3.connect(sharp_db)
     pin = pd.read_sql("SELECT * FROM ref WHERE book='Pinnacle'", s)
     s.close()
     if pin.empty:
         return pd.DataFrame()
-    l = sqlite3.connect(lines_db)
-    cons = pd.read_sql("SELECT ts, sport, an_id, start_utc, home, away, spread_home, total, p_home FROM cons WHERE start_utc IS NOT NULL", l)
-    l.close()
+    cons = consensus_snapshots(lines_db, Path(sharp_db).resolve().parent)
+    if cons.empty:
+        return pd.DataFrame()
     pin["t"] = pd.to_datetime(pin.ts, utc=True)
     cons["t"] = pd.to_datetime(cons.ts, utc=True)
     cons["start"] = pd.to_datetime(cons.start_utc, utc=True, errors="coerce")
     games = cons.drop_duplicates(["sport", "home", "away", "start"])[["sport", "home", "away", "start", "an_id"]].dropna(subset=["start"])
-    pin = pin.drop(columns=["start"]).merge(games, on=["sport", "home", "away"], how="inner")
+    pin["sport"] = pin.sport.astype(str).str.lower()
+    pin = attach_starts(pin, games)
+    pin = pin[pin.an_id.notna() & pin.start.notna()]
+    if pin.empty:
+        return pd.DataFrame()
     pin = pin[pin.t <= pin.start]
     rows = []
     for (sport, home, away, start, an_id), g in pin.groupby(["sport", "home", "away", "start", "an_id"]):

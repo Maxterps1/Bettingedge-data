@@ -15,7 +15,13 @@ from collections import defaultdict
 import numpy as np
 import pandas as pd
 
-from .fetch import get_json
+import datetime as dt
+import json
+import sqlite3
+
+import requests
+
+from .config import CACHE, ROOT
 
 BASE = "https://stats.nba.com/stats/"
 HEADERS = {"User-Agent": "Mozilla/5.0 (personal research model; contact: none)", "Referer": "https://www.nba.com/",
@@ -25,14 +31,18 @@ SRC = "stats.nba.com"
 ESPN_TO_NBA = {"GS": "GSW", "NY": "NYK", "NO": "NOP", "SA": "SAS", "UTAH": "UTA", "WSH": "WAS", "PHX": "PHX"}
 
 
-def _get(endpoint: str, params: dict, max_age_s: float | None, ns: str):
+LAST_FETCH: dict = {}   # season -> {"fresh": bool, "cached_at": epoch|None, "error": str|None}
+FALLBACK_INFO: dict = {}  # written to data_cache/nba_stats_fallback.json for health.json
+
+
+def _get(endpoint: str, params: dict, max_age_s: float | None, ns: str, season: str = ""):
     import requests
     from .fetch import FAILURES, SUCCESSES, _cache_path
     import gzip
-    import json
     url = BASE + endpoint + "?" + "&".join(f"{k}={v}" for k, v in params.items())
     p = _cache_path(url, ns)
     if p.exists() and (max_age_s is None or time.time() - p.stat().st_mtime < max_age_s):
+        LAST_FETCH[season] = {"fresh": True, "cached_at": p.stat().st_mtime, "error": None}
         with gzip.open(p, "rt") as f:
             return json.load(f)
     err = None
@@ -49,6 +59,7 @@ def _get(endpoint: str, params: dict, max_age_s: float | None, ns: str):
                 with gzip.open(p, "wt") as f:
                     json.dump(data, f)
                 SUCCESSES[SRC] = SUCCESSES.get(SRC, 0) + 1
+                LAST_FETCH[season] = {"fresh": True, "cached_at": time.time(), "error": None}
                 return data
             err = f"HTTP {r.status_code}"
         except Exception as e:
@@ -59,8 +70,10 @@ def _get(endpoint: str, params: dict, max_age_s: float | None, ns: str):
         _HOST_NOTED.add("nba_stats")
         FAILURES.append({"source": SRC, "url": url, "error": err})
     if p.exists():
+        LAST_FETCH[season] = {"fresh": False, "cached_at": p.stat().st_mtime, "error": err}
         with gzip.open(p, "rt") as f:
             return json.load(f)
+    LAST_FETCH[season] = {"fresh": False, "cached_at": None, "error": err}
     return None
 
 
@@ -68,7 +81,36 @@ def team_game_log(season: str, current: bool = False) -> pd.DataFrame:
     """One row per team per game. season like '2026-27'."""
     params = {"Counter": 0, "Direction": "ASC", "LeagueID": "00", "PlayerOrTeam": "T", "Season": season,
               "SeasonType": "Regular%20Season", "Sorter": "DATE", "DateFrom": "", "DateTo": ""}
-    j = _get("leaguegamelog", params, 3 * 3600 if current else None, "nba_stats")
+    j = _get("leaguegamelog", params, 3 * 3600 if current else None, "nba_stats", season)
+    info = LAST_FETCH.get(season, {})
+    if current and not info.get("fresh", False):
+        # stats.nba.com did not answer: rebuild the current season from ESPN box scores (fresh every run)
+        try:
+            espn = espn_team_game_log(season)
+        except Exception:
+            espn = pd.DataFrame()
+        cached_latest = None
+        if j:
+            try:
+                cached_latest = max(r[j["resultSets"][0]["headers"].index("GAME_DATE")][:10] for r in j["resultSets"][0]["rowSet"])
+            except Exception:
+                cached_latest = None
+        if not espn.empty and (cached_latest is None or str(espn.date.max()) >= str(cached_latest)):
+            FALLBACK_INFO.clear()
+            FALLBACK_INFO.update({"active": True, "season": season, "games": int(espn.GAME_ID.nunique()),
+                                  "latest_game": str(espn.date.max()), "teams": int(espn.TEAM_ABBREVIATION.nunique()),
+                                  "built_at": time.time(), "stats_nba_error": info.get("error"),
+                                  "stats_nba_cached_latest": cached_latest})
+            _write_fallback_state(dict(FALLBACK_INFO))
+            return espn
+        FALLBACK_INFO.clear()
+        FALLBACK_INFO.update({"active": False, "season": season, "built_at": time.time(),
+                              "stats_nba_error": info.get("error"), "espn_failed": True})
+        _write_fallback_state(dict(FALLBACK_INFO))
+    elif current:
+        FALLBACK_INFO.clear()
+        FALLBACK_INFO.update({"active": False, "season": season, "built_at": time.time()})
+        _write_fallback_state(dict(FALLBACK_INFO))
     if not j:
         return pd.DataFrame()
     rs = j["resultSets"][0]
@@ -187,3 +229,195 @@ def features_for(games: pd.DataFrame, seasons=("2024-25", "2025-26", "2026-27"),
     few = (m.home_n < 5) | (m.away_n < 5)          # too early in the season: leave blank, the model ignores it
     m.loc[few, ["stats_total", "stats_margin", "stats_pace"]] = np.nan
     return m
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# ESPN box-score fallback (added 2026-12-21). stats.nba.com has timed out from cloud servers since Dec 15, 2026, so the
+# current-season log was frozen at the last saved copy. When stats.nba.com does not answer with fresh data, the same
+# team-game rows (FGA, OREB, TOV, FTA, PTS, MIN, date, home/away) are rebuilt from ESPN's public scoreboard (completed
+# regular-season games, one request per date) and game summaries (team box score, one request per game, stored in
+# data_cache/espn_nba_team_box.sqlite so each finished game is downloaded only once). Same possession formula after.
+# ---------------------------------------------------------------------------------------------------------------
+ESPN_SB = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates={d}"
+ESPN_SUMMARY = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event={gid}"
+ESPN_UA = {"User-Agent": "Mozilla/5.0 (personal research model; contact: none)", "Accept": "application/json"}
+ESPN_SRC = "ESPN NBA box scores (stats.nba.com fallback)"
+ESPN_DB = CACHE / "espn_nba_team_box.sqlite"
+FALLBACK_STATE = CACHE / "nba_stats_fallback.json"
+ESPN_PAUSE_S = 0.15
+
+
+def _espn_db() -> sqlite3.Connection:
+    CACHE.mkdir(parents=True, exist_ok=True)
+    con = sqlite3.connect(ESPN_DB)
+    con.execute("""CREATE TABLE IF NOT EXISTS team_box (game_id TEXT, season TEXT, date TEXT, team TEXT, opp TEXT,
+        home INTEGER, mins REAL, fga REAL, oreb REAL, tov REAL, fta REAL, pts REAL, PRIMARY KEY (game_id, team))""")
+    con.execute("CREATE TABLE IF NOT EXISTS sb_days (date TEXT PRIMARY KEY, fetched_at REAL, final INTEGER, games TEXT)")
+    return con
+
+
+def _espn_get(url: str, timeout: int = 20):
+    from .fetch import FAILURES, SUCCESSES, host_down, note_host
+    if host_down(url):
+        return None
+    for attempt in range(2):
+        try:
+            r = requests.get(url, headers=ESPN_UA, timeout=timeout)
+            note_host(url, False)
+            if r.status_code == 200:
+                SUCCESSES[ESPN_SRC] = SUCCESSES.get(ESPN_SRC, 0) + 1
+                return r.json()
+            if r.status_code in (401, 403, 404):
+                break
+        except Exception as e:
+            note_host(url, True)
+            err = repr(e)[:80]
+        time.sleep(1.0 + attempt)
+    FAILURES.append({"source": ESPN_SRC, "url": url, "error": locals().get("err", "HTTP error")})
+    return None
+
+
+def _pair_att(s) -> float:
+    try:
+        return float(str(s).split("-")[1])
+    except Exception:
+        return float("nan")
+
+
+def parse_espn_team_box(summary: dict, game_id: str, season: str, date_et: str, period: int) -> list[tuple]:
+    """Two team_box rows from an ESPN game summary (regular season). Empty if the box score is incomplete."""
+    teams = (summary.get("boxscore") or {}).get("teams") or []
+    if len(teams) != 2:
+        return []
+    mins_team = 240.0 + 25.0 * max(int(period or 4) - 4, 0)
+    rows = []
+    for t in teams:
+        st = {x.get("name"): x.get("displayValue") for x in t.get("statistics") or []}
+        try:
+            fga = _pair_att(st["fieldGoalsMade-fieldGoalsAttempted"])
+            fta = _pair_att(st["freeThrowsMade-freeThrowsAttempted"])
+            oreb = float(st["offensiveRebounds"])
+            tov = float(st.get("totalTurnovers", st.get("turnovers")))   # ESPN totalTurnovers == NBA.com TOV
+        except (KeyError, TypeError, ValueError):
+            return []
+        ab = (t.get("team") or {}).get("abbreviation") or ""
+        rows.append([game_id, season, date_et, ESPN_TO_NBA.get(ab, ab), None, 1 if t.get("homeAway") == "home" else 0,
+                     mins_team, fga, oreb, tov, fta, None])
+    if len({r[5] for r in rows}) != 2:
+        return []
+    for r in rows:
+        r[4] = next(o[3] for o in rows if o is not r)
+    return [tuple(r) for r in rows]
+
+
+def _season_start(season: str) -> dt.date:
+    return dt.date(int(season[:4]), 10, 1)
+
+
+def espn_team_game_log(season: str, today: dt.date | None = None, max_summary_fetches: int = 1500) -> pd.DataFrame:
+    """Team-game log for a season in the stats.nba.com leaguegamelog shape, built from ESPN. Regular season only."""
+    from zoneinfo import ZoneInfo
+    today = today or dt.datetime.now(ZoneInfo("America/Los_Angeles")).date()
+    con = _espn_db()
+    days = {r[0]: (r[1], r[2], json.loads(r[3] or "[]")) for r in con.execute("SELECT date, fetched_at, final, games FROM sb_days")}
+    wanted = []   # (game_id, date_et, period, scores{abbr: pts})
+    d = _season_start(season)
+    end = today + dt.timedelta(days=1)    # late Pacific games are on the next Eastern date
+    while d <= end:
+        ds = d.isoformat()
+        cached = days.get(ds)
+        # a past date whose games were all final never changes: reuse the stored list
+        if cached and cached[1] and d < today - dt.timedelta(days=1):
+            games = cached[2]
+        else:
+            j = _espn_get(ESPN_SB.format(d=d.strftime("%Y%m%d")))
+            if j is None:
+                games = cached[2] if cached else []
+            else:
+                games, all_final = [], True
+                for e in j.get("events", []) or []:
+                    if (e.get("season") or {}).get("type") != 2:
+                        continue
+                    c = (e.get("competitions") or [{}])[0]
+                    done = bool(((e.get("status") or {}).get("type") or {}).get("completed"))
+                    all_final = all_final and done
+                    if not done:
+                        continue
+                    det = dt.datetime.fromisoformat(e["date"].replace("Z", "+00:00")).astimezone(
+                        ZoneInfo("America/New_York")).date().isoformat()
+                    scores = {}
+                    for t in c.get("competitors", []):
+                        ab = (t.get("team") or {}).get("abbreviation") or ""
+                        try:
+                            scores[ESPN_TO_NBA.get(ab, ab)] = float(t.get("score"))
+                        except (TypeError, ValueError):
+                            pass
+                    games.append({"id": str(e["id"]), "date": det, "period": (e.get("status") or {}).get("period") or 4,
+                                  "scores": scores})
+                con.execute("INSERT OR REPLACE INTO sb_days VALUES (?,?,?,?)",
+                            (ds, time.time(), 1 if (all_final and d < today - dt.timedelta(days=1)) else 0,
+                             json.dumps(games)))
+                time.sleep(ESPN_PAUSE_S)
+        wanted.extend(games)
+        d += dt.timedelta(days=1)
+    con.commit()
+    have = {r[0] for r in con.execute("SELECT DISTINCT game_id FROM team_box WHERE season=?", (season,))}
+    todo = {g["id"]: g for g in wanted if g["id"] not in have}
+    fetched = 0
+    for gid, g in sorted(todo.items(), key=lambda kv: kv[1]["date"]):
+        if fetched >= max_summary_fetches:
+            break
+        s = _espn_get(ESPN_SUMMARY.format(gid=gid))
+        fetched += 1
+        time.sleep(ESPN_PAUSE_S)
+        if not s:
+            continue
+        rows = parse_espn_team_box(s, gid, season, g["date"], g.get("period") or 4)
+        for r in rows:
+            pts = (g.get("scores") or {}).get(r[3])
+            con.execute("INSERT OR REPLACE INTO team_box VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", r[:11] + (pts,))
+    con.commit()
+    df = pd.read_sql("SELECT * FROM team_box WHERE season=?", con, params=[season])
+    con.close()
+    ids = {g["id"] for g in wanted}
+    df = df[df.game_id.isin(ids) & df.pts.notna() & df.fga.notna()]
+    if df.empty:
+        return pd.DataFrame()
+    out = pd.DataFrame({"GAME_ID": "espn" + df.game_id.astype(str), "TEAM_ABBREVIATION": df.team, "GAME_DATE": df.date,
+                        "MATCHUP": np.where(df.home == 1, df.team + " vs. " + df.opp, df.team + " @ " + df.opp),
+                        "MIN": df.mins, "FGA": df.fga, "OREB": df.oreb, "TOV": df.tov, "FTA": df.fta, "PTS": df.pts})
+    out["date"] = out.GAME_DATE
+    out["home"] = out.MATCHUP.str.contains(" vs. ")
+    return out.sort_values(["date", "GAME_ID"]).reset_index(drop=True)
+
+
+def _write_fallback_state(info: dict) -> None:
+    try:
+        CACHE.mkdir(parents=True, exist_ok=True)
+        FALLBACK_STATE.write_text(json.dumps(info, indent=1))
+    except Exception:
+        pass
+
+
+def fallback_state() -> dict:
+    try:
+        return json.loads(FALLBACK_STATE.read_text())
+    except Exception:
+        return {}
+
+
+def current_team_ratings(log: pd.DataFrame) -> pd.DataFrame:
+    """Season-to-date per team (unweighted): games, pace, ORtg, DRtg, net rating. For checks and reports."""
+    pt = possessions_table(log)
+    if pt.empty:
+        return pt
+    rows = []
+    for r in pt.itertuples(index=False):
+        rows.append({"team": r.home_abbr, "poss": r.poss, "pace": r.poss48, "pf": r.home_pts, "pa": r.away_pts})
+        rows.append({"team": r.away_abbr, "poss": r.poss, "pace": r.poss48, "pf": r.away_pts, "pa": r.home_pts})
+    t = pd.DataFrame(rows).groupby("team").agg(games=("poss", "size"), poss=("poss", "sum"), pace=("pace", "mean"),
+                                              pf=("pf", "sum"), pa=("pa", "sum"))
+    t["ortg"] = 100 * t.pf / t.poss
+    t["drtg"] = 100 * t.pa / t.poss
+    t["net"] = t.ortg - t.drtg
+    return t.drop(columns=["poss", "pf", "pa"]).round(2).sort_values("net", ascending=False)

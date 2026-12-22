@@ -143,9 +143,43 @@ def prop_lines_for_date(sport: str, stat: str, date: str) -> dict:
             continue
         for name, v in player_props(sport, g["fd_event_id"], stats=[stat]).items():
             if v.get(stat, {}).get("line") is not None:
-                out[name] = float(v[stat]["line"])
-                LAST_QUOTES[(sport, stat)][name] = dict(v[stat])
+                clean = clean_prop_name(name)
+                out[clean] = float(v[stat]["line"])
+                LAST_QUOTES[(sport, stat)][clean] = dict(v[stat])
     return out
+
+
+def clean_prop_name(name: str) -> str:
+    """FanDuel college props label players with the team, e.g. 'Malik Mack (PROV)'; drop that suffix so the name
+    matches the ESPN box-score roster (Dec 21 2026: NCAAB FanDuel lines never matched before)."""
+    import re
+    return re.sub(r"\s*\([A-Z0-9&.\- ]{2,12}\)\s*$", "", str(name)).strip()
+
+
+PROPS_STATE = CACHE / "props_fallback.json"
+
+
+def props_fallback_state() -> dict:
+    try:
+        return json.loads(PROPS_STATE.read_text())
+    except Exception:
+        return {}
+
+
+def _note_props(sport: str, stat: str, fd_n: int, an_n: int, an_note: str) -> None:
+    st = props_fallback_state()
+    if time.time() - float(st.get("built_at") or 0) > 1800:   # new run: start fresh
+        st = {"fanduel_lines": 0, "an_lines": 0, "an_problem": ""}
+    st["fanduel_lines"] = int(st.get("fanduel_lines", 0)) + int(fd_n)
+    st["an_lines"] = int(st.get("an_lines", 0)) + int(an_n)
+    if an_note and not st.get("an_problem"):
+        st["an_problem"] = {"prop page unavailable": "did not respond", "prop page error": "did not respond"}.get(
+            an_note, "had not posted lines for this date yet" if "not posted" in an_note else "")
+    st["built_at"] = time.time()
+    try:
+        PROPS_STATE.write_text(json.dumps(st))
+    except Exception:
+        pass
 
 
 def merged_prop_lines(sport: str, stat: str, date, an_lines_fn) -> tuple[dict, str]:
@@ -159,6 +193,10 @@ def merged_prop_lines(sport: str, stat: str, date, an_lines_fn) -> tuple[dict, s
         FAILURES.append({"source": SRC, "url": "props", "error": repr(e)[:80]})
         fd_l = {}
     merged = {**an_l, **fd_l}
+    try:
+        _note_props(sport, stat, len(fd_l), len(an_l), an_note if not an_l else "")
+    except Exception:
+        pass
     both = [n for n in fd_l if n in an_l]
     far = [n for n in both if abs(fd_l[n] - an_l[n]) >= 1.5]
     parts = []
