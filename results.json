@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T05:59:49Z",
+  "updated_at": "2026-12-22T07:33:36Z",
   "record": {
     "wins": 108,
     "losses": 112,
@@ -2961,7 +2961,7 @@
         "started": "2026-12-15",
         "control": "no note and full size",
         "rule": "rolled back if, after 30+ flagged plays since 2026-12-15, the flagged plays out-earn the rest by 2+ ROI points",
-        "evidence": "see market_study in results.json",
+        "evidence": "from our market study of graded plays",
         "control_rec": {
           "plays": 121,
           "wins": 69,
@@ -2994,7 +2994,7 @@
         "started": "2026-12-15",
         "control": "no note and full size",
         "rule": "rolled back if, after 30+ flagged plays since 2026-12-15, the flagged plays out-earn the rest by 2+ ROI points",
-        "evidence": "see market_study in results.json",
+        "evidence": "from our market study of graded plays",
         "control_rec": {
           "plays": 121,
           "wins": 69,
@@ -3027,7 +3027,7 @@
         "started": "2026-12-15",
         "control": "plays without this note",
         "rule": "rolled back if, after 30+ flagged plays since 2026-12-15, the flagged plays trail the rest by 2+ ROI points",
-        "evidence": "see market_study in results.json",
+        "evidence": "from our market study of graded plays",
         "control_rec": {
           "plays": 121,
           "wins": 69,
@@ -3060,7 +3060,7 @@
         "started": "2026-12-15",
         "control": "no note and full size",
         "rule": "rolled back if, after 30+ flagged plays since 2026-12-15, the flagged plays out-earn the rest by 2+ ROI points",
-        "evidence": "see market_study in results.json",
+        "evidence": "from our market study of graded plays",
         "control_rec": {
           "plays": 121,
           "wins": 69,
@@ -3093,7 +3093,7 @@
         "started": "2026-12-15",
         "control": "plays without this note",
         "rule": "rolled back if, after 30+ flagged plays since 2026-12-15, the flagged plays trail the rest by 2+ ROI points",
-        "evidence": "see market_study in results.json",
+        "evidence": "from our market study of graded plays",
         "control_rec": {
           "plays": 121,
           "wins": 69,
@@ -3126,7 +3126,7 @@
         "started": "2026-12-15",
         "control": "plays without this note",
         "rule": "rolled back if, after 30+ flagged plays since 2026-12-15, the flagged plays trail the rest by 2+ ROI points",
-        "evidence": "see market_study in results.json",
+        "evidence": "from our market study of graded plays",
         "control_rec": {
           "plays": 120,
           "wins": 68,
@@ -3159,7 +3159,7 @@
         "started": "2026-12-15",
         "control": "plays without this note",
         "rule": "rolled back if, after 30+ flagged plays since 2026-12-15, the flagged plays trail the rest by 2+ ROI points",
-        "evidence": "see market_study in results.json",
+        "evidence": "from our market study of graded plays",
         "control_rec": {
           "plays": 115,
           "wins": 65,
@@ -3192,7 +3192,7 @@
         "started": "2026-12-15",
         "control": "no note and full size",
         "rule": "rolled back if, after 30+ flagged plays since 2026-12-15, the flagged plays out-earn the rest by 2+ ROI points",
-        "evidence": "see market_study in results.json",
+        "evidence": "from our market study of graded plays",
         "control_rec": {
           "plays": 121,
           "wins": 69,
@@ -3216,6 +3216,138 @@
           "clv_plays": 121,
           "units_sized": "+20.44",
           "staked_sized": "97.75"
+        }
+      },
+      {
+        "key": "shadow_pinnacle_lag_window",
+        "label": "Slow-book reaction window (stale soft-book line after Pinnacle moves)",
+        "status": "tracking only",
+        "started": "2026-12-21",
+        "control": "graded plays where no soft book was lagging Pinnacle",
+        "rule": "shadow-only (never changes picks or bet size): worth a live trial only if, over 30+ graded plays, its ROI beats the other plays by 2+ points and it beats the close more than 52% of the time",
+        "evidence": "tracked graded plays so far: matched 4 (3-1-0, +1.79 units, +44.7% ROI, beat the close 25%) vs other plays 22 (12-9-1, +6.19 units, +28.1% ROI, beat the close 27%); 197 plays could not be checked (needed line or schedule data missing). Shadow-only, approved by the owner on Dec 21, 2026.",
+        "control_rec": {
+          "plays": 22,
+          "wins": 12,
+          "losses": 9,
+          "pushes": 1,
+          "units": "+6.19",
+          "roi": "+28.1%",
+          "clv_pct": "27%",
+          "clv_plays": 22,
+          "units_sized": "+4.42",
+          "staked_sized": "16.75"
+        },
+        "trial_rec": {
+          "plays": 4,
+          "wins": 3,
+          "losses": 1,
+          "pushes": 0,
+          "units": "+1.79",
+          "roi": "+44.7%",
+          "clv_pct": "25%",
+          "clv_plays": 4,
+          "units_sized": "+1.82",
+          "staked_sized": "3.00"
+        }
+      },
+      {
+        "key": "shadow_nhl_goalie_travel",
+        "label": "NHL backup goalie & 3-in-4 / altitude travel fatigue",
+        "status": "tracking only",
+        "started": "2026-12-21",
+        "control": "all other graded NHL plays",
+        "rule": "shadow-only (never changes picks or bet size): worth a live trial only if, over 30+ graded plays, its ROI beats the other plays by 2+ points and it beats the close more than 52% of the time",
+        "evidence": "tracked graded plays so far: matched 7 (4-3-0, +3.17 units, +45.3% ROI, beat the close 14%) vs other plays 14 (5-9-0, -0.27 units, -1.9% ROI, beat the close 57%). Shadow-only, approved by the owner on Dec 21, 2026.",
+        "control_rec": {
+          "plays": 14,
+          "wins": 5,
+          "losses": 9,
+          "pushes": 0,
+          "units": "-0.27",
+          "roi": "-1.9%",
+          "clv_pct": "57%",
+          "clv_plays": 14,
+          "units_sized": "+0.16",
+          "staked_sized": "7.25"
+        },
+        "trial_rec": {
+          "plays": 7,
+          "wins": 4,
+          "losses": 3,
+          "pushes": 0,
+          "units": "+3.17",
+          "roi": "+45.3%",
+          "clv_pct": "14%",
+          "clv_plays": 7,
+          "units_sized": "+1.85",
+          "staked_sized": "3.75"
+        }
+      },
+      {
+        "key": "shadow_ncaab_schedule_letdown",
+        "label": "NCAAB schedule fatigue (3-in-5 / quick turnaround) & post-upset letdown",
+        "status": "tracking only",
+        "started": "2026-12-21",
+        "control": "all other graded NCAAB plays",
+        "rule": "shadow-only (never changes picks or bet size): worth a live trial only if, over 30+ graded plays, its ROI beats the other plays by 2+ points and it beats the close more than 52% of the time",
+        "evidence": "tracked graded plays so far: matched 10 (3-7-0, -3.78 units, -37.8% ROI, beat the close 56%) vs other plays 157 (79-78-0, +15.00 units, +9.6% ROI, beat the close 38%). Shadow-only, approved by the owner on Dec 21, 2026.",
+        "control_rec": {
+          "plays": 157,
+          "wins": 79,
+          "losses": 78,
+          "pushes": 0,
+          "units": "+15.00",
+          "roi": "+9.6%",
+          "clv_pct": "38%",
+          "clv_plays": 154,
+          "units_sized": "+14.07",
+          "staked_sized": "128.00"
+        },
+        "trial_rec": {
+          "plays": 10,
+          "wins": 3,
+          "losses": 7,
+          "pushes": 0,
+          "units": "-3.78",
+          "roi": "-37.8%",
+          "clv_pct": "56%",
+          "clv_plays": 9,
+          "units_sized": "-3.61",
+          "staked_sized": "6.25"
+        }
+      },
+      {
+        "key": "shadow_nba_late_injury_fade",
+        "label": "Fading big late NBA injury spread overreactions",
+        "status": "tracking only",
+        "started": "2026-12-21",
+        "control": "all other graded NBA plays",
+        "rule": "shadow-only (never changes picks or bet size): worth a live trial only if, over 30+ graded plays, its ROI beats the other plays by 2+ points and it beats the close more than 52% of the time",
+        "evidence": "tracked graded plays so far: matched 4 (3-1-0, +2.26 units, +56.6% ROI, beat the close 75%) vs other plays 10 (6-4-0, +3.24 units, +32.4% ROI, beat the close 56%); 4 plays could not be checked (needed line or schedule data missing). Shadow-only, approved by the owner on Dec 21, 2026.",
+        "control_rec": {
+          "plays": 10,
+          "wins": 6,
+          "losses": 4,
+          "pushes": 0,
+          "units": "+3.24",
+          "roi": "+32.4%",
+          "clv_pct": "56%",
+          "clv_plays": 9,
+          "units_sized": "+1.25",
+          "staked_sized": "7.50"
+        },
+        "trial_rec": {
+          "plays": 4,
+          "wins": 3,
+          "losses": 1,
+          "pushes": 0,
+          "units": "+2.26",
+          "roi": "+56.6%",
+          "clv_pct": "75%",
+          "clv_plays": 4,
+          "units_sized": "+2.09",
+          "staked_sized": "3.00"
         }
       },
       {

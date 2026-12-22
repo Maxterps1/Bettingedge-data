@@ -62,7 +62,7 @@ for _k, _m in market_rules.DEFAULTS.items():
         "rule": (f"rolled back if, after {market_rules.MIN_PLAYS_ROLLBACK}+ flagged plays since {SINCE}, "
                  + ("the flagged plays out-earn the rest by " if _m["effect"] == "caution" else "the flagged plays trail the rest by ")
                  + f"{market_rules.ROLLBACK_ROI_GAP:g}+ ROI points"),
-        "evidence": "see market_study in results.json"}
+        "evidence": "from our market study of graded plays"}
 
 
 def load_state() -> dict:
@@ -185,6 +185,11 @@ def build(today: dt.date | None = None, write_state: bool = True) -> tuple[dict,
             STATE.write_text(json.dumps(state, indent=1) + "\n")
         except OSError:
             pass
+    try:   # 2026-12-22 shadow-only trials (tracking only, never change picks or bet size): shadow_trials.py
+        from . import shadow_trials
+        items.extend(shadow_trials.items())
+    except Exception as ex:
+        print("shadow trials skipped:", repr(ex)[:120])
     try:   # 2026-12-15 model upgrade trials (player ratings, book signals, line-move timing, NCAAB tiers): model_trials.py
         from . import model_trials
         items.extend(model_trials.items(today, write_state=write_state))
