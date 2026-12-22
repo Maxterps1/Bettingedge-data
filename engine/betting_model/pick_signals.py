@@ -42,6 +42,21 @@ SIGNALS = {
 }
 MOVE_COEF = {"nba": (-0.142, 0.104), "ncaab": (-0.094, 0.161)}     # move = a*gap + c (b2b/size terms ~0, dropped)
 POINT_PROB = {"nba": 0.030, "ncaab": 0.030, "nfl": 0.030, "ncaaf": 0.025, "nhl": 0.0}   # prob per half-point x2
+SHARP_BOOKS = {"pinnacle", "circa", "bookmaker", "cris"}
+SOFT_LAG_MIN_EV = 0.02   # +2.0% EV vs Pinnacle no-vig fair price counts as soft-book price lag
+
+
+def _fair_american(p: float) -> int:
+    """No-vig fair probability -> rounded American odds (e.g. 0.339 -> +195, 0.60 -> -150)."""
+    p = min(max(float(p), 0.01), 0.99)
+    if p < 0.5:
+        return int(round((1.0 - p) / p * 100))
+    return -int(round(p / (1.0 - p) * 100))
+
+
+def _is_soft_book(book: str | None) -> bool:
+    b = str(book or "").strip().lower()
+    return bool(b) and not any(s in b for s in SHARP_BOOKS)
 
 
 def _state() -> dict:
@@ -137,15 +152,24 @@ def score(r: dict, odds: dict | None, state: dict) -> dict:
             elif ev_pin < -0.03:
                 mult *= SIGNALS["sharp_pinnacle"]["down"]
                 sig.append("sharp_pinnacle-")
+    line_lagged = False
     if pin_line is not None and mk in ("spread", "total") and r.get("line_value") is not None:
         lv = float(r["line_value"])
         better = (lv - pin_line) if mk == "spread" else ((pin_line - lv) if side.lower().startswith("over") else (lv - pin_line))
         if better >= 0.5:
-            notes.append(f"{r.get('book')} hangs {lv:+g} vs Pinnacle {pin_line:+g}: soft book lagging by {better:g}"
-                         if mk == "spread" else f"{r.get('book')} {lv:g} vs Pinnacle {pin_line:g}: soft book lagging by {better:g}")
+            line_lagged = True
+            notes.append(f"Soft-book lag: {r.get('book')} hangs {lv:+g} vs Pinnacle {pin_line:+g} ({better:g} pts better)"
+                         if mk == "spread" else f"Soft-book lag: {r.get('book')} {lv:g} vs Pinnacle {pin_line:g} ({better:g} pts better)")
             if live("soft_book_lag", state):
                 mult *= SIGNALS["soft_book_lag"]["up"]
                 sig.append("soft_book_lag")
+    if (not line_lagged and p_pin is not None and ev_pin is not None and ev_pin >= SOFT_LAG_MIN_EV
+            and r.get("price") is not None and _is_soft_book(r.get("book"))):
+        fair_am = _fair_american(p_pin)
+        notes.append(f"Soft-book lag: {r.get('book')} {int(round(float(r['price']))):+d} vs Pinnacle fair {fair_am:+d} ({100 * ev_pin:+.1f}% vs sharp)")
+        if live("soft_book_lag", state) and "soft_book_lag" not in sig:
+            mult *= SIGNALS["soft_book_lag"]["up"]
+            sig.append("soft_book_lag")
     # 2. line-move timing (spreads, NBA/NCAAB)
     if mk == "spread" and sp in MOVE_COEF and r.get("model_margin_home") is not None and r.get("line_value") is not None:
         away, _, home = str(r.get("matchup", "")).partition(" at ")

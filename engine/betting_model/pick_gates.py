@@ -316,3 +316,133 @@ def select_one_per_game(cands: list[dict], max_n: int | None = None) -> tuple[li
         seen.add(g)
         kept.append(r)
     return kept, dropped
+
+
+# ---------------------------------------------------------------------------- sport & market-aware trial gates (2026-12-21)
+SPORT_MARKET_GATE_RULES = {
+    "total_min_ev": 0.05,            # totals lost badly (-7.35u all-time, 11% CLV): require 5%+ EV and non-negative Pinnacle EV
+    "nfl_min_ev": 0.045,             # sharp NFL lines (0-5): require 4.5%+ EV and non-negative Pinnacle EV
+    "ncaab_soft_min_ev": 0.03,       # soft NCAAB market (+22.83u last 7d): 3.0% EV bar (down from 4.0% flat)
+    "nhl_soft_min_ev": 0.025,        # soft NHL market (+6.42u last 7d): 2.5% EV bar (confirmed goalies still required)
+    "ml_dog_min_ev": 0.025,          # plus-money underdog MLs (+100 or better; 61% all-time CLV): 2.5% EV bar
+    "ml_dog_sports": ("nba", "ncaab", "nhl"),
+    "sharp_min_books": 2,            # when Pinnacle sharp line agrees (ev_vs_pinnacle >= 0), 2+ quoting books suffice
+}
+
+
+def _smg_live() -> bool:
+    try:
+        from . import trials
+        return trials.is_live("sport_market_gates")
+    except Exception:
+        return True
+
+
+def _is_underdog_ml(sport: str, market: str, price) -> bool:
+    p = _num(price)
+    return (
+        str(sport).lower() in SPORT_MARKET_GATE_RULES["ml_dog_sports"]
+        and str(market).lower() == "moneyline"
+        and p is not None
+        and p >= 100.0
+    )
+
+
+def trial_gate_keep(sport: str, market: str, price, ev, ev_vs_pinnacle=None) -> tuple[bool, str]:
+    """Pure sport/market threshold check for the sport_market_gates trial (shared by evaluate_trial and trials.py)."""
+    sp = str(sport or "").lower()
+    mk = "spread" if str(market or "").lower() == "puck line" else str(market or "").lower()
+    ev_v = _num(ev)
+    ev_pin = _num(ev_vs_pinnacle)
+    if mk == "total":
+        bar = SPORT_MARKET_GATE_RULES["total_min_ev"]
+        if ev_v is None or ev_v < bar:
+            return False, f"totals tightened: EV {100 * (ev_v or 0):+.1f}% is under the {100 * bar:.0f}% bar"
+        if ev_pin is not None and ev_pin < 0:
+            return False, f"totals tightened: negative EV vs Pinnacle ({100 * ev_pin:+.1f}%)"
+        return True, f"total cleared tight {100 * bar:.0f}% bar (EV {100 * ev_v:+.1f}%)"
+    if sp == "nfl":
+        bar = SPORT_MARKET_GATE_RULES["nfl_min_ev"]
+        if ev_v is None or ev_v < bar:
+            return False, f"NFL tightened: EV {100 * (ev_v or 0):+.1f}% is under the {100 * bar:.1f}% bar"
+        if ev_pin is not None and ev_pin < 0:
+            return False, f"NFL tightened: negative EV vs Pinnacle ({100 * ev_pin:+.1f}%)"
+        return True, f"NFL cleared tight {100 * bar:.1f}% bar (EV {100 * ev_v:+.1f}%)"
+    if _is_underdog_ml(sp, mk, price):
+        bar = SPORT_MARKET_GATE_RULES["ml_dog_min_ev"]
+        if ev_v is None or ev_v < bar:
+            return False, f"underdog ML EV {100 * (ev_v or 0):+.1f}% is under {100 * bar:.1f}%"
+        return True, f"soft-market underdog ML ({sp.upper()} {_num(price):+.0f}, EV {100 * ev_v:+.1f}%)"
+    if sp == "ncaab" and mk in ("spread", "moneyline"):
+        bar = SPORT_MARKET_GATE_RULES["ncaab_soft_min_ev"]
+        if ev_v is None or ev_v < bar:
+            return False, f"NCAAB soft-market EV {100 * (ev_v or 0):+.1f}% is under {100 * bar:.1f}%"
+        return True, f"soft-market NCAAB {mk} (EV {100 * ev_v:+.1f}% >= {100 * bar:.1f}%)"
+    if sp == "nhl" and mk in ("spread", "moneyline"):
+        bar = SPORT_MARKET_GATE_RULES["nhl_soft_min_ev"]
+        if ev_v is None or ev_v < bar:
+            return False, f"NHL soft-market EV {100 * (ev_v or 0):+.1f}% is under {100 * bar:.1f}%"
+        return True, f"soft-market NHL {mk} (EV {100 * ev_v:+.1f}% >= {100 * bar:.1f}%)"
+    return True, "standard sport/market bar"
+
+
+def evaluate_trial(*, sport: str, market: str, side: str, line, price, tip, now, away: str, home: str,
+                   odds_row: dict | None, inj_row: dict | None, p_model, p_market, market_real: bool,
+                   p_blended=None, external_check: str = "", warnings: str = "", injuries_age_h: float | None = None,
+                   ev=None, ev_vs_pinnacle=None, trial_live: bool | None = None) -> dict[str, dict]:
+    """Trial version of evaluate() with sport & market-aware gates. Never relaxes core safety checks
+    (started, books, other_models, injury, goalie, price). Falls back to control gates verbatim if rolled back."""
+    base = evaluate(sport=sport, market=market, side=side, line=line, price=price, tip=tip, now=now, away=away,
+                    home=home, odds_row=odds_row, inj_row=inj_row, p_model=p_model, p_market=p_market,
+                    market_real=market_real, p_blended=p_blended, external_check=external_check, warnings=warnings,
+                    injuries_age_h=injuries_age_h, ev=ev)
+    is_live = _smg_live() if trial_live is None else bool(trial_live)
+    if not is_live:
+        return base
+    gates = {k: dict(v) for k, v in base.items()}
+    sp = str(sport).lower()
+    mk = "spread" if market == "puck line" else str(market).lower()
+    ok_sm, why_sm = trial_gate_keep(sp, mk, price, ev, ev_vs_pinnacle)
+    gates["sport_market"] = _g("pass" if ok_sm else "fail", why_sm)
+    if not ok_sm:
+        return gates
+    # Proven soft-market spots: NCAAB spreads/MLs, NHL spreads/MLs, and plus-money underdog MLs (NBA/NCAAB/NHL)
+    soft_spot = _is_underdog_ml(sp, mk, price) or (sp in ("ncaab", "nhl") and mk in ("spread", "moneyline"))
+    if soft_spot:
+        # 1. Relax only the flat learned EV gate when the play clears the sport/market trial EV bar
+        if gates["learned"]["status"] == "fail" and "edge" in str(gates["learned"].get("why", "")).lower():
+            gates["learned"] = _g("pass", f"sport_market_gates trial: {why_sm}")
+        # 2. When Pinnacle sharp line supports the play (ev_vs_pinnacle >= 0), allow 2+ quoting books on agreement
+        ev_pin = _num(ev_vs_pinnacle)
+        if gates["agreement"]["status"] == "fail" and ev_pin is not None and ev_pin >= 0 and odds_row and market_real:
+            try:
+                nb = int(float(odds_row.get("books_quoted") or 0))
+            except (TypeError, ValueError):
+                nb = 0
+            at = books_at_number(odds_row, mk, side, line, away, home)
+            pm, pk, pb = _prob(p_model), _prob(p_market), _prob(p_blended)
+            min_b = SPORT_MARKET_GATE_RULES["sharp_min_books"]
+            if (nb >= min_b and at >= min_b and pm is not None and pk is not None and pm > pk
+                    and (pb is None or pb > pk)):
+                gates["agreement"] = _g(
+                    "pass",
+                    f"model {100 * pm:.0f}% vs no-vig market {100 * pk:.1f}%, {at} of {nb} books + Pinnacle support ({100 * ev_pin:+.1f}% EV)",
+                )
+    return gates
+
+
+def candidate_gates_trial(r: dict, odds_row: dict | None, inj_row: dict | None, now, injuries_age_h: float | None = None,
+                          ev_vs_pinnacle=None, trial_live: bool | None = None) -> dict:
+    """Trial gates for a best_bets.build_candidates row (paired with control candidate_gates)."""
+    away, _, home = str(r["matchup"]).replace(" @ ", " at ").partition(" at ")
+    return evaluate_trial(
+        sport=r.get("sport_up") or r.get("sport", ""), market=r["market"], side=str(r["side"]),
+        line=r.get("line_value"), price=r.get("price"), tip=r.get("tip"), now=now, away=away, home=home,
+        odds_row=odds_row, inj_row=inj_row, p_model=r.get("p_model_raw"), p_market=r.get("p_market_fair"),
+        market_real=r.get("row_source") == "model run" or r["market"] == "moneyline", p_blended=r.get("p_blended"),
+        external_check=str(r.get("external_check") if r.get("external_check") == r.get("external_check") else ""),
+        warnings=str(r.get("warnings") if r.get("warnings") == r.get("warnings") else ""),
+        injuries_age_h=injuries_age_h, ev=r.get("ev_best"),
+        ev_vs_pinnacle=r.get("ev_vs_pinnacle") if ev_vs_pinnacle is None else ev_vs_pinnacle,
+        trial_live=trial_live,
+    )

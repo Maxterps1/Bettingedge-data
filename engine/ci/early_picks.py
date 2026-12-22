@@ -58,11 +58,12 @@ def _num_text(v, signed: bool) -> str:
 
 def to_pick(r: dict, now: dt.datetime, note: str = "", public_row: dict | None = None) -> dict | None:
     total = r["market"] == "total"
-    line = _num_text(r["line"], signed=not total)
+    ml = r["market"] == "moneyline"
+    line = "ML" if ml else _num_text(r["line"], signed=not total)
     if not line:
         return None
     side = str(r["side"]).strip()
-    pick = f"{side.title() if total else side} {line}"
+    pick = f"{side} ML" if ml else f"{side.title() if total else side} {line}"
     price = f"{int(round(float(r['price']))):+d}"
     home_margin = r.get("model_margin_home")
     sport = r["sport_up"]
@@ -150,7 +151,15 @@ def house_rule_reason(r: dict, odds_row: dict | None, now: dt.datetime) -> str |
     from bet_alerts import range_split_reason
     sport = str(r.get("sport_up", "")).upper()
     market = "spread" if r["market"] == "puck line" else r["market"]
-    if market not in ("spread", "total"):
+    allow_ml = False
+    if market == "moneyline":
+        try:
+            from betting_model import trials as _tr
+            p_ml = _f(r.get("price"))
+            allow_ml = _tr.is_live("sport_market_gates") and sport in ("NBA", "NCAAB", "NHL") and p_ml is not None and p_ml >= 100
+        except Exception:
+            allow_ml = False
+    if market not in ("spread", "total") and not allow_ml:
         return "not a spread or total (ATS card)"
     tip = r.get("tip")
     if tip is None or tip <= now:
@@ -163,6 +172,8 @@ def house_rule_reason(r: dict, odds_row: dict | None, now: dt.datetime) -> str |
     why = range_split_reason(odds_row, sport, market)
     if why:
         return why
+    if market == "moneyline":
+        return None
     line = _f(r.get("line_value", r.get("line")))
     if line is None:
         return "no line"
@@ -196,16 +207,28 @@ def build(repo: Path, now: dt.datetime, max_n: int = 4, card: str = "midnight", 
     odds_by = {" ".join(str(g["game"]).replace(" @ ", " at ").lower().split()): g
                for g in (docs.get("odds_check") or {}).get("games", [])}
     skipped = skipped if skipped is not None else []
-    passed = []
+    try:
+        from betting_model import trials as _tr
+        smg_live = _tr.is_live("sport_market_gates")
+    except Exception:
+        smg_live = False
+    passed, control_passed_n = [], 0
     for r in cands:
         why = house_rule_reason(r, odds_by.get(" ".join(str(r["matchup"]).lower().split())), now)
         if why:
             skipped.append((r["matchup"], why))
             continue
-        if use_gates and r.get("gates") and not r.get("gates_ok"):
-            skipped.append((r["matchup"], pick_gates.short_fail(r["gates"])))
+        if not use_gates or not r.get("gates") or r.get("gates_ok"):
+            control_passed_n += 1
+        active_gates = (r.get("gates_trial") or r.get("gates")) if smg_live else r.get("gates")
+        active_ok = r.get("gates_trial_ok", r.get("gates_ok")) if smg_live else r.get("gates_ok")
+        if use_gates and active_gates and not active_ok:
+            skipped.append((r["matchup"], pick_gates.short_fail(active_gates)))
             continue
         passed.append(r)
+    # Keep losing totals from crowding out stronger spread/moneyline plays on the daily card
+    if smg_live and any(r.get("gates_trial") for r in passed):
+        passed.sort(key=lambda r: (1 if r.get("market") == "total" else 0))
     kept, dropped = pick_gates.select_one_per_game(passed, max_n)      # one pick per game, no same-game correlated pair
     skipped.extend(dropped)
     note = ""
@@ -224,7 +247,7 @@ def build(repo: Path, now: dt.datetime, max_n: int = 4, card: str = "midnight", 
     for w in warns:
         print("warning:", w)
     if report is not None:
-        report.update({"date": today, "card": card, "candidates": len(cands), "kept": len(picks),
+        report.update({"date": today, "card": card, "candidates": len(cands), "kept": len(picks), "control_passed": control_passed_n, "trial_passed": len(passed),
                        "skipped": [{"game": g, "why": w} for g, w in skipped],
                        "note": note or (f"No play passed every cross-check; the card is empty on purpose (nothing forced)."
                                         if use_gates and not picks else ""),

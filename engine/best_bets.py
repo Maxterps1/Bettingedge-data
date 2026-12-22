@@ -373,6 +373,22 @@ def build_candidates(docs: dict, model_run: pd.DataFrame, now: dt.datetime, spor
         cands = pick_signals.apply(cands, odds_by, norm, now)
     except Exception as e:
         warns.append(f"trial pick signals skipped: {e!r}"[:160])
+    # 2026-12-21 sport & market-aware trial gates (control gates kept in r["gates"] / r["gates_ok"])
+    for r in cands:
+        k = norm(r.get("matchup", ""))
+        r["gates_trial"] = pick_gates.candidate_gates_trial(
+            r, odds_by.get(k), inj_by.get(k), now, inj_age_h, ev_vs_pinnacle=r.get("ev_vs_pinnacle")
+        )
+        r["gates_trial_ok"] = pick_gates.all_pass(r["gates_trial"])
+        if r["gates_trial_ok"] != r.get("gates_ok"):
+            sigs = [s for s in str(r.get("trial_signals") or "").split(",") if s]
+            if "sport_market_gates" not in sigs:
+                sigs.append("sport_market_gates")
+                r["trial_signals"] = ",".join(sigs)
+            sm_why = (r["gates_trial"].get("sport_market") or {}).get("why", "")
+            note = (f"Sport/market trial gates: PASS ({sm_why})" if r["gates_trial_ok"]
+                    else f"Sport/market trial gates: FAIL ({pick_gates.short_fail(r['gates_trial'])})")
+            r["signal_notes"] = " | ".join(x for x in (r.get("signal_notes"), note) if x)
     return cands, exclusions, warns
 
 
@@ -387,7 +403,12 @@ def gates_label(r: dict) -> str:
     if not g:
         return ""
     bad = [k for k, _ in pick_gates.failed(g)]
-    return "PASS" if not bad else "FAIL " + ",".join(bad)
+    base = "PASS" if not bad else "FAIL " + ",".join(bad)
+    gt = r.get("gates_trial")
+    if gt and r.get("gates_trial_ok") != r.get("gates_ok"):
+        tbad = [k for k, _ in pick_gates.failed(gt)]
+        base += " -> trial " + ("PASS" if not tbad else "FAIL " + ",".join(tbad))
+    return base
 
 
 def render(cands: list[dict], exclusions: list[dict], warns: list[str], top: int, now: dt.datetime,

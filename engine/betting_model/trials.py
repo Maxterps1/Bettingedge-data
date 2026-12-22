@@ -43,6 +43,10 @@ TRIALS = {
     "parlay_rules": {"label": "Nightly parlay: 2-4 legs, one per game, gated legs only", "control": "earlier 4 spreads + 4 totals card",
                      "rule": "rolled back to no parlay (singles only) if after 30 graded parlays it is down 25%+",
                      "evidence": "no graded history yet; fewer legs cut the house edge the bettor pays"},
+    "sport_market_gates": {"label": "Sport & market-tuned pick gates (tight totals/NFL, soft-market NCAAB/NHL/underdog MLs)",
+                           "control": "flat one-size-fits-all pick gates (4% NCAAB bar, no MLs on card)",
+                           "rule": f"rolled back if, after {MIN_PLAYS}+ kept plays since {SINCE}, trial-gate ROI trails control ROI by {ROLLBACK_ROI_GAP:g}+ points",
+                           "evidence": "Dec 3-21 graded plays: NCAAB underdog MLs +19.5% ROI (68% CLV), NBA underdog MLs +52.2% ROI, NHL MLs 57% CLV, while NCAAB totals lost -44.4% ROI (15% CLV) and NFL went 0-5; owner-approved trial Dec 21, 2026"},
     "sharp_signal": {"label": "Sharp vs public split shown on picks", "control": "not shown",
                      "rule": "information only; becomes a confidence input only if a walk-forward test shows it helps",
                      "evidence": "300 graded move signals: following sharp-money moves won 39% (clearly worse), so it is not used to pick"},
@@ -96,6 +100,18 @@ def _rows() -> list[dict]:
             except Exception:
                 keep = True
         r["trial_keep"] = keep
+        smg_ok = True
+        try:
+            from . import pick_gates
+            if r.get("ev_value") is not None:
+                smg_ok, _ = pick_gates.trial_gate_keep(r.get("sport"), r.get("market"), r.get("price"), r.get("ev_value"))
+            else:
+                mk_l = str(r.get("market") or "").lower()
+                sp_l = str(r.get("sport") or "").lower()
+                smg_ok = (mk_l != "total") and (sp_l != "nfl")
+        except Exception:
+            smg_ok = keep
+        r["smg_keep"] = smg_ok
     return rows
 
 
@@ -138,6 +154,9 @@ def build(today: dt.date | None = None, write_state: bool = True) -> tuple[dict,
         "edge_sizing": {"label": TRIALS["edge_sizing"]["label"], "control": _rec_units(new, False), "trial": _rec_units(new, True)},
         "learned_gates": {"label": TRIALS["learned_gates"]["label"], "control": _rec_units(new, False),
                           "trial": _rec_units([r for r in new if r["trial_keep"]], False)},
+        "sport_market_gates": {"label": TRIALS["sport_market_gates"]["label"],
+                               "control": _rec_units([r for r in new if r["trial_keep"]], False),
+                               "trial": _rec_units([r for r in new if r["smg_keep"]], False)},
     }
     try:
         feats.update(market_rules.trial_features(new, _rec_units))

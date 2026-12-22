@@ -283,3 +283,69 @@ def apply_backup(games: pd.DataFrame, today: str, season_year: int = 2027) -> pd
                           f"upcoming games because BartTorvik did not respond and its {why}") if ok.any() else
                          "BartTorvik unavailable and the backup ratings could not be loaded"})
     return games
+
+
+# ----------------------------------------------------------------------- 3-source rating blend trial (2026-12-21)
+THREE_SOURCE_WEIGHTS = {"trank": 0.50, "bpi": 0.25, "hasla": 0.25}
+
+
+def three_source_margins(games: pd.DataFrame, bpi: dict | None = None, hm: dict | None = None) -> pd.DataFrame:
+    """Calibrated 3-source NCAAB home margin blend: BartTorvik (50%) + ESPN BPI (25%) + Haslametrics (25%).
+    Degrades gracefully over whichever sources are available for each game; when only BartTorvik exists,
+    blend_delta is 0.0. Returns DataFrame with blend_margin_home, blend_delta, blend_sources."""
+    if games is None or games.empty:
+        return pd.DataFrame(columns=["blend_margin_home", "blend_delta", "blend_sources"])
+    if bpi is None:
+        try:
+            bpi = espn_bpi()
+        except Exception:
+            bpi = {}
+    if hm is None:
+        try:
+            hm = haslametrics()
+        except Exception:
+            hm = {}
+    H = hm.get("teams", {}) if hm else {}
+    out_m, out_d, out_s = [], [], []
+    for r in games.itertuples(index=False):
+        neutral = bool(getattr(r, "neutral", False))
+        pace = hm.get("lg_u", 67.5) if hm else 67.5
+        tr = getattr(r, "trank_margin_home", np.nan)
+        try:
+            mt = float(tr)
+            if not np.isfinite(mt):
+                mt = np.nan
+        except (TypeError, ValueError):
+            mt = np.nan
+        mb = np.nan
+        hb, ab = bpi.get(str(getattr(r, "home_id", ""))), bpi.get(str(getattr(r, "away_id", "")))
+        if hb is not None and ab is not None:
+            mb = (hb - ab) * pace / 70.0 + (0 if neutral else HCA)
+        mh = np.nan
+        if H:
+            th = _hasla_team(H, [getattr(r, "home", ""), getattr(r, "home_name", "")])
+            ta = _hasla_team(H, [getattr(r, "away", ""), getattr(r, "away_name", "")])
+            if th and ta:
+                p = (th["u"] + ta["u"]) / 2
+                eh = th["oe"] + ta["de"] - hm["lg_e"]
+                ea = ta["oe"] + th["de"] - hm["lg_e"]
+                mh = p * (eh - ea) / 100 + (0 if neutral else hm["ha"])
+        avail = []
+        if not np.isnan(mt):
+            avail.append(("BartTorvik", mt, THREE_SOURCE_WEIGHTS["trank"]))
+        if not np.isnan(mb):
+            avail.append(("ESPN BPI", mb, THREE_SOURCE_WEIGHTS["bpi"]))
+        if not np.isnan(mh):
+            avail.append(("Haslametrics", mh, THREE_SOURCE_WEIGHTS["hasla"]))
+        if not avail:
+            out_m.append(np.nan)
+            out_d.append(0.0)
+            out_s.append("")
+            continue
+        wsum = sum(w for _, _, w in avail)
+        blend = sum(val * w for _, val, w in avail) / wsum
+        delta = (blend - mt) if not np.isnan(mt) else 0.0
+        out_m.append(round(float(blend), 3))
+        out_d.append(round(float(delta), 3))
+        out_s.append(" + ".join(nm for nm, _, _ in avail))
+    return pd.DataFrame({"blend_margin_home": out_m, "blend_delta": out_d, "blend_sources": out_s}, index=games.index)

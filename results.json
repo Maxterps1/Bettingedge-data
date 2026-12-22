@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T05:45:30Z",
+  "updated_at": "2026-12-22T05:59:49Z",
   "record": {
     "wins": 108,
     "losses": 112,
@@ -2913,6 +2913,39 @@
         "evidence": "no graded history yet; fewer legs cut the house edge the bettor pays"
       },
       {
+        "key": "sport_market_gates",
+        "label": "Sport & market-tuned pick gates (tight totals/NFL, soft-market NCAAB/NHL/underdog MLs)",
+        "status": "trial",
+        "started": "2026-12-15",
+        "control": "flat one-size-fits-all pick gates (4% NCAAB bar, no MLs on card)",
+        "rule": "rolled back if, after 50+ kept plays since 2026-12-15, trial-gate ROI trails control ROI by 2+ points",
+        "evidence": "Dec 3-21 graded plays: NCAAB underdog MLs +19.5% ROI (68% CLV), NBA underdog MLs +52.2% ROI, NHL MLs 57% CLV, while NCAAB totals lost -44.4% ROI (15% CLV) and NFL went 0-5; owner-approved trial Dec 21, 2026",
+        "control_rec": {
+          "plays": 61,
+          "wins": 30,
+          "losses": 30,
+          "pushes": 1,
+          "units": "+9.24",
+          "roi": "+15.1%",
+          "clv_pct": "43%",
+          "clv_plays": 61,
+          "units_sized": "+5.15",
+          "staked_sized": "56.50"
+        },
+        "trial_rec": {
+          "plays": 90,
+          "wins": 51,
+          "losses": 39,
+          "pushes": 0,
+          "units": "+26.12",
+          "roi": "+29.0%",
+          "clv_pct": "46%",
+          "clv_plays": 90,
+          "units_sized": "+19.28",
+          "staked_sized": "77.25"
+        }
+      },
+      {
         "key": "sharp_signal",
         "label": "Sharp vs public split shown on picks",
         "status": "info only",
@@ -3045,12 +3078,12 @@
           "wins": 69,
           "losses": 51,
           "pushes": 1,
-          "units": "+23.34",
-          "roi": "+23.1%",
+          "units": "+23.12",
+          "roi": "+23.0%",
           "clv_pct": "38%",
           "clv_plays": 121,
-          "units_sized": "+23.34",
-          "staked_sized": "101.25"
+          "units_sized": "+23.12",
+          "staked_sized": "100.50"
         }
       },
       {
@@ -3128,28 +3161,28 @@
         "rule": "rolled back if, after 30+ flagged plays since 2026-12-15, the flagged plays trail the rest by 2+ ROI points",
         "evidence": "see market_study in results.json",
         "control_rec": {
-          "plays": 121,
-          "wins": 69,
-          "losses": 51,
+          "plays": 115,
+          "wins": 65,
+          "losses": 49,
           "pushes": 1,
-          "units": "+32.15",
-          "roi": "+26.6%",
-          "clv_pct": "38%",
-          "clv_plays": 121,
-          "units_sized": "+23.34",
-          "staked_sized": "101.25"
+          "units": "+30.36",
+          "roi": "+26.4%",
+          "clv_pct": "40%",
+          "clv_plays": 115,
+          "units_sized": "+22.04",
+          "staked_sized": "95.75"
         },
         "trial_rec": {
-          "plays": 0,
-          "wins": 0,
-          "losses": 0,
+          "plays": 6,
+          "wins": 4,
+          "losses": 2,
           "pushes": 0,
-          "units": "+0.00",
-          "roi": "",
-          "clv_pct": "",
-          "clv_plays": 0,
-          "units_sized": "",
-          "staked_sized": ""
+          "units": "+1.80",
+          "roi": "+30.0%",
+          "clv_pct": "0%",
+          "clv_plays": 6,
+          "units_sized": "+1.30",
+          "staked_sized": "5.50"
         }
       },
       {
@@ -3177,12 +3210,12 @@
           "wins": 69,
           "losses": 51,
           "pushes": 1,
-          "units": "+23.34",
-          "roi": "+23.1%",
+          "units": "+20.44",
+          "roi": "+20.9%",
           "clv_pct": "38%",
           "clv_plays": 121,
-          "units_sized": "+23.34",
-          "staked_sized": "101.25"
+          "units_sized": "+20.44",
+          "staked_sized": "97.75"
         }
       },
       {
@@ -3194,15 +3227,15 @@
         "rule": "rolled back automatically if, after 150+ graded games, its log loss is worse than the old model's by 0.003+",
         "evidence": "2026-27 test (343 games): log loss 0.630 to 0.618, Brier 0.2195 to 0.2148, CLV from the opener +0.41 to +0.56 pts; ATS vs close about 50% either way",
         "live_test": {
-          "games": 38,
-          "logloss_control": 0.6458,
-          "logloss_trial": 0.6475,
-          "brier_control": 0.2262,
-          "brier_trial": 0.2251,
-          "margin_mae_control": 8.31,
-          "margin_mae_trial": 8.3,
-          "ats_control_edge2": "4-3",
-          "ats_trial_edge2": "8-4"
+          "games": 20,
+          "logloss_control": 0.5878,
+          "logloss_trial": 0.5868,
+          "brier_control": 0.2037,
+          "brier_trial": 0.2058,
+          "margin_mae_control": 9.23,
+          "margin_mae_trial": 9.52,
+          "ats_control_edge2": "4-4",
+          "ats_trial_edge2": "8-5"
         }
       },
       {
@@ -3214,13 +3247,13 @@
         "rule": "rolled back automatically if, after 200+ graded games, its log loss is worse than the old model's by 0.003+",
         "evidence": "2026-27 test (448 games): log loss 0.6606 to 0.6591, Brier 0.2341 to 0.2334 (small gain)",
         "live_test": {
-          "games": 29,
-          "logloss_control": 0.6871,
-          "logloss_trial": 0.6854,
-          "brier_control": 0.247,
-          "brier_trial": 0.2462,
-          "margin_mae_control": 1.95,
-          "margin_mae_trial": 1.94,
+          "games": 14,
+          "logloss_control": 0.7099,
+          "logloss_trial": 0.7102,
+          "brier_control": 0.2584,
+          "brier_trial": 0.2585,
+          "margin_mae_control": 2.26,
+          "margin_mae_trial": 2.25,
           "ats_control_edge2": "1-0",
           "ats_trial_edge2": "1-0"
         }
@@ -3234,16 +3267,25 @@
         "rule": "rolled back automatically if, after 60+ graded games, its log loss is worse than the old model's by 0.003+",
         "evidence": "2026-27 test (206 games): margin error down, ATS slightly better, log loss slightly worse (0.6276 to 0.6287): mixed",
         "live_test": {
-          "games": 16,
-          "logloss_control": 0.7656,
-          "logloss_trial": 0.7628,
-          "brier_control": 0.2855,
-          "brier_trial": 0.2845,
-          "margin_mae_control": 9.67,
-          "margin_mae_trial": 10.01,
+          "games": 13,
+          "logloss_control": 0.8895,
+          "logloss_trial": 0.8961,
+          "brier_control": 0.3399,
+          "brier_trial": 0.341,
+          "margin_mae_control": 11.26,
+          "margin_mae_trial": 11.27,
           "ats_control_edge2": "2-6",
-          "ats_trial_edge2": "3-7"
+          "ats_trial_edge2": "2-5"
         }
+      },
+      {
+        "key": "ncaab_three_source_blend",
+        "label": "NCAAB 3-source rating blend (BartTorvik + ESPN BPI + Haslametrics)",
+        "status": "trial",
+        "started": "2026-12-15",
+        "control": "old model (BartTorvik T-Rank primary, BPI/Haslametrics backup-only)",
+        "rule": "rolled back automatically if, after 150+ graded games, its log loss is worse than the old model's by 0.003+",
+        "evidence": "2026-27 verification: 356/365 D-I teams mapped, 0.98 correlation with BartTorvik; owner-approved live trial Dec 21, 2026"
       },
       {
         "key": "sharp_pinnacle",
@@ -3570,12 +3612,12 @@
         "wins": 30,
         "losses": 30,
         "pushes": 1,
-        "units": "+5.90",
-        "roi": "+10.6%",
+        "units": "+3.23",
+        "roi": "+6.2%",
         "clv_pct": "43%",
         "clv_plays": 61,
-        "units_sized": "+5.90",
-        "staked_sized": "55.75"
+        "units_sized": "+3.23",
+        "staked_sized": "52.50"
       },
       "by_sport": {
         "NBA": {
@@ -3583,48 +3625,48 @@
           "wins": 7,
           "losses": 5,
           "pushes": 0,
-          "units": "+1.75",
-          "roi": "+18.9%",
+          "units": "+1.27",
+          "roi": "+14.5%",
           "clv_pct": "50%",
           "clv_plays": 12,
-          "units_sized": "+1.75",
-          "staked_sized": "9.25"
+          "units_sized": "+1.27",
+          "staked_sized": "8.75"
         },
         "NCAAB": {
           "plays": 29,
           "wins": 12,
           "losses": 17,
           "pushes": 0,
-          "units": "-0.14",
-          "roi": "-0.5%",
+          "units": "-1.83",
+          "roi": "-6.3%",
           "clv_pct": "48%",
           "clv_plays": 29,
-          "units_sized": "-0.14",
-          "staked_sized": "31.00"
+          "units_sized": "-1.83",
+          "staked_sized": "29.25"
         },
         "NCAAF": {
           "plays": 2,
           "wins": 2,
           "losses": 0,
           "pushes": 0,
-          "units": "+2.21",
-          "roi": "+80.4%",
+          "units": "+1.46",
+          "roi": "+73.0%",
           "clv_pct": "0%",
           "clv_plays": 2,
-          "units_sized": "+2.21",
-          "staked_sized": "2.75"
+          "units_sized": "+1.46",
+          "staked_sized": "2.00"
         },
         "NFL": {
           "plays": 9,
           "wins": 3,
           "losses": 5,
           "pushes": 1,
-          "units": "-1.69",
-          "roi": "-21.8%",
+          "units": "-1.44",
+          "roi": "-19.2%",
           "clv_pct": "11%",
           "clv_plays": 9,
-          "units_sized": "-1.69",
-          "staked_sized": "7.75"
+          "units_sized": "-1.44",
+          "staked_sized": "7.50"
         },
         "NHL": {
           "plays": 9,
@@ -3693,6 +3735,33 @@
           "clv_plays": 61,
           "units_sized": "+5.15",
           "staked_sized": "56.50"
+        }
+      },
+      "sport_market_gates": {
+        "label": "Sport & market-tuned pick gates (tight totals/NFL, soft-market NCAAB/NHL/underdog MLs)",
+        "control": {
+          "plays": 61,
+          "wins": 30,
+          "losses": 30,
+          "pushes": 1,
+          "units": "+9.24",
+          "roi": "+15.1%",
+          "clv_pct": "43%",
+          "clv_plays": 61,
+          "units_sized": "+5.15",
+          "staked_sized": "56.50"
+        },
+        "trial": {
+          "plays": 90,
+          "wins": 51,
+          "losses": 39,
+          "pushes": 0,
+          "units": "+26.12",
+          "roi": "+29.0%",
+          "clv_pct": "46%",
+          "clv_plays": 90,
+          "units_sized": "+19.28",
+          "staked_sized": "77.25"
         }
       },
       "mr_ml_longshot": {
@@ -3795,12 +3864,12 @@
           "wins": 69,
           "losses": 51,
           "pushes": 1,
-          "units": "+23.34",
-          "roi": "+23.1%",
+          "units": "+23.12",
+          "roi": "+23.0%",
           "clv_pct": "38%",
           "clv_plays": 121,
-          "units_sized": "+23.34",
-          "staked_sized": "101.25"
+          "units_sized": "+23.12",
+          "staked_sized": "100.50"
         }
       },
       "mr_hook7_dog": {
@@ -3860,28 +3929,28 @@
       "mr_bigger_bettors_with": {
         "label": "Bigger bettors on this side (money % well above bets %)",
         "control": {
-          "plays": 121,
-          "wins": 69,
-          "losses": 51,
+          "plays": 115,
+          "wins": 65,
+          "losses": 49,
           "pushes": 1,
-          "units": "+32.15",
-          "roi": "+26.6%",
-          "clv_pct": "38%",
-          "clv_plays": 121,
-          "units_sized": "+23.34",
-          "staked_sized": "101.25"
+          "units": "+30.36",
+          "roi": "+26.4%",
+          "clv_pct": "40%",
+          "clv_plays": 115,
+          "units_sized": "+22.04",
+          "staked_sized": "95.75"
         },
         "trial": {
-          "plays": 0,
-          "wins": 0,
-          "losses": 0,
+          "plays": 6,
+          "wins": 4,
+          "losses": 2,
           "pushes": 0,
-          "units": "+0.00",
-          "roi": "",
-          "clv_pct": "",
-          "clv_plays": 0,
-          "units_sized": "",
-          "staked_sized": ""
+          "units": "+1.80",
+          "roi": "+30.0%",
+          "clv_pct": "0%",
+          "clv_plays": 6,
+          "units_sized": "+1.30",
+          "staked_sized": "5.50"
         }
       },
       "mr_bigger_bettors_against": {
@@ -3903,12 +3972,12 @@
           "wins": 69,
           "losses": 51,
           "pushes": 1,
-          "units": "+23.34",
-          "roi": "+23.1%",
+          "units": "+20.44",
+          "roi": "+20.9%",
           "clv_pct": "38%",
           "clv_plays": 121,
-          "units_sized": "+23.34",
-          "staked_sized": "101.25"
+          "units_sized": "+20.44",
+          "staked_sized": "97.75"
         }
       }
     },

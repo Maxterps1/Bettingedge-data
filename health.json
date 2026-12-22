@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T05:45:30Z",
+  "updated_at": "2026-12-22T05:59:51Z",
   "sources": [
     {
       "name": "ESPN scoreboards and scores",
@@ -35,7 +35,7 @@
       "name": "Action Network player props page",
       "status": "ok",
       "last_ok": "Dec 21, 6:24 AM PT",
-      "note": "Action Network player props page did not respond; using the last saved copy"
+      "note": "FanDuel direct is supplying player prop lines (185 lines this run); the Action Network props page had not posted lines for this date yet"
     },
     {
       "name": "Daily Faceoff starting goalies",
@@ -81,9 +81,9 @@
     },
     {
       "name": "stats.nba.com (NBA pace and efficiency)",
-      "status": "down",
-      "last_ok": "Dec 15, 2:47 AM PT",
-      "note": "stats.nba.com was slow; the last saved copy is more than a day old"
+      "status": "ok",
+      "last_ok": "Dec 21, 9:59 PM PT",
+      "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "ScoresAndOdds public splits (cross-check)",
@@ -137,15 +137,15 @@
     "note": "92 games on the board (today and tomorrow, Pacific). The other counts are how many of those games have each kind of data."
   },
   "history": {
-    "backtest_games": 0,
+    "backtest_games": 10947,
     "seasons": "2025-26 (tuning) and 2026-27 to date (out-of-sample test)",
-    "settled_picks": 0,
-    "settled_moves": 0
+    "settled_picks": 221,
+    "settled_moves": 2922
   },
   "clv": {
-    "avg": "",
-    "samples": 0,
-    "note": "No settled plays with a closing line yet."
+    "avg": "+0.48",
+    "samples": 216,
+    "note": "Average points (spreads/totals) or percent (moneylines) beaten vs the closing line. Needs a few hundred samples before it means much."
   },
   "changes": [
     {

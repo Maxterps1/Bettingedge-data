@@ -37,6 +37,8 @@ MARGIN_TRIALS = {
                           "col": "trial_lineup_diff", "replaces": "injury_adj"},
     "nhl_goalie_gsax": {"sport": "nhl", "label": "NHL starting goalie GSAx", "B": 0.23, "col": "trial_gsax_diff"},
     "nfl_epa": {"sport": "nfl", "label": "NFL EPA/play team ratings", "B": 10.0, "col": "trial_epa_net"},
+    "ncaab_three_source_blend": {"sport": "ncaab", "label": "NCAAB 3-source rating blend (BartTorvik + ESPN BPI + Haslametrics)",
+                                 "B": 0.75, "use_trank_weight": True, "col": "trial_ncaab_blend_delta"},
 }
 
 
@@ -79,6 +81,11 @@ def attach(sport: str, games: pd.DataFrame, comp: pd.DataFrame, date: str) -> pd
             wf = nfl_epa.walk_forward(nfl_epa.team_games())
             # rating after each team's latest game = the pre-game rating of the next game; use the live join
             comp["trial_epa_net"] = _nfl_current(wf, comp)
+        elif sport == "ncaab":
+            from .ncaab_backup import three_source_margins
+            b = three_source_margins(comp)
+            comp["trial_ncaab_blend_delta"] = b["blend_delta"].to_numpy(float)
+            comp["trial_ncaab_blend_sources"] = b["blend_sources"].to_numpy(object)
     except Exception as e:
         log.warning("trial features failed softly for %s: %r", sport, e)
     return comp
@@ -192,7 +199,8 @@ def apply_margin_trials(sport: str, t: pd.DataFrame, prm: dict) -> pd.DataFrame:
             new = c["A"] * base + c["B"] * x + c["C"]          # replaces the injury-model adjustment
             m = np.where(ok, new, m)
         else:
-            m = np.where(ok, m + c["B"] * x, m)
+            b_coef = float(prm.get("trank_weight", c["B"])) if c.get("use_trank_weight") else float(c["B"])
+            m = np.where(ok, m + b_coef * x, m)
         used.append(k)
     t["proj_margin"] = m
     t["trial_features"] = ",".join(used)

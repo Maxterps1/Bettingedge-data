@@ -23,7 +23,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent.parent
 STATE = ROOT / "history" / "trials_state.json"
 SINCE = "2026-12-15"
-MIN_GAMES = {"nba": 150, "nhl": 200, "nfl": 60}
+MIN_GAMES = {"nba": 150, "nhl": 200, "nfl": 60, "ncaab": 150}
 LL_TOL = 0.003
 MIN_PLAYS = 50
 ROI_GAP = 5.0
@@ -159,6 +159,9 @@ ITEMS = {
                         "2026-27 test (448 games): log loss 0.6606 to 0.6591, Brier 0.2341 to 0.2334 (small gain)"),
     "nfl_epa": ("model", "NFL EPA/play ratings", "old points-only ratings",
                 "2026-27 test (206 games): margin error down, ATS slightly better, log loss slightly worse (0.6276 to 0.6287): mixed"),
+    "ncaab_three_source_blend": ("model", "NCAAB 3-source rating blend (BartTorvik + ESPN BPI + Haslametrics)",
+                                 "old model (BartTorvik T-Rank primary, BPI/Haslametrics backup-only)",
+                                 "2026-27 verification: 356/365 D-I teams mapped, 0.98 correlation with BartTorvik; owner-approved live trial Dec 21, 2026"),
     "sharp_pinnacle": ("signal", "Picks priced against Pinnacle's sharp line", "old ranking (EV only)",
                        "Pinnacle lines only logged from Dec 15: no graded history yet"),
     "soft_book_lag": ("signal", "Soft book lagging the sharp line", "old ranking (EV only)",
