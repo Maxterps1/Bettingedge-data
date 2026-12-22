@@ -332,6 +332,220 @@ def espn_reports(sport: str) -> list[dict]:
     return out
 
 
+# ------------------------------------------------------------------------------------- primary injury feeds
+# Dec 22 2026: official / primary injury feeds merged over ESPN (ESPN stays the fallback).
+#   NBA   : NBA official injury report PDF (nba_official.py) wins for every team that has submitted its report
+#           for that game date; teams marked NOT YET SUBMITTED, or no PDF yet, keep ESPN.
+#   NCAAB : Covers NCAAB injury report (covers_injuries.py); ESPN publishes no NCAAB injuries. Players who have
+#           played since the Covers note was posted are treated as stale notes and ignored.
+LAST_SOURCES: dict = {}     # sport -> summary of which injury sources were used in the last live_reports() call
+NBA_OFFICIAL_TAG = "NBA official"
+NCAAB_COVERS_TAG = "Covers"
+NCAAB_TEAM_ALIAS = {   # ESPN display name -> Covers team slug (names that differ)
+    "American University Eagles": "american-eagles", "Fairleigh Dickinson Knights": "fdu-knights",
+    "IU Indianapolis Jaguars": "iu-indy-jaguars", "Long Island University Sharks": "liu-sharks",
+    "NC State Wolfpack": "north-carolina-state-wolfpack", "Ole Miss Rebels": "mississippi-rebels",
+    "Pennsylvania Quakers": "penn-quakers", "SE Louisiana Lions": "southeastern-louisiana-lions",
+    "Seattle U Redhawks": "seattle-redhawks", "UNLV Rebels": "unlv-runnin-rebels",
+    "UT Martin Skyhawks": "tennessee-martin-skyhawks", "Utah Utes": "utah-runnin-utes",
+}
+_NICKNAMES = {"matt": "matthew", "will": "william", "bill": "william", "mike": "michael", "alex": "alexandros",
+              "nick": "nikolas", "nik": "nikolas", "tony": "anthony", "chris": "christopher", "joe": "joseph",
+              "dan": "daniel", "danny": "daniel", "tom": "thomas", "rob": "robert", "bob": "robert", "jim": "james",
+              "jimmy": "james", "jon": "jonathan", "sam": "samuel", "ben": "benjamin", "zach": "zachary",
+              "josh": "joshua", "andy": "andrew", "drew": "andrew", "steve": "steven", "ed": "edward", "tj": "tj"}
+
+
+def _loose_name(s: str) -> str:
+    """Normalized name with spaces removed, so 'K J Windham' == 'KJ Windham' and 'P.J.' == 'PJ'."""
+    return _norm_name(s).replace(" ", "")
+
+
+def _nickname_match(a: str, b: str) -> bool:
+    """Same last name and first names that are a nickname / short form of each other (Matt Hodge ~ Matthew Hodge)."""
+    a, b = _norm_name(a).split(), _norm_name(b).split()
+    if len(a) < 2 or len(b) < 2 or a[-1] != b[-1]:
+        return False
+    fa, fb = a[0], b[0]
+    if _NICKNAMES.get(fa, fa) == _NICKNAMES.get(fb, fb):
+        return True
+    return len(fa) >= 3 and len(fb) >= 3 and (fa.startswith(fb) or fb.startswith(fa))
+
+
+def _mdy_to_iso(s: str) -> str:
+    try:
+        return dt.datetime.strptime(s, "%m/%d/%Y").date().isoformat()
+    except Exception:
+        return ""
+
+
+def merge_nba_official(espn: list[dict], official: list[dict], submissions: dict) -> tuple[list[dict], dict]:
+    """Merge the NBA official report over ESPN rows.
+
+    official: nba_official.parse_text rows (with game_date 'MM/DD/YYYY'); submissions: nba_official.team_submissions.
+    Returns (rows, info). Rows keep the ESPN schema (team, player, pid, status, fantasy, date, detail, play_prob)
+    plus 'source' and 'game_dates' (ISO dates of the official listings; [] = ESPN row, applies to every game).
+    For a team/date the official report has submitted: official statuses win, official-only players are added, and
+    ESPN-only players are dropped (the official report lists every unavailable player; ESPN keeps stale entries)."""
+    submitted = {(d, t) for (d, t), v in submissions.items() if v == "submitted"}
+    for r in official:   # a team with player rows has submitted, even if the header text differs
+        gd = r.get("game_date", "")
+        if gd:
+            submitted.add((gd, r["team"]))
+    info = {"official_rows": len(official), "submitted_team_dates": len(submitted), "overrides": 0, "status_changes": [],
+            "added_from_official": 0, "espn_dropped": 0, "espn_rows": len(espn)}
+    if not submitted:
+        return [dict(r, source="ESPN", game_dates=[]) for r in espn], info
+    dates_by_team = defaultdict(set)
+    for d, t in submitted:
+        dates_by_team[t].add(_mdy_to_iso(d))
+    off_by = {}
+    for r in official:
+        k = (r["team"], _loose_name(r["player"]))
+        cur = off_by.setdefault(k, dict(r, game_dates=[]))
+        iso = _mdy_to_iso(r.get("game_date", ""))
+        if iso and iso not in cur["game_dates"]:
+            cur["game_dates"].append(iso)
+        # keep the latest listing's status
+        cur["status"], cur["reason"], cur["play_prob"] = r["status"], r.get("reason", ""), r["play_prob"]
+    used = set()
+    out = []
+    for e in espn:
+        team = e.get("team", "")
+        if team not in dates_by_team:
+            out.append(dict(e, source="ESPN", game_dates=[]))
+            continue
+        k = (team, _loose_name(e["player"]))
+        o = off_by.get(k)
+        if o is None:
+            cands = [kk for kk in off_by if kk[0] == team and _nickname_match(kk[1], e["player"])]
+            o = off_by[cands[0]] if len(cands) == 1 else None
+            if o is not None:
+                k = cands[0]
+        sub_dates = sorted(dates_by_team[team])
+        if o is not None:
+            used.add(k)
+            row = dict(e, status=o["status"], fantasy="", source=NBA_OFFICIAL_TAG,
+                       detail=o.get("reason", "") or e.get("detail", ""), game_dates=sub_dates,
+                       play_prob=status_prob(o["status"]))
+            info["overrides"] += 1
+            if str(e.get("status", "")).lower() != o["status"].lower():
+                info["status_changes"].append(f"{e['player']} ({team}): ESPN {e.get('status')}"
+                                              f"{'/' + e['fantasy'] if e.get('fantasy') else ''} -> official {o['status']}")
+            out.append(row)
+        else:
+            # ESPN lists him but the submitted official report does not: the official report wins for the submitted
+            # dates; the ESPN row is kept only for this team's other report dates (e.g. tomorrow, not yet submitted)
+            info["espn_dropped"] += 1
+            others = sorted({_mdy_to_iso(d) for (d, t), v in submissions.items() if t == team} - set(sub_dates))
+            if others:
+                out.append(dict(e, source="ESPN", game_dates=others))
+    for k, o in off_by.items():
+        if k in used or o["team"] not in dates_by_team:
+            continue
+        if o["status"] == "Available":
+            continue
+        info["added_from_official"] += 1
+        out.append({"team": o["team"], "player": o["player"], "pid": "", "status": o["status"], "fantasy": "",
+                    "date": "", "detail": o.get("reason", ""), "play_prob": status_prob(o["status"]),
+                    "source": NBA_OFFICIAL_TAG, "game_dates": sorted(dates_by_team[o["team"]])})
+    return out, info
+
+
+def nba_reports() -> list[dict]:
+    """NBA injury rows: official report merged over ESPN, ESPN alone when the official PDF is unavailable."""
+    espn = espn_reports("nba")
+    official, url, subs = [], "", {}
+    try:
+        from . import nba_official
+        official, url = nba_official.report()
+        subs = nba_official.team_submissions(nba_official.LAST_TEXT.get("text", "")) if url else {}
+    except Exception as e:
+        log.warning("NBA official injury report unavailable, using ESPN: %r", e)
+    rows, info = merge_nba_official(espn, official, subs)
+    info.update(official_url=url, fallback_espn=not info["submitted_team_dates"])
+    LAST_SOURCES["nba"] = info
+    return rows
+
+
+def ncaab_reports(pg: pd.DataFrame | None = None, games: pd.DataFrame | None = None) -> list[dict]:
+    """NCAAB injury rows from Covers, mapped to ESPN team ids / player names. [] when Covers is unavailable."""
+    try:
+        from . import covers_injuries as C
+        cov = C.ncaab_reports()
+    except Exception as e:
+        log.warning("Covers NCAAB injuries unavailable: %r", e)
+        cov = []
+    LAST_SOURCES["ncaab"] = {"covers_rows": len(cov), "fallback_estimates": not cov}
+    if not cov or pg is None or pg.empty:
+        return []
+    # team id -> names
+    names_by_tid = defaultdict(set)
+    if games is not None and len(games):
+        for side in ("home", "away"):
+            if f"{side}_id" in games and f"{side}_name" in games:
+                for tid, nm in zip(games[f"{side}_id"].astype(str), games[f"{side}_name"].astype(str)):
+                    names_by_tid[tid].add(nm)
+    alias = {C.slug_key(k): v for k, v in NCAAB_TEAM_ALIAS.items()}
+    by_slug = defaultdict(list)
+    for c in cov:
+        by_slug[c["team_slug"]].append(c)
+    slug_keys = {C.slug_key(s): s for s in by_slug}
+    # last game date each player played (minutes > 0) and team rosters
+    played = pg[(pg.dnp == 0) & (pg.minutes > 0)]
+    if "date" not in played.columns and games is not None and "date" in games:
+        played = played.merge(games[["game_id", "date"]].drop_duplicates("game_id"), on="game_id", how="left")
+    last_played = played.groupby("player_id")["date"].max().to_dict() if "date" in played.columns else {}
+    rosters = pg.drop_duplicates(["team_id", "player_id"])
+    out, matched, stale = [], 0, 0
+    for tid, grp in rosters.groupby(rosters.team_id.astype(str)):
+        slug = None
+        for nm in names_by_tid.get(tid, ()):
+            k = alias.get(nm) or alias.get(C.slug_key(nm))
+            if k and k in by_slug:
+                slug = k
+                break
+            if C.slug_key(nm) in slug_keys:
+                slug = slug_keys[C.slug_key(nm)]
+                break
+        if slug is None:
+            continue
+        rnames = [(str(p.player_id), str(p.name)) for p in grp.itertuples()]
+        for c in by_slug[slug]:
+            ck = _loose_name(c["player"])
+            hit = [pid for pid, nm in rnames if _loose_name(nm) == ck]
+            if not hit:
+                hit = [pid for pid, nm in rnames if _nickname_match(nm, c["player"])]
+            pid = hit[0] if len(hit) == 1 else ""
+            if pid:
+                matched += 1
+                lp = str(last_played.get(pid, "") or "")[:10]
+                if lp and c["note_date"] and lp > c["note_date"]:
+                    stale += 1
+                    continue   # played after the note was posted: stale listing
+            tname = sorted(names_by_tid.get(tid, {slug}))[0]
+            out.append({"team": tname, "team_id": tid, "player": c["player"], "pid": pid, "status": c["status"],
+                        "fantasy": "", "date": c["note_date"], "detail": c["detail"],
+                        "play_prob": status_prob(c["status"]), "source": NCAAB_COVERS_TAG, "game_dates": []})
+    LAST_SOURCES["ncaab"].update(matched_players=matched, stale_dropped=stale, rows=len(out))
+    return out
+
+
+def live_reports(sport: str, pg: pd.DataFrame | None = None, games: pd.DataFrame | None = None) -> list[dict]:
+    """Injury report rows used by the live model for a sport (primary source merged over ESPN)."""
+    if sport == "nba":
+        return nba_reports()
+    if sport == "ncaab":
+        return ncaab_reports(pg, games)
+    return espn_reports(sport)
+
+
+def report_applies(rep: dict, game_date: str) -> bool:
+    """Official NBA rows only apply to the game dates the team submitted a report for."""
+    gd = rep.get("game_dates") or []
+    return not gd or str(game_date)[:10] in gd
+
+
 def archive_reports(sport: str, date: str, rows: list[dict]):
     """Keep every report we see so status -> play-probability can be calibrated on real outcomes later."""
     CACHE.mkdir(parents=True, exist_ok=True)
@@ -405,14 +619,20 @@ def live_adjustments(sport: str, games: pd.DataFrame, target: pd.DataFrame, date
         return pd.DataFrame(columns=["game_id", "inj_adj_home", "inj_adj_home_unadopted"]), []
     _, eng = history_features(sport, past, pg, hl, ip.get("repl_mult"))
     eng._decay(dt.date.fromisoformat(date))
-    reports = espn_reports(sport) if sport != "ncaab" else []
-    if reports:
-        archive_reports(sport, date, reports)
+    reports = live_reports(sport, pg, games)
+    if reports and sport != "ncaab":
+        archive_reports(sport, date, [r for r in reports if r.get("source", "ESPN") == "ESPN"] or reports)
     table, _ = calibrated_status_probs(sport, pg, games)
     for r in reports:
-        r["play_prob"] = status_prob(r["status"], r["fantasy"], table)
+        if r.get("source") in (NBA_OFFICIAL_TAG, NCAAB_COVERS_TAG):
+            r["play_prob"] = status_prob(r["status"], "", table)
+        else:
+            r["play_prob"] = status_prob(r["status"], r["fantasy"], table)
     by_pid = {r["pid"]: r for r in reports if r["pid"]}
     by_name = {(_norm_name(r["team"]), _norm_name(r["player"])): r for r in reports}
+    by_loose = {(_norm_name(r["team"]), _loose_name(r["player"])): r for r in reports}
+    by_tid_loose = {(r["team_id"], _loose_name(r["player"])): r for r in reports if r.get("team_id")}
+    by_tid_pid = {(r["team_id"], r["pid"]): r for r in reports if r.get("team_id") and r.get("pid")}
     ret = return_probs(eng)
     rows, notes = [], []
     unit = "goals" if sport == "nhl" else "pts"
@@ -423,8 +643,25 @@ def live_adjustments(sport: str, games: pd.DataFrame, target: pd.DataFrame, date
             exp, info = {}, {}
             for p in eng.roster(tid):
                 rep = by_pid.get(p["pid"]) or by_name.get((_norm_name(tname), _norm_name(p["name"])))
+                if rep is None:
+                    rep = (by_tid_pid.get((tid, p["pid"])) or by_loose.get((_norm_name(tname), _loose_name(p["name"])))
+                           or by_tid_loose.get((tid, _loose_name(p["name"]))))
+                gdate = str(getattr(g, "date", date))[:10]
+                if rep is not None and not report_applies(rep, gdate):
+                    rep = None
+                    # official row for another date: use this player's ESPN row if there is one
+                    alt = next((r for r in reports if r.get("source") == "ESPN" and
+                                ((r.get("pid") and r["pid"] == p["pid"]) or
+                                 (_norm_name(r["team"]) == _norm_name(tname) and _loose_name(r["player"]) == _loose_name(p["name"])))), None)
+                    rep = alt if alt is not None else rep   # no ESPN row: the latest official status still applies
                 if rep is not None:
                     pp, st = rep["play_prob"], (rep["fantasy"] if rep["fantasy"] in ("GTD", "OFS") else rep["status"])
+                    if rep.get("source") == NBA_OFFICIAL_TAG and st:
+                        st = f"{st} ({NBA_OFFICIAL_TAG})"
+                    elif rep.get("source") == NCAAB_COVERS_TAG and st:
+                        st = f"{st} ({NCAAB_COVERS_TAG}{', ' + rep['detail'] if rep.get('detail') else ''})"
+                    if rep.get("source") == NBA_OFFICIAL_TAG and str(rep.get("status", "")).lower() == "available":
+                        st = ""
                 elif p["missed"] > 0:
                     n = min(p["missed"], 5)
                     pp = ret.get(n) if ret.get(n) is not None else {1: 0.7, 2: 0.5, 3: 0.35, 4: 0.3, 5: 0.25}[n]

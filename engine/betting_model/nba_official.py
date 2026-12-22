@@ -30,11 +30,15 @@ STATUSES = ("Out", "Doubtful", "Questionable", "Probable", "Available")
 # same scale as injuries.STATUS_PLAY_PROB uses for ESPN wording
 PLAY_PROB = {"Out": 0.0, "Doubtful": 0.15, "Questionable": 0.5, "Probable": 0.9, "Available": 1.0}
 _W = r"[A-Za-z'.\-]+(?: [A-Za-z'.\-]+)*"
-ROW = re.compile(r"(?P<name>(?=[A-Z])" + _W + r", " + _W + r")\s{2,}(?P<status>" + "|".join(STATUSES) + r")\b")
+# surnames can start lower-case ("de Larrea, Sergio", "van Vleet, Fred"): allow lower-case letters at the start
+ROW = re.compile(r"(?P<name>[A-Za-z'.\-]+(?: [A-Za-z'.\-]+)*, " + _W + r")\s{2,}(?P<status>" + "|".join(STATUSES) + r")\b")
+GAME_DATE = re.compile(r"^\s*(\d{2}/\d{2}/\d{4})\b")
+REPORT_TS = re.compile(r"Injury Report:\s*(\d{2}/\d{2}/\d{2})\s+(\d{1,2}:\d{2}\s*[AP]M)")
 MATCHUP = re.compile(r"\b([A-Z]{2,4})@([A-Z]{2,4})\b")
 # Dec 9 2026: on a day with no NBA games the morning reports list only tomorrow's teams as "NOT YET SUBMITTED"
 # (no player rows). That is a valid report, not a parse failure; LAST_INFO says why a report had 0 rows.
 LAST_INFO: dict = {}
+LAST_TEXT: dict = {"text": ""}   # pdftotext output of the report returned by report()
 
 
 def report_info(text: str, rows: list[dict]) -> dict:
@@ -73,9 +77,12 @@ def latest_pdf_url(d: dt.date) -> str | None:
 
 
 def parse_text(text: str) -> list[dict]:
-    """pdftotext -layout output -> [{team, player, status, matchup, reason, play_prob}]."""
-    out, team, matchup = [], "", ""
+    """pdftotext -layout output -> [{team, player, status, matchup, reason, play_prob, game_date}]."""
+    out, team, matchup, gdate = [], "", "", ""
     for line in text.splitlines():
+        gd = GAME_DATE.search(line)
+        if gd:
+            gdate = gd.group(1)
         m = MATCHUP.search(line)
         if m:
             matchup = m.group(0)
@@ -89,8 +96,29 @@ def parse_text(text: str) -> list[dict]:
         last, first = [x.strip() for x in r.group("name").split(",", 1)]
         reason = line[r.end():].strip()
         out.append({"team": team, "player": f"{first} {last}", "status": r.group("status"), "matchup": matchup,
-                    "reason": reason, "play_prob": PLAY_PROB[r.group("status")]})
+                    "reason": reason, "play_prob": PLAY_PROB[r.group("status")], "game_date": gdate})
     return out
+
+
+def team_submissions(text: str) -> dict:
+    """{(game_date 'MM/DD/YYYY', team): 'submitted' | 'not_submitted'} for every team listed on the report.
+    A team listed as NOT YET SUBMITTED has no official statuses yet (ESPN stays the source for it)."""
+    out, gdate = {}, ""
+    for line in text.splitlines():
+        gd = GAME_DATE.search(line)
+        if gd:
+            gdate = gd.group(1)
+        for t in TEAMS:
+            if t in line:
+                out[(gdate, t)] = "not_submitted" if "NOT YET SUBMITTED" in line else "submitted"
+                break
+    return out
+
+
+def report_timestamp(text: str) -> str:
+    """'Injury Report: 12/22/26 04:15 AM' -> '12/22/26 04:15 AM' (US Eastern), '' if missing."""
+    m = REPORT_TS.search(text)
+    return f"{m.group(1)} {m.group(2)}" if m else ""
 
 
 def report(d: dt.date | None = None) -> tuple[list[dict], str]:
@@ -108,6 +136,9 @@ def report(d: dt.date | None = None) -> tuple[list[dict], str]:
         rows = parse_text(text)
         LAST_INFO.clear()
         LAST_INFO.update(report_info(text, rows), url=url)
+        LAST_TEXT["text"] = text
+        if rows or LAST_INFO.get("valid"):
+            SUCCESSES[SRC] = SUCCESSES.get(SRC, 0) + 1
         return rows, url
     try:
         r = requests.get(url, headers=UA, timeout=30)
@@ -124,6 +155,7 @@ def report(d: dt.date | None = None) -> tuple[list[dict], str]:
         return [], url
     with gzip.open(cache, "wt") as f:
         f.write(text)
+    LAST_TEXT["text"] = text
     rows = parse_text(text)
     info = report_info(text, rows)
     LAST_INFO.clear()

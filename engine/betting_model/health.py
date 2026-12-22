@@ -243,6 +243,34 @@ def _paid_source_rows() -> list[dict]:
     return rows
 
 
+def _covers_ncaab_row() -> dict | None:
+    """Covers NCAAB injury report row (Dec 22 2026), from the saved page in data_cache. Shown only while a saved copy
+    from the last 36 h parses into real injury rows (never a down/degraded row for a supplement with ESPN-style
+    fallback to missed-game estimates). Never raises."""
+    try:
+        import gzip
+        import time as _t
+        from . import covers_injuries as C
+        f = C.CACHE_FILE
+        if not f.exists():
+            return None
+        age_h = (_t.time() - f.stat().st_mtime) / 3600
+        with gzip.open(f, "rt") as fh:
+            text = fh.read()
+        rows = C.parse_html(text) if C.page_is_report(text) else []
+        if not rows or age_h >= 36:
+            return None
+        teams = len({r["team_slug"] for r in rows})
+        note = (f"{len(rows)} NCAAB injury listings across {teams} teams; used as the NCAAB injury report in the "
+                "player injury adjustment, injuries.json and the injury gate (stale notes dropped when the player "
+                "has played since); missed-game estimates fill in otherwise")
+        stamp = dt.datetime.fromtimestamp(f.stat().st_mtime, dt.timezone.utc).isoformat()
+        return {"name": "Covers NCAAB injury report", "status": "ok", "last_ok": _pt(stamp), "note": _clean(note)}
+    except Exception:
+        return None
+
+
+
 def time_fresh(ts, hours: float) -> bool:
     try:
         return (dt.datetime.now(dt.timezone.utc).timestamp() - float(ts)) < hours * 3600
@@ -378,6 +406,9 @@ def build(coverage: dict, summary: dict, next_improvements: list[str]) -> dict:
     _apply_fallback_notes(sources)
     # ALWAYS_DOWN sources stay recorded in backend (ALWAYS_DOWN above) and are omitted from public health.json.
     sources.extend(_paid_source_rows())
+    _cov = _covers_ncaab_row()
+    if _cov:
+        sources.append(_cov)
     bt, seasons = backtest_games()
     clv_n = int(summary.get("clv_samples", 0))
     return {

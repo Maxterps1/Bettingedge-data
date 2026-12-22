@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-22T08:36:27Z",
+  "updated_at": "2026-12-22T09:35:08Z",
   "sources": [
     {
       "name": "ESPN scoreboards and scores",
       "status": "ok",
-      "last_ok": "Dec 22, 12:36 AM PT",
+      "last_ok": "Dec 22, 1:30 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
@@ -28,7 +28,7 @@
     {
       "name": "Action Network odds, openers and public splits",
       "status": "ok",
-      "last_ok": "Dec 22, 12:27 AM PT",
+      "last_ok": "Dec 22, 1:30 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
@@ -112,13 +112,19 @@
     {
       "name": "The Odds API (Pinnacle + US books)",
       "status": "ok",
-      "last_ok": "Dec 21, 11:57 PM PT",
-      "note": "110 games fetched (NBA 8, NCAAB 75, NHL 11, NFL 16); 72 with Pinnacle lines. Free tier: 488 of 500 monthly requests left; budget guard 0/12 credits used today, reserve floor 40"
+      "last_ok": "Dec 22, 1:29 AM PT",
+      "note": "110 games fetched (NBA 8, NCAAB 75, NHL 11, NFL 16); 76 with Pinnacle lines. Free tier: 476 of 500 monthly requests left; budget guard 12/12 credits used today, reserve floor 40"
+    },
+    {
+      "name": "Covers NCAAB injury report",
+      "status": "ok",
+      "last_ok": "Dec 22, 1:19 AM PT",
+      "note": "175 NCAAB injury listings across 95 teams; used as the NCAAB injury report in the player injury adjustment, the injuries feed and the injury gate (stale notes dropped when the player has played since); missed-game estimates fill in otherwise"
     }
   ],
   "coverage": {
     "games_total": 92,
-    "games_with_injury_data": 81,
+    "games_with_injury_data": 89,
     "games_with_opening_line": 78,
     "games_with_public_split": 61,
     "games_with_goalie_or_lineup_info": 11,
