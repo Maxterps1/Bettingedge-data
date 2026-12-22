@@ -39,6 +39,37 @@ def note_host(url: str, exc: bool) -> None:
     _HOST_FAILS[h] = _HOST_FAILS.get(h, 0) + 1 if exc else 0
 
 
+# In-process memory cache of parsed cache files (2026-12-22 run_daily timeout fix). export_slate_games.py re-reads the
+# same cached JSON thousands of times per run (e.g. every completed NFL box-score summary once per projected date), and
+# each read gunzips + json-decodes the file again. An entry is reused only while the file's mtime and size are unchanged
+# and the file still satisfies the caller's max_age_s, so results are exactly what reading the file would return.
+_MEM: dict = {}
+_MEM_LOCK = __import__("threading").Lock()
+
+
+def _mem_get(p: Path, max_age_s):
+    try:
+        st = p.stat()
+    except OSError:
+        return False, None
+    with _MEM_LOCK:
+        hit = _MEM.get(str(p))
+    if hit is None or hit[0] != st.st_mtime_ns or hit[1] != st.st_size:
+        return False, None
+    if max_age_s is not None and time.time() - st.st_mtime >= max_age_s:
+        return False, None
+    return True, hit[2]
+
+
+def _mem_put(p: Path, value) -> None:
+    try:
+        st = p.stat()
+    except OSError:
+        return
+    with _MEM_LOCK:
+        _MEM[str(p)] = (st.st_mtime_ns, st.st_size, value)
+
+
 def _cache_path(url: str, namespace: str) -> Path:
     h = hashlib.sha1(url.encode()).hexdigest()[:16]
     p = CACHE / namespace / f"{h}.json.gz"
@@ -51,9 +82,14 @@ def get_json(url: str, namespace: str = "raw", max_age_s: float | None = None,
     """Return parsed JSON. max_age_s=None means cache forever (use for completed dates)."""
     p = _cache_path(url, namespace)
     if p.exists() and (max_age_s is None or time.time() - p.stat().st_mtime < max_age_s):
+        ok, val = _mem_get(p, max_age_s)
+        if ok:
+            return val
         try:
             with gzip.open(p, "rt") as f:
-                return json.load(f)
+                val = json.load(f)
+            _mem_put(p, val)
+            return val
         except Exception:
             pass
     err = None
@@ -87,8 +123,13 @@ def get_json(url: str, namespace: str = "raw", max_age_s: float | None = None,
         FAILURES.append({"source": source or namespace, "url": url, "error": err})
     log.warning("fetch failed %s: %s", url, err)
     if p.exists():  # stale cache better than nothing
+        ok, val = _mem_get(p, None)
+        if ok:
+            return val
         with gzip.open(p, "rt") as f:
-            return json.load(f)
+            val = json.load(f)
+        _mem_put(p, val)
+        return val
     return None
 
 

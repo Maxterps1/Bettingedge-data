@@ -187,7 +187,7 @@ class Availability:
     def update(self, team: str, box: pd.DataFrame):
         self.team_w[team] += 1.0
         played = {}
-        for r in box.itertuples(index=False):
+        for r in _box_rows(box):
             if r.dnp or r.minutes <= 0:
                 continue
             played[r.player_id] = r
@@ -217,8 +217,99 @@ class Availability:
                 self.league[0] += r.gmsc; self.league[1] += r.minutes
 
 
+class _BoxRow:
+    """Lightweight stand-in for a pandas itertuples row (attribute access to the box-score columns)."""
+    __slots__ = ("player_id", "name", "dnp", "minutes", "gmsc", "sa", "saves", "goalie")
+
+    def __init__(self, player_id, name, dnp, minutes, gmsc, sa, saves, goalie):
+        self.player_id = player_id
+        self.name = name
+        self.dnp = dnp
+        self.minutes = minutes
+        self.gmsc = gmsc
+        self.sa = sa
+        self.saves = saves
+        self.goalie = goalie
+
+
+class _GameRows:
+    """Column accessor with itertuples(index=False) semantics for one games frame (see _game_rows)."""
+    __slots__ = ("_cols",)
+
+    def __init__(self, cols):
+        self._cols = cols
+
+
+class _GameRow:
+    """One games-frame row: attribute access by column name, like a pandas itertuples row."""
+    __slots__ = ("_cols", "_i")
+
+    def __init__(self, cols, i):
+        self._cols = cols
+        self._i = i
+
+    def __getattr__(self, name):
+        try:
+            return self._cols[name][self._i]
+        except KeyError:
+            raise AttributeError(name) from None
+
+
+def _game_rows(day):
+    """Rows of a games frame slice in order, with the same values and Python scalar types that
+    day.itertuples(index=False) yields, without building a namedtuple class per call (pandas does that for every
+    day slice, which dominated history_features). Falls back to itertuples when a column name would be renamed by
+    pandas (not a valid identifier, leading underscore, or duplicate)."""
+    cols = list(day.columns)
+    if (any((not isinstance(c, str)) or (not c.isidentifier()) or c.startswith("_") for c in cols)
+            or len(set(cols)) != len(cols) or isinstance(day.columns, pd.MultiIndex)):
+        return day.itertuples(index=False)
+    data = {c: day[c].tolist() for c in cols}
+    holder = _GameRows(data)
+    return [_GameRow(holder._cols, i) for i in range(len(day))]
+
+
+def _box_rows(box):
+    """Rows of one team box score in frame order. Same values as itertuples(index=False), without the
+    per-call namedtuple construction and per-attribute pandas indexing that made history_features slow."""
+    if isinstance(box, _BoxTable):
+        return box.rows
+    return box.itertuples(index=False)
+
+
+class _BoxTable:
+    """One (game, team) box score kept as plain Python rows (see _box_rows)."""
+    __slots__ = ("rows", "played_ids", "skater_ids", "goalie_starter")
+
+    def __init__(self, rows):
+        self.rows = rows
+        pl = [r for r in rows if not r.dnp and r.minutes > 0]
+        self.played_ids = {r.player_id for r in pl}
+        sk = [r for r in pl if r.goalie == 0]
+        self.skater_ids = {r.player_id for r in sk}
+        gl = [r for r in pl if r.goalie == 1]
+        # stable sort by minutes descending, like sort_values(...).iloc[0] on ties? pandas default quicksort is not stable.
+        self.goalie_starter = None
+        if gl:
+            best = gl[0]
+            for r in gl[1:]:
+                if r.minutes > best.minutes:
+                    best = r
+            self.goalie_starter = best.player_id
+
+
 def _box_by_game(pg: pd.DataFrame) -> dict:
-    return {(g, t): d for (g, t), d in pg.groupby(["game_id", "team_id"])}
+    cols = ["player_id", "name", "dnp", "minutes", "gmsc", "sa", "saves", "goalie"]
+    if pg.empty or any(c not in pg.columns for c in cols + ["game_id", "team_id"]):
+        return {(g, t): d for (g, t), d in pg.groupby(["game_id", "team_id"])}
+    data = {c: pg[c].tolist() for c in cols}
+    groups: dict = {}
+    for i, key in enumerate(zip(pg["game_id"].tolist(), pg["team_id"].tolist())):
+        groups.setdefault(key, []).append(i)
+    out = {}
+    for key, ix in groups.items():
+        out[key] = _BoxTable([_BoxRow(*(data[c][i] for c in cols)) for i in ix])
+    return out
 
 
 def history_features(sport: str, games: pd.DataFrame, pg: pd.DataFrame, half_life: float,
@@ -234,7 +325,7 @@ def history_features(sport: str, games: pd.DataFrame, pg: pd.DataFrame, half_lif
         if stop_before and d >= stop_before:
             break
         eng._decay(dt.date.fromisoformat(d))
-        for r in day.itertuples(index=False):
+        for r in _game_rows(day):
             eng.new_season(r.season)
             if not r.completed or r.game_id not in have:
                 continue
@@ -245,12 +336,16 @@ def history_features(sport: str, games: pd.DataFrame, pg: pd.DataFrame, half_lif
                 if b is None:
                     rec[f"{side}_inj"], rec[f"{side}_goalie"] = 0.0, 0.0
                     continue
-                pl = b[(b.dnp == 0) & (b.minutes > 0)]
-                sk = pl[pl.goalie == 0]
+                if isinstance(b, _BoxTable):
+                    sk_ids = b.skater_ids
+                else:
+                    pl = b[(b.dnp == 0) & (b.minutes > 0)]
+                    sk = pl[pl.goalie == 0]
+                    sk_ids = set(sk.player_id)
                 roster_ids = {p["pid"]: p for p in eng.roster(tid)}
-                exp = {pid: (p["mpg"] if pid in set(sk.player_id) else 0.0) for pid, p in roster_ids.items()}
+                exp = {pid: (p["mpg"] if pid in sk_ids else 0.0) for pid, p in roster_ids.items()}
                 newcomers = {}
-                for pid in set(sk.player_id) - set(roster_ids):
+                for pid in sk_ids - set(roster_ids):
                     pm = eng.pr[pid]
                     if pm[2] >= 3 and pm[4] and pm[4] != tid:        # established player arriving from another team
                         newcomers[pid] = pm[1] / pm[2]
@@ -259,13 +354,16 @@ def history_features(sport: str, games: pd.DataFrame, pg: pd.DataFrame, half_lif
                 miss = sorted([x for x in det if x["exp"] == 0 and x["delta"] < 0], key=lambda x: x["delta"])[:3]
                 rec[f"{side}_missing"] = "; ".join(f"{x['name']} {x['delta']:+.1f}" for x in miss)
                 if sport == "nhl":
-                    gl = pl[pl.goalie == 1]
-                    starter = gl.sort_values("minutes", ascending=False).player_id.iloc[0] if len(gl) else None
+                    if isinstance(b, _BoxTable):
+                        starter = b.goalie_starter
+                    else:
+                        gl = pl[pl.goalie == 1]
+                        starter = gl.sort_values("minutes", ascending=False).player_id.iloc[0] if len(gl) else None
                     rec[f"{side}_goalie"] = eng.goalie_delta(tid, {starter: 1.0}) if starter else 0.0
                 else:
                     rec[f"{side}_goalie"] = 0.0
             rows.append(rec)
-        for r in day.itertuples(index=False):
+        for r in _game_rows(day):
             if not r.completed or r.game_id not in have:
                 continue
             for side in ("home", "away"):

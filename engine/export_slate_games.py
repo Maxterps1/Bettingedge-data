@@ -35,6 +35,99 @@ FOOTBALL = ("nfl", "ncaaf")
 WEEK_DAYS = 7
 
 
+# --------------------------------------------------------------------------------------------------------------
+# Per-run memoisation (2026-12-22 run_daily timeout fix). export_slate_games.py runs as its own process (run_daily.py
+# starts it as a subprocess), and within that one process it rebuilt the same sport-wide inputs again and again:
+# team_factors(games) and the injury history engine once per projected date, the NFL starting-QB / passing summaries
+# once per football date, and the Action Network season line tables once per load_sport call of a sport. Each memo
+# below is keyed on the exact inputs (a content hash of the input frames, in row order, plus the scalar arguments)
+# and hands out a deep copy, so every caller receives exactly what recomputing would have returned, and a caller
+# that mutates its result cannot affect a later call. Nothing is shared with other processes or written to disk.
+import copy as _copy
+import functools as _functools
+import hashlib as _hashlib
+
+
+def _frame_digest(df) -> bytes:
+    h = _hashlib.sha1()
+    h.update(repr([(str(c), str(t)) for c, t in zip(df.columns, df.dtypes)]).encode())
+    h.update(pd.util.hash_pandas_object(df, index=True).to_numpy().tobytes())
+    h.update(repr(list(df.index.names)).encode())
+    return h.digest()
+
+
+def _memo_by_frames(fn, frame_args=(0,), frame_kwargs=()):
+    """Memoise fn on the content of selected DataFrame arguments (+ all other arguments). Deep-copies results."""
+    cache: dict = {}
+
+    @_functools.wraps(fn)
+    def wrapper(*args, **kwargs):
+        try:
+            key = []
+            for i, a in enumerate(args):
+                key.append(_frame_digest(a) if i in frame_args and isinstance(a, pd.DataFrame) else _scalar_key(a))
+            for k in sorted(kwargs):
+                v = kwargs[k]
+                key.append((k, _frame_digest(v) if k in frame_kwargs and isinstance(v, pd.DataFrame) else _scalar_key(v)))
+            key = tuple(key)
+            hash(key)
+        except Exception:
+            return fn(*args, **kwargs)
+        if key in cache:
+            return _copy.deepcopy(cache[key])
+        out = fn(*args, **kwargs)
+        cache[key] = _copy.deepcopy(out)
+        return out
+    return wrapper
+
+
+def _scalar_key(v):
+    if isinstance(v, pd.DataFrame):
+        return ("df", _frame_digest(v))
+    if isinstance(v, dict):
+        return ("dict", tuple(sorted(((repr(k), _scalar_key(x)) for k, x in v.items()), key=repr)))
+    if isinstance(v, (list, tuple)):
+        return (type(v).__name__, tuple(_scalar_key(x) for x in v))
+    if isinstance(v, set):
+        return ("set", tuple(sorted(map(repr, v))))
+    return (type(v).__name__, repr(v))
+
+
+def _memo_call(fn):
+    """Memoise fn on its (hashable) arguments; deep-copies results."""
+    cache: dict = {}
+
+    @_functools.wraps(fn)
+    def wrapper(*args, **kwargs):
+        try:
+            key = _scalar_key((args, kwargs))
+            hash(key)
+        except Exception:
+            return fn(*args, **kwargs)
+        if key in cache:
+            return _copy.deepcopy(cache[key])
+        out = fn(*args, **kwargs)
+        cache[key] = _copy.deepcopy(out)
+        return out
+    return wrapper
+
+
+def install_run_cache() -> None:
+    """Patch the sport-wide helpers this process calls repeatedly (see note above)."""
+    from betting_model import actionnetwork, factors, football, injuries, pipeline, players, qb_value
+    factors.team_factors = _memo_by_frames(factors.team_factors, frame_args=(0,))
+    injuries.history_features = _memo_by_frames(injuries.history_features, frame_args=(1, 2))
+    injuries.calibrated_status_probs = _memo_by_frames(injuries.calibrated_status_probs, frame_args=(1, 2))
+    football.qb_starters = _memo_by_frames(football.qb_starters, frame_args=(0,))
+    football.football_factors = _memo_by_frames(football.football_factors, frame_args=(1,))
+    qb_value.summaries = _memo_by_frames(qb_value.summaries, frame_args=(0,))
+    players.load = _memo_call(players.load)
+    actionnetwork.fetch_lines = _memo_call(actionnetwork.fetch_lines)
+    pipeline.load_sport = _memo_call(pipeline.load_sport)
+    global load_sport
+    load_sport = pipeline.load_sport
+
+
 def _project(sport: str, date: str, today: dt.date, games: pd.DataFrame | None = None, injuries: bool = True) -> pd.DataFrame:
     if games is None:
         games = add_rest(load_sport(sport, today))
@@ -337,6 +430,7 @@ def main():
     ap.add_argument("--out", default=str(DEFAULT_DIR))
     ap.add_argument("--no-football-week", action="store_true", help="skip football_week.json")
     a = ap.parse_args()
+    install_run_cache()
     proj = slate(a.date)
     docs = {"games": build_games(proj, drop_started=True)}
     paths = write_feed(Path(a.out), docs)

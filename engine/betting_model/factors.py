@@ -26,6 +26,9 @@ TEAM_FACTORS = ["home_away_split", "form5", "streak", "rest", "three_in_four", "
 MARKET_FACTORS = ["line_move", "public_tickets", "sharp_gap"]
 
 
+from .injuries import _game_rows
+
+
 def team_factors(games: pd.DataFrame) -> pd.DataFrame:
     """One row per game (completed or scheduled) with the team factors, using only games on earlier dates."""
     g = games.sort_values("start_utc")
@@ -35,7 +38,7 @@ def team_factors(games: pd.DataFrame) -> pd.DataFrame:
     rows = []
     for d, day in g.groupby("date", sort=True):
         dd = pd.Timestamp(d)
-        for r in day.itertuples(index=False):
+        for r in _game_rows(day):
             rec = {"game_id": r.game_id}
             vals = {}
             for side in ("home", "away"):
@@ -59,7 +62,7 @@ def team_factors(games: pd.DataFrame) -> pd.DataFrame:
                        streak=h["streak"] - a["streak"], rest=h["rest"] - a["rest"], three_in_four=h["tif"] - a["tif"],
                        road_trip=min(a["road"] + 1, 6) - min(h["homestand"] + 1, 6))
             rows.append(rec)
-        for r in day.itertuples(index=False):
+        for r in _game_rows(day):
             if not r.completed or pd.isna(r.home_score):
                 continue
             m = float(r.home_score) - float(r.away_score)
