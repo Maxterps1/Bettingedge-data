@@ -252,3 +252,81 @@ def items(today: dt.date | None = None, write_state: bool = True) -> list[dict]:
         except Exception:
             pass
     return out
+
+
+# ------------------------------------------------------------------ NCAAB totals blend trial (2026-12-22)
+TOTALS_KEY = "ncaab_totals_blend"
+TOTALS_SINCE = "2026-12-22"
+TOTALS_MIN_GAMES = 150
+TOTALS_MAE_TOL = 0.3
+
+
+def grade_totals(db: Path | None = None) -> dict:
+    """Graded NCAAB games with a logged control total and trial total: MAE of each vs the final total, plus
+    over/under vs the logged market total when there was one."""
+    from .trial_model import LOG_DB
+    db = db or LOG_DB
+    if not Path(db).exists():
+        return {"games": 0}
+    con = sqlite3.connect(db)
+    cols = {c[1] for c in con.execute("PRAGMA table_info(g)")}
+    if "total_control" not in cols:
+        con.close()
+        return {"games": 0}
+    d = pd.read_sql("SELECT * FROM g WHERE sport='ncaab'", con)
+    con.close()
+    d = d[d.features.fillna("").str.contains(TOTALS_KEY) & d.total_control.notna() & d.total_trial.notna()]
+    if d.empty:
+        return {"games": 0}
+    res = _results("ncaab", sorted(d.date.unique()))
+    if res.empty:
+        return {"games": 0}
+    res = res.assign(game_id=res.game_id.astype(str))
+    d = d.assign(game_id=d.game_id.astype(str)).merge(res[["game_id", "home_score", "away_score"]], on="game_id")
+    if d.empty:
+        return {"games": 0}
+    act = (d.home_score + d.away_score).to_numpy(float)
+    out = {"games": int(len(d)),
+           "mae_control": round(float(np.mean(np.abs(d.total_control.to_numpy(float) - act))), 2),
+           "mae_trial": round(float(np.mean(np.abs(d.total_trial.to_numpy(float) - act))), 2)}
+    m = d.total_line.notna().to_numpy()
+    if m.any():
+        line = d.total_line.to_numpy(float)[m]
+        for nm in ("control", "trial"):
+            e = d[f"total_{nm}"].to_numpy(float)[m] - line
+            cov = act[m] - line
+            sel = (np.abs(e) >= 2) & (cov != 0)
+            w = int(((np.sign(e) * cov)[sel] > 0).sum())
+            out[f"ou_{nm}_edge2"] = f"{w}-{int(sel.sum()) - w}"
+    return out
+
+
+def totals_item(write_state: bool = True) -> dict:
+    try:
+        state = json.loads(STATE.read_text())
+    except Exception:
+        state = {}
+    st = state.get(TOTALS_KEY, {}).get("status", "trial")
+    try:
+        r = grade_totals()
+    except Exception:
+        r = {"games": 0}
+    if st == "trial" and r.get("games", 0) >= TOTALS_MIN_GAMES and r["mae_trial"] > r["mae_control"] + TOTALS_MAE_TOL:
+        st = "rolled back"
+        if write_state:
+            state[TOTALS_KEY] = {"status": st, "at": dt.date.today().isoformat(),
+                                 "why": f"total error {r['mae_trial']} vs old model {r['mae_control']} over {r['games']} games"}
+            STATE.write_text(json.dumps(state, indent=1))
+    if r.get("games"):
+        ev = (f"graded games so far: {r['games']}; average total error {r['mae_trial']} (trial) vs {r['mae_control']} (old model)"
+              + (f"; over/under picks 2+ pts from the market total: trial {r['ou_trial_edge2']}, old model {r['ou_control_edge2']}"
+                 if "ou_trial_edge2" in r else ""))
+    else:
+        ev = "no graded games yet; logging started Dec 22, 2026"
+    return {"key": TOTALS_KEY,
+            "label": "NCAAB totals blend (KenPom AdjO/AdjD/AdjT 35% + BartTorvik total 35% + Haslametrics 30%, moved halfway)",
+            "status": st, "started": TOTALS_SINCE,
+            "control": "old total (BartTorvik total projection with BPI/Haslametrics backup), kept as proj_total_control",
+            "rule": f"rolled back automatically if, after {TOTALS_MIN_GAMES}+ graded games, its average total error is worse "
+                    f"than the old model's by {TOTALS_MAE_TOL:g}+ points",
+            "evidence": ev, **{k: v for k, v in r.items() if k != "games"}, "games": r.get("games", 0)}

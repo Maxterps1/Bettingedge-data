@@ -48,13 +48,32 @@ LABELS = {
     "shadow_nhl_goalie_travel": "NHL backup goalie & 3-in-4 / altitude travel fatigue",
     "shadow_ncaab_schedule_letdown": "NCAAB schedule fatigue (3-in-5 / quick turnaround) & post-upset letdown",
     "shadow_nba_late_injury_fade": "Fading big late NBA injury spread overreactions",
+    "shadow_cbb_luck_regression_fade": "CBB KenPom luck regression fade (fading high-luck teams, especially favorites)",
+    "shadow_cbb_pace_mismatch_under": "CBB pace-mismatch Unders (slow-tempo team vs fast-tempo team)",
+    "shadow_cbb_conf_home_dog": "CBB conference-play home underdogs vs ranked / name-brand visitors",
+    "shadow_cbb_small_major_pinnacle_steam": "Mid- and low-major CBB Pinnacle steam (1.5+ pt Pinnacle move) vs slow US books",
 }
 CONTROLS = {
     "shadow_pinnacle_lag_window": "graded plays where no soft book was lagging Pinnacle",
     "shadow_nhl_goalie_travel": "all other graded NHL plays",
     "shadow_ncaab_schedule_letdown": "all other graded NCAAB plays",
     "shadow_nba_late_injury_fade": "all other graded NBA plays",
+    "shadow_cbb_luck_regression_fade": "all other graded NCAAB spread / moneyline plays",
+    "shadow_cbb_pace_mismatch_under": "all other graded NCAAB total plays",
+    "shadow_cbb_conf_home_dog": "all other graded NCAAB spread / moneyline plays",
+    "shadow_cbb_small_major_pinnacle_steam": "all other graded mid- and low-major NCAAB plays",
 }
+CBB_STARTED = "2026-12-22"
+CBB_KEYS = ("shadow_cbb_luck_regression_fade", "shadow_cbb_pace_mismatch_under", "shadow_cbb_conf_home_dog",
+            "shadow_cbb_small_major_pinnacle_steam")
+HIGH_LUCK_RANK = 60          # KenPom luck rank 60 or better = among the luckiest ~16% of D-I
+LUCK_FAV_MAX = 1.0           # "especially as favorites": the lucky team is favoured, or within a point of pick'em
+SLOW_TEMPO_RANK = 316        # bottom 50 of ~365 D-I by KenPom AdjT
+FAST_TEMPO_RANK = 50         # top 50 by KenPom AdjT
+MAJOR_CONFS = {"ACC", "B10", "B12", "SEC", "BE"}   # name-brand visitors: power-conference teams
+NAME_BRAND_RANK = 25         # visitor ranked in the AP/coaches top 25 (ESPN curatedRank) or KenPom top 25
+STEAM_PTS = 1.5
+STEAM_LAG_PTS = 0.5
 
 
 # ------------------------------------------------------------------ small helpers
@@ -664,6 +683,12 @@ def evaluate(rows: list[dict] | None = None) -> dict[str, dict]:
     for r in rows:
         if str(r.get("sport") or "").lower() == "nba":
             put("shadow_nba_late_injury_fade", r, nba_match(r, lines, inj))
+    try:
+        evaluate_cbb(rows, out, lines, pin)
+    except Exception as ex:
+        print("CBB shadow trials skipped:", repr(ex)[:160])
+        for k in CBB_KEYS:
+            out.setdefault(k, {"matched": [], "rest": [], "unknown": 0})
     return out
 
 
@@ -694,7 +719,205 @@ def items(rows: list[dict] | None = None) -> list[dict]:
             evidence = "no graded plays matched yet; tracking starts with the next graded plays"
         if e["unknown"]:
             evidence += f"; {e['unknown']} play{'s' if e['unknown'] != 1 else ''} could not be checked (needed line or schedule data missing)"
-        evidence += ". Shadow-only, approved by the owner on Dec 21, 2026."
-        out.append({"key": key, "label": LABELS[key], "status": STATUS, "started": STARTED, "control": CONTROLS[key],
+        evidence += (". Shadow-only, added Dec 22, 2026." if key in CBB_KEYS
+                     else ". Shadow-only, approved by the owner on Dec 21, 2026.")
+        out.append({"key": key, "label": LABELS[key], "status": STATUS,
+                    "started": CBB_STARTED if key in CBB_KEYS else STARTED, "control": CONTROLS[key],
                     "rule": RULE, "evidence": evidence, "control_rec": crec, "trial_rec": trec})
     return out
+
+
+# ------------------------------------------------------------------ CBB shadow trials (2026-12-22, tracking only)
+_KP: dict = {}
+
+
+def kenpom_lookup():
+    """(index, lookup) from the cached KenPom ratings; lookup(name) -> record or None. Empty if no cache."""
+    if "idx" not in _KP:
+        try:
+            from . import kenpom
+            from .ncaab_backup import _kp_team, kenpom_index
+            idx = kenpom_index(kenpom.cached().get("teams") or {})
+        except Exception:
+            idx, _kp_team = {}, None
+        _KP["idx"] = idx
+        _KP["find"] = (lambda *names: _kp_team(idx, [n for n in names if n])) if _kp_team else (lambda *n: None)
+    return _KP["idx"], _KP["find"]
+
+
+def espn_game_flags() -> dict:
+    """{game_id: {"conf": bool, "neutral": bool, "rank_home": int|None, "rank_away": int|None}} from cached ESPN scoreboards."""
+    out = {}
+    for f in list((CACHE / "espn_ncaab_sb").glob("*.gz")) + list((CACHE / "espn_ncaab_sb_x").glob("*.gz")):
+        try:
+            d = json.loads(gzip.decompress(f.read_bytes()))
+        except Exception:
+            continue
+        for e in d.get("events", []) or []:
+            try:
+                comp = e["competitions"][0]
+                rec = {"conf": bool(comp.get("conferenceCompetition")), "neutral": bool(comp.get("neutralSite")),
+                       "rank_home": None, "rank_away": None}
+                for c in comp.get("competitors", []):
+                    rk = (c.get("curatedRank") or {}).get("current")
+                    rk = int(rk) if rk and int(rk) <= 25 else None
+                    if c.get("homeAway") == "home":
+                        rec["rank_home"] = rk
+                    elif c.get("homeAway") == "away":
+                        rec["rank_away"] = rk
+                out[str(e.get("id"))] = rec
+            except Exception:
+                continue
+    return out
+
+
+def _game_teams(game) -> tuple:
+    return (str(getattr(game, "home", "")), str(getattr(game, "home_name", ""))), \
+        (str(getattr(game, "away", "")), str(getattr(game, "away_name", "")))
+
+
+def luck_fade_match(row: dict, game, kp_find, close_home: float | None) -> bool | None:
+    """Bet against a high-luck team (KenPom luck rank <= HIGH_LUCK_RANK) that is favoured or near pick'em."""
+    mk, tw = str(row.get("market") or "").lower(), str(row.get("toward") or "").lower()
+    if mk == "total" or tw not in ("home", "away"):
+        return "skip"
+    if game is None:
+        return None
+    home, away = _game_teams(game)
+    opp = away if tw == "home" else home
+    rec = kp_find(*opp)
+    if not rec or rec.get("luck_rank") is None:
+        return None
+    if rec["luck_rank"] > HIGH_LUCK_RANK:
+        return False
+    # opponent's spread: positive = opponent is the underdog
+    sp = close_home
+    if sp is None:
+        sp = _f(row.get("line")) if mk in SPREADS and tw == "home" else (None if _f(row.get("line")) is None else -_f(row.get("line")))
+    if sp is None:
+        return None
+    opp_spread = sp if tw == "away" else -sp      # tw == home -> opponent is away
+    return bool(opp_spread <= LUCK_FAV_MAX)
+
+
+def pace_under_match(row: dict, game, kp_find) -> bool | None:
+    if str(row.get("market") or "").lower() != "total":
+        return "skip"
+    if game is None:
+        return None
+    home, away = _game_teams(game)
+    h, a = kp_find(*home), kp_find(*away)
+    if not h or not a or h.get("adj_t_rank") is None or a.get("adj_t_rank") is None:
+        return None
+    mismatch = (h["adj_t_rank"] >= SLOW_TEMPO_RANK and a["adj_t_rank"] <= FAST_TEMPO_RANK) or \
+               (a["adj_t_rank"] >= SLOW_TEMPO_RANK and h["adj_t_rank"] <= FAST_TEMPO_RANK)
+    if str(row.get("toward") or "").lower() != "under":
+        return False
+    return bool(mismatch)
+
+
+def conf_home_dog_match(row: dict, game, flags: dict, kp_find) -> bool | None:
+    mk, tw = str(row.get("market") or "").lower(), str(row.get("toward") or "").lower()
+    if mk == "total":
+        return "skip"
+    if game is None:
+        return None
+    f = flags.get(str(game.game_id))
+    if f is None:
+        return None
+    if tw != "home" or not f["conf"] or f["neutral"] or bool(getattr(game, "neutral", False)):
+        return False
+    home_sp = _f(getattr(game, "spread_home", None))
+    if home_sp is None and mk in SPREADS:
+        home_sp = _f(row.get("line"))
+    if home_sp is None:
+        ml = _f(getattr(game, "ml_home", None))
+        if ml is None:
+            return None
+        dog = ml > 0
+    else:
+        dog = home_sp > 0
+    if not dog:
+        return False
+    away = _game_teams(game)[1]
+    rec = kp_find(*away)
+    major = rec is not None and str(rec.get("conf") or "") in MAJOR_CONFS
+    name_brand = (f.get("rank_away") is not None) or major or (rec is not None and rec.get("rank") is not None
+                                                              and rec["rank"] <= NAME_BRAND_RANK)
+    return bool(name_brand)
+
+
+def pinnacle_steam_match(row: dict, game, pin: "Pinnacle", lines: "Lines", tier_fn) -> bool | None:
+    """Mid/low-major game where Pinnacle moved 1.5+ pts toward the play's side and the US book still lags by 0.5+."""
+    if game is None:
+        return None
+    home, away = _game_teams(game)
+    try:
+        tier = tier_fn(home[1] or home[0], away[1] or away[0])
+    except Exception:
+        tier = None
+    if tier is None:
+        return None
+    if tier not in ("mid", "low"):
+        return "skip"
+    mk, tw = str(row.get("market") or "").lower(), str(row.get("toward") or "").lower()
+    when = _ts(row.get("detected_at"))
+    rows = pin.by_game.get(("ncaab",) + _sides(row.get("game"))) or \
+        pin.by_game.get(("ncaab",) + _sides(row.get("game"))[::-1])
+    if not rows:
+        return None
+    if when is not None:
+        rows = [r for r in rows if (_ts(r[0]) or when) <= when]
+    if len(rows) < 2:
+        return None
+    col = 7 if mk == "total" else 4
+    if mk == "moneyline":
+        return None
+    a, b = _f(rows[0][col]), _f(rows[-1][col])
+    if a is None or b is None:
+        return None
+    move = b - a                                   # home spread: negative = toward home; total: negative = toward under
+    if mk == "total":
+        toward_play = -move if tw == "over" else move
+    else:
+        toward_play = -move if tw == "home" else move
+    if toward_play < STEAM_PTS - 1e-9:
+        return False
+    line = _f(row.get("line"))
+    if line is None or _sharp(row.get("book")):
+        return False
+    pin_side = b if mk == "total" else (b if tw == "home" else -b)
+    better = (pin_side - line) if (mk == "total" and tw == "over") else (line - pin_side)
+    return bool(better >= STEAM_LAG_PTS - 1e-9)
+
+
+def evaluate_cbb(rows: list[dict], out: dict, lines: "Lines", pin: "Pinnacle") -> None:
+    nc = [r for r in rows if str(r.get("sport") or "").lower() == "ncaab"]
+    for k in CBB_KEYS:
+        out.setdefault(k, {"matched": [], "rest": [], "unknown": 0})
+    if not nc:
+        return
+
+    def put(key, r, m):
+        if m == "skip":
+            return
+        if m is None:
+            out[key]["unknown"] += 1
+        elif m:
+            out[key]["matched"].append(r)
+        else:
+            out[key]["rest"].append(r)
+    g = schedule("ncaab")
+    _, kp_find = kenpom_lookup()
+    flags = espn_game_flags()
+    try:
+        from .ncaab_tiers import game_tier
+    except Exception:
+        game_tier = lambda h, a: None
+    for r in nc:
+        game = find_game(g, r, lines.an_id_for(r), lines)
+        close_home = _f(getattr(game, "spread_home", None)) if game is not None else None
+        put("shadow_cbb_luck_regression_fade", r, luck_fade_match(r, game, kp_find, close_home))
+        put("shadow_cbb_pace_mismatch_under", r, pace_under_match(r, game, kp_find))
+        put("shadow_cbb_conf_home_dog", r, conf_home_dog_match(r, game, flags, kp_find))
+        put("shadow_cbb_small_major_pinnacle_steam", r, pinnacle_steam_match(r, game, pin, lines, game_tier))

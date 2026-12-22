@@ -402,3 +402,66 @@ def three_source_margins(games: pd.DataFrame, bpi: dict | None = None, hm: dict 
         out_d.append(round(float(delta), 3))
         out_s.append(" + ".join(nm for nm, _, _ in avail))
     return pd.DataFrame({"blend_margin_home": out_m, "blend_delta": out_d, "blend_sources": out_s}, index=games.index)
+
+
+# ----------------------------------------------------------------------- NCAAB totals blend trial (2026-12-22)
+TOTAL_WEIGHTS_KP = {"kenpom": 0.35, "trank": 0.35, "hasla": 0.30}
+
+
+def totals_blend(games: pd.DataFrame, hm: dict | None = None, kenpom: dict | None = None) -> pd.DataFrame:
+    """NCAAB total blend from KenPom AdjO/AdjD/AdjT (35%), BartTorvik T-Rank total (35%) and Haslametrics (30%).
+    Only active when KenPom ratings are available; otherwise blend_total_delta is 0 (control unchanged).
+    Weights are normalized over the sources available for each game. Returns blend_total, blend_total_delta,
+    blend_total_sources."""
+    cols = ["blend_total", "blend_total_delta", "blend_total_sources"]
+    if games is None or games.empty:
+        return pd.DataFrame(columns=cols)
+    K = kenpom_index(kenpom)
+    if not K:
+        return pd.DataFrame({"blend_total": np.nan, "blend_total_delta": 0.0, "blend_total_sources": ""}, index=games.index)
+    from .kenpom import league_averages, project_total
+    klg = league_averages(K)
+    if hm is None:
+        try:
+            hm = haslametrics()
+        except Exception:
+            hm = {}
+    H = hm.get("teams", {}) if hm else {}
+    out_t, out_d, out_s = [], [], []
+    for r in games.itertuples(index=False):
+        avail = []
+        kh = _kp_team(K, [getattr(r, "home", ""), getattr(r, "home_name", "")])
+        ka = _kp_team(K, [getattr(r, "away", ""), getattr(r, "away_name", "")])
+        if kh and ka:
+            avail.append(("KenPom", project_total(kh, ka, klg), TOTAL_WEIGHTS_KP["kenpom"]))
+        try:
+            tt = float(getattr(r, "trank_total", np.nan))
+            if np.isfinite(tt) and tt > 0:
+                avail.append(("BartTorvik", tt, TOTAL_WEIGHTS_KP["trank"]))
+        except (TypeError, ValueError):
+            pass
+        if H:
+            th = _hasla_team(H, [getattr(r, "home", ""), getattr(r, "home_name", "")])
+            ta = _hasla_team(H, [getattr(r, "away", ""), getattr(r, "away_name", "")])
+            if th and ta:
+                p = (th["u"] + ta["u"]) / 2
+                eh = th["oe"] + ta["de"] - hm["lg_e"]
+                ea = ta["oe"] + th["de"] - hm["lg_e"]
+                avail.append(("Haslametrics", p * (eh + ea) / 100, TOTAL_WEIGHTS_KP["hasla"]))
+        base = getattr(r, "proj_total", np.nan)
+        try:
+            base = float(base)
+        except (TypeError, ValueError):
+            base = np.nan
+        if not avail:
+            out_t.append(np.nan)
+            out_d.append(0.0)
+            out_s.append("")
+            continue
+        wsum = sum(w for _, _, w in avail)
+        blend = sum(v * w for _, v, w in avail) / wsum
+        out_t.append(round(float(blend), 3))
+        out_d.append(round(float(blend - base), 3))
+        out_s.append(" + ".join(n for n, _, _ in avail))
+    return pd.DataFrame({"blend_total": out_t, "blend_total_delta": out_d, "blend_total_sources": out_s},
+                        index=games.index)

@@ -172,7 +172,7 @@ def test_items_shape_and_missing_optional_fields():
 def test_items_never_raise(monkeypatch):
     monkeypatch.setattr(st, "evaluate", lambda rows=None: (_ for _ in ()).throw(RuntimeError("boom")))
     items = st.items([])
-    assert len(items) == 4 and all(i["status"] == "tracking only" for i in items)
+    assert len(items) == len(st.LABELS) == 8 and all(i["status"] == "tracking only" for i in items)
 
 
 def test_trials_feed_contains_shadow_rows_and_plain_evidence():

@@ -193,6 +193,10 @@ def build(today: dt.date | None = None, write_state: bool = True) -> tuple[dict,
     try:   # 2026-12-15 model upgrade trials (player ratings, book signals, line-move timing, NCAAB tiers): model_trials.py
         from . import model_trials
         items.extend(model_trials.items(today, write_state=write_state))
+        try:   # 2026-12-22 NCAAB totals blend trial (KenPom AdjO/AdjD/AdjT + BartTorvik + Haslametrics) vs old total
+            items.append(model_trials.totals_item(write_state=write_state))
+        except Exception as e:
+            print("totals trial item skipped:", repr(e)[:120])
     except Exception:
         pass
     note = "Trial changes are live but unproven. Each is scored against the old behavior and rolled back automatically if it does worse."

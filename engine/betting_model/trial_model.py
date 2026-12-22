@@ -86,6 +86,12 @@ def attach(sport: str, games: pd.DataFrame, comp: pd.DataFrame, date: str) -> pd
             b = three_source_margins(comp)
             comp["trial_ncaab_blend_delta"] = b["blend_delta"].to_numpy(float)
             comp["trial_ncaab_blend_sources"] = b["blend_sources"].to_numpy(object)
+            try:   # 2026-12-22: NCAAB totals blend (KenPom AdjO/AdjD/AdjT + BartTorvik total + Haslametrics)
+                from .ncaab_backup import totals_blend
+                tb = totals_blend(comp)
+                comp["trial_ncaab_total_blend"] = tb["blend_total"].to_numpy(float)
+            except Exception as e:
+                log.warning("NCAAB totals blend skipped: %r", e)
     except Exception as e:
         log.warning("trial features failed softly for %s: %r", sport, e)
     return comp
@@ -247,12 +253,27 @@ def log_rows(sport: str, t: pd.DataFrame, db: Path | None = None) -> int:
                 continue          # never overwrite after tip
         except Exception:
             pass
-        con.execute("INSERT OR REPLACE INTO g VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+        try:  # 2026-12-22 NCAAB totals blend trial: old total (proj_total_control) vs live total, plus the market total
+            for col in ("total_control", "total_trial", "total_line"):
+                if col not in {c[1] for c in con.execute("PRAGMA table_info(g)")}:
+                    con.execute(f"ALTER TABLE g ADD COLUMN {col} REAL")
+        except sqlite3.Error:
+            pass
+        con.execute("INSERT OR REPLACE INTO g (sport, game_id, date, start_utc, home, away, features, margin_control, "
+                    "margin_trial, p_control, p_trial, spread_home, p_ml_home_mkt, logged_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                     (sport, str(r.game_id), str(r.date), str(getattr(r, "start_utc", "")), str(getattr(r, "home_name", "")),
                      str(getattr(r, "away_name", "")), str(getattr(r, "trial_features", "")),
                      float(r.proj_margin_control), _trial_margin(sport, r),
                      float(getattr(r, "p_home_win_control", np.nan)), _trial_prob(sport, r, prm_en),
                      _fl(getattr(r, "spread_home", None)), _fl(getattr(r, "p_ml_home_mkt", None)), now))
+        if sport == "ncaab":
+            try:
+                tc = _fl(getattr(r, "proj_total_control", None))
+                tt = _fl(getattr(r, "proj_total", None))
+                con.execute("UPDATE g SET total_control=?, total_trial=?, total_line=? WHERE sport=? AND game_id=?",
+                            (tc if tc is not None else tt, tt, _fl(getattr(r, "total", None)), sport, str(r.game_id)))
+            except (sqlite3.Error, TypeError, ValueError):
+                pass
         n += 1
     con.commit()
     con.close()
@@ -297,3 +318,23 @@ def _write_values(key: str, table: dict):
                             "source": "ESPN public box scores (+ MoneyPuck xG for goalies); betting_model/player_ratings.py",
                             "nba": "value_pts = margin points lost if the player sits (trial coefficient B x per-minute game score above average x minutes)",
                             "nhl_goalies": "gsax60 = goals saved above expected per 60 (shrunk); value_goals = trial goals of margin vs average"})
+
+
+TOTAL_TRIAL = "ncaab_totals_blend"
+TOTAL_BLEND_SHARE = 0.5   # move halfway from the current total toward the KenPom/BartTorvik/Haslametrics blend
+
+
+def apply_total_trials(sport: str, t: pd.DataFrame) -> pd.DataFrame:
+    """NCAAB totals trial (2026-12-22). Keeps the old total as proj_total_control. Fail-soft."""
+    if sport != "ncaab" or t is None or t.empty or "trial_ncaab_total_blend" not in t or not is_live(TOTAL_TRIAL):
+        return t
+    t = t.copy()
+    base = t["proj_total"].astype(float).to_numpy()
+    t["proj_total_control"] = base
+    b = pd.to_numeric(t["trial_ncaab_total_blend"], errors="coerce").to_numpy(float)
+    ok = np.isfinite(b)
+    t["proj_total"] = np.where(ok, base + TOTAL_BLEND_SHARE * (b - base), base)
+    if ok.any():
+        prev = t["trial_features"].astype(str) if "trial_features" in t else pd.Series("", index=t.index)
+        t["trial_features"] = [((p + ",") if p and p != "nan" else "") + TOTAL_TRIAL if o else p for p, o in zip(prev, ok)]
+    return t

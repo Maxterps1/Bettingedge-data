@@ -1,0 +1,197 @@
+"""Pinnacle closing lines and US book moves from the saved Odds API rows (history/sharp_lines.sqlite, table odds_api).
+
+Added 2026-12-22. Reads the database only; never calls The Odds API (0 credits).
+
+  record(db)      groups every saved odds_api snapshot by sport + event, and writes history/odds_api_tracking.json:
+                  * per game: the last Pinnacle quote saved before the start (Pinnacle close) with minutes before start,
+                    the first Pinnacle quote saved (Pinnacle open of our logging), Pinnacle spread / total moves between
+                    them, and each US book's first and last pre-start quote with its move
+                  * per graded NCAAB/NBA/NHL/NFL play: CLV against the Pinnacle close (points for spreads / totals,
+                    percent vs Pinnacle's no-vig close for moneylines), stored next to the play's existing consensus CLV
+                    without changing it
+Missing table or database -> empty summary, never an error.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import sqlite3
+from pathlib import Path
+
+from .config import ROOT
+
+SHARP_DB = ROOT / "history" / "sharp_lines.sqlite"
+OUT = ROOT / "history" / "odds_api_tracking.json"
+US_BOOKS = ("DraftKings", "FanDuel", "BetMGM", "BetRivers", "Caesars")
+
+
+def _ts(s):
+    try:
+        t = dt.datetime.fromisoformat(str(s).replace("Z", "+00:00"))
+        return t if t.tzinfo else t.replace(tzinfo=dt.timezone.utc)
+    except (TypeError, ValueError):
+        return None
+
+
+def _rows(db: Path) -> list[dict]:
+    if not Path(db).exists():
+        return []
+    try:
+        con = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+        con.row_factory = sqlite3.Row
+        try:
+            rows = [dict(r) for r in con.execute("SELECT * FROM odds_api")]
+        except sqlite3.Error:
+            rows = []
+        con.close()
+        return rows
+    except sqlite3.Error:
+        return []
+
+
+def _q(r: dict) -> dict:
+    return {k: r.get(k) for k in ("spread_home", "spread_odds", "spread_other_odds", "total", "over_odds", "under_odds",
+                                  "ml_home", "ml_away")}
+
+
+def _move(a, b):
+    try:
+        return round(float(b) - float(a), 2)
+    except (TypeError, ValueError):
+        return None
+
+
+def games(db: Path | None = None) -> list[dict]:
+    rows = _rows(Path(db or SHARP_DB))
+    by: dict = {}
+    for r in rows:
+        by.setdefault((str(r["sport"]).lower(), r["event_id"]), []).append(r)
+    out = []
+    for (sport, eid), rs in by.items():
+        start = _ts(rs[0]["start"])
+        pre = [r for r in rs if start is None or (_ts(r["ts"]) or start) <= start]
+        if not pre:
+            continue
+        g = {"sport": sport, "event_id": eid, "home": rs[0]["home"], "away": rs[0]["away"], "start": rs[0]["start"],
+             "snapshots": len({r["ts"] for r in pre})}
+        pin = sorted([r for r in pre if r["book"] == "Pinnacle"], key=lambda r: r["ts"])
+        if pin:
+            first, last = pin[0], pin[-1]
+            lt = _ts(last["ts"])
+            g["pinnacle_close"] = dict(_q(last), snapshot_at=last["ts"],
+                                       minutes_before_start=round((start - lt).total_seconds() / 60) if start and lt else None)
+            g["pinnacle_first"] = dict(_q(first), snapshot_at=first["ts"])
+            g["pinnacle_spread_move"] = _move(first["spread_home"], last["spread_home"])
+            g["pinnacle_total_move"] = _move(first["total"], last["total"])
+        us = {}
+        for b in US_BOOKS:
+            br = sorted([r for r in pre if r["book"] == b], key=lambda r: r["ts"])
+            if br:
+                us[b] = {"first": dict(_q(br[0]), snapshot_at=br[0]["ts"]), "last": dict(_q(br[-1]), snapshot_at=br[-1]["ts"]),
+                         "spread_move": _move(br[0]["spread_home"], br[-1]["spread_home"]),
+                         "total_move": _move(br[0]["total"], br[-1]["total"])}
+        if us:
+            g["us_books"] = us
+        out.append(g)
+    return sorted(out, key=lambda g: str(g["start"]))
+
+
+def _am(v):
+    try:
+        f = float(str(v).replace("+", ""))
+        return f if abs(f) >= 100 else None
+    except (TypeError, ValueError):
+        return None
+
+
+def _imp(a):
+    return 100 / (a + 100) if a > 0 else -a / (-a + 100)
+
+
+def play_clv(row: dict, gs: list[dict]) -> float | None:
+    """CLV of one graded play vs the Pinnacle close (points; moneyline in %)."""
+    from .odds_api_lines import sim
+    sport = str(row.get("sport") or "").lower()
+    parts = str(row.get("game") or "").replace(" @ ", " at ").split(" at ")
+    if len(parts) != 2:
+        return None
+    away, home = parts[0].strip(), parts[1].strip()
+    best = None
+    for g in gs:
+        if g["sport"] != sport or "pinnacle_close" not in g:
+            continue
+        s1 = sim(g["home"], home) + sim(g["away"], away)
+        s2 = sim(g["home"], away) + sim(g["away"], home)
+        s, sw = (s1, False) if s1 >= s2 else (s2, True)
+        if s >= 1.7 and (best is None or s > best[0]):
+            best = (s, g, sw)
+    if best is None:
+        return None
+    _, g, sw = best
+    pc = g["pinnacle_close"]
+    mk, tw = str(row.get("market") or "").lower(), str(row.get("toward") or "").lower()
+    try:
+        line = float(row.get("line"))
+    except (TypeError, ValueError):
+        line = None
+    if mk in ("spread", "puck line") and line is not None and pc.get("spread_home") is not None:
+        sh = float(pc["spread_home"]) * (-1 if sw else 1)
+        close_side = sh if tw == "home" else -sh
+        return round(line - close_side, 2)
+    if mk == "total" and line is not None and pc.get("total") is not None:
+        t = float(pc["total"])
+        return round((t - line) if tw == "over" else (line - t), 2)
+    if mk == "moneyline":
+        mh, ma = _am(pc.get("ml_home")), _am(pc.get("ml_away"))
+        price = _am(row.get("price"))
+        if mh is None or ma is None or price is None:
+            return None
+        ph = _imp(mh) / (_imp(mh) + _imp(ma))
+        if sw:
+            ph = 1 - ph
+        p = ph if tw == "home" else 1 - ph
+        dec = 1 + price / 100 if price > 0 else 1 + 100 / -price
+        return round(100 * (p * dec - 1), 2)
+    return None
+
+
+def record(db: Path | None = None, out: Path | None = None, plays: list[dict] | None = None) -> dict:
+    try:
+        gs = games(db)
+    except Exception:
+        gs = []
+    if plays is None:
+        try:
+            from . import shadow_trials
+            plays = shadow_trials.graded_rows()
+        except Exception:
+            plays = []
+    clv_rows = []
+    for r in plays:
+        c = play_clv(r, gs)
+        if c is not None:
+            clv_rows.append({"date": r.get("date"), "sport": r.get("sport"), "game": r.get("game"),
+                             "market": r.get("market"), "toward": r.get("toward"), "line": r.get("line"),
+                             "price": r.get("price"), "result": r.get("result"), "consensus_clv": r.get("clv"),
+                             "clv_vs_pinnacle_close": c})
+    pts = [x["clv_vs_pinnacle_close"] for x in clv_rows if str(x["market"]).lower() != "moneyline"]
+    doc = {
+        "updated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "note": "From saved Odds API rows only (no API calls). Pinnacle close = last Pinnacle quote saved before the start. "
+                "Moves need 2+ saved snapshots.",
+        "games": len(gs),
+        "games_with_pinnacle_close": sum(1 for g in gs if "pinnacle_close" in g),
+        "games_with_us_books": sum(1 for g in gs if g.get("us_books")),
+        "games_with_2plus_snapshots": sum(1 for g in gs if g.get("snapshots", 0) >= 2),
+        "graded_plays_with_pinnacle_close": len(clv_rows),
+        "avg_spread_total_clv_vs_pinnacle_close": round(sum(pts) / len(pts), 2) if pts else None,
+        "plays": clv_rows,
+        "game_rows": gs,
+    }
+    try:
+        p = Path(out or OUT)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps(doc, indent=1))
+    except Exception:
+        pass
+    return doc

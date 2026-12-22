@@ -232,3 +232,13 @@ def project_margin(home: dict, away: dict, lg: dict | None = None, neutral: bool
     eh = home["adj_o"] + away["adj_d"] - lg["adj_o"]
     ea = away["adj_o"] + home["adj_d"] - lg["adj_o"]
     return tempo * (eh - ea) / 100.0 + (0.0 if neutral else hca)
+
+
+def project_total(home: dict, away: dict, lg: dict | None = None) -> float:
+    """Expected game total from KenPom efficiencies and tempo: tempo = average AdjT (possessions per 40 min),
+    points_team = tempo x (AdjO_team + AdjD_opp - league average AdjO) / 100; total = points_home + points_away."""
+    lg = lg or {"adj_o": 106.0}
+    tempo = ((home.get("adj_t") or 68.0) + (away.get("adj_t") or 68.0)) / 2
+    eh = home["adj_o"] + away["adj_d"] - lg["adj_o"]
+    ea = away["adj_o"] + home["adj_d"] - lg["adj_o"]
+    return tempo * (eh + ea) / 100.0

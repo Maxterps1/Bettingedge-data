@@ -58,6 +58,12 @@ def settle(date: dt.date, out: Path, write_feed: bool = True) -> dict:
     REPORTS.mkdir(exist_ok=True)
     rp = REPORTS / f"results_{date}.md"
     rp.write_text(daily_report(date, doc, extra, n, imported))
+    try:  # 2026-12-22: Pinnacle closes / US book moves from saved Odds API rows + CLV vs Pinnacle close (no API call)
+        from betting_model import odds_api_tracking
+        _oa = odds_api_tracking.record()
+        doc["odds_api_tracking"] = {k: v for k, v in _oa.items() if k not in ("plays", "game_rows")}
+    except Exception as e:
+        print(f"odds_api tracking skipped: {e!r}")
     out_docs = {"results": doc}
     try:  # closing line per game (beat the close for user-logged bets): near-close snapshot files + history/lines.sqlite
         from betting_model import closing, linehistory

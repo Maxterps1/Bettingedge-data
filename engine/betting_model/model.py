@@ -172,6 +172,12 @@ def finalize(sport: str, tgt: pd.DataFrame, prm: dict) -> pd.DataFrame:
     t["proj_total"] = np.asarray(total, float) + prm.get("total_bias", 0.0)
     if "adj_total" in t:   # adopted total factors (football weather); absent for the other sports
         t["proj_total"] = t["proj_total"] + pd.to_numeric(t["adj_total"], errors="coerce").fillna(0.0).to_numpy(float)
+    if "trial_ncaab_total_blend" in t:   # 2026-12-22 NCAAB totals blend trial; old total kept as proj_total_control
+        try:
+            from .trial_model import apply_total_trials
+            t = apply_total_trials(sport, t)
+        except Exception as e:
+            log.warning("trial total skipped for %s: %r", sport, e)
     t["proj_home"] = (t["proj_total"] + t["proj_margin"]) / 2
     t["proj_away"] = (t["proj_total"] - t["proj_margin"]) / 2
     if sport == "nhl":

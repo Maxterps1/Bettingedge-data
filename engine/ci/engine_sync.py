@@ -43,6 +43,8 @@ STATE = ["history/tracking.sqlite", "bets/bets.sqlite", "bets/ufc_paper.json", "
          "history/trial_model_log.sqlite", "history/pick_signals.sqlite", "history/sharp_lines.sqlite",
          "history/book_intel.json", "history/player_value.json", "history/calibration_fit.json", "history/calibration_block.json",
          "history/pinnacle_anchor.json", "history/weak_markets.json",
+         # 2026-12-22: Pinnacle closes / US book moves from saved Odds API rows + CLV vs Pinnacle close
+         "history/odds_api_tracking.json",
          # player-prop Under log (props_under.py) and the per-sport totals Under backtest rules (totals_under_backtest.py)
          "alerts/props_under_log.json", "history/totals_lean_rules.json",
          "alerts/totals_spotlight_log.json", "history/spotlight_rules.json", "history/spotlight_trial_state.json",

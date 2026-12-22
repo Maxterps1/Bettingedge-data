@@ -106,3 +106,16 @@ Rollback:
   trials.py items), rolled back automatically. Report: reports/model_upgrade_2026-12-15.md.
 - Not live (tested, no gain): NCAAB/NHL-skater player ratings, sharp-book median anchor, steam/RLM/splits as move
   predictors, situational travel/altitude/schedule features.
+
+## 2026-12-22 follow-ups (KenPom totals, Odds API CLV / moves, 4 CBB shadow trials)
+- KenPom cache already stores Luck and SOS (365/365 teams) next to AdjEM/AdjO/AdjD/AdjT.
+- LIVE TRIAL ncaab_totals_blend: NCAAB projected total moves halfway toward a blend of KenPom (AdjO/AdjD/AdjT) 35% +
+  BartTorvik total 35% + Haslametrics 30% when KenPom is available. Old total kept as proj_total_control; both totals
+  logged per game (trial_model_log) and graded nightly on total error; rolled back after 150+ games if the trial's
+  average total error is 0.3+ points worse. Margin control (BartTorvik-primary) untouched.
+- Odds API tracking (betting_model/odds_api_tracking.py, reads saved rows only, 0 credits): per game Pinnacle close
+  (last Pinnacle quote before start), first Pinnacle quote, Pinnacle and US book spread/total moves, and each graded
+  play's CLV vs the Pinnacle close. Written to history/odds_api_tracking.json and summarised in results.json
+  "odds_api_tracking". Official consensus CLV unchanged.
+- Shadow-only Lab trials (tracking only, no effect on picks): CBB KenPom luck regression fade, CBB pace-mismatch Unders,
+  CBB conference-play home dogs vs ranked / name-brand visitors, mid/low-major CBB Pinnacle steam (1.5+ pts) vs slow US books.
