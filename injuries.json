@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T20:44:22Z",
+  "updated_at": "2026-12-22T23:44:14Z",
   "games": [
     {
       "sport": "NBA",
@@ -15,9 +15,9 @@
         {
           "team": "Toronto Raptors",
           "player": "Jakob Poeltl",
-          "status": "Questionable (NBA official)",
-          "play_prob": "50%",
-          "impact": "-0.4 pts"
+          "status": "Out (NBA official)",
+          "play_prob": "3%",
+          "impact": "-1.0 pts"
         },
         {
           "team": "Toronto Raptors",
@@ -36,8 +36,8 @@
         {
           "team": "Washington Wizards",
           "player": "Tre Johnson",
-          "status": "Questionable (NBA official)",
-          "play_prob": "50%",
+          "status": "Not on report, missed last 1 game (estimate)",
+          "play_prob": "47%",
           "impact": "+0.0 pts"
         }
       ]
@@ -98,9 +98,9 @@
         {
           "team": "Oklahoma City Thunder",
           "player": "Jaylin Williams",
-          "status": "Questionable (NBA official)",
-          "play_prob": "50%",
-          "impact": "+0.0 pts"
+          "status": "Out (NBA official)",
+          "play_prob": "3%",
+          "impact": "-0.0 pts"
         }
       ]
     },
@@ -310,6 +310,13 @@
         },
         {
           "team": "Columbus Blue Jackets",
+          "player": "Jet Greaves (G)",
+          "status": "Starter Confirmed",
+          "play_prob": "97%",
+          "impact": "-0.07 goals"
+        },
+        {
+          "team": "Columbus Blue Jackets",
           "player": "Mathieu Olivier",
           "status": "Not on report, missed last 8 games (estimate)",
           "play_prob": "4%",
@@ -328,13 +335,6 @@
           "status": "Not on report, missed last 15 games (estimate)",
           "play_prob": "4%",
           "impact": "-0.02 goals"
-        },
-        {
-          "team": "Columbus Blue Jackets",
-          "player": "Jet Greaves (G)",
-          "status": "Starter Unconfirmed",
-          "play_prob": "60%",
-          "impact": "-0.04 goals"
         },
         {
           "team": "Columbus Blue Jackets",
@@ -385,18 +385,18 @@
           "impact": "-0.04 goals"
         },
         {
-          "team": "Boston Bruins",
-          "player": "Michael DiPietro (G)",
-          "status": "Starter Unconfirmed",
-          "play_prob": "60%",
-          "impact": "+0.10 goals"
-        },
-        {
           "team": "New York Islanders",
           "player": "Anthony Duclair",
           "status": "Injured Reserve",
           "play_prob": "6%",
           "impact": "-0.03 goals"
+        },
+        {
+          "team": "Boston Bruins",
+          "player": "Jeremy Swayman (G)",
+          "status": "Starter Confirmed",
+          "play_prob": "97%",
+          "impact": "-0.07 goals"
         },
         {
           "team": "New York Islanders",
@@ -489,10 +489,10 @@
         },
         {
           "team": "Toronto Maple Leafs",
-          "player": "Anthony Stolarz (G)",
-          "status": "Starter Likely",
-          "play_prob": "85%",
-          "impact": "+0.10 goals"
+          "player": "Sergei Bobrovsky (G)",
+          "status": "Starter Confirmed",
+          "play_prob": "97%",
+          "impact": "-0.11 goals"
         },
         {
           "team": "Detroit Red Wings",
@@ -850,328 +850,6 @@
     },
     {
       "sport": "NCAAB",
-      "game": "Long Island University Sharks at San Diego State Aztecs",
-      "notes": [
-        {
-          "team": "San Diego State Aztecs",
-          "player": "Zach White",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 17% min, PORPAGATU -0.7, BPM -0.9, worth -0.0 pts",
-          "play_prob": "41%",
-          "impact": "-0.0 pts"
-        },
-        {
-          "team": "Long Island University Sharks",
-          "player": "Kamari Jones",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 19% min, PORPAGATU -0.2, BPM -3.3, worth -0.0 pts",
-          "play_prob": "41%",
-          "impact": "-0.0 pts"
-        },
-        {
-          "team": "Long Island University Sharks",
-          "player": "Vasean Allette",
-          "status": "Not on report, missed last 3 games (estimate); BartTorvik 45% min, PORPAGATU -0.3, BPM -6.3, worth -0.0 pts",
-          "play_prob": "24%",
-          "impact": "-0.0 pts"
-        }
-      ]
-    },
-    {
-      "sport": "NCAAB",
-      "game": "North Carolina A&T Aggies at Charlotte 49ers",
-      "notes": [
-        {
-          "team": "Charlotte 49ers",
-          "player": "Jayden Fort",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 19% min, PORPAGATU +0.5, BPM -0.1, worth -0.1 pts",
-          "play_prob": "41%",
-          "impact": "-0.1 pts"
-        },
-        {
-          "team": "Charlotte 49ers",
-          "player": "Jordi Rodriguez-Stegemeijer",
-          "status": "Not on report, missed last 3 games (estimate); BartTorvik 16% min, PORPAGATU -0.1, BPM -0.1, worth -0.0 pts",
-          "play_prob": "24%",
-          "impact": "-0.0 pts"
-        }
-      ]
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Louisiana Ragin' Cajuns at LSU Tigers",
-      "notes": [
-        {
-          "team": "Louisiana Ragin' Cajuns",
-          "player": "Mekhi Cooper",
-          "status": "Questionable (Covers, Undisclosed); BartTorvik 13% min, PORPAGATU +5.6, BPM +0.4, worth +0.2 pts",
-          "play_prob": "50%",
-          "impact": "+0.2 pts"
-        }
-      ]
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Oakland Golden Grizzlies at Michigan State Spartans",
-      "notes": [
-        {
-          "team": "Michigan State Spartans",
-          "player": "Jesse McCulloch",
-          "status": "Out (Covers, Knee); BartTorvik 19% min, PORPAGATU +1.2, BPM +8.4, worth -0.4 pts",
-          "play_prob": "0%",
-          "impact": "-0.4 pts"
-        },
-        {
-          "team": "Oakland Golden Grizzlies",
-          "player": "Camden Thompson",
-          "status": "Not on report, missed last 2 games (estimate); BartTorvik 42% min, PORPAGATU +1.9, BPM -0.4, worth -0.3 pts",
-          "play_prob": "30%",
-          "impact": "-0.3 pts"
-        },
-        {
-          "team": "Oakland Golden Grizzlies",
-          "player": "Isaiah Theodile",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 11% min, PORPAGATU -0.2, BPM -3.9, worth -0.0 pts",
-          "play_prob": "41%",
-          "impact": "-0.0 pts"
-        }
-      ]
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Indiana State Sycamores at Kansas Jayhawks",
-      "notes": [
-        {
-          "team": "Kansas Jayhawks",
-          "player": "Christian Reeves",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 21% min, PORPAGATU +1.4, BPM +13.2, worth -0.4 pts",
-          "play_prob": "41%",
-          "impact": "-0.4 pts"
-        },
-        {
-          "team": "Kansas Jayhawks",
-          "player": "Dennis Parker Jr.",
-          "status": "Out (Covers, Knee); BartTorvik 24% min, PORPAGATU +0.7, BPM +6.3, worth -0.3 pts",
-          "play_prob": "0%",
-          "impact": "-0.3 pts"
-        },
-        {
-          "team": "Indiana State Sycamores",
-          "player": "Karmani Gregory",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 70% min, PORPAGATU +2.0, BPM -2.8, worth -0.2 pts",
-          "play_prob": "41%",
-          "impact": "-0.2 pts"
-        }
-      ]
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Norfolk State Spartans at Drexel Dragons",
-      "notes": [
-        {
-          "team": "Norfolk State Spartans",
-          "player": "J.C. Riley Jr.",
-          "status": "Not on report, missed last 4 games (estimate); BartTorvik 19% min, PORPAGATU +1.2, BPM -2.0, worth -0.1 pts",
-          "play_prob": "21%",
-          "impact": "-0.1 pts"
-        },
-        {
-          "team": "Norfolk State Spartans",
-          "player": "Brandon Gardner",
-          "status": "Not on report, missed last 3 games (estimate); BartTorvik 9% min, PORPAGATU +0.4, BPM -1.7, worth -0.0 pts",
-          "play_prob": "24%",
-          "impact": "-0.0 pts"
-        },
-        {
-          "team": "Drexel Dragons",
-          "player": "Adrian Petkovic",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 27% min, PORPAGATU +0.2, BPM -5.9, worth -0.0 pts",
-          "play_prob": "41%",
-          "impact": "-0.0 pts"
-        },
-        {
-          "team": "Drexel Dragons",
-          "player": "Josh Reed",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 12% min, PORPAGATU -0.3, BPM -5.6, worth +0.0 pts",
-          "play_prob": "41%",
-          "impact": "+0.0 pts"
-        },
-        {
-          "team": "Norfolk State Spartans",
-          "player": "Keon Mitchell",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 30% min, PORPAGATU -1.0, BPM -8.7, worth -0.0 pts",
-          "play_prob": "41%",
-          "impact": "-0.0 pts"
-        }
-      ]
-    },
-    {
-      "sport": "NCAAB",
-      "game": "American University Eagles at Pennsylvania Quakers",
-      "notes": [
-        {
-          "team": "American University Eagles",
-          "player": "Greg Jones",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 54% min, PORPAGATU +2.0, BPM +0.5, worth -0.4 pts",
-          "play_prob": "41%",
-          "impact": "-0.4 pts"
-        },
-        {
-          "team": "American University Eagles",
-          "player": "Chris Eagan",
-          "status": "Not on report, missed last 2 games (estimate); BartTorvik 17% min, PORPAGATU +0.5, BPM -6.7, worth -0.1 pts",
-          "play_prob": "30%",
-          "impact": "-0.1 pts"
-        },
-        {
-          "team": "Pennsylvania Quakers",
-          "player": "Jay Jones",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 17% min, PORPAGATU +0.1, BPM -2.4, worth -0.0 pts",
-          "play_prob": "41%",
-          "impact": "-0.0 pts"
-        }
-      ]
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Wyoming Cowboys at Loyola Marymount Lions",
-      "notes": [
-        {
-          "team": "Loyola Marymount Lions",
-          "player": "All Wright",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 66% min, PORPAGATU +0.6, BPM -6.1, worth -0.1 pts",
-          "play_prob": "41%",
-          "impact": "-0.1 pts"
-        }
-      ]
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Bethune-Cookman Wildcats at Florida State Seminoles",
-      "notes": [
-        {
-          "team": "Florida State Seminoles",
-          "player": "Shon Abaev",
-          "status": "Out (Covers, Ankle); BartTorvik 36% min, PORPAGATU +2.7, BPM +4.1, worth -0.8 pts",
-          "play_prob": "0%",
-          "impact": "-0.8 pts"
-        },
-        {
-          "team": "Bethune-Cookman Wildcats",
-          "player": "Daniel Perez-Rouzan",
-          "status": "Not on report, missed last 3 games (estimate); BartTorvik 32% min, PORPAGATU +3.0, BPM +0.9, worth -0.3 pts",
-          "play_prob": "24%",
-          "impact": "-0.3 pts"
-        },
-        {
-          "team": "Bethune-Cookman Wildcats",
-          "player": "Quentin Heady",
-          "status": "Not on report, missed last 3 games (estimate); BartTorvik 28% min, PORPAGATU +0.7, BPM -4.1, worth -0.1 pts",
-          "play_prob": "24%",
-          "impact": "-0.1 pts"
-        },
-        {
-          "team": "Bethune-Cookman Wildcats",
-          "player": "Connor Teasley",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 24% min, PORPAGATU +0.4, BPM -4.9, worth -0.0 pts",
-          "play_prob": "41%",
-          "impact": "-0.0 pts"
-        }
-      ]
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Northeastern Huskies at California Golden Bears",
-      "notes": []
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Western Carolina Catamounts at Wofford Terriers",
-      "notes": [
-        {
-          "team": "Wofford Terriers",
-          "player": "Evan Ramsey",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 44% min, PORPAGATU +3.7, BPM +6.4, worth -1.1 pts",
-          "play_prob": "41%",
-          "impact": "-1.1 pts"
-        },
-        {
-          "team": "Wofford Terriers",
-          "player": "Cutter Sisk",
-          "status": "Not on report, missed last 4 games (estimate); BartTorvik 34% min, PORPAGATU +3.0, BPM +1.6, worth -0.4 pts",
-          "play_prob": "21%",
-          "impact": "-0.4 pts"
-        },
-        {
-          "team": "Wofford Terriers",
-          "player": "Brian Sumpter",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 15% min, PORPAGATU +0.7, BPM -5.9, worth +0.0 pts",
-          "play_prob": "41%",
-          "impact": "+0.0 pts"
-        }
-      ]
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Buffalo Bulls at Rhode Island Rams",
-      "notes": [
-        {
-          "team": "Rhode Island Rams",
-          "player": "Jonah Hinton",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 70% min, PORPAGATU +3.6, BPM +2.5, worth -0.8 pts",
-          "play_prob": "41%",
-          "impact": "-0.8 pts"
-        },
-        {
-          "team": "Rhode Island Rams",
-          "player": "Barrett Loer",
-          "status": "Not on report, missed last 2 games (estimate); BartTorvik 16% min, PORPAGATU +0.1, BPM +0.6, worth -0.0 pts",
-          "play_prob": "30%",
-          "impact": "-0.0 pts"
-        }
-      ]
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Providence Friars at Villanova Wildcats",
-      "notes": [
-        {
-          "team": "Providence Friars",
-          "player": "Clyde Walters",
-          "status": "Out (Covers, Knee); BartTorvik 17% min, PORPAGATU +1.0, BPM +4.4, worth -0.2 pts",
-          "play_prob": "0%",
-          "impact": "-0.2 pts"
-        },
-        {
-          "team": "Providence Friars",
-          "player": "Samson Aletan",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 18% min, PORPAGATU +0.3, BPM +2.3, worth -0.0 pts",
-          "play_prob": "41%",
-          "impact": "-0.0 pts"
-        },
-        {
-          "team": "Villanova Wildcats",
-          "player": "Adam Oumiddoch",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 24% min, PORPAGATU +0.2, BPM -3.4, worth -0.0 pts",
-          "play_prob": "41%",
-          "impact": "-0.0 pts"
-        },
-        {
-          "team": "Providence Friars",
-          "player": "Javon Bardwell",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 12% min, PORPAGATU -0.1, BPM -10.0, worth -0.0 pts",
-          "play_prob": "41%",
-          "impact": "-0.0 pts"
-        },
-        {
-          "team": "Providence Friars",
-          "player": "Ryan Sabol",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 17% min, PORPAGATU -0.9, BPM -6.6, worth -0.0 pts",
-          "play_prob": "41%",
-          "impact": "-0.0 pts"
-        }
-      ]
-    },
-    {
-      "sport": "NCAAB",
       "game": "Morgan State Bears at VCU Rams",
       "notes": [
         {
@@ -1265,26 +943,6 @@
     },
     {
       "sport": "NCAAB",
-      "game": "Marist Red Foxes at Cincinnati Bearcats",
-      "notes": [
-        {
-          "team": "Cincinnati Bearcats",
-          "player": "Amani Lyles",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 24% min, PORPAGATU +0.5, BPM +3.7, worth -0.1 pts",
-          "play_prob": "41%",
-          "impact": "-0.1 pts"
-        },
-        {
-          "team": "Cincinnati Bearcats",
-          "player": "Akai Fleming",
-          "status": "Questionable (Covers, Knee); BartTorvik 20% min, PORPAGATU +0.2, BPM +0.9, worth +0.0 pts",
-          "play_prob": "50%",
-          "impact": "+0.0 pts"
-        }
-      ]
-    },
-    {
-      "sport": "NCAAB",
       "game": "Elon Phoenix at Radford Highlanders",
       "notes": [
         {
@@ -1325,50 +983,28 @@
     },
     {
       "sport": "NCAAB",
-      "game": "Saint Joseph's Hawks at Penn State Nittany Lions",
+      "game": "Marist Red Foxes at Cincinnati Bearcats",
       "notes": [
         {
-          "team": "Penn State Nittany Lions",
-          "player": "Ivan Juric",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 63% min, PORPAGATU +3.8, BPM +7.0, worth -1.1 pts",
-          "play_prob": "41%",
-          "impact": "-1.1 pts"
-        },
-        {
-          "team": "Penn State Nittany Lions",
-          "player": "Jay Rodgers",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 20% min, PORPAGATU +0.5, BPM -5.9, worth -0.1 pts",
+          "team": "Cincinnati Bearcats",
+          "player": "Amani Lyles",
+          "status": "Not on report, missed last 1 game (estimate); BartTorvik 24% min, PORPAGATU +0.5, BPM +3.7, worth -0.1 pts",
           "play_prob": "41%",
           "impact": "-0.1 pts"
+        },
+        {
+          "team": "Cincinnati Bearcats",
+          "player": "Akai Fleming",
+          "status": "Questionable (Covers, Knee); BartTorvik 20% min, PORPAGATU +0.2, BPM +0.9, worth +0.0 pts",
+          "play_prob": "50%",
+          "impact": "+0.0 pts"
         }
       ]
     },
     {
       "sport": "NCAAB",
-      "game": "Stonehill Skyhawks at Boston College Eagles",
-      "notes": [
-        {
-          "team": "Stonehill Skyhawks",
-          "player": "Kemar Grant",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 14% min, PORPAGATU +0.3, BPM -2.1, worth -0.0 pts",
-          "play_prob": "41%",
-          "impact": "-0.0 pts"
-        },
-        {
-          "team": "Stonehill Skyhawks",
-          "player": "Pearse McGuinn",
-          "status": "Not on report, missed last 3 games (estimate); BartTorvik 27% min, PORPAGATU -0.8, BPM -8.2, worth -0.0 pts",
-          "play_prob": "24%",
-          "impact": "-0.0 pts"
-        },
-        {
-          "team": "Stonehill Skyhawks",
-          "player": "Ewan Steele",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 34% min, PORPAGATU -1.1, BPM -11.6, worth -0.0 pts",
-          "play_prob": "41%",
-          "impact": "-0.0 pts"
-        }
-      ]
+      "game": "Samford Bulldogs at Chattanooga Mocs",
+      "notes": []
     },
     {
       "sport": "NCAAB",
@@ -1432,12 +1068,34 @@
     },
     {
       "sport": "NCAAB",
-      "game": "South Florida Bulls at Charleston Cougars",
-      "notes": []
+      "game": "Stonehill Skyhawks at Boston College Eagles",
+      "notes": [
+        {
+          "team": "Stonehill Skyhawks",
+          "player": "Kemar Grant",
+          "status": "Not on report, missed last 1 game (estimate); BartTorvik 14% min, PORPAGATU +0.3, BPM -2.1, worth -0.0 pts",
+          "play_prob": "41%",
+          "impact": "-0.0 pts"
+        },
+        {
+          "team": "Stonehill Skyhawks",
+          "player": "Pearse McGuinn",
+          "status": "Not on report, missed last 3 games (estimate); BartTorvik 27% min, PORPAGATU -0.8, BPM -8.2, worth -0.0 pts",
+          "play_prob": "24%",
+          "impact": "-0.0 pts"
+        },
+        {
+          "team": "Stonehill Skyhawks",
+          "player": "Ewan Steele",
+          "status": "Not on report, missed last 1 game (estimate); BartTorvik 34% min, PORPAGATU -1.1, BPM -11.6, worth -0.0 pts",
+          "play_prob": "41%",
+          "impact": "-0.0 pts"
+        }
+      ]
     },
     {
       "sport": "NCAAB",
-      "game": "Samford Bulldogs at Chattanooga Mocs",
+      "game": "South Florida Bulls at Charleston Cougars",
       "notes": []
     },
     {
@@ -1463,6 +1121,46 @@
           "player": "Elijah Hayeems",
           "status": "Not on report, missed last 2 games (estimate); BartTorvik 18% min, PORPAGATU -1.0, BPM -9.6, worth -0.0 pts",
           "play_prob": "30%",
+          "impact": "-0.0 pts"
+        }
+      ]
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Saint Joseph's Hawks at Penn State Nittany Lions",
+      "notes": [
+        {
+          "team": "Penn State Nittany Lions",
+          "player": "Ivan Juric",
+          "status": "Not on report, missed last 1 game (estimate); BartTorvik 63% min, PORPAGATU +3.8, BPM +7.0, worth -1.1 pts",
+          "play_prob": "41%",
+          "impact": "-1.1 pts"
+        },
+        {
+          "team": "Penn State Nittany Lions",
+          "player": "Jay Rodgers",
+          "status": "Not on report, missed last 1 game (estimate); BartTorvik 20% min, PORPAGATU +0.5, BPM -5.9, worth -0.1 pts",
+          "play_prob": "41%",
+          "impact": "-0.1 pts"
+        }
+      ]
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Mercer Bears at Tennessee Tech Golden Eagles",
+      "notes": [
+        {
+          "team": "Tennessee Tech Golden Eagles",
+          "player": "Kyler Fox",
+          "status": "Not on report, missed last 1 game (estimate); BartTorvik 15% min, PORPAGATU +1.4, BPM +8.5, worth -0.1 pts",
+          "play_prob": "41%",
+          "impact": "-0.1 pts"
+        },
+        {
+          "team": "Mercer Bears",
+          "player": "Petras Padegimas",
+          "status": "Not on report, missed last 1 game (estimate); BartTorvik 12% min, PORPAGATU -0.3, BPM -5.4, worth -0.0 pts",
+          "play_prob": "41%",
           "impact": "-0.0 pts"
         }
       ]
@@ -1496,19 +1194,53 @@
     },
     {
       "sport": "NCAAB",
-      "game": "Mercer Bears at Tennessee Tech Golden Eagles",
+      "game": "Purdue Fort Wayne Mastodons at Wisconsin Badgers",
       "notes": [
         {
-          "team": "Tennessee Tech Golden Eagles",
-          "player": "Kyler Fox",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 15% min, PORPAGATU +1.4, BPM +8.5, worth -0.1 pts",
-          "play_prob": "41%",
-          "impact": "-0.1 pts"
+          "team": "Wisconsin Badgers",
+          "player": "Jack Janicki",
+          "status": "Not on report, missed last 5 games (estimate); BartTorvik 22% min, PORPAGATU +1.1, BPM +6.3, worth -0.2 pts",
+          "play_prob": "10%",
+          "impact": "-0.2 pts"
         },
         {
-          "team": "Mercer Bears",
-          "player": "Petras Padegimas",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 12% min, PORPAGATU -0.3, BPM -5.4, worth -0.0 pts",
+          "team": "Purdue Fort Wayne Mastodons",
+          "player": "Tamaje Izuagbe",
+          "status": "Not on report, missed last 1 game (estimate); BartTorvik 41% min, PORPAGATU +1.0, BPM -0.3, worth -0.2 pts",
+          "play_prob": "41%",
+          "impact": "-0.2 pts"
+        },
+        {
+          "team": "Wisconsin Badgers",
+          "player": "Jackson Ball",
+          "status": "Out (Covers, Knee); BartTorvik 14% min, PORPAGATU +0.3, BPM -2.8, worth -0.0 pts",
+          "play_prob": "0%",
+          "impact": "-0.0 pts"
+        },
+        {
+          "team": "Wisconsin Badgers",
+          "player": "Trey Autry",
+          "status": "Not on report, missed last 2 games (estimate); BartTorvik 13% min, PORPAGATU -0.4, BPM -6.6, worth -0.0 pts",
+          "play_prob": "30%",
+          "impact": "-0.0 pts"
+        }
+      ]
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Chicago State Cougars at Missouri Tigers",
+      "notes": [
+        {
+          "team": "Missouri Tigers",
+          "player": "Mark Mitchell Jr.",
+          "status": "Not on report, missed last 2 games (estimate); BartTorvik 45% min, PORPAGATU +3.1, BPM +7.4, worth -0.8 pts",
+          "play_prob": "30%",
+          "impact": "-0.8 pts"
+        },
+        {
+          "team": "Chicago State Cougars",
+          "player": "Davius Loury",
+          "status": "Not on report, missed last 1 game (estimate); BartTorvik 28% min, PORPAGATU +0.1, BPM -3.0, worth -0.0 pts",
           "play_prob": "41%",
           "impact": "-0.0 pts"
         }
@@ -1516,14 +1248,34 @@
     },
     {
       "sport": "NCAAB",
-      "game": "Houston Christian Huskies at TCU Horned Frogs",
+      "game": "St. Thomas Tommies at Stanford Cardinal",
       "notes": [
         {
-          "team": "Houston Christian Huskies",
-          "player": "Aiden Miller",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 18% min, PORPAGATU +0.4, BPM -0.7, worth -0.1 pts",
+          "team": "Stanford Cardinal",
+          "player": "Austin Maurer",
+          "status": "Questionable (Covers, Lower Body); BartTorvik 50% min, PORPAGATU +1.7, BPM +4.4, worth -0.1 pts",
+          "play_prob": "50%",
+          "impact": "-0.1 pts"
+        }
+      ]
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Canisius Golden Griffins at DePaul Blue Demons",
+      "notes": [
+        {
+          "team": "DePaul Blue Demons",
+          "player": "Theo Pierre-Justin",
+          "status": "Not on report, missed last 1 game (estimate); BartTorvik 17% min, PORPAGATU +0.9, BPM +2.1, worth -0.1 pts",
           "play_prob": "41%",
           "impact": "-0.1 pts"
+        },
+        {
+          "team": "Canisius Golden Griffins",
+          "player": "Jerry Guerrero",
+          "status": "Not on report, missed last 1 game (estimate); BartTorvik 30% min, PORPAGATU -0.1, BPM -5.0, worth -0.0 pts",
+          "play_prob": "41%",
+          "impact": "-0.0 pts"
         }
       ]
     },
@@ -1583,90 +1335,21 @@
     },
     {
       "sport": "NCAAB",
-      "game": "St. Thomas Tommies at Stanford Cardinal",
+      "game": "Houston Christian Huskies at TCU Horned Frogs",
       "notes": [
         {
-          "team": "Stanford Cardinal",
-          "player": "Austin Maurer",
-          "status": "Questionable (Covers, Lower Body); BartTorvik 50% min, PORPAGATU +1.7, BPM +4.4, worth -0.1 pts",
-          "play_prob": "50%",
-          "impact": "-0.1 pts"
-        }
-      ]
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Purdue Fort Wayne Mastodons at Wisconsin Badgers",
-      "notes": [
-        {
-          "team": "Wisconsin Badgers",
-          "player": "Jack Janicki",
-          "status": "Not on report, missed last 5 games (estimate); BartTorvik 22% min, PORPAGATU +1.1, BPM +6.3, worth -0.2 pts",
-          "play_prob": "10%",
-          "impact": "-0.2 pts"
-        },
-        {
-          "team": "Purdue Fort Wayne Mastodons",
-          "player": "Tamaje Izuagbe",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 41% min, PORPAGATU +1.0, BPM -0.3, worth -0.2 pts",
-          "play_prob": "41%",
-          "impact": "-0.2 pts"
-        },
-        {
-          "team": "Wisconsin Badgers",
-          "player": "Jackson Ball",
-          "status": "Out (Covers, Knee); BartTorvik 14% min, PORPAGATU +0.3, BPM -2.8, worth -0.0 pts",
-          "play_prob": "0%",
-          "impact": "-0.0 pts"
-        },
-        {
-          "team": "Wisconsin Badgers",
-          "player": "Trey Autry",
-          "status": "Not on report, missed last 2 games (estimate); BartTorvik 13% min, PORPAGATU -0.4, BPM -6.6, worth -0.0 pts",
-          "play_prob": "30%",
-          "impact": "-0.0 pts"
-        }
-      ]
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Canisius Golden Griffins at DePaul Blue Demons",
-      "notes": [
-        {
-          "team": "DePaul Blue Demons",
-          "player": "Theo Pierre-Justin",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 17% min, PORPAGATU +0.9, BPM +2.1, worth -0.1 pts",
+          "team": "Houston Christian Huskies",
+          "player": "Aiden Miller",
+          "status": "Not on report, missed last 1 game (estimate); BartTorvik 18% min, PORPAGATU +0.4, BPM -0.7, worth -0.1 pts",
           "play_prob": "41%",
           "impact": "-0.1 pts"
-        },
-        {
-          "team": "Canisius Golden Griffins",
-          "player": "Jerry Guerrero",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 30% min, PORPAGATU -0.1, BPM -5.0, worth -0.0 pts",
-          "play_prob": "41%",
-          "impact": "-0.0 pts"
         }
       ]
     },
     {
       "sport": "NCAAB",
-      "game": "Chicago State Cougars at Missouri Tigers",
-      "notes": [
-        {
-          "team": "Missouri Tigers",
-          "player": "Mark Mitchell Jr.",
-          "status": "Not on report, missed last 2 games (estimate); BartTorvik 45% min, PORPAGATU +3.1, BPM +7.4, worth -0.8 pts",
-          "play_prob": "30%",
-          "impact": "-0.8 pts"
-        },
-        {
-          "team": "Chicago State Cougars",
-          "player": "Davius Loury",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 28% min, PORPAGATU +0.1, BPM -3.0, worth -0.0 pts",
-          "play_prob": "41%",
-          "impact": "-0.0 pts"
-        }
-      ]
+      "game": "Lehigh Mountain Hawks at Auburn Tigers",
+      "notes": []
     },
     {
       "sport": "NCAAB",
@@ -1721,11 +1404,6 @@
           "impact": "-0.1 pts"
         }
       ]
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Lehigh Mountain Hawks at Auburn Tigers",
-      "notes": []
     },
     {
       "sport": "NCAAB",
@@ -1802,39 +1480,6 @@
     },
     {
       "sport": "NCAAB",
-      "game": "North Dakota State Bison at Cal State Northridge Matadors",
-      "notes": [
-        {
-          "team": "North Dakota State Bison",
-          "player": "Kaden Tate",
-          "status": "Not on report, missed last 4 games (estimate); BartTorvik 32% min, PORPAGATU +0.1, BPM -0.7, worth -0.0 pts",
-          "play_prob": "21%",
-          "impact": "-0.0 pts"
-        },
-        {
-          "team": "Cal State Northridge Matadors",
-          "player": "BJ Omot",
-          "status": "Not on report, missed last 2 games (estimate); BartTorvik 44% min, PORPAGATU -0.9, BPM -2.7, worth -0.0 pts",
-          "play_prob": "30%",
-          "impact": "-0.0 pts"
-        }
-      ]
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Western Michigan Broncos at USC Trojans",
-      "notes": [
-        {
-          "team": "USC Trojans",
-          "player": "Rodney Rice",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 71% min, PORPAGATU +4.2, BPM +3.6, worth -0.9 pts",
-          "play_prob": "41%",
-          "impact": "-0.9 pts"
-        }
-      ]
-    },
-    {
-      "sport": "NCAAB",
       "game": "Washington State Cougars at Eastern Washington Eagles",
       "notes": [
         {
@@ -1855,40 +1500,33 @@
     },
     {
       "sport": "NCAAB",
-      "game": "UC Davis Aggies at Seattle U Redhawks",
+      "game": "Western Michigan Broncos at USC Trojans",
       "notes": [
         {
-          "team": "Seattle U Redhawks",
-          "player": "Amare Larane",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 12% min, PORPAGATU +0.4, BPM +0.7, worth -0.0 pts",
+          "team": "USC Trojans",
+          "player": "Rodney Rice",
+          "status": "Not on report, missed last 1 game (estimate); BartTorvik 71% min, PORPAGATU +4.2, BPM +3.6, worth -0.9 pts",
           "play_prob": "41%",
-          "impact": "-0.0 pts"
-        },
-        {
-          "team": "Seattle U Redhawks",
-          "player": "Junseok Yeo",
-          "status": "Not on report, missed last 2 games (estimate); BartTorvik 46% min, PORPAGATU -0.2, BPM -3.3, worth -0.0 pts",
-          "play_prob": "30%",
-          "impact": "-0.0 pts"
+          "impact": "-0.9 pts"
         }
       ]
     },
     {
       "sport": "NCAAB",
-      "game": "Pacific Tigers at Sacramento State Hornets",
+      "game": "North Dakota State Bison at Cal State Northridge Matadors",
       "notes": [
         {
-          "team": "Pacific Tigers",
-          "player": "Jaden Winston",
-          "status": "Not on report, missed last 2 games (estimate); BartTorvik 45% min, PORPAGATU +1.9, BPM +1.3, worth -0.3 pts",
-          "play_prob": "30%",
-          "impact": "-0.3 pts"
+          "team": "North Dakota State Bison",
+          "player": "Kaden Tate",
+          "status": "Not on report, missed last 4 games (estimate); BartTorvik 32% min, PORPAGATU +0.1, BPM -0.7, worth -0.0 pts",
+          "play_prob": "21%",
+          "impact": "-0.0 pts"
         },
         {
-          "team": "Sacramento State Hornets",
-          "player": "Ridvan Tutic",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 14% min, PORPAGATU -0.2, BPM -3.8, worth -0.0 pts",
-          "play_prob": "41%",
+          "team": "Cal State Northridge Matadors",
+          "player": "BJ Omot",
+          "status": "Not on report, missed last 2 games (estimate); BartTorvik 44% min, PORPAGATU -0.9, BPM -2.7, worth -0.0 pts",
+          "play_prob": "30%",
           "impact": "-0.0 pts"
         }
       ]
@@ -1937,6 +1575,46 @@
           "player": "Braden Freeman",
           "status": "Not on report, missed last 2 games (estimate); BartTorvik 10% min, PORPAGATU -0.6, BPM -9.7, worth -0.0 pts",
           "play_prob": "30%",
+          "impact": "-0.0 pts"
+        }
+      ]
+    },
+    {
+      "sport": "NCAAB",
+      "game": "UC Davis Aggies at Seattle U Redhawks",
+      "notes": [
+        {
+          "team": "Seattle U Redhawks",
+          "player": "Amare Larane",
+          "status": "Not on report, missed last 1 game (estimate); BartTorvik 12% min, PORPAGATU +0.4, BPM +0.7, worth -0.0 pts",
+          "play_prob": "41%",
+          "impact": "-0.0 pts"
+        },
+        {
+          "team": "Seattle U Redhawks",
+          "player": "Junseok Yeo",
+          "status": "Not on report, missed last 2 games (estimate); BartTorvik 46% min, PORPAGATU -0.2, BPM -3.3, worth -0.0 pts",
+          "play_prob": "30%",
+          "impact": "-0.0 pts"
+        }
+      ]
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Pacific Tigers at Sacramento State Hornets",
+      "notes": [
+        {
+          "team": "Pacific Tigers",
+          "player": "Jaden Winston",
+          "status": "Not on report, missed last 2 games (estimate); BartTorvik 45% min, PORPAGATU +1.9, BPM +1.3, worth -0.3 pts",
+          "play_prob": "30%",
+          "impact": "-0.3 pts"
+        },
+        {
+          "team": "Sacramento State Hornets",
+          "player": "Ridvan Tutic",
+          "status": "Not on report, missed last 1 game (estimate); BartTorvik 14% min, PORPAGATU -0.2, BPM -3.8, worth -0.0 pts",
+          "play_prob": "41%",
           "impact": "-0.0 pts"
         }
       ]

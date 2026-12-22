@@ -1,12 +1,12 @@
 {
- "updated_at": "2026-12-22T20:44:53Z",
+ "updated_at": "2026-12-22T23:44:45Z",
  "note": "From saved Odds API rows only (no API calls). Pinnacle close = last Pinnacle quote saved before the start. Moves need 2+ saved snapshots.",
- "games": 110,
- "games_with_pinnacle_close": 76,
- "games_with_us_books": 110,
+ "games": 119,
+ "games_with_pinnacle_close": 87,
+ "games_with_us_books": 119,
  "games_with_2plus_snapshots": 110,
- "graded_plays_with_pinnacle_close": 1,
- "avg_spread_total_clv_vs_pinnacle_close": 0.0,
+ "graded_plays_with_pinnacle_close": 2,
+ "avg_spread_total_clv_vs_pinnacle_close": 0.5,
  "plays": [
   {
    "date": "2026-12-13",
@@ -19,6 +19,18 @@
    "result": "W",
    "consensus_clv": 0.0,
    "clv_vs_pinnacle_close": 0.0
+  },
+  {
+   "date": "2026-12-22",
+   "sport": "ncaab",
+   "game": "UC Riverside Highlanders at UCLA Bruins",
+   "market": "spread",
+   "toward": "home",
+   "line": -28.5,
+   "price": -105.0,
+   "result": "W",
+   "consensus_clv": 0.0,
+   "clv_vs_pinnacle_close": 1.0
   }
  ],
  "game_rows": [
@@ -4606,18 +4618,18 @@
    "home": "Arkansas Razorbacks",
    "away": "Central Michigan Chippewas",
    "start": "2026-12-23T00:00:00Z",
-   "snapshots": 2,
+   "snapshots": 3,
    "pinnacle_close": {
     "spread_home": -29.0,
-    "spread_odds": "-107",
-    "spread_other_odds": "-109",
-    "total": 155.0,
-    "over_odds": "-110",
-    "under_odds": "-110",
+    "spread_odds": "-110",
+    "spread_other_odds": "-106",
+    "total": 156.5,
+    "over_odds": "-102",
+    "under_odds": "-119",
     "ml_home": null,
     "ml_away": null,
-    "snapshot_at": "2026-12-22T09:29:45Z",
-    "minutes_before_start": 870
+    "snapshot_at": "2026-12-22T23:40:28Z",
+    "minutes_before_start": 20
    },
    "pinnacle_first": {
     "spread_home": -29.0,
@@ -4631,7 +4643,7 @@
     "snapshot_at": "2026-12-22T07:57:36Z"
    },
    "pinnacle_spread_move": 0.0,
-   "pinnacle_total_move": 0.0,
+   "pinnacle_total_move": 1.5,
    "us_books": {
     "DraftKings": {
      "first": {
@@ -4650,11 +4662,11 @@
       "spread_odds": "-116",
       "spread_other_odds": "-104",
       "total": 155.5,
-      "over_odds": "-105",
-      "under_odds": "-115",
-      "ml_home": null,
-      "ml_away": null,
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "over_odds": "-113",
+      "under_odds": "-107",
+      "ml_home": "-10000",
+      "ml_away": "+3500",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
      "total_move": 0.0
@@ -4676,11 +4688,11 @@
       "spread_odds": "-118",
       "spread_other_odds": "-104",
       "total": 155.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
+      "over_odds": "-115",
+      "under_odds": "-105",
       "ml_home": "-50000",
       "ml_away": "+3500",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
      "total_move": 0.0
@@ -4698,17 +4710,17 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": -29.5,
-      "spread_odds": "-105",
-      "spread_other_odds": "-115",
+      "spread_home": -28.5,
+      "spread_odds": "-115",
+      "spread_other_odds": "-105",
       "total": 155.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
+      "over_odds": "-115",
+      "under_odds": "-105",
       "ml_home": null,
       "ml_away": null,
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
+     "spread_move": 1.0,
      "total_move": 0.0
     },
     "BetRivers": {
@@ -4726,13 +4738,13 @@
      "last": {
       "spread_home": -29.5,
       "spread_odds": "-108",
-      "spread_other_odds": "-115",
+      "spread_other_odds": "-114",
       "total": 155.5,
-      "over_odds": "-112",
-      "under_odds": "-112",
+      "over_odds": "-113",
+      "under_odds": "-110",
       "ml_home": null,
       "ml_away": null,
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
      "total_move": 1.0
@@ -4745,7 +4757,32 @@
    "home": "Boston College Eagles",
    "away": "Stonehill Skyhawks",
    "start": "2026-12-23T00:00:00Z",
-   "snapshots": 2,
+   "snapshots": 3,
+   "pinnacle_close": {
+    "spread_home": -23.5,
+    "spread_odds": "-106",
+    "spread_other_odds": "-110",
+    "total": 133.5,
+    "over_odds": "-111",
+    "under_odds": "-109",
+    "ml_home": null,
+    "ml_away": null,
+    "snapshot_at": "2026-12-22T23:40:28Z",
+    "minutes_before_start": 20
+   },
+   "pinnacle_first": {
+    "spread_home": -23.5,
+    "spread_odds": "-106",
+    "spread_other_odds": "-110",
+    "total": 133.5,
+    "over_odds": "-111",
+    "under_odds": "-109",
+    "ml_home": null,
+    "ml_away": null,
+    "snapshot_at": "2026-12-22T23:40:28Z"
+   },
+   "pinnacle_spread_move": 0.0,
+   "pinnacle_total_move": 0.0,
    "us_books": {
     "DraftKings": {
      "first": {
@@ -4761,17 +4798,17 @@
      },
      "last": {
       "spread_home": -23.5,
-      "spread_odds": "-109",
-      "spread_other_odds": "-111",
-      "total": 133.5,
-      "over_odds": "-107",
-      "under_odds": "-113",
-      "ml_home": "-8400",
-      "ml_away": "+2800",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "spread_odds": "-108",
+      "spread_other_odds": "-112",
+      "total": 132.5,
+      "over_odds": "-113",
+      "under_odds": "-107",
+      "ml_home": "-10000",
+      "ml_away": "+3200",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
-     "total_move": 0.0
+     "total_move": -1.0
     },
     "FanDuel": {
      "first": {
@@ -4789,15 +4826,15 @@
       "spread_home": -23.5,
       "spread_odds": "-112",
       "spread_other_odds": "-108",
-      "total": 134.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
+      "total": 132.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
       "ml_home": "-8000",
       "ml_away": "+2200",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
-     "total_move": 0.0
+     "total_move": -2.0
     },
     "BetMGM": {
      "first": {
@@ -4813,14 +4850,14 @@
      },
      "last": {
       "spread_home": -23.5,
-      "spread_odds": "-115",
-      "spread_other_odds": "-105",
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
       "total": 133.5,
-      "over_odds": "-115",
-      "under_odds": "-105",
+      "over_odds": "-105",
+      "under_odds": "-115",
       "ml_home": null,
       "ml_away": null,
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
      "total_move": 0.0
@@ -4838,18 +4875,18 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": -23.5,
-      "spread_odds": "-112",
-      "spread_other_odds": "-112",
-      "total": 134.5,
-      "over_odds": "-108",
-      "under_odds": "-114",
+      "spread_home": -22.5,
+      "spread_odds": "-117",
+      "spread_other_odds": "-107",
+      "total": 132.5,
+      "over_odds": "-112",
+      "under_odds": "-112",
       "ml_home": null,
       "ml_away": null,
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
-     "total_move": -2.0
+     "spread_move": 1.0,
+     "total_move": -4.0
     }
    }
   },
@@ -4859,7 +4896,32 @@
    "home": "George Mason Patriots",
    "away": "Bryant Bulldogs",
    "start": "2026-12-23T00:00:00Z",
-   "snapshots": 2,
+   "snapshots": 3,
+   "pinnacle_close": {
+    "spread_home": -18.5,
+    "spread_odds": "-114",
+    "spread_other_odds": "-103",
+    "total": 133.5,
+    "over_odds": "-119",
+    "under_odds": "-102",
+    "ml_home": null,
+    "ml_away": null,
+    "snapshot_at": "2026-12-22T23:40:28Z",
+    "minutes_before_start": 20
+   },
+   "pinnacle_first": {
+    "spread_home": -18.5,
+    "spread_odds": "-114",
+    "spread_other_odds": "-103",
+    "total": 133.5,
+    "over_odds": "-119",
+    "under_odds": "-102",
+    "ml_home": null,
+    "ml_away": null,
+    "snapshot_at": "2026-12-22T23:40:28Z"
+   },
+   "pinnacle_spread_move": 0.0,
+   "pinnacle_total_move": 0.0,
    "us_books": {
     "DraftKings": {
      "first": {
@@ -4875,17 +4937,17 @@
      },
      "last": {
       "spread_home": -18.5,
-      "spread_odds": "-110",
-      "spread_other_odds": "-110",
-      "total": 132.5,
-      "over_odds": "-108",
-      "under_odds": "-112",
-      "ml_home": "-2100",
-      "ml_away": "+1260",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "spread_odds": "-109",
+      "spread_other_odds": "-111",
+      "total": 134.5,
+      "over_odds": "-109",
+      "under_odds": "-111",
+      "ml_home": "-2600",
+      "ml_away": "+1420",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": -1.0,
-     "total_move": 0.0
+     "total_move": 2.0
     },
     "FanDuel": {
      "first": {
@@ -4900,15 +4962,15 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": null,
-      "spread_odds": null,
-      "spread_other_odds": null,
-      "total": null,
-      "over_odds": null,
-      "under_odds": null,
-      "ml_home": "-2800",
-      "ml_away": "+1160",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "spread_home": -18.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 133.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
+      "ml_home": "-3500",
+      "ml_away": "+1280",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": null,
      "total_move": null
@@ -4929,15 +4991,15 @@
       "spread_home": -18.5,
       "spread_odds": "-110",
       "spread_other_odds": "-110",
-      "total": 132.5,
+      "total": 134.5,
       "over_odds": "-105",
       "under_odds": "-115",
       "ml_home": "-3000",
       "ml_away": "+1200",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
-     "total_move": 0.0
+     "total_move": 2.0
     },
     "BetRivers": {
      "first": {
@@ -4953,17 +5015,17 @@
      },
      "last": {
       "spread_home": -18.5,
-      "spread_odds": "+102",
-      "spread_other_odds": "-125",
-      "total": 132.5,
+      "spread_odds": "-120",
+      "spread_other_odds": "-104",
+      "total": 133.5,
       "over_odds": "-113",
       "under_odds": "-110",
-      "ml_home": "-10000",
-      "ml_away": "+1300",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "ml_home": null,
+      "ml_away": null,
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": -1.0,
-     "total_move": 0.0
+     "total_move": 1.0
     }
    }
   },
@@ -4973,18 +5035,18 @@
    "home": "Charleston Cougars",
    "away": "South Florida Bulls",
    "start": "2026-12-23T00:00:00Z",
-   "snapshots": 2,
+   "snapshots": 3,
    "pinnacle_close": {
-    "spread_home": 2.0,
-    "spread_odds": "-104",
-    "spread_other_odds": "-112",
+    "spread_home": 3.0,
+    "spread_odds": "-109",
+    "spread_other_odds": "-107",
     "total": 173.0,
-    "over_odds": "-102",
-    "under_odds": "-119",
-    "ml_home": "+116",
-    "ml_away": "-135",
-    "snapshot_at": "2026-12-22T09:29:45Z",
-    "minutes_before_start": 870
+    "over_odds": "-103",
+    "under_odds": "-118",
+    "ml_home": "+134",
+    "ml_away": "-157",
+    "snapshot_at": "2026-12-22T23:40:28Z",
+    "minutes_before_start": 20
    },
    "pinnacle_first": {
     "spread_home": 2.0,
@@ -4997,7 +5059,7 @@
     "ml_away": "-136",
     "snapshot_at": "2026-12-22T07:57:36Z"
    },
-   "pinnacle_spread_move": 0.0,
+   "pinnacle_spread_move": 1.0,
    "pinnacle_total_move": 0.0,
    "us_books": {
     "DraftKings": {
@@ -5013,18 +5075,18 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": 1.5,
-      "spread_odds": "-102",
-      "spread_other_odds": "-119",
-      "total": 172.5,
-      "over_odds": "-113",
-      "under_odds": "-107",
-      "ml_home": "+111",
-      "ml_away": "-133",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "spread_home": 2.5,
+      "spread_odds": "-106",
+      "spread_other_odds": "-114",
+      "total": 173.5,
+      "over_odds": "-108",
+      "under_odds": "-112",
+      "ml_home": "+127",
+      "ml_away": "-153",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
-     "total_move": 0.0
+     "spread_move": 1.0,
+     "total_move": 1.0
     },
     "FanDuel": {
      "first": {
@@ -5040,14 +5102,14 @@
      },
      "last": {
       "spread_home": 2.5,
-      "spread_odds": "-120",
-      "spread_other_odds": "-102",
+      "spread_odds": "-105",
+      "spread_other_odds": "-115",
       "total": 172.5,
-      "over_odds": "-115",
-      "under_odds": "-105",
-      "ml_home": "+110",
-      "ml_away": "-132",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "+125",
+      "ml_away": "-150",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
      "total_move": 0.0
@@ -5065,17 +5127,17 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": 1.5,
+      "spread_home": 2.5,
       "spread_odds": "-105",
       "spread_other_odds": "-115",
       "total": 172.5,
       "over_odds": "-115",
       "under_odds": "-105",
-      "ml_home": "+110",
-      "ml_away": "-135",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "ml_home": "+125",
+      "ml_away": "-150",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
+     "spread_move": 1.0,
      "total_move": 0.0
     },
     "BetRivers": {
@@ -5091,18 +5153,18 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": 1.5,
-      "spread_odds": "+102",
-      "spread_other_odds": "-125",
-      "total": 172.5,
-      "over_odds": "-114",
-      "under_odds": "-109",
-      "ml_home": "+116",
-      "ml_away": "-143",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "spread_home": 2.5,
+      "spread_odds": "-104",
+      "spread_other_odds": "-121",
+      "total": 173.5,
+      "over_odds": "-107",
+      "under_odds": "-117",
+      "ml_home": "+130",
+      "ml_away": "-162",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
-     "total_move": 0.0
+     "spread_move": 1.0,
+     "total_move": 1.0
     }
    }
   },
@@ -5112,18 +5174,18 @@
    "home": "Chattanooga Mocs",
    "away": "Samford Bulldogs",
    "start": "2026-12-23T00:00:00Z",
-   "snapshots": 2,
+   "snapshots": 3,
    "pinnacle_close": {
     "spread_home": -3.5,
-    "spread_odds": "-108",
-    "spread_other_odds": "-108",
-    "total": 151.0,
-    "over_odds": "-109",
-    "under_odds": "-111",
-    "ml_home": "-162",
-    "ml_away": "+138",
-    "snapshot_at": "2026-12-22T09:29:45Z",
-    "minutes_before_start": 870
+    "spread_odds": "-112",
+    "spread_other_odds": "-104",
+    "total": 148.0,
+    "over_odds": "-101",
+    "under_odds": "-120",
+    "ml_home": "-169",
+    "ml_away": "+144",
+    "snapshot_at": "2026-12-22T23:40:28Z",
+    "minutes_before_start": 20
    },
    "pinnacle_first": {
     "spread_home": -3.5,
@@ -5137,7 +5199,7 @@
     "snapshot_at": "2026-12-22T07:57:36Z"
    },
    "pinnacle_spread_move": 0.0,
-   "pinnacle_total_move": 0.0,
+   "pinnacle_total_move": -3.0,
    "us_books": {
     "DraftKings": {
      "first": {
@@ -5153,17 +5215,17 @@
      },
      "last": {
       "spread_home": -3.5,
-      "spread_odds": "-113",
-      "spread_other_odds": "-107",
-      "total": 150.5,
-      "over_odds": "-112",
-      "under_odds": "-108",
-      "ml_home": "-169",
-      "ml_away": "+139",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "spread_odds": "-108",
+      "spread_other_odds": "-112",
+      "total": 147.5,
+      "over_odds": "-113",
+      "under_odds": "-107",
+      "ml_home": "-163",
+      "ml_away": "+134",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
-     "total_move": 0.0
+     "total_move": -3.0
     },
     "FanDuel": {
      "first": {
@@ -5181,15 +5243,15 @@
       "spread_home": -3.5,
       "spread_odds": "-110",
       "spread_other_odds": "-110",
-      "total": 150.5,
-      "over_odds": "-115",
-      "under_odds": "-105",
+      "total": 147.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
       "ml_home": "-160",
-      "ml_away": "+134",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "ml_away": "+132",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
-     "total_move": 0.0
+     "total_move": -3.0
     },
     "BetMGM": {
      "first": {
@@ -5207,15 +5269,15 @@
       "spread_home": -3.5,
       "spread_odds": "-110",
       "spread_other_odds": "-110",
-      "total": 150.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
+      "total": 147.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
       "ml_home": "-170",
       "ml_away": "+140",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
-     "total_move": 0.0
+     "total_move": -3.0
     },
     "BetRivers": {
      "first": {
@@ -5230,18 +5292,18 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": -3.5,
-      "spread_odds": "-112",
-      "spread_other_odds": "-112",
-      "total": 151.5,
-      "over_odds": "-105",
-      "under_odds": "-120",
-      "ml_home": "-186",
-      "ml_away": "+145",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "spread_home": -2.5,
+      "spread_odds": "-122",
+      "spread_other_odds": "-103",
+      "total": 147.5,
+      "over_odds": "-117",
+      "under_odds": "-107",
+      "ml_home": "-165",
+      "ml_away": "+133",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
-     "total_move": 0.0
+     "spread_move": 1.0,
+     "total_move": -4.0
     }
    }
   },
@@ -5251,18 +5313,18 @@
    "home": "Cincinnati Bearcats",
    "away": "Marist Red Foxes",
    "start": "2026-12-23T00:00:00Z",
-   "snapshots": 2,
+   "snapshots": 3,
    "pinnacle_close": {
-    "spread_home": -29.5,
-    "spread_odds": "-110",
-    "spread_other_odds": "-106",
-    "total": 133.0,
-    "over_odds": "-107",
-    "under_odds": "-113",
+    "spread_home": -30.0,
+    "spread_odds": "-105",
+    "spread_other_odds": "-112",
+    "total": 133.5,
+    "over_odds": "-111",
+    "under_odds": "-109",
     "ml_home": null,
     "ml_away": null,
-    "snapshot_at": "2026-12-22T09:29:45Z",
-    "minutes_before_start": 870
+    "snapshot_at": "2026-12-22T23:40:28Z",
+    "minutes_before_start": 20
    },
    "pinnacle_first": {
     "spread_home": -29.5,
@@ -5275,8 +5337,8 @@
     "ml_away": null,
     "snapshot_at": "2026-12-22T07:57:36Z"
    },
-   "pinnacle_spread_move": 0.0,
-   "pinnacle_total_move": 0.0,
+   "pinnacle_spread_move": -0.5,
+   "pinnacle_total_move": 0.5,
    "us_books": {
     "DraftKings": {
      "first": {
@@ -5292,17 +5354,17 @@
      },
      "last": {
       "spread_home": -29.5,
-      "spread_odds": "-115",
-      "spread_other_odds": "-105",
-      "total": 132.5,
+      "spread_odds": "-108",
+      "spread_other_odds": "-112",
+      "total": 133.5,
       "over_odds": "-108",
       "under_odds": "-112",
       "ml_home": null,
       "ml_away": null,
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
-     "total_move": 0.0
+     "total_move": 1.0
     },
     "FanDuel": {
      "first": {
@@ -5318,17 +5380,17 @@
      },
      "last": {
       "spread_home": -29.5,
-      "spread_odds": "-118",
-      "spread_other_odds": "-102",
-      "total": 131.5,
+      "spread_odds": "-106",
+      "spread_other_odds": "-114",
+      "total": 133.5,
       "over_odds": "-110",
       "under_odds": "-110",
-      "ml_home": null,
-      "ml_away": null,
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "ml_home": "-50000",
+      "ml_away": "+3500",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
-     "total_move": 0.0
+     "total_move": 2.0
     },
     "BetMGM": {
      "first": {
@@ -5344,17 +5406,17 @@
      },
      "last": {
       "spread_home": -29.5,
-      "spread_odds": "-115",
-      "spread_other_odds": "-105",
-      "total": 132.5,
-      "over_odds": "-105",
-      "under_odds": "-115",
+      "spread_odds": "-105",
+      "spread_other_odds": "-115",
+      "total": 133.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
       "ml_home": null,
       "ml_away": null,
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
-     "total_move": 0.0
+     "total_move": 1.0
     },
     "BetRivers": {
      "first": {
@@ -5369,18 +5431,18 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": -30.5,
-      "spread_odds": "-103",
-      "spread_other_odds": "-121",
-      "total": 132.5,
-      "over_odds": "-113",
-      "under_odds": "-110",
+      "spread_home": -29.5,
+      "spread_odds": "-117",
+      "spread_other_odds": "-106",
+      "total": 133.5,
+      "over_odds": "-109",
+      "under_odds": "-114",
       "ml_home": null,
       "ml_away": null,
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": -1.0,
-     "total_move": -2.0
+     "spread_move": 0.0,
+     "total_move": -1.0
     }
    }
   },
@@ -5390,18 +5452,18 @@
    "home": "Drake Bulldogs",
    "away": "Southern Illinois Salukis",
    "start": "2026-12-23T00:00:00Z",
-   "snapshots": 2,
+   "snapshots": 3,
    "pinnacle_close": {
-    "spread_home": -3.5,
-    "spread_odds": "-119",
-    "spread_other_odds": "+102",
-    "total": 146.0,
-    "over_odds": "-110",
-    "under_odds": "-110",
-    "ml_home": "-179",
-    "ml_away": "+152",
-    "snapshot_at": "2026-12-22T09:29:45Z",
-    "minutes_before_start": 870
+    "spread_home": -4.5,
+    "spread_odds": "-104",
+    "spread_other_odds": "-112",
+    "total": 149.0,
+    "over_odds": "-111",
+    "under_odds": "-109",
+    "ml_home": "-183",
+    "ml_away": "+156",
+    "snapshot_at": "2026-12-22T23:40:28Z",
+    "minutes_before_start": 20
    },
    "pinnacle_first": {
     "spread_home": -3.5,
@@ -5414,8 +5476,8 @@
     "ml_away": "+152",
     "snapshot_at": "2026-12-22T07:57:36Z"
    },
-   "pinnacle_spread_move": 0.0,
-   "pinnacle_total_move": 0.0,
+   "pinnacle_spread_move": -1.0,
+   "pinnacle_total_move": 3.0,
    "us_books": {
     "DraftKings": {
      "first": {
@@ -5430,18 +5492,18 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": -3.5,
-      "spread_odds": "-114",
-      "spread_other_odds": "-106",
-      "total": 146.5,
-      "over_odds": "-107",
-      "under_odds": "-113",
-      "ml_home": "-171",
-      "ml_away": "+141",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "spread_home": -4.5,
+      "spread_odds": "-106",
+      "spread_other_odds": "-114",
+      "total": 148.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-178",
+      "ml_away": "+147",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
-     "total_move": 0.0
+     "spread_move": -1.0,
+     "total_move": 2.0
     },
     "FanDuel": {
      "first": {
@@ -5459,15 +5521,15 @@
       "spread_home": -3.5,
       "spread_odds": "-120",
       "spread_other_odds": "-102",
-      "total": 145.5,
-      "over_odds": "-115",
-      "under_odds": "-105",
+      "total": 148.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
       "ml_home": "-172",
       "ml_away": "+142",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
-     "total_move": 0.0
+     "total_move": 3.0
     },
     "BetMGM": {
      "first": {
@@ -5485,15 +5547,15 @@
       "spread_home": -4.5,
       "spread_odds": "-105",
       "spread_other_odds": "-115",
-      "total": 146.5,
-      "over_odds": "-105",
-      "under_odds": "-115",
-      "ml_home": "-175",
-      "ml_away": "+145",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "total": 148.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
+      "ml_home": "-185",
+      "ml_away": "+150",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
-     "total_move": 0.0
+     "total_move": 2.0
     },
     "BetRivers": {
      "first": {
@@ -5508,18 +5570,18 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": -3.5,
-      "spread_odds": "-120",
-      "spread_other_odds": "-105",
-      "total": 145.5,
-      "over_odds": "-113",
-      "under_odds": "-110",
-      "ml_home": "-195",
-      "ml_away": "+155",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "spread_home": -4.5,
+      "spread_odds": "-104",
+      "spread_other_odds": "-120",
+      "total": 148.5,
+      "over_odds": "-109",
+      "under_odds": "-114",
+      "ml_home": "-200",
+      "ml_away": "+160",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
-     "total_move": 1.0
+     "spread_move": -1.0,
+     "total_move": 4.0
     }
    }
   },
@@ -5529,18 +5591,18 @@
    "home": "East Tennessee St Buccaneers",
    "away": "Furman Paladins",
    "start": "2026-12-23T00:00:00Z",
-   "snapshots": 2,
+   "snapshots": 3,
    "pinnacle_close": {
     "spread_home": -1.5,
-    "spread_odds": "-110",
-    "spread_other_odds": "-106",
-    "total": 147.0,
-    "over_odds": "-120",
-    "under_odds": "-101",
-    "ml_home": "-122",
-    "ml_away": "+104",
-    "snapshot_at": "2026-12-22T09:29:45Z",
-    "minutes_before_start": 870
+    "spread_odds": "-117",
+    "spread_other_odds": "+100",
+    "total": 145.5,
+    "over_odds": "-109",
+    "under_odds": "-111",
+    "ml_home": "-129",
+    "ml_away": "+110",
+    "snapshot_at": "2026-12-22T23:40:28Z",
+    "minutes_before_start": 20
    },
    "pinnacle_first": {
     "spread_home": -1.5,
@@ -5554,7 +5616,7 @@
     "snapshot_at": "2026-12-22T07:57:36Z"
    },
    "pinnacle_spread_move": 0.0,
-   "pinnacle_total_move": 0.0,
+   "pinnacle_total_move": -1.5,
    "us_books": {
     "DraftKings": {
      "first": {
@@ -5570,17 +5632,17 @@
      },
      "last": {
       "spread_home": -1.5,
-      "spread_odds": "-106",
-      "spread_other_odds": "-114",
-      "total": 147.5,
-      "over_odds": "-112",
-      "under_odds": "-108",
+      "spread_odds": "-112",
+      "spread_other_odds": "-108",
+      "total": 145.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
       "ml_home": "-121",
       "ml_away": "+101",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
-     "total_move": 0.0
+     "total_move": -2.0
     },
     "FanDuel": {
      "first": {
@@ -5598,15 +5660,15 @@
       "spread_home": -1.5,
       "spread_odds": "-110",
       "spread_other_odds": "-110",
-      "total": 147.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
+      "total": 145.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
       "ml_home": "-122",
       "ml_away": "+102",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
-     "total_move": 0.0
+     "total_move": -2.0
     },
     "BetMGM": {
      "first": {
@@ -5624,15 +5686,15 @@
       "spread_home": null,
       "spread_odds": null,
       "spread_other_odds": null,
-      "total": 147.5,
+      "total": 145.5,
       "over_odds": "-110",
       "under_odds": "-110",
-      "ml_home": "-115",
-      "ml_away": "-105",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "ml_home": "-118",
+      "ml_away": "-102",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": null,
-     "total_move": 0.0
+     "total_move": -2.0
     },
     "BetRivers": {
      "first": {
@@ -5648,17 +5710,17 @@
      },
      "last": {
       "spread_home": -1.5,
-      "spread_odds": "-108",
-      "spread_other_odds": "-115",
-      "total": 147.5,
-      "over_odds": "-105",
-      "under_odds": "-120",
-      "ml_home": "-121",
-      "ml_away": "-103",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "spread_odds": "-106",
+      "spread_other_odds": "-117",
+      "total": 145.5,
+      "over_odds": "-117",
+      "under_odds": "-107",
+      "ml_home": "-120",
+      "ml_away": "-105",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
-     "total_move": 0.0
+     "total_move": -2.0
     }
    }
   },
@@ -5668,7 +5730,32 @@
    "home": "Radford Highlanders",
    "away": "Elon Phoenix",
    "start": "2026-12-23T00:00:00Z",
-   "snapshots": 2,
+   "snapshots": 3,
+   "pinnacle_close": {
+    "spread_home": 1.0,
+    "spread_odds": "-114",
+    "spread_other_odds": "-103",
+    "total": 145.5,
+    "over_odds": "-109",
+    "under_odds": "-111",
+    "ml_home": "-107",
+    "ml_away": "-109",
+    "snapshot_at": "2026-12-22T23:40:28Z",
+    "minutes_before_start": 20
+   },
+   "pinnacle_first": {
+    "spread_home": 1.0,
+    "spread_odds": "-114",
+    "spread_other_odds": "-103",
+    "total": 145.5,
+    "over_odds": "-109",
+    "under_odds": "-111",
+    "ml_home": "-107",
+    "ml_away": "-109",
+    "snapshot_at": "2026-12-22T23:40:28Z"
+   },
+   "pinnacle_spread_move": 0.0,
+   "pinnacle_total_move": 0.0,
    "us_books": {
     "DraftKings": {
      "first": {
@@ -5683,18 +5770,18 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": 1.5,
-      "spread_odds": "-120",
-      "spread_other_odds": "-101",
-      "total": 143.5,
-      "over_odds": "-114",
-      "under_odds": "-106",
-      "ml_home": "-101",
-      "ml_away": "-120",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "spread_home": -1.5,
+      "spread_odds": "-101",
+      "spread_other_odds": "-120",
+      "total": 145.5,
+      "over_odds": "-108",
+      "under_odds": "-111",
+      "ml_home": "-116",
+      "ml_away": "-104",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
-     "total_move": 0.0
+     "spread_move": -3.0,
+     "total_move": 2.0
     },
     "FanDuel": {
      "first": {
@@ -5709,18 +5796,18 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": 1.5,
-      "spread_odds": "-118",
-      "spread_other_odds": "-104",
-      "total": 143.5,
-      "over_odds": "-112",
-      "under_odds": "-108",
-      "ml_home": "-106",
-      "ml_away": "-113",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "spread_home": -1.5,
+      "spread_odds": "-104",
+      "spread_other_odds": "-118",
+      "total": 146.5,
+      "over_odds": "-108",
+      "under_odds": "-112",
+      "ml_home": "-113",
+      "ml_away": "-106",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
-     "total_move": 0.0
+     "spread_move": -3.0,
+     "total_move": 3.0
     },
     "BetMGM": {
      "first": {
@@ -5735,18 +5822,18 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": 1.5,
-      "spread_odds": "-118",
-      "spread_other_odds": "-102",
-      "total": 143.5,
+      "spread_home": -1.5,
+      "spread_odds": "-102",
+      "spread_other_odds": "-118",
+      "total": 145.5,
       "over_odds": "-115",
       "under_odds": "-105",
-      "ml_home": "-105",
-      "ml_away": "-115",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "ml_home": "-115",
+      "ml_away": "-105",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
-     "total_move": 0.0
+     "spread_move": -3.0,
+     "total_move": 2.0
     },
     "BetRivers": {
      "first": {
@@ -5761,18 +5848,18 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": 1.5,
-      "spread_odds": "-122",
-      "spread_other_odds": "+100",
-      "total": 143.5,
-      "over_odds": "-115",
-      "under_odds": "-108",
-      "ml_home": "-108",
-      "ml_away": "-115",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "spread_home": -1.5,
+      "spread_odds": "-113",
+      "spread_other_odds": "-110",
+      "total": 146.5,
+      "over_odds": "-112",
+      "under_odds": "-118",
+      "ml_home": "-129",
+      "ml_away": "+104",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
-     "total_move": 0.0
+     "spread_move": -3.0,
+     "total_move": 3.0
     }
    }
   },
@@ -5782,7 +5869,32 @@
    "home": "Indiana Hoosiers",
    "away": "Fairleigh Dickinson Knights",
    "start": "2026-12-23T00:00:00Z",
-   "snapshots": 2,
+   "snapshots": 3,
+   "pinnacle_close": {
+    "spread_home": -34.5,
+    "spread_odds": "-107",
+    "spread_other_odds": "-109",
+    "total": 149.0,
+    "over_odds": "-115",
+    "under_odds": "-106",
+    "ml_home": null,
+    "ml_away": null,
+    "snapshot_at": "2026-12-22T23:40:28Z",
+    "minutes_before_start": 20
+   },
+   "pinnacle_first": {
+    "spread_home": -34.5,
+    "spread_odds": "-107",
+    "spread_other_odds": "-109",
+    "total": 149.0,
+    "over_odds": "-115",
+    "under_odds": "-106",
+    "ml_home": null,
+    "ml_away": null,
+    "snapshot_at": "2026-12-22T23:40:28Z"
+   },
+   "pinnacle_spread_move": 0.0,
+   "pinnacle_total_move": 0.0,
    "us_books": {
     "DraftKings": {
      "first": {
@@ -5797,18 +5909,18 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": -36.5,
-      "spread_odds": "-106",
-      "spread_other_odds": "-114",
-      "total": 150.5,
-      "over_odds": "-115",
-      "under_odds": "-105",
+      "spread_home": -34.5,
+      "spread_odds": "-111",
+      "spread_other_odds": "-109",
+      "total": 149.5,
+      "over_odds": "-104",
+      "under_odds": "-116",
       "ml_home": null,
       "ml_away": null,
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
-     "total_move": 0.0
+     "spread_move": 2.0,
+     "total_move": -1.0
     },
     "FanDuel": {
      "first": {
@@ -5823,18 +5935,18 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": -36.5,
-      "spread_odds": "-106",
-      "spread_other_odds": "-114",
-      "total": 150.5,
-      "over_odds": "-114",
-      "under_odds": "-106",
+      "spread_home": -34.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 148.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
       "ml_home": null,
       "ml_away": null,
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
-     "total_move": 0.0
+     "spread_move": 2.0,
+     "total_move": -2.0
     },
     "BetMGM": {
      "first": {
@@ -5849,18 +5961,18 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": -36.5,
+      "spread_home": -34.5,
       "spread_odds": "-110",
       "spread_other_odds": "-110",
-      "total": 150.5,
-      "over_odds": "-115",
-      "under_odds": "-105",
+      "total": 149.5,
+      "over_odds": "-105",
+      "under_odds": "-115",
       "ml_home": null,
       "ml_away": null,
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
-     "total_move": 0.0
+     "spread_move": 2.0,
+     "total_move": -1.0
     },
     "BetRivers": {
      "first": {
@@ -5875,18 +5987,18 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": -36.5,
-      "spread_odds": "-107",
-      "spread_other_odds": "-117",
-      "total": 150.5,
-      "over_odds": "-109",
-      "under_odds": "-114",
+      "spread_home": -34.5,
+      "spread_odds": "-112",
+      "spread_other_odds": "-110",
+      "total": 149.5,
+      "over_odds": "-106",
+      "under_odds": "-118",
       "ml_home": null,
       "ml_away": null,
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": -1.0,
-     "total_move": -1.0
+     "spread_move": 1.0,
+     "total_move": -2.0
     }
    }
   },
@@ -5896,18 +6008,18 @@
    "home": "Fresno St Bulldogs",
    "away": "UC Santa Barbara Gauchos",
    "start": "2026-12-23T00:00:00Z",
-   "snapshots": 2,
+   "snapshots": 3,
    "pinnacle_close": {
-    "spread_home": 6.0,
-    "spread_odds": "-108",
-    "spread_other_odds": "-108",
-    "total": 144.5,
-    "over_odds": "-111",
-    "under_odds": "-109",
-    "ml_home": "+209",
-    "ml_away": "-250",
-    "snapshot_at": "2026-12-22T09:29:45Z",
-    "minutes_before_start": 870
+    "spread_home": 5.5,
+    "spread_odds": "-110",
+    "spread_other_odds": "-106",
+    "total": 146.0,
+    "over_odds": "-113",
+    "under_odds": "-107",
+    "ml_home": "+191",
+    "ml_away": "-227",
+    "snapshot_at": "2026-12-22T23:40:28Z",
+    "minutes_before_start": 20
    },
    "pinnacle_first": {
     "spread_home": 6.0,
@@ -5920,8 +6032,8 @@
     "ml_away": "-263",
     "snapshot_at": "2026-12-22T07:57:36Z"
    },
-   "pinnacle_spread_move": 0.0,
-   "pinnacle_total_move": 0.0,
+   "pinnacle_spread_move": -0.5,
+   "pinnacle_total_move": 1.5,
    "us_books": {
     "DraftKings": {
      "first": {
@@ -5936,18 +6048,18 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": 6.5,
-      "spread_odds": "-113",
-      "spread_other_odds": "-107",
-      "total": 144.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "+217",
-      "ml_away": "-268",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "spread_home": 5.5,
+      "spread_odds": "-117",
+      "spread_other_odds": "-103",
+      "total": 145.5,
+      "over_odds": "-113",
+      "under_odds": "-107",
+      "ml_home": "+183",
+      "ml_away": "-224",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
-     "total_move": 0.0
+     "spread_move": -1.0,
+     "total_move": 1.0
     },
     "FanDuel": {
      "first": {
@@ -5962,18 +6074,18 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": 6.5,
-      "spread_odds": "-110",
-      "spread_other_odds": "-110",
-      "total": 144.5,
+      "spread_home": 5.5,
+      "spread_odds": "-120",
+      "spread_other_odds": "-102",
+      "total": 145.5,
       "over_odds": "-110",
       "under_odds": "-110",
-      "ml_home": "+215",
-      "ml_away": "-265",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "ml_home": "+168",
+      "ml_away": "-205",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
-     "total_move": 0.0
+     "spread_move": -1.0,
+     "total_move": 1.0
     },
     "BetMGM": {
      "first": {
@@ -5988,18 +6100,18 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": 6.5,
-      "spread_odds": "-110",
-      "spread_other_odds": "-110",
-      "total": 144.5,
+      "spread_home": 5.5,
+      "spread_odds": "-118",
+      "spread_other_odds": "-102",
+      "total": 145.5,
       "over_odds": "-110",
       "under_odds": "-110",
-      "ml_home": "+220",
-      "ml_away": "-275",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "ml_home": "+180",
+      "ml_away": "-220",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
-     "total_move": 0.0
+     "spread_move": -1.0,
+     "total_move": 1.0
     },
     "BetRivers": {
      "first": {
@@ -6014,18 +6126,18 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": 6.5,
-      "spread_odds": "-117",
-      "spread_other_odds": "-107",
-      "total": 144.5,
+      "spread_home": 5.5,
+      "spread_odds": "-114",
+      "spread_other_odds": "-109",
+      "total": 145.5,
       "over_odds": "-113",
       "under_odds": "-110",
-      "ml_home": "+235",
-      "ml_away": "-305",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "ml_home": "+205",
+      "ml_away": "-265",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
-     "total_move": -1.0
+     "spread_move": -1.0,
+     "total_move": 0.0
     }
    }
   },
@@ -6035,7 +6147,32 @@
    "home": "Georgia Tech Yellow Jackets",
    "away": "Longwood Lancers",
    "start": "2026-12-23T00:00:00Z",
-   "snapshots": 2,
+   "snapshots": 3,
+   "pinnacle_close": {
+    "spread_home": -10.5,
+    "spread_odds": "-103",
+    "spread_other_odds": "-113",
+    "total": 164.5,
+    "over_odds": "-109",
+    "under_odds": "-111",
+    "ml_home": "-583",
+    "ml_away": "+441",
+    "snapshot_at": "2026-12-22T23:40:28Z",
+    "minutes_before_start": 20
+   },
+   "pinnacle_first": {
+    "spread_home": -10.5,
+    "spread_odds": "-103",
+    "spread_other_odds": "-113",
+    "total": 164.5,
+    "over_odds": "-109",
+    "under_odds": "-111",
+    "ml_home": "-583",
+    "ml_away": "+441",
+    "snapshot_at": "2026-12-22T23:40:28Z"
+   },
+   "pinnacle_spread_move": 0.0,
+   "pinnacle_total_move": 0.0,
    "us_books": {
     "DraftKings": {
      "first": {
@@ -6052,16 +6189,16 @@
      "last": {
       "spread_home": -10.5,
       "spread_odds": "-110",
-      "spread_other_odds": "-109",
-      "total": 165.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "-428",
-      "ml_away": "+336",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "spread_other_odds": "-110",
+      "total": 163.5,
+      "over_odds": "-106",
+      "under_odds": "-115",
+      "ml_home": "-522",
+      "ml_away": "+402",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
-     "total_move": 0.0
+     "total_move": -2.0
     },
     "FanDuel": {
      "first": {
@@ -6079,15 +6216,15 @@
       "spread_home": -10.5,
       "spread_odds": "-104",
       "spread_other_odds": "-118",
-      "total": 164.5,
+      "total": 162.5,
       "over_odds": "-115",
       "under_odds": "-105",
-      "ml_home": "-520",
-      "ml_away": "+390",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "ml_home": "-550",
+      "ml_away": "+420",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
-     "total_move": 0.0
+     "total_move": -2.0
     },
     "BetMGM": {
      "first": {
@@ -6103,17 +6240,17 @@
      },
      "last": {
       "spread_home": -10.5,
-      "spread_odds": "-102",
-      "spread_other_odds": "-118",
-      "total": 165.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 163.5,
       "over_odds": "-110",
       "under_odds": "-110",
-      "ml_home": "-475",
-      "ml_away": "+360",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "ml_home": "-550",
+      "ml_away": "+400",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
-     "total_move": 0.0
+     "total_move": -2.0
     },
     "BetRivers": {
      "first": {
@@ -6128,18 +6265,18 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": -10.5,
-      "spread_odds": "-112",
-      "spread_other_odds": "-112",
-      "total": 165.5,
-      "over_odds": "-113",
-      "under_odds": "-110",
-      "ml_home": "-670",
-      "ml_away": "+450",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "spread_home": -9.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-113",
+      "total": 162.5,
+      "over_odds": "-121",
+      "under_odds": "-109",
+      "ml_home": "-530",
+      "ml_away": "+370",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
-     "total_move": -1.0
+     "spread_move": 1.0,
+     "total_move": -4.0
     }
    }
   },
@@ -6149,18 +6286,18 @@
    "home": "Miami (OH) RedHawks",
    "away": "Wright St Raiders",
    "start": "2026-12-23T00:00:00Z",
-   "snapshots": 2,
+   "snapshots": 3,
    "pinnacle_close": {
     "spread_home": -4.0,
-    "spread_odds": "-108",
-    "spread_other_odds": "-108",
-    "total": 159.0,
-    "over_odds": "-102",
-    "under_odds": "-118",
-    "ml_home": "-177",
-    "ml_away": "+151",
-    "snapshot_at": "2026-12-22T09:29:45Z",
-    "minutes_before_start": 870
+    "spread_odds": "-106",
+    "spread_other_odds": "-110",
+    "total": 161.5,
+    "over_odds": "-110",
+    "under_odds": "-110",
+    "ml_home": "-173",
+    "ml_away": "+147",
+    "snapshot_at": "2026-12-22T23:40:28Z",
+    "minutes_before_start": 20
    },
    "pinnacle_first": {
     "spread_home": -4.0,
@@ -6174,7 +6311,7 @@
     "snapshot_at": "2026-12-22T07:57:36Z"
    },
    "pinnacle_spread_move": 0.0,
-   "pinnacle_total_move": 0.0,
+   "pinnacle_total_move": 2.5,
    "us_books": {
     "DraftKings": {
      "first": {
@@ -6189,18 +6326,18 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": -3.5,
-      "spread_odds": "-116",
-      "spread_other_odds": "-104",
-      "total": 158.5,
-      "over_odds": "-108",
-      "under_odds": "-112",
+      "spread_home": -4.5,
+      "spread_odds": "-102",
+      "spread_other_odds": "-119",
+      "total": 161.5,
+      "over_odds": "-112",
+      "under_odds": "-108",
       "ml_home": "-177",
       "ml_away": "+146",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
-     "total_move": 0.0
+     "spread_move": -1.0,
+     "total_move": 3.0
     },
     "FanDuel": {
      "first": {
@@ -6218,15 +6355,15 @@
       "spread_home": -3.5,
       "spread_odds": "-120",
       "spread_other_odds": "-102",
-      "total": 157.5,
-      "over_odds": "-115",
-      "under_odds": "-105",
-      "ml_home": "-172",
-      "ml_away": "+142",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "total": 161.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-176",
+      "ml_away": "+146",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
-     "total_move": 0.0
+     "total_move": 4.0
     },
     "BetMGM": {
      "first": {
@@ -6244,15 +6381,15 @@
       "spread_home": null,
       "spread_odds": null,
       "spread_other_odds": null,
-      "total": 158.5,
-      "over_odds": "-105",
-      "under_odds": "-115",
-      "ml_home": "-175",
+      "total": 161.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-180",
       "ml_away": "+145",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": null,
-     "total_move": 0.0
+     "total_move": 3.0
     },
     "BetRivers": {
      "first": {
@@ -6268,17 +6405,17 @@
      },
      "last": {
       "spread_home": -3.5,
-      "spread_odds": "-117",
-      "spread_other_odds": "-107",
-      "total": 157.5,
-      "over_odds": "-114",
-      "under_odds": "-109",
-      "ml_home": "-186",
-      "ml_away": "+148",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "spread_odds": "-113",
+      "spread_other_odds": "-109",
+      "total": 161.5,
+      "over_odds": "-112",
+      "under_odds": "-112",
+      "ml_home": "-180",
+      "ml_away": "+145",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
-     "total_move": 0.0
+     "total_move": 4.0
     }
    }
   },
@@ -6288,7 +6425,32 @@
    "home": "VCU Rams",
    "away": "Morgan St Bears",
    "start": "2026-12-23T00:00:00Z",
-   "snapshots": 2,
+   "snapshots": 3,
+   "pinnacle_close": {
+    "spread_home": -35.5,
+    "spread_odds": "-110",
+    "spread_other_odds": "-106",
+    "total": 156.0,
+    "over_odds": "-119",
+    "under_odds": "-102",
+    "ml_home": null,
+    "ml_away": null,
+    "snapshot_at": "2026-12-22T23:40:28Z",
+    "minutes_before_start": 20
+   },
+   "pinnacle_first": {
+    "spread_home": -35.5,
+    "spread_odds": "-110",
+    "spread_other_odds": "-106",
+    "total": 156.0,
+    "over_odds": "-119",
+    "under_odds": "-102",
+    "ml_home": null,
+    "ml_away": null,
+    "snapshot_at": "2026-12-22T23:40:28Z"
+   },
+   "pinnacle_spread_move": 0.0,
+   "pinnacle_total_move": 0.0,
    "us_books": {
     "DraftKings": {
      "first": {
@@ -6304,17 +6466,17 @@
      },
      "last": {
       "spread_home": -35.5,
-      "spread_odds": "-106",
-      "spread_other_odds": "-114",
-      "total": 153.5,
+      "spread_odds": "-107",
+      "spread_other_odds": "-113",
+      "total": 156.5,
       "over_odds": "-113",
       "under_odds": "-107",
       "ml_home": null,
       "ml_away": null,
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
-     "total_move": 0.0
+     "total_move": 3.0
     },
     "FanDuel": {
      "first": {
@@ -6330,17 +6492,17 @@
      },
      "last": {
       "spread_home": -34.5,
-      "spread_odds": "-110",
-      "spread_other_odds": "-110",
-      "total": 153.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
+      "spread_odds": "-120",
+      "spread_other_odds": "-102",
+      "total": 156.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
       "ml_home": null,
       "ml_away": null,
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
-     "total_move": 0.0
+     "total_move": 3.0
     },
     "BetMGM": {
      "first": {
@@ -6356,17 +6518,17 @@
      },
      "last": {
       "spread_home": -35.5,
-      "spread_odds": "-102",
-      "spread_other_odds": "-118",
-      "total": 153.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 157.5,
       "over_odds": "-110",
       "under_odds": "-110",
       "ml_home": null,
       "ml_away": null,
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
-     "total_move": 0.0
+     "total_move": 4.0
     },
     "BetRivers": {
      "first": {
@@ -6382,17 +6544,17 @@
      },
      "last": {
       "spread_home": -35.5,
-      "spread_odds": "-108",
-      "spread_other_odds": "-115",
-      "total": 154.5,
-      "over_odds": "-113",
-      "under_odds": "-110",
+      "spread_odds": "-112",
+      "spread_other_odds": "-112",
+      "total": 155.5,
+      "over_odds": "-114",
+      "under_odds": "-108",
       "ml_home": null,
       "ml_away": null,
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
-     "total_move": 0.0
+     "total_move": 1.0
     }
    }
   },
@@ -6402,18 +6564,18 @@
    "home": "Penn State Nittany Lions",
    "away": "Saint Joseph's Hawks",
    "start": "2026-12-23T00:00:00Z",
-   "snapshots": 2,
+   "snapshots": 3,
    "pinnacle_close": {
     "spread_home": 1.0,
-    "spread_odds": "-110",
-    "spread_other_odds": "-106",
+    "spread_odds": "-114",
+    "spread_other_odds": "-102",
     "total": 148.5,
-    "over_odds": "-117",
-    "under_odds": "-104",
-    "ml_home": "-105",
-    "ml_away": "-112",
-    "snapshot_at": "2026-12-22T09:29:45Z",
-    "minutes_before_start": 870
+    "over_odds": "-104",
+    "under_odds": "-116",
+    "ml_home": "-109",
+    "ml_away": "-107",
+    "snapshot_at": "2026-12-22T23:40:28Z",
+    "minutes_before_start": 20
    },
    "pinnacle_first": {
     "spread_home": 1.0,
@@ -6443,17 +6605,17 @@
      },
      "last": {
       "spread_home": 1.5,
-      "spread_odds": "-122",
-      "spread_other_odds": "+101",
-      "total": 149.5,
-      "over_odds": "-107",
-      "under_odds": "-113",
+      "spread_odds": "-118",
+      "spread_other_odds": "-102",
+      "total": 147.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
       "ml_home": "-104",
       "ml_away": "-116",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
-     "total_move": 0.0
+     "total_move": -2.0
     },
     "FanDuel": {
      "first": {
@@ -6472,11 +6634,11 @@
       "spread_odds": "-120",
       "spread_other_odds": "-102",
       "total": 148.5,
-      "over_odds": "-115",
-      "under_odds": "-105",
-      "ml_home": "-108",
-      "ml_away": "-111",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-106",
+      "ml_away": "-113",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
      "total_move": 0.0
@@ -6497,15 +6659,15 @@
       "spread_home": null,
       "spread_odds": null,
       "spread_other_odds": null,
-      "total": 149.5,
-      "over_odds": "-105",
-      "under_odds": "-115",
+      "total": 147.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
       "ml_home": "-105",
       "ml_away": "-115",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": null,
-     "total_move": 0.0
+     "total_move": -2.0
     },
     "BetRivers": {
      "first": {
@@ -6524,11 +6686,11 @@
       "spread_odds": "-122",
       "spread_other_odds": "+100",
       "total": 148.5,
-      "over_odds": "-112",
-      "under_odds": "-112",
+      "over_odds": "-110",
+      "under_odds": "-113",
       "ml_home": "-108",
       "ml_away": "-115",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
      "total_move": 0.0
@@ -6541,18 +6703,18 @@
    "home": "Princeton Tigers",
    "away": "Temple Owls",
    "start": "2026-12-23T00:00:00Z",
-   "snapshots": 2,
+   "snapshots": 3,
    "pinnacle_close": {
     "spread_home": -1.0,
-    "spread_odds": "-103",
-    "spread_other_odds": "-113",
+    "spread_odds": "-102",
+    "spread_other_odds": "-114",
     "total": 146.5,
-    "over_odds": "-107",
-    "under_odds": "-113",
-    "ml_home": "-109",
-    "ml_away": "-107",
-    "snapshot_at": "2026-12-22T09:29:45Z",
-    "minutes_before_start": 870
+    "over_odds": "-108",
+    "under_odds": "-112",
+    "ml_home": "-108",
+    "ml_away": "-108",
+    "snapshot_at": "2026-12-22T23:40:28Z",
+    "minutes_before_start": 20
    },
    "pinnacle_first": {
     "spread_home": -1.0,
@@ -6581,18 +6743,18 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": 1.5,
-      "spread_odds": "-129",
-      "spread_other_odds": "+107",
-      "total": 145.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "-108",
-      "ml_away": "-112",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "spread_home": -1.5,
+      "spread_odds": "-102",
+      "spread_other_odds": "-119",
+      "total": 146.5,
+      "over_odds": "-111",
+      "under_odds": "-109",
+      "ml_home": "-114",
+      "ml_away": "-106",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
-     "total_move": 0.0
+     "spread_move": -3.0,
+     "total_move": 1.0
     },
     "FanDuel": {
      "first": {
@@ -6608,14 +6770,14 @@
      },
      "last": {
       "spread_home": -1.5,
-      "spread_odds": "-102",
-      "spread_other_odds": "-120",
+      "spread_odds": "+100",
+      "spread_other_odds": "-122",
       "total": 145.5,
-      "over_odds": "-115",
-      "under_odds": "-105",
+      "over_odds": "-110",
+      "under_odds": "-110",
       "ml_home": "-111",
       "ml_away": "-108",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
      "total_move": 0.0
@@ -6633,18 +6795,18 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": 1.5,
-      "spread_odds": "-120",
-      "spread_other_odds": "+100",
-      "total": 145.5,
-      "over_odds": "-115",
-      "under_odds": "-105",
-      "ml_home": "-110",
-      "ml_away": "-110",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "spread_home": -1.5,
+      "spread_odds": "+100",
+      "spread_other_odds": "-120",
+      "total": 146.5,
+      "over_odds": "-105",
+      "under_odds": "-115",
+      "ml_home": "-115",
+      "ml_away": "-105",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
-     "total_move": 0.0
+     "spread_move": -3.0,
+     "total_move": 1.0
     },
     "BetRivers": {
      "first": {
@@ -6660,14 +6822,14 @@
      },
      "last": {
       "spread_home": -1.5,
-      "spread_odds": "-107",
-      "spread_other_odds": "-117",
+      "spread_odds": "-106",
+      "spread_other_odds": "-118",
       "total": 145.5,
-      "over_odds": "-115",
-      "under_odds": "-108",
+      "over_odds": "-114",
+      "under_odds": "-109",
       "ml_home": "-121",
       "ml_away": "-103",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
      "total_move": -1.0
@@ -7653,18 +7815,18 @@
    "home": "Tennessee Tech Golden Eagles",
    "away": "Mercer Bears",
    "start": "2026-12-23T00:30:00Z",
-   "snapshots": 2,
+   "snapshots": 3,
    "pinnacle_close": {
     "spread_home": -13.0,
-    "spread_odds": "-106",
-    "spread_other_odds": "-110",
-    "total": 178.0,
-    "over_odds": "-111",
-    "under_odds": "-109",
-    "ml_home": "-890",
-    "ml_away": "+617",
-    "snapshot_at": "2026-12-22T09:29:45Z",
-    "minutes_before_start": 900
+    "spread_odds": "-109",
+    "spread_other_odds": "-107",
+    "total": 180.5,
+    "over_odds": "-107",
+    "under_odds": "-113",
+    "ml_home": "-869",
+    "ml_away": "+606",
+    "snapshot_at": "2026-12-22T23:40:28Z",
+    "minutes_before_start": 50
    },
    "pinnacle_first": {
     "spread_home": -13.0,
@@ -7678,7 +7840,7 @@
     "snapshot_at": "2026-12-22T07:57:36Z"
    },
    "pinnacle_spread_move": 0.0,
-   "pinnacle_total_move": -1.0,
+   "pinnacle_total_move": 1.5,
    "us_books": {
     "DraftKings": {
      "first": {
@@ -7693,18 +7855,18 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": -12.5,
-      "spread_odds": "-116",
-      "spread_other_odds": "-104",
-      "total": 178.5,
-      "over_odds": "-113",
-      "under_odds": "-107",
-      "ml_home": "-890",
-      "ml_away": "+640",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "spread_home": -13.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 180.5,
+      "over_odds": "-107",
+      "under_odds": "-113",
+      "ml_home": "-940",
+      "ml_away": "+670",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
-     "total_move": 0.0
+     "spread_move": -1.0,
+     "total_move": 2.0
     },
     "FanDuel": {
      "first": {
@@ -7722,15 +7884,15 @@
       "spread_home": -12.5,
       "spread_odds": "-120",
       "spread_other_odds": "-102",
-      "total": 178.5,
+      "total": 179.5,
       "over_odds": "-115",
       "under_odds": "-105",
       "ml_home": "-1050",
       "ml_away": "+720",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
-     "total_move": 0.0
+     "total_move": 1.0
     },
     "BetMGM": {
      "first": {
@@ -7745,18 +7907,18 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": -12.5,
-      "spread_odds": "-115",
-      "spread_other_odds": "-105",
-      "total": 178.5,
-      "over_odds": "-115",
-      "under_odds": "-105",
-      "ml_home": "-900",
-      "ml_away": "+600",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "spread_home": -13.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 179.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-1000",
+      "ml_away": "+625",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
-     "total_move": 0.0
+     "spread_move": -1.0,
+     "total_move": 1.0
     },
     "BetRivers": {
      "first": {
@@ -7772,14 +7934,14 @@
      },
      "last": {
       "spread_home": -12.5,
-      "spread_odds": "-109",
-      "spread_other_odds": "-114",
+      "spread_odds": "-118",
+      "spread_other_odds": "-106",
       "total": 179.5,
-      "over_odds": "-105",
-      "under_odds": "-118",
-      "ml_home": "-910",
-      "ml_away": "+540",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "over_odds": "-115",
+      "under_odds": "-107",
+      "ml_home": "-1000",
+      "ml_away": "+600",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 1.0,
      "total_move": 1.0
@@ -7792,18 +7954,18 @@
    "home": "San Jos\u00e9 St Spartans",
    "away": "UC San Diego Tritons",
    "start": "2026-12-23T00:30:00Z",
-   "snapshots": 2,
+   "snapshots": 3,
    "pinnacle_close": {
-    "spread_home": -8.0,
-    "spread_odds": "-101",
-    "spread_other_odds": "-115",
+    "spread_home": -7.5,
+    "spread_odds": "-105",
+    "spread_other_odds": "-112",
     "total": 151.0,
-    "over_odds": "-119",
-    "under_odds": "-101",
-    "ml_home": "-348",
-    "ml_away": "+282",
-    "snapshot_at": "2026-12-22T09:29:45Z",
-    "minutes_before_start": 900
+    "over_odds": "-106",
+    "under_odds": "-114",
+    "ml_home": "-337",
+    "ml_away": "+274",
+    "snapshot_at": "2026-12-22T23:40:28Z",
+    "minutes_before_start": 50
    },
    "pinnacle_first": {
     "spread_home": -8.0,
@@ -7816,7 +7978,7 @@
     "ml_away": "+282",
     "snapshot_at": "2026-12-22T07:57:36Z"
    },
-   "pinnacle_spread_move": 0.0,
+   "pinnacle_spread_move": 0.5,
    "pinnacle_total_move": 0.0,
    "us_books": {
     "DraftKings": {
@@ -7833,17 +7995,17 @@
      },
      "last": {
       "spread_home": -7.5,
-      "spread_odds": "-112",
-      "spread_other_odds": "-108",
-      "total": 151.5,
-      "over_odds": "-108",
-      "under_odds": "-112",
-      "ml_home": "-344",
-      "ml_away": "+275",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "spread_odds": "-111",
+      "spread_other_odds": "-109",
+      "total": 150.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-337",
+      "ml_away": "+269",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
-     "total_move": 0.0
+     "total_move": -1.0
     },
     "FanDuel": {
      "first": {
@@ -7859,17 +8021,17 @@
      },
      "last": {
       "spread_home": -7.5,
-      "spread_odds": "-120",
-      "spread_other_odds": "-102",
-      "total": 151.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "-345",
-      "ml_away": "+275",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 150.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
+      "ml_home": "-320",
+      "ml_away": "+255",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
-     "total_move": 0.0
+     "total_move": -1.0
     },
     "BetMGM": {
      "first": {
@@ -7885,17 +8047,17 @@
      },
      "last": {
       "spread_home": -7.5,
-      "spread_odds": "-115",
-      "spread_other_odds": "-105",
-      "total": 151.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "-350",
-      "ml_away": "+275",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 150.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
+      "ml_home": "-325",
+      "ml_away": "+260",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
-     "total_move": 0.0
+     "total_move": -1.0
     },
     "BetRivers": {
      "first": {
@@ -7910,17 +8072,17 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": -8.5,
-      "spread_odds": "-103",
-      "spread_other_odds": "-121",
+      "spread_home": -6.5,
+      "spread_odds": "-117",
+      "spread_other_odds": "-106",
       "total": 151.5,
       "over_odds": "-109",
       "under_odds": "-114",
-      "ml_home": "-455",
-      "ml_away": "+320",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "ml_home": "-345",
+      "ml_away": "+260",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": -3.0,
+     "spread_move": -1.0,
      "total_move": 0.0
     }
    }
@@ -7931,18 +8093,18 @@
    "home": "Memphis Tigers",
    "away": "Arkansas-Little Rock Trojans",
    "start": "2026-12-23T01:00:00Z",
-   "snapshots": 2,
+   "snapshots": 3,
    "pinnacle_close": {
-    "spread_home": -17.0,
-    "spread_odds": "-104",
-    "spread_other_odds": "-112",
-    "total": 161.0,
-    "over_odds": "-110",
-    "under_odds": "-110",
+    "spread_home": -16.5,
+    "spread_odds": "-107",
+    "spread_other_odds": "-109",
+    "total": 164.0,
+    "over_odds": "-106",
+    "under_odds": "-114",
     "ml_home": null,
     "ml_away": null,
-    "snapshot_at": "2026-12-22T09:29:45Z",
-    "minutes_before_start": 930
+    "snapshot_at": "2026-12-22T23:40:28Z",
+    "minutes_before_start": 80
    },
    "pinnacle_first": {
     "spread_home": -17.0,
@@ -7955,8 +8117,8 @@
     "ml_away": null,
     "snapshot_at": "2026-12-22T07:57:36Z"
    },
-   "pinnacle_spread_move": 0.0,
-   "pinnacle_total_move": 0.0,
+   "pinnacle_spread_move": 0.5,
+   "pinnacle_total_move": 3.0,
    "us_books": {
     "DraftKings": {
      "first": {
@@ -7972,17 +8134,17 @@
      },
      "last": {
       "spread_home": -16.5,
-      "spread_odds": "-113",
-      "spread_other_odds": "-107",
-      "total": 160.5,
-      "over_odds": "-115",
-      "under_odds": "-105",
-      "ml_home": null,
-      "ml_away": null,
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "spread_odds": "-108",
+      "spread_other_odds": "-111",
+      "total": 163.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-1900",
+      "ml_away": "+1160",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
-     "total_move": 0.0
+     "total_move": 3.0
     },
     "FanDuel": {
      "first": {
@@ -7998,17 +8160,17 @@
      },
      "last": {
       "spread_home": -16.5,
-      "spread_odds": "-120",
-      "spread_other_odds": "-102",
-      "total": 160.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 163.5,
       "over_odds": "-110",
       "under_odds": "-110",
-      "ml_home": "-2500",
+      "ml_home": "-2300",
       "ml_away": "+1100",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
-     "total_move": 0.0
+     "total_move": 3.0
     },
     "BetMGM": {
      "first": {
@@ -8024,17 +8186,17 @@
      },
      "last": {
       "spread_home": -16.5,
-      "spread_odds": "-118",
-      "spread_other_odds": "-102",
-      "total": 160.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 163.5,
       "over_odds": "-115",
       "under_odds": "-105",
       "ml_home": "-2000",
-      "ml_away": "+1000",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "ml_away": "+950",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
-     "total_move": 0.0
+     "total_move": 3.0
     },
     "BetRivers": {
      "first": {
@@ -8051,16 +8213,16 @@
      "last": {
       "spread_home": -16.5,
       "spread_odds": "-114",
-      "spread_other_odds": "-109",
-      "total": 160.5,
-      "over_odds": "-112",
-      "under_odds": "-112",
-      "ml_home": "-2500",
-      "ml_away": "+950",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "spread_other_odds": "-108",
+      "total": 162.5,
+      "over_odds": "-118",
+      "under_odds": "-106",
+      "ml_home": "-3335",
+      "ml_away": "+1000",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 1.0,
-     "total_move": 0.0
+     "total_move": 2.0
     }
    }
   },
@@ -8070,18 +8232,18 @@
    "home": "DePaul Blue Demons",
    "away": "Canisius Golden Griffins",
    "start": "2026-12-23T01:00:00Z",
-   "snapshots": 2,
+   "snapshots": 3,
    "pinnacle_close": {
-    "spread_home": -35.5,
-    "spread_odds": "-116",
-    "spread_other_odds": "-101",
-    "total": 140.0,
-    "over_odds": "-113",
-    "under_odds": "-107",
+    "spread_home": -36.0,
+    "spread_odds": "-102",
+    "spread_other_odds": "-114",
+    "total": 139.5,
+    "over_odds": "-111",
+    "under_odds": "-109",
     "ml_home": null,
     "ml_away": null,
-    "snapshot_at": "2026-12-22T09:29:45Z",
-    "minutes_before_start": 930
+    "snapshot_at": "2026-12-22T23:40:28Z",
+    "minutes_before_start": 80
    },
    "pinnacle_first": {
     "spread_home": -35.5,
@@ -8094,8 +8256,8 @@
     "ml_away": null,
     "snapshot_at": "2026-12-22T07:57:36Z"
    },
-   "pinnacle_spread_move": 0.0,
-   "pinnacle_total_move": 0.0,
+   "pinnacle_spread_move": -0.5,
+   "pinnacle_total_move": -0.5,
    "us_books": {
     "DraftKings": {
      "first": {
@@ -8110,18 +8272,18 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": -36.5,
-      "spread_odds": "-106",
-      "spread_other_odds": "-114",
-      "total": 140.5,
-      "over_odds": "-106",
-      "under_odds": "-114",
+      "spread_home": -35.5,
+      "spread_odds": "-115",
+      "spread_other_odds": "-106",
+      "total": 139.5,
+      "over_odds": "-114",
+      "under_odds": "-106",
       "ml_home": null,
       "ml_away": null,
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
-     "total_move": 0.0
+     "spread_move": 1.0,
+     "total_move": -1.0
     },
     "FanDuel": {
      "first": {
@@ -8137,14 +8299,14 @@
      },
      "last": {
       "spread_home": -35.5,
-      "spread_odds": "-118",
-      "spread_other_odds": "-104",
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
       "total": 139.5,
       "over_odds": "-115",
       "under_odds": "-105",
       "ml_home": null,
       "ml_away": null,
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
      "total_move": 0.0
@@ -8162,18 +8324,18 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": -36.5,
-      "spread_odds": "-105",
-      "spread_other_odds": "-115",
-      "total": 140.5,
-      "over_odds": "-105",
-      "under_odds": "-115",
+      "spread_home": -35.5,
+      "spread_odds": "-115",
+      "spread_other_odds": "-105",
+      "total": 139.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
       "ml_home": null,
       "ml_away": null,
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
-     "total_move": 0.0
+     "spread_move": 1.0,
+     "total_move": -1.0
     },
     "BetRivers": {
      "first": {
@@ -8189,14 +8351,14 @@
      },
      "last": {
       "spread_home": -35.5,
-      "spread_odds": "-112",
-      "spread_other_odds": "-112",
+      "spread_odds": "-117",
+      "spread_other_odds": "-106",
       "total": 140.5,
-      "over_odds": "-108",
-      "under_odds": "-115",
+      "over_odds": "-109",
+      "under_odds": "-113",
       "ml_home": null,
       "ml_away": null,
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
      "total_move": 0.0
@@ -8209,7 +8371,32 @@
    "home": "Missouri Tigers",
    "away": "Chicago St Cougars",
    "start": "2026-12-23T01:00:00Z",
-   "snapshots": 2,
+   "snapshots": 3,
+   "pinnacle_close": {
+    "spread_home": -28.5,
+    "spread_odds": "-115",
+    "spread_other_odds": "-101",
+    "total": 143.0,
+    "over_odds": "-111",
+    "under_odds": "-109",
+    "ml_home": null,
+    "ml_away": null,
+    "snapshot_at": "2026-12-22T23:40:28Z",
+    "minutes_before_start": 80
+   },
+   "pinnacle_first": {
+    "spread_home": -28.5,
+    "spread_odds": "-115",
+    "spread_other_odds": "-101",
+    "total": 143.0,
+    "over_odds": "-111",
+    "under_odds": "-109",
+    "ml_home": null,
+    "ml_away": null,
+    "snapshot_at": "2026-12-22T23:40:28Z"
+   },
+   "pinnacle_spread_move": 0.0,
+   "pinnacle_total_move": 0.0,
    "us_books": {
     "DraftKings": {
      "first": {
@@ -8224,18 +8411,18 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": -29.5,
-      "spread_odds": "-113",
-      "spread_other_odds": "-107",
-      "total": 144.5,
-      "over_odds": "-112",
-      "under_odds": "-108",
+      "spread_home": -28.5,
+      "spread_odds": "-115",
+      "spread_other_odds": "-105",
+      "total": 142.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
       "ml_home": null,
       "ml_away": null,
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
-     "total_move": 2.0
+     "spread_move": 1.0,
+     "total_move": 0.0
     },
     "FanDuel": {
      "first": {
@@ -8250,18 +8437,18 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": -30.5,
-      "spread_odds": "-112",
-      "spread_other_odds": "-108",
-      "total": 144.5,
+      "spread_home": -28.5,
+      "spread_odds": "-114",
+      "spread_other_odds": "-106",
+      "total": 142.5,
       "over_odds": "-110",
       "under_odds": "-110",
-      "ml_home": "-50000",
+      "ml_home": "-30000",
       "ml_away": "+3500",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
-     "total_move": 2.0
+     "spread_move": 2.0,
+     "total_move": 0.0
     },
     "BetMGM": {
      "first": {
@@ -8276,18 +8463,18 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": -30.5,
+      "spread_home": -29.5,
       "spread_odds": "-105",
       "spread_other_odds": "-115",
-      "total": 144.5,
+      "total": 142.5,
       "over_odds": "-110",
       "under_odds": "-110",
       "ml_home": null,
       "ml_away": null,
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
-     "total_move": 2.0
+     "spread_move": 1.0,
+     "total_move": 0.0
     },
     "BetRivers": {
      "first": {
@@ -8302,18 +8489,18 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": -30.5,
-      "spread_odds": "-106",
-      "spread_other_odds": "-118",
-      "total": 144.5,
-      "over_odds": "-112",
-      "under_odds": "-112",
+      "spread_home": -28.5,
+      "spread_odds": "-115",
+      "spread_other_odds": "-107",
+      "total": 143.5,
+      "over_odds": "-107",
+      "under_odds": "-115",
       "ml_home": null,
       "ml_away": null,
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": -1.0,
-     "total_move": 3.0
+     "spread_move": 1.0,
+     "total_move": 2.0
     }
    }
   },
@@ -8323,18 +8510,18 @@
    "home": "Wisconsin Badgers",
    "away": "Fort Wayne Mastodons",
    "start": "2026-12-23T01:00:00Z",
-   "snapshots": 2,
+   "snapshots": 3,
    "pinnacle_close": {
     "spread_home": -25.5,
-    "spread_odds": "-113",
-    "spread_other_odds": "-103",
+    "spread_odds": "-102",
+    "spread_other_odds": "-114",
     "total": 142.0,
-    "over_odds": "-116",
-    "under_odds": "-104",
+    "over_odds": "-113",
+    "under_odds": "-107",
     "ml_home": null,
     "ml_away": null,
-    "snapshot_at": "2026-12-22T09:29:45Z",
-    "minutes_before_start": 930
+    "snapshot_at": "2026-12-22T23:40:28Z",
+    "minutes_before_start": 80
    },
    "pinnacle_first": {
     "spread_home": -25.5,
@@ -8364,14 +8551,14 @@
      },
      "last": {
       "spread_home": -25.5,
-      "spread_odds": "-114",
-      "spread_other_odds": "-106",
+      "spread_odds": "-107",
+      "spread_other_odds": "-113",
       "total": 142.5,
       "over_odds": "-111",
       "under_odds": "-109",
-      "ml_home": null,
-      "ml_away": null,
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "ml_home": "-10000",
+      "ml_away": "+3700",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
      "total_move": 0.0
@@ -8390,14 +8577,14 @@
      },
      "last": {
       "spread_home": -25.5,
-      "spread_odds": "-118",
-      "spread_other_odds": "-104",
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
       "total": 142.5,
       "over_odds": "-110",
       "under_odds": "-110",
       "ml_home": "-20000",
-      "ml_away": "+2500",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "ml_away": "+2400",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
      "total_move": 0.0
@@ -8416,14 +8603,14 @@
      },
      "last": {
       "spread_home": -25.5,
-      "spread_odds": "-115",
-      "spread_other_odds": "-105",
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
       "total": 142.5,
       "over_odds": "-110",
       "under_odds": "-110",
       "ml_home": null,
       "ml_away": null,
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
      "total_move": 0.0
@@ -8441,18 +8628,18 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": -25.5,
-      "spread_odds": "-120",
-      "spread_other_odds": "-104",
-      "total": 141.5,
-      "over_odds": "-118",
-      "under_odds": "-106",
+      "spread_home": -26.5,
+      "spread_odds": "-105",
+      "spread_other_odds": "-120",
+      "total": 142.5,
+      "over_odds": "-109",
+      "under_odds": "-113",
       "ml_home": null,
       "ml_away": null,
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
-     "total_move": 0.0
+     "spread_move": -1.0,
+     "total_move": 1.0
     }
    }
   },
@@ -8462,7 +8649,32 @@
    "home": "Grand Canyon Antelopes",
    "away": "UMBC Retrievers",
    "start": "2026-12-23T01:00:00Z",
-   "snapshots": 2,
+   "snapshots": 3,
+   "pinnacle_close": {
+    "spread_home": -29.0,
+    "spread_odds": "-104",
+    "spread_other_odds": "-112",
+    "total": 151.5,
+    "over_odds": "-119",
+    "under_odds": "-102",
+    "ml_home": null,
+    "ml_away": null,
+    "snapshot_at": "2026-12-22T23:40:28Z",
+    "minutes_before_start": 80
+   },
+   "pinnacle_first": {
+    "spread_home": -29.0,
+    "spread_odds": "-104",
+    "spread_other_odds": "-112",
+    "total": 151.5,
+    "over_odds": "-119",
+    "under_odds": "-102",
+    "ml_home": null,
+    "ml_away": null,
+    "snapshot_at": "2026-12-22T23:40:28Z"
+   },
+   "pinnacle_spread_move": 0.0,
+   "pinnacle_total_move": 0.0,
    "us_books": {
     "DraftKings": {
      "first": {
@@ -8478,17 +8690,17 @@
      },
      "last": {
       "spread_home": -28.5,
-      "spread_odds": "-110",
-      "spread_other_odds": "-109",
-      "total": 150.5,
-      "over_odds": "-112",
-      "under_odds": "-108",
-      "ml_home": null,
-      "ml_away": null,
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "spread_odds": "-112",
+      "spread_other_odds": "-108",
+      "total": 151.5,
+      "over_odds": "-111",
+      "under_odds": "-109",
+      "ml_home": "-10000",
+      "ml_away": "+4000",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
-     "total_move": 0.0
+     "total_move": 1.0
     },
     "FanDuel": {
      "first": {
@@ -8503,18 +8715,18 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": -27.5,
-      "spread_odds": "-120",
-      "spread_other_odds": "-102",
-      "total": 150.5,
+      "spread_home": -28.5,
+      "spread_odds": "-118",
+      "spread_other_odds": "-104",
+      "total": 151.5,
       "over_odds": "-110",
       "under_odds": "-110",
-      "ml_home": "-30000",
+      "ml_home": "-50000",
       "ml_away": "+3500",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
-     "total_move": 0.0
+     "spread_move": -1.0,
+     "total_move": 1.0
     },
     "BetRivers": {
      "first": {
@@ -8530,17 +8742,17 @@
      },
      "last": {
       "spread_home": -28.5,
-      "spread_odds": "-109",
-      "spread_other_odds": "-114",
-      "total": 150.5,
+      "spread_odds": "-114",
+      "spread_other_odds": "-108",
+      "total": 151.5,
       "over_odds": "-110",
       "under_odds": "-113",
       "ml_home": null,
       "ml_away": null,
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": -1.0,
-     "total_move": 0.0
+     "total_move": 1.0
     }
    }
   },
@@ -8550,7 +8762,32 @@
    "home": "TCU Horned Frogs",
    "away": "Houston Christian Huskies",
    "start": "2026-12-23T01:00:00Z",
-   "snapshots": 2,
+   "snapshots": 3,
+   "pinnacle_close": {
+    "spread_home": -23.5,
+    "spread_odds": "-108",
+    "spread_other_odds": "-108",
+    "total": 147.5,
+    "over_odds": "-105",
+    "under_odds": "-115",
+    "ml_home": null,
+    "ml_away": null,
+    "snapshot_at": "2026-12-22T23:40:28Z",
+    "minutes_before_start": 80
+   },
+   "pinnacle_first": {
+    "spread_home": -23.5,
+    "spread_odds": "-108",
+    "spread_other_odds": "-108",
+    "total": 147.5,
+    "over_odds": "-105",
+    "under_odds": "-115",
+    "ml_home": null,
+    "ml_away": null,
+    "snapshot_at": "2026-12-22T23:40:28Z"
+   },
+   "pinnacle_spread_move": 0.0,
+   "pinnacle_total_move": 0.0,
    "us_books": {
     "DraftKings": {
      "first": {
@@ -8565,18 +8802,18 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": -24.5,
-      "spread_odds": "-112",
-      "spread_other_odds": "-108",
-      "total": 149.5,
-      "over_odds": "-105",
-      "under_odds": "-115",
-      "ml_home": null,
-      "ml_away": null,
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "spread_home": -23.5,
+      "spread_odds": "-108",
+      "spread_other_odds": "-112",
+      "total": 146.5,
+      "over_odds": "-114",
+      "under_odds": "-106",
+      "ml_home": "-6400",
+      "ml_away": "+2500",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
-     "total_move": 0.0
+     "spread_move": 1.0,
+     "total_move": -3.0
     },
     "FanDuel": {
      "first": {
@@ -8591,18 +8828,18 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": -24.5,
+      "spread_home": -23.5,
       "spread_odds": "-110",
       "spread_other_odds": "-110",
-      "total": 148.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "-10000",
+      "total": 146.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
+      "ml_home": "-8000",
       "ml_away": "+2200",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
-     "total_move": 0.0
+     "spread_move": 1.0,
+     "total_move": -2.0
     },
     "BetMGM": {
      "first": {
@@ -8617,18 +8854,18 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": -24.5,
-      "spread_odds": "-115",
-      "spread_other_odds": "-105",
-      "total": 148.5,
+      "spread_home": -23.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 146.5,
       "over_odds": "-115",
       "under_odds": "-105",
       "ml_home": "-10000",
-      "ml_away": "+2800",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "ml_away": "+2200",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
-     "total_move": 0.0
+     "spread_move": 1.0,
+     "total_move": -2.0
     },
     "BetRivers": {
      "first": {
@@ -8643,17 +8880,17 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": -25.5,
-      "spread_odds": "-107",
-      "spread_other_odds": "-117",
+      "spread_home": -23.5,
+      "spread_odds": "-118",
+      "spread_other_odds": "-105",
       "total": 148.5,
       "over_odds": "-107",
       "under_odds": "-117",
       "ml_home": null,
       "ml_away": null,
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
+     "spread_move": 2.0,
      "total_move": 0.0
     }
    }
@@ -8664,18 +8901,18 @@
    "home": "Stanford Cardinal",
    "away": "St. Thomas (MN) Tommies",
    "start": "2026-12-23T01:00:00Z",
-   "snapshots": 2,
+   "snapshots": 3,
    "pinnacle_close": {
-    "spread_home": -10.5,
-    "spread_odds": "-108",
-    "spread_other_odds": "-108",
+    "spread_home": -9.5,
+    "spread_odds": "-114",
+    "spread_other_odds": "-103",
     "total": 143.5,
-    "over_odds": "-110",
-    "under_odds": "-110",
-    "ml_home": "-580",
-    "ml_away": "+439",
-    "snapshot_at": "2026-12-22T09:29:45Z",
-    "minutes_before_start": 930
+    "over_odds": "-111",
+    "under_odds": "-109",
+    "ml_home": "-518",
+    "ml_away": "+399",
+    "snapshot_at": "2026-12-22T23:40:28Z",
+    "minutes_before_start": 80
    },
    "pinnacle_first": {
     "spread_home": -10.5,
@@ -8688,7 +8925,7 @@
     "ml_away": "+439",
     "snapshot_at": "2026-12-22T07:57:36Z"
    },
-   "pinnacle_spread_move": 0.0,
+   "pinnacle_spread_move": 1.0,
    "pinnacle_total_move": 0.0,
    "us_books": {
     "DraftKings": {
@@ -8704,18 +8941,18 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": -10.5,
-      "spread_odds": "-112",
-      "spread_other_odds": "-108",
-      "total": 143.5,
-      "over_odds": "-114",
-      "under_odds": "-106",
-      "ml_home": "-553",
-      "ml_away": "+423",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "spread_home": -9.5,
+      "spread_odds": "-109",
+      "spread_other_odds": "-111",
+      "total": 142.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
+      "ml_home": "-488",
+      "ml_away": "+378",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
-     "total_move": 0.0
+     "spread_move": 1.0,
+     "total_move": -1.0
     },
     "FanDuel": {
      "first": {
@@ -8730,17 +8967,17 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": -10.5,
-      "spread_odds": "-120",
-      "spread_other_odds": "-102",
+      "spread_home": -9.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
       "total": 143.5,
-      "over_odds": "-115",
-      "under_odds": "-105",
-      "ml_home": "-650",
-      "ml_away": "+480",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-450",
+      "ml_away": "+360",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
+     "spread_move": 1.0,
      "total_move": 0.0
     },
     "BetMGM": {
@@ -8756,17 +8993,17 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": -10.5,
-      "spread_odds": "-115",
-      "spread_other_odds": "-105",
+      "spread_home": -9.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
       "total": 143.5,
-      "over_odds": "-115",
-      "under_odds": "-105",
-      "ml_home": "-600",
-      "ml_away": "+425",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "over_odds": "-105",
+      "under_odds": "-115",
+      "ml_home": "-500",
+      "ml_away": "+375",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
+     "spread_move": 1.0,
      "total_move": 0.0
     },
     "BetRivers": {
@@ -8782,17 +9019,17 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": -11.5,
-      "spread_odds": "-107",
-      "spread_other_odds": "-117",
+      "spread_home": -9.5,
+      "spread_odds": "-117",
+      "spread_other_odds": "-106",
       "total": 143.5,
       "over_odds": "-110",
       "under_odds": "-113",
-      "ml_home": "-835",
-      "ml_away": "+525",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "ml_home": "-625",
+      "ml_away": "+420",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": -2.0,
+     "spread_move": 0.0,
      "total_move": 1.0
     }
    }
@@ -9359,7 +9596,32 @@
    "home": "Auburn Tigers",
    "away": "Lehigh Mountain Hawks",
    "start": "2026-12-23T01:30:00Z",
-   "snapshots": 2,
+   "snapshots": 3,
+   "pinnacle_close": {
+    "spread_home": -30.0,
+    "spread_odds": "-107",
+    "spread_other_odds": "-109",
+    "total": 149.0,
+    "over_odds": "-102",
+    "under_odds": "-118",
+    "ml_home": null,
+    "ml_away": null,
+    "snapshot_at": "2026-12-22T23:40:28Z",
+    "minutes_before_start": 110
+   },
+   "pinnacle_first": {
+    "spread_home": -30.0,
+    "spread_odds": "-107",
+    "spread_other_odds": "-109",
+    "total": 149.0,
+    "over_odds": "-102",
+    "under_odds": "-118",
+    "ml_home": null,
+    "ml_away": null,
+    "snapshot_at": "2026-12-22T23:40:28Z"
+   },
+   "pinnacle_spread_move": 0.0,
+   "pinnacle_total_move": 0.0,
    "us_books": {
     "DraftKings": {
      "first": {
@@ -9374,18 +9636,18 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": -31.5,
+      "spread_home": -29.5,
       "spread_odds": "-114",
       "spread_other_odds": "-106",
-      "total": 146.5,
-      "over_odds": "-114",
-      "under_odds": "-106",
+      "total": 148.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
       "ml_home": null,
       "ml_away": null,
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
-     "total_move": 0.0
+     "spread_move": 2.0,
+     "total_move": 2.0
     },
     "FanDuel": {
      "first": {
@@ -9400,18 +9662,18 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": -31.5,
-      "spread_odds": "-112",
-      "spread_other_odds": "-108",
-      "total": 146.5,
+      "spread_home": -30.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 148.5,
       "over_odds": "-112",
       "under_odds": "-108",
-      "ml_home": null,
-      "ml_away": null,
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "ml_home": "-50000",
+      "ml_away": "+3500",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
-     "total_move": 0.0
+     "spread_move": 1.0,
+     "total_move": 2.0
     },
     "BetMGM": {
      "first": {
@@ -9426,18 +9688,18 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": -31.5,
-      "spread_odds": "-110",
-      "spread_other_odds": "-110",
-      "total": 147.5,
-      "over_odds": "-105",
-      "under_odds": "-115",
+      "spread_home": -29.5,
+      "spread_odds": "-118",
+      "spread_other_odds": "-102",
+      "total": 148.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
       "ml_home": null,
       "ml_away": null,
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
-     "total_move": 0.0
+     "spread_move": 2.0,
+     "total_move": 1.0
     },
     "BetRivers": {
      "first": {
@@ -9452,18 +9714,18 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": -32.5,
-      "spread_odds": "-103",
-      "spread_other_odds": "-121",
-      "total": 146.5,
-      "over_odds": "-117",
-      "under_odds": "-107",
+      "spread_home": -29.5,
+      "spread_odds": "-121",
+      "spread_other_odds": "-109",
+      "total": 148.5,
+      "over_odds": "-112",
+      "under_odds": "-110",
       "ml_home": null,
       "ml_away": null,
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": -1.0,
-     "total_move": -2.0
+     "spread_move": 2.0,
+     "total_move": 0.0
     }
    }
   },
@@ -9473,18 +9735,18 @@
    "home": "Xavier Musketeers",
    "away": "Creighton Bluejays",
    "start": "2026-12-23T01:30:00Z",
-   "snapshots": 2,
+   "snapshots": 3,
    "pinnacle_close": {
-    "spread_home": -4.0,
-    "spread_odds": "-104",
-    "spread_other_odds": "-113",
-    "total": 160.0,
-    "over_odds": "-108",
-    "under_odds": "-112",
-    "ml_home": "-170",
-    "ml_away": "+144",
-    "snapshot_at": "2026-12-22T09:29:45Z",
-    "minutes_before_start": 960
+    "spread_home": -4.5,
+    "spread_odds": "-101",
+    "spread_other_odds": "-115",
+    "total": 161.0,
+    "over_odds": "-101",
+    "under_odds": "-120",
+    "ml_home": "-178",
+    "ml_away": "+151",
+    "snapshot_at": "2026-12-22T23:40:28Z",
+    "minutes_before_start": 110
    },
    "pinnacle_first": {
     "spread_home": -4.0,
@@ -9497,8 +9759,8 @@
     "ml_away": "+144",
     "snapshot_at": "2026-12-22T07:57:36Z"
    },
-   "pinnacle_spread_move": 0.0,
-   "pinnacle_total_move": 0.0,
+   "pinnacle_spread_move": -0.5,
+   "pinnacle_total_move": 1.0,
    "us_books": {
     "DraftKings": {
      "first": {
@@ -9513,18 +9775,18 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": -3.5,
-      "spread_odds": "-117",
-      "spread_other_odds": "-103",
-      "total": 159.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "-182",
-      "ml_away": "+150",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "spread_home": -4.5,
+      "spread_odds": "-106",
+      "spread_other_odds": "-114",
+      "total": 160.5,
+      "over_odds": "-109",
+      "under_odds": "-111",
+      "ml_home": "-183",
+      "ml_away": "+151",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
-     "total_move": 0.0
+     "spread_move": -1.0,
+     "total_move": 1.0
     },
     "FanDuel": {
      "first": {
@@ -9539,18 +9801,18 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": -4.5,
-      "spread_odds": "-106",
-      "spread_other_odds": "-114",
-      "total": 158.5,
-      "over_odds": "-115",
-      "under_odds": "-105",
-      "ml_home": "-188",
-      "ml_away": "+155",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "spread_home": -3.5,
+      "spread_odds": "-120",
+      "spread_other_odds": "-102",
+      "total": 160.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-178",
+      "ml_away": "+146",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
-     "total_move": 0.0
+     "spread_move": 1.0,
+     "total_move": 2.0
     },
     "BetMGM": {
      "first": {
@@ -9566,17 +9828,17 @@
      },
      "last": {
       "spread_home": -4.5,
-      "spread_odds": "-102",
-      "spread_other_odds": "-118",
-      "total": 159.5,
+      "spread_odds": "-105",
+      "spread_other_odds": "-115",
+      "total": 160.5,
       "over_odds": "-110",
       "under_odds": "-110",
-      "ml_home": "-185",
-      "ml_away": "+150",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "ml_home": "-190",
+      "ml_away": "+155",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
-     "total_move": 0.0
+     "total_move": 1.0
     },
     "BetRivers": {
      "first": {
@@ -9592,14 +9854,14 @@
      },
      "last": {
       "spread_home": -3.5,
-      "spread_odds": "-120",
-      "spread_other_odds": "-105",
+      "spread_odds": "-115",
+      "spread_other_odds": "-108",
       "total": 159.5,
       "over_odds": "-113",
       "under_odds": "-110",
-      "ml_home": "-200",
-      "ml_away": "+160",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "ml_home": "-195",
+      "ml_away": "+150",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 2.0,
      "total_move": 0.0
@@ -9612,18 +9874,18 @@
    "home": "SMU Mustangs",
    "away": "Oklahoma Sooners",
    "start": "2026-12-23T01:30:00Z",
-   "snapshots": 2,
+   "snapshots": 3,
    "pinnacle_close": {
-    "spread_home": -3.0,
-    "spread_odds": "-109",
-    "spread_other_odds": "-107",
-    "total": 147.0,
-    "over_odds": "-112",
-    "under_odds": "-108",
-    "ml_home": "-156",
-    "ml_away": "+133",
-    "snapshot_at": "2026-12-22T09:29:45Z",
-    "minutes_before_start": 960
+    "spread_home": -3.5,
+    "spread_odds": "-113",
+    "spread_other_odds": "-103",
+    "total": 146.0,
+    "over_odds": "-105",
+    "under_odds": "-115",
+    "ml_home": "-173",
+    "ml_away": "+147",
+    "snapshot_at": "2026-12-22T23:40:28Z",
+    "minutes_before_start": 110
    },
    "pinnacle_first": {
     "spread_home": -3.0,
@@ -9636,8 +9898,8 @@
     "ml_away": "+133",
     "snapshot_at": "2026-12-22T07:57:36Z"
    },
-   "pinnacle_spread_move": 0.0,
-   "pinnacle_total_move": 0.0,
+   "pinnacle_spread_move": -0.5,
+   "pinnacle_total_move": -1.0,
    "us_books": {
     "DraftKings": {
      "first": {
@@ -9652,18 +9914,18 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": -2.5,
-      "spread_odds": "-116",
-      "spread_other_odds": "-105",
-      "total": 147.5,
-      "over_odds": "-111",
-      "under_odds": "-109",
-      "ml_home": "-156",
-      "ml_away": "+129",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "spread_home": -3.5,
+      "spread_odds": "-111",
+      "spread_other_odds": "-109",
+      "total": 143.5,
+      "over_odds": "-108",
+      "under_odds": "-112",
+      "ml_home": "-167",
+      "ml_away": "+138",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
-     "total_move": 0.0
+     "spread_move": -1.0,
+     "total_move": -4.0
     },
     "FanDuel": {
      "first": {
@@ -9678,18 +9940,18 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": -2.5,
+      "spread_home": -3.5,
       "spread_odds": "-115",
       "spread_other_odds": "-105",
-      "total": 147.5,
+      "total": 143.5,
       "over_odds": "-110",
       "under_odds": "-110",
-      "ml_home": "-150",
-      "ml_away": "+125",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "ml_home": "-170",
+      "ml_away": "+140",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
-     "total_move": 0.0
+     "spread_move": -1.0,
+     "total_move": -4.0
     },
     "BetMGM": {
      "first": {
@@ -9705,17 +9967,17 @@
      },
      "last": {
       "spread_home": -3.5,
-      "spread_odds": "-102",
-      "spread_other_odds": "-118",
-      "total": 147.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 143.5,
       "over_odds": "-110",
       "under_odds": "-110",
-      "ml_home": "-155",
-      "ml_away": "+125",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "ml_home": "-170",
+      "ml_away": "+140",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
-     "total_move": 0.0
+     "total_move": -4.0
     },
     "BetRivers": {
      "first": {
@@ -9730,18 +9992,18 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": -2.5,
+      "spread_home": -3.5,
       "spread_odds": "-121",
       "spread_other_odds": "-104",
-      "total": 147.5,
-      "over_odds": "-112",
-      "under_odds": "-112",
-      "ml_home": "-159",
-      "ml_away": "+128",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "total": 143.5,
+      "over_odds": "-115",
+      "under_odds": "-108",
+      "ml_home": "-195",
+      "ml_away": "+155",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
-     "total_move": -1.0
+     "spread_move": -1.0,
+     "total_move": -5.0
     }
    }
   },
@@ -9751,18 +10013,18 @@
    "home": "BYU Cougars",
    "away": "La Salle Explorers",
    "start": "2026-12-23T02:00:00Z",
-   "snapshots": 2,
+   "snapshots": 3,
    "pinnacle_close": {
-    "spread_home": -28.0,
-    "spread_odds": "-110",
-    "spread_other_odds": "-106",
+    "spread_home": -27.5,
+    "spread_odds": "-112",
+    "spread_other_odds": "-104",
     "total": 160.5,
-    "over_odds": "-111",
-    "under_odds": "-109",
+    "over_odds": "-118",
+    "under_odds": "-103",
     "ml_home": null,
     "ml_away": null,
-    "snapshot_at": "2026-12-22T09:29:45Z",
-    "minutes_before_start": 990
+    "snapshot_at": "2026-12-22T23:40:28Z",
+    "minutes_before_start": 140
    },
    "pinnacle_first": {
     "spread_home": -28.0,
@@ -9775,7 +10037,7 @@
     "ml_away": null,
     "snapshot_at": "2026-12-22T07:57:36Z"
    },
-   "pinnacle_spread_move": 0.0,
+   "pinnacle_spread_move": 0.5,
    "pinnacle_total_move": 0.0,
    "us_books": {
     "DraftKings": {
@@ -9792,17 +10054,17 @@
      },
      "last": {
       "spread_home": -27.5,
-      "spread_odds": "-111",
-      "spread_other_odds": "-109",
-      "total": 160.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": null,
-      "ml_away": null,
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 161.5,
+      "over_odds": "-107",
+      "under_odds": "-113",
+      "ml_home": "-10000",
+      "ml_away": "+3100",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
-     "total_move": 0.0
+     "total_move": 1.0
     },
     "FanDuel": {
      "first": {
@@ -9818,14 +10080,14 @@
      },
      "last": {
       "spread_home": -27.5,
-      "spread_odds": "-115",
-      "spread_other_odds": "-105",
+      "spread_odds": "-106",
+      "spread_other_odds": "-114",
       "total": 160.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "-30000",
+      "over_odds": "-115",
+      "under_odds": "-105",
+      "ml_home": "-20000",
       "ml_away": "+3500",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
      "total_move": 0.0
@@ -9844,17 +10106,17 @@
      },
      "last": {
       "spread_home": -27.5,
-      "spread_odds": "-115",
-      "spread_other_odds": "-105",
-      "total": 160.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 161.5,
       "over_odds": "-110",
       "under_odds": "-110",
       "ml_home": null,
       "ml_away": null,
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
-     "total_move": 0.0
+     "total_move": 1.0
     },
     "BetRivers": {
      "first": {
@@ -9870,14 +10132,14 @@
      },
      "last": {
       "spread_home": -27.5,
-      "spread_odds": "-114",
-      "spread_other_odds": "-109",
+      "spread_odds": "-113",
+      "spread_other_odds": "-110",
       "total": 160.5,
       "over_odds": "-114",
       "under_odds": "-109",
       "ml_home": null,
       "ml_away": null,
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
      "total_move": 0.0
@@ -9890,18 +10152,18 @@
    "home": "Valparaiso Beacons",
    "away": "Evansville Purple Aces",
    "start": "2026-12-23T02:00:00Z",
-   "snapshots": 2,
+   "snapshots": 3,
    "pinnacle_close": {
-    "spread_home": -10.0,
-    "spread_odds": "-111",
-    "spread_other_odds": "-105",
-    "total": 148.5,
-    "over_odds": "-113",
-    "under_odds": "-107",
-    "ml_home": "-532",
-    "ml_away": "+408",
-    "snapshot_at": "2026-12-22T09:29:45Z",
-    "minutes_before_start": 990
+    "spread_home": -10.5,
+    "spread_odds": "-104",
+    "spread_other_odds": "-112",
+    "total": 149.5,
+    "over_odds": "-111",
+    "under_odds": "-109",
+    "ml_home": "-541",
+    "ml_away": "+414",
+    "snapshot_at": "2026-12-22T23:40:28Z",
+    "minutes_before_start": 140
    },
    "pinnacle_first": {
     "spread_home": -10.0,
@@ -9914,8 +10176,8 @@
     "ml_away": "+408",
     "snapshot_at": "2026-12-22T07:57:36Z"
    },
-   "pinnacle_spread_move": 0.0,
-   "pinnacle_total_move": 0.0,
+   "pinnacle_spread_move": -0.5,
+   "pinnacle_total_move": 1.0,
    "us_books": {
     "DraftKings": {
      "first": {
@@ -9931,14 +10193,14 @@
      },
      "last": {
       "spread_home": -10.5,
-      "spread_odds": "-106",
-      "spread_other_odds": "-114",
+      "spread_odds": "-109",
+      "spread_other_odds": "-111",
       "total": 149.5,
       "over_odds": "-107",
       "under_odds": "-113",
-      "ml_home": "-475",
-      "ml_away": "+369",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "ml_home": "-537",
+      "ml_away": "+412",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
      "total_move": 0.0
@@ -9962,9 +10224,9 @@
       "total": 149.5,
       "over_odds": "-110",
       "under_odds": "-110",
-      "ml_home": "-520",
-      "ml_away": "+390",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "ml_home": "-550",
+      "ml_away": "+420",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
      "total_move": 0.0
@@ -9983,14 +10245,14 @@
      },
      "last": {
       "spread_home": -10.5,
-      "spread_odds": "-105",
-      "spread_other_odds": "-115",
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
       "total": 149.5,
-      "over_odds": "-105",
-      "under_odds": "-115",
-      "ml_home": "-500",
-      "ml_away": "+375",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-600",
+      "ml_away": "+425",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
      "total_move": 0.0
@@ -10009,17 +10271,17 @@
      },
      "last": {
       "spread_home": -10.5,
-      "spread_odds": "-107",
-      "spread_other_odds": "-117",
-      "total": 149.5,
-      "over_odds": "-110",
-      "under_odds": "-113",
+      "spread_odds": "-109",
+      "spread_other_odds": "-114",
+      "total": 148.5,
+      "over_odds": "-112",
+      "under_odds": "-112",
       "ml_home": "-670",
-      "ml_away": "+440",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "ml_away": "+450",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": -1.0,
-     "total_move": 2.0
+     "total_move": 1.0
     }
    }
   },
@@ -10029,18 +10291,18 @@
    "home": "Saint Mary's Gaels",
    "away": "Harvard Crimson",
    "start": "2026-12-23T02:00:00Z",
-   "snapshots": 2,
+   "snapshots": 3,
    "pinnacle_close": {
     "spread_home": -18.0,
-    "spread_odds": "-104",
-    "spread_other_odds": "-112",
-    "total": 141.5,
-    "over_odds": "-110",
-    "under_odds": "-110",
+    "spread_odds": "-105",
+    "spread_other_odds": "-111",
+    "total": 140.5,
+    "over_odds": "-107",
+    "under_odds": "-113",
     "ml_home": null,
     "ml_away": null,
-    "snapshot_at": "2026-12-22T09:29:45Z",
-    "minutes_before_start": 990
+    "snapshot_at": "2026-12-22T23:40:28Z",
+    "minutes_before_start": 140
    },
    "pinnacle_first": {
     "spread_home": -18.0,
@@ -10054,7 +10316,7 @@
     "snapshot_at": "2026-12-22T07:57:36Z"
    },
    "pinnacle_spread_move": 0.0,
-   "pinnacle_total_move": 0.0,
+   "pinnacle_total_move": -1.0,
    "us_books": {
     "DraftKings": {
      "first": {
@@ -10069,18 +10331,18 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": -18.5,
-      "spread_odds": "-106",
-      "spread_other_odds": "-114",
-      "total": 141.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "-2800",
-      "ml_away": "+1520",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "spread_home": -17.5,
+      "spread_odds": "-116",
+      "spread_other_odds": "-104",
+      "total": 140.5,
+      "over_odds": "-116",
+      "under_odds": "-104",
+      "ml_home": "-2600",
+      "ml_away": "+1420",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
-     "total_move": 0.0
+     "spread_move": 1.0,
+     "total_move": -1.0
     },
     "FanDuel": {
      "first": {
@@ -10095,18 +10357,18 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": -18.5,
-      "spread_odds": "-110",
-      "spread_other_odds": "-110",
-      "total": 141.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "-3500",
+      "spread_home": -17.5,
+      "spread_odds": "-120",
+      "spread_other_odds": "-102",
+      "total": 140.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
+      "ml_home": "-3000",
       "ml_away": "+1280",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
-     "total_move": 0.0
+     "spread_move": 1.0,
+     "total_move": -1.0
     },
     "BetMGM": {
      "first": {
@@ -10121,18 +10383,18 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": null,
-      "spread_odds": null,
-      "spread_other_odds": null,
-      "total": 141.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "-3000",
-      "ml_away": "+1200",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "spread_home": -17.5,
+      "spread_odds": "-115",
+      "spread_other_odds": "-105",
+      "total": 140.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
+      "ml_home": "-2500",
+      "ml_away": "+1150",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": null,
-     "total_move": 0.0
+     "total_move": -1.0
     },
     "BetRivers": {
      "first": {
@@ -10148,17 +10410,17 @@
      },
      "last": {
       "spread_home": -18.5,
-      "spread_odds": "-109",
-      "spread_other_odds": "-114",
-      "total": 141.5,
-      "over_odds": "-113",
-      "under_odds": "-110",
+      "spread_odds": "-105",
+      "spread_other_odds": "-120",
+      "total": 140.5,
+      "over_odds": "-112",
+      "under_odds": "-112",
       "ml_home": "-10000",
-      "ml_away": "+1400",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "ml_away": "+1300",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
-     "total_move": 0.0
+     "total_move": -1.0
     }
    }
   },
@@ -10168,18 +10430,18 @@
    "home": "Utah Utes",
    "away": "Southern Utah Thunderbirds",
    "start": "2026-12-23T02:00:00Z",
-   "snapshots": 2,
+   "snapshots": 3,
    "pinnacle_close": {
     "spread_home": -15.0,
-    "spread_odds": "-114",
-    "spread_other_odds": "-103",
-    "total": 148.0,
-    "over_odds": "-110",
-    "under_odds": "-110",
-    "ml_home": "-1691",
-    "ml_away": "+960",
-    "snapshot_at": "2026-12-22T09:29:45Z",
-    "minutes_before_start": 990
+    "spread_odds": "-109",
+    "spread_other_odds": "-107",
+    "total": 147.0,
+    "over_odds": "-118",
+    "under_odds": "-103",
+    "ml_home": "-1624",
+    "ml_away": "+937",
+    "snapshot_at": "2026-12-22T23:40:28Z",
+    "minutes_before_start": 140
    },
    "pinnacle_first": {
     "spread_home": -15.0,
@@ -10193,7 +10455,7 @@
     "snapshot_at": "2026-12-22T07:57:36Z"
    },
    "pinnacle_spread_move": 0.0,
-   "pinnacle_total_move": 0.0,
+   "pinnacle_total_move": -1.0,
    "us_books": {
     "DraftKings": {
      "first": {
@@ -10209,17 +10471,17 @@
      },
      "last": {
       "spread_home": -15.5,
-      "spread_odds": "-106",
-      "spread_other_odds": "-114",
-      "total": 148.5,
-      "over_odds": "-111",
+      "spread_odds": "-102",
+      "spread_other_odds": "-118",
+      "total": 147.5,
+      "over_odds": "-110",
       "under_odds": "-109",
-      "ml_home": "-1640",
-      "ml_away": "+1040",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "ml_home": "-1560",
+      "ml_away": "+1000",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
-     "total_move": 0.0
+     "total_move": -1.0
     },
     "FanDuel": {
      "first": {
@@ -10238,11 +10500,11 @@
       "spread_odds": "-120",
       "spread_other_odds": "-102",
       "total": 147.5,
-      "over_odds": "-115",
-      "under_odds": "-105",
+      "over_odds": "-110",
+      "under_odds": "-110",
       "ml_home": "-1700",
       "ml_away": "+920",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
      "total_move": 0.0
@@ -10263,15 +10525,15 @@
       "spread_home": -15.5,
       "spread_odds": "-102",
       "spread_other_odds": "-118",
-      "total": 148.5,
+      "total": 147.5,
       "over_odds": "-110",
       "under_odds": "-110",
       "ml_home": "-1600",
       "ml_away": "+850",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
-     "total_move": 0.0
+     "total_move": -1.0
     },
     "BetRivers": {
      "first": {
@@ -10290,11 +10552,11 @@
       "spread_odds": "-108",
       "spread_other_odds": "-115",
       "total": 147.5,
-      "over_odds": "-112",
-      "under_odds": "-112",
+      "over_odds": "-110",
+      "under_odds": "-113",
       "ml_home": "-2000",
       "ml_away": "+900",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 1.0,
      "total_move": 0.0
@@ -10585,18 +10847,18 @@
    "home": "CSU Northridge Matadors",
    "away": "North Dakota St Bison",
    "start": "2026-12-23T03:00:00Z",
-   "snapshots": 2,
+   "snapshots": 3,
    "pinnacle_close": {
-    "spread_home": -6.0,
-    "spread_odds": "-116",
+    "spread_home": -5.5,
+    "spread_odds": "-115",
     "spread_other_odds": "-101",
     "total": 166.0,
-    "over_odds": "-109",
-    "under_odds": "-111",
-    "ml_home": "-270",
-    "ml_away": "+224",
-    "snapshot_at": "2026-12-22T09:29:45Z",
-    "minutes_before_start": 1050
+    "over_odds": "-112",
+    "under_odds": "-108",
+    "ml_home": "-248",
+    "ml_away": "+207",
+    "snapshot_at": "2026-12-22T23:40:28Z",
+    "minutes_before_start": 200
    },
    "pinnacle_first": {
     "spread_home": -6.0,
@@ -10609,7 +10871,7 @@
     "ml_away": "+224",
     "snapshot_at": "2026-12-22T07:57:36Z"
    },
-   "pinnacle_spread_move": 0.0,
+   "pinnacle_spread_move": 0.5,
    "pinnacle_total_move": 0.0,
    "us_books": {
     "DraftKings": {
@@ -10626,17 +10888,17 @@
      },
      "last": {
       "spread_home": -5.5,
-      "spread_odds": "-117",
-      "spread_other_odds": "-104",
-      "total": 166.5,
+      "spread_odds": "-115",
+      "spread_other_odds": "-105",
+      "total": 165.5,
       "over_odds": "-109",
       "under_odds": "-111",
-      "ml_home": "-277",
-      "ml_away": "+224",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "ml_home": "-256",
+      "ml_away": "+208",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
-     "total_move": 0.0
+     "total_move": -1.0
     },
     "FanDuel": {
      "first": {
@@ -10652,14 +10914,14 @@
      },
      "last": {
       "spread_home": -5.5,
-      "spread_odds": "-120",
-      "spread_other_odds": "-102",
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
       "total": 165.5,
       "over_odds": "-110",
       "under_odds": "-110",
-      "ml_home": "-245",
-      "ml_away": "+202",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "ml_home": "-230",
+      "ml_away": "+190",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
      "total_move": 0.0
@@ -10678,17 +10940,17 @@
      },
      "last": {
       "spread_home": -5.5,
-      "spread_odds": "-118",
-      "spread_other_odds": "-102",
-      "total": 166.5,
+      "spread_odds": "-115",
+      "spread_other_odds": "-105",
+      "total": 165.5,
       "over_odds": "-110",
       "under_odds": "-110",
       "ml_home": "-250",
       "ml_away": "+200",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
-     "total_move": 0.0
+     "total_move": -1.0
     },
     "BetRivers": {
      "first": {
@@ -10704,17 +10966,17 @@
      },
      "last": {
       "spread_home": -5.5,
-      "spread_odds": "-115",
-      "spread_other_odds": "-108",
-      "total": 165.5,
-      "over_odds": "-132",
-      "under_odds": "+106",
-      "ml_home": "-275",
-      "ml_away": "+210",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "spread_odds": "-117",
+      "spread_other_odds": "-107",
+      "total": 164.5,
+      "over_odds": "-118",
+      "under_odds": "-113",
+      "ml_home": "-265",
+      "ml_away": "+205",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
-     "total_move": 0.0
+     "total_move": -1.0
     }
    }
   },
@@ -10724,18 +10986,18 @@
    "home": "UNLV Rebels",
    "away": "Cal Poly Mustangs",
    "start": "2026-12-23T03:00:00Z",
-   "snapshots": 2,
+   "snapshots": 3,
    "pinnacle_close": {
     "spread_home": -11.0,
-    "spread_odds": "-109",
-    "spread_other_odds": "-107",
-    "total": 164.0,
-    "over_odds": "-102",
-    "under_odds": "-118",
-    "ml_home": "-653",
-    "ml_away": "+484",
-    "snapshot_at": "2026-12-22T09:29:45Z",
-    "minutes_before_start": 1050
+    "spread_odds": "-112",
+    "spread_other_odds": "-104",
+    "total": 166.0,
+    "over_odds": "-114",
+    "under_odds": "-106",
+    "ml_home": "-660",
+    "ml_away": "+488",
+    "snapshot_at": "2026-12-22T23:40:28Z",
+    "minutes_before_start": 200
    },
    "pinnacle_first": {
     "spread_home": -11.0,
@@ -10749,7 +11011,7 @@
     "snapshot_at": "2026-12-22T07:57:36Z"
    },
    "pinnacle_spread_move": 0.0,
-   "pinnacle_total_move": 0.0,
+   "pinnacle_total_move": 2.0,
    "us_books": {
     "DraftKings": {
      "first": {
@@ -10765,17 +11027,17 @@
      },
      "last": {
       "spread_home": -11.5,
-      "spread_odds": "-103",
-      "spread_other_odds": "-117",
-      "total": 163.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "-650",
-      "ml_away": "+487",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "spread_odds": "-107",
+      "spread_other_odds": "-113",
+      "total": 166.5,
+      "over_odds": "-112",
+      "under_odds": "-108",
+      "ml_home": "-680",
+      "ml_away": "+505",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
-     "total_move": 0.0
+     "total_move": 3.0
     },
     "FanDuel": {
      "first": {
@@ -10790,18 +11052,18 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": -10.5,
-      "spread_odds": "-120",
-      "spread_other_odds": "-102",
-      "total": 163.5,
+      "spread_home": -11.5,
+      "spread_odds": "-105",
+      "spread_other_odds": "-115",
+      "total": 165.5,
       "over_odds": "-115",
       "under_odds": "-105",
-      "ml_home": "-650",
-      "ml_away": "+470",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "ml_home": "-670",
+      "ml_away": "+490",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
-     "total_move": 0.0
+     "spread_move": -1.0,
+     "total_move": 2.0
     },
     "BetMGM": {
      "first": {
@@ -10819,15 +11081,15 @@
       "spread_home": null,
       "spread_odds": null,
       "spread_other_odds": null,
-      "total": 163.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
+      "total": 166.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
       "ml_home": "-650",
       "ml_away": "+475",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": null,
-     "total_move": 0.0
+     "total_move": 3.0
     },
     "BetRivers": {
      "first": {
@@ -10843,17 +11105,17 @@
      },
      "last": {
       "spread_home": -11.5,
-      "spread_odds": "-106",
-      "spread_other_odds": "-118",
-      "total": 163.5,
-      "over_odds": "-110",
-      "under_odds": "-113",
+      "spread_odds": "-108",
+      "spread_other_odds": "-115",
+      "total": 165.5,
+      "over_odds": "-114",
+      "under_odds": "-108",
       "ml_home": "-715",
       "ml_away": "+480",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": -1.0,
-     "total_move": -4.0
+     "total_move": -2.0
     }
    }
   },
@@ -10863,18 +11125,18 @@
    "home": "Washington St Cougars",
    "away": "Eastern Washington Eagles",
    "start": "2026-12-23T03:00:00Z",
-   "snapshots": 2,
+   "snapshots": 3,
    "pinnacle_close": {
-    "spread_home": -4.5,
-    "spread_odds": "-115",
-    "spread_other_odds": "-102",
-    "total": 151.0,
-    "over_odds": "-110",
-    "under_odds": "-110",
-    "ml_home": "-196",
-    "ml_away": "+166",
-    "snapshot_at": "2026-12-22T09:29:45Z",
-    "minutes_before_start": 1050
+    "spread_home": -5.0,
+    "spread_odds": "-108",
+    "spread_other_odds": "-108",
+    "total": 150.0,
+    "over_odds": "-114",
+    "under_odds": "-106",
+    "ml_home": "-198",
+    "ml_away": "+167",
+    "snapshot_at": "2026-12-22T23:40:28Z",
+    "minutes_before_start": 200
    },
    "pinnacle_first": {
     "spread_home": -4.5,
@@ -10887,8 +11149,8 @@
     "ml_away": "+166",
     "snapshot_at": "2026-12-22T07:57:36Z"
    },
-   "pinnacle_spread_move": 0.0,
-   "pinnacle_total_move": -1.0,
+   "pinnacle_spread_move": -0.5,
+   "pinnacle_total_move": -2.0,
    "us_books": {
     "DraftKings": {
      "first": {
@@ -10903,18 +11165,18 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": -4.5,
-      "spread_odds": "-110",
-      "spread_other_odds": "-110",
-      "total": 151.5,
-      "over_odds": "-106",
-      "under_odds": "-114",
-      "ml_home": "-204",
-      "ml_away": "+167",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "spread_home": -5.5,
+      "spread_odds": "-101",
+      "spread_other_odds": "-119",
+      "total": 149.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
+      "ml_home": "-213",
+      "ml_away": "+175",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
-     "total_move": 0.0
+     "spread_move": -1.0,
+     "total_move": -2.0
     },
     "FanDuel": {
      "first": {
@@ -10930,17 +11192,17 @@
      },
      "last": {
       "spread_home": -4.5,
-      "spread_odds": "-110",
-      "spread_other_odds": "-110",
-      "total": 150.5,
-      "over_odds": "-115",
-      "under_odds": "-105",
-      "ml_home": "-192",
-      "ml_away": "+160",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "spread_odds": "-120",
+      "spread_other_odds": "-102",
+      "total": 149.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-210",
+      "ml_away": "+172",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
-     "total_move": 0.0
+     "total_move": -1.0
     },
     "BetMGM": {
      "first": {
@@ -10955,18 +11217,18 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": -4.5,
-      "spread_odds": "-110",
-      "spread_other_odds": "-110",
-      "total": 151.5,
-      "over_odds": "-105",
-      "under_odds": "-115",
-      "ml_home": "-200",
-      "ml_away": "+165",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "spread_home": -5.5,
+      "spread_odds": "-102",
+      "spread_other_odds": "-118",
+      "total": 149.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
+      "ml_home": "-210",
+      "ml_away": "+170",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
-     "total_move": 0.0
+     "spread_move": -1.0,
+     "total_move": -2.0
     },
     "BetRivers": {
      "first": {
@@ -10982,17 +11244,17 @@
      },
      "last": {
       "spread_home": -4.5,
-      "spread_odds": "-114",
-      "spread_other_odds": "-109",
-      "total": 151.5,
-      "over_odds": "-112",
-      "under_odds": "-112",
-      "ml_home": "-220",
+      "spread_odds": "-117",
+      "spread_other_odds": "-107",
+      "total": 150.5,
+      "over_odds": "-108",
+      "under_odds": "-114",
+      "ml_home": "-225",
       "ml_away": "+175",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
-     "total_move": -1.0
+     "total_move": -2.0
     }
    }
   },
@@ -11002,18 +11264,18 @@
    "home": "Sacramento St Hornets",
    "away": "Pacific Tigers",
    "start": "2026-12-23T03:00:00Z",
-   "snapshots": 2,
+   "snapshots": 3,
    "pinnacle_close": {
     "spread_home": 2.0,
-    "spread_odds": "-101",
-    "spread_other_odds": "-115",
-    "total": 145.0,
-    "over_odds": "-112",
-    "under_odds": "-108",
-    "ml_home": "+119",
-    "ml_away": "-139",
-    "snapshot_at": "2026-12-22T09:29:45Z",
-    "minutes_before_start": 1050
+    "spread_odds": "-109",
+    "spread_other_odds": "-107",
+    "total": 146.0,
+    "over_odds": "-109",
+    "under_odds": "-111",
+    "ml_home": "+110",
+    "ml_away": "-128",
+    "snapshot_at": "2026-12-22T23:40:28Z",
+    "minutes_before_start": 200
    },
    "pinnacle_first": {
     "spread_home": 2.0,
@@ -11027,7 +11289,7 @@
     "snapshot_at": "2026-12-22T07:57:36Z"
    },
    "pinnacle_spread_move": 0.0,
-   "pinnacle_total_move": 0.0,
+   "pinnacle_total_move": 1.0,
    "us_books": {
     "DraftKings": {
      "first": {
@@ -11042,17 +11304,17 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": 1.5,
-      "spread_odds": "-101",
-      "spread_other_odds": "-119",
+      "spread_home": 2.5,
+      "spread_odds": "-112",
+      "spread_other_odds": "-108",
       "total": 145.5,
-      "over_odds": "-109",
-      "under_odds": "-111",
-      "ml_home": "+114",
-      "ml_away": "-138",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "over_odds": "-114",
+      "under_odds": "-106",
+      "ml_home": "+109",
+      "ml_away": "-132",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
+     "spread_move": 1.0,
      "total_move": 0.0
     },
     "FanDuel": {
@@ -11071,15 +11333,15 @@
       "spread_home": 2.5,
       "spread_odds": "-120",
       "spread_other_odds": "-102",
-      "total": 144.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "+108",
-      "ml_away": "-130",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "total": 145.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
+      "ml_home": "+110",
+      "ml_away": "-132",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
-     "total_move": 0.0
+     "total_move": 1.0
     },
     "BetMGM": {
      "first": {
@@ -11098,11 +11360,11 @@
       "spread_odds": "-105",
       "spread_other_odds": "-115",
       "total": 145.5,
-      "over_odds": "-105",
-      "under_odds": "-115",
-      "ml_home": "+115",
-      "ml_away": "-140",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "over_odds": "-115",
+      "under_odds": "-105",
+      "ml_home": "+110",
+      "ml_away": "-135",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
      "total_move": 0.0
@@ -11120,18 +11382,18 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": 1.5,
-      "spread_odds": "+102",
-      "spread_other_odds": "-129",
-      "total": 144.5,
-      "over_odds": "-115",
-      "under_odds": "-108",
+      "spread_home": 2.5,
+      "spread_odds": "-115",
+      "spread_other_odds": "-107",
+      "total": 146.5,
+      "over_odds": "-106",
+      "under_odds": "-117",
       "ml_home": "+117",
-      "ml_away": "-148",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "ml_away": "-143",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
-     "total_move": 0.0
+     "spread_move": 1.0,
+     "total_move": 2.0
     }
    }
   },
@@ -11141,18 +11403,18 @@
    "home": "Seattle Redhawks",
    "away": "UC Davis Aggies",
    "start": "2026-12-23T03:00:00Z",
-   "snapshots": 2,
+   "snapshots": 3,
    "pinnacle_close": {
     "spread_home": -15.5,
-    "spread_odds": "-109",
-    "spread_other_odds": "-107",
-    "total": 142.5,
-    "over_odds": "-104",
-    "under_odds": "-116",
-    "ml_home": "-1710",
-    "ml_away": "+967",
-    "snapshot_at": "2026-12-22T09:29:45Z",
-    "minutes_before_start": 1050
+    "spread_odds": "-113",
+    "spread_other_odds": "-103",
+    "total": 141.0,
+    "over_odds": "-116",
+    "under_odds": "-104",
+    "ml_home": "-1790",
+    "ml_away": "+994",
+    "snapshot_at": "2026-12-22T23:40:28Z",
+    "minutes_before_start": 200
    },
    "pinnacle_first": {
     "spread_home": -15.0,
@@ -11166,7 +11428,7 @@
     "snapshot_at": "2026-12-22T07:57:36Z"
    },
    "pinnacle_spread_move": -0.5,
-   "pinnacle_total_move": 0.0,
+   "pinnacle_total_move": -1.5,
    "us_books": {
     "DraftKings": {
      "first": {
@@ -11182,17 +11444,17 @@
      },
      "last": {
       "spread_home": -15.5,
-      "spread_odds": "-104",
-      "spread_other_odds": "-116",
-      "total": 142.5,
-      "over_odds": "-113",
-      "under_odds": "-107",
-      "ml_home": "-1420",
-      "ml_away": "+930",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "spread_odds": "-115",
+      "spread_other_odds": "-105",
+      "total": 141.5,
+      "over_odds": "-111",
+      "under_odds": "-109",
+      "ml_home": "-1600",
+      "ml_away": "+1020",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
-     "total_move": 0.0
+     "total_move": -1.0
     },
     "FanDuel": {
      "first": {
@@ -11207,18 +11469,18 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": -14.5,
-      "spread_odds": "-120",
-      "spread_other_odds": "-102",
-      "total": 142.5,
+      "spread_home": -15.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 141.5,
       "over_odds": "-115",
       "under_odds": "-105",
-      "ml_home": "-1700",
-      "ml_away": "+920",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "ml_home": "-2000",
+      "ml_away": "+1000",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
-     "total_move": 0.0
+     "spread_move": -1.0,
+     "total_move": -1.0
     },
     "BetMGM": {
      "first": {
@@ -11234,17 +11496,17 @@
      },
      "last": {
       "spread_home": -15.5,
-      "spread_odds": "-102",
-      "spread_other_odds": "-118",
-      "total": 142.5,
+      "spread_odds": "-115",
+      "spread_other_odds": "-105",
+      "total": 141.5,
       "over_odds": "-115",
       "under_odds": "-105",
-      "ml_home": "-1600",
-      "ml_away": "+875",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "ml_home": "-2000",
+      "ml_away": "+950",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
-     "total_move": 0.0
+     "total_move": -1.0
     },
     "BetRivers": {
      "first": {
@@ -11260,17 +11522,17 @@
      },
      "last": {
       "spread_home": -15.5,
-      "spread_odds": "-107",
-      "spread_other_odds": "-117",
-      "total": 142.5,
-      "over_odds": "-113",
-      "under_odds": "-110",
+      "spread_odds": "-106",
+      "spread_other_odds": "-118",
+      "total": 141.5,
+      "over_odds": "-114",
+      "under_odds": "-108",
       "ml_home": "-2500",
       "ml_away": "+900",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": -4.0,
-     "total_move": 0.0
+     "total_move": -1.0
     }
    }
   },
@@ -11280,18 +11542,18 @@
    "home": "USC Trojans",
    "away": "Western Michigan Broncos",
    "start": "2026-12-23T03:00:00Z",
-   "snapshots": 2,
+   "snapshots": 3,
    "pinnacle_close": {
-    "spread_home": -22.0,
-    "spread_odds": "-108",
-    "spread_other_odds": "-108",
+    "spread_home": -21.5,
+    "spread_odds": "-111",
+    "spread_other_odds": "-105",
     "total": 148.5,
-    "over_odds": "-110",
-    "under_odds": "-110",
+    "over_odds": "-109",
+    "under_odds": "-111",
     "ml_home": null,
     "ml_away": null,
-    "snapshot_at": "2026-12-22T09:29:45Z",
-    "minutes_before_start": 1050
+    "snapshot_at": "2026-12-22T23:40:28Z",
+    "minutes_before_start": 200
    },
    "pinnacle_first": {
     "spread_home": -22.0,
@@ -11304,7 +11566,7 @@
     "ml_away": null,
     "snapshot_at": "2026-12-22T07:57:36Z"
    },
-   "pinnacle_spread_move": 0.0,
+   "pinnacle_spread_move": 0.5,
    "pinnacle_total_move": 0.0,
    "us_books": {
     "DraftKings": {
@@ -11320,17 +11582,17 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": -22.5,
-      "spread_odds": "-106",
-      "spread_other_odds": "-114",
+      "spread_home": -21.5,
+      "spread_odds": "-111",
+      "spread_other_odds": "-109",
       "total": 148.5,
-      "over_odds": "-115",
-      "under_odds": "-105",
-      "ml_home": "-4800",
+      "over_odds": "-109",
+      "under_odds": "-111",
+      "ml_home": "-5200",
       "ml_away": "+2100",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
+     "spread_move": 1.0,
      "total_move": 0.0
     },
     "FanDuel": {
@@ -11350,11 +11612,11 @@
       "spread_odds": "-120",
       "spread_other_odds": "-102",
       "total": 148.5,
-      "over_odds": "-115",
-      "under_odds": "-105",
-      "ml_home": "-7000",
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-8000",
       "ml_away": "+2000",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
      "total_move": 0.0
@@ -11372,17 +11634,17 @@
       "snapshot_at": "2026-12-22T07:57:36Z"
      },
      "last": {
-      "spread_home": -22.5,
-      "spread_odds": "-105",
-      "spread_other_odds": "-115",
+      "spread_home": -21.5,
+      "spread_odds": "-115",
+      "spread_other_odds": "-105",
       "total": 148.5,
-      "over_odds": "-115",
-      "under_odds": "-105",
+      "over_odds": "-110",
+      "under_odds": "-110",
       "ml_home": "-10000",
-      "ml_away": "+1800",
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "ml_away": "+1700",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
-     "spread_move": 0.0,
+     "spread_move": 1.0,
      "total_move": 0.0
     },
     "BetRivers": {
@@ -11402,11 +11664,11 @@
       "spread_odds": "-109",
       "spread_other_odds": "-114",
       "total": 148.5,
-      "over_odds": "-112",
-      "under_odds": "-112",
+      "over_odds": "-109",
+      "under_odds": "-113",
       "ml_home": null,
       "ml_away": null,
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
      "total_move": 0.0
@@ -11558,7 +11820,32 @@
    "home": "Hawai'i Rainbow Warriors",
    "away": "Alabama St Hornets",
    "start": "2026-12-23T04:59:00Z",
-   "snapshots": 2,
+   "snapshots": 3,
+   "pinnacle_close": {
+    "spread_home": -22.5,
+    "spread_odds": "-118",
+    "spread_other_odds": "+101",
+    "total": 136.0,
+    "over_odds": "-112",
+    "under_odds": "-108",
+    "ml_home": null,
+    "ml_away": null,
+    "snapshot_at": "2026-12-22T23:40:28Z",
+    "minutes_before_start": 319
+   },
+   "pinnacle_first": {
+    "spread_home": -22.5,
+    "spread_odds": "-118",
+    "spread_other_odds": "+101",
+    "total": 136.0,
+    "over_odds": "-112",
+    "under_odds": "-108",
+    "ml_home": null,
+    "ml_away": null,
+    "snapshot_at": "2026-12-22T23:40:28Z"
+   },
+   "pinnacle_spread_move": 0.0,
+   "pinnacle_total_move": 0.0,
    "us_books": {
     "DraftKings": {
      "first": {
@@ -11574,14 +11861,14 @@
      },
      "last": {
       "spread_home": -22.5,
-      "spread_odds": "-109",
-      "spread_other_odds": "-111",
+      "spread_odds": "-116",
+      "spread_other_odds": "-104",
       "total": 135.5,
-      "over_odds": "-106",
-      "under_odds": "-114",
-      "ml_home": null,
-      "ml_away": null,
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "over_odds": "-113",
+      "under_odds": "-107",
+      "ml_home": "-6000",
+      "ml_away": "+2400",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
      "total_move": 0.0
@@ -11600,17 +11887,43 @@
      },
      "last": {
       "spread_home": -22.5,
-      "spread_odds": "-110",
-      "spread_other_odds": "-110",
-      "total": null,
-      "over_odds": null,
-      "under_odds": null,
-      "ml_home": null,
-      "ml_away": null,
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "spread_odds": "-120",
+      "spread_other_odds": "-102",
+      "total": 135.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-8000",
+      "ml_away": "+2000",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
      "total_move": null
+    },
+    "BetMGM": {
+     "first": {
+      "spread_home": -23.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 135.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
+      "ml_home": "-10000",
+      "ml_away": "+2200",
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "last": {
+      "spread_home": -23.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 135.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
+      "ml_home": "-10000",
+      "ml_away": "+2200",
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
     },
     "BetRivers": {
      "first": {
@@ -11626,14 +11939,806 @@
      },
      "last": {
       "spread_home": -22.5,
-      "spread_odds": "-110",
-      "spread_other_odds": "-113",
+      "spread_odds": "-113",
+      "spread_other_odds": "-110",
       "total": 135.5,
+      "over_odds": "-110",
+      "under_odds": "-113",
+      "ml_home": null,
+      "ml_away": null,
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    }
+   }
+  },
+  {
+   "sport": "ncaab",
+   "event_id": "c5b1174bdca532ceb0d71703e9d99fcb",
+   "home": "Wagner Seahawks",
+   "away": "NJIT Highlanders",
+   "start": "2026-12-23T18:00:00Z",
+   "snapshots": 1,
+   "us_books": {
+    "DraftKings": {
+     "first": {
+      "spread_home": -1.5,
+      "spread_odds": "-119",
+      "spread_other_odds": "-102",
+      "total": 131.5,
+      "over_odds": "-112",
+      "under_odds": "-108",
+      "ml_home": "-144",
+      "ml_away": "+119",
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "last": {
+      "spread_home": -1.5,
+      "spread_odds": "-119",
+      "spread_other_odds": "-102",
+      "total": 131.5,
+      "over_odds": "-112",
+      "under_odds": "-108",
+      "ml_home": "-144",
+      "ml_away": "+119",
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "FanDuel": {
+     "first": {
+      "spread_home": -2.5,
+      "spread_odds": "-120",
+      "spread_other_odds": "-102",
+      "total": 131.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-146",
+      "ml_away": "+122",
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "last": {
+      "spread_home": -2.5,
+      "spread_odds": "-120",
+      "spread_other_odds": "-102",
+      "total": 131.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-146",
+      "ml_away": "+122",
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetRivers": {
+     "first": {
+      "spread_home": -2.5,
+      "spread_odds": "-118",
+      "spread_other_odds": "-106",
+      "total": 131.5,
+      "over_odds": "-110",
+      "under_odds": "-113",
+      "ml_home": "-159",
+      "ml_away": "+128",
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "last": {
+      "spread_home": -2.5,
+      "spread_odds": "-118",
+      "spread_other_odds": "-106",
+      "total": 131.5,
+      "over_odds": "-110",
+      "under_odds": "-113",
+      "ml_home": "-159",
+      "ml_away": "+128",
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    }
+   }
+  },
+  {
+   "sport": "ncaab",
+   "event_id": "cd2bcb6ae9f9859c55a181aef0ea047d",
+   "home": "Robert Morris Colonials",
+   "away": "Ohio Bobcats",
+   "start": "2026-12-23T19:00:00Z",
+   "snapshots": 1,
+   "us_books": {
+    "DraftKings": {
+     "first": {
+      "spread_home": 6.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 147.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "+229",
+      "ml_away": "-283",
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "last": {
+      "spread_home": 6.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 147.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "+229",
+      "ml_away": "-283",
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "FanDuel": {
+     "first": {
+      "spread_home": 7.5,
+      "spread_odds": "-120",
+      "spread_other_odds": "-102",
+      "total": 147.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "+240",
+      "ml_away": "-295",
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "last": {
+      "spread_home": 7.5,
+      "spread_odds": "-120",
+      "spread_other_odds": "-102",
+      "total": 147.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "+240",
+      "ml_away": "-295",
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetRivers": {
+     "first": {
+      "spread_home": 6.5,
+      "spread_odds": "-108",
+      "spread_other_odds": "-115",
+      "total": 147.5,
+      "over_odds": "-112",
+      "under_odds": "-112",
+      "ml_home": "+245",
+      "ml_away": "-315",
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "last": {
+      "spread_home": 6.5,
+      "spread_odds": "-108",
+      "spread_other_odds": "-115",
+      "total": 147.5,
+      "over_odds": "-112",
+      "under_odds": "-112",
+      "ml_home": "+245",
+      "ml_away": "-315",
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    }
+   }
+  },
+  {
+   "sport": "ncaab",
+   "event_id": "421553b70393fe0baa93a7183df6d592",
+   "home": "UConn Huskies",
+   "away": "Georgetown Hoyas",
+   "start": "2026-12-23T20:00:00Z",
+   "snapshots": 1,
+   "us_books": {
+    "DraftKings": {
+     "first": {
+      "spread_home": -15.5,
+      "spread_odds": "-108",
+      "spread_other_odds": "-111",
+      "total": 148.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
+      "ml_home": "-1420",
+      "ml_away": "+930",
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "last": {
+      "spread_home": -15.5,
+      "spread_odds": "-108",
+      "spread_other_odds": "-111",
+      "total": 148.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
+      "ml_home": "-1420",
+      "ml_away": "+930",
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "FanDuel": {
+     "first": {
+      "spread_home": -14.5,
+      "spread_odds": "-120",
+      "spread_other_odds": "-102",
+      "total": 148.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-1450",
+      "ml_away": "+920",
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "last": {
+      "spread_home": -14.5,
+      "spread_odds": "-120",
+      "spread_other_odds": "-102",
+      "total": 148.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-1450",
+      "ml_away": "+920",
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetRivers": {
+     "first": {
+      "spread_home": -15.5,
+      "spread_odds": "-107",
+      "spread_other_odds": "-117",
+      "total": 149.5,
+      "over_odds": "-109",
+      "under_odds": "-114",
+      "ml_home": "-2500",
+      "ml_away": "+900",
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "last": {
+      "spread_home": -15.5,
+      "spread_odds": "-107",
+      "spread_other_odds": "-117",
+      "total": 149.5,
+      "over_odds": "-109",
+      "under_odds": "-114",
+      "ml_home": "-2500",
+      "ml_away": "+900",
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    }
+   }
+  },
+  {
+   "sport": "ncaab",
+   "event_id": "f90ab791968432700ab792d579fad387",
+   "home": "New Mexico Lobos",
+   "away": "Boise State Broncos",
+   "start": "2026-12-23T20:30:00Z",
+   "snapshots": 1,
+   "us_books": {
+    "DraftKings": {
+     "first": {
+      "spread_home": -2.5,
+      "spread_odds": "-115",
+      "spread_other_odds": "-105",
+      "total": 163.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-144",
+      "ml_away": "+119",
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "last": {
+      "spread_home": -2.5,
+      "spread_odds": "-115",
+      "spread_other_odds": "-105",
+      "total": 163.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-144",
+      "ml_away": "+119",
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "FanDuel": {
+     "first": {
+      "spread_home": -2.5,
+      "spread_odds": "-115",
+      "spread_other_odds": "-105",
+      "total": 163.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-150",
+      "ml_away": "+126",
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "last": {
+      "spread_home": -2.5,
+      "spread_odds": "-115",
+      "spread_other_odds": "-105",
+      "total": 163.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-150",
+      "ml_away": "+126",
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetRivers": {
+     "first": {
+      "spread_home": -2.5,
+      "spread_odds": "-113",
+      "spread_other_odds": "-110",
+      "total": 163.5,
+      "over_odds": "-113",
+      "under_odds": "-110",
+      "ml_home": "-152",
+      "ml_away": "+120",
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "last": {
+      "spread_home": -2.5,
+      "spread_odds": "-113",
+      "spread_other_odds": "-110",
+      "total": 163.5,
+      "over_odds": "-113",
+      "under_odds": "-110",
+      "ml_home": "-152",
+      "ml_away": "+120",
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    }
+   }
+  },
+  {
+   "sport": "ncaab",
+   "event_id": "29f48346f66ef6cd9d2bb37e496a54ce",
+   "home": "Butler Bulldogs",
+   "away": "Marquette Golden Eagles",
+   "start": "2026-12-23T23:00:00Z",
+   "snapshots": 1,
+   "us_books": {
+    "DraftKings": {
+     "first": {
+      "spread_home": 8.5,
+      "spread_odds": "-115",
+      "spread_other_odds": "-105",
+      "total": 146.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "+249",
+      "ml_away": "-310",
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "last": {
+      "spread_home": 8.5,
+      "spread_odds": "-115",
+      "spread_other_odds": "-105",
+      "total": 146.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "+249",
+      "ml_away": "-310",
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "FanDuel": {
+     "first": {
+      "spread_home": 7.5,
+      "spread_odds": "-120",
+      "spread_other_odds": "-102",
+      "total": 145.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
+      "ml_home": "+245",
+      "ml_away": "-300",
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "last": {
+      "spread_home": 7.5,
+      "spread_odds": "-120",
+      "spread_other_odds": "-102",
+      "total": 145.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
+      "ml_home": "+245",
+      "ml_away": "-300",
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetRivers": {
+     "first": {
+      "spread_home": 8.5,
+      "spread_odds": "-118",
+      "spread_other_odds": "-106",
+      "total": 146.5,
+      "over_odds": "-107",
+      "under_odds": "-117",
+      "ml_home": "+275",
+      "ml_away": "-375",
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "last": {
+      "spread_home": 8.5,
+      "spread_odds": "-118",
+      "spread_other_odds": "-106",
+      "total": 146.5,
+      "over_odds": "-107",
+      "under_odds": "-117",
+      "ml_home": "+275",
+      "ml_away": "-375",
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    }
+   }
+  },
+  {
+   "sport": "ncaab",
+   "event_id": "d04896219d57dc57b3b2e237fcec9223",
+   "home": "Oregon St Beavers",
+   "away": "Santa Clara Broncos",
+   "start": "2026-12-23T23:00:00Z",
+   "snapshots": 1,
+   "us_books": {
+    "DraftKings": {
+     "first": {
+      "spread_home": -2.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-109",
+      "total": 167.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-139",
+      "ml_away": "+115",
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "last": {
+      "spread_home": -2.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-109",
+      "total": 167.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-139",
+      "ml_away": "+115",
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "FanDuel": {
+     "first": {
+      "spread_home": -2.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 168.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-138",
+      "ml_away": "+116",
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "last": {
+      "spread_home": -2.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 168.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-138",
+      "ml_away": "+116",
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetRivers": {
+     "first": {
+      "spread_home": -2.5,
+      "spread_odds": "-112",
+      "spread_other_odds": "-112",
+      "total": 167.5,
+      "over_odds": "-112",
+      "under_odds": "-112",
+      "ml_home": "-148",
+      "ml_away": "+120",
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "last": {
+      "spread_home": -2.5,
+      "spread_odds": "-112",
+      "spread_other_odds": "-112",
+      "total": 167.5,
+      "over_odds": "-112",
+      "under_odds": "-112",
+      "ml_home": "-148",
+      "ml_away": "+120",
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    }
+   }
+  },
+  {
+   "sport": "ncaab",
+   "event_id": "eb0ecf30584c1b24bc08a8b7cbbfbeb0",
+   "home": "Dayton Flyers",
+   "away": "SE Louisiana Lions",
+   "start": "2026-12-24T00:00:00Z",
+   "snapshots": 1,
+   "us_books": {
+    "DraftKings": {
+     "first": {
+      "spread_home": -17.5,
+      "spread_odds": "-108",
+      "spread_other_odds": "-112",
+      "total": 143.5,
+      "over_odds": "-107",
+      "under_odds": "-113",
+      "ml_home": "-1880",
+      "ml_away": "+1140",
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "last": {
+      "spread_home": -17.5,
+      "spread_odds": "-108",
+      "spread_other_odds": "-112",
+      "total": 143.5,
+      "over_odds": "-107",
+      "under_odds": "-113",
+      "ml_home": "-1880",
+      "ml_away": "+1140",
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "FanDuel": {
+     "first": {
+      "spread_home": -16.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 142.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-2300",
+      "ml_away": "+1100",
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "last": {
+      "spread_home": -16.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 142.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-2300",
+      "ml_away": "+1100",
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetRivers": {
+     "first": {
+      "spread_home": -17.5,
+      "spread_odds": "-104",
+      "spread_other_odds": "-121",
+      "total": 143.5,
+      "over_odds": "-107",
+      "under_odds": "-117",
+      "ml_home": "-3335",
+      "ml_away": "+1150",
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "last": {
+      "spread_home": -17.5,
+      "spread_odds": "-104",
+      "spread_other_odds": "-121",
+      "total": 143.5,
+      "over_odds": "-107",
+      "under_odds": "-117",
+      "ml_home": "-3335",
+      "ml_away": "+1150",
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    }
+   }
+  },
+  {
+   "sport": "ncaab",
+   "event_id": "3eb19fa8502a3b23ef67e3c16973e0d2",
+   "home": "Arizona St Sun Devils",
+   "away": "Idaho Vandals",
+   "start": "2026-12-24T01:00:00Z",
+   "snapshots": 1,
+   "us_books": {
+    "DraftKings": {
+     "first": {
+      "spread_home": -22.5,
+      "spread_odds": "-111",
+      "spread_other_odds": "-109",
+      "total": 146.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
+      "ml_home": "-5200",
+      "ml_away": "+2200",
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "last": {
+      "spread_home": -22.5,
+      "spread_odds": "-111",
+      "spread_other_odds": "-109",
+      "total": 146.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
+      "ml_home": "-5200",
+      "ml_away": "+2200",
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "FanDuel": {
+     "first": {
+      "spread_home": -21.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 146.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
+      "ml_home": "-7000",
+      "ml_away": "+2000",
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "last": {
+      "spread_home": -21.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 146.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
+      "ml_home": "-7000",
+      "ml_away": "+2000",
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetRivers": {
+     "first": {
+      "spread_home": -22.5,
+      "spread_odds": "-108",
+      "spread_other_odds": "-114",
+      "total": 146.5,
       "over_odds": "-112",
       "under_odds": "-112",
       "ml_home": null,
       "ml_away": null,
-      "snapshot_at": "2026-12-22T09:29:45Z"
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "last": {
+      "spread_home": -22.5,
+      "spread_odds": "-108",
+      "spread_other_odds": "-114",
+      "total": 146.5,
+      "over_odds": "-112",
+      "under_odds": "-112",
+      "ml_home": null,
+      "ml_away": null,
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    }
+   }
+  },
+  {
+   "sport": "ncaab",
+   "event_id": "4d1d26810af86a4006a39dbc32458ed2",
+   "home": "Seton Hall Pirates",
+   "away": "St. John's Red Storm",
+   "start": "2026-12-24T01:00:00Z",
+   "snapshots": 1,
+   "us_books": {
+    "DraftKings": {
+     "first": {
+      "spread_home": 7.5,
+      "spread_odds": "-114",
+      "spread_other_odds": "-106",
+      "total": 142.5,
+      "over_odds": "-110",
+      "under_odds": "-109",
+      "ml_home": "+248",
+      "ml_away": "-308",
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "last": {
+      "spread_home": 7.5,
+      "spread_odds": "-114",
+      "spread_other_odds": "-106",
+      "total": 142.5,
+      "over_odds": "-110",
+      "under_odds": "-109",
+      "ml_home": "+248",
+      "ml_away": "-308",
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "FanDuel": {
+     "first": {
+      "spread_home": 7.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 142.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
+      "ml_home": "+255",
+      "ml_away": "-320",
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "last": {
+      "spread_home": 7.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 142.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
+      "ml_home": "+255",
+      "ml_away": "-320",
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetRivers": {
+     "first": {
+      "spread_home": 8.5,
+      "spread_odds": "-130",
+      "spread_other_odds": "+105",
+      "total": 143.5,
+      "over_odds": "-107",
+      "under_odds": "-117",
+      "ml_home": "+250",
+      "ml_away": "-335",
+      "snapshot_at": "2026-12-22T23:40:28Z"
+     },
+     "last": {
+      "spread_home": 8.5,
+      "spread_odds": "-130",
+      "spread_other_odds": "+105",
+      "total": 143.5,
+      "over_odds": "-107",
+      "under_odds": "-117",
+      "ml_home": "+250",
+      "ml_away": "-335",
+      "snapshot_at": "2026-12-22T23:40:28Z"
      },
      "spread_move": 0.0,
      "total_move": 0.0
@@ -14256,43 +15361,43 @@
   }
  ],
  "clv_scorecard": {
-  "updated_at": "2026-12-22T20:44:54Z",
+  "updated_at": "2026-12-22T23:44:47Z",
   "note": "Closing line value of graded locksAI plays (daily picks, bet alerts, flagged plays) vs the Pinnacle close saved before the start; when no Pinnacle close was saved, the play's consensus closing line is used (consensus_fallback_count). Spread and total CLV in points, moneyline CLV in % at the close. Verdicts need at least 30 graded plays with a Pinnacle close; before that: building sample. Judge a model by CLV over 150-300+ plays, not one week's win rate. Saved data only, no Odds API calls.",
   "min_sample": 30,
   "overall": {
-   "graded": 227,
-   "wins": 110,
-   "losses": 116,
+   "graded": 238,
+   "wins": 118,
+   "losses": 119,
    "pushes": 1,
-   "record": "110-116-1",
-   "graded_with_pinnacle_close": 1,
-   "avg_clv_vs_pinnacle_close": 0.0,
-   "consensus_fallback_count": 221,
-   "avg_consensus_clv_fallback": 0.46,
-   "clv_plays": 222,
-   "avg_clv_pts_or_prob": 0.46,
-   "beat_pinnacle_close_pct": 0.0,
-   "beat_close_pct": 38.7,
+   "record": "118-119-1",
+   "graded_with_pinnacle_close": 2,
+   "avg_clv_vs_pinnacle_close": 0.5,
+   "consensus_fallback_count": 231,
+   "avg_consensus_clv_fallback": 0.39,
+   "clv_plays": 233,
+   "avg_clv_pts_or_prob": 0.39,
+   "beat_pinnacle_close_pct": 50.0,
+   "beat_close_pct": 38.2,
    "status": "building sample",
-   "verdict": "building sample (n=1 of 30 with a Pinnacle close)"
+   "verdict": "building sample (n=2 of 30 with a Pinnacle close)"
   },
   "by_sport": {
    "ncaab": {
-    "graded": 170,
-    "wins": 82,
-    "losses": 88,
+    "graded": 178,
+    "wins": 87,
+    "losses": 91,
     "pushes": 0,
-    "record": "82-88-0",
-    "graded_with_pinnacle_close": 0,
-    "avg_clv_vs_pinnacle_close": null,
-    "consensus_fallback_count": 166,
-    "avg_consensus_clv_fallback": 0.52,
-    "clv_plays": 166,
+    "record": "87-91-0",
+    "graded_with_pinnacle_close": 1,
+    "avg_clv_vs_pinnacle_close": 1.0,
+    "consensus_fallback_count": 173,
+    "avg_consensus_clv_fallback": 0.51,
+    "clv_plays": 174,
     "avg_clv_pts_or_prob": 0.52,
-    "beat_pinnacle_close_pct": null,
-    "beat_close_pct": 38.6,
+    "beat_pinnacle_close_pct": 100.0,
+    "beat_close_pct": 38.5,
     "status": "building sample",
-    "verdict": "building sample (n=0 of 30 with a Pinnacle close)"
+    "verdict": "building sample (n=1 of 30 with a Pinnacle close)"
    },
    "nba": {
     "graded": 18,
@@ -14346,19 +15451,19 @@
     "verdict": "building sample (n=0 of 30 with a Pinnacle close)"
    },
    "ncaaf": {
-    "graded": 4,
-    "wins": 4,
+    "graded": 7,
+    "wins": 7,
     "losses": 0,
     "pushes": 0,
-    "record": "4-0-0",
+    "record": "7-0-0",
     "graded_with_pinnacle_close": 0,
     "avg_clv_vs_pinnacle_close": null,
-    "consensus_fallback_count": 4,
-    "avg_consensus_clv_fallback": 2.05,
-    "clv_plays": 4,
-    "avg_clv_pts_or_prob": 2.05,
+    "consensus_fallback_count": 7,
+    "avg_consensus_clv_fallback": -0.94,
+    "clv_plays": 7,
+    "avg_clv_pts_or_prob": -0.94,
     "beat_pinnacle_close_pct": null,
-    "beat_close_pct": 25.0,
+    "beat_close_pct": 14.3,
     "status": "building sample",
     "verdict": "building sample (n=0 of 30 with a Pinnacle close)"
    },
@@ -14382,21 +15487,21 @@
   },
   "by_market": {
    "spread": {
-    "graded": 114,
-    "wins": 63,
-    "losses": 51,
+    "graded": 124,
+    "wins": 70,
+    "losses": 54,
     "pushes": 0,
-    "record": "63-51-0",
-    "graded_with_pinnacle_close": 1,
-    "avg_clv_vs_pinnacle_close": 0.0,
-    "consensus_fallback_count": 112,
-    "avg_consensus_clv_fallback": 0.31,
-    "clv_plays": 113,
-    "avg_clv_pts_or_prob": 0.31,
-    "beat_pinnacle_close_pct": 0.0,
-    "beat_close_pct": 25.7,
+    "record": "70-54-0",
+    "graded_with_pinnacle_close": 2,
+    "avg_clv_vs_pinnacle_close": 0.5,
+    "consensus_fallback_count": 121,
+    "avg_consensus_clv_fallback": 0.29,
+    "clv_plays": 123,
+    "avg_clv_pts_or_prob": 0.29,
+    "beat_pinnacle_close_pct": 50.0,
+    "beat_close_pct": 26.0,
     "status": "building sample",
-    "verdict": "building sample (n=1 of 30 with a Pinnacle close)"
+    "verdict": "building sample (n=2 of 30 with a Pinnacle close)"
    },
    "total": {
     "graded": 19,
@@ -14416,40 +15521,40 @@
     "verdict": "building sample (n=0 of 30 with a Pinnacle close)"
    },
    "moneyline": {
-    "graded": 94,
-    "wins": 41,
+    "graded": 95,
+    "wins": 42,
     "losses": 52,
     "pushes": 1,
-    "record": "41-52-1",
+    "record": "42-52-1",
     "graded_with_pinnacle_close": 0,
     "avg_clv_vs_pinnacle_close": null,
-    "consensus_fallback_count": 91,
-    "avg_consensus_clv_fallback": 0.84,
-    "clv_plays": 91,
-    "avg_clv_pts_or_prob": 0.84,
+    "consensus_fallback_count": 92,
+    "avg_consensus_clv_fallback": 0.69,
+    "clv_plays": 92,
+    "avg_clv_pts_or_prob": 0.69,
     "beat_pinnacle_close_pct": null,
-    "beat_close_pct": 60.4,
+    "beat_close_pct": 59.8,
     "status": "building sample",
     "verdict": "building sample (n=0 of 30 with a Pinnacle close)"
    }
   },
   "by_sport_market": {
    "ncaab spread": {
-    "graded": 101,
-    "wins": 56,
-    "losses": 45,
+    "graded": 109,
+    "wins": 61,
+    "losses": 48,
     "pushes": 0,
-    "record": "56-45-0",
-    "graded_with_pinnacle_close": 0,
-    "avg_clv_vs_pinnacle_close": null,
-    "consensus_fallback_count": 100,
+    "record": "61-48-0",
+    "graded_with_pinnacle_close": 1,
+    "avg_clv_vs_pinnacle_close": 1.0,
+    "consensus_fallback_count": 107,
     "avg_consensus_clv_fallback": 0.28,
-    "clv_plays": 100,
-    "avg_clv_pts_or_prob": 0.28,
-    "beat_pinnacle_close_pct": null,
-    "beat_close_pct": 27.0,
+    "clv_plays": 108,
+    "avg_clv_pts_or_prob": 0.29,
+    "beat_pinnacle_close_pct": 100.0,
+    "beat_close_pct": 27.8,
     "status": "building sample",
-    "verdict": "building sample (n=0 of 30 with a Pinnacle close)"
+    "verdict": "building sample (n=1 of 30 with a Pinnacle close)"
    },
    "ncaab total": {
     "graded": 16,
@@ -14622,17 +15727,17 @@
     "verdict": "building sample (n=0 of 30 with a Pinnacle close)"
    },
    "ncaaf spread": {
-    "graded": 1,
-    "wins": 1,
+    "graded": 3,
+    "wins": 3,
     "losses": 0,
     "pushes": 0,
-    "record": "1-0-0",
+    "record": "3-0-0",
     "graded_with_pinnacle_close": 0,
     "avg_clv_vs_pinnacle_close": null,
-    "consensus_fallback_count": 1,
-    "avg_consensus_clv_fallback": 0.0,
-    "clv_plays": 1,
-    "avg_clv_pts_or_prob": 0.0,
+    "consensus_fallback_count": 3,
+    "avg_consensus_clv_fallback": -0.67,
+    "clv_plays": 3,
+    "avg_clv_pts_or_prob": -0.67,
     "beat_pinnacle_close_pct": null,
     "beat_close_pct": 0.0,
     "status": "building sample",
@@ -14656,27 +15761,27 @@
     "verdict": "building sample (n=0 of 30 with a Pinnacle close)"
    },
    "ncaaf moneyline": {
-    "graded": 2,
-    "wins": 2,
+    "graded": 3,
+    "wins": 3,
     "losses": 0,
     "pushes": 0,
-    "record": "2-0-0",
+    "record": "3-0-0",
     "graded_with_pinnacle_close": 0,
     "avg_clv_vs_pinnacle_close": null,
-    "consensus_fallback_count": 2,
-    "avg_consensus_clv_fallback": 5.6,
-    "clv_plays": 2,
-    "avg_clv_pts_or_prob": 5.6,
+    "consensus_fallback_count": 3,
+    "avg_consensus_clv_fallback": -0.52,
+    "clv_plays": 3,
+    "avg_clv_pts_or_prob": -0.52,
     "beat_pinnacle_close_pct": null,
-    "beat_close_pct": 50.0,
+    "beat_close_pct": 33.3,
     "status": "building sample",
     "verdict": "building sample (n=0 of 30 with a Pinnacle close)"
    }
   },
   "odds_api_tracking": {
-   "games": 110,
-   "games_with_pinnacle_close": 76,
-   "graded_plays_with_pinnacle_close": 1
+   "games": 119,
+   "games_with_pinnacle_close": 87,
+   "graded_plays_with_pinnacle_close": 2
   },
   "staking": {
    "method": "quarter Kelly (0.25 x full Kelly), 1 unit = 1% of bankroll",
