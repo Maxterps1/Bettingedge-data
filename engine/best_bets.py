@@ -49,6 +49,35 @@ MAX_FEED_AGE_H = {"games": 6.0, "odds_check": 6.0, "model": 6.0, "moves": 3.0, "
 MIN_EV_DEFAULT = 0.025
 
 
+def weather_notes(offline: bool = False, repo: Path = LOCAL_REPO) -> dict:
+    """norm(game) -> 'Weather: ...' note for NFL/NCAAF games, from football_week.json / lookahead.json weather_note
+    (written by betting_model/weather.py). Read-only, never raises, never calls The Odds API."""
+    out: dict[str, str] = {}
+    import re as _re
+    for name in ("lookahead", "football_week"):
+        doc = None
+        try:   # local repo copy first (freshest on the box), raw GitHub copy as the fallback
+            doc = json.loads((repo / f"{name}.json").read_text())
+        except Exception:
+            doc = None
+        if doc is None:
+            try:
+                import requests
+                rr = requests.get(f"{RAW}{name}.json", timeout=15, headers={"Cache-Control": "no-cache"})
+                if rr.status_code == 200:
+                    doc = rr.json()
+            except Exception:
+                continue
+        for g in (doc or {}).get("games", []) or []:
+            if not isinstance(g, dict) or str(g.get("sport", "")).upper() not in ("NFL", "NCAAF"):
+                continue
+            m = _re.search(r"Weather: [^|]+", str(g.get("weather_note") or ""))
+            if m:
+                key = norm(str(g.get("game", "")).replace(" at ", " @ "))
+                out.setdefault(key, m.group(0).strip())
+    return out
+
+
 # ----------------------------------------------------------------------------------------------- loading
 def load_feeds(offline: bool = False, repo: Path = LOCAL_REPO, timeout: int = 20) -> tuple[dict, dict]:
     """Returns (docs, where) where where[name] says 'raw' or 'local' or 'missing'."""
@@ -276,6 +305,7 @@ def build_candidates(docs: dict, model_run: pd.DataFrame, now: dt.datetime, spor
         pass
     odds_by = {norm(g["game"]): g for g in odds_doc.get("games", [])}
     inj_by = {norm(g["game"]): g for g in (docs.get("injuries") or {}).get("games", [])}
+    wx_by = weather_notes()
     pub_by = {norm(g["game"]): g for g in (docs.get("public") or {}).get("games", []) if isinstance(g, dict) and g.get("game")}
     mv_by: dict[str, list] = {}
     for m in (docs.get("moves") or {}).get("moves", []):
@@ -369,6 +399,10 @@ def build_candidates(docs: dict, model_run: pd.DataFrame, now: dt.datetime, spor
             risks = []
             if r.get("warnings"):
                 risks.append(str(r["warnings"]))
+            if sp in ("nfl", "ncaaf") and r.get("market") == "total":   # 2026-12-22 outdoor weather totals trial note
+                wn = wx_by.get(k)
+                if wn and wn not in str(r.get("warnings", "")):
+                    risks.append(wn)
             inj = inj_by.get(k)
             if not inj:
                 risks.append("no injury data in injuries.json for this game: check the injury report")

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T09:29:53Z",
+  "updated_at": "2026-12-22T10:02:41Z",
   "record": {
     "wins": 109,
     "losses": 114,
@@ -3790,6 +3790,16 @@
         "control": "old total (BartTorvik total projection with BPI/Haslametrics backup), kept as proj_total_control",
         "rule": "rolled back automatically if, after 150+ graded games, its average total error is worse than the old model's by 0.3+ points",
         "evidence": "no graded games yet; logging started Dec 22, 2026",
+        "games": 0
+      },
+      {
+        "key": "outdoor_weather_totals",
+        "label": "Outdoor kickoff weather totals (NFL + NCAAF, Open-Meteo hourly wind/gusts/rain/snow/cold)",
+        "status": "trial",
+        "started": "2026-12-22",
+        "control": "pre-weather total (no weather total adjustment), kept as proj_total_weather_control; the previous model with the older adopted weather factors is logged too",
+        "rule": "rolled back automatically to the previous model if, after 60+ graded weather-affected games, its average total error is worse than the pre-weather control by 0.3+ points",
+        "evidence": "no graded weather-affected games yet; logging started Dec 22, 2026 (49 football games logged)",
         "games": 0
       }
     ],

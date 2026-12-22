@@ -427,6 +427,23 @@ def apply_live(sport: str, games: pd.DataFrame, comp: pd.DataFrame, date: str, p
             if abs(pa["adj_home"]) > 1e-9:
                 comp.at[idx, "adj_notes"] = str(comp.at[idx, "adj_notes"]) + f"non-QB injuries {pa['adj_home']:+.2f} pts (home view, trial); "
         info[r.game_id] = "; ".join(txt)
+    # 2026-12-22 outdoor kickoff weather trial (betting_model/weather.py, Open-Meteo hourly forecast). The columns are
+    # applied in model.finalize (trial_model.apply_weather_total_trial): the old total, which keeps the adopted
+    # football weather factors, stays as the control.
+    if sport in ("nfl", "ncaaf"):
+        try:
+            from . import weather as _wx
+            gw = _wx.game_weather(sport, games)
+            comp["wx_trial_adj"] = [float((gw.get(g) or {}).get("adj") or 0.0) for g in comp.game_id]
+            comp["wx_trial_note"] = [str((gw.get(g) or {}).get("note") or "") for g in comp.game_id]
+            for idx, g in zip(comp.index, comp.game_id):
+                n = str((gw.get(g) or {}).get("note") or "")
+                if n:
+                    prev = str(comp.at[idx, "weather_note"] or "")
+                    comp.at[idx, "weather_note"] = (prev + "; " + n) if prev else n
+                    info[g] = (info.get(g, "") + "; " if info.get(g) else "") + n
+        except Exception as e:
+            print(f"outdoor weather trial skipped softly for {sport}: {e!r}")
     entries = []
     for r in comp.itertuples(index=False):
         notes = injury_notes(inj, r.away_name, usual_name.get(r.away_name)) + \

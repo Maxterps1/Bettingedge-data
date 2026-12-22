@@ -330,3 +330,98 @@ def totals_item(write_state: bool = True) -> dict:
             "rule": f"rolled back automatically if, after {TOTALS_MIN_GAMES}+ graded games, its average total error is worse "
                     f"than the old model's by {TOTALS_MAE_TOL:g}+ points",
             "evidence": ev, **{k: v for k, v in r.items() if k != "games"}, "games": r.get("games", 0)}
+
+
+# ------------------------------------------------------------------ outdoor weather totals trial (2026-12-22)
+WX_KEY = "outdoor_weather_totals"
+WX_SINCE = "2026-12-22"
+WX_MIN_GAMES = 60
+WX_MAE_TOL = 0.3
+
+
+def grade_weather_totals(db: Path | None = None) -> dict:
+    """Graded NFL + NCAAF games logged with the weather trial. Only games where the weather adjustment moved the total
+    (|weather_adj| >= 0.05) count toward the head-to-head. MAE vs the final total for: trial (pre-weather + Open-Meteo
+    adjustment), control (pre-weather total) and previous (old model with the adopted football weather factors)."""
+    from .trial_model import LOG_DB
+    db = db or LOG_DB
+    if not Path(db).exists():
+        return {"games": 0, "logged": 0}
+    con = sqlite3.connect(db)
+    cols = {c[1] for c in con.execute("PRAGMA table_info(g)")}
+    if "weather_adj" not in cols:
+        con.close()
+        return {"games": 0, "logged": 0}
+    d = pd.read_sql("SELECT * FROM g WHERE sport IN ('nfl','ncaaf')", con)
+    con.close()
+    d = d[d.total_control.notna() & d.total_trial.notna()]
+    logged = int(len(d))
+    d = d[d.weather_adj.fillna(0).abs() >= 0.05]
+    if d.empty:
+        return {"games": 0, "logged": logged}
+    parts = []
+    for sp in ("nfl", "ncaaf"):
+        x = d[d.sport == sp]
+        if x.empty:
+            continue
+        res = _results(sp, sorted(x.date.unique()))
+        if res.empty:
+            continue
+        res = res.assign(game_id=res.game_id.astype(str))
+        parts.append(x.assign(game_id=x.game_id.astype(str)).merge(res[["game_id", "home_score", "away_score"]], on="game_id"))
+    if not parts:
+        return {"games": 0, "logged": logged}
+    d = pd.concat(parts, ignore_index=True)
+    if d.empty:
+        return {"games": 0, "logged": logged}
+    act = (d.home_score + d.away_score).to_numpy(float)
+    out = {"games": int(len(d)), "logged": logged,
+           "mae_control": round(float(np.mean(np.abs(d.total_control.to_numpy(float) - act))), 2),
+           "mae_trial": round(float(np.mean(np.abs(d.total_trial.to_numpy(float) - act))), 2)}
+    if "total_previous" in d and d.total_previous.notna().any():
+        m = d.total_previous.notna().to_numpy()
+        out["mae_previous"] = round(float(np.mean(np.abs(d.total_previous.to_numpy(float)[m] - act[m]))), 2)
+    ml = d.total_line.notna().to_numpy()
+    if ml.any():
+        line = d.total_line.to_numpy(float)[ml]
+        for nm in ("control", "trial"):
+            e = d[f"total_{nm}"].to_numpy(float)[ml] - line
+            cov = act[ml] - line
+            sel = (np.abs(e) >= 2) & (cov != 0)
+            w = int(((np.sign(e) * cov)[sel] > 0).sum())
+            out[f"ou_{nm}_edge2"] = f"{w}-{int(sel.sum()) - w}"
+    return out
+
+
+def weather_totals_item(write_state: bool = True) -> dict:
+    try:
+        state = json.loads(STATE.read_text())
+    except Exception:
+        state = {}
+    st = state.get(WX_KEY, {}).get("status", "trial")
+    try:
+        r = grade_weather_totals()
+    except Exception:
+        r = {"games": 0}
+    if st == "trial" and r.get("games", 0) >= WX_MIN_GAMES and r["mae_trial"] > r["mae_control"] + WX_MAE_TOL:
+        st = "rolled back"
+        if write_state:
+            state[WX_KEY] = {"status": st, "at": dt.date.today().isoformat(),
+                             "why": f"total error {r['mae_trial']} vs pre-weather control {r['mae_control']} over {r['games']} weather games"}
+            STATE.write_text(json.dumps(state, indent=1))
+    if r.get("games"):
+        ev = (f"graded weather-affected games so far: {r['games']}; average total error {r['mae_trial']} (trial) vs "
+              f"{r['mae_control']} (pre-weather control)"
+              + (f" vs {r['mae_previous']} (previous model with old weather factors)" if "mae_previous" in r else "")
+              + (f"; over/under picks 2+ pts from the market total: trial {r['ou_trial_edge2']}, control {r['ou_control_edge2']}"
+                 if "ou_trial_edge2" in r else ""))
+    else:
+        ev = f"no graded weather-affected games yet; logging started Dec 22, 2026 ({r.get('logged', 0)} football games logged)"
+    return {"key": WX_KEY,
+            "label": "Outdoor kickoff weather totals (NFL + NCAAF, Open-Meteo hourly wind/gusts/rain/snow/cold)",
+            "status": st, "started": WX_SINCE,
+            "control": "pre-weather total (no weather total adjustment), kept as proj_total_weather_control; the previous "
+                       "model with the older adopted weather factors is logged too",
+            "rule": f"rolled back automatically to the previous model if, after {WX_MIN_GAMES}+ graded weather-affected "
+                    f"games, its average total error is worse than the pre-weather control by {WX_MAE_TOL:g}+ points",
+            "evidence": ev, **{k: v for k, v in r.items() if k not in ("games", "logged")}, "games": r.get("games", 0)}

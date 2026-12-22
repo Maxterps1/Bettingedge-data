@@ -233,8 +233,13 @@ def control_probs(sport: str, t: pd.DataFrame, prm: dict) -> pd.DataFrame:
 def log_rows(sport: str, t: pd.DataFrame, db: Path | None = None) -> int:
     """Upsert control vs trial per game (the last pre-game write wins). Graded nightly by model_trials.py."""
     db = db or LOG_DB
-    if t is None or t.empty or "proj_margin_control" not in t:
+    if t is None or t.empty or ("proj_margin_control" not in t and not (
+            sport in WEATHER_SPORTS and "proj_total_weather_control" in t)):
         return 0
+    if "proj_margin_control" not in t:   # football totals-only weather trial: margin control = live margin
+        t = t.copy()
+        t["proj_margin_control"] = t["proj_margin"].astype(float)
+        t["p_home_win_control"] = t["p_home_win"].astype(float)
     db.parent.mkdir(exist_ok=True)
     con = sqlite3.connect(db)
     con.execute("CREATE TABLE IF NOT EXISTS g (sport TEXT, game_id TEXT, date TEXT, start_utc TEXT, home TEXT, away TEXT, "
@@ -266,6 +271,25 @@ def log_rows(sport: str, t: pd.DataFrame, db: Path | None = None) -> int:
                      float(r.proj_margin_control), _trial_margin(sport, r),
                      float(getattr(r, "p_home_win_control", np.nan)), _trial_prob(sport, r, prm_en),
                      _fl(getattr(r, "spread_home", None)), _fl(getattr(r, "p_ml_home_mkt", None)), now))
+        if sport in WEATHER_SPORTS and hasattr(r, "proj_total_weather_control"):
+            try:  # 2026-12-22 outdoor weather totals trial: control = total without the weather adjustment
+                tc = _fl(getattr(r, "proj_total_weather_control", None))
+                tt = _fl(getattr(r, "proj_total", None))
+                con.execute("UPDATE g SET total_control=?, total_trial=?, total_line=? WHERE sport=? AND game_id=?",
+                            (tc if tc is not None else tt, tt, _fl(getattr(r, "total", None)), sport, str(r.game_id)))
+                for col in ("weather_adj", "total_previous"):
+                    if col not in {c[1] for c in con.execute("PRAGMA table_info(g)")}:
+                        con.execute(f"ALTER TABLE g ADD COLUMN {col} REAL")
+                con.execute("UPDATE g SET weather_adj=?, total_previous=? WHERE sport=? AND game_id=?",
+                            (_fl(getattr(r, "wx_trial_adj", None)), _fl(getattr(r, "proj_total_weather_previous", None)),
+                             sport, str(r.game_id)))
+                if not str(getattr(r, "trial_features", "") or "").count(WEATHER_TOTAL_TRIAL) and \
+                        abs(float(_fl(getattr(r, "wx_trial_adj", None)) or 0.0)) >= 0.005:
+                    con.execute("UPDATE g SET features=? WHERE sport=? AND game_id=?",
+                                (",".join(x for x in (str(getattr(r, "trial_features", "") or ""), WEATHER_TOTAL_TRIAL)
+                                          if x and x != "nan"), sport, str(r.game_id)))
+            except (sqlite3.Error, TypeError, ValueError):
+                pass
         if sport == "ncaab":
             try:
                 tc = _fl(getattr(r, "proj_total_control", None))
@@ -337,4 +361,43 @@ def apply_total_trials(sport: str, t: pd.DataFrame) -> pd.DataFrame:
     if ok.any():
         prev = t["trial_features"].astype(str) if "trial_features" in t else pd.Series("", index=t.index)
         t["trial_features"] = [((p + ",") if p and p != "nan" else "") + TOTAL_TRIAL if o else p for p, o in zip(prev, ok)]
+    return t
+
+
+# ------------------------------------------------------------------ outdoor weather totals trial (2026-12-22)
+WEATHER_SPORTS = ("nfl", "ncaaf")
+WEATHER_TOTAL_TRIAL = "outdoor_weather_totals"
+
+
+def apply_weather_total_trial(sport: str, t: pd.DataFrame) -> pd.DataFrame:
+    """NFL/NCAAF outdoor weather totals trial (2026-12-22).
+
+    Replaces the older adopted football weather total factors (football.py wind/cold/precip, column weather_adj) with
+    the Open-Meteo kickoff adjustment (weather.total_adjustment, column wx_trial_adj), so weather is never counted twice.
+      control (proj_total_weather_control) = the total before ANY weather total adjustment ("pre-weather total")
+      trial   (live proj_total)            = control + Open-Meteo weather adjustment
+      previous model (proj_total_weather_previous) = control + old adopted weather factors (logged as total_previous)
+    If the trial is rolled back (history/trials_state.json), the live total goes back to the previous model.
+    Fail-soft."""
+    if sport not in WEATHER_SPORTS or t is None or t.empty or "wx_trial_adj" not in t:
+        return t
+    t = t.copy()
+    base = t["proj_total"].astype(float).to_numpy()
+    old = (pd.to_numeric(t["weather_adj"], errors="coerce").fillna(0.0).to_numpy(float)
+           if "weather_adj" in t else np.zeros(len(t)))
+    pre = base - old
+    t["proj_total_weather_previous"] = base
+    t["proj_total_weather_control"] = pre
+    live = is_live(WEATHER_TOTAL_TRIAL)
+    adj = pd.to_numeric(t["wx_trial_adj"], errors="coerce").fillna(0.0).to_numpy(float)
+    t["proj_total"] = pre + adj if live else base
+    moved = np.abs(adj) >= 0.005
+    if live and moved.any():
+        prev = t["trial_features"].astype(str) if "trial_features" in t else pd.Series("", index=t.index)
+        t["trial_features"] = [((p + ",") if p and p != "nan" else "") + WEATHER_TOTAL_TRIAL if m else p
+                               for p, m in zip(prev, moved)]
+    if "wx_trial_note" in t and not live:
+        t["wx_trial_note"] = t["wx_trial_note"].astype(str).str.replace(
+            r"outdoor, [-\d.]+ pts total, trial", "trial rolled back", regex=True)
+    t["wx_trial_applied"] = adj if live else 0.0
     return t

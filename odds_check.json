@@ -19,7 +19,9 @@
      "total": "162.5",
      "over_odds": "-110",
      "moneyline_home": "-176",
-     "moneyline_away": "+145"
+     "moneyline_away": "+145",
+     "spread_other_odds": "-115",
+     "under_odds": "-110"
     },
     {
      "book": "FanDuel",
@@ -29,7 +31,9 @@
      "total": "162.5",
      "over_odds": "-110",
      "moneyline_home": "-178",
-     "moneyline_away": "+150"
+     "moneyline_away": "+150",
+     "spread_other_odds": "-118",
+     "under_odds": "-110"
     },
     {
      "book": "BetRivers",
@@ -39,7 +43,9 @@
      "total": "162.5",
      "over_odds": "-113",
      "moneyline_home": "-200",
-     "moneyline_away": "+160"
+     "moneyline_away": "+160",
+     "spread_other_odds": "-143",
+     "under_odds": "-110"
     },
     {
      "book": "BetMGM",
@@ -49,7 +55,9 @@
      "total": "162.5",
      "over_odds": "-110",
      "moneyline_home": "-185",
-     "moneyline_away": "+150"
+     "moneyline_away": "+150",
+     "spread_other_odds": "-110",
+     "under_odds": "-110"
     },
     {
      "book": "bet365",
@@ -118,7 +126,20 @@
    ],
    "status": "agree",
    "note": "",
-   "reference_lines": [],
+   "reference_lines": [
+    {
+     "book": "Bovada",
+     "via": "Bovada public odds (reference, offshore)",
+     "spread": "IU Indianapolis -4.5",
+     "spread_odds": "-105",
+     "total": "162.5",
+     "over_odds": "-110",
+     "under_odds": "-110",
+     "moneyline_home": "-180",
+     "moneyline_away": "+155",
+     "spread_other_odds": "-115"
+    }
+   ],
    "pinnacle_no_vig_home": "",
    "odds_api_matched": true
   },
@@ -140,7 +161,9 @@
      "total": "158.5",
      "over_odds": "-115",
      "moneyline_home": "-301",
-     "moneyline_away": "+242"
+     "moneyline_away": "+242",
+     "spread_other_odds": "-105",
+     "under_odds": "-105"
     },
     {
      "book": "FanDuel",
@@ -150,7 +173,9 @@
      "total": "158.5",
      "over_odds": "-115",
      "moneyline_home": "-300",
-     "moneyline_away": "+245"
+     "moneyline_away": "+245",
+     "spread_other_odds": "-115",
+     "under_odds": "-110"
     },
     {
      "book": "BetRivers",
@@ -160,7 +185,9 @@
      "total": "158.5",
      "over_odds": "-112",
      "moneyline_home": "-375",
-     "moneyline_away": "+280"
+     "moneyline_away": "+280",
+     "spread_other_odds": "-107",
+     "under_odds": "-112"
     },
     {
      "book": "BetMGM",
@@ -170,7 +197,9 @@
      "total": "158.5",
      "over_odds": "-115",
      "moneyline_home": "-300",
-     "moneyline_away": "+240"
+     "moneyline_away": "+240",
+     "spread_other_odds": "-110",
+     "under_odds": "-105"
     },
     {
      "book": "bet365",
@@ -302,7 +331,9 @@
      "total": "151.5",
      "over_odds": "-111",
      "moneyline_home": "+378",
-     "moneyline_away": "-488"
+     "moneyline_away": "-488",
+     "spread_other_odds": "-115",
+     "under_odds": "-109"
     },
     {
      "book": "FanDuel",
@@ -312,7 +343,9 @@
      "total": "151.5",
      "over_odds": "-110",
      "moneyline_home": "+385",
-     "moneyline_away": "-500"
+     "moneyline_away": "-500",
+     "spread_other_odds": "-115",
+     "under_odds": "-110"
     },
     {
      "book": "BetRivers",
@@ -322,7 +355,9 @@
      "total": "151.5",
      "over_odds": "-107",
      "moneyline_home": "+440",
-     "moneyline_away": "-670"
+     "moneyline_away": "-670",
+     "spread_other_odds": "-115",
+     "under_odds": "-117"
     },
     {
      "book": "BetMGM",
@@ -332,7 +367,9 @@
      "total": "151.5",
      "over_odds": "-110",
      "moneyline_home": "+375",
-     "moneyline_away": "-500"
+     "moneyline_away": "-500",
+     "spread_other_odds": "-115",
+     "under_odds": "-110"
     },
     {
      "book": "bet365",
@@ -454,7 +491,8 @@
      "total": "146.5",
      "over_odds": "-110",
      "moneyline_home": "-50000",
-     "moneyline_away": "+3500"
+     "moneyline_away": "+3500",
+     "under_odds": "-110"
     },
     {
      "book": "DraftKings",
@@ -462,7 +500,32 @@
      "spread": "NC State Wolfpack -28.5",
      "spread_odds": "",
      "total": "146.5",
-     "over_odds": "",
+     "over_odds": "-113",
+     "moneyline_home": "",
+     "moneyline_away": "",
+     "under_odds": "-107"
+    },
+    {
+     "book": "BetMGM",
+     "via": "The Odds API",
+     "spread": "",
+     "spread_odds": "",
+     "spread_other_odds": "",
+     "total": "146.5",
+     "over_odds": "-115",
+     "under_odds": "-105",
+     "moneyline_home": "",
+     "moneyline_away": ""
+    },
+    {
+     "book": "BetRivers",
+     "via": "The Odds API",
+     "spread": "NC State Wolfpack -28.5",
+     "spread_odds": "-105",
+     "spread_other_odds": "-120",
+     "total": "146.5",
+     "over_odds": "-112",
+     "under_odds": "-112",
      "moneyline_home": "",
      "moneyline_away": ""
     }
@@ -470,7 +533,20 @@
    "public": [],
    "status": "agree",
    "note": "",
-   "reference_lines": [],
+   "reference_lines": [
+    {
+     "book": "Bovada",
+     "via": "Bovada public odds (reference, offshore)",
+     "spread": "NC State -29.5",
+     "spread_odds": "-110",
+     "total": "146.5",
+     "over_odds": "-115",
+     "under_odds": "-105",
+     "moneyline_home": "",
+     "moneyline_away": "",
+     "spread_other_odds": "-110"
+    }
+   ],
    "pinnacle_no_vig_home": "",
    "odds_api_matched": true
   },
@@ -492,7 +568,8 @@
      "total": "146.5",
      "over_odds": "-113",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "under_odds": "-107"
     },
     {
      "book": "FanDuel",
@@ -501,8 +578,9 @@
      "spread_odds": "-110",
      "total": "146.5",
      "over_odds": "-110",
-     "moneyline_home": "",
-     "moneyline_away": "+3500"
+     "moneyline_home": "-30000",
+     "moneyline_away": "+3500",
+     "under_odds": "-110"
     },
     {
      "book": "BetRivers",
@@ -512,7 +590,8 @@
      "total": "147.5",
      "over_odds": "+100",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-120"
     },
     {
      "book": "BetMGM",
@@ -522,7 +601,8 @@
      "total": "146.5",
      "over_odds": "-115",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "under_odds": "-105"
     },
     {
      "book": "bet365",
@@ -645,7 +725,9 @@
      "total": "135.5",
      "over_odds": "-113",
      "moneyline_home": "+140",
-     "moneyline_away": "-170"
+     "moneyline_away": "-170",
+     "spread_other_odds": "-110",
+     "under_odds": "-113"
     },
     {
      "book": "FanDuel",
@@ -655,7 +737,8 @@
      "total": "135.5",
      "over_odds": "-110",
      "moneyline_home": "+132",
-     "moneyline_away": "-160"
+     "moneyline_away": "-160",
+     "under_odds": "-110"
     },
     {
      "book": "BetRivers",
@@ -665,7 +748,8 @@
      "total": "137.5",
      "over_odds": "+100",
      "moneyline_home": "+138",
-     "moneyline_away": "-175"
+     "moneyline_away": "-175",
+     "spread_other_odds": "-137"
     },
     {
      "book": "BetMGM",
@@ -675,7 +759,9 @@
      "total": "135.5",
      "over_odds": "-110",
      "moneyline_home": "+135",
-     "moneyline_away": "-165"
+     "moneyline_away": "-165",
+     "spread_other_odds": "-115",
+     "under_odds": "-110"
     },
     {
      "book": "bet365",
@@ -744,7 +830,20 @@
    ],
    "status": "books split",
    "note": "books off the consensus: BetRivers 137.5, Bally Bet 137.5, Hard Rock 137.5",
-   "reference_lines": [],
+   "reference_lines": [
+    {
+     "book": "Bovada",
+     "via": "Bovada public odds (reference, offshore)",
+     "spread": "New Hampshire +4.5",
+     "spread_odds": "-115",
+     "total": "135.5",
+     "over_odds": "-105",
+     "under_odds": "-115",
+     "moneyline_home": "+150",
+     "moneyline_away": "-175",
+     "spread_other_odds": "-105"
+    }
+   ],
    "pinnacle_no_vig_home": "",
    "odds_api_matched": true
   },
@@ -798,7 +897,9 @@
      "total": "157.5",
      "over_odds": "-105",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-113",
+     "under_odds": "-115"
     },
     {
      "book": "FanDuel",
@@ -818,7 +919,8 @@
      "total": "155.5",
      "over_odds": "-122",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-106"
     },
     {
      "book": "BetMGM",
@@ -828,7 +930,8 @@
      "total": "156.5",
      "over_odds": "-115",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-110"
     },
     {
      "book": "bet365",
@@ -902,25 +1005,25 @@
      "book": "Pinnacle",
      "via": "Pinnacle public odds (reference, offshore)",
      "spread": "Kentucky -29.5",
-     "spread_odds": "-110",
-     "total": "157",
-     "over_odds": "-110",
-     "under_odds": "-110",
+     "spread_odds": "-102",
+     "total": "158",
+     "over_odds": "-108",
+     "under_odds": "-112",
      "moneyline_home": "",
      "moneyline_away": "",
-     "spread_other_odds": "-106"
+     "spread_other_odds": "-115"
     },
     {
      "book": "Bovada",
      "via": "Bovada public odds (reference, offshore)",
-     "spread": "Kentucky (#25) -29.5",
-     "spread_odds": "-110",
-     "total": "157",
+     "spread": "Kentucky (#25) -29",
+     "spread_odds": "-115",
+     "total": "158",
      "over_odds": "-110",
      "under_odds": "-110",
      "moneyline_home": "",
      "moneyline_away": "",
-     "spread_other_odds": "-110"
+     "spread_other_odds": "-105"
     }
    ],
    "pinnacle_no_vig_home": "",
@@ -944,7 +1047,9 @@
      "total": "143.5",
      "over_odds": "-107",
      "moneyline_home": "-536",
-     "moneyline_away": "+412"
+     "moneyline_away": "+412",
+     "spread_other_odds": "-112",
+     "under_odds": "-113"
     },
     {
      "book": "FanDuel",
@@ -964,7 +1069,9 @@
      "total": "143.5",
      "over_odds": "-117",
      "moneyline_home": "-715",
-     "moneyline_away": "+460"
+     "moneyline_away": "+460",
+     "spread_other_odds": "-115",
+     "under_odds": "-107"
     },
     {
      "book": "BetMGM",
@@ -974,7 +1081,9 @@
      "total": "143.5",
      "over_odds": "-105",
      "moneyline_home": "-550",
-     "moneyline_away": "+400"
+     "moneyline_away": "+400",
+     "spread_other_odds": "-110",
+     "under_odds": "-110"
     },
     {
      "book": "bet365",
@@ -1298,7 +1407,9 @@
      "total": "135.5",
      "over_odds": "-110",
      "moneyline_home": "-1060",
-     "moneyline_away": "+730"
+     "moneyline_away": "+730",
+     "spread_other_odds": "-105",
+     "under_odds": "-110"
     },
     {
      "book": "FanDuel",
@@ -1308,7 +1419,9 @@
      "total": "136.5",
      "over_odds": "-105",
      "moneyline_home": "-1050",
-     "moneyline_away": "+660"
+     "moneyline_away": "+660",
+     "spread_other_odds": "-102",
+     "under_odds": "-115"
     },
     {
      "book": "BetRivers",
@@ -1318,7 +1431,9 @@
      "total": "136.5",
      "over_odds": "-112",
      "moneyline_home": "-1430",
-     "moneyline_away": "+700"
+     "moneyline_away": "+700",
+     "spread_other_odds": "-120",
+     "under_odds": "-112"
     },
     {
      "book": "BetMGM",
@@ -1328,7 +1443,9 @@
      "total": "135.5",
      "over_odds": "-110",
      "moneyline_home": "-1100",
-     "moneyline_away": "+675"
+     "moneyline_away": "+675",
+     "spread_other_odds": "-105",
+     "under_odds": "-105"
     },
     {
      "book": "bet365",
@@ -1387,7 +1504,20 @@
    ],
    "status": "agree",
    "note": "",
-   "reference_lines": [],
+   "reference_lines": [
+    {
+     "book": "Bovada",
+     "via": "Bovada public odds (reference, offshore)",
+     "spread": "Clemson -14.5",
+     "spread_odds": "-115",
+     "total": "135.5",
+     "over_odds": "-110",
+     "under_odds": "-110",
+     "moneyline_home": "-1300",
+     "moneyline_away": "+725",
+     "spread_other_odds": "-105"
+    }
+   ],
    "pinnacle_no_vig_home": "",
    "odds_api_matched": true
   },
@@ -1441,7 +1571,8 @@
      "total": "155.5",
      "over_odds": "-105",
      "moneyline_home": "-1260",
-     "moneyline_away": "+850"
+     "moneyline_away": "+850",
+     "spread_other_odds": "-105"
     },
     {
      "book": "FanDuel",
@@ -1451,7 +1582,8 @@
      "total": "153.5",
      "over_odds": "-115",
      "moneyline_home": "-1400",
-     "moneyline_away": "+810"
+     "moneyline_away": "+810",
+     "spread_other_odds": "-102"
     },
     {
      "book": "BetRivers",
@@ -1461,7 +1593,9 @@
      "total": "154.5",
      "over_odds": "-114",
      "moneyline_home": "-1430",
-     "moneyline_away": "+750"
+     "moneyline_away": "+750",
+     "spread_other_odds": "-109",
+     "under_odds": "-109"
     },
     {
      "book": "BetMGM",
@@ -1471,7 +1605,8 @@
      "total": "154.5",
      "over_odds": "-115",
      "moneyline_home": "-1400",
-     "moneyline_away": "+825"
+     "moneyline_away": "+825",
+     "under_odds": "-110"
     },
     {
      "book": "bet365",
@@ -1540,7 +1675,20 @@
    ],
    "status": "books split",
    "note": "books off the consensus: BetMGM -16.5; Caesars spread Rice Owls -15.5 vs consensus Rice Owls -14.5; Caesars total 155.5 vs consensus 154.5",
-   "reference_lines": [],
+   "reference_lines": [
+    {
+     "book": "Bovada",
+     "via": "Bovada public odds (reference, offshore)",
+     "spread": "Rice -15.5",
+     "spread_odds": "-115",
+     "total": "154.5",
+     "over_odds": "-110",
+     "under_odds": "-110",
+     "moneyline_home": "-1800",
+     "moneyline_away": "+850",
+     "spread_other_odds": "-105"
+    }
+   ],
    "pinnacle_no_vig_home": "",
    "odds_api_matched": true
   },
@@ -1562,7 +1710,9 @@
      "total": "136.5",
      "over_odds": "-111",
      "moneyline_home": "-469",
-     "moneyline_away": "+365"
+     "moneyline_away": "+365",
+     "spread_other_odds": "-108",
+     "under_odds": "-109"
     },
     {
      "book": "FanDuel",
@@ -1572,7 +1722,9 @@
      "total": "136.5",
      "over_odds": "-110",
      "moneyline_home": "-465",
-     "moneyline_away": "+360"
+     "moneyline_away": "+360",
+     "spread_other_odds": "-110",
+     "under_odds": "-110"
     },
     {
      "book": "BetRivers",
@@ -1592,7 +1744,9 @@
      "total": "136.5",
      "over_odds": "-110",
      "moneyline_home": "-475",
-     "moneyline_away": "+350"
+     "moneyline_away": "+350",
+     "spread_other_odds": "-105",
+     "under_odds": "-110"
     },
     {
      "book": "bet365",
@@ -1708,7 +1862,9 @@
      "total": "138.5",
      "over_odds": "-111",
      "moneyline_home": "-2800",
-     "moneyline_away": "+1520"
+     "moneyline_away": "+1520",
+     "spread_other_odds": "-103",
+     "under_odds": "-108"
     },
     {
      "book": "FanDuel",
@@ -1718,7 +1874,9 @@
      "total": "137.5",
      "over_odds": "-110",
      "moneyline_home": "-4000",
-     "moneyline_away": "+1400"
+     "moneyline_away": "+1400",
+     "spread_other_odds": "-115",
+     "under_odds": "-110"
     },
     {
      "book": "BetRivers",
@@ -1728,7 +1886,9 @@
      "total": "138.5",
      "over_odds": "-110",
      "moneyline_home": "-10000",
-     "moneyline_away": "+1400"
+     "moneyline_away": "+1400",
+     "spread_other_odds": "-122",
+     "under_odds": "-113"
     },
     {
      "book": "BetMGM",
@@ -1738,7 +1898,9 @@
      "total": "138.5",
      "over_odds": "-105",
      "moneyline_home": "-3000",
-     "moneyline_away": "+1300"
+     "moneyline_away": "+1300",
+     "spread_other_odds": "-115",
+     "under_odds": "-115"
     },
     {
      "book": "bet365",
@@ -1807,7 +1969,20 @@
    ],
    "status": "agree",
    "note": "Caesars spread James Madison Dukes -18.5 vs consensus James Madison Dukes -19.5",
-   "reference_lines": [],
+   "reference_lines": [
+    {
+     "book": "Bovada",
+     "via": "Bovada public odds (reference, offshore)",
+     "spread": "James Madison -18.5",
+     "spread_odds": "-115",
+     "total": "138.5",
+     "over_odds": "-110",
+     "under_odds": "-110",
+     "moneyline_home": "-7500",
+     "moneyline_away": "+1400",
+     "spread_other_odds": "-105"
+    }
+   ],
    "pinnacle_no_vig_home": "",
    "odds_api_matched": true
   },
@@ -1861,7 +2036,9 @@
      "total": "135.5",
      "over_odds": "-106",
      "moneyline_home": "-1040",
-     "moneyline_away": "+720"
+     "moneyline_away": "+720",
+     "spread_other_odds": "-106",
+     "under_odds": "-114"
     },
     {
      "book": "FanDuel",
@@ -1871,7 +2048,9 @@
      "total": "135.5",
      "over_odds": "-115",
      "moneyline_home": "-1050",
-     "moneyline_away": "+720"
+     "moneyline_away": "+720",
+     "spread_other_odds": "-102",
+     "under_odds": "-105"
     },
     {
      "book": "BetRivers",
@@ -1881,7 +2060,9 @@
      "total": "135.5",
      "over_odds": "-113",
      "moneyline_home": "-1115",
-     "moneyline_away": "+650"
+     "moneyline_away": "+650",
+     "spread_other_odds": "-108",
+     "under_odds": "-110"
     },
     {
      "book": "BetMGM",
@@ -1891,7 +2072,9 @@
      "total": "135.5",
      "over_odds": "-110",
      "moneyline_home": "-1100",
-     "moneyline_away": "+675"
+     "moneyline_away": "+675",
+     "spread_other_odds": "-110",
+     "under_odds": "-110"
     },
     {
      "book": "bet365",
@@ -1960,7 +2143,20 @@
    ],
    "status": "agree",
    "note": "",
-   "reference_lines": [],
+   "reference_lines": [
+    {
+     "book": "Bovada",
+     "via": "Bovada public odds (reference, offshore)",
+     "spread": "Louisiana Tech -13.5",
+     "spread_odds": "-115",
+     "total": "135.5",
+     "over_odds": "-105",
+     "under_odds": "-115",
+     "moneyline_home": "-1300",
+     "moneyline_away": "+725",
+     "spread_other_odds": "-105"
+    }
+   ],
    "pinnacle_no_vig_home": "",
    "odds_api_matched": true
   },
@@ -1982,7 +2178,9 @@
      "total": "149.5",
      "over_odds": "-113",
      "moneyline_home": "-3100",
-     "moneyline_away": "+1640"
+     "moneyline_away": "+1640",
+     "spread_other_odds": "-108",
+     "under_odds": "-107"
     },
     {
      "book": "FanDuel",
@@ -1992,7 +2190,9 @@
      "total": "149.5",
      "over_odds": "-115",
      "moneyline_home": "-4000",
-     "moneyline_away": "+1400"
+     "moneyline_away": "+1400",
+     "spread_other_odds": "-102",
+     "under_odds": "-105"
     },
     {
      "book": "BetRivers",
@@ -2012,7 +2212,9 @@
      "total": "149.5",
      "over_odds": "-115",
      "moneyline_home": "-3000",
-     "moneyline_away": "+1350"
+     "moneyline_away": "+1350",
+     "spread_other_odds": "-105",
+     "under_odds": "-105"
     },
     {
      "book": "bet365",
@@ -2144,7 +2346,9 @@
      "total": "140.5",
      "over_odds": "-111",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-110",
+     "under_odds": "-109"
     },
     {
      "book": "FanDuel",
@@ -2154,7 +2358,9 @@
      "total": "140.5",
      "over_odds": "-114",
      "moneyline_home": "-50000",
-     "moneyline_away": "+3500"
+     "moneyline_away": "+3500",
+     "spread_other_odds": "-110",
+     "under_odds": "-106"
     },
     {
      "book": "BetRivers",
@@ -2164,7 +2370,8 @@
      "total": "141.5",
      "over_odds": "-108",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-115"
     },
     {
      "book": "BetMGM",
@@ -2174,7 +2381,9 @@
      "total": "140.5",
      "over_odds": "-110",
      "moneyline_home": "-10000",
-     "moneyline_away": "+3300"
+     "moneyline_away": "+3300",
+     "spread_other_odds": "-110",
+     "under_odds": "-110"
     },
     {
      "book": "bet365",
@@ -2227,7 +2436,20 @@
    ],
    "status": "agree",
    "note": "",
-   "reference_lines": [],
+   "reference_lines": [
+    {
+     "book": "Bovada",
+     "via": "Bovada public odds (reference, offshore)",
+     "spread": "Syracuse -29.5",
+     "spread_odds": "-110",
+     "total": "140.5",
+     "over_odds": "-110",
+     "under_odds": "-110",
+     "moneyline_home": "",
+     "moneyline_away": "",
+     "spread_other_odds": "-110"
+    }
+   ],
    "pinnacle_no_vig_home": "",
    "odds_api_matched": true
   },
@@ -2249,7 +2471,9 @@
      "total": "146.5",
      "over_odds": "-108",
      "moneyline_home": "-432",
-     "moneyline_away": "+338"
+     "moneyline_away": "+338",
+     "spread_other_odds": "-106",
+     "under_odds": "-111"
     },
     {
      "book": "FanDuel",
@@ -2259,7 +2483,9 @@
      "total": "145.5",
      "over_odds": "-110",
      "moneyline_home": "-430",
-     "moneyline_away": "+330"
+     "moneyline_away": "+330",
+     "spread_other_odds": "-102",
+     "under_odds": "-110"
     },
     {
      "book": "BetRivers",
@@ -2279,7 +2505,9 @@
      "total": "146.5",
      "over_odds": "-105",
      "moneyline_home": "-450",
-     "moneyline_away": "+333"
+     "moneyline_away": "+333",
+     "spread_other_odds": "-105",
+     "under_odds": "-115"
     },
     {
      "book": "bet365",
@@ -2377,7 +2605,8 @@
      "total": "130.5",
      "over_odds": "-111",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "under_odds": "-109"
     },
     {
      "book": "FanDuel",
@@ -2387,7 +2616,9 @@
      "total": "130.5",
      "over_odds": "-115",
      "moneyline_home": "-20000",
-     "moneyline_away": "+2500"
+     "moneyline_away": "+2500",
+     "spread_other_odds": "-104",
+     "under_odds": "-105"
     },
     {
      "book": "BetRivers",
@@ -2407,7 +2638,9 @@
      "total": "130.5",
      "over_odds": "-110",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-110",
+     "under_odds": "-110"
     },
     {
      "book": "bet365",
@@ -2492,7 +2725,9 @@
      "total": "151.5",
      "over_odds": "-106",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-109",
+     "under_odds": "-114"
     },
     {
      "book": "FanDuel",
@@ -2502,7 +2737,9 @@
      "total": "151.5",
      "over_odds": "-110",
      "moneyline_home": "-100000",
-     "moneyline_away": "+7000"
+     "moneyline_away": "+7000",
+     "spread_other_odds": "-110",
+     "under_odds": "-110"
     },
     {
      "book": "BetRivers",
@@ -2512,7 +2749,8 @@
      "total": "152.5",
      "over_odds": "+100",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-118"
     },
     {
      "book": "BetMGM",
@@ -2522,7 +2760,8 @@
      "total": "150.5",
      "over_odds": "-115",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "under_odds": "-105"
     },
     {
      "book": "bet365",
@@ -2578,7 +2817,20 @@
    "public": [],
    "status": "agree",
    "note": "",
-   "reference_lines": [],
+   "reference_lines": [
+    {
+     "book": "Bovada",
+     "via": "Bovada public odds (reference, offshore)",
+     "spread": "Ohio State -35.5",
+     "spread_odds": "-105",
+     "total": "151.5",
+     "over_odds": "-105",
+     "under_odds": "-115",
+     "moneyline_home": "",
+     "moneyline_away": "",
+     "spread_other_odds": "-115"
+    }
+   ],
    "pinnacle_no_vig_home": "",
    "odds_api_matched": true
   },
@@ -2600,7 +2852,8 @@
      "total": "135.5",
      "over_odds": "-111",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "under_odds": "-109"
     },
     {
      "book": "FanDuel",
@@ -2610,7 +2863,9 @@
      "total": "136.5",
      "over_odds": "-110",
      "moneyline_home": "-30000",
-     "moneyline_away": "+3500"
+     "moneyline_away": "+3500",
+     "spread_other_odds": "-102",
+     "under_odds": "-110"
     },
     {
      "book": "BetRivers",
@@ -2620,7 +2875,8 @@
      "total": "136.5",
      "over_odds": "-112",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "under_odds": "-109"
     },
     {
      "book": "BetMGM",
@@ -2630,7 +2886,9 @@
      "total": "136.5",
      "over_odds": "-105",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-115",
+     "under_odds": "-115"
     },
     {
      "book": "bet365",
@@ -2708,7 +2966,9 @@
      "total": "148.5",
      "over_odds": "-113",
      "moneyline_home": "-2500",
-     "moneyline_away": "+1380"
+     "moneyline_away": "+1380",
+     "spread_other_odds": "-115",
+     "under_odds": "-107"
     },
     {
      "book": "FanDuel",
@@ -2718,7 +2978,9 @@
      "total": "148.5",
      "over_odds": "-110",
      "moneyline_home": "-3500",
-     "moneyline_away": "+1280"
+     "moneyline_away": "+1280",
+     "spread_other_odds": "-110",
+     "under_odds": "-110"
     },
     {
      "book": "BetRivers",
@@ -2728,7 +2990,9 @@
      "total": "148.5",
      "over_odds": "-113",
      "moneyline_home": "-10000",
-     "moneyline_away": "+1300"
+     "moneyline_away": "+1300",
+     "spread_other_odds": "-118",
+     "under_odds": "-109"
     },
     {
      "book": "BetMGM",
@@ -2738,7 +3002,9 @@
      "total": "148.5",
      "over_odds": "-110",
      "moneyline_home": "-3000",
-     "moneyline_away": "+1150"
+     "moneyline_away": "+1150",
+     "spread_other_odds": "-115",
+     "under_odds": "-110"
     },
     {
      "book": "bet365",
@@ -2801,7 +3067,20 @@
    ],
    "status": "agree",
    "note": "",
-   "reference_lines": [],
+   "reference_lines": [
+    {
+     "book": "Bovada",
+     "via": "Bovada public odds (reference, offshore)",
+     "spread": "Wake Forest -18.5",
+     "spread_odds": "-105",
+     "total": "148.5",
+     "over_odds": "-115",
+     "under_odds": "-105",
+     "moneyline_home": "-3500",
+     "moneyline_away": "+1150",
+     "spread_other_odds": "-115"
+    }
+   ],
    "pinnacle_no_vig_home": "",
    "odds_api_matched": true
   },
@@ -2823,7 +3102,9 @@
      "total": "148.5",
      "over_odds": "-108",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-111",
+     "under_odds": "-112"
     },
     {
      "book": "FanDuel",
@@ -2833,7 +3114,9 @@
      "total": "148.5",
      "over_odds": "-115",
      "moneyline_home": "-50000",
-     "moneyline_away": "+3500"
+     "moneyline_away": "+3500",
+     "spread_other_odds": "-102",
+     "under_odds": "-105"
     },
     {
      "book": "BetRivers",
@@ -2853,7 +3136,9 @@
      "total": "148.5",
      "over_odds": "-115",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-105",
+     "under_odds": "-105"
     },
     {
      "book": "bet365",
@@ -2957,7 +3242,9 @@
      "total": "137.5",
      "over_odds": "-111",
      "moneyline_home": "+188",
-     "moneyline_away": "-230"
+     "moneyline_away": "-230",
+     "spread_other_odds": "-115",
+     "under_odds": "-108"
     },
     {
      "book": "FanDuel",
@@ -2967,7 +3254,9 @@
      "total": "137.5",
      "over_odds": "-115",
      "moneyline_home": "+188",
-     "moneyline_away": "-220"
+     "moneyline_away": "-220",
+     "spread_other_odds": "-110",
+     "under_odds": "-105"
     },
     {
      "book": "BetRivers",
@@ -2977,7 +3266,8 @@
      "total": "139.5",
      "over_odds": "+105",
      "moneyline_home": "+190",
-     "moneyline_away": "-245"
+     "moneyline_away": "-245",
+     "spread_other_odds": "-122"
     },
     {
      "book": "BetMGM",
@@ -2987,7 +3277,9 @@
      "total": "137.5",
      "over_odds": "-110",
      "moneyline_home": "+185",
-     "moneyline_away": "-225"
+     "moneyline_away": "-225",
+     "spread_other_odds": "-102",
+     "under_odds": "-110"
     },
     {
      "book": "bet365",
@@ -3087,7 +3379,9 @@
      "total": "154.5",
      "over_odds": "-109",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-113",
+     "under_odds": "-111"
     },
     {
      "book": "FanDuel",
@@ -3097,7 +3391,9 @@
      "total": "154.5",
      "over_odds": "-115",
      "moneyline_home": "-50000",
-     "moneyline_away": "+3500"
+     "moneyline_away": "+3500",
+     "spread_other_odds": "-110",
+     "under_odds": "-105"
     },
     {
      "book": "BetRivers",
@@ -3107,7 +3403,8 @@
      "total": "155.5",
      "over_odds": "+100",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-121"
     },
     {
      "book": "BetMGM",
@@ -3117,7 +3414,9 @@
      "total": "154.5",
      "over_odds": "-110",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-110",
+     "under_odds": "-110"
     },
     {
      "book": "bet365",
@@ -3191,13 +3490,13 @@
      "book": "Bovada",
      "via": "Bovada public odds (reference, offshore)",
      "spread": "UCLA (#10) -29.5",
-     "spread_odds": "-110",
+     "spread_odds": "-105",
      "total": "154",
-     "over_odds": "-115",
-     "under_odds": "-105",
+     "over_odds": "-110",
+     "under_odds": "-110",
      "moneyline_home": "",
      "moneyline_away": "",
-     "spread_other_odds": "-110"
+     "spread_other_odds": "-115"
     },
     {
      "book": "Pinnacle",
@@ -3233,7 +3532,9 @@
      "total": "147.5",
      "over_odds": "-106",
      "moneyline_home": "-120",
-     "moneyline_away": "+100"
+     "moneyline_away": "+100",
+     "spread_other_odds": "-121",
+     "under_odds": "-114"
     },
     {
      "book": "FanDuel",
@@ -3243,7 +3544,9 @@
      "total": "147.5",
      "over_odds": "-110",
      "moneyline_home": "-118",
-     "moneyline_away": "-102"
+     "moneyline_away": "-102",
+     "spread_other_odds": "-115",
+     "under_odds": "-110"
     },
     {
      "book": "BetRivers",
@@ -3253,7 +3556,8 @@
      "total": "146.5",
      "over_odds": "-110",
      "moneyline_home": "-125",
-     "moneyline_away": "+102"
+     "moneyline_away": "+102",
+     "spread_other_odds": "-114"
     },
     {
      "book": "BetMGM",
@@ -3263,7 +3567,9 @@
      "total": "147.5",
      "over_odds": "-110",
      "moneyline_home": "-118",
-     "moneyline_away": "-102"
+     "moneyline_away": "-102",
+     "spread_other_odds": "-118",
+     "under_odds": "-110"
     },
     {
      "book": "bet365",
@@ -3514,7 +3820,9 @@
      "total": "148.5",
      "over_odds": "-108",
      "moneyline_home": "-171",
-     "moneyline_away": "+141"
+     "moneyline_away": "+141",
+     "spread_other_odds": "-112",
+     "under_odds": "-112"
     },
     {
      "book": "FanDuel",
@@ -3524,7 +3832,9 @@
      "total": "148.5",
      "over_odds": "-106",
      "moneyline_home": "-182",
-     "moneyline_away": "+152"
+     "moneyline_away": "+152",
+     "spread_other_odds": "+100",
+     "under_odds": "-114"
     },
     {
      "book": "BetRivers",
@@ -3534,7 +3844,9 @@
      "total": "148.5",
      "over_odds": "-115",
      "moneyline_home": "-195",
-     "moneyline_away": "+155"
+     "moneyline_away": "+155",
+     "spread_other_odds": "-103",
+     "under_odds": "-108"
     },
     {
      "book": "BetMGM",
@@ -3544,7 +3856,9 @@
      "total": "147.5",
      "over_odds": "-115",
      "moneyline_home": "-185",
-     "moneyline_away": "+150"
+     "moneyline_away": "+150",
+     "spread_other_odds": "-110",
+     "under_odds": "-105"
     },
     {
      "book": "bet365",
@@ -3607,7 +3921,20 @@
    ],
    "status": "agree",
    "note": "",
-   "reference_lines": [],
+   "reference_lines": [
+    {
+     "book": "Bovada",
+     "via": "Bovada public odds (reference, offshore)",
+     "spread": "Pennsylvania -4.5",
+     "spread_odds": "-110",
+     "total": "148.5",
+     "over_odds": "-110",
+     "under_odds": "-110",
+     "moneyline_home": "-195",
+     "moneyline_away": "+165",
+     "spread_other_odds": "-110"
+    }
+   ],
    "pinnacle_no_vig_home": "",
    "odds_api_matched": true
   },
@@ -3629,7 +3956,9 @@
      "total": "157.5",
      "over_odds": "-108",
      "moneyline_home": "-4600",
-     "moneyline_away": "+2100"
+     "moneyline_away": "+2100",
+     "spread_other_odds": "-110",
+     "under_odds": "-112"
     },
     {
      "book": "BetRivers",
@@ -3639,7 +3968,9 @@
      "total": "157.5",
      "over_odds": "-117",
      "moneyline_home": "-10000",
-     "moneyline_away": "+1400"
+     "moneyline_away": "+1400",
+     "spread_other_odds": "-114",
+     "under_odds": "-107"
     },
     {
      "book": "BetMGM",
@@ -3649,7 +3980,9 @@
      "total": "157.5",
      "over_odds": "-110",
      "moneyline_home": "-10000",
-     "moneyline_away": "+1900"
+     "moneyline_away": "+1900",
+     "spread_other_odds": "-105",
+     "under_odds": "-105"
     },
     {
      "book": "bet365",
@@ -3705,7 +4038,20 @@
    "public": [],
    "status": "agree",
    "note": "",
-   "reference_lines": [],
+   "reference_lines": [
+    {
+     "book": "Bovada",
+     "via": "Bovada public odds (reference, offshore)",
+     "spread": "Florida State -22.5",
+     "spread_odds": "-110",
+     "total": "157.5",
+     "over_odds": "-110",
+     "under_odds": "-110",
+     "moneyline_home": "",
+     "moneyline_away": "",
+     "spread_other_odds": "-110"
+    }
+   ],
    "pinnacle_no_vig_home": "",
    "odds_api_matched": true
   },
@@ -3727,7 +4073,9 @@
      "total": "144.5",
      "over_odds": "-113",
      "moneyline_home": "-294",
-     "moneyline_away": "+237"
+     "moneyline_away": "+237",
+     "spread_other_odds": "-108",
+     "under_odds": "-107"
     },
     {
      "book": "FanDuel",
@@ -3737,7 +4085,9 @@
      "total": "144.5",
      "over_odds": "-110",
      "moneyline_home": "-295",
-     "moneyline_away": "+240"
+     "moneyline_away": "+240",
+     "spread_other_odds": "-102",
+     "under_odds": "-110"
     },
     {
      "book": "BetRivers",
@@ -3747,7 +4097,9 @@
      "total": "144.5",
      "over_odds": "-110",
      "moneyline_home": "-360",
-     "moneyline_away": "+265"
+     "moneyline_away": "+265",
+     "spread_other_odds": "+100",
+     "under_odds": "-113"
     },
     {
      "book": "BetMGM",
@@ -3757,7 +4109,9 @@
      "total": "144.5",
      "over_odds": "-110",
      "moneyline_home": "-295",
-     "moneyline_away": "+230"
+     "moneyline_away": "+230",
+     "spread_other_odds": "-105",
+     "under_odds": "-110"
     },
     {
      "book": "bet365",
@@ -3857,7 +4211,9 @@
      "total": "154.5",
      "over_odds": "-105",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-112",
+     "under_odds": "-115"
     },
     {
      "book": "FanDuel",
@@ -3867,7 +4223,9 @@
      "total": "154.5",
      "over_odds": "-110",
      "moneyline_home": "-100000",
-     "moneyline_away": "+3500"
+     "moneyline_away": "+3500",
+     "spread_other_odds": "-110",
+     "under_odds": "-110"
     },
     {
      "book": "BetRivers",
@@ -3877,7 +4235,8 @@
      "total": "154.5",
      "over_odds": "-115",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "under_odds": "-107"
     },
     {
      "book": "BetMGM",
@@ -3887,7 +4246,9 @@
      "total": "154.5",
      "over_odds": "-110",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-110",
+     "under_odds": "-110"
     },
     {
      "book": "bet365",
@@ -3955,25 +4316,25 @@
      "book": "Pinnacle",
      "via": "Pinnacle public odds (reference, offshore)",
      "spread": "Kansas -31.5",
-     "spread_odds": "-118",
+     "spread_odds": "-112",
      "total": "154.5",
-     "over_odds": "-114",
-     "under_odds": "-106",
+     "over_odds": "-112",
+     "under_odds": "-108",
      "moneyline_home": "",
      "moneyline_away": "",
-     "spread_other_odds": "+101"
+     "spread_other_odds": "-104"
     },
     {
      "book": "Bovada",
      "via": "Bovada public odds (reference, offshore)",
-     "spread": "Kansas (#12) -32",
-     "spread_odds": "-110",
-     "total": "155",
+     "spread": "Kansas (#12) -31.5",
+     "spread_odds": "-115",
+     "total": "154.5",
      "over_odds": "-110",
      "under_odds": "-110",
      "moneyline_home": "",
      "moneyline_away": "",
-     "spread_other_odds": "-110"
+     "spread_other_odds": "-105"
     }
    ],
    "pinnacle_no_vig_home": "",
@@ -3997,7 +4358,9 @@
      "total": "144.5",
      "over_odds": "-114",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-108",
+     "under_odds": "-106"
     },
     {
      "book": "FanDuel",
@@ -4007,7 +4370,9 @@
      "total": "144.5",
      "over_odds": "-112",
      "moneyline_home": "-50000",
-     "moneyline_away": "+3500"
+     "moneyline_away": "+3500",
+     "spread_other_odds": "-110",
+     "under_odds": "-108"
     },
     {
      "book": "BetRivers",
@@ -4017,7 +4382,9 @@
      "total": "144.5",
      "over_odds": "-115",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-110",
+     "under_odds": "-108"
     },
     {
      "book": "BetMGM",
@@ -4027,7 +4394,9 @@
      "total": "144.5",
      "over_odds": "-115",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-105",
+     "under_odds": "-105"
     },
     {
      "book": "bet365",
@@ -4073,7 +4442,20 @@
    "public": [],
    "status": "agree",
    "note": "",
-   "reference_lines": [],
+   "reference_lines": [
+    {
+     "book": "Bovada",
+     "via": "Bovada public odds (reference, offshore)",
+     "spread": "San Diego State -28.5",
+     "spread_odds": "-110",
+     "total": "144.5",
+     "over_odds": "-115",
+     "under_odds": "-105",
+     "moneyline_home": "-100000",
+     "moneyline_away": "+4000",
+     "spread_other_odds": "-110"
+    }
+   ],
    "pinnacle_no_vig_home": "",
    "odds_api_matched": true
   },
@@ -4095,7 +4477,9 @@
      "total": "139.5",
      "over_odds": "-111",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-111",
+     "under_odds": "-109"
     },
     {
      "book": "FanDuel",
@@ -4105,7 +4489,9 @@
      "total": "138.5",
      "over_odds": "-115",
      "moneyline_home": "-30000",
-     "moneyline_away": "+3500"
+     "moneyline_away": "+3500",
+     "spread_other_odds": "-102",
+     "under_odds": "-105"
     },
     {
      "book": "BetRivers",
@@ -4115,7 +4501,8 @@
      "total": "139.5",
      "over_odds": "-105",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "under_odds": "-118"
     },
     {
      "book": "BetMGM",
@@ -4125,7 +4512,8 @@
      "total": "139.5",
      "over_odds": "-110",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "under_odds": "-110"
     },
     {
      "book": "bet365",
@@ -4193,11 +4581,11 @@
      "book": "Pinnacle",
      "via": "The Odds API (Pinnacle, reference only)",
      "spread": "LSU Tigers -27.5",
-     "spread_odds": "-112",
-     "spread_other_odds": "-104",
+     "spread_odds": "-108",
+     "spread_other_odds": "-108",
      "total": "140",
-     "over_odds": "-106",
-     "under_odds": "-114",
+     "over_odds": "-105",
+     "under_odds": "-115",
      "moneyline_home": "",
      "moneyline_away": ""
     }
@@ -4223,7 +4611,9 @@
      "total": "137.5",
      "over_odds": "-110",
      "moneyline_home": "-340",
-     "moneyline_away": "+271"
+     "moneyline_away": "+271",
+     "spread_other_odds": "-109",
+     "under_odds": "-110"
     },
     {
      "book": "FanDuel",
@@ -4233,7 +4623,9 @@
      "total": "138.5",
      "over_odds": "-115",
      "moneyline_home": "-335",
-     "moneyline_away": "+265"
+     "moneyline_away": "+265",
+     "spread_other_odds": "-106",
+     "under_odds": "-105"
     },
     {
      "book": "BetRivers",
@@ -4243,7 +4635,9 @@
      "total": "137.5",
      "over_odds": "-114",
      "moneyline_home": "-435",
-     "moneyline_away": "+320"
+     "moneyline_away": "+320",
+     "spread_other_odds": "-105",
+     "under_odds": "-109"
     },
     {
      "book": "BetMGM",
@@ -4253,7 +4647,9 @@
      "total": "137.5",
      "over_odds": "-110",
      "moneyline_home": "-300",
-     "moneyline_away": "+240"
+     "moneyline_away": "+240",
+     "spread_other_odds": "-110",
+     "under_odds": "-110"
     },
     {
      "book": "bet365",
@@ -4316,7 +4712,20 @@
    ],
    "status": "agree",
    "note": "",
-   "reference_lines": [],
+   "reference_lines": [
+    {
+     "book": "Bovada",
+     "via": "Bovada public odds (reference, offshore)",
+     "spread": "Drexel -7.5",
+     "spread_odds": "-110",
+     "total": "137.5",
+     "over_odds": "-110",
+     "under_odds": "-110",
+     "moneyline_home": "-340",
+     "moneyline_away": "+270",
+     "spread_other_odds": "-110"
+    }
+   ],
    "pinnacle_no_vig_home": "",
    "odds_api_matched": true
   },
@@ -4338,7 +4747,9 @@
      "total": "142.5",
      "over_odds": "-113",
      "moneyline_home": "-1820",
-     "moneyline_away": "+1120"
+     "moneyline_away": "+1120",
+     "spread_other_odds": "-118",
+     "under_odds": "-107"
     },
     {
      "book": "FanDuel",
@@ -4348,7 +4759,9 @@
      "total": "142.5",
      "over_odds": "-115",
      "moneyline_home": "-1700",
-     "moneyline_away": "+920"
+     "moneyline_away": "+920",
+     "spread_other_odds": "-102",
+     "under_odds": "-105"
     },
     {
      "book": "BetRivers",
@@ -4368,7 +4781,9 @@
      "total": "143.5",
      "over_odds": "-105",
      "moneyline_home": "-1600",
-     "moneyline_away": "+875"
+     "moneyline_away": "+875",
+     "spread_other_odds": "-102",
+     "under_odds": "-115"
     },
     {
      "book": "bet365",
@@ -4478,7 +4893,9 @@
      "total": "153.5",
      "over_odds": "-111",
      "moneyline_home": "-1640",
-     "moneyline_away": "+1040"
+     "moneyline_away": "+1040",
+     "spread_other_odds": "-110",
+     "under_odds": "-109"
     },
     {
      "book": "FanDuel",
@@ -4488,7 +4905,9 @@
      "total": "153.5",
      "over_odds": "-115",
      "moneyline_home": "-2300",
-     "moneyline_away": "+1100"
+     "moneyline_away": "+1100",
+     "spread_other_odds": "-110",
+     "under_odds": "-105"
     },
     {
      "book": "BetRivers",
@@ -4498,7 +4917,8 @@
      "total": "154.5",
      "over_odds": "-109",
      "moneyline_home": "-3335",
-     "moneyline_away": "+1150"
+     "moneyline_away": "+1150",
+     "spread_other_odds": "-113"
     },
     {
      "book": "BetMGM",
@@ -4508,7 +4928,9 @@
      "total": "153.5",
      "over_odds": "-110",
      "moneyline_home": "-2000",
-     "moneyline_away": "+1000"
+     "moneyline_away": "+1000",
+     "spread_other_odds": "-105",
+     "under_odds": "-110"
     },
     {
      "book": "bet365",
@@ -4624,7 +5046,9 @@
      "total": "148.5",
      "over_odds": "-110",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-106",
+     "under_odds": "-110"
     },
     {
      "book": "FanDuel",
@@ -4634,7 +5058,9 @@
      "total": "148.5",
      "over_odds": "-115",
      "moneyline_home": "-30000",
-     "moneyline_away": "+3500"
+     "moneyline_away": "+3500",
+     "spread_other_odds": "-102",
+     "under_odds": "-105"
     },
     {
      "book": "BetRivers",
@@ -4644,7 +5070,9 @@
      "total": "148.5",
      "over_odds": "-103",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-114",
+     "under_odds": "-121"
     },
     {
      "book": "BetMGM",
@@ -4654,7 +5082,9 @@
      "total": "148.5",
      "over_odds": "-110",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-105",
+     "under_odds": "-110"
     },
     {
      "book": "bet365",
@@ -4764,7 +5194,9 @@
      "total": "149.5",
      "over_odds": "-115",
      "moneyline_home": "-115",
-     "moneyline_away": "-105"
+     "moneyline_away": "-105",
+     "spread_other_odds": "-123",
+     "under_odds": "-105"
     },
     {
      "book": "FanDuel",
@@ -4774,7 +5206,9 @@
      "total": "149.5",
      "over_odds": "-115",
      "moneyline_home": "-110",
-     "moneyline_away": "-108"
+     "moneyline_away": "-108",
+     "spread_other_odds": "-122",
+     "under_odds": "-105"
     },
     {
      "book": "BetRivers",
@@ -4784,7 +5218,9 @@
      "total": "149.5",
      "over_odds": "-108",
      "moneyline_home": "-107",
-     "moneyline_away": "-115"
+     "moneyline_away": "-115",
+     "spread_other_odds": "+104",
+     "under_odds": "-112"
     },
     {
      "book": "BetMGM",
@@ -4794,7 +5230,9 @@
      "total": "149.5",
      "over_odds": "-115",
      "moneyline_home": "-115",
-     "moneyline_away": "-105"
+     "moneyline_away": "-105",
+     "spread_other_odds": "-118",
+     "under_odds": "-105"
     },
     {
      "book": "bet365",
@@ -4862,28 +5300,28 @@
      "book": "Pinnacle",
      "via": "Pinnacle public odds (reference, offshore)",
      "spread": "Wofford -1",
-     "spread_odds": "-110",
+     "spread_odds": "-105",
      "total": "150.5",
      "over_odds": "-103",
      "under_odds": "-118",
-     "moneyline_home": "-116",
-     "moneyline_away": "-101",
-     "spread_other_odds": "-106"
+     "moneyline_home": "-111",
+     "moneyline_away": "-106",
+     "spread_other_odds": "-111"
     },
     {
      "book": "Bovada",
      "via": "Bovada public odds (reference, offshore)",
      "spread": "Wofford -1",
-     "spread_odds": "-110",
+     "spread_odds": "-105",
      "total": "150",
      "over_odds": "-110",
      "under_odds": "-110",
-     "moneyline_home": "-120",
-     "moneyline_away": "",
-     "spread_other_odds": "-110"
+     "moneyline_home": "-115",
+     "moneyline_away": "-105",
+     "spread_other_odds": "-115"
     }
    ],
-   "pinnacle_no_vig_home": "52%",
+   "pinnacle_no_vig_home": "51%",
    "odds_api_matched": true
   },
   {
@@ -4904,7 +5342,9 @@
      "total": "140.5",
      "over_odds": "-113",
      "moneyline_home": "+230",
-     "moneyline_away": "-284"
+     "moneyline_away": "-284",
+     "spread_other_odds": "-116",
+     "under_odds": "-107"
     },
     {
      "book": "FanDuel",
@@ -4914,7 +5354,9 @@
      "total": "140.5",
      "over_odds": "-115",
      "moneyline_home": "+230",
-     "moneyline_away": "-285"
+     "moneyline_away": "-285",
+     "spread_other_odds": "-102",
+     "under_odds": "-105"
     },
     {
      "book": "BetRivers",
@@ -4924,7 +5366,8 @@
      "total": "140.5",
      "over_odds": "-113",
      "moneyline_home": "+240",
-     "moneyline_away": "-315"
+     "moneyline_away": "-315",
+     "under_odds": "-109"
     },
     {
      "book": "BetMGM",
@@ -4934,7 +5377,9 @@
      "total": "140.5",
      "over_odds": "-115",
      "moneyline_home": "+230",
-     "moneyline_away": "-295"
+     "moneyline_away": "-295",
+     "spread_other_odds": "-115",
+     "under_odds": "-105"
     },
     {
      "book": "bet365",
@@ -5044,7 +5489,9 @@
      "total": "145.5",
      "over_odds": "-107",
      "moneyline_home": "-123",
-     "moneyline_away": "+102"
+     "moneyline_away": "+102",
+     "spread_other_odds": "-112",
+     "under_odds": "-113"
     },
     {
      "book": "FanDuel",
@@ -5054,7 +5501,9 @@
      "total": "144.5",
      "over_odds": "-110",
      "moneyline_home": "-130",
-     "moneyline_away": "+108"
+     "moneyline_away": "+108",
+     "spread_other_odds": "-102",
+     "under_odds": "-110"
     },
     {
      "book": "BetRivers",
@@ -5064,7 +5513,9 @@
      "total": "144.5",
      "over_odds": "-115",
      "moneyline_home": "-121",
-     "moneyline_away": "-104"
+     "moneyline_away": "-104",
+     "spread_other_odds": "-113",
+     "under_odds": "-108"
     },
     {
      "book": "BetMGM",
@@ -5074,7 +5525,9 @@
      "total": "145.5",
      "over_odds": "-110",
      "moneyline_home": "-125",
-     "moneyline_away": "+105"
+     "moneyline_away": "+105",
+     "spread_other_odds": "-105",
+     "under_odds": "-110"
     },
     {
      "book": "bet365",
@@ -5148,28 +5601,28 @@
      "book": "Pinnacle",
      "via": "Pinnacle public odds (reference, offshore)",
      "spread": "Villanova -1.5",
-     "spread_odds": "-107",
+     "spread_odds": "-112",
      "total": "145",
      "over_odds": "-115",
      "under_odds": "-105",
-     "moneyline_home": "-118",
-     "moneyline_away": "+101",
-     "spread_other_odds": "-109"
+     "moneyline_home": "-123",
+     "moneyline_away": "+106",
+     "spread_other_odds": "-104"
     },
     {
      "book": "Bovada",
      "via": "Bovada public odds (reference, offshore)",
      "spread": "Villanova -1.5",
-     "spread_odds": "-110",
+     "spread_odds": "-115",
      "total": "145.5",
      "over_odds": "-110",
      "under_odds": "-110",
-     "moneyline_home": "-120",
-     "moneyline_away": "",
-     "spread_other_odds": "-110"
+     "moneyline_home": "-125",
+     "moneyline_away": "+105",
+     "spread_other_odds": "-105"
     }
    ],
-   "pinnacle_no_vig_home": "52%",
+   "pinnacle_no_vig_home": "53%",
    "odds_api_matched": true
   },
   {
@@ -5190,7 +5643,8 @@
      "total": "220.5",
      "over_odds": "-115",
      "moneyline_home": "-112",
-     "moneyline_away": "-105"
+     "moneyline_away": "-105",
+     "spread_other_odds": "-117"
     },
     {
      "book": "FanDuel",
@@ -5200,7 +5654,9 @@
      "total": "220.5",
      "over_odds": "-110",
      "moneyline_home": "-110",
-     "moneyline_away": "-106"
+     "moneyline_away": "-106",
+     "spread_other_odds": "-115",
+     "under_odds": "-110"
     },
     {
      "book": "BetRivers",
@@ -5210,7 +5666,9 @@
      "total": "220.5",
      "over_odds": "-112",
      "moneyline_home": "-113",
-     "moneyline_away": "-110"
+     "moneyline_away": "-110",
+     "spread_other_odds": "-114",
+     "under_odds": "-110"
     },
     {
      "book": "BetMGM",
@@ -5219,8 +5677,10 @@
      "spread_odds": "-112",
      "total": "221.5",
      "over_odds": "-105",
-     "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_home": "-125",
+     "moneyline_away": "+105",
+     "spread_other_odds": "-105",
+     "under_odds": "-112"
     },
     {
      "book": "bet365",
@@ -5306,8 +5766,8 @@
      "spread": "Washington Wizards -1",
      "spread_odds": "-105",
      "total": "220.5",
-     "over_odds": "-111",
-     "under_odds": "-104",
+     "over_odds": "-116",
+     "under_odds": "+101",
      "moneyline_home": "-112",
      "moneyline_away": "-101",
      "spread_other_odds": "-107"
@@ -5317,7 +5777,7 @@
      "via": "Bovada public odds (reference, offshore)",
      "spread": "Washington Wizards -1",
      "spread_odds": "-110",
-     "total": "221",
+     "total": "221.5",
      "over_odds": "-110",
      "under_odds": "-110",
      "moneyline_home": "-115",
@@ -5346,7 +5806,8 @@
      "total": "132.5",
      "over_odds": "-111",
      "moneyline_home": "-2100",
-     "moneyline_away": "+1260"
+     "moneyline_away": "+1260",
+     "under_odds": "-112"
     },
     {
      "book": "FanDuel",
@@ -5366,7 +5827,8 @@
      "total": "132.5",
      "over_odds": "-112",
      "moneyline_home": "-10000",
-     "moneyline_away": "+1300"
+     "moneyline_away": "+1300",
+     "under_odds": "-110"
     },
     {
      "book": "BetMGM",
@@ -5376,7 +5838,9 @@
      "total": "132.5",
      "over_odds": "-105",
      "moneyline_home": "-3000",
-     "moneyline_away": "+1200"
+     "moneyline_away": "+1200",
+     "spread_other_odds": "-110",
+     "under_odds": "-115"
     },
     {
      "book": "bet365",
@@ -5439,7 +5903,20 @@
    ],
    "status": "agree",
    "note": "",
-   "reference_lines": [],
+   "reference_lines": [
+    {
+     "book": "Bovada",
+     "via": "Bovada public odds (reference, offshore)",
+     "spread": "George Mason -18.5",
+     "spread_odds": "-105",
+     "total": "132.5",
+     "over_odds": "-110",
+     "under_odds": "-110",
+     "moneyline_home": "-6000",
+     "moneyline_away": "+1300",
+     "spread_other_odds": "-115"
+    }
+   ],
    "pinnacle_no_vig_home": "",
    "odds_api_matched": true
   },
@@ -5461,7 +5938,9 @@
      "total": "155.5",
      "over_odds": "-105",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-104",
+     "under_odds": "-115"
     },
     {
      "book": "FanDuel",
@@ -5471,7 +5950,9 @@
      "total": "155.5",
      "over_odds": "-110",
      "moneyline_home": "-50000",
-     "moneyline_away": "+3500"
+     "moneyline_away": "+3500",
+     "spread_other_odds": "-104",
+     "under_odds": "-110"
     },
     {
      "book": "BetRivers",
@@ -5481,7 +5962,8 @@
      "total": "154.5",
      "over_odds": "-115",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-115"
     },
     {
      "book": "BetMGM",
@@ -5491,7 +5973,9 @@
      "total": "155.5",
      "over_odds": "-110",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-115",
+     "under_odds": "-110"
     },
     {
      "book": "bet365",
@@ -5594,7 +6078,9 @@
      "total": "143.5",
      "over_odds": "-114",
      "moneyline_home": "-101",
-     "moneyline_away": "-120"
+     "moneyline_away": "-120",
+     "spread_other_odds": "-101",
+     "under_odds": "-106"
     },
     {
      "book": "FanDuel",
@@ -5604,7 +6090,9 @@
      "total": "143.5",
      "over_odds": "-112",
      "moneyline_home": "-106",
-     "moneyline_away": "-113"
+     "moneyline_away": "-113",
+     "spread_other_odds": "-104",
+     "under_odds": "-108"
     },
     {
      "book": "BetRivers",
@@ -5614,7 +6102,9 @@
      "total": "143.5",
      "over_odds": "-115",
      "moneyline_home": "-108",
-     "moneyline_away": "-115"
+     "moneyline_away": "-115",
+     "spread_other_odds": "+100",
+     "under_odds": "-108"
     },
     {
      "book": "BetMGM",
@@ -5624,7 +6114,9 @@
      "total": "143.5",
      "over_odds": "-115",
      "moneyline_home": "-105",
-     "moneyline_away": "-115"
+     "moneyline_away": "-115",
+     "spread_other_odds": "-102",
+     "under_odds": "-105"
     },
     {
      "book": "bet365",
@@ -5680,7 +6172,20 @@
    "public": [],
    "status": "books split",
    "note": "books off the consensus: Fanatics -1",
-   "reference_lines": [],
+   "reference_lines": [
+    {
+     "book": "Bovada",
+     "via": "Bovada public odds (reference, offshore)",
+     "spread": "Radford +1.5",
+     "spread_odds": "-120",
+     "total": "143.5",
+     "over_odds": "-115",
+     "under_odds": "-105",
+     "moneyline_home": "",
+     "moneyline_away": "-120",
+     "spread_other_odds": ""
+    }
+   ],
    "pinnacle_no_vig_home": "",
    "odds_api_matched": true
   },
@@ -5702,7 +6207,9 @@
      "total": "150.5",
      "over_odds": "-115",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-114",
+     "under_odds": "-105"
     },
     {
      "book": "FanDuel",
@@ -5712,7 +6219,9 @@
      "total": "150.5",
      "over_odds": "-114",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-114",
+     "under_odds": "-106"
     },
     {
      "book": "BetRivers",
@@ -5732,7 +6241,9 @@
      "total": "150.5",
      "over_odds": "-115",
      "moneyline_home": "-10000",
-     "moneyline_away": "+3300"
+     "moneyline_away": "+3300",
+     "spread_other_odds": "-110",
+     "under_odds": "-105"
     },
     {
      "book": "Caesars",
@@ -5778,7 +6289,20 @@
    "public": [],
    "status": "agree",
    "note": "",
-   "reference_lines": [],
+   "reference_lines": [
+    {
+     "book": "Bovada",
+     "via": "Bovada public odds (reference, offshore)",
+     "spread": "Indiana (#13) -36.5",
+     "spread_odds": "-105",
+     "total": "151.5",
+     "over_odds": "-105",
+     "under_odds": "-115",
+     "moneyline_home": "",
+     "moneyline_away": "",
+     "spread_other_odds": "-115"
+    }
+   ],
    "pinnacle_no_vig_home": "",
    "odds_api_matched": true
   },
@@ -5800,7 +6324,9 @@
      "total": "147.5",
      "over_odds": "-112",
      "moneyline_home": "-121",
-     "moneyline_away": "+101"
+     "moneyline_away": "+101",
+     "spread_other_odds": "-114",
+     "under_odds": "-108"
     },
     {
      "book": "FanDuel",
@@ -5810,7 +6336,9 @@
      "total": "147.5",
      "over_odds": "-110",
      "moneyline_home": "-122",
-     "moneyline_away": "+102"
+     "moneyline_away": "+102",
+     "spread_other_odds": "-110",
+     "under_odds": "-110"
     },
     {
      "book": "BetRivers",
@@ -5820,7 +6348,9 @@
      "total": "147.5",
      "over_odds": "-105",
      "moneyline_home": "-121",
-     "moneyline_away": "-103"
+     "moneyline_away": "-103",
+     "spread_other_odds": "-115",
+     "under_odds": "-120"
     },
     {
      "book": "BetMGM",
@@ -5830,7 +6360,8 @@
      "total": "147.5",
      "over_odds": "-110",
      "moneyline_home": "-115",
-     "moneyline_away": "-105"
+     "moneyline_away": "-105",
+     "under_odds": "-110"
     },
     {
      "book": "bet365",
@@ -5910,16 +6441,16 @@
      "book": "Pinnacle",
      "via": "The Odds API (Pinnacle, reference only)",
      "spread": "East Tennessee State Buccaneers -1.5",
-     "spread_odds": "-101",
-     "spread_other_odds": "-115",
+     "spread_odds": "-110",
+     "spread_other_odds": "-106",
      "total": "147",
      "over_odds": "-120",
      "under_odds": "-101",
-     "moneyline_home": "-112",
-     "moneyline_away": "-104"
+     "moneyline_home": "-122",
+     "moneyline_away": "+104"
     }
    ],
-   "pinnacle_no_vig_home": "51%",
+   "pinnacle_no_vig_home": "53%",
    "odds_api_matched": true
   },
   {
@@ -5940,7 +6471,9 @@
      "total": "165.5",
      "over_odds": "-110",
      "moneyline_home": "-428",
-     "moneyline_away": "+336"
+     "moneyline_away": "+336",
+     "spread_other_odds": "-109",
+     "under_odds": "-110"
     },
     {
      "book": "FanDuel",
@@ -5950,7 +6483,9 @@
      "total": "164.5",
      "over_odds": "-115",
      "moneyline_home": "-520",
-     "moneyline_away": "+390"
+     "moneyline_away": "+390",
+     "spread_other_odds": "-118",
+     "under_odds": "-105"
     },
     {
      "book": "BetRivers",
@@ -5960,7 +6495,8 @@
      "total": "166.5",
      "over_odds": "-110",
      "moneyline_home": "-560",
-     "moneyline_away": "+370"
+     "moneyline_away": "+370",
+     "spread_other_odds": "-112"
     },
     {
      "book": "BetMGM",
@@ -5970,7 +6506,9 @@
      "total": "165.5",
      "over_odds": "-110",
      "moneyline_home": "-475",
-     "moneyline_away": "+360"
+     "moneyline_away": "+360",
+     "spread_other_odds": "-118",
+     "under_odds": "-110"
     },
     {
      "book": "bet365",
@@ -6033,7 +6571,20 @@
    ],
    "status": "agree",
    "note": "",
-   "reference_lines": [],
+   "reference_lines": [
+    {
+     "book": "Bovada",
+     "via": "Bovada public odds (reference, offshore)",
+     "spread": "Georgia Tech -10.5",
+     "spread_odds": "-110",
+     "total": "165.5",
+     "over_odds": "-110",
+     "under_odds": "-110",
+     "moneyline_home": "-500",
+     "moneyline_away": "+360",
+     "spread_other_odds": "-110"
+    }
+   ],
    "pinnacle_no_vig_home": "",
    "odds_api_matched": true
   },
@@ -6055,7 +6606,9 @@
      "total": "132.5",
      "over_odds": "-108",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-105",
+     "under_odds": "-112"
     },
     {
      "book": "FanDuel",
@@ -6065,7 +6618,9 @@
      "total": "131.5",
      "over_odds": "-110",
      "moneyline_home": "-100000",
-     "moneyline_away": "+3500"
+     "moneyline_away": "+3500",
+     "spread_other_odds": "-102",
+     "under_odds": "-110"
     },
     {
      "book": "BetRivers",
@@ -6085,7 +6640,9 @@
      "total": "132.5",
      "over_odds": "-105",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-105",
+     "under_odds": "-115"
     },
     {
      "book": "bet365",
@@ -6178,7 +6735,9 @@
      "total": "153.5",
      "over_odds": "-113",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-114",
+     "under_odds": "-107"
     },
     {
      "book": "FanDuel",
@@ -6188,7 +6747,9 @@
      "total": "153.5",
      "over_odds": "-110",
      "moneyline_home": "-100000",
-     "moneyline_away": "+7000"
+     "moneyline_away": "+7000",
+     "spread_other_odds": "-110",
+     "under_odds": "-110"
     },
     {
      "book": "BetRivers",
@@ -6198,7 +6759,9 @@
      "total": "154.5",
      "over_odds": "-113",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-115",
+     "under_odds": "-110"
     },
     {
      "book": "BetMGM",
@@ -6208,7 +6771,9 @@
      "total": "153.5",
      "over_odds": "-110",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-118",
+     "under_odds": "-110"
     },
     {
      "book": "bet365",
@@ -6286,7 +6851,9 @@
      "total": "149.5",
      "over_odds": "-107",
      "moneyline_home": "-104",
-     "moneyline_away": "-116"
+     "moneyline_away": "-116",
+     "spread_other_odds": "+101",
+     "under_odds": "-113"
     },
     {
      "book": "FanDuel",
@@ -6296,7 +6863,9 @@
      "total": "148.5",
      "over_odds": "-115",
      "moneyline_home": "-108",
-     "moneyline_away": "-111"
+     "moneyline_away": "-111",
+     "spread_other_odds": "-102",
+     "under_odds": "-105"
     },
     {
      "book": "BetRivers",
@@ -6306,7 +6875,9 @@
      "total": "148.5",
      "over_odds": "-112",
      "moneyline_home": "-108",
-     "moneyline_away": "-115"
+     "moneyline_away": "-115",
+     "spread_other_odds": "+100",
+     "under_odds": "-112"
     },
     {
      "book": "BetMGM",
@@ -6316,7 +6887,8 @@
      "total": "149.5",
      "over_odds": "-105",
      "moneyline_home": "-105",
-     "moneyline_away": "-115"
+     "moneyline_away": "-115",
+     "under_odds": "-115"
     },
     {
      "book": "bet365",
@@ -6426,7 +6998,9 @@
      "total": "150.5",
      "over_odds": "-112",
      "moneyline_home": "-169",
-     "moneyline_away": "+139"
+     "moneyline_away": "+139",
+     "spread_other_odds": "-107",
+     "under_odds": "-108"
     },
     {
      "book": "FanDuel",
@@ -6436,7 +7010,9 @@
      "total": "150.5",
      "over_odds": "-115",
      "moneyline_home": "-160",
-     "moneyline_away": "+134"
+     "moneyline_away": "+134",
+     "spread_other_odds": "-110",
+     "under_odds": "-105"
     },
     {
      "book": "BetRivers",
@@ -6446,7 +7022,9 @@
      "total": "151.5",
      "over_odds": "-105",
      "moneyline_home": "-186",
-     "moneyline_away": "+145"
+     "moneyline_away": "+145",
+     "spread_other_odds": "-112",
+     "under_odds": "-120"
     },
     {
      "book": "BetMGM",
@@ -6456,7 +7034,9 @@
      "total": "150.5",
      "over_odds": "-110",
      "moneyline_home": "-170",
-     "moneyline_away": "+140"
+     "moneyline_away": "+140",
+     "spread_other_odds": "-110",
+     "under_odds": "-110"
     },
     {
      "book": "bet365",
@@ -6524,28 +7104,28 @@
      "book": "Pinnacle",
      "via": "Pinnacle public odds (reference, offshore)",
      "spread": "Chattanooga -3.5",
-     "spread_odds": "-108",
+     "spread_odds": "-104",
      "total": "151",
      "over_odds": "-109",
      "under_odds": "-111",
-     "moneyline_home": "-162",
-     "moneyline_away": "+138",
-     "spread_other_odds": "-108"
+     "moneyline_home": "-157",
+     "moneyline_away": "+134",
+     "spread_other_odds": "-112"
     },
     {
      "book": "Bovada",
      "via": "Bovada public odds (reference, offshore)",
      "spread": "Chattanooga -3.5",
-     "spread_odds": "-110",
+     "spread_odds": "-105",
      "total": "151",
      "over_odds": "-110",
      "under_odds": "-110",
-     "moneyline_home": "-165",
-     "moneyline_away": "+140",
-     "spread_other_odds": "-110"
+     "moneyline_home": "-160",
+     "moneyline_away": "+135",
+     "spread_other_odds": "-115"
     }
    ],
-   "pinnacle_no_vig_home": "60%",
+   "pinnacle_no_vig_home": "59%",
    "odds_api_matched": true
   },
   {
@@ -6566,7 +7146,9 @@
      "total": "172.5",
      "over_odds": "-113",
      "moneyline_home": "+111",
-     "moneyline_away": "-133"
+     "moneyline_away": "-133",
+     "spread_other_odds": "-119",
+     "under_odds": "-107"
     },
     {
      "book": "FanDuel",
@@ -6576,7 +7158,9 @@
      "total": "172.5",
      "over_odds": "-115",
      "moneyline_home": "+110",
-     "moneyline_away": "-132"
+     "moneyline_away": "-132",
+     "spread_other_odds": "-102",
+     "under_odds": "-105"
     },
     {
      "book": "BetRivers",
@@ -6586,7 +7170,9 @@
      "total": "172.5",
      "over_odds": "-114",
      "moneyline_home": "+116",
-     "moneyline_away": "-143"
+     "moneyline_away": "-143",
+     "spread_other_odds": "-125",
+     "under_odds": "-109"
     },
     {
      "book": "BetMGM",
@@ -6596,7 +7182,9 @@
      "total": "172.5",
      "over_odds": "-115",
      "moneyline_home": "+110",
-     "moneyline_away": "-135"
+     "moneyline_away": "-135",
+     "spread_other_odds": "-115",
+     "under_odds": "-105"
     },
     {
      "book": "bet365",
@@ -6667,10 +7255,10 @@
      "spread_odds": "-104",
      "spread_other_odds": "-112",
      "total": "173",
-     "over_odds": "-105",
-     "under_odds": "-115",
+     "over_odds": "-102",
+     "under_odds": "-119",
      "moneyline_home": "+116",
-     "moneyline_away": "-136"
+     "moneyline_away": "-135"
     }
    ],
    "pinnacle_no_vig_home": "45%",
@@ -6694,7 +7282,9 @@
      "total": "146.5",
      "over_odds": "-107",
      "moneyline_home": "-171",
-     "moneyline_away": "+141"
+     "moneyline_away": "+141",
+     "spread_other_odds": "-106",
+     "under_odds": "-113"
     },
     {
      "book": "FanDuel",
@@ -6704,7 +7294,9 @@
      "total": "145.5",
      "over_odds": "-115",
      "moneyline_home": "-172",
-     "moneyline_away": "+142"
+     "moneyline_away": "+142",
+     "spread_other_odds": "-102",
+     "under_odds": "-105"
     },
     {
      "book": "BetRivers",
@@ -6714,7 +7306,8 @@
      "total": "144.5",
      "over_odds": "-125",
      "moneyline_home": "-182",
-     "moneyline_away": "+145"
+     "moneyline_away": "+145",
+     "spread_other_odds": "-105"
     },
     {
      "book": "BetMGM",
@@ -6724,7 +7317,9 @@
      "total": "146.5",
      "over_odds": "-105",
      "moneyline_home": "-175",
-     "moneyline_away": "+145"
+     "moneyline_away": "+145",
+     "spread_other_odds": "-115",
+     "under_odds": "-115"
     },
     {
      "book": "bet365",
@@ -6834,7 +7429,9 @@
      "total": "133.5",
      "over_odds": "-107",
      "moneyline_home": "-8400",
-     "moneyline_away": "+2800"
+     "moneyline_away": "+2800",
+     "spread_other_odds": "-111",
+     "under_odds": "-113"
     },
     {
      "book": "FanDuel",
@@ -6844,7 +7441,9 @@
      "total": "134.5",
      "over_odds": "-110",
      "moneyline_home": "-8000",
-     "moneyline_away": "+2200"
+     "moneyline_away": "+2200",
+     "spread_other_odds": "-108",
+     "under_odds": "-110"
     },
     {
      "book": "BetRivers",
@@ -6854,7 +7453,8 @@
      "total": "136.5",
      "over_odds": "+105",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-112"
     },
     {
      "book": "BetMGM",
@@ -6864,7 +7464,9 @@
      "total": "133.5",
      "over_odds": "-115",
      "moneyline_home": "-10000",
-     "moneyline_away": "+2800"
+     "moneyline_away": "+2800",
+     "spread_other_odds": "-105",
+     "under_odds": "-105"
     },
     {
      "book": "bet365",
@@ -6920,7 +7522,20 @@
    "public": [],
    "status": "books split",
    "note": "books off the consensus: BetRivers 136.5, Bally Bet 136.5, Hard Rock 136.5",
-   "reference_lines": [],
+   "reference_lines": [
+    {
+     "book": "Bovada",
+     "via": "Bovada public odds (reference, offshore)",
+     "spread": "Boston College -23.5",
+     "spread_odds": "-110",
+     "total": "133.5",
+     "over_odds": "-105",
+     "under_odds": "-115",
+     "moneyline_home": "",
+     "moneyline_away": "",
+     "spread_other_odds": "-110"
+    }
+   ],
    "pinnacle_no_vig_home": "",
    "odds_api_matched": true
   },
@@ -6942,7 +7557,9 @@
      "total": "145.5",
      "over_odds": "-110",
      "moneyline_home": "-108",
-     "moneyline_away": "-112"
+     "moneyline_away": "-112",
+     "spread_other_odds": "+107",
+     "under_odds": "-110"
     },
     {
      "book": "FanDuel",
@@ -6952,7 +7569,9 @@
      "total": "145.5",
      "over_odds": "-115",
      "moneyline_home": "-111",
-     "moneyline_away": "-108"
+     "moneyline_away": "-108",
+     "spread_other_odds": "-120",
+     "under_odds": "-105"
     },
     {
      "book": "BetRivers",
@@ -6962,7 +7581,8 @@
      "total": "146.5",
      "over_odds": "-115",
      "moneyline_home": "-121",
-     "moneyline_away": "-103"
+     "moneyline_away": "-103",
+     "spread_other_odds": "-117"
     },
     {
      "book": "BetMGM",
@@ -6972,7 +7592,9 @@
      "total": "145.5",
      "over_odds": "-115",
      "moneyline_home": "-110",
-     "moneyline_away": "-110"
+     "moneyline_away": "-110",
+     "spread_other_odds": "+100",
+     "under_odds": "-105"
     },
     {
      "book": "Caesars",
@@ -7072,7 +7694,9 @@
      "total": "144.5",
      "over_odds": "-110",
      "moneyline_home": "+231",
-     "moneyline_away": "-286"
+     "moneyline_away": "-286",
+     "spread_other_odds": "-107",
+     "under_odds": "-110"
     },
     {
      "book": "FanDuel",
@@ -7082,7 +7706,9 @@
      "total": "144.5",
      "over_odds": "-110",
      "moneyline_home": "+215",
-     "moneyline_away": "-265"
+     "moneyline_away": "-265",
+     "spread_other_odds": "-110",
+     "under_odds": "-110"
     },
     {
      "book": "BetRivers",
@@ -7092,7 +7718,8 @@
      "total": "145.5",
      "over_odds": "-107",
      "moneyline_home": "+220",
-     "moneyline_away": "-286"
+     "moneyline_away": "-286",
+     "spread_other_odds": "-107"
     },
     {
      "book": "BetMGM",
@@ -7102,7 +7729,9 @@
      "total": "144.5",
      "over_odds": "-110",
      "moneyline_home": "+220",
-     "moneyline_away": "-275"
+     "moneyline_away": "-275",
+     "spread_other_odds": "-110",
+     "under_odds": "-110"
     },
     {
      "book": "bet365",
@@ -7218,7 +7847,9 @@
      "total": "158.5",
      "over_odds": "-108",
      "moneyline_home": "-177",
-     "moneyline_away": "+146"
+     "moneyline_away": "+146",
+     "spread_other_odds": "-104",
+     "under_odds": "-112"
     },
     {
      "book": "FanDuel",
@@ -7228,7 +7859,9 @@
      "total": "157.5",
      "over_odds": "-115",
      "moneyline_home": "-172",
-     "moneyline_away": "+142"
+     "moneyline_away": "+142",
+     "spread_other_odds": "-102",
+     "under_odds": "-105"
     },
     {
      "book": "BetRivers",
@@ -7238,7 +7871,9 @@
      "total": "157.5",
      "over_odds": "-114",
      "moneyline_home": "-186",
-     "moneyline_away": "+148"
+     "moneyline_away": "+148",
+     "spread_other_odds": "-107",
+     "under_odds": "-109"
     },
     {
      "book": "BetMGM",
@@ -7248,7 +7883,8 @@
      "total": "158.5",
      "over_odds": "-105",
      "moneyline_home": "-175",
-     "moneyline_away": "+145"
+     "moneyline_away": "+145",
+     "under_odds": "-115"
     },
     {
      "book": "bet365",
@@ -7346,7 +7982,9 @@
      "total": "6.5",
      "over_odds": "+105",
      "moneyline_home": "-110",
-     "moneyline_away": "-110"
+     "moneyline_away": "-110",
+     "spread_other_odds": "+220",
+     "under_odds": "-125"
     },
     {
      "book": "FanDuel",
@@ -7356,7 +7994,9 @@
      "total": "6.5",
      "over_odds": "+102",
      "moneyline_home": "-110",
-     "moneyline_away": "-110"
+     "moneyline_away": "-110",
+     "spread_other_odds": "+220",
+     "under_odds": "-124"
     },
     {
      "book": "BetRivers",
@@ -7366,7 +8006,9 @@
      "total": "6.5",
      "over_odds": "-104",
      "moneyline_home": "-107",
-     "moneyline_away": "-112"
+     "moneyline_away": "-112",
+     "spread_other_odds": "+220",
+     "under_odds": "-120"
     },
     {
      "book": "BetMGM",
@@ -7508,7 +8150,9 @@
      "total": "6.5",
      "over_odds": "-125",
      "moneyline_home": "-102",
-     "moneyline_away": "-118"
+     "moneyline_away": "-118",
+     "spread_other_odds": "+200",
+     "under_odds": "+105"
     },
     {
      "book": "FanDuel",
@@ -7518,7 +8162,9 @@
      "total": "6.5",
      "over_odds": "-122",
      "moneyline_home": "-104",
-     "moneyline_away": "-115"
+     "moneyline_away": "-115",
+     "spread_other_odds": "+210",
+     "under_odds": "+100"
     },
     {
      "book": "BetRivers",
@@ -7528,7 +8174,9 @@
      "total": "6.5",
      "over_odds": "-125",
      "moneyline_home": "+102",
-     "moneyline_away": "-120"
+     "moneyline_away": "-120",
+     "spread_other_odds": "+200",
+     "under_odds": "+102"
     },
     {
      "book": "BetMGM",
@@ -7538,7 +8186,9 @@
      "total": "6.5",
      "over_odds": "-125",
      "moneyline_home": "-102",
-     "moneyline_away": "-118"
+     "moneyline_away": "-118",
+     "spread_other_odds": "+200",
+     "under_odds": "+105"
     },
     {
      "book": "bet365",
@@ -7670,7 +8320,9 @@
      "total": "6.5",
      "over_odds": "+114",
      "moneyline_home": "+136",
-     "moneyline_away": "-162"
+     "moneyline_away": "-162",
+     "spread_other_odds": "+154",
+     "under_odds": "-135"
     },
     {
      "book": "FanDuel",
@@ -7680,7 +8332,9 @@
      "total": "5.5",
      "over_odds": "-138",
      "moneyline_home": "+136",
-     "moneyline_away": "-164"
+     "moneyline_away": "-164",
+     "spread_other_odds": "+152",
+     "under_odds": "+112"
     },
     {
      "book": "BetRivers",
@@ -7690,7 +8344,8 @@
      "total": "6.5",
      "over_odds": "+114",
      "moneyline_home": "+138",
-     "moneyline_away": "-165"
+     "moneyline_away": "-165",
+     "spread_other_odds": "+148"
     },
     {
      "book": "BetMGM",
@@ -7700,7 +8355,9 @@
      "total": "6",
      "over_odds": "-110",
      "moneyline_home": "+140",
-     "moneyline_away": "-170"
+     "moneyline_away": "-170",
+     "spread_other_odds": "+155",
+     "under_odds": "-110"
     },
     {
      "book": "bet365",
@@ -7781,19 +8438,31 @@
    "note": "books off the consensus: FanDuel 5.5, Hard Rock 5.5, FanDuel 5.5; Caesars total 6 vs consensus 6.5",
    "reference_lines": [
     {
+     "book": "Pinnacle",
+     "via": "Pinnacle public odds (reference, offshore)",
+     "spread": "Columbus Blue Jackets +1.5",
+     "spread_odds": "-181",
+     "total": "6",
+     "over_odds": "-115",
+     "under_odds": "+100",
+     "moneyline_home": "+147",
+     "moneyline_away": "-163",
+     "spread_other_odds": "+158"
+    },
+    {
      "book": "Bovada",
      "via": "Bovada public odds (reference, offshore)",
      "spread": "Columbus Blue Jackets +1.5",
      "spread_odds": "-183",
      "total": "6",
-     "over_odds": "-112",
-     "under_odds": "-108",
-     "moneyline_home": "+137",
-     "moneyline_away": "-163",
+     "over_odds": "-115",
+     "under_odds": "-105",
+     "moneyline_home": "+142",
+     "moneyline_away": "-168",
      "spread_other_odds": "+158"
     }
    ],
-   "pinnacle_no_vig_home": "",
+   "pinnacle_no_vig_home": "40%",
    "odds_api_matched": true
   },
   {
@@ -7814,7 +8483,9 @@
      "total": "6.5",
      "over_odds": "-110",
      "moneyline_home": "+136",
-     "moneyline_away": "-162"
+     "moneyline_away": "-162",
+     "spread_other_odds": "+154",
+     "under_odds": "-110"
     },
     {
      "book": "FanDuel",
@@ -7824,7 +8495,9 @@
      "total": "6.5",
      "over_odds": "-110",
      "moneyline_home": "+134",
-     "moneyline_away": "-162"
+     "moneyline_away": "-162",
+     "spread_other_odds": "+156",
+     "under_odds": "-110"
     },
     {
      "book": "BetRivers",
@@ -7834,7 +8507,9 @@
      "total": "6.5",
      "over_odds": "-107",
      "moneyline_home": "+133",
-     "moneyline_away": "-159"
+     "moneyline_away": "-159",
+     "spread_other_odds": "+148",
+     "under_odds": "-117"
     },
     {
      "book": "BetMGM",
@@ -7844,7 +8519,9 @@
      "total": "6.5",
      "over_odds": "-110",
      "moneyline_home": "+135",
-     "moneyline_away": "-160"
+     "moneyline_away": "-160",
+     "spread_other_odds": "+154",
+     "under_odds": "-110"
     },
     {
      "book": "bet365",
@@ -7976,7 +8653,9 @@
      "total": "6.5",
      "over_odds": "+114",
      "moneyline_home": "-245",
-     "moneyline_away": "+200"
+     "moneyline_away": "+200",
+     "spread_other_odds": "-125",
+     "under_odds": "-130"
     },
     {
      "book": "FanDuel",
@@ -7986,7 +8665,9 @@
      "total": "6.5",
      "over_odds": "+114",
      "moneyline_home": "-255",
-     "moneyline_away": "+205"
+     "moneyline_away": "+205",
+     "spread_other_odds": "-120",
+     "under_odds": "-140"
     },
     {
      "book": "BetRivers",
@@ -7996,7 +8677,9 @@
      "total": "6.5",
      "over_odds": "+108",
      "moneyline_home": "-245",
-     "moneyline_away": "+200"
+     "moneyline_away": "+200",
+     "spread_other_odds": "-134",
+     "under_odds": "-136"
     },
     {
      "book": "BetMGM",
@@ -8006,7 +8689,9 @@
      "total": "6",
      "over_odds": "-115",
      "moneyline_home": "-275",
-     "moneyline_away": "+220"
+     "moneyline_away": "+220",
+     "spread_other_odds": "-125",
+     "under_odds": "+100"
     },
     {
      "book": "bet365",
@@ -8093,19 +8778,31 @@
    "note": "Caesars total 6 vs consensus 6.5",
    "reference_lines": [
     {
+     "book": "Pinnacle",
+     "via": "Pinnacle public odds (reference, offshore)",
+     "spread": "Tampa Bay Lightning -1.5",
+     "spread_odds": "+114",
+     "total": "6",
+     "over_odds": "-112",
+     "under_odds": "-102",
+     "moneyline_home": "-230",
+     "moneyline_away": "+203",
+     "spread_other_odds": "-128"
+    },
+    {
      "book": "Bovada",
      "via": "Bovada public odds (reference, offshore)",
      "spread": "Tampa Bay Lightning -1.5",
-     "spread_odds": "+105",
-     "total": "6.5",
-     "over_odds": "+112",
-     "under_odds": "-133",
-     "moneyline_home": "-225",
-     "moneyline_away": "+185",
-     "spread_other_odds": "-125"
+     "spread_odds": "+112",
+     "total": "6",
+     "over_odds": "-117",
+     "under_odds": "-103",
+     "moneyline_home": "-240",
+     "moneyline_away": "+200",
+     "spread_other_odds": "-133"
     }
    ],
-   "pinnacle_no_vig_home": "",
+   "pinnacle_no_vig_home": "68%",
    "odds_api_matched": true
   },
   {
@@ -8126,7 +8823,9 @@
      "total": "5.5",
      "over_odds": "-125",
      "moneyline_home": "-155",
-     "moneyline_away": "+130"
+     "moneyline_away": "+130",
+     "spread_other_odds": "-205",
+     "under_odds": "+105"
     },
     {
      "book": "FanDuel",
@@ -8136,7 +8835,9 @@
      "total": "5.5",
      "over_odds": "-134",
      "moneyline_home": "-152",
-     "moneyline_away": "+126"
+     "moneyline_away": "+126",
+     "spread_other_odds": "-215",
+     "under_odds": "+110"
     },
     {
      "book": "BetRivers",
@@ -8146,7 +8847,8 @@
      "total": "6.5",
      "over_odds": "+116",
      "moneyline_home": "-152",
-     "moneyline_away": "+128"
+     "moneyline_away": "+128",
+     "spread_other_odds": "-210"
     },
     {
      "book": "BetMGM",
@@ -8156,7 +8858,9 @@
      "total": "6",
      "over_odds": "-105",
      "moneyline_home": "-155",
-     "moneyline_away": "+125"
+     "moneyline_away": "+125",
+     "spread_other_odds": "-210",
+     "under_odds": "-118"
     },
     {
      "book": "bet365",
@@ -8243,19 +8947,31 @@
    "note": "books off the consensus: BetRivers 6.5, Bally Bet 6.5; Caesars total 6 vs consensus 5.5",
    "reference_lines": [
     {
-     "book": "Bovada",
-     "via": "Bovada public odds (reference, offshore)",
+     "book": "Pinnacle",
+     "via": "Pinnacle public odds (reference, offshore)",
      "spread": "Detroit Red Wings -1.5",
      "spread_odds": "+173",
      "total": "6",
+     "over_odds": "+101",
+     "under_odds": "-116",
+     "moneyline_home": "-144",
+     "moneyline_away": "+130",
+     "spread_other_odds": "-198"
+    },
+    {
+     "book": "Bovada",
+     "via": "Bovada public odds (reference, offshore)",
+     "spread": "Detroit Red Wings -1.5",
+     "spread_odds": "+170",
+     "total": "6",
      "over_odds": "",
      "under_odds": "-120",
-     "moneyline_home": "-145",
-     "moneyline_away": "+125",
-     "spread_other_odds": "-205"
+     "moneyline_home": "-147",
+     "moneyline_away": "+127",
+     "spread_other_odds": "-200"
     }
    ],
-   "pinnacle_no_vig_home": "",
+   "pinnacle_no_vig_home": "58%",
    "odds_api_matched": true
   },
   {
@@ -8276,7 +8992,9 @@
      "total": "178.5",
      "over_odds": "-113",
      "moneyline_home": "-890",
-     "moneyline_away": "+640"
+     "moneyline_away": "+640",
+     "spread_other_odds": "-104",
+     "under_odds": "-107"
     },
     {
      "book": "FanDuel",
@@ -8286,7 +9004,9 @@
      "total": "178.5",
      "over_odds": "-115",
      "moneyline_home": "-1050",
-     "moneyline_away": "+720"
+     "moneyline_away": "+720",
+     "spread_other_odds": "-102",
+     "under_odds": "-105"
     },
     {
      "book": "BetRivers",
@@ -8306,7 +9026,9 @@
      "total": "178.5",
      "over_odds": "-115",
      "moneyline_home": "-900",
-     "moneyline_away": "+625"
+     "moneyline_away": "+625",
+     "spread_other_odds": "-105",
+     "under_odds": "-105"
     },
     {
      "book": "bet365",
@@ -8393,7 +9115,7 @@
      "via": "Bovada public odds (reference, offshore)",
      "spread": "Tennessee Tech -13",
      "spread_odds": "-110",
-     "total": "178.5",
+     "total": "178",
      "over_odds": "-110",
      "under_odds": "-110",
      "moneyline_home": "-950",
@@ -8422,7 +9144,9 @@
      "total": "151.5",
      "over_odds": "-108",
      "moneyline_home": "-344",
-     "moneyline_away": "+275"
+     "moneyline_away": "+275",
+     "spread_other_odds": "-108",
+     "under_odds": "-112"
     },
     {
      "book": "FanDuel",
@@ -8432,7 +9156,9 @@
      "total": "151.5",
      "over_odds": "-110",
      "moneyline_home": "-345",
-     "moneyline_away": "+275"
+     "moneyline_away": "+275",
+     "spread_other_odds": "-102",
+     "under_odds": "-110"
     },
     {
      "book": "BetRivers",
@@ -8442,7 +9168,8 @@
      "total": "151.5",
      "over_odds": "-104",
      "moneyline_home": "-375",
-     "moneyline_away": "+275"
+     "moneyline_away": "+275",
+     "under_odds": "-114"
     },
     {
      "book": "BetMGM",
@@ -8452,7 +9179,9 @@
      "total": "151.5",
      "over_odds": "-110",
      "moneyline_home": "-350",
-     "moneyline_away": "+275"
+     "moneyline_away": "+275",
+     "spread_other_odds": "-105",
+     "under_odds": "-110"
     },
     {
      "book": "bet365",
@@ -8556,7 +9285,9 @@
      "total": "218.5",
      "over_odds": "-111",
      "moneyline_home": "-131",
-     "moneyline_away": "+111"
+     "moneyline_away": "+111",
+     "spread_other_odds": "-111",
+     "under_odds": "-109"
     },
     {
      "book": "FanDuel",
@@ -8566,7 +9297,9 @@
      "total": "218.5",
      "over_odds": "-110",
      "moneyline_home": "-136",
-     "moneyline_away": "+116"
+     "moneyline_away": "+116",
+     "spread_other_odds": "-105",
+     "under_odds": "-110"
     },
     {
      "book": "BetRivers",
@@ -8576,7 +9309,8 @@
      "total": "217.5",
      "over_odds": "-115",
      "moneyline_home": "-139",
-     "moneyline_away": "+114"
+     "moneyline_away": "+114",
+     "spread_other_odds": "-118"
     },
     {
      "book": "BetMGM",
@@ -8585,8 +9319,10 @@
      "spread_odds": "-110",
      "total": "218.5",
      "over_odds": "-112",
-     "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_home": "-140",
+     "moneyline_away": "+115",
+     "spread_other_odds": "-108",
+     "under_odds": "-108"
     },
     {
      "book": "bet365",
@@ -8670,28 +9406,28 @@
      "book": "Pinnacle",
      "via": "Pinnacle public odds (reference, offshore)",
      "spread": "Oklahoma City Thunder -2.5",
-     "spread_odds": "-105",
+     "spread_odds": "-104",
      "total": "218.5",
      "over_odds": "-114",
      "under_odds": "-101",
-     "moneyline_home": "-134",
-     "moneyline_away": "+119",
-     "spread_other_odds": "-107"
+     "moneyline_home": "-132",
+     "moneyline_away": "+117",
+     "spread_other_odds": "-109"
     },
     {
      "book": "Bovada",
      "via": "Bovada public odds (reference, offshore)",
      "spread": "Oklahoma City Thunder -2.5",
-     "spread_odds": "-110",
+     "spread_odds": "-105",
      "total": "219",
      "over_odds": "-110",
      "under_odds": "-110",
      "moneyline_home": "-135",
      "moneyline_away": "+115",
-     "spread_other_odds": "-110"
+     "spread_other_odds": "-115"
     }
    ],
-   "pinnacle_no_vig_home": "56%",
+   "pinnacle_no_vig_home": "55%",
    "odds_api_matched": true
   },
   {
@@ -8712,7 +9448,9 @@
      "total": "140.5",
      "over_odds": "-106",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-114",
+     "under_odds": "-114"
     },
     {
      "book": "FanDuel",
@@ -8722,7 +9460,9 @@
      "total": "139.5",
      "over_odds": "-115",
      "moneyline_home": "-100000",
-     "moneyline_away": "+5500"
+     "moneyline_away": "+5500",
+     "spread_other_odds": "-104",
+     "under_odds": "-105"
     },
     {
      "book": "BetRivers",
@@ -8732,7 +9472,9 @@
      "total": "140.5",
      "over_odds": "-107",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-112",
+     "under_odds": "-115"
     },
     {
      "book": "BetMGM",
@@ -8742,7 +9484,9 @@
      "total": "140.5",
      "over_odds": "-105",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-115",
+     "under_odds": "-115"
     },
     {
      "book": "bet365",
@@ -8851,7 +9595,9 @@
      "total": "144.5",
      "over_odds": "-112",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-107",
+     "under_odds": "-108"
     },
     {
      "book": "FanDuel",
@@ -8861,7 +9607,9 @@
      "total": "144.5",
      "over_odds": "-110",
      "moneyline_home": "-50000",
-     "moneyline_away": "+3500"
+     "moneyline_away": "+3500",
+     "spread_other_odds": "-108",
+     "under_odds": "-110"
     },
     {
      "book": "BetRivers",
@@ -8881,7 +9629,9 @@
      "total": "144.5",
      "over_odds": "-110",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-115",
+     "under_odds": "-110"
     },
     {
      "book": "bet365",
@@ -8937,7 +9687,20 @@
    "public": [],
    "status": "books split",
    "note": "books off the consensus: BetRivers 141.5, Bally Bet 141.5, Hard Rock 141.5",
-   "reference_lines": [],
+   "reference_lines": [
+    {
+     "book": "Bovada",
+     "via": "Bovada public odds (reference, offshore)",
+     "spread": "Missouri -29.5",
+     "spread_odds": "-115",
+     "total": "144.5",
+     "over_odds": "-110",
+     "under_odds": "-110",
+     "moneyline_home": "",
+     "moneyline_away": "",
+     "spread_other_odds": "-105"
+    }
+   ],
    "pinnacle_no_vig_home": "",
    "odds_api_matched": true
   },
@@ -8959,7 +9722,9 @@
      "total": "149.5",
      "over_odds": "-105",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-108",
+     "under_odds": "-115"
     },
     {
      "book": "FanDuel",
@@ -8969,7 +9734,9 @@
      "total": "148.5",
      "over_odds": "-110",
      "moneyline_home": "-10000",
-     "moneyline_away": "+2200"
+     "moneyline_away": "+2200",
+     "spread_other_odds": "-110",
+     "under_odds": "-110"
     },
     {
      "book": "BetRivers",
@@ -8979,7 +9746,9 @@
      "total": "148.5",
      "over_odds": "-107",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-117",
+     "under_odds": "-117"
     },
     {
      "book": "BetMGM",
@@ -8989,7 +9758,9 @@
      "total": "148.5",
      "over_odds": "-115",
      "moneyline_home": "-10000",
-     "moneyline_away": "+2800"
+     "moneyline_away": "+2800",
+     "spread_other_odds": "-105",
+     "under_odds": "-105"
     },
     {
      "book": "bet365",
@@ -9045,7 +9816,20 @@
    "public": [],
    "status": "agree",
    "note": "",
-   "reference_lines": [],
+   "reference_lines": [
+    {
+     "book": "Bovada",
+     "via": "Bovada public odds (reference, offshore)",
+     "spread": "TCU -24.5",
+     "spread_odds": "-110",
+     "total": "148.5",
+     "over_odds": "-115",
+     "under_odds": "-105",
+     "moneyline_home": "-100000",
+     "moneyline_away": "+2500",
+     "spread_other_odds": "-110"
+    }
+   ],
    "pinnacle_no_vig_home": "",
    "odds_api_matched": true
   },
@@ -9067,7 +9851,9 @@
      "total": "160.5",
      "over_odds": "-115",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-107",
+     "under_odds": "-105"
     },
     {
      "book": "FanDuel",
@@ -9077,7 +9863,9 @@
      "total": "160.5",
      "over_odds": "-110",
      "moneyline_home": "-2500",
-     "moneyline_away": "+1100"
+     "moneyline_away": "+1100",
+     "spread_other_odds": "-102",
+     "under_odds": "-110"
     },
     {
      "book": "BetRivers",
@@ -9087,7 +9875,8 @@
      "total": "160.5",
      "over_odds": "-112",
      "moneyline_home": "-2500",
-     "moneyline_away": "+950"
+     "moneyline_away": "+950",
+     "under_odds": "-112"
     },
     {
      "book": "BetMGM",
@@ -9097,7 +9886,9 @@
      "total": "160.5",
      "over_odds": "-115",
      "moneyline_home": "-2000",
-     "moneyline_away": "+1000"
+     "moneyline_away": "+1000",
+     "spread_other_odds": "-102",
+     "under_odds": "-105"
     },
     {
      "book": "bet365",
@@ -9165,11 +9956,11 @@
      "book": "Pinnacle",
      "via": "The Odds API (Pinnacle, reference only)",
      "spread": "Memphis Tigers -17",
-     "spread_odds": "-108",
-     "spread_other_odds": "-108",
+     "spread_odds": "-104",
+     "spread_other_odds": "-112",
      "total": "161",
-     "over_odds": "-111",
-     "under_odds": "-109",
+     "over_odds": "-110",
+     "under_odds": "-110",
      "moneyline_home": "",
      "moneyline_away": ""
     }
@@ -9195,7 +9986,9 @@
      "total": "142.5",
      "over_odds": "-111",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-106",
+     "under_odds": "-109"
     },
     {
      "book": "FanDuel",
@@ -9205,7 +9998,9 @@
      "total": "142.5",
      "over_odds": "-110",
      "moneyline_home": "-20000",
-     "moneyline_away": "+2500"
+     "moneyline_away": "+2500",
+     "spread_other_odds": "-104",
+     "under_odds": "-110"
     },
     {
      "book": "BetRivers",
@@ -9215,7 +10010,9 @@
      "total": "141.5",
      "over_odds": "-118",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-104",
+     "under_odds": "-106"
     },
     {
      "book": "BetMGM",
@@ -9225,7 +10022,9 @@
      "total": "142.5",
      "over_odds": "-110",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-105",
+     "under_odds": "-110"
     },
     {
      "book": "bet365",
@@ -9316,7 +10115,9 @@
      "total": "143.5",
      "over_odds": "-114",
      "moneyline_home": "-553",
-     "moneyline_away": "+423"
+     "moneyline_away": "+423",
+     "spread_other_odds": "-108",
+     "under_odds": "-106"
     },
     {
      "book": "FanDuel",
@@ -9326,7 +10127,9 @@
      "total": "143.5",
      "over_odds": "-115",
      "moneyline_home": "-650",
-     "moneyline_away": "+480"
+     "moneyline_away": "+480",
+     "spread_other_odds": "-102",
+     "under_odds": "-105"
     },
     {
      "book": "BetRivers",
@@ -9346,7 +10149,9 @@
      "total": "143.5",
      "over_odds": "-115",
      "moneyline_home": "-600",
-     "moneyline_away": "+425"
+     "moneyline_away": "+425",
+     "spread_other_odds": "-105",
+     "under_odds": "-105"
     },
     {
      "book": "bet365",
@@ -9444,7 +10249,9 @@
      "total": "150.5",
      "over_odds": "-112",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-109",
+     "under_odds": "-108"
     },
     {
      "book": "FanDuel",
@@ -9454,7 +10261,9 @@
      "total": "150.5",
      "over_odds": "-110",
      "moneyline_home": "-30000",
-     "moneyline_away": "+3500"
+     "moneyline_away": "+3500",
+     "spread_other_odds": "-102",
+     "under_odds": "-110"
     },
     {
      "book": "BetRivers",
@@ -9464,7 +10273,8 @@
      "total": "150.5",
      "over_odds": "-107",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "under_odds": "-113"
     },
     {
      "book": "BetMGM",
@@ -9552,7 +10362,9 @@
      "total": "5.5",
      "over_odds": "-115",
      "moneyline_home": "-245",
-     "moneyline_away": "+200"
+     "moneyline_away": "+200",
+     "spread_other_odds": "-142",
+     "under_odds": "-105"
     },
     {
      "book": "FanDuel",
@@ -9562,7 +10374,9 @@
      "total": "5.5",
      "over_odds": "-118",
      "moneyline_home": "-240",
-     "moneyline_away": "+195"
+     "moneyline_away": "+195",
+     "spread_other_odds": "-138",
+     "under_odds": "-104"
     },
     {
      "book": "BetRivers",
@@ -9572,7 +10386,9 @@
      "total": "5.5",
      "over_odds": "-115",
      "moneyline_home": "-245",
-     "moneyline_away": "+200"
+     "moneyline_away": "+200",
+     "spread_other_odds": "-132",
+     "under_odds": "-106"
     },
     {
      "book": "BetMGM",
@@ -9582,7 +10398,9 @@
      "total": "5.5",
      "over_odds": "-115",
      "moneyline_home": "-235",
-     "moneyline_away": "+200"
+     "moneyline_away": "+200",
+     "spread_other_odds": "-145",
+     "under_odds": "-105"
     },
     {
      "book": "bet365",
@@ -9714,7 +10532,9 @@
      "total": "5.5",
      "over_odds": "-135",
      "moneyline_home": "-192",
-     "moneyline_away": "+160"
+     "moneyline_away": "+160",
+     "spread_other_odds": "-162",
+     "under_odds": "+114"
     },
     {
      "book": "FanDuel",
@@ -9724,7 +10544,9 @@
      "total": "5.5",
      "over_odds": "-138",
      "moneyline_home": "-200",
-     "moneyline_away": "+164"
+     "moneyline_away": "+164",
+     "spread_other_odds": "-158",
+     "under_odds": "+112"
     },
     {
      "book": "BetRivers",
@@ -9734,7 +10556,9 @@
      "total": "5.5",
      "over_odds": "-130",
      "moneyline_home": "-195",
-     "moneyline_away": "+163"
+     "moneyline_away": "+163",
+     "spread_other_odds": "-159",
+     "under_odds": "+108"
     },
     {
      "book": "BetMGM",
@@ -9744,7 +10568,9 @@
      "total": "6",
      "over_odds": "-110",
      "moneyline_home": "-190",
-     "moneyline_away": "+155"
+     "moneyline_away": "+155",
+     "spread_other_odds": "-160",
+     "under_odds": "-110"
     },
     {
      "book": "bet365",
@@ -9876,7 +10702,9 @@
      "total": "6.5",
      "over_odds": "+114",
      "moneyline_home": "-155",
-     "moneyline_away": "+130"
+     "moneyline_away": "+130",
+     "spread_other_odds": "-205",
+     "under_odds": "-135"
     },
     {
      "book": "FanDuel",
@@ -9886,7 +10714,9 @@
      "total": "6.5",
      "over_odds": "+112",
      "moneyline_home": "-154",
-     "moneyline_away": "+128"
+     "moneyline_away": "+128",
+     "spread_other_odds": "-205",
+     "under_odds": "-138"
     },
     {
      "book": "BetRivers",
@@ -9896,7 +10726,9 @@
      "total": "6.5",
      "over_odds": "+104",
      "moneyline_home": "-150",
-     "moneyline_away": "+128"
+     "moneyline_away": "+128",
+     "spread_other_odds": "-200",
+     "under_odds": "-129"
     },
     {
      "book": "BetMGM",
@@ -9906,7 +10738,9 @@
      "total": "6",
      "over_odds": "-115",
      "moneyline_home": "-155",
-     "moneyline_away": "+125"
+     "moneyline_away": "+125",
+     "spread_other_odds": "-200",
+     "under_odds": "-105"
     },
     {
      "book": "bet365",
@@ -10038,7 +10872,9 @@
      "total": "159.5",
      "over_odds": "-110",
      "moneyline_home": "-182",
-     "moneyline_away": "+150"
+     "moneyline_away": "+150",
+     "spread_other_odds": "-103",
+     "under_odds": "-110"
     },
     {
      "book": "FanDuel",
@@ -10048,7 +10884,9 @@
      "total": "158.5",
      "over_odds": "-115",
      "moneyline_home": "-188",
-     "moneyline_away": "+155"
+     "moneyline_away": "+155",
+     "spread_other_odds": "-114",
+     "under_odds": "-105"
     },
     {
      "book": "BetRivers",
@@ -10058,7 +10896,8 @@
      "total": "159.5",
      "over_odds": "-113",
      "moneyline_home": "-186",
-     "moneyline_away": "+145"
+     "moneyline_away": "+145",
+     "under_odds": "-110"
     },
     {
      "book": "BetMGM",
@@ -10068,7 +10907,9 @@
      "total": "159.5",
      "over_odds": "-110",
      "moneyline_home": "-185",
-     "moneyline_away": "+150"
+     "moneyline_away": "+150",
+     "spread_other_odds": "-118",
+     "under_odds": "-110"
     },
     {
      "book": "bet365",
@@ -10194,7 +11035,9 @@
      "total": "146.5",
      "over_odds": "-114",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-106",
+     "under_odds": "-106"
     },
     {
      "book": "FanDuel",
@@ -10204,7 +11047,9 @@
      "total": "146.5",
      "over_odds": "-112",
      "moneyline_home": "-100000",
-     "moneyline_away": "+3500"
+     "moneyline_away": "+3500",
+     "spread_other_odds": "-108",
+     "under_odds": "-108"
     },
     {
      "book": "BetRivers",
@@ -10224,7 +11069,9 @@
      "total": "147.5",
      "over_odds": "-105",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-110",
+     "under_odds": "-115"
     },
     {
      "book": "bet365",
@@ -10280,7 +11127,20 @@
    "public": [],
    "status": "books split",
    "note": "books off the consensus: BetRivers 148.5, Bally Bet 148.5, Hard Rock 148.5",
-   "reference_lines": [],
+   "reference_lines": [
+    {
+     "book": "Bovada",
+     "via": "Bovada public odds (reference, offshore)",
+     "spread": "Auburn -31.5",
+     "spread_odds": "-105",
+     "total": "146.5",
+     "over_odds": "-115",
+     "under_odds": "-105",
+     "moneyline_home": "",
+     "moneyline_away": "",
+     "spread_other_odds": "-115"
+    }
+   ],
    "pinnacle_no_vig_home": "",
    "odds_api_matched": true
   },
@@ -10302,7 +11162,9 @@
      "total": "147.5",
      "over_odds": "-111",
      "moneyline_home": "-156",
-     "moneyline_away": "+129"
+     "moneyline_away": "+129",
+     "spread_other_odds": "-105",
+     "under_odds": "-109"
     },
     {
      "book": "FanDuel",
@@ -10312,7 +11174,9 @@
      "total": "147.5",
      "over_odds": "-110",
      "moneyline_home": "-150",
-     "moneyline_away": "+125"
+     "moneyline_away": "+125",
+     "spread_other_odds": "-105",
+     "under_odds": "-110"
     },
     {
      "book": "BetRivers",
@@ -10322,7 +11186,8 @@
      "total": "148.5",
      "over_odds": "+110",
      "moneyline_home": "-155",
-     "moneyline_away": "+128"
+     "moneyline_away": "+128",
+     "spread_other_odds": "-104"
     },
     {
      "book": "BetMGM",
@@ -10332,7 +11197,9 @@
      "total": "147.5",
      "over_odds": "-110",
      "moneyline_home": "-155",
-     "moneyline_away": "+125"
+     "moneyline_away": "+125",
+     "spread_other_odds": "-118",
+     "under_odds": "-110"
     },
     {
      "book": "bet365",
@@ -10583,7 +11450,9 @@
      "total": "149.5",
      "over_odds": "-107",
      "moneyline_home": "-475",
-     "moneyline_away": "+369"
+     "moneyline_away": "+369",
+     "spread_other_odds": "-114",
+     "under_odds": "-113"
     },
     {
      "book": "FanDuel",
@@ -10593,7 +11462,9 @@
      "total": "149.5",
      "over_odds": "-110",
      "moneyline_home": "-520",
-     "moneyline_away": "+390"
+     "moneyline_away": "+390",
+     "spread_other_odds": "-102",
+     "under_odds": "-110"
     },
     {
      "book": "BetRivers",
@@ -10613,7 +11484,9 @@
      "total": "149.5",
      "over_odds": "-105",
      "moneyline_home": "-500",
-     "moneyline_away": "+375"
+     "moneyline_away": "+375",
+     "spread_other_odds": "-115",
+     "under_odds": "-115"
     },
     {
      "book": "bet365",
@@ -10723,7 +11596,9 @@
      "total": "141.5",
      "over_odds": "-110",
      "moneyline_home": "-2800",
-     "moneyline_away": "+1520"
+     "moneyline_away": "+1520",
+     "spread_other_odds": "-114",
+     "under_odds": "-110"
     },
     {
      "book": "FanDuel",
@@ -10733,7 +11608,9 @@
      "total": "141.5",
      "over_odds": "-110",
      "moneyline_home": "-3500",
-     "moneyline_away": "+1280"
+     "moneyline_away": "+1280",
+     "spread_other_odds": "-110",
+     "under_odds": "-110"
     },
     {
      "book": "BetRivers",
@@ -10743,7 +11620,9 @@
      "total": "141.5",
      "over_odds": "-113",
      "moneyline_home": "-10000",
-     "moneyline_away": "+1400"
+     "moneyline_away": "+1400",
+     "spread_other_odds": "-114",
+     "under_odds": "-110"
     },
     {
      "book": "BetMGM",
@@ -10753,7 +11632,8 @@
      "total": "141.5",
      "over_odds": "-110",
      "moneyline_home": "-3000",
-     "moneyline_away": "+1250"
+     "moneyline_away": "+1250",
+     "under_odds": "-110"
     },
     {
      "book": "bet365",
@@ -10851,7 +11731,9 @@
      "total": "160.5",
      "over_odds": "-110",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-109",
+     "under_odds": "-110"
     },
     {
      "book": "FanDuel",
@@ -10861,7 +11743,9 @@
      "total": "160.5",
      "over_odds": "-110",
      "moneyline_home": "-30000",
-     "moneyline_away": "+3500"
+     "moneyline_away": "+3500",
+     "spread_other_odds": "-105",
+     "under_odds": "-110"
     },
     {
      "book": "BetRivers",
@@ -10871,7 +11755,9 @@
      "total": "160.5",
      "over_odds": "-114",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-109",
+     "under_odds": "-109"
     },
     {
      "book": "BetMGM",
@@ -10881,7 +11767,9 @@
      "total": "160.5",
      "over_odds": "-110",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-105",
+     "under_odds": "-110"
     },
     {
      "book": "bet365",
@@ -10980,11 +11868,13 @@
      "book": "DraftKings",
      "via": "Action Network",
      "spread": "Utah Utes -15.5",
-     "spread_odds": "",
+     "spread_odds": "-106",
      "total": "148.5",
      "over_odds": "-111",
-     "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_home": "-1640",
+     "moneyline_away": "+1040",
+     "spread_other_odds": "-114",
+     "under_odds": "-109"
     },
     {
      "book": "FanDuel",
@@ -10994,7 +11884,9 @@
      "total": "147.5",
      "over_odds": "-115",
      "moneyline_home": "-1700",
-     "moneyline_away": "+920"
+     "moneyline_away": "+920",
+     "spread_other_odds": "-102",
+     "under_odds": "-105"
     },
     {
      "book": "BetRivers",
@@ -11004,7 +11896,8 @@
      "total": "147.5",
      "over_odds": "-112",
      "moneyline_home": "-2500",
-     "moneyline_away": "+950"
+     "moneyline_away": "+950",
+     "under_odds": "-112"
     },
     {
      "book": "BetMGM",
@@ -11014,7 +11907,9 @@
      "total": "148.5",
      "over_odds": "-110",
      "moneyline_home": "-1600",
-     "moneyline_away": "+850"
+     "moneyline_away": "+850",
+     "spread_other_odds": "-118",
+     "under_odds": "-110"
     },
     {
      "book": "bet365",
@@ -11124,7 +12019,9 @@
      "total": "6.5",
      "over_odds": "-130",
      "moneyline_home": "+102",
-     "moneyline_away": "-122"
+     "moneyline_away": "-122",
+     "spread_other_odds": "+200",
+     "under_odds": "+110"
     },
     {
      "book": "FanDuel",
@@ -11134,7 +12031,9 @@
      "total": "6.5",
      "over_odds": "-124",
      "moneyline_home": "+102",
-     "moneyline_away": "-122"
+     "moneyline_away": "-122",
+     "spread_other_odds": "+194",
+     "under_odds": "+102"
     },
     {
      "book": "BetRivers",
@@ -11144,7 +12043,9 @@
      "total": "6.5",
      "over_odds": "-127",
      "moneyline_home": "+100",
-     "moneyline_away": "-118"
+     "moneyline_away": "-118",
+     "spread_other_odds": "+190",
+     "under_odds": "+102"
     },
     {
      "book": "BetMGM",
@@ -11154,7 +12055,9 @@
      "total": "6.5",
      "over_odds": "-135",
      "moneyline_home": "+100",
-     "moneyline_away": "-120"
+     "moneyline_away": "-120",
+     "spread_other_odds": "+190",
+     "under_odds": "+110"
     },
     {
      "book": "bet365",
@@ -11241,6 +12144,18 @@
    "note": "",
    "reference_lines": [
     {
+     "book": "Pinnacle",
+     "via": "Pinnacle public odds (reference, offshore)",
+     "spread": "Anaheim Ducks +1.5",
+     "spread_odds": "-232",
+     "total": "6.5",
+     "over_odds": "-129",
+     "under_odds": "+113",
+     "moneyline_home": "+106",
+     "moneyline_away": "-117",
+     "spread_other_odds": "+200"
+    },
+    {
      "book": "Bovada",
      "via": "Bovada public odds (reference, offshore)",
      "spread": "Anaheim Ducks +1.5",
@@ -11248,12 +12163,12 @@
      "total": "6.5",
      "over_odds": "-130",
      "under_odds": "+110",
-     "moneyline_home": "",
-     "moneyline_away": "-120",
+     "moneyline_home": "+102",
+     "moneyline_away": "-122",
      "spread_other_odds": "+195"
     }
    ],
-   "pinnacle_no_vig_home": "",
+   "pinnacle_no_vig_home": "47%",
    "odds_api_matched": true
   },
   {
@@ -11274,7 +12189,9 @@
      "total": "6.5",
      "over_odds": "-130",
      "moneyline_home": "+102",
-     "moneyline_away": "-122"
+     "moneyline_away": "-122",
+     "spread_other_odds": "+190",
+     "under_odds": "+110"
     },
     {
      "book": "FanDuel",
@@ -11284,7 +12201,9 @@
      "total": "6.5",
      "over_odds": "-128",
      "moneyline_home": "+104",
-     "moneyline_away": "-125"
+     "moneyline_away": "-125",
+     "spread_other_odds": "+194",
+     "under_odds": "+104"
     },
     {
      "book": "BetRivers",
@@ -11294,7 +12213,9 @@
      "total": "6.5",
      "over_odds": "-125",
      "moneyline_home": "+106",
-     "moneyline_away": "-124"
+     "moneyline_away": "-124",
+     "spread_other_odds": "+185",
+     "under_odds": "+100"
     },
     {
      "book": "BetMGM",
@@ -11304,7 +12225,9 @@
      "total": "6.5",
      "over_odds": "-135",
      "moneyline_home": "+105",
-     "moneyline_away": "-125"
+     "moneyline_away": "-125",
+     "spread_other_odds": "+190",
+     "under_odds": "+110"
     },
     {
      "book": "bet365",
@@ -11436,7 +12359,9 @@
      "total": "163.5",
      "over_odds": "-110",
      "moneyline_home": "-650",
-     "moneyline_away": "+487"
+     "moneyline_away": "+487",
+     "spread_other_odds": "-117",
+     "under_odds": "-110"
     },
     {
      "book": "FanDuel",
@@ -11446,7 +12371,9 @@
      "total": "163.5",
      "over_odds": "-115",
      "moneyline_home": "-650",
-     "moneyline_away": "+470"
+     "moneyline_away": "+470",
+     "spread_other_odds": "-102",
+     "under_odds": "-105"
     },
     {
      "book": "BetRivers",
@@ -11466,7 +12393,8 @@
      "total": "163.5",
      "over_odds": "-110",
      "moneyline_home": "-650",
-     "moneyline_away": "+475"
+     "moneyline_away": "+475",
+     "under_odds": "-110"
     },
     {
      "book": "bet365",
@@ -11576,7 +12504,9 @@
      "total": "151.5",
      "over_odds": "-106",
      "moneyline_home": "+167",
-     "moneyline_away": "-204"
+     "moneyline_away": "-204",
+     "spread_other_odds": "-110",
+     "under_odds": "-114"
     },
     {
      "book": "FanDuel",
@@ -11586,7 +12516,9 @@
      "total": "150.5",
      "over_odds": "-115",
      "moneyline_home": "+160",
-     "moneyline_away": "-192"
+     "moneyline_away": "-192",
+     "spread_other_odds": "-110",
+     "under_odds": "-105"
     },
     {
      "book": "BetRivers",
@@ -11596,7 +12528,8 @@
      "total": "152.5",
      "over_odds": "-104",
      "moneyline_home": "+175",
-     "moneyline_away": "-225"
+     "moneyline_away": "-225",
+     "spread_other_odds": "-114"
     },
     {
      "book": "BetMGM",
@@ -11606,7 +12539,9 @@
      "total": "151.5",
      "over_odds": "-105",
      "moneyline_home": "+165",
-     "moneyline_away": "-200"
+     "moneyline_away": "-200",
+     "spread_other_odds": "-110",
+     "under_odds": "-115"
     },
     {
      "book": "bet365",
@@ -11674,11 +12609,11 @@
      "book": "Pinnacle",
      "via": "The Odds API (Pinnacle, reference only)",
      "spread": "Eastern Washington Eagles +4.5",
-     "spread_odds": "-101",
-     "spread_other_odds": "-116",
-     "total": "152",
-     "over_odds": "-109",
-     "under_odds": "-111",
+     "spread_odds": "-102",
+     "spread_other_odds": "-115",
+     "total": "151",
+     "over_odds": "-110",
+     "under_odds": "-110",
      "moneyline_home": "+166",
      "moneyline_away": "-196"
     }
@@ -11704,7 +12639,9 @@
      "total": "166.5",
      "over_odds": "-109",
      "moneyline_home": "-277",
-     "moneyline_away": "+224"
+     "moneyline_away": "+224",
+     "spread_other_odds": "-104",
+     "under_odds": "-111"
     },
     {
      "book": "FanDuel",
@@ -11714,7 +12651,9 @@
      "total": "165.5",
      "over_odds": "-110",
      "moneyline_home": "-245",
-     "moneyline_away": "+202"
+     "moneyline_away": "+202",
+     "spread_other_odds": "-102",
+     "under_odds": "-110"
     },
     {
      "book": "BetRivers",
@@ -11724,7 +12663,9 @@
      "total": "165.5",
      "over_odds": "-132",
      "moneyline_home": "-275",
-     "moneyline_away": "+210"
+     "moneyline_away": "+210",
+     "spread_other_odds": "-108",
+     "under_odds": "+106"
     },
     {
      "book": "BetMGM",
@@ -11734,7 +12675,9 @@
      "total": "166.5",
      "over_odds": "-110",
      "moneyline_home": "-250",
-     "moneyline_away": "+200"
+     "moneyline_away": "+200",
+     "spread_other_odds": "-102",
+     "under_odds": "-110"
     },
     {
      "book": "bet365",
@@ -11832,7 +12775,9 @@
      "total": "145.5",
      "over_odds": "-109",
      "moneyline_home": "+114",
-     "moneyline_away": "-138"
+     "moneyline_away": "-138",
+     "spread_other_odds": "-119",
+     "under_odds": "-111"
     },
     {
      "book": "FanDuel",
@@ -11842,7 +12787,9 @@
      "total": "144.5",
      "over_odds": "-110",
      "moneyline_home": "+108",
-     "moneyline_away": "-130"
+     "moneyline_away": "-130",
+     "spread_other_odds": "-102",
+     "under_odds": "-110"
     },
     {
      "book": "BetRivers",
@@ -11852,7 +12799,9 @@
      "total": "144.5",
      "over_odds": "-113",
      "moneyline_home": "+120",
-     "moneyline_away": "-150"
+     "moneyline_away": "-150",
+     "spread_other_odds": "-129",
+     "under_odds": "-108"
     },
     {
      "book": "BetMGM",
@@ -11862,7 +12811,9 @@
      "total": "145.5",
      "over_odds": "-105",
      "moneyline_home": "+115",
-     "moneyline_away": "-140"
+     "moneyline_away": "-140",
+     "spread_other_odds": "-115",
+     "under_odds": "-115"
     },
     {
      "book": "bet365",
@@ -11923,25 +12874,25 @@
      "book": "Pinnacle",
      "via": "Pinnacle public odds (reference, offshore)",
      "spread": "Sacramento State +2",
-     "spread_odds": "-101",
+     "spread_odds": "-103",
      "total": "145",
-     "over_odds": "-112",
-     "under_odds": "-108",
-     "moneyline_home": "+119",
-     "moneyline_away": "-139",
-     "spread_other_odds": "-115"
+     "over_odds": "-113",
+     "under_odds": "-107",
+     "moneyline_home": "+117",
+     "moneyline_away": "-136",
+     "spread_other_odds": "-113"
     },
     {
      "book": "Bovada",
      "via": "Bovada public odds (reference, offshore)",
-     "spread": "Sacramento State +2.5",
-     "spread_odds": "-115",
+     "spread": "Sacramento State +2",
+     "spread_odds": "-105",
      "total": "145",
-     "over_odds": "-110",
-     "under_odds": "-110",
-     "moneyline_home": "+120",
-     "moneyline_away": "-140",
-     "spread_other_odds": "-105"
+     "over_odds": "-115",
+     "under_odds": "-105",
+     "moneyline_home": "+115",
+     "moneyline_away": "-135",
+     "spread_other_odds": "-115"
     }
    ],
    "pinnacle_no_vig_home": "44%",
@@ -11965,7 +12916,9 @@
      "total": "142.5",
      "over_odds": "-113",
      "moneyline_home": "-1420",
-     "moneyline_away": "+930"
+     "moneyline_away": "+930",
+     "spread_other_odds": "-116",
+     "under_odds": "-107"
     },
     {
      "book": "FanDuel",
@@ -11975,7 +12928,9 @@
      "total": "142.5",
      "over_odds": "-115",
      "moneyline_home": "-1700",
-     "moneyline_away": "+920"
+     "moneyline_away": "+920",
+     "spread_other_odds": "-102",
+     "under_odds": "-105"
     },
     {
      "book": "BetRivers",
@@ -11985,7 +12940,8 @@
      "total": "142.5",
      "over_odds": "-109",
      "moneyline_home": "-1667",
-     "moneyline_away": "+750"
+     "moneyline_away": "+750",
+     "under_odds": "-110"
     },
     {
      "book": "BetMGM",
@@ -11995,7 +12951,9 @@
      "total": "142.5",
      "over_odds": "-115",
      "moneyline_home": "-1600",
-     "moneyline_away": "+875"
+     "moneyline_away": "+875",
+     "spread_other_odds": "-118",
+     "under_odds": "-105"
     },
     {
      "book": "bet365",
@@ -12063,25 +13021,25 @@
      "book": "Pinnacle",
      "via": "Pinnacle public odds (reference, offshore)",
      "spread": "Seattle U -15.5",
-     "spread_odds": "-109",
+     "spread_odds": "-104",
      "total": "142.5",
      "over_odds": "-104",
-     "under_odds": "-116",
-     "moneyline_home": "-1710",
-     "moneyline_away": "+967",
-     "spread_other_odds": "-107"
+     "under_odds": "-117",
+     "moneyline_home": "-1640",
+     "moneyline_away": "+942",
+     "spread_other_odds": "-112"
     },
     {
      "book": "Bovada",
      "via": "Bovada public odds (reference, offshore)",
      "spread": "Seattle -15.5",
-     "spread_odds": "-110",
+     "spread_odds": "-105",
      "total": "142",
      "over_odds": "-110",
      "under_odds": "-110",
-     "moneyline_home": "-1900",
-     "moneyline_away": "+900",
-     "spread_other_odds": "-110"
+     "moneyline_home": "-1800",
+     "moneyline_away": "+850",
+     "spread_other_odds": "-115"
     }
    ],
    "pinnacle_no_vig_home": "91%",
@@ -12105,7 +13063,9 @@
      "total": "148.5",
      "over_odds": "-115",
      "moneyline_home": "-4800",
-     "moneyline_away": "+2100"
+     "moneyline_away": "+2100",
+     "spread_other_odds": "-114",
+     "under_odds": "-105"
     },
     {
      "book": "FanDuel",
@@ -12115,7 +13075,9 @@
      "total": "148.5",
      "over_odds": "-115",
      "moneyline_home": "-7000",
-     "moneyline_away": "+2000"
+     "moneyline_away": "+2000",
+     "spread_other_odds": "-102",
+     "under_odds": "-105"
     },
     {
      "book": "BetRivers",
@@ -12125,7 +13087,9 @@
      "total": "148.5",
      "over_odds": "-112",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-114",
+     "under_odds": "-112"
     },
     {
      "book": "BetMGM",
@@ -12135,7 +13099,9 @@
      "total": "148.5",
      "over_odds": "-115",
      "moneyline_home": "-10000",
-     "moneyline_away": "+1800"
+     "moneyline_away": "+1800",
+     "spread_other_odds": "-115",
+     "under_odds": "-105"
     },
     {
      "book": "bet365",
@@ -12238,7 +13204,8 @@
      "total": "226.5",
      "over_odds": "-109",
      "moneyline_home": "-155",
-     "moneyline_away": "+130"
+     "moneyline_away": "+130",
+     "spread_other_odds": "-111"
     },
     {
      "book": "FanDuel",
@@ -12248,7 +13215,9 @@
      "total": "227.5",
      "over_odds": "-110",
      "moneyline_home": "-144",
-     "moneyline_away": "+122"
+     "moneyline_away": "+122",
+     "spread_other_odds": "-110",
+     "under_odds": "-110"
     },
     {
      "book": "BetRivers",
@@ -12258,7 +13227,9 @@
      "total": "228.5",
      "over_odds": "-113",
      "moneyline_home": "-167",
-     "moneyline_away": "+135"
+     "moneyline_away": "+135",
+     "spread_other_odds": "-109",
+     "under_odds": "-118"
     },
     {
      "book": "BetMGM",
@@ -12267,8 +13238,10 @@
      "spread_odds": "-108",
      "total": "227.5",
      "over_odds": "-105",
-     "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_home": "-155",
+     "moneyline_away": "+130",
+     "spread_other_odds": "-110",
+     "under_odds": "-110"
     },
     {
      "book": "bet365",
@@ -12352,20 +13325,20 @@
      "book": "Pinnacle",
      "via": "Pinnacle public odds (reference, offshore)",
      "spread": "Golden State Warriors -3.5",
-     "spread_odds": "-105",
+     "spread_odds": "-106",
      "total": "227.5",
-     "over_odds": "-109",
-     "under_odds": "-105",
-     "moneyline_home": "-156",
-     "moneyline_away": "+138",
-     "spread_other_odds": "-107"
+     "over_odds": "-111",
+     "under_odds": "-104",
+     "moneyline_home": "-157",
+     "moneyline_away": "+139",
+     "spread_other_odds": "-106"
     },
     {
      "book": "Bovada",
      "via": "Bovada public odds (reference, offshore)",
      "spread": "Golden State Warriors -3.5",
      "spread_odds": "-110",
-     "total": "227.5",
+     "total": "228",
      "over_odds": "-110",
      "under_odds": "-110",
      "moneyline_home": "-160",
@@ -12394,7 +13367,9 @@
      "total": "135.5",
      "over_odds": "-106",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-111",
+     "under_odds": "-114"
     },
     {
      "book": "FanDuel",
@@ -12404,7 +13379,8 @@
      "total": "",
      "over_odds": "",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-110"
     },
     {
      "book": "BetRivers",
@@ -12414,7 +13390,9 @@
      "total": "135.5",
      "over_odds": "-112",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-113",
+     "under_odds": "-112"
     },
     {
      "book": "BetMGM",

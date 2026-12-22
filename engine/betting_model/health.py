@@ -409,6 +409,9 @@ def build(coverage: dict, summary: dict, next_improvements: list[str]) -> dict:
     _cov = _covers_ncaab_row()
     if _cov:
         sources.append(_cov)
+    _wx = _open_meteo_outdoor_row()
+    if _wx:
+        sources.append(_wx)
     bt, seasons = backtest_games()
     clv_n = int(summary.get("clv_samples", 0))
     return {
@@ -425,3 +428,54 @@ def build(coverage: dict, summary: dict, next_improvements: list[str]) -> dict:
         "changes": changes(10),
         "next_improvements": [_clean(x) for x in next_improvements][:8],
     }
+
+
+WX_NAME = "Open-Meteo outdoor weather"
+
+
+def _open_meteo_outdoor_row() -> dict | None:
+    """Open-Meteo outdoor weather row (Dec 22 2026), from data_cache/open_meteo_outdoor_status.json written by
+    betting_model/weather.py on every live forecast fetch. Never raises."""
+    try:
+        from . import weather
+        st = weather.status()
+        if not st:
+            return None
+
+        def age_h(iso):
+            if not iso:
+                return None
+            t = dt.datetime.fromisoformat(str(iso).replace("Z", "+00:00"))
+            if t.tzinfo is None:
+                t = t.replace(tzinfo=dt.timezone.utc)
+            return (dt.datetime.now(dt.timezone.utc) - t).total_seconds() / 3600
+        ok_age = age_h(st.get("last_ok"))
+        err_age = age_h(st.get("last_error_at"))
+        sps = st.get("sports") or {}
+        parts = []
+        for sp in ("nfl", "ncaaf"):
+            c = sps.get(sp)
+            if c:
+                parts.append(f"{sp.upper()} {c.get('games', 0)} games: {c.get('outdoor', 0)} outdoor "
+                             f"({c.get('outdoor_with_forecast', 0)} with a kickoff forecast), {c.get('indoor', 0)} indoor, "
+                             f"{c.get('adjusted', 0)} with a weather total adjustment")
+        note = "Hourly kickoff forecast (wind, gusts, rain, snow, temperature) for outdoor NFL/NCAAF stadiums, 3 h cache; "
+        note += "; ".join(parts) if parts else "no football slate checked yet"
+        note += ". Used by the outdoor_weather_totals trial (live totals, pre-weather control tracked)."
+        if ok_age is not None and ok_age <= 36 and not (st.get("last_error") and err_age is not None and err_age < ok_age):
+            status = "ok"
+        elif ok_age is not None and ok_age <= 72:
+            status = "degraded"
+            note += f" Last error: {st.get('last_error')}." if st.get("last_error") else ""
+        else:
+            status = "down" if st.get("last_error") else "degraded"
+            note += f" Last error: {st.get('last_error')}." if st.get("last_error") else ""
+        last = ""
+        if st.get("last_ok"):
+            t = dt.datetime.fromisoformat(st["last_ok"])
+            if t.tzinfo is None:
+                t = t.replace(tzinfo=dt.timezone.utc)
+            last = t.astimezone(TZ).strftime("%b %-d, %-I:%M %p PT")
+        return {"name": WX_NAME, "status": status, "last_ok": last, "note": _clean(note)}
+    except Exception:
+        return None

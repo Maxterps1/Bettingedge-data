@@ -199,6 +199,11 @@ def build(today: dt.date | None = None, write_state: bool = True) -> tuple[dict,
             print("totals trial item skipped:", repr(e)[:120])
     except Exception:
         pass
+    try:   # 2026-12-22 outdoor weather totals trial (NFL + NCAAF, Open-Meteo) vs pre-weather control
+        from . import model_trials
+        items.append(model_trials.weather_totals_item(write_state=write_state))
+    except Exception as e:
+        print("weather totals trial item skipped:", repr(e)[:120])
     note = "Trial changes are live but unproven. Each is scored against the old behavior and rolled back automatically if it does worse."
     today_d = today or dt.date.today()
     freeze = None

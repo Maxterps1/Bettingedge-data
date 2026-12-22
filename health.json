@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-22T09:35:08Z",
+  "updated_at": "2026-12-22T10:07:51Z",
   "sources": [
     {
       "name": "ESPN scoreboards and scores",
       "status": "ok",
-      "last_ok": "Dec 22, 1:30 AM PT",
+      "last_ok": "Dec 22, 2:03 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
@@ -28,7 +28,7 @@
     {
       "name": "Action Network odds, openers and public splits",
       "status": "ok",
-      "last_ok": "Dec 22, 1:30 AM PT",
+      "last_ok": "Dec 22, 2:02 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
@@ -118,15 +118,21 @@
     {
       "name": "Covers NCAAB injury report",
       "status": "ok",
-      "last_ok": "Dec 22, 1:19 AM PT",
+      "last_ok": "Dec 22, 1:52 AM PT",
       "note": "175 NCAAB injury listings across 95 teams; used as the NCAAB injury report in the player injury adjustment, the injuries feed and the injury gate (stale notes dropped when the player has played since); missed-game estimates fill in otherwise"
+    },
+    {
+      "name": "Open-Meteo outdoor weather",
+      "status": "ok",
+      "last_ok": "Dec 22, 1:50 AM PT",
+      "note": "Hourly kickoff forecast (wind, gusts, rain, snow, temperature) for outdoor NFL/NCAAF stadiums, 3 h cache; NFL 16 games: 9 outdoor (9 with a kickoff forecast), 7 indoor, 4 with a weather total adjustment; NCAAF 33 games: 25 outdoor (25 with a kickoff forecast), 8 indoor, 8 with a weather total adjustment. Used by the outdoor_weather_totals trial (live totals, pre-weather control tracked)."
     }
   ],
   "coverage": {
     "games_total": 92,
     "games_with_injury_data": 89,
     "games_with_opening_line": 78,
-    "games_with_public_split": 61,
+    "games_with_public_split": 65,
     "games_with_goalie_or_lineup_info": 11,
     "note": "92 games on the board (today and tomorrow, Pacific). The other counts are how many of those games have each kind of data."
   },
