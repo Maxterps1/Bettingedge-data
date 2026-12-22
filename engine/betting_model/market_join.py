@@ -148,7 +148,12 @@ def fill_markets(games_doc: dict, odds_doc: dict) -> dict:
 # feed team name -> the name games.json uses (the site matches on sport + both team names)
 TEAM_ALIASES = {"Albany Great Danes": "UAlbany Great Danes",
                 "Grand Canyon Antelopes": "Grand Canyon Lopes",   # Action Network name vs the ESPN name games.json uses
-                "St Xavier": "Saint Xavier Cougars", "St. Xavier": "Saint Xavier Cougars"}
+                "St Xavier": "Saint Xavier Cougars", "St. Xavier": "Saint Xavier Cougars",
+                # 2026-12-22: Action Network spellings that source_merge did not match to the ESPN game, so odds_check
+                # listed the same game twice (the board-name row kept only FanDuel/ESPN lines, the AN row had 8-9 books)
+                "North Carolina State Wolfpack": "NC State Wolfpack",
+                "Delaware Fightin Blue Hens": "Delaware Blue Hens",
+                "West Virginia Tech": "WVU Tech Golden Bears"}
 
 
 def _flip_pct(v):
