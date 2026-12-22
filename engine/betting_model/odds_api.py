@@ -52,6 +52,7 @@ DAILY_CREDIT_CAP_LEGACY = 12   # value before 2026-12-22 (kept for reference)
 MONTHLY_QUOTA = 500
 RESERVE_FLOOR = 40
 HARD_MONTHLY_STOP = 5
+RECOVERY_PROBE_HOURS = 24.0    # when stuck at/below floor, probe quota at most once per 24h (or immediately on a new month)
 TTL_MIN = 60.0
 BUDGET = CACHE / "odds_api_budget.json"
 LATEST = CACHE / "odds_api_latest.json"
@@ -178,6 +179,102 @@ def can_spend(b: dict, cost: int = COST_PER_CALL, cap: int | None = None) -> tup
         if rem - cost < RESERVE_FLOOR:
             return False, f"reserve floor ({rem} left, floor {RESERVE_FLOOR})"
     return True, ""
+
+
+def _now_at(now: dt.datetime | None = None) -> str:
+    t = dt.datetime.now(dt.timezone.utc) if now is None else _pt_now(now).astimezone(dt.timezone.utc)
+    return t.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def needs_recovery_probe(b: dict, now: dt.datetime | None = None) -> bool:
+    """True when local remaining is stuck below the spendable floor and a free quota check is due.
+
+    Triggers immediately on a new Pacific calendar month (monthly reset to 500 credits) or after
+    RECOVERY_PROBE_HOURS (24 h) since the last fetch/probe (mid-month top-up / plan upgrade), so
+    live sweeps turn back on automatically with zero manual toggle."""
+    rem = b.get("remaining")
+    if rem is None:
+        return False
+    try:
+        if int(rem) >= RESERVE_FLOOR + COST_PER_CALL:
+            return False
+    except (TypeError, ValueError):
+        return False
+    now_pt = _pt_now(now)
+    ref = _parse_iso(b.get("last_probe")) or _parse_iso(b.get("last_fetch"))
+    if ref is not None:
+        ref_pt = ref.astimezone(PT)
+        if (now_pt.year, now_pt.month) > (ref_pt.year, ref_pt.month):
+            return True
+        return (now_pt - ref_pt).total_seconds() >= RECOVERY_PROBE_HOURS * 3600
+    # No timestamp recorded: only probe if the saved budget date is from an earlier calendar month.
+    d_str = b.get("date")
+    if isinstance(d_str, str) and len(d_str) >= 7:
+        try:
+            y, m = int(d_str[:4]), int(d_str[5:7])
+            if (now_pt.year, now_pt.month) > (y, m):
+                return True
+        except ValueError:
+            pass
+    return False
+
+
+def _extract_quota_headers(r) -> dict:
+    h = {k.lower(): v for k, v in dict(getattr(r, "headers", {}) or {}).items()}
+    out = {}
+    for src_k, dst_k in (("x-requests-remaining", "remaining"), ("x-requests-used", "used"),
+                         ("x-requests-last", "last_cost")):
+        if h.get(src_k) is not None:
+            try:
+                out[dst_k] = int(float(h[src_k]))
+            except ValueError:
+                pass
+    return out
+
+
+def probe_quota(b: dict, budget_path: Path | None = None, getter=None, now: dt.datetime | None = None) -> dict:
+    """Lightweight automatic quota recovery probe. Uses 0-credit /v4/sports/ first; if headers omit
+    x-requests-remaining on HTTP 200, falls back to one minimal h2h/pinnacle check. Never raises."""
+    key = api_key()
+    if not key:
+        return {"probed": False, "recovered": False, "note": "not_configured"}
+    bp = Path(budget_path or BUDGET)
+    b["last_probe"] = _now_at(now)
+    try:
+        if getter is None:
+            import requests
+            getter = requests.get
+        r = getter(f"{API}/sports/", params={"apiKey": key}, timeout=15)
+        qh = _extract_quota_headers(r)
+        if "remaining" not in qh and getattr(r, "status_code", 0) == 200:
+            # /v4/sports/ succeeded without quota headers: one minimal 1-market/1-book probe (0 cost if still empty)
+            r2 = getter(f"{API}/sports/{SPORTS['nba']}/odds/",
+                        params={"apiKey": key, "markets": "h2h", "oddsFormat": "american",
+                                "bookmakers": "pinnacle", "dateFormat": "iso"}, timeout=15)
+            qh = _extract_quota_headers(r2)
+            cost = int(qh.get("last_cost", 0) or 0)
+            if cost > 0:
+                b["daily_used"] = int(b.get("daily_used", 0)) + cost
+                b["daily_requests"] = int(b.get("daily_requests", 0)) + 1
+            r = r2
+        for k in ("remaining", "used"):
+            if k in qh:
+                b[k] = qh[k]
+        rem = b.get("remaining")
+        recovered = rem is not None and int(rem) >= RESERVE_FLOOR + COST_PER_CALL
+        if recovered:
+            b.pop("last_error", None)
+            b["last_recovery"] = _now_at(now)
+            note = f"quota recovered ({rem} left)"
+        else:
+            status_code = getattr(r, "status_code", None)
+            note = f"still below floor ({rem} left)" if rem is not None else f"probe HTTP {status_code}"
+        _write(bp, b)
+        return {"probed": True, "recovered": recovered, "remaining": rem, "note": note}
+    except Exception as e:
+        _write(bp, b)
+        return {"probed": True, "recovered": False, "remaining": b.get("remaining"),
+                "note": f"probe failed ({type(e).__name__})"}
 
 
 def _parse_iso(s) -> dt.datetime | None:
@@ -313,7 +410,13 @@ def fetch_sport(sport: str, ttl_min: float = TTL_MIN, force: bool = False, budge
     if not key:
         return {"sport": sport, "events": cached.get("events") or [], "source": "cache" if cached else "none",
                 "note": "not_configured"}
-    ok, why = can_spend(b, cap=daily_cap(b) if cap is None else cap)
+    eff_cap = daily_cap(b) if cap is None else cap
+    ok, why = can_spend(b, cap=eff_cap)
+    if not ok and needs_recovery_probe(b):
+        pr = probe_quota(b, budget_path=bp, getter=getter)
+        if pr.get("recovered"):
+            eff_cap = daily_cap(b)
+            ok, why = can_spend(b, cap=eff_cap)
     if not ok:
         b["last_skip"] = {"at": _now(), "sport": sport, "reason": why}
         _write(bp, b)
@@ -412,14 +515,19 @@ def refresh(sports: list | None = None, ttl_min: float = TTL_MIN, store_rows: bo
     forced = force_enabled(force)
     win = window_of(now_pt)
     b = budget(bp)
+    live_ok = configured()
+    probe_res = None
+    if live_ok and (win or forced) and needs_recovery_probe(b, now_pt):
+        probe_res = probe_quota(b, budget_path=bp, getter=getter, now=now_pt)
     cap = daily_cap(b, now_pt)
     order = [s for s in PRIORITY if s in sports] + [s for s in sports if s not in PRIORITY]
-    out = {"configured": configured(), "sports": {}, "live": 0}
+    out = {"configured": live_ok, "sports": {}, "live": 0}
     plan = {"window": win or "outside", "forced": forced, "daily_cap": cap,
             "days_left_in_month": days_left_in_month(now_pt), "at_pt": now_pt.strftime("%Y-%m-%d %H:%M PT"),
             "games_left_today": {}, "schedule_source": {}}
+    if probe_res is not None:
+        plan["recovery_probe"] = probe_res
     to_store = {}
-    live_ok = configured()
     results = {}
 
     # schedule check (free) only when a live call could happen at all
