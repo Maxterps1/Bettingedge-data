@@ -376,8 +376,7 @@ def build(coverage: dict, summary: dict, next_improvements: list[str]) -> dict:
         status, note = _status(st.get(name, {}), name)
         sources.append({"name": name, "status": status, "last_ok": st.get(name, {}).get("last_ok_pt", ""), "note": _clean(note)})
     _apply_fallback_notes(sources)
-    for name, note in ALWAYS_DOWN.items():
-        sources.append({"name": name, "status": "unavailable", "last_ok": "", "note": note})
+    # ALWAYS_DOWN sources stay recorded in backend (ALWAYS_DOWN above) and are omitted from public health.json.
     sources.extend(_paid_source_rows())
     bt, seasons = backtest_games()
     clv_n = int(summary.get("clv_samples", 0))
