@@ -10,7 +10,7 @@ from .movebook import build_playbook
 from . import tracking
 
 PLAYBOOK = ROOT / "history" / "playbook.json"
-RECENT_CAP = 120  # every settled row from the last 7 days (about 65 today)
+RECENT_CAP = 120  # balanced across all categories so high-volume flags never crowd out other tabs
 
 
 def _clean(s: str) -> str:
@@ -67,7 +67,7 @@ def lessons(summ: dict, pb: list[dict], recal: dict, inj: dict) -> list[str]:
 
 
 RECORD_LABELS = {
-    "daily_picks": "10 AM daily picks (against the spread)",
+    "daily_picks": "9 AM daily picks (against the spread)",
     "flagged_plays": "locksAI flagged plays (paper bets)",
     "move_signals": "Big-move signals (alerts, not bets)",
     "opening_value_signals": "Opening-line value signals (alerts, not bets)",
@@ -113,13 +113,35 @@ def open_bet_alerts() -> list[dict]:
         return []
 
 
+def _select_recent(rows: list[dict], cap: int = RECENT_CAP) -> list[dict]:
+    """Select up to `cap` settled rows with balanced coverage across every category present, newest date first."""
+    if len(rows) <= cap:
+        return sorted(rows, key=lambda r: r.get("date", ""), reverse=True)
+    buckets: dict[str, list[dict]] = {}
+    for r in rows:
+        buckets.setdefault(r.get("category", "other"), []).append(r)
+    chosen: list[dict] = []
+    idx = {k: 0 for k in buckets}
+    while len(chosen) < cap:
+        progressed = False
+        for k, grp in buckets.items():
+            if idx[k] < len(grp) and len(chosen) < cap:
+                chosen.append(grp[idx[k]])
+                idx[k] += 1
+                progressed = True
+        if not progressed:
+            break
+    chosen.sort(key=lambda r: r.get("date", ""), reverse=True)
+    return chosen
+
+
 def build_results(today: dt.date) -> tuple[dict, dict]:
     summ = tracking.summary(today)
     pb, n_live = playbook_rows()
     recal = tracking.recalibrate(today)
     calib = json.loads((ROOT / "calibration.json").read_text()) if (ROOT / "calibration.json").exists() else {}
     inj = {s: v.get("injury") for s, v in calib.items() if isinstance(v, dict)}
-    recent = [{k: _clean(v) for k, v in r.items()} for r in summ["recent_all"]][:RECENT_CAP]
+    recent = _select_recent([{k: _clean(v) for k, v in r.items()} for r in summ["recent_all"]], RECENT_CAP)
     doc = {"updated_at": now_utc_iso(), "record": summ["record"], "last7": summ["last7"], "by_sport": summ["by_sport"],
            "clv_avg": summ["clv_avg"], "recent": recent,
            "lessons": lessons(summ, pb, recal, inj), "move_playbook": pb[:80],

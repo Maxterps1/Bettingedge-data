@@ -1,16 +1,16 @@
-# Daily ~10:35 AM PT backup picks card (only if the locksAI box has not posted today's card), plus refresh and alerts.
+# Daily ~9:35 AM PT backup picks card (only if the locksAI box has not posted today's card), plus refresh and alerts.
 # FALLBACK: the locksAI box is the primary writer. engine/ci/gate.py decides from control.json:
 #   actions_mode auto (default) = run only after 90 minutes with no box push; on = always run; off = never.
 # Set the mode from the box with: python /workspace/betting-model/set_actions_mode.py on|auto|off "reason"
 # Uses the built-in GITHUB_TOKEN. Optional secret NTFY_TOPIC: phone pushes (ci/ntfy.py), only when the box is quiet 90+ min.
-name: "locksAI backup: 10 AM picks card"
+name: "locksAI backup: 9 AM picks card"
 
 on:
   schedule:
-    - cron: "35 18 * * *"         # 10:35 PST (winter)
-    - cron: "35 17 * * *"         # 10:35 PDT (summer); the gate no-ops outside 10:25 AM-1 PM PT
-    - cron: "5 19 * * *"          # 11:05 PST retry (GitHub often delays or skips a slot)
-    - cron: "5 18 * * *"          # 11:05 PDT retry; the gate skips it when the 10:35 card is already posted
+    - cron: "35 17 * * *"         # 9:35 PST (winter)
+    - cron: "35 16 * * *"         # 9:35 PDT (summer); the gate no-ops outside 9:25 AM-1 PM PT
+    - cron: "5 18 * * *"          # 10:05 PST retry (GitHub often delays or skips a slot)
+    - cron: "5 17 * * *"          # 10:05 PDT retry; the gate skips it when the 9:35 card is already posted
   workflow_dispatch:
     inputs:
       force:

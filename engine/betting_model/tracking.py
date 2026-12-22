@@ -453,7 +453,15 @@ def category_rows(df: pd.DataFrame, today: dt.date, days: int = RECENT_DAYS) -> 
     s = df[df.result.isin(["W", "L", "P"]) & df.source.isin(list(CATEGORIES))].copy()
     if s.empty:
         return []
-    s = s[pd.to_datetime(s.date) > pd.Timestamp(today - dt.timedelta(days=days))]
+    recent_mask = pd.to_datetime(s.date) > pd.Timestamp(today - dt.timedelta(days=days))
+    parts = [s[recent_mask]]
+    # Keep daily_pick and bet_alert visible in recent_all even if no play settled in the last `days` days
+    for keep_src in ("daily_pick", "bet_alert"):
+        if not parts[0][parts[0].source == keep_src].shape[0]:
+            older = s[s.source == keep_src].sort_values(["date", "settled_at"], ascending=False).head(12)
+            if not older.empty:
+                parts.append(older)
+    s = pd.concat(parts, ignore_index=True) if len(parts) > 1 else parts[0]
     dup = _overlaps(df)
     s["_o"] = s.source.map(CATEGORY_ORDER)
     s = s.sort_values(["_o", "date", "settled_at"], ascending=[True, False, False])

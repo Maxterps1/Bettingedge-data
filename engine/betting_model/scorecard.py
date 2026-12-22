@@ -24,7 +24,7 @@ PICKS_LOG = Path(__import__("os").environ.get("BE_PICKS_LOG", "/workspace/bettin
 
 # tracking.sqlite source -> (scorecard key, label, status)
 CATEGORIES = {
-    "daily_pick": ("daily_picks", "Daily picks (10 AM and midnight cards)", "picks"),
+    "daily_pick": ("daily_picks", "Daily picks (9 AM and midnight cards)", "picks"),
     "bet_alert": ("bet_alerts", "Bet alerts", "picks"),
     "totals_lean": ("totals_leans", "Totals leans (Unders)", "tracking only"),
     "props_under_lean": ("props_unders", "Player props Unders", "tracking only"),

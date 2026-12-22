@@ -15,12 +15,12 @@ import pregame_recheck as pr  # noqa: E402
 
 
 def test_units_ladder():
-    assert sizing.units_for(0.02, -110) == 0.5
-    assert sizing.units_for(0.03, -110) == 0.75
-    assert sizing.units_for(0.05, -110) == 1.5
-    assert sizing.units_for(0.20, -110) == 2.0
-    assert sizing.units_for(0.0, -110) is None and sizing.units_for(None, -110) is None
-    assert sizing.units_for(0.03, "+150") == 0.5          # same edge at plus money -> smaller stake
+    assert sizing.units_for(0.02, -110, force=True) == 0.5
+    assert sizing.units_for(0.03, -110, force=True) == 0.75
+    assert sizing.units_for(0.05, -110, force=True) == 1.5
+    assert sizing.units_for(0.20, -110, force=True) == 2.0
+    assert sizing.units_for(0.0, -110, force=True) is None and sizing.units_for(None, -110, force=True) is None
+    assert sizing.units_for(0.03, "+150", force=True) == 0.5          # same edge at plus money -> smaller stake
 
 
 def test_sharp_signal_info_only():

@@ -264,3 +264,18 @@ def test_orient_merges_duplicate_rows_after_alias(tmp_path):
     g = json.loads((tmp_path / "odds_check.json").read_text())["games"]
     assert len(g) == 1 and g[0]["game"] == "UAlbany Great Danes at Cornell Big Red"
     assert g[0]["consensus_spread"] == "Cornell Big Red -10.5" and len(g[0]["lines"]) == 2
+
+
+def test_recent_balanced_across_categories_and_9am_label():
+    rows = ([{"date": f"2026-12-{15 + (i % 6):02d}", "category": "flagged_plays", "game": f"F{i}"} for i in range(160)]
+            + [{"date": "2026-12-20", "category": "move_signals", "game": f"M{i}"} for i in range(30)]
+            + [{"date": "2026-12-20", "category": "opening_value_signals", "game": f"O{i}"} for i in range(25)]
+            + [{"date": "2026-12-20", "category": "totals_leans", "game": f"T{i}"} for i in range(20)]
+            + [{"date": "2026-12-13", "category": "daily_picks", "game": f"D{i}"} for i in range(5)]
+            + [{"date": "2026-12-08", "category": "bet_alerts", "game": f"A{i}"} for i in range(2)])
+    got = results_feed._select_recent(rows, cap=120)
+    assert len(got) == 120
+    cats = {r["category"] for r in got}
+    assert cats == {"flagged_plays", "move_signals", "opening_value_signals", "totals_leans", "daily_picks", "bet_alerts"}
+    assert [r["date"] for r in got] == sorted([r["date"] for r in got], reverse=True)
+    assert "9 AM" in results_feed.RECORD_LABELS["daily_picks"]

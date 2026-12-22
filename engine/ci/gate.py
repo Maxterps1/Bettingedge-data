@@ -11,8 +11,8 @@ The locksAI box is the primary writer. control.json "actions_mode" decides when 
 Per job, in every mode except off:
   midnight runs only between 00:00 and 00:59 PT and only if picks.json is not already for today (PT)
   nightly  runs only between 03:00 and 03:59 PT
-  picks    (daily 10 AM card) runs only between 10:25 AM and 12:59 PM PT, and only if picks.json has no card for today
-           from the locksAI box and no backup "10am" card yet (a backup midnight card is replaced)
+  picks    (daily 9 AM card) runs only between 9:25 AM and 12:59 PM PT, and only if picks.json has no card for today
+           from the locksAI box and no backup "9am"/"10am" card yet (a backup midnight card is replaced)
   weekly-retune (Sunday ~4:30 AM PT backup, after the box's ~2:51 AM PT Sunday retune) runs only on Sunday PT between
            04:00 and 07:59 PT (two DST crons; GitHub may delay a slot) and only if the box has not completed this
            Sunday's retune: engine/history/weekly_retune_status.json (written by ci/weekly_retune_job.sh) has
@@ -145,16 +145,16 @@ def decide(job: str, repo: Path, now: dt.datetime, force: bool = False, stale_on
             pass
     if job == "picks":
         mins = local.hour * 60 + local.minute
-        if not force and not (10 * 60 + 25 <= mins < 13 * 60):
-            return False, f"skip: {local:%I:%M %p} PT is outside the 10:25 AM to 1 PM PT picks window; {box_txt}"
+        if not force and not (9 * 60 + 25 <= mins < 13 * 60):
+            return False, f"skip: {local:%I:%M %p} PT is outside the 9:25 AM to 1 PM PT picks window; {box_txt}"
         try:
             pk = json.loads((repo / "picks.json").read_text())
             if str(pk.get("date")) == local.date().isoformat():
                 src = str(pk.get("source", "locksai-box"))
                 if src not in BACKUP_SOURCES:
                     return False, f"skip: the locksAI box already posted today's card (source={src}); {box_txt}"
-                if pk.get("card") == "10am":
-                    return False, f"skip: today's backup 10 AM card is already posted; {box_txt}"
+                if pk.get("card") in ("9am", "10am"):
+                    return False, f"skip: today's backup 9 AM card is already posted; {box_txt}"
         except Exception:
             pass
     return True, ("run: actions_mode=on" if mode == "on" else "run: box quiet") + f" ({box_txt})"

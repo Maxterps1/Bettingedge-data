@@ -196,9 +196,9 @@ def test_backup_picks_never_overwrite_a_box_card(tmp_path):
 
 def test_gate_picks_window_and_box_card(tmp_path):
     repo = _git_repo(tmp_path, [("Grok Bot", NOW - dt.timedelta(hours=4), "box")])
-    t = dt.datetime(2026, 12, 8, 18, 36, tzinfo=dt.timezone.utc)                            # 10:36 AM PT
+    t = dt.datetime(2026, 12, 8, 17, 36, tzinfo=dt.timezone.utc)                            # 9:36 AM PT
     assert gate.decide("picks", repo, t)[0] is True
-    assert gate.decide("picks", repo, t - dt.timedelta(hours=1))[0] is False                  # 9:36 AM PT
+    assert gate.decide("picks", repo, t - dt.timedelta(hours=1))[0] is False                  # 8:36 AM PT
     (repo / "picks.json").write_text(json.dumps({"date": "2026-12-08", "picks": [], "updated_at": "x"}))
     run, why = gate.decide("picks", repo, t)
     assert run is False and "box already posted" in why

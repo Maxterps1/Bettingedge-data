@@ -54,11 +54,11 @@ case "$JOB" in
     step $PY ci/early_picks.py --repo "$REPO" --picks-log "${BE_PICKS_LOG:-picks-log}" --card midnight
     MSG="Automatic backup refresh $(date '+%-I:%M %p') PT with an automatic early picks card (GitHub Actions backup)"
     ;;
-  picks)        # daily ~10:35 AM PT card when the box has not posted one (gate checks picks.json first)
+  picks)        # daily ~9:35 AM PT card when the box has not posted one (gate checks picks.json first)
     refresh
     live
-    step $PY ci/early_picks.py --repo "$REPO" --picks-log "${BE_PICKS_LOG:-picks-log}" --card 10am
-    MSG="Automatic backup refresh $(date '+%-I:%M %p') PT with an automatic 10 AM picks card (GitHub Actions backup)"
+    step $PY ci/early_picks.py --repo "$REPO" --picks-log "${BE_PICKS_LOG:-picks-log}" --card 9am
+    MSG="Automatic backup refresh $(date '+%-I:%M %p') PT with an automatic 9 AM picks card (GitHub Actions backup)"
     ;;
   nightly)
     step timeout 40m $PY backfill_boxscores.py

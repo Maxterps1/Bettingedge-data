@@ -75,12 +75,21 @@ jobs:
           [ -d engine/history/near_close ] && git add -- engine/history/near_close   # also records pruned old files
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -q -m "Pregame recheck / near-close snapshots $(date '+%-I:%M %p') PT (GitHub Actions)"
-          for attempt in 1 2 3; do
+          OURS=$(git rev-parse HEAD)
+          MSG=$(git log -1 --pretty=%B "$OURS")
+          for attempt in 1 2 3 4; do
             if git push -q origin HEAD:main; then echo "pushed"; exit 0; fi
+            echo "push attempt $attempt failed; overlaying onto origin/main"
+            sleep $((2 + RANDOM % 5))
             git fetch -q origin main
-            git rebase -q -X theirs origin/main || { git rebase --abort; echo "rebase failed"; exit 1; }
+            FILES=$(git diff-tree --no-commit-id --name-only -r "$OURS")
+            git reset --hard -q origin/main
+            for f in $FILES; do
+              if git cat-file -e "$OURS:$f" 2>/dev/null; then git checkout "$OURS" -- "$f"; else git rm -qf --ignore-unmatch -- "$f"; fi
+            done
             python engine/manifest.py --repo . >/dev/null
-            git add -- manifest.json
-            git diff --cached --quiet || git commit -q --amend --no-edit
+            for f in $FILES manifest.json; do [ -e "$f" ] && git add -- "$f"; done
+            git diff --cached --quiet || git commit -q -m "$MSG"
+            OURS=$(git rev-parse HEAD)
           done
-          echo "push failed"; exit 1
+          echo "push failed after 4 attempts"; exit 1

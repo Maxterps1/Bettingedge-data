@@ -249,7 +249,7 @@ def box_card_today(repo: Path, now: dt.datetime, card: str) -> str | None:
     src = str(cur.get("source", "locksai-box"))
     if src not in BACKUP_SOURCES:
         return f"the locksAI box already posted today's card (source {src})"
-    if card == "midnight" or cur.get("card") == card:
+    if card == "midnight" or cur.get("card") == card or (card in ("9am", "10am") and cur.get("card") in ("9am", "10am")):
         return f"today's backup {cur.get('card') or 'early'} card is already posted"
     return None
 
@@ -259,7 +259,7 @@ def main() -> int:
     ap.add_argument("--repo", default=os.environ.get("BE_DATA_REPO", "/workspace/bettingedge-data-repo"))
     ap.add_argument("--picks-log", default=os.environ.get("BE_PICKS_LOG", ""))
     ap.add_argument("--max", type=int, default=4)
-    ap.add_argument("--card", choices=["midnight", "10am"], default="midnight")
+    ap.add_argument("--card", choices=["midnight", "9am", "10am"], default="midnight")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
     now = dt.datetime.now(dt.timezone.utc)
