@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-22T11:06:31Z",
+ "updated_at": "2026-12-22T16:53:16Z",
  "note": "From saved Odds API rows only (no API calls). Pinnacle close = last Pinnacle quote saved before the start. Moves need 2+ saved snapshots.",
  "games": 110,
  "games_with_pinnacle_close": 76,
@@ -14256,7 +14256,7 @@
   }
  ],
  "clv_scorecard": {
-  "updated_at": "2026-12-22T11:06:32Z",
+  "updated_at": "2026-12-22T16:53:17Z",
   "note": "Closing line value of graded locksAI plays (daily picks, bet alerts, flagged plays) vs the Pinnacle close saved before the start; when no Pinnacle close was saved, the play's consensus closing line is used (consensus_fallback_count). Spread and total CLV in points, moneyline CLV in % at the close. Verdicts need at least 30 graded plays with a Pinnacle close; before that: building sample. Judge a model by CLV over 150-300+ plays, not one week's win rate. Saved data only, no Odds API calls.",
   "min_sample": 30,
   "overall": {

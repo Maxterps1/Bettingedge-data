@@ -50,5 +50,59 @@
     "confidence": "Low-medium",
     "alerted_at": "2026-12-08T08:05-08:00",
     "id": "2026-12-08|NCAAB|hofstra pride at columbia lions|spread"
+  },
+  "2026-12-22|NCAAB|norfolk state spartans at drexel dragons|spread": {
+    "date": "2026-12-22",
+    "sport": "NCAAB",
+    "game": "Norfolk State Spartans at Drexel Dragons",
+    "tip_time": "2026-12-22T15:00-08:00",
+    "bet": "Drexel Dragons -6.5",
+    "market": "spread",
+    "toward": "home",
+    "line": -6.5,
+    "price": -115.0,
+    "book": "DraftKings",
+    "reason": "Spread moved -9.5 to -6.5 (home view) toward Norfolk State Spartans (public side). Fading at the new number won 55.6% (n=906, spread move, big (1.5x threshold+)). Past rate, not a promise.",
+    "kind": "playbook",
+    "playbook": {
+      "pattern": "spread move, big (1.5x threshold+)",
+      "samples": 906,
+      "rate": "55.6%",
+      "action": "fade"
+    },
+    "model_prob": 0.6395,
+    "market_prob": 0.5165,
+    "ev": null,
+    "confidence": "Low",
+    "alerted_at": "2026-12-22T09:03-08:00",
+    "origin": "locksai-box",
+    "id": "2026-12-22|NCAAB|norfolk state spartans at drexel dragons|spread"
+  },
+  "2026-12-22|NCAAB|longwood lancers at georgia tech yellow jackets|spread": {
+    "date": "2026-12-22",
+    "sport": "NCAAB",
+    "game": "Longwood Lancers at Georgia Tech Yellow Jackets",
+    "tip_time": "2026-12-22T16:00-08:00",
+    "bet": "Longwood Lancers +10.5",
+    "market": "spread",
+    "toward": "away",
+    "line": 10.5,
+    "price": -105.0,
+    "book": "DraftKings",
+    "reason": "Spread moved -7.5 to -10.5 (home view) toward Georgia Tech Yellow Jackets (no single clear cause). Fading at the new number won 55.6% (n=906, spread move, big (1.5x threshold+)). Past rate, not a promise.",
+    "kind": "playbook",
+    "playbook": {
+      "pattern": "spread move, big (1.5x threshold+)",
+      "samples": 906,
+      "rate": "55.6%",
+      "action": "fade"
+    },
+    "model_prob": 0.6462,
+    "market_prob": 0.4974,
+    "ev": null,
+    "confidence": "Low",
+    "alerted_at": "2026-12-22T09:03-08:00",
+    "origin": "locksai-box",
+    "id": "2026-12-22|NCAAB|longwood lancers at georgia tech yellow jackets|spread"
   }
 }
