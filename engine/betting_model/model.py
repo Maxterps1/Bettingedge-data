@@ -184,6 +184,12 @@ def finalize(sport: str, tgt: pd.DataFrame, prm: dict) -> pd.DataFrame:
             t = apply_weather_total_trial(sport, t)
         except Exception as e:
             log.warning("weather totals trial skipped for %s: %r", sport, e)
+    if sport == "ncaab" and "btv_margin_shift" in t:   # 2026-12-22 BartTorvik player injuries trial; previous injury adj = control
+        try:
+            from .trial_model import apply_btv_injury_trial
+            t = apply_btv_injury_trial(sport, t)
+        except Exception as e:
+            log.warning("BartTorvik injury trial skipped: %r", e)
     t["proj_home"] = (t["proj_total"] + t["proj_margin"]) / 2
     t["proj_away"] = (t["proj_total"] - t["proj_margin"]) / 2
     if sport == "nhl":
@@ -192,7 +198,7 @@ def finalize(sport: str, tgt: pd.DataFrame, prm: dict) -> pd.DataFrame:
                            for h, a_ in zip(t["lam_home"], t["lam_away"])]
     else:
         t["p_home_win"] = [normal_win_prob(m, prm["margin_sigma"]) for m in t["proj_margin"]]
-    if "proj_margin_control" in t or "proj_total_weather_control" in t:     # old model kept as a shadow control (trial_model.py)
+    if "proj_margin_control" in t or "proj_total_weather_control" in t or "btv_margin_control" in t:     # old model kept as a shadow control (trial_model.py)
         try:
             from .trial_model import control_probs, log_rows
             t = control_probs(sport, t, prm)

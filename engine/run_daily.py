@@ -180,6 +180,11 @@ for sport in args.sports.split(","):
                              "tilt_home": round(float(r.inj_adj_home_unadopted), 3), "adopted": bool(inj_params.get("adopted")),
                              "top_note": (f"{nts[0]['player']} ({nts[0]['status']}, {nts[0]['impact']})" if nts else ""),
                              "n_notes": len(nts), "has_report": bool(r.get("has_report")), "goalie_info": bool(r.get("goalie_info"))})
+    if sport == "ncaab" and "btv_margin_shift" in getattr(locals().get("inj_df"), "columns", []):   # BartTorvik player injuries trial
+        _bm = inj_df.assign(game_id=inj_df.game_id.astype(str)).drop_duplicates("game_id").set_index("game_id")
+        _gk = comp.game_id.astype(str)
+        for _c in ("btv_margin_shift", "btv_total_adj", "btv_total_trial", "btv_matched"):
+            comp[_c] = _gk.map(_bm[_c]).fillna(0.0).astype(float).to_numpy()
     # ---- situational factors that passed the walk-forward test (factor_backtest.py -> calibration.json)
     fac = {k: v for k, v in (prm.get("factors") or {}).items() if v.get("adopted")}
     if fac and sport not in FOOTBALL:   # football factors were applied above

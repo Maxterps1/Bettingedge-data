@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-22T10:07:51Z",
+  "updated_at": "2026-12-22T10:51:36Z",
   "sources": [
     {
       "name": "ESPN scoreboards and scores",
       "status": "ok",
-      "last_ok": "Dec 22, 2:03 AM PT",
+      "last_ok": "Dec 22, 2:51 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
@@ -28,14 +28,14 @@
     {
       "name": "Action Network odds, openers and public splits",
       "status": "ok",
-      "last_ok": "Dec 22, 2:02 AM PT",
+      "last_ok": "Dec 22, 2:42 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "Action Network player props page",
       "status": "ok",
       "last_ok": "Dec 22, 12:25 AM PT",
-      "note": "FanDuel direct is supplying player prop lines (196 lines this run); the Action Network props page had not posted lines for this date yet"
+      "note": "FanDuel direct is supplying player prop lines (1176 lines this run); the Action Network props page had not posted lines for this date yet"
     },
     {
       "name": "Daily Faceoff starting goalies",
@@ -113,31 +113,37 @@
       "name": "The Odds API (Pinnacle + US books)",
       "status": "ok",
       "last_ok": "Dec 22, 1:29 AM PT",
-      "note": "110 games fetched (NBA 8, NCAAB 75, NHL 11, NFL 16); 76 with Pinnacle lines. Free tier: 476 of 500 monthly requests left; budget guard 12/12 credits used today, reserve floor 40"
+      "note": "110 games fetched (NBA 8, NCAAB 75, NHL 11, NFL 16); 76 with Pinnacle lines. Free tier: 476 of 500 monthly requests left; budget guard 12/15 credits used today, reserve floor 40"
     },
     {
       "name": "Covers NCAAB injury report",
       "status": "ok",
-      "last_ok": "Dec 22, 1:52 AM PT",
+      "last_ok": "Dec 22, 2:23 AM PT",
       "note": "175 NCAAB injury listings across 95 teams; used as the NCAAB injury report in the player injury adjustment, the injuries feed and the injury gate (stale notes dropped when the player has played since); missed-game estimates fill in otherwise"
     },
     {
       "name": "Open-Meteo outdoor weather",
       "status": "ok",
       "last_ok": "Dec 22, 1:50 AM PT",
-      "note": "Hourly kickoff forecast (wind, gusts, rain, snow, temperature) for outdoor NFL/NCAAF stadiums, 3 h cache; NFL 16 games: 9 outdoor (9 with a kickoff forecast), 7 indoor, 4 with a weather total adjustment; NCAAF 33 games: 25 outdoor (25 with a kickoff forecast), 8 indoor, 8 with a weather total adjustment. Used by the outdoor_weather_totals trial (live totals, pre-weather control tracked)."
+      "note": "Hourly kickoff forecast (wind, gusts, rain, snow, temperature) for outdoor NFL/NCAAF stadiums, 3 h cache; NFL 16 games: 9 outdoor (9 with a kickoff forecast), 7 indoor, 4 with a weather total adjustment; NCAAF 7 games: 5 outdoor (5 with a kickoff forecast), 2 indoor, 2 with a weather total adjustment. Used by the outdoor_weather_totals trial (live totals, pre-weather control tracked)."
+    },
+    {
+      "name": "BartTorvik NCAAB player stats",
+      "status": "ok",
+      "last_ok": "Dec 22, 2:21 AM PT",
+      "note": "5191 D-I players across 365 teams, 2026-27 season (year 2027), 18 h cache: minutes %, usage, PORPAGATU! and BPM. Used by the ncaab_barttorvik_player_injuries trial to price injured NCAAB players by replacement value (previous injury adjustment kept as control)."
     }
   ],
   "coverage": {
     "games_total": 92,
     "games_with_injury_data": 89,
     "games_with_opening_line": 78,
-    "games_with_public_split": 65,
+    "games_with_public_split": 66,
     "games_with_goalie_or_lineup_info": 11,
     "note": "92 games on the board (today and tomorrow, Pacific). The other counts are how many of those games have each kind of data."
   },
   "history": {
-    "backtest_games": 10947,
+    "backtest_games": 11186,
     "seasons": "2025-26 (tuning) and 2026-27 to date (out-of-sample test)",
     "settled_picks": 224,
     "settled_moves": 3391
@@ -148,6 +154,11 @@
     "note": "Average points (spreads/totals) or percent (moneylines) beaten vs the closing line. Needs a few hundred samples before it means much."
   },
   "changes": [
+    {
+      "date": "2026-12-22",
+      "change": "The Odds API free credits now go to the sharpest times of day",
+      "reason": "Live sweeps only run in two Pacific windows, 8:00-11:30 AM PT (morning lines) and 3:00-5:30 PM PT (pre-tip Pinnacle lines); every other run (midnight early picks, nightly rebuilds, midday and evening checks) reuses the saved rows for 0 credits. A sport with no game still to start on today's Pacific slate (checked on the free ESPN scoreboard, saved Odds API rows from today as fallback, otherwise assumed to have games) is skipped as \"skipped: no games today\". The morning window keeps a pre-tip reserve of 3 credits per active sport, and sports are swept ncaab, nba, nhl, nfl. Daily cap raised from 12 to 15 with a monthly pace guard: min(15, ceil((remaining - 40) / Pacific days left in the month)), and the 40-credit reserve floor is unchanged. ODDS_API_FORCE=1 or refresh(force=True) ignores the windows and the morning reserve, never the caps. the data feed gains a sweep_plan block; existing keys unchanged."
+    },
     {
       "date": "2026-12-22",
       "change": "KenPom ratings added to the NCAAB rating blend trial and The Odds API added for Pinnacle and US sportsbook lines",
@@ -192,11 +203,6 @@
       "date": "2026-12-08",
       "change": "Weekly retune routine hardening (no model change): a new weekly job script runs every step of the Sunday retune with python3, records each step's exit code and time, keeps going after a failed step and saves a last-run status; a dry-run mode changes nothing live and writes the rebuilt move playbook to a sandbox folder; the rollback check skips damaged or incomplete entries in the retune decision log instead of crashing; the decision log and last-run status are kept in the GitHub backup copy so the rollback guard survives a box reset",
       "reason": "The Sunday 12/6 weekly retune left no report, decision log or commit, and the data repo has no commits from Thu 12/3 12:06 PM PT to Mon 12/7 9:26 PM PT. Model logic and adoption rules unchanged."
-    },
-    {
-      "date": "2026-12-03",
-      "change": "Cleaner feed text: plain-English playbook labels, and hockey puck-line side flips are no longer counted as moves.",
-      "reason": "A site audit found raw labels, false 3-goal puck-line moves and a coverage count that did not match the board."
     }
   ],
   "next_improvements": [

@@ -204,6 +204,11 @@ def build(today: dt.date | None = None, write_state: bool = True) -> tuple[dict,
         items.append(model_trials.weather_totals_item(write_state=write_state))
     except Exception as e:
         print("weather totals trial item skipped:", repr(e)[:120])
+    try:   # 2026-12-22 BartTorvik player-level NCAAB injuries trial vs previous injury adjustment
+        from . import model_trials
+        items.append(model_trials.btv_injuries_item(write_state=write_state))
+    except Exception as e:
+        print("BartTorvik injury trial item skipped:", repr(e)[:120])
     note = "Trial changes are live but unproven. Each is scored against the old behavior and rolled back automatically if it does worse."
     today_d = today or dt.date.today()
     freeze = None

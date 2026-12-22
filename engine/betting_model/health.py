@@ -412,6 +412,9 @@ def build(coverage: dict, summary: dict, next_improvements: list[str]) -> dict:
     _wx = _open_meteo_outdoor_row()
     if _wx:
         sources.append(_wx)
+    _btvp = _barttorvik_players_row()
+    if _btvp:
+        sources.append(_btvp)
     bt, seasons = backtest_games()
     clv_n = int(summary.get("clv_samples", 0))
     return {
@@ -428,6 +431,52 @@ def build(coverage: dict, summary: dict, next_improvements: list[str]) -> dict:
         "changes": changes(10),
         "next_improvements": [_clean(x) for x in next_improvements][:8],
     }
+
+
+
+BTV_PLAYERS_NAME = "BartTorvik NCAAB player stats"
+
+
+def _barttorvik_players_row() -> dict | None:
+    """BartTorvik NCAAB player stats row (Dec 22 2026), from data_cache/barttorvik_players written by
+    betting_model/barttorvik_players.py. Never raises."""
+    try:
+        import gzip
+        import time as _t
+        from . import barttorvik_players as BP
+        from . import injuries
+        f = BP._cache_file(BP.SEASON_YEAR)
+        if not f.exists():
+            return None
+        age_h = (_t.time() - f.stat().st_mtime) / 3600
+        with gzip.open(f, "rt") as fh:
+            rows = BP.parse_csv(fh.read())
+        if not rows:
+            return None
+        src = injuries.LAST_SOURCES.get("ncaab", {}) if isinstance(injuries.LAST_SOURCES, dict) else {}
+        bp = src.get("barttorvik_players") or {}
+        teams = len({r["team"] for r in rows})
+        note = (f"{len(rows)} D-I players across {teams} teams, 2026-27 season (year {BP.SEASON_YEAR}), 18 h cache: minutes %, "
+                "usage, PORPAGATU! and BPM. Used by the ncaab_barttorvik_player_injuries trial to price injured NCAAB "
+                "players by replacement value (previous injury adjustment kept as control)")
+        if bp:
+            note += f"; last run source: {bp.get('source')}"
+        note += "."
+        st = BP.status()
+        if age_h <= 36 and not (bp.get("source") == "none"):
+            status = "ok"
+        elif age_h <= 24 * 7:
+            status = "degraded"
+            note += f" Saved copy is {age_h:.0f} h old."
+        else:
+            status = "down"
+        if st.get("last_error") and status != "ok":
+            note += f" Last error: {st.get('last_error')}."
+        stamp = dt.datetime.fromtimestamp(f.stat().st_mtime, dt.timezone.utc)
+        return {"name": BTV_PLAYERS_NAME, "status": status,
+                "last_ok": stamp.astimezone(TZ).strftime("%b %-d, %-I:%M %p PT"), "note": _clean(note)}
+    except Exception:
+        return None
 
 
 WX_NAME = "Open-Meteo outdoor weather"

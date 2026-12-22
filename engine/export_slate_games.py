@@ -112,6 +112,11 @@ def _project(sport: str, date: str, today: dt.date, games: pd.DataFrame | None =
                 comp.at[idx[0], "injury_notes"] = ("injury tilt not applied (not adopted): " + txt) if txt else ""
     except Exception:
         pass
+    if sport == "ncaab" and "btv_margin_shift" in getattr(locals().get("idf"), "columns", []):   # BartTorvik player injuries trial
+        _bm = idf.assign(game_id=idf.game_id.astype(str)).drop_duplicates("game_id").set_index("game_id")
+        _gk = comp.game_id.astype(str)
+        for _c in ("btv_margin_shift", "btv_total_adj", "btv_total_trial", "btv_matched"):
+            comp[_c] = _gk.map(_bm[_c]).fillna(0.0).astype(float).to_numpy()
     out = finalize(sport, comp, prm)
     out["sport"] = sport
     rated = np.isfinite(out["ridge_home"].astype(float)) & np.isfinite(out["ridge_away"].astype(float))

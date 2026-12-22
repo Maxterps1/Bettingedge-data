@@ -425,3 +425,102 @@ def weather_totals_item(write_state: bool = True) -> dict:
             "rule": f"rolled back automatically to the previous model if, after {WX_MIN_GAMES}+ graded weather-affected "
                     f"games, its average total error is worse than the pre-weather control by {WX_MAE_TOL:g}+ points",
             "evidence": ev, **{k: v for k, v in r.items() if k not in ("games", "logged")}, "games": r.get("games", 0)}
+
+
+# ------------------------------------------------------------------ BartTorvik player-level NCAAB injuries trial (2026-12-22)
+BTV_KEY = "ncaab_barttorvik_player_injuries"
+BTV_SINCE = "2026-12-22"
+BTV_MIN_GAMES = 150
+BTV_MAE_TOL = 0.3
+BTV_LL_TOL = 0.003
+
+
+def grade_btv_injuries(db: Path | None = None) -> dict:
+    """Graded NCAAB games where the BartTorvik player injury adjustment changed the margin or total vs the previous
+    injury adjustment. Margin MAE and home-win log loss: trial (BartTorvik player values) vs control (previous
+    box-score injury estimate); total MAE trial vs control."""
+    from .trial_model import LOG_DB
+    db = db or LOG_DB
+    if not Path(db).exists():
+        return {"games": 0, "logged": 0}
+    con = sqlite3.connect(db)
+    cols = {c[1] for c in con.execute("PRAGMA table_info(g)")}
+    if "btv_margin_control" not in cols:
+        con.close()
+        return {"games": 0, "logged": 0}
+    d = pd.read_sql("SELECT * FROM g WHERE sport='ncaab'", con)
+    con.close()
+    d = d[d.btv_margin_control.notna() & d.btv_margin_trial.notna()]
+    logged = int(len(d))
+    moved = (d.btv_margin_shift.fillna(0).abs() >= 0.05) | (d.btv_total_adj.fillna(0).abs() >= 0.05)
+    d = d[moved]
+    if d.empty:
+        return {"games": 0, "logged": logged}
+    res = _results("ncaab", sorted(d.date.unique()))
+    if res.empty:
+        return {"games": 0, "logged": logged}
+    res = res.assign(game_id=res.game_id.astype(str))
+    d = d.assign(game_id=d.game_id.astype(str)).merge(res[["game_id", "home_score", "away_score"]], on="game_id")
+    if d.empty:
+        return {"games": 0, "logged": logged}
+    hs, as_ = d.home_score.to_numpy(float), d.away_score.to_numpy(float)
+    am, at = hs - as_, hs + as_
+    y = (am > 0).astype(float)
+    keep = am != 0
+    out = {"games": int(len(d)), "logged": logged}
+    try:
+        from .model import load_params
+        sigma = float(load_params("ncaab").get("margin_sigma", 11.0))
+    except Exception:
+        sigma = 11.0
+    from math import erf, sqrt
+    for nm in ("control", "trial"):
+        m = d[f"btv_margin_{nm}"].to_numpy(float)
+        out[f"margin_mae_{nm}"] = round(float(np.mean(np.abs(m - am))), 2)
+        p = np.array([0.5 * (1 + erf(x / (sigma * sqrt(2)))) for x in m])
+        if keep.any():
+            out[f"logloss_{nm}"] = round(_ll(p[keep], y[keep]), 4)
+        tt = d[f"btv_total_{nm}"]
+        mk = tt.notna().to_numpy()
+        if mk.any():
+            out[f"total_mae_{nm}"] = round(float(np.mean(np.abs(tt.to_numpy(float)[mk] - at[mk]))), 2)
+    return out
+
+
+def btv_injuries_item(write_state: bool = True) -> dict:
+    try:
+        state = json.loads(STATE.read_text())
+    except Exception:
+        state = {}
+    st = state.get(BTV_KEY, {}).get("status", "trial")
+    try:
+        r = grade_btv_injuries()
+    except Exception:
+        r = {"games": 0}
+    worse = (r.get("games", 0) >= BTV_MIN_GAMES and (
+        r.get("margin_mae_trial", 0) > r.get("margin_mae_control", 0) + BTV_MAE_TOL or
+        ("logloss_trial" in r and r["logloss_trial"] > r["logloss_control"] + BTV_LL_TOL)))
+    if st == "trial" and worse:
+        st = "rolled back"
+        if write_state:
+            state[BTV_KEY] = {"status": st, "at": dt.date.today().isoformat(),
+                              "why": f"margin error {r.get('margin_mae_trial')} vs previous injury adjustment "
+                                      f"{r.get('margin_mae_control')}, log loss {r.get('logloss_trial')} vs "
+                                      f"{r.get('logloss_control')} over {r['games']} injury games"}
+            STATE.write_text(json.dumps(state, indent=1))
+    if r.get("games"):
+        ev = (f"graded injury-affected games so far: {r['games']}; margin error {r.get('margin_mae_trial')} (trial) vs "
+              f"{r.get('margin_mae_control')} (previous injury adjustment)"
+              + (f"; log loss {r.get('logloss_trial')} vs {r.get('logloss_control')}" if "logloss_trial" in r else "")
+              + (f"; total error {r.get('total_mae_trial')} vs {r.get('total_mae_control')}" if "total_mae_trial" in r else ""))
+    else:
+        ev = f"no graded injury-affected games yet; logging started Dec 22, 2026 ({r.get('logged', 0)} NCAAB games logged)"
+    return {"key": BTV_KEY,
+            "label": "NCAAB player-level injury impact from BartTorvik minutes %, PORPAGATU! and BPM (replacement value)",
+            "status": st, "started": BTV_SINCE,
+            "control": "previous NCAAB injury adjustment (box-score game score per minute), kept as btv_margin_control / "
+                       "btv_total_control in the trial log",
+            "rule": f"rolled back automatically to the previous injury adjustment if, after {BTV_MIN_GAMES}+ graded "
+                    f"injury-affected games, its margin error is worse by {BTV_MAE_TOL:g}+ points or its log loss is worse "
+                    f"by {BTV_LL_TOL:g}+",
+            "evidence": ev, **{k: v for k, v in r.items() if k not in ("games", "logged")}, "games": r.get("games", 0)}

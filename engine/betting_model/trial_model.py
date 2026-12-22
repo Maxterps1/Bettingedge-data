@@ -234,7 +234,8 @@ def log_rows(sport: str, t: pd.DataFrame, db: Path | None = None) -> int:
     """Upsert control vs trial per game (the last pre-game write wins). Graded nightly by model_trials.py."""
     db = db or LOG_DB
     if t is None or t.empty or ("proj_margin_control" not in t and not (
-            sport in WEATHER_SPORTS and "proj_total_weather_control" in t)):
+            sport in WEATHER_SPORTS and "proj_total_weather_control" in t) and not (
+            sport == "ncaab" and "btv_margin_control" in t)):
         return 0
     if "proj_margin_control" not in t:   # football totals-only weather trial: margin control = live margin
         t = t.copy()
@@ -296,6 +297,20 @@ def log_rows(sport: str, t: pd.DataFrame, db: Path | None = None) -> int:
                 tt = _fl(getattr(r, "proj_total", None))
                 con.execute("UPDATE g SET total_control=?, total_trial=?, total_line=? WHERE sport=? AND game_id=?",
                             (tc if tc is not None else tt, tt, _fl(getattr(r, "total", None)), sport, str(r.game_id)))
+            except (sqlite3.Error, TypeError, ValueError):
+                pass
+        if sport == "ncaab" and hasattr(r, "btv_margin_control"):
+            try:  # 2026-12-22 BartTorvik player-level NCAAB injuries trial vs previous injury adjustment
+                for col in ("btv_margin_control", "btv_margin_trial", "btv_total_control", "btv_total_trial",
+                            "btv_margin_shift", "btv_total_adj"):
+                    if col not in {c[1] for c in con.execute("PRAGMA table_info(g)")}:
+                        con.execute(f"ALTER TABLE g ADD COLUMN {col} REAL")
+                con.execute("UPDATE g SET btv_margin_control=?, btv_margin_trial=?, btv_total_control=?, btv_total_trial=?, "
+                            "btv_margin_shift=?, btv_total_adj=? WHERE sport=? AND game_id=?",
+                            (_fl(getattr(r, "btv_margin_control", None)), _fl(getattr(r, "btv_margin_trial", None)),
+                             _fl(getattr(r, "btv_total_control", None)), _fl(getattr(r, "btv_total_trial_logged", None)),
+                             _fl(getattr(r, "btv_margin_shift", None)), _fl(getattr(r, "btv_total_adj", None)),
+                             sport, str(r.game_id)))
             except (sqlite3.Error, TypeError, ValueError):
                 pass
         n += 1
@@ -400,4 +415,41 @@ def apply_weather_total_trial(sport: str, t: pd.DataFrame) -> pd.DataFrame:
         t["wx_trial_note"] = t["wx_trial_note"].astype(str).str.replace(
             r"outdoor, [-\d.]+ pts total, trial", "trial rolled back", regex=True)
     t["wx_trial_applied"] = adj if live else 0.0
+    return t
+
+
+# ------------------------------------------------------------------ BartTorvik player-level NCAAB injuries trial (2026-12-22)
+BTV_INJURY_TRIAL = "ncaab_barttorvik_player_injuries"
+
+
+def apply_btv_injury_trial(sport: str, t: pd.DataFrame) -> pd.DataFrame:
+    """NCAAB: the live injury adjustment already uses BartTorvik player replacement values when the trial is live
+    (injuries.py). Keep the previous injury adjustment as the control:
+      margin control = live proj_margin - btv_margin_shift      (shift = live injury adj - previous injury adj)
+      total  trial   = live proj_total + btv_total_adj
+      total  control = live proj_total (before the BartTorvik injury total adjustment)
+    When the NCAAB margin blend trial already set proj_margin_control, the same shift is removed from it, so that
+    trial's own control keeps the previous injury adjustment. Fail-soft."""
+    if sport != "ncaab" or t is None or t.empty or "btv_margin_shift" not in t:
+        return t
+    t = t.copy()
+    shift = pd.to_numeric(t["btv_margin_shift"], errors="coerce").fillna(0.0).to_numpy(float)
+    tadj = (pd.to_numeric(t["btv_total_adj"], errors="coerce").fillna(0.0).to_numpy(float)
+            if "btv_total_adj" in t else np.zeros(len(t)))
+    base_m = t["proj_margin"].astype(float).to_numpy()
+    if "proj_margin_control" in t:
+        t["proj_margin_control"] = t["proj_margin_control"].astype(float).to_numpy() - shift
+    else:
+        t["proj_margin_control"] = base_m - shift
+    t["btv_margin_trial"] = base_m
+    t["btv_margin_control"] = base_m - shift
+    base_t = t["proj_total"].astype(float).to_numpy()
+    t["btv_total_control"] = base_t
+    t["proj_total"] = base_t + tadj
+    t["btv_total_trial_logged"] = base_t + tadj
+    moved = (np.abs(shift) >= 0.005) | (np.abs(tadj) >= 0.005)
+    if moved.any() and is_live(BTV_INJURY_TRIAL):
+        prev = t["trial_features"].astype(str) if "trial_features" in t else pd.Series("", index=t.index)
+        t["trial_features"] = [((p + ",") if p and p != "nan" else "") + BTV_INJURY_TRIAL if m else p
+                               for p, m in zip(prev, moved)]
     return t

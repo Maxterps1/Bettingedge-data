@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T10:02:35Z",
+  "updated_at": "2026-12-22T10:51:13Z",
   "note": "Week-ahead tracking, separate from games.json: games after tomorrow (UFC cards up to four weeks out) with the line when first seen, the opener where Action Network has one, the current line and locksAI's number where the model can make one. Books post NBA, NHL and NCAAB lines only a day or so ahead, so those sports mostly appear only once their lines are up. Information only, not picks. locksAI numbers for games more than a day out leave out injury and goalie news, and the football model has no injury model.",
   "horizon_days": {
     "NFL": "7",
@@ -36,7 +36,7 @@
       "locksai_win_prob_home": "44%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 35F, wind 10 mph, precipitation 0.0 mm; total -1.7 pts; Weather: 10 mph wind (gusts 8), 35\u00b0F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 35F, wind 10 mph, precipitation 0.0 mm; total -1.7 pts; Weather: 10 mph wind (gusts 8), 35°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -60,7 +60,7 @@
       "locksai_win_prob_home": "51%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 78F, wind 11 mph, precipitation 0.0 mm; spread +0.6 pts (home view, wind, trial); Weather: 11 mph wind (gusts 28), 78\u00b0F (outdoor, -2.0 pts total, trial)",
+      "weather_note": "kickoff forecast 78F, wind 11 mph, precipitation 0.0 mm; spread +0.6 pts (home view, wind, trial); Weather: 11 mph wind (gusts 28), 78°F (outdoor, -2.0 pts total, trial)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -84,7 +84,7 @@
       "locksai_win_prob_home": "19%",
       "injury_adj": "-0.9",
       "injury_notes": "QB adj -0.4 pts (home view, trial): Philadelphia Eagles: QB Joe Milton III doubtful, expected starter Tanner McKee (passing value 4.6 vs recent-starter level 4.8 adj. net yds/dropback); -0.4 pts / non-QB injury adj -0.5 pts (home view, trial): Houston Texans non-QB injuries 2.68: Logan Hall DE Out (snap share 42%, 0.54), Ed Ingram G Out (snap share 76%, 0.50), Will Anderson Jr. DE Questionable (snap share 67%, 0.21) ; Philadelphia Eagles non-QB injuries 3.19: Darius Cooper WR Out (snap share 76%, 0.80), Riq Woolen CB Out (snap share 88%, 0.80), Dallas Goedert TE Out (snap share 66%, 0.43)",
-      "weather_note": "kickoff forecast 51F, wind 15 mph, precipitation 1.0 mm; total -1.1 pts; Weather: 12 mph wind (gusts 27), 52\u00b0F, rain 0.05 in/h (outdoor, -1.9 pts total, trial)",
+      "weather_note": "kickoff forecast 51F, wind 15 mph, precipitation 1.0 mm; total -1.1 pts; Weather: 12 mph wind (gusts 27), 52°F, rain 0.05 in/h (outdoor, -1.9 pts total, trial)",
       "model_trial": "trial adjustments live: QB injury, non-QB injuries; shadow control tracked"
     },
     {
@@ -103,11 +103,11 @@
       "opener_source": "Action Network opener",
       "first_seen": "Dec 22, 12:01 AM PT",
       "moved": "total 228.5 to 216.5",
-      "locksai_margin": "New York Knicks +6.6",
+      "locksai_margin": "New York Knicks +6.7",
       "locksai_total": "210.9",
       "locksai_win_prob_home": "30%",
-      "injury_adj": "+2.9",
-      "injury_notes": "injury adj +2.85 not applied (replaced by the NBA lineup-ratings trial): San Antonio Spurs: Victor Wembanyama (Out, -5.1 pts); New York Knicks: Jalen Brunson (Out, -2.5 pts); San Antonio Spurs: Devin Vassell (Out, -1.0 pts); New York Knicks: Landry Shamet (Out, -0.7 pts)",
+      "injury_adj": "+3.2",
+      "injury_notes": "injury adj +3.16 not applied (replaced by the NBA lineup-ratings trial): San Antonio Spurs: Victor Wembanyama (Out, -5.2 pts); New York Knicks: Jalen Brunson (Out, -2.5 pts); San Antonio Spurs: Devin Vassell (Out, -1.1 pts); New York Knicks: Landry Shamet (Out, -0.7 pts)",
       "weather_note": "",
       "model_trial": "trial adjustments live: NBA lineup ratings (includes injuries); shadow control tracked"
     },
@@ -132,7 +132,7 @@
       "locksai_win_prob_home": "63%",
       "injury_adj": "-1.9",
       "injury_notes": "QB adj +0.0 pts (home view, trial): Chicago Bears: QB Caleb Williams starting (passing value 6.2 vs recent-starter level 5.9: the team rating was partly built with other QBs); +0.0 pts / non-QB injury adj -1.9 pts (home view, trial): Green Bay Packers non-QB injuries 2.78: Brandon Cisse CB Out (snap share 56%, 0.63), Collin Oliver DE Injured Reserve (snap share 46%, 0.59), Tucker Kraft TE Injured Reserve (snap share 78%, 0.45) ; Chicago Bears non-QB injuries 4.66: Austin Booker DE Out (snap share 68%, 0.87), Cam Lewis CB Out (snap share 82%, 0.80), Clark Phillips III CB Out (snap share 61%,...",
-      "weather_note": "kickoff forecast 34F, wind 13 mph, precipitation 0.0 mm; total -2.8 pts; Weather: 13 mph wind (gusts 29), 34\u00b0F (outdoor, -2.3 pts total, trial)",
+      "weather_note": "kickoff forecast 34F, wind 13 mph, precipitation 0.0 mm; total -2.8 pts; Weather: 13 mph wind (gusts 29), 34°F (outdoor, -2.3 pts total, trial)",
       "model_trial": "trial adjustments live: QB injury, non-QB injuries; shadow control tracked"
     },
     {
@@ -151,11 +151,11 @@
       "opener_source": "Action Network opener",
       "first_seen": "Dec 22, 12:01 AM PT",
       "moved": "total 230.5 to 225.5",
-      "locksai_margin": "Boston Celtics -8.7",
+      "locksai_margin": "Boston Celtics -6.8",
       "locksai_total": "225.5",
-      "locksai_win_prob_home": "75%",
-      "injury_adj": "-3.0",
-      "injury_notes": "injury adj -3.03 not applied (replaced by the NBA lineup-ratings trial): Boston Celtics: Jayson Tatum (Not on report, missed last 1 game (estimate), -1.6 pts); Boston Celtics: Neemias Queta (GTD, -0.7 pts); Boston Celtics: Payton Pritchard (Not on report, missed last 2 games (estimate), -0.6 pts); Boston Celtics: Mitchell Robinson (Not on report, missed last 1 game (estimate), -0.1 pts)",
+      "locksai_win_prob_home": "70%",
+      "injury_adj": "-0.4",
+      "injury_notes": "injury adj -0.38 not applied (replaced by the NBA lineup-ratings trial): Boston Celtics: Neemias Queta (GTD, -0.6 pts); Miami Heat: Simone Fontecchio (Not on report, missed last 3 games (estimate), -0.1 pts); Boston Celtics: Mike Conley (Not on report, missed last 1 game (estimate), +0.0 pts); Boston Celtics: Ron Harper Jr. (Not on report, missed last 1 game (estimate), -0.0 pts)",
       "weather_note": "",
       "model_trial": "trial adjustments live: NBA lineup ratings (includes injuries); shadow control tracked"
     },
@@ -180,7 +180,7 @@
       "locksai_win_prob_home": "37%",
       "injury_adj": "+0.4",
       "injury_notes": "non-QB injury adj +0.4 pts (home view, trial): Buffalo Bills non-QB injuries 1.36: Dee Alford CB Injured Reserve (snap share 39%, 0.45), Greg Rousseau LB Out (snap share 63%, 0.36), Joshua Palmer WR Injured Reserve (snap share 31%, 0.36) ; Denver Broncos non-QB injuries 0.97: Caleb Lohner TE Injured Reserve (snap share 50%, 0.32), Jonathon Cooper LB Out (snap share 52%, 0.30), Mike McGlinchey OT Questionable (snap share 79%, 0.25)",
-      "weather_note": "kickoff forecast 47F, wind 6 mph, precipitation 0.0 mm; Weather: 6 mph wind (gusts 6), 47\u00b0F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 47F, wind 6 mph, precipitation 0.0 mm; Weather: 6 mph wind (gusts 6), 47°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: QB injury, non-QB injuries; shadow control tracked"
     },
     {
@@ -223,11 +223,11 @@
       "opener_source": "Action Network opener",
       "first_seen": "Dec 22, 12:01 AM PT",
       "moved": "spread Minnesota Timberwolves +4.5 to Minnesota Timberwolves -3.5; total 233.5 to 225.5; moneyline Minnesota Timberwolves 41% win chance (no-vig) to Minnesota Timberwolves 57% win chance (no-vig)",
-      "locksai_margin": "Minnesota Timberwolves -4.3",
+      "locksai_margin": "Minnesota Timberwolves -3.9",
       "locksai_total": "221.5",
-      "locksai_win_prob_home": "63%",
-      "injury_adj": "-1.6",
-      "injury_notes": "injury adj -1.60 not applied (replaced by the NBA lineup-ratings trial): Minnesota Timberwolves: Bones Hyland (Out, -1.4 pts); Minnesota Timberwolves: Joan Beringer (Out, -0.8 pts); Oklahoma City Thunder: Isaiah Hartenstein (Not on report, missed last 1 game (estimate), -0.5 pts); Minnesota Timberwolves: Anthony Edwards (Out, -0.1 pts)",
+      "locksai_win_prob_home": "62%",
+      "injury_adj": "-0.8",
+      "injury_notes": "injury adj -0.83 not applied (replaced by the NBA lineup-ratings trial): Minnesota Timberwolves: Bones Hyland (Out, -1.4 pts); Minnesota Timberwolves: Joan Beringer (Out, -0.8 pts); Oklahoma City Thunder: Ajay Mitchell (Not on report, missed last 1 game (estimate), -0.7 pts); Oklahoma City Thunder: Alex Caruso (Not on report, missed last 1 game (estimate), -0.3 pts)",
       "weather_note": "",
       "model_trial": "trial adjustments live: NBA lineup ratings (includes injuries); shadow control tracked"
     },
@@ -252,7 +252,7 @@
       "locksai_win_prob_home": "77%",
       "injury_adj": "+2.2",
       "injury_notes": "non-QB injury adj +2.2 pts (home view, trial): Los Angeles Rams non-QB injuries 3.57: Warren McClendon Jr. OT Injured Reserve (snap share 99%, 1.00), Josh Wallace CB Out (snap share 94%, 0.80), Davante Adams WR Injured Reserve (snap share 81%, 0.80) ; Seattle Seahawks non-QB injuries 1.41: Ty Okada S Out (snap share 92%, 0.45), Nehemiah Pritchett CB Out (snap share 28%, 0.32), DeMarcus Lawrence LB Out (snap share 51%, 0.29)",
-      "weather_note": "kickoff forecast 42F, wind 4 mph, precipitation 0.0 mm; total -1.0 pts; Weather: 4 mph wind (gusts 4), 42\u00b0F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 42F, wind 4 mph, precipitation 0.0 mm; total -1.0 pts; Weather: 4 mph wind (gusts 4), 42°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: QB injury, non-QB injuries; shadow control tracked"
     },
     {
@@ -271,11 +271,11 @@
       "opener_source": "Action Network opener",
       "first_seen": "Dec 22, 12:01 AM PT",
       "moved": "",
-      "locksai_margin": "Golden State Warriors +1.5",
+      "locksai_margin": "Golden State Warriors +1.0",
       "locksai_total": "226.0",
-      "locksai_win_prob_home": "45%",
-      "injury_adj": "-0.1",
-      "injury_notes": "injury adj -0.10 not applied (replaced by the NBA lineup-ratings trial): Denver Nuggets: Trevon Brazile (Out, -0.4 pts); Denver Nuggets: Aaron Gordon (Not on report, missed last 1 game (estimate), -0.2 pts); Golden State Warriors: LJ Cryer (Not on report, missed last 4 games (estimate), -0.2 pts); Golden State Warriors: Will Richard (Not on report, missed last 1 game (estimate), -0.1 pts)",
+      "locksai_win_prob_home": "47%",
+      "injury_adj": "-0.6",
+      "injury_notes": "injury adj -0.58 not applied (replaced by the NBA lineup-ratings trial): Golden State Warriors: De'Anthony Melton (Not on report, missed last 1 game (estimate), -0.4 pts); Denver Nuggets: Trevon Brazile (Out, -0.4 pts); Denver Nuggets: Aaron Gordon (Not on report, missed last 1 game (estimate), -0.2 pts); Golden State Warriors: LJ Cryer (Not on report, missed last 5 games (estimate), -0.2 pts)",
       "weather_note": "",
       "model_trial": "trial adjustments live: NBA lineup ratings (includes injuries); shadow control tracked"
     },
@@ -300,7 +300,7 @@
       "locksai_win_prob_home": "59%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 47F, wind 13 mph, precipitation 0.0 mm; spread -1.8 pts (home view, wind, trial); Weather: 14 mph wind (gusts 32), 48\u00b0F (outdoor, -2.8 pts total, trial)",
+      "weather_note": "kickoff forecast 47F, wind 13 mph, precipitation 0.0 mm; spread -1.8 pts (home view, wind, trial); Weather: 14 mph wind (gusts 32), 48°F (outdoor, -2.8 pts total, trial)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -324,7 +324,7 @@
       "locksai_win_prob_home": "28%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 48F, wind 16 mph, precipitation 0.0 mm; spread +3.3 pts (home view, wind, trial); Weather: 16 mph wind (gusts 31), 48\u00b0F (outdoor, -2.6 pts total, trial)",
+      "weather_note": "kickoff forecast 48F, wind 16 mph, precipitation 0.0 mm; spread +3.3 pts (home view, wind, trial); Weather: 16 mph wind (gusts 31), 48°F (outdoor, -2.6 pts total, trial)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -348,7 +348,7 @@
       "locksai_win_prob_home": "56%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 50F, wind 10 mph, precipitation 0.0 mm; Weather: 10 mph wind (gusts 19), 50\u00b0F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 50F, wind 10 mph, precipitation 0.0 mm; Weather: 10 mph wind (gusts 19), 50°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -396,7 +396,7 @@
       "locksai_win_prob_home": "50%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 60F, wind 4 mph, precipitation 0.0 mm; Weather: 4 mph wind (gusts 5), 60\u00b0F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 60F, wind 4 mph, precipitation 0.0 mm; Weather: 4 mph wind (gusts 5), 60°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -420,7 +420,7 @@
       "locksai_win_prob_home": "57%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 63F, wind 2 mph, precipitation 0.0 mm; Weather: 2 mph wind (gusts 2), 63\u00b0F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 63F, wind 2 mph, precipitation 0.0 mm; Weather: 2 mph wind (gusts 2), 63°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -468,7 +468,7 @@
       "locksai_win_prob_home": "35%",
       "injury_adj": "+0.4",
       "injury_notes": "QB adj +0.0 pts (home view, trial): New England Patriots: QB Tommy DeVito starting (passing value 5.1 vs recent-starter level 5.8: the team rating was partly built with other QBs); -0.0 pts / non-QB injury adj +0.4 pts (home view, trial): New England Patriots non-QB injuries 1.57: A.J. Brown WR Injured Reserve (snap share 64%, 0.74), Harold Landry III LB Out (snap share 44%, 0.25), Caleb Lomu OT Injured Reserve (snap share 14%, 0.20) ; New York Jets non-QB injuries 1.16: Blake Freeland OT Injured Reserve (snap share 50%, 0.71), Tyler Baron DE Out (snap share 25%, 0.32), Dylan Parham G Quest...",
-      "weather_note": "kickoff forecast 48F, wind 7 mph, precipitation 0.0 mm; Weather: 7 mph wind (gusts 12), 49\u00b0F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 48F, wind 7 mph, precipitation 0.0 mm; Weather: 7 mph wind (gusts 12), 49°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: QB injury, non-QB injuries; shadow control tracked"
     },
     {
@@ -492,7 +492,7 @@
       "locksai_win_prob_home": "45%",
       "injury_adj": "-1.2",
       "injury_notes": "QB adj +0.0 pts (home view, trial): Baltimore Ravens: QB Jacoby Brissett starting (passing value 5.3 vs recent-starter level 5.0: the team rating was partly built with other QBs); +0.0 pts / non-QB injury adj -1.2 pts (home view, trial): Cleveland Browns non-QB injuries 0.99: Tytus Howard OT Questionable (snap share 88%, 0.25), Quinshon Judkins RB Out (snap share 46%, 0.23), Mike Hall Jr. DT Out (snap share 29%, 0.21) ; Baltimore Ravens non-QB injuries 2.16: Nate Wiggins CB Out (snap share 86%, 0.80), Keyon Martin CB Out (snap share 37%, 0.42), Trey Hendrickson LB Injured Reserve (snap shar...",
-      "weather_note": "kickoff forecast 50F, wind 6 mph, precipitation 0.0 mm; Weather: 6 mph wind (gusts 10), 50\u00b0F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 50F, wind 6 mph, precipitation 0.0 mm; Weather: 6 mph wind (gusts 10), 50°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: QB injury, non-QB injuries; shadow control tracked"
     },
     {
@@ -516,7 +516,7 @@
       "locksai_win_prob_home": "39%",
       "injury_adj": "+0.4",
       "injury_notes": "QB adj -0.0 pts (home view, trial): Miami Dolphins: QB Kyle McCord starting (passing value 4.4 vs recent-starter level 4.8: the team rating was partly built with other QBs); -0.0 pts / non-QB injury adj +0.4 pts (home view, trial): Los Angeles Chargers non-QB injuries 1.63: Tre' Harris WR Out (snap share 73%, 0.80), Daiyan Henley LB Out (snap share 84%, 0.40), Donte Jackson CB Questionable (snap share 67%, 0.19) ; Miami Dolphins non-QB injuries 1.19: Dante Trader Jr. S Out (snap share 73%, 0.45), Ollie Gordon II RB Out (snap share 65%, 0.33), Trey Moore LB Injured Reserve (snap share 50%, 0...",
-      "weather_note": "kickoff forecast 80F, wind 14 mph, precipitation 0.0 mm; total +0.4 pts; Weather: 14 mph wind (gusts 14), 80\u00b0F (outdoor, -0.8 pts total, trial)",
+      "weather_note": "kickoff forecast 80F, wind 14 mph, precipitation 0.0 mm; total +0.4 pts; Weather: 14 mph wind (gusts 14), 80°F (outdoor, -0.8 pts total, trial)",
       "model_trial": "trial adjustments live: QB injury, non-QB injuries; shadow control tracked"
     },
     {
@@ -588,7 +588,7 @@
       "locksai_win_prob_home": "50%",
       "injury_adj": "-0.2",
       "injury_notes": "QB adj -1.8 pts (home view, trial): Pittsburgh Steelers: QB Mason Rudolph out, expected starter Will Howard (passing value 4.6 vs recent-starter level 5.3 adj. net yds/dropback); -1.8 pts / non-QB injury adj +1.7 pts (home view, trial): Carolina Panthers non-QB injuries 3.08: Ikem Ekwonu OT Out (snap share 85%, 1.00), Jaycee Horn CB Injured Reserve (snap share 87%, 0.80), Devin Lloyd LB Out (snap share 81%, 0.40) ; Pittsburgh Steelers non-QB injuries 1.42: Donte Kent CB Out (snap share 50%, 0.57), Mason McCormick G Injured Reserve (snap share 84%, 0.50), Jack Sawyer LB Out (snap share 42%,...",
-      "weather_note": "kickoff forecast 45F, wind 11 mph, precipitation 0.1 mm; total +0.1 pts; Weather: 11 mph wind (gusts 21), 45\u00b0F (outdoor, -0.2 pts total, trial)",
+      "weather_note": "kickoff forecast 45F, wind 11 mph, precipitation 0.1 mm; total +0.1 pts; Weather: 11 mph wind (gusts 21), 45°F (outdoor, -0.2 pts total, trial)",
       "model_trial": "trial adjustments live: QB injury, non-QB injuries; shadow control tracked"
     },
     {
@@ -636,7 +636,7 @@
       "locksai_win_prob_home": "31%",
       "injury_adj": "-0.4",
       "injury_notes": "QB adj +0.0 pts (home view, trial): San Francisco 49ers: QB Brock Purdy starting (passing value 7.5 vs recent-starter level 7.3: the team rating was partly built with other QBs); +0.0 pts / non-QB injury adj -0.4 pts (home view, trial): San Francisco 49ers non-QB injuries 1.49: Deommodore Lenoir CB Out (snap share 88%, 0.80), De'Zhaun Stribling WR Injured Reserve (snap share 32%, 0.37), Mike Evans WR Questionable (snap share 63%, 0.18) ; Kansas City Chiefs non-QB injuries 1.92: Jaylon Moore OT Out (snap share 79%, 1.00), Felix Anudike-Uzomah DE Doubtful (snap share 53%, 0.51), Omarr Norman-...",
-      "weather_note": "kickoff forecast 47F, wind 5 mph, precipitation 0.0 mm; Weather: 5 mph wind (gusts 10), 47\u00b0F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 47F, wind 5 mph, precipitation 0.0 mm; Weather: 5 mph wind (gusts 10), 47°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: QB injury, non-QB injuries; shadow control tracked"
     },
     {
@@ -684,7 +684,7 @@
       "locksai_win_prob_home": "47%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 46F, wind 2 mph, precipitation 0.0 mm; Weather: 2 mph wind (gusts 4), 46\u00b0F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 46F, wind 2 mph, precipitation 0.0 mm; Weather: 2 mph wind (gusts 4), 46°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -708,7 +708,7 @@
       "locksai_win_prob_home": "63%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 67F, wind 10 mph, precipitation 0.0 mm; Weather: 10 mph wind (gusts 10), 67\u00b0F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 67F, wind 10 mph, precipitation 0.0 mm; Weather: 10 mph wind (gusts 10), 67°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -756,7 +756,7 @@
       "locksai_win_prob_home": "92%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 58F, wind 7 mph, precipitation 0.0 mm; Weather: 7 mph wind (gusts 10), 58\u00b0F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 58F, wind 7 mph, precipitation 0.0 mm; Weather: 7 mph wind (gusts 10), 58°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -780,7 +780,7 @@
       "locksai_win_prob_home": "30%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 74F, wind 9 mph, precipitation 0.0 mm; Weather: 9 mph wind (gusts 12), 74\u00b0F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 74F, wind 9 mph, precipitation 0.0 mm; Weather: 9 mph wind (gusts 12), 74°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -828,7 +828,7 @@
       "locksai_win_prob_home": "47%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 67F, wind 10 mph, precipitation 0.0 mm; Weather: 10 mph wind (gusts 12), 67\u00b0F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 67F, wind 10 mph, precipitation 0.0 mm; Weather: 10 mph wind (gusts 12), 67°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -852,7 +852,7 @@
       "locksai_win_prob_home": "53%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 45F, wind 9 mph, precipitation 0.0 mm; total -0.0 pts; Weather: 9 mph wind (gusts 14), 45\u00b0F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 45F, wind 9 mph, precipitation 0.0 mm; total -0.0 pts; Weather: 9 mph wind (gusts 14), 45°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -876,7 +876,7 @@
       "locksai_win_prob_home": "56%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "indoors (dome or closed roof): no weather effect Weather: indoor (dome or closed roof), no weather adjustment",
+      "weather_note": "indoors (dome or closed roof): no weather effect; Weather: indoor (dome or closed roof), no weather adjustment",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -900,7 +900,7 @@
       "locksai_win_prob_home": "50%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 77F, wind 4 mph, precipitation 0.0 mm; Weather: 4 mph wind (gusts 4), 77\u00b0F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 77F, wind 4 mph, precipitation 0.0 mm; Weather: 4 mph wind (gusts 4), 77°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -924,7 +924,7 @@
       "locksai_win_prob_home": "66%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 58F, wind 3 mph, precipitation 0.0 mm; Weather: 3 mph wind (gusts 5), 58\u00b0F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 58F, wind 3 mph, precipitation 0.0 mm; Weather: 3 mph wind (gusts 5), 58°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -1044,7 +1044,7 @@
       "locksai_win_prob_home": "55%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 54F, wind 9 mph, precipitation 0.0 mm; Weather: 9 mph wind (gusts 11), 54\u00b0F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 54F, wind 9 mph, precipitation 0.0 mm; Weather: 9 mph wind (gusts 11), 54°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -1068,7 +1068,7 @@
       "locksai_win_prob_home": "45%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 68F, wind 5 mph, precipitation 0.0 mm; Weather: 5 mph wind (gusts 6), 68\u00b0F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 68F, wind 5 mph, precipitation 0.0 mm; Weather: 5 mph wind (gusts 6), 68°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -1092,7 +1092,7 @@
       "locksai_win_prob_home": "50%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 68F, wind 15 mph, precipitation 0.0 mm; spread -2.7 pts (home view, wind, trial); Weather: 15 mph wind (gusts 28), 68\u00b0F (outdoor, -2.0 pts total, trial)",
+      "weather_note": "kickoff forecast 68F, wind 15 mph, precipitation 0.0 mm; spread -2.7 pts (home view, wind, trial); Weather: 15 mph wind (gusts 28), 68°F (outdoor, -2.0 pts total, trial)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -1116,7 +1116,7 @@
       "locksai_win_prob_home": "70%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 58F, wind 13 mph, precipitation 0.0 mm; spread -1.9 pts (home view, wind, trial); Weather: 13 mph wind (gusts 18), 58\u00b0F (outdoor, -0.7 pts total, trial)",
+      "weather_note": "kickoff forecast 58F, wind 13 mph, precipitation 0.0 mm; spread -1.9 pts (home view, wind, trial); Weather: 13 mph wind (gusts 18), 58°F (outdoor, -0.7 pts total, trial)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -1140,7 +1140,7 @@
       "locksai_win_prob_home": "85%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 59F, wind 13 mph, precipitation 0.0 mm; spread -1.6 pts (home view, wind, trial); Weather: 13 mph wind (gusts 35), 59\u00b0F (outdoor, -3.3 pts total, trial)",
+      "weather_note": "kickoff forecast 59F, wind 13 mph, precipitation 0.0 mm; spread -1.6 pts (home view, wind, trial); Weather: 13 mph wind (gusts 35), 59°F (outdoor, -3.3 pts total, trial)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     }
   ],
@@ -1306,7 +1306,7 @@
       "change": "-8 pts toward Minnesota Timberwolves",
       "why": "public side (most tickets are on the side the line moved toward)",
       "public_vs_sharp": "Spread: 74% of tickets and 80% of money on Minnesota Timberwolves",
-      "model_view": "locksAI has Minnesota Timberwolves -4.3 (market -3.5); locksAI agrees with the move",
+      "model_view": "locksAI has Minnesota Timberwolves -3.9 (market -3.5); locksAI agrees with the move",
       "play_note": "Playbook (spread move, public side): following won 50.6% and fading 49.4% (n=180); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee.",
       "days_ahead": "3"
     },
@@ -1320,7 +1320,7 @@
       "to": "Dallas Cowboys 36% win chance (no-vig)",
       "change": "+58% relative toward Jacksonville Jaguars",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 94% of tickets and 82% of money on Jacksonville Jaguars (tickets heavier than money: bigger bettors lean Dallas Cowboys)",
+      "public_vs_sharp": "Moneyline: 94% of tickets and 81% of money on Jacksonville Jaguars (tickets heavier than money: bigger bettors lean Dallas Cowboys)",
       "model_view": "locksAI Dallas Cowboys 30% vs market 36%; locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "5"
@@ -1410,7 +1410,7 @@
       "to": "51.5",
       "change": "+9 pts toward the over",
       "why": "sharp-money signal (money % well above tickets % on that side); public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Total: 61% of tickets and 73% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "public_vs_sharp": "Total: 61% of tickets and 72% of money on the over (money heavier than tickets: bigger bettors lean the over)",
       "model_view": "locksAI total 54.8; it agrees with the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "5"
@@ -1438,7 +1438,7 @@
       "market": "moneyline",
       "from": "Kansas City Chiefs 58% win chance (no-vig)",
       "to": "Kansas City Chiefs 40% win chance (no-vig)",
-      "change": "+44% relative toward San Francisco 49ers",
+      "change": "+45% relative toward San Francisco 49ers",
       "why": "public side (most tickets are on the side the line moved toward)",
       "public_vs_sharp": "Moneyline: 91% of tickets and 78% of money on San Francisco 49ers (tickets heavier than money: bigger bettors lean Kansas City Chiefs)",
       "model_view": "locksAI Kansas City Chiefs 31% vs market 40%; locksAI agrees with the move",
@@ -1486,7 +1486,7 @@
       "change": "+40% relative toward Minnesota Timberwolves",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
       "public_vs_sharp": "Moneyline: 80% of tickets and 62% of money on Oklahoma City Thunder (tickets heavier than money: bigger bettors lean Minnesota Timberwolves)",
-      "model_view": "locksAI Minnesota Timberwolves 63% vs market 57%; locksAI agrees with the move",
+      "model_view": "locksAI Minnesota Timberwolves 62% vs market 57%; locksAI agrees with the move",
       "play_note": "Playbook (moneyline move, sharp money): won 41.7% straight up; followed side's average closing no-vig chance 40.0%. Not a guarantee.",
       "days_ahead": "3"
     },
@@ -1513,7 +1513,7 @@
       "market": "moneyline",
       "from": "Miami Dolphins 24% win chance (no-vig)",
       "to": "Miami Dolphins 34% win chance (no-vig)",
-      "change": "+40% relative toward Miami Dolphins",
+      "change": "+39% relative toward Miami Dolphins",
       "why": "reverse line movement (line moved against the side most tickets are on)",
       "public_vs_sharp": "Moneyline: 90% of tickets and 81% of money on Los Angeles Chargers",
       "model_view": "locksAI Miami Dolphins 39% vs market 34%; locksAI agrees with the move",
@@ -2076,8 +2076,8 @@
       "side": "Minnesota Timberwolves -3.5",
       "open_line": "Minnesota Timberwolves +4.5",
       "current_line": "Minnesota Timberwolves -3.5",
-      "locksai_line": "Minnesota Timberwolves -4.3",
-      "gap": "8.8 pts at the open",
+      "locksai_line": "Minnesota Timberwolves -3.9",
+      "gap": "8.4 pts at the open",
       "price": "-116",
       "still_available": "no, the line has moved toward locksAI",
       "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
@@ -2128,8 +2128,8 @@
       "side": "San Antonio Spurs -1.5",
       "open_line": "New York Knicks +1.5",
       "current_line": "New York Knicks +1.5",
-      "locksai_line": "New York Knicks +6.6",
-      "gap": "5.1 pts at the open",
+      "locksai_line": "New York Knicks +6.7",
+      "gap": "5.2 pts at the open",
       "price": "-116",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
@@ -2195,7 +2195,7 @@
       "current_line": "Los Angeles Lakers -7.5",
       "locksai_line": "Los Angeles Lakers -6.1",
       "gap": "4.6 pts at the open",
-      "price": "-109",
+      "price": "-110",
       "still_available": "no, the line has moved toward locksAI",
       "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
@@ -2289,19 +2289,6 @@
       "price": "-110",
       "still_available": "no, the line has moved toward locksAI",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
-    },
-    {
-      "sport": "NBA",
-      "game": "Miami Heat at Boston Celtics",
-      "tip_time": "Fri Dec 25, 11:30 AM PT",
-      "side": "Boston Celtics -6.5",
-      "open_line": "Boston Celtics -5.5",
-      "current_line": "Boston Celtics -6.5",
-      "locksai_line": "Boston Celtics -8.7",
-      "gap": "3.2 pts at the open",
-      "price": "-105",
-      "still_available": "no, the line has moved toward locksAI",
-      "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
     {
       "sport": "NCAAF",

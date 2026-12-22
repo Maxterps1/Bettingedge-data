@@ -634,10 +634,23 @@ def live_adjustments(sport: str, games: pd.DataFrame, target: pd.DataFrame, date
     by_tid_loose = {(r["team_id"], _loose_name(r["player"])): r for r in reports if r.get("team_id")}
     by_tid_pid = {(r["team_id"], r["pid"]): r for r in reports if r.get("team_id") and r.get("pid")}
     ret = return_probs(eng)
+    btv = None
+    if sport == "ncaab":
+        try:
+            from . import barttorvik_players as BP
+            _rows, _binfo = BP.fetch_players()
+            if _rows:
+                btv = BP.PlayerIndex(_rows)
+            LAST_SOURCES.setdefault("ncaab", {}).update(barttorvik_players=_binfo)
+        except Exception as e:
+            log.warning("BartTorvik player stats unavailable: %r", e)
+    btv_games: dict = {}     # game_id -> {side: {...}} BartTorvik player-injury trial details
     rows, notes = [], []
     unit = "goals" if sport == "nhl" else "pts"
     for g in target.itertuples(index=False):
         adj_home, game_notes = 0.0, []
+        btv_side: dict = {}
+        ctrl_home = 0.0
         for side, sign in (("home", 1), ("away", -1)):
             tid, tname = str(getattr(g, f"{side}_id")), getattr(g, f"{side}_name")
             exp, info = {}, {}
@@ -672,11 +685,18 @@ def live_adjustments(sport: str, games: pd.DataFrame, target: pd.DataFrame, date
                 if st:
                     info[p["pid"]] = (st, pp)
             delta, det = eng.team_delta(tid, exp)
+            old_delta = delta
             manual = {str(tname).lower(), str(getattr(g, f"{side}_abbr")).lower()} & skip_teams
             if manual:
                 delta = 0.0
+                old_delta = 0.0
                 game_notes.append({"team": tname, "player": "Manual adjustment", "status": "inputs/adjustments.csv overrides the model",
                                    "play_prob": "", "impact": "", "_abs": 99})
+            if sport == "ncaab" and btv is not None and not manual:
+                try:
+                    delta = _btv_team(btv, eng, g, side, tid, tname, det, info, k, delta, btv_side)
+                except Exception as e:
+                    log.warning("BartTorvik player injury impact skipped for %s: %r", tname, e)
             for x in sorted(det, key=lambda x: x["delta"]):
                 if x["pid"] not in info:
                     continue
@@ -684,6 +704,13 @@ def live_adjustments(sport: str, games: pd.DataFrame, target: pd.DataFrame, date
                 impact = (k if k else 1.0) * x["delta"]
                 if abs(impact) < (0.05 if sport == "nhl" else 0.3) and pp > 0.95:
                     continue
+                bnote = ((btv_side.get(side) or {}).get("notes") or {}).get(x["pid"]) if sport == "ncaab" else None
+                if bnote:
+                    st = f"{st}; {bnote}" if st else bnote
+                    if btv_trial_live():
+                        bd = next((d for d in (btv_side.get(side) or {}).get("players", []) if d["pid"] == x["pid"]), None)
+                        if bd is not None:
+                            impact = float(bd["margin"])
                 game_notes.append({"team": tname, "player": x["name"], "status": st,
                                    "play_prob": f"{round(100 * pp)}%",
                                    "impact": f"{impact:+.2f} {unit}" if sport == "nhl" else f"{impact:+.1f} {unit}",
@@ -704,12 +731,86 @@ def live_adjustments(sport: str, games: pd.DataFrame, target: pd.DataFrame, date
                                            "play_prob": f"{round(100 * p)}%",
                                            "impact": f"{(kg or 1.0) * gdel:+.2f} goals", "_abs": abs(gdel)})
             adj_home += sign * (k * delta + kg * gdel)
+            ctrl_home += sign * (k * old_delta + kg * gdel)
         has_goalie = any(n["player"].endswith("(G)") for n in game_notes)
-        rows.append({"game_id": g.game_id, "inj_adj_home": adj_home if adopted else 0.0,
-                     "inj_adj_home_unadopted": adj_home, "has_report": bool(reports) or bool(game_notes),
-                     "goalie_info": has_goalie})
+        row = {"game_id": g.game_id, "inj_adj_home": adj_home if adopted else 0.0,
+               "inj_adj_home_unadopted": adj_home, "has_report": bool(reports) or bool(game_notes),
+               "goalie_info": has_goalie}
+        if sport == "ncaab":
+            row.update(_btv_game_columns(btv_side, ctrl_home, adj_home, adopted, btv is not None))
+            btv_games[str(g.game_id)] = btv_side
+        rows.append(row)
         game_notes = sorted(game_notes, key=lambda n: -n["_abs"])[:8]
         for n in game_notes:
             n.pop("_abs", None)
         notes.append({"game_id": g.game_id, "notes": game_notes})
     return pd.DataFrame(rows), notes
+
+
+# ------------------------------------------------------ BartTorvik player-level NCAAB injury impact (Dec 22 2026)
+# Live trial "ncaab_barttorvik_player_injuries" (betting_model/barttorvik_players.py). For NCAAB players with an injury
+# status tonight (Covers report or missed-game estimate) that match a BartTorvik player row, the player's contribution
+# to the team injury delta is replaced by his BartTorvik replacement value (minutes %, PORPAGATU!, BPM), scaled by the
+# change in absence vs his recent baseline. Unmatched players keep the previous box-score estimate. The previous
+# adjustment is kept as the control (btv_inj_control_home) and logged by trial_model.py.
+BTV_TRIAL = "ncaab_barttorvik_player_injuries"
+
+
+def btv_trial_live() -> bool:
+    try:
+        from .trial_model import is_live
+        return bool(is_live(BTV_TRIAL))
+    except Exception:
+        return True
+
+
+def _btv_team(btv, eng, g, side: str, tid: str, tname: str, det: list, info: dict, k: float, delta: float,
+             btv_side: dict) -> float:
+    """Replace matched injured players' contributions with BartTorvik replacement values.
+    Returns the team delta in the same rating units as `delta` (points = k * delta)."""
+    from . import barttorvik_players as BP
+    kk = k if k else 1.0
+    loc = str(getattr(g, side, "") or "")
+    plist, by_pid_det = [], {x["pid"]: x for x in det}
+    for pid, (st, pp) in info.items():
+        x = by_pid_det.get(pid)
+        if x is None:
+            continue
+        bt = btv.find([loc, tname], x["name"])
+        base = (x["m_hist"] / x["mpg"]) if x.get("mpg", 0) > 1e-9 else 1.0
+        plist.append({"pid": pid, "name": x["name"], "status": st, "play_prob": pp, "baseline_played": base,
+                      "bt": bt, "old_impact": kk * x["delta"]})
+    res = BP.team_adjustment(plist)
+    old_pts = kk * delta
+    # team delta = full old delta (includes healthy players' small drift) - old injured contributions + new ones
+    injured_old = sum(p["old_impact"] for p in plist)
+    new_pts = old_pts - injured_old + res["margin"]
+    matched = [d for d in res["players"] if d["matched"]]
+    total_pts = sum(d["total"] for d in matched)
+    live = btv_trial_live()
+    btv_side[side] = {"team": tname, "old_pts": old_pts, "new_pts": new_pts if matched else old_pts,
+                      "total_pts": total_pts, "matched": len(matched), "injured": len(plist),
+                      "players": [{k2: d.get(k2) for k2 in ("pid", "name", "status", "matched", "value", "margin",
+                                                            "total", "old_impact")} |
+                                   ({"min_pct": d["bt"]["min_pct"], "porpag": d["bt"]["porpag"], "bpm": d["bt"]["bpm"],
+                                     "usage": d["bt"]["usage"]} if d.get("bt") else {})
+                                   for d in res["players"]],
+                      "notes": {d["pid"]: BP.note_text(d) for d in matched}}
+    if not matched or not live:
+        return delta
+    return new_pts / kk
+
+
+def _btv_game_columns(btv_side: dict, ctrl_home: float, adj_home: float, adopted: bool, available: bool) -> dict:
+    from . import barttorvik_players as BP
+    h, a = btv_side.get("home") or {}, btv_side.get("away") or {}
+    tot = float(h.get("total_pts", 0.0)) + float(a.get("total_pts", 0.0))
+    tot = max(-BP.GAME_TOTAL_CAP, min(BP.GAME_TOTAL_CAP, tot))
+    live = btv_trial_live() and available
+    applied_shift = (adj_home - ctrl_home) if adopted else 0.0
+    return {"btv_inj_control_home": ctrl_home,
+            "btv_margin_shift": applied_shift,
+            "btv_total_adj": tot if (live and adopted) else 0.0,
+            "btv_total_trial": tot if available else 0.0,
+            "btv_matched": int(h.get("matched", 0)) + int(a.get("matched", 0)),
+            "btv_available": bool(available), "btv_live": bool(live)}

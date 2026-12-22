@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T10:02:41Z",
+  "updated_at": "2026-12-22T10:51:16Z",
   "record": {
     "wins": 109,
     "losses": 114,
@@ -3800,6 +3800,16 @@
         "control": "pre-weather total (no weather total adjustment), kept as proj_total_weather_control; the previous model with the older adopted weather factors is logged too",
         "rule": "rolled back automatically to the previous model if, after 60+ graded weather-affected games, its average total error is worse than the pre-weather control by 0.3+ points",
         "evidence": "no graded weather-affected games yet; logging started Dec 22, 2026 (49 football games logged)",
+        "games": 0
+      },
+      {
+        "key": "ncaab_barttorvik_player_injuries",
+        "label": "NCAAB player-level injury impact from BartTorvik minutes %, PORPAGATU! and BPM (replacement value)",
+        "status": "trial",
+        "started": "2026-12-22",
+        "control": "previous NCAAB injury adjustment (box-score game score per minute), kept as btv_margin_control / btv_total_control in the trial log",
+        "rule": "rolled back automatically to the previous injury adjustment if, after 150+ graded injury-affected games, its margin error is worse by 0.3+ points or its log loss is worse by 0.003+",
+        "evidence": "no graded injury-affected games yet; logging started Dec 22, 2026 (84 NCAAB games logged)",
         "games": 0
       }
     ],
