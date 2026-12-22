@@ -2,12 +2,12 @@
   "updated_at": "2026-12-22T02:14:54Z",
   "model": "locksAI",
   "record": {
-    "wins": 108,
-    "losses": 112,
+    "wins": 109,
+    "losses": 114,
     "pushes": 1,
     "last7": {
-      "wins": 69,
-      "losses": 51,
+      "wins": 62,
+      "losses": 45,
       "pushes": 1
     }
   },
@@ -123,118 +123,6 @@
       "market_line": "-7.5",
       "gap": 6.5,
       "note": "spread (home view): model likes Georgia Southern Eagles; informational only, not a flagged play"
-    },
-    {
-      "sport": "NBA",
-      "game": "Denver Nuggets @ LA Clippers",
-      "model_line": "+8.2",
-      "market_line": "+10.5",
-      "gap": 2.3,
-      "note": "spread (home view): model likes LA Clippers; informational only, not a flagged play"
-    },
-    {
-      "sport": "NBA",
-      "game": "Denver Nuggets @ LA Clippers",
-      "model_line": 228.3,
-      "market_line": 229.5,
-      "gap": 1.2,
-      "note": "total: model likes the under; informational only, not a flagged play"
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Prairie View A&M Panthers @ Texas Longhorns",
-      "model_line": "-31.2",
-      "market_line": "-38.5",
-      "gap": 7.3,
-      "note": "spread (home view): model likes Prairie View A&M Panthers; flagged play"
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Florida A&M Rattlers @ Florida Gators",
-      "model_line": "-42.4",
-      "market_line": "-48.5",
-      "gap": 6.1,
-      "note": "spread (home view): model likes Florida A&M Rattlers; flagged play"
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Northern Arizona Lumberjacks @ Iowa State Cyclones",
-      "model_line": "-23.4",
-      "market_line": "-28.5",
-      "gap": 5.1,
-      "note": "spread (home view): model likes Northern Arizona Lumberjacks; flagged play"
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Texas Tech Red Raiders @ Duke Blue Devils",
-      "model_line": 128.0,
-      "market_line": 140.5,
-      "gap": 12.5,
-      "note": "total: model likes the under; informational only, not a flagged play"
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Abilene Christian Wildcats @ Florida Gulf Coast Eagles",
-      "model_line": 162.0,
-      "market_line": 150.5,
-      "gap": 11.5,
-      "note": "total: model likes the over; informational only, not a flagged play"
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Alabama Crimson Tide @ Iowa Hawkeyes",
-      "model_line": 163.5,
-      "market_line": 155.5,
-      "gap": 8.0,
-      "note": "total: model likes the over; informational only, not a flagged play"
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Utah State Aggies @ George Washington Revolutionaries",
-      "model_line": 162.9,
-      "market_line": 155.5,
-      "gap": 7.4,
-      "note": "total: model likes the over; informational only, not a flagged play"
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Tarleton State Texans @ Stetson Hatters",
-      "model_line": 154.7,
-      "market_line": 147.5,
-      "gap": 7.2,
-      "note": "total: model likes the over; informational only, not a flagged play"
-    },
-    {
-      "sport": "NCAAB",
-      "game": "McNeese Cowboys @ East Texas A&M Lions",
-      "model_line": 155.1,
-      "market_line": 148.5,
-      "gap": 6.6,
-      "note": "total: model likes the over; informational only, not a flagged play"
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Loyola Maryland Greyhounds @ High Point Panthers",
-      "model_line": 142.1,
-      "market_line": 148.5,
-      "gap": 6.4,
-      "note": "total: model likes the under; informational only, not a flagged play"
-    },
-    {
-      "sport": "NCAAB",
-      "game": "New Mexico Lobos @ Oregon State Beavers",
-      "model_line": 172.7,
-      "market_line": 166.5,
-      "gap": 6.2,
-      "note": "total: model likes the over; informational only, not a flagged play"
-    },
-    {
-      "sport": "UFC",
-      "game": "Alex Pereira vs Sergei Pavlovich",
-      "model_line": 61.0,
-      "market_line": 38.0,
-      "gap": 23.0,
-      "note": "moneyline win chance in percent: model likes Alex Pereira; informational only, not a flagged play; a gap this large usually means missing information"
     }
   ],
   "totals_leans": [
@@ -390,7 +278,7 @@
       "market_total": "144.5",
       "gap": "8.3",
       "confidence": "low",
-      "status": "trial: spotlight Under (public-overs game), low confidence, not proven; why: popular, national, moved_up"
+      "status": "trial: spotlight Under (public-overs game), low confidence, not proven; why: popular, national, public, moved_up"
     }
   ],
   "totals_leans_note": "Totals leans are unproven, tracking only. Rule: NCAAB, Under, locksAI total 4 to 10 points below the market total. Backtest 2025-26 and 2026-27, closing totals, -110: NCAAB Unders with a model gap of 4+ points won 51.9% (635-588, n=1223); out of sample in 2026-27 they won 51.4% (197-186, n=383). Break-even is 52.4%, so no proven edge. NBA showed no usable pattern and NCAAB model Overs lost. Not a bet recommendation; results are tracked as their own category. Rows marked 'trial: spotlight Under' are a separate low-confidence trial (NBA and NCAAB for now): the Under only in select games where the public tends to bet the Over (popular teams, national TV, primetime, heavy public over tickets, a total that rose from the open). Small held-out samples (NBA 37 games, NCAAB 55) looked better than every Under but are not proven; the trial is compared with the broad leans and switched off automatically if it does clearly worse."

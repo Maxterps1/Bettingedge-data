@@ -289,10 +289,51 @@ def apply_backup(games: pd.DataFrame, today: str, season_year: int = 2027) -> pd
 THREE_SOURCE_WEIGHTS = {"trank": 0.50, "bpi": 0.25, "hasla": 0.25}
 
 
-def three_source_margins(games: pd.DataFrame, bpi: dict | None = None, hm: dict | None = None) -> pd.DataFrame:
-    """Calibrated 3-source NCAAB home margin blend: BartTorvik (50%) + ESPN BPI (25%) + Haslametrics (25%).
-    Degrades gracefully over whichever sources are available for each game; when only BartTorvik exists,
-    blend_delta is 0.0. Returns DataFrame with blend_margin_home, blend_delta, blend_sources."""
+# Dec 22 2026: KenPom joins the blend when its ratings are available (logged in on the box). Without KenPom the
+# original 50/25/25 weights are kept exactly, so GitHub Actions runs (no KenPom login) behave as before.
+FOUR_SOURCE_WEIGHTS = {"kenpom": 0.35, "trank": 0.35, "bpi": 0.15, "hasla": 0.15}
+KP_HCA = 3.2
+# normalized ESPN location / display name -> normalized KenPom team name (checked on all 365 D-I teams, Dec 22 2026)
+_KP_ALIAS = {
+    "american university": "american", "app st": "appalachian st", "cal st northridge": "csun",
+    "california baptist": "cal baptist", "ca baptist": "cal baptist", "florida international": "fiu",
+    "grambling": "grambling st", "iu indianapolis": "iu indy", "long island university": "liu",
+    "loyola maryland": "loyola md", "miami": "miami fl", "ole miss": "mississippi", "omaha": "nebraska omaha",
+    "pennsylvania": "penn", "queens university": "queens", "se louisiana": "southeastern louisiana",
+    "siu edwardsville": "siue", "sam houston": "sam houston st", "seattle u": "seattle",
+    "south carolina upstate": "usc upstate", "sc upstate": "usc upstate",
+    "southeast missouri st": "southeast missouri", "texas aandm corpus christi": "texas aandm corpus chris",
+    "ualbany": "albany", "uconn": "connecticut", "uic": "illinois chicago", "ul monroe": "louisiana monroe",
+    "ut martin": "tennessee martin", "unc": "north carolina", "nc state": "n c state",
+}
+
+
+def kenpom_index(teams: dict | None = None) -> dict:
+    """{normalized KenPom name: rating record}; loads (cached, 12 h TTL) KenPom ratings when teams is None."""
+    if teams is None:
+        try:
+            from . import kenpom
+            teams = kenpom.load_ratings()
+        except Exception:
+            teams = {}
+    return {_key(k): v for k, v in (teams or {}).items()}
+
+
+def _kp_team(K: dict, names: list):
+    for nm in names:
+        k = _key(nm)
+        k = _KP_ALIAS.get(k, k)
+        if k in K:
+            return K[k]
+    return None
+
+
+def three_source_margins(games: pd.DataFrame, bpi: dict | None = None, hm: dict | None = None,
+                        kenpom: dict | None = None) -> pd.DataFrame:
+    """NCAAB home margin blend. Without KenPom: BartTorvik (50%) + ESPN BPI (25%) + Haslametrics (25%).
+    With KenPom ratings: KenPom (35%) + BartTorvik (35%) + ESPN BPI (15%) + Haslametrics (15%).
+    Weights are normalized over whichever sources are available for each game; when only BartTorvik exists,
+    blend_delta is 0.0. Pass kenpom={} to disable KenPom. Returns blend_margin_home, blend_delta, blend_sources."""
     if games is None or games.empty:
         return pd.DataFrame(columns=["blend_margin_home", "blend_delta", "blend_sources"])
     if bpi is None:
@@ -306,6 +347,12 @@ def three_source_margins(games: pd.DataFrame, bpi: dict | None = None, hm: dict 
         except Exception:
             hm = {}
     H = hm.get("teams", {}) if hm else {}
+    K = kenpom_index(kenpom)
+    klg = None
+    if K:
+        from .kenpom import league_averages
+        klg = league_averages(K)
+    W = FOUR_SOURCE_WEIGHTS if K else THREE_SOURCE_WEIGHTS
     out_m, out_d, out_s = [], [], []
     for r in games.itertuples(index=False):
         neutral = bool(getattr(r, "neutral", False))
@@ -331,12 +378,18 @@ def three_source_margins(games: pd.DataFrame, bpi: dict | None = None, hm: dict 
                 ea = ta["oe"] + th["de"] - hm["lg_e"]
                 mh = p * (eh - ea) / 100 + (0 if neutral else hm["ha"])
         avail = []
+        if K:
+            kh = _kp_team(K, [getattr(r, "home", ""), getattr(r, "home_name", "")])
+            ka = _kp_team(K, [getattr(r, "away", ""), getattr(r, "away_name", "")])
+            if kh and ka:
+                from .kenpom import project_margin
+                avail.append(("KenPom", project_margin(kh, ka, klg, neutral, KP_HCA), W["kenpom"]))
         if not np.isnan(mt):
-            avail.append(("BartTorvik", mt, THREE_SOURCE_WEIGHTS["trank"]))
+            avail.append(("BartTorvik", mt, W["trank"]))
         if not np.isnan(mb):
-            avail.append(("ESPN BPI", mb, THREE_SOURCE_WEIGHTS["bpi"]))
+            avail.append(("ESPN BPI", mb, W["bpi"]))
         if not np.isnan(mh):
-            avail.append(("Haslametrics", mh, THREE_SOURCE_WEIGHTS["hasla"]))
+            avail.append(("Haslametrics", mh, W["hasla"]))
         if not avail:
             out_m.append(np.nan)
             out_d.append(0.0)

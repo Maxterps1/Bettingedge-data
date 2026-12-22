@@ -37,7 +37,7 @@ MARGIN_TRIALS = {
                           "col": "trial_lineup_diff", "replaces": "injury_adj"},
     "nhl_goalie_gsax": {"sport": "nhl", "label": "NHL starting goalie GSAx", "B": 0.23, "col": "trial_gsax_diff"},
     "nfl_epa": {"sport": "nfl", "label": "NFL EPA/play team ratings", "B": 10.0, "col": "trial_epa_net"},
-    "ncaab_three_source_blend": {"sport": "ncaab", "label": "NCAAB 3-source rating blend (BartTorvik + ESPN BPI + Haslametrics)",
+    "ncaab_three_source_blend": {"sport": "ncaab", "label": "NCAAB multi-source rating blend (BartTorvik + ESPN BPI + Haslametrics, plus KenPom 35% when available)",
                                  "B": 0.75, "use_trank_weight": True, "col": "trial_ncaab_blend_delta"},
 }
 

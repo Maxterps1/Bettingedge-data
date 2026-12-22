@@ -159,7 +159,7 @@ ITEMS = {
                         "2026-27 test (448 games): log loss 0.6606 to 0.6591, Brier 0.2341 to 0.2334 (small gain)"),
     "nfl_epa": ("model", "NFL EPA/play ratings", "old points-only ratings",
                 "2026-27 test (206 games): margin error down, ATS slightly better, log loss slightly worse (0.6276 to 0.6287): mixed"),
-    "ncaab_three_source_blend": ("model", "NCAAB 3-source rating blend (BartTorvik + ESPN BPI + Haslametrics)",
+    "ncaab_three_source_blend": ("model", "NCAAB multi-source rating blend (BartTorvik + ESPN BPI + Haslametrics, plus KenPom 35% when available)",
                                  "old model (BartTorvik T-Rank primary, BPI/Haslametrics backup-only)",
                                  "2026-27 verification: 356/365 D-I teams mapped, 0.98 correlation with BartTorvik; owner-approved live trial Dec 21, 2026"),
     "sharp_pinnacle": ("signal", "Picks priced against Pinnacle's sharp line", "old ranking (EV only)",

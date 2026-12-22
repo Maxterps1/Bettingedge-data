@@ -41,7 +41,8 @@ LEGACY_NAMES = {"ESPN injury reports (NBA, NHL)": "ESPN injury reports (NBA, NHL
 ALWAYS_DOWN = {"Caesars Sportsbook direct feed": "Not needed: Caesars blocks scripts (HTTP 403, rechecked Dec 15, 2026); Caesars lines come via Action Network",
                "DraftKings Sportsbook direct feed": "Not needed: DraftKings blocks scripts (HTTP 403, rechecked Dec 15, 2026); DraftKings lines come via Action Network and ESPN",
                "VSIN DraftKings betting splits": "Not needed: VSIN's splits page blocks scripts (HTTP 403, rechecked Dec 15, 2026); public bet and money splits come from Action Network and ScoresAndOdds",
-               "KenPom": "Not needed: paywalled; free college ratings (T-Rank/Barttorvik, ESPN BPI) are used instead"}
+               }
+ODDS_API_NAME = "The Odds API (Pinnacle + US books)"
 
 
 def _now_pt() -> str:
@@ -181,6 +182,67 @@ def _apply_fallback_notes(sources: list[dict]) -> None:
         pass
 
 
+
+def _pt(iso: str) -> str:
+    try:
+        return dt.datetime.fromisoformat(str(iso).replace("Z", "+00:00")).astimezone(TZ).strftime("%b %-d, %-I:%M %p PT")
+    except Exception:
+        return ""
+
+
+def _paid_source_rows() -> list[dict]:
+    """KenPom and The Odds API rows (Dec 22 2026), from their saved status files in data_cache. Never raises."""
+    rows = []
+    try:
+        from . import kenpom
+        st = kenpom.status()
+        doc = kenpom.cached()
+        a = kenpom.age_h(doc)
+        if doc.get("teams") and a is not None and a < 36:
+            login = "logged in" if doc.get("logged_in") else "public ratings table (login not confirmed)"
+            note = (f"KenPom ratings cached: {len(doc['teams'])} D-I teams ({login}); used in the NCAAB rating blend "
+                    "trial (KenPom 35%, BartTorvik 35%, ESPN BPI 15%, Haslametrics 15%)")
+            if a >= kenpom.TTL_H:
+                note += f"; saved copy is {a:.0f} hours old"
+            rows.append({"name": "KenPom", "status": "ok", "last_ok": _pt(doc.get("updated_at", "")), "note": _clean(note)})
+        elif not kenpom.configured():
+            rows.append({"name": "KenPom", "status": "unavailable", "last_ok": "",
+                         "note": "KenPom login is not set up on this runner; free college ratings (BartTorvik, ESPN BPI, "
+                                  "Haslametrics) are used instead"})
+        else:
+            rows.append({"name": "KenPom", "status": "degraded", "last_ok": _pt(st.get("last_ok", "")),
+                         "note": _clean("KenPom ratings not cached" + (f" ({st.get('error')})" if st.get("error") else ""))
+                                 if not doc.get("teams") else "KenPom saved copy is more than 36 hours old"})
+    except Exception:
+        rows.append({"name": "KenPom", "status": "unavailable", "last_ok": "", "note": "KenPom status not available"})
+    try:
+        from . import odds_api
+        st = odds_api.status()
+        b = odds_api.budget()
+        if not odds_api.configured() and not st.get("sports"):
+            rows.append({"name": ODDS_API_NAME, "status": "not_configured", "last_ok": "",
+                         "note": "The Odds API key is not set up on this runner; Pinnacle lines come from the free "
+                                  "public Pinnacle reference feed instead"})
+        else:
+            sps = st.get("sports") or {}
+            games = sum(int(v.get("events", 0)) for v in sps.values())
+            pin = sum(int(v.get("with_pinnacle", 0)) for v in sps.values())
+            fresh = time_fresh(st.get("updated_epoch"), 36)
+            rem = b.get("remaining", st.get("remaining"))
+            parts = ", ".join(f"{k.upper()} {v.get('events', 0)}" for k, v in sps.items())
+            note = (f"{games} games fetched ({parts}); {pin} with Pinnacle lines. Free tier: {rem if rem is not None else '?'} "
+                    f"of 500 monthly requests left; budget guard {b.get('daily_used', 0)}/{odds_api.DAILY_CREDIT_CAP} credits "
+                    f"used today, reserve floor {odds_api.RESERVE_FLOOR}")
+            status = "ok" if sps and fresh else ("degraded" if sps else "down")
+            if not odds_api.configured():
+                note += "; key not set on this runner, showing the last saved pull"
+            rows.append({"name": ODDS_API_NAME, "status": status, "last_ok": _pt(st.get("last_fetch") or ""),
+                         "note": _clean(note)})
+    except Exception:
+        rows.append({"name": ODDS_API_NAME, "status": "not_configured", "last_ok": "", "note": "Odds API status not available"})
+    return rows
+
+
 def time_fresh(ts, hours: float) -> bool:
     try:
         return (dt.datetime.now(dt.timezone.utc).timestamp() - float(ts)) < hours * 3600
@@ -316,6 +378,7 @@ def build(coverage: dict, summary: dict, next_improvements: list[str]) -> dict:
     _apply_fallback_notes(sources)
     for name, note in ALWAYS_DOWN.items():
         sources.append({"name": name, "status": "unavailable", "last_ok": "", "note": note})
+    sources.extend(_paid_source_rows())
     bt, seasons = backtest_games()
     clv_n = int(summary.get("clv_samples", 0))
     return {

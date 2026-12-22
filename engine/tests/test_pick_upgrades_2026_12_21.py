@@ -185,7 +185,7 @@ def test_ncaab_three_source_blend_and_rollback(monkeypatch, tmp_path):
     hm = {"teams": {"duke": {"oe": 120.0, "de": 95.0, "u": 70.0},
                     "unc": {"oe": 112.0, "de": 98.0, "u": 70.0}},
           "lg_e": 108.0, "lg_u": 67.5, "ha": 3.5}
-    res = ncaab_backup.three_source_margins(games, bpi=bpi, hm=hm)
+    res = ncaab_backup.three_source_margins(games, bpi=bpi, hm=hm, kenpom={})   # 3-source path (no KenPom)
     # Row 0 has all 3 sources -> blend differs from T-Rank 6.0
     assert res.iloc[0]["blend_sources"] == "BartTorvik + ESPN BPI + Haslametrics"
     assert res.iloc[0]["blend_delta"] > 0.5

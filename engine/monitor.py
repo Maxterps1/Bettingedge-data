@@ -620,6 +620,12 @@ def main():
         moves_doc, public_doc, snaps, tilts = run(args)
         from betting_model import health
         from betting_model.results_feed import coverage_from, next_improvements
+        try:  # Dec 22 2026: KenPom ratings (12 h cache) and The Odds API Pinnacle + US books (budget-guarded)
+            from betting_model import kenpom, odds_api
+            kenpom.load_ratings()
+            odds_api.refresh()
+        except Exception as e:
+            print(f"KenPom / Odds API refresh skipped: {type(e).__name__}")
         health.update_status()
         summ = tracking.summary(dt.datetime.now(TZ).date())
         board = _load_board(Path(args.out))
