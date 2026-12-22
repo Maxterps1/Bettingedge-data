@@ -41,7 +41,8 @@ def test_picks_schema():
     assert list(doc) == ["date", "updated_at", "picks"]
     assert feed.validate("picks", doc) == []
     p = doc["picks"][0]
-    assert list(p) == feed.PICK_KEYS
+    assert list(p)[:len(feed.PICK_KEYS)] == feed.PICK_KEYS   # 2026-12-22: optional trailing recommended_units / staking_note
+    assert all(k in feed.PICK_OPTIONAL for k in list(p)[len(feed.PICK_KEYS):])
     assert p["price"] == "+165" and p["line"] == "" and p["sport"] == "NHL"
     assert p["book"] == "Caesars" and p["checked_at"].endswith("PT")
     assert p["pick"] == "Utah Mammoth"

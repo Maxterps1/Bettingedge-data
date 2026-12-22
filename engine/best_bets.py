@@ -449,7 +449,38 @@ def build_candidates(docs: dict, model_run: pd.DataFrame, now: dt.datetime, spor
             note = (f"Sport/market trial gates: PASS ({sm_why})" if r["gates_trial_ok"]
                     else f"Sport/market trial gates: FAIL ({pick_gates.short_fail(r['gates_trial'])})")
             r["signal_notes"] = " | ".join(x for x in (r.get("signal_notes"), note) if x)
+    add_staking(cands)
     return cands, exclusions, warns
+
+
+def add_staking(cands: list[dict]) -> None:
+    """2026-12-22 Part 3: conservative quarter-Kelly units on every candidate (recommended only for PASS plays).
+    Additive keys: recommended_units, staking_tier, staking_note. Never raises."""
+    try:
+        from betting_model import staking
+        sc = staking.clv_scorecard()
+    except Exception:
+        return
+    for r in cands:
+        try:
+            sport = str(r.get("sport") or r.get("sport_up") or "").lower()
+            passed = bool(r.get("gates_trial_ok", r.get("gates_ok"))) if (r.get("gates_trial") or r.get("gates")) else False
+            k = staking.kelly_units(r.get("p_blended"), r.get("price"), confidence=r.get("confidence"),
+                                    risk_flag=staking.risk_flagged(r),
+                                    sample_verified=staking.sport_sample_verified(sport, sc), qualifying=passed)
+            r["recommended_units"] = k["units"]
+            r["staking_tier"] = k["tier"]
+            r["staking_note"] = k["note"]
+        except Exception:
+            continue
+
+
+def clv_summary_lines() -> list[str]:
+    try:
+        from betting_model import staking
+        return ["", staking.summary_text(staking.clv_scorecard())]
+    except Exception:
+        return []
 
 
 # ------------------------------------------------------------------------------------------------ output
@@ -490,7 +521,7 @@ def render(cands: list[dict], exclusions: list[dict], warns: list[str], top: int
         out.append("Nothing worth betting right now: no unstarted game passes the flag rules with a quoted line.")
         out.append("That is a normal result; in backtests the closing market beat locksAI in every sport.")
     else:
-        hdr = ["#", "Sport", "Tip PT", "Game", "Bet", "Price", "Book", "Model", "Market", "Blend", "EV", "Units", "Conf", "Source", "Gates"]
+        hdr = ["#", "Sport", "Tip PT", "Game", "Bet", "Price", "Book", "Model", "Market", "Blend", "EV", "Units", "Conf", "Source", "Gates", "Kelly"]
         rows = [hdr]
         for i, r in enumerate(cands[:top], 1):
             bet = f"{r['side']} {r['line']}" if r["market"] != "moneyline" else f"{r['side']} ML"
@@ -498,7 +529,8 @@ def render(cands: list[dict], exclusions: list[dict], warns: list[str], top: int
                          fmt_price(r["price"]), str(r["book"]), f"{100 * r['p_model_raw']:.1f}%",
                          f"{100 * r['p_market_fair']:.1f}%", f"{100 * r['p_blended']:.1f}%", f"{100 * r['ev_best']:+.1f}%",
                          sizing.units_text(market_rules.adjust_units(sizing.units_for(r["ev_best"], r["price"]), r.get("mkt_flags"))) or "-",
-                         str(r.get("confidence", "")), r["row_source"], gates_label(r)])
+                         str(r.get("confidence", "")), r["row_source"], gates_label(r),
+                         (f"{r['recommended_units']:.2f}" if "recommended_units" in r else "-")])
         w = [max(len(row[c]) for row in rows) for c in range(len(hdr))]
         for j, row in enumerate(rows):
             out.append("  ".join(cell.ljust(w[c]) for c, cell in enumerate(row)).rstrip())
@@ -519,6 +551,9 @@ def render(cands: list[dict], exclusions: list[dict], warns: list[str], top: int
             if r.get("trial_features"):
                 out.append(f"   Model: {r.get('model_version', '')} [{r['trial_features']}], old-model home margin "
                            f"{r.get('model_margin_home_control')}")
+            if r.get("staking_note"):
+                out.append(f"   Stake: {r['staking_note']} [{r.get('staking_tier', '')}]"
+                           + ("" if r.get("recommended_units") else " (not a PASS play: no stake recommended)"))
         if len(cands) > top:
             out.append(f"({len(cands) - top} more passed the rules; use --top to see them)")
     if exclusions:
@@ -537,6 +572,7 @@ def render(cands: list[dict], exclusions: list[dict], warns: list[str], top: int
     out.append("")
     out.append("Gates (pick_gates.py) decide what the unattended backup may publish: PASS = cleared agreement, books, other models, "
                "injury, goalie and price checks; the table still shows every flagged play so you can see why one was skipped.")
+    out.extend(clv_summary_lines())
     out.append("Confidence is the edge-finder label (lean/medium/low), not a win chance. Check lines, injuries and goalies "
                "again before acting; nothing here places a bet.")
     return "\n".join(out)
@@ -560,6 +596,7 @@ def main(argv=None) -> int:
     ap.add_argument("--top", type=int, default=10)
     ap.add_argument("--min-ev", type=float, default=MIN_EV_DEFAULT)
     ap.add_argument("--offline", action="store_true", help="read the local data repo, not the raw URLs")
+    ap.add_argument("--json", action="store_true", help="print the ranked rows (with gates and quarter-Kelly staking) as JSON")
     args = ap.parse_args(argv)
     now = dt.datetime.now(dt.timezone.utc)
     docs, where = load_feeds(args.offline)
@@ -567,6 +604,20 @@ def main(argv=None) -> int:
     cands, excl, warns = build_candidates(docs, run, now, args.sport, resolve_date(args.date, now), args.min_ev)
     if any(v == "missing" for v in where.values()):
         warns.append("missing feeds: " + ", ".join(k for k, v in where.items() if v == "missing"))
+    if args.json:
+        rows = []
+        for r in cands[:args.top]:
+            d = {k: v for k, v in r.items() if isinstance(v, (str, int, float, bool, type(None), list, dict))}
+            d["tip"] = r["tip"].isoformat() if r.get("tip") else None
+            d["gates_label"] = gates_label(r)
+            rows.append(d)
+        try:
+            from betting_model import staking
+            sc = staking.clv_scorecard()
+        except Exception:
+            sc = None
+        print(json.dumps({"as_of": now.isoformat(), "rows": rows, "clv_scorecard": sc}, indent=1, default=str))
+        return 0
     print(render(cands, excl, warns, args.top, now, where, docs))
     return 0
 

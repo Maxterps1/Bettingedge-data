@@ -188,6 +188,11 @@ def record(db: Path | None = None, out: Path | None = None, plays: list[dict] | 
         "plays": clv_rows,
         "game_rows": gs,
     }
+    try:  # 2026-12-22 Part 3: sport/market Pinnacle CLV scorecard (additive key)
+        from . import staking
+        doc["clv_scorecard"] = staking.clv_scorecard(plays=plays, gs=gs)
+    except Exception as e:
+        doc["clv_scorecard_error"] = repr(e)[:120]
     try:
         p = Path(out or OUT)
         p.parent.mkdir(parents=True, exist_ok=True)

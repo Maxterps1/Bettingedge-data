@@ -166,6 +166,11 @@ def build_results(today: dt.date) -> tuple[dict, dict]:
             doc["timing_guide"], doc["market_study"] = _blocks
     except Exception as ex:               # never block results.json on the extra block
         print("scorecard skipped:", repr(ex)[:120])
+    try:                                   # 2026-12-22 Part 3: Pinnacle CLV scorecard by sport and market (additive key)
+        from . import staking
+        doc["clv_scorecard"] = staking.clv_scorecard()
+    except Exception as ex:
+        print("clv scorecard skipped:", repr(ex)[:120])
     return doc, {"summary": summ, "recal": recal, "n_live_moves": n_live, "playbook": pb}
 
 

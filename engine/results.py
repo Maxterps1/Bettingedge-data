@@ -54,6 +54,11 @@ def settle(date: dt.date, out: Path, write_feed: bool = True) -> dict:
         spotlight_leans.check_rollback()
     except Exception as e:
         print(f"spotlight trial check skipped: {e!r}")
+    try:  # refresh Pinnacle-close tracking before results.json so clv_scorecard uses today's saved rows (no API call)
+        from betting_model import odds_api_tracking
+        odds_api_tracking.record()
+    except Exception as e:
+        print(f"odds_api tracking pre-refresh skipped: {e!r}")
     doc, extra = build_results(date)
     REPORTS.mkdir(exist_ok=True)
     rp = REPORTS / f"results_{date}.md"

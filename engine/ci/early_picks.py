@@ -118,6 +118,15 @@ def to_pick(r: dict, now: dt.datetime, note: str = "", public_row: dict | None =
     notes = cap_text(plain(str(r.get("signal_notes") or "")).replace("...", ""))
     if notes and feats:
         out["signal_notes"] = notes
+    try:   # 2026-12-22 Part 3: conservative quarter-Kelly stake (additive optional keys)
+        from betting_model import staking
+        sport = str(r.get("sport") or r.get("sport_up") or "").lower()
+        k = staking.kelly_units(r.get("p_blended"), r.get("price"), confidence=r.get("confidence"),
+                                risk_flag=staking.risk_flagged(r), sample_verified=staking.sport_sample_verified(sport))
+        out["recommended_units"] = f"{k['units']:.2f}"
+        out["staking_note"] = plain(k["note"])[:280]
+    except Exception:
+        pass
     return out
 
 

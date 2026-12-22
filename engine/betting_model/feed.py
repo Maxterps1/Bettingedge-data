@@ -22,8 +22,8 @@ DEFAULT_DIR = Path(__import__("os").environ.get("BE_DATA_REPO", "/workspace/bett
 SPORT_LABEL = {"nba": "NBA", "nhl": "NHL", "ncaab": "NCAAB", "nfl": "NFL", "ncaaf": "NCAAF"}
 
 PICK_KEYS = ["sport", "game", "tip_time", "pick", "line", "price", "book", "checked_at", "confidence", "edge", "reasoning", "risk"]
-PICK_OPTIONAL = ["units", "sharp_signal", "bet_timing", "trial_features", "signal_notes"]   # 2026-12-15/16: optional, after PICK_KEYS, in this order (PICKS_FORMAT.md)
-RESULTS_OPTIONAL = ("scorecard", "trials", "model_compare", "timing_guide", "market_study", "calibration", "pinnacle_anchor")            # 2026-12-15: optional trailing results.json keys (PICKS_FORMAT.md)
+PICK_OPTIONAL = ["units", "sharp_signal", "bet_timing", "trial_features", "signal_notes", "recommended_units", "staking_note"]   # 2026-12-15/16: optional, after PICK_KEYS, in this order (PICKS_FORMAT.md)
+RESULTS_OPTIONAL = ("scorecard", "trials", "model_compare", "timing_guide", "market_study", "calibration", "pinnacle_anchor", "clv_scorecard")            # 2026-12-15: optional trailing results.json keys (PICKS_FORMAT.md)
 PREGAME_KEYS = ["date", "sport", "game", "pick", "tip_time", "status", "reason", "checked_at"]
 FLAG_KEYS = ["sport", "game", "model_line", "market_line", "gap", "note"]
 GAME_KEYS = ["sport", "game", "tip_time", "locksai_margin", "locksai_total", "locksai_win_prob_home",
@@ -193,6 +193,15 @@ def build_picks(flagged: pd.DataFrame, date: str) -> dict:
                 "reasoning": cap_text(reasoning),
                 "risk": cap_text(risk),
             })
+            try:   # 2026-12-22 Part 3: conservative quarter-Kelly stake (additive optional keys)
+                from . import staking
+                k = staking.kelly_units(r.get("p_blended"), r.get("price"), confidence=r.get("confidence"),
+                                        risk_flag="injur" in str(r.get("warnings") or "").lower(),
+                                        sample_verified=staking.sport_sample_verified(r.get("sport")))
+                picks[-1]["recommended_units"] = f"{k['units']:.2f}"
+                picks[-1]["staking_note"] = plain(k["note"])[:280]
+            except Exception:
+                pass
     doc = {"date": date, "updated_at": now_utc_iso(), "picks": picks}
     if not picks:
         doc["no_bet_note"] = NO_BET_NOTE
@@ -371,6 +380,10 @@ def validate(name: str, doc: dict) -> list[str]:
                                                and len(p["signal_notes"]) <= 280 and "..." not in p["signal_notes"]),
                    f"picks[{i}]: signal_notes plain text, 280 max", e)
             _check("units" not in p or re.fullmatch(r"|\d+(?:\.\d+)?", str(p.get("units"))) is not None, f"picks[{i}]: units", e)
+            _check("recommended_units" not in p or re.fullmatch(r"\d+(?:\.\d+)?", str(p.get("recommended_units"))) is not None,
+                   f"picks[{i}]: recommended_units", e)
+            _check("staking_note" not in p or (isinstance(p["staking_note"], str) and plain(p["staking_note"]) == p["staking_note"]
+                                             and len(p["staking_note"]) <= 280), f"picks[{i}]: staking_note", e)
             _check("sharp_signal" not in p or (isinstance(p["sharp_signal"], str) and plain(p["sharp_signal"]) == p["sharp_signal"]),
                    f"picks[{i}]: sharp_signal plain text", e)
             _check(isinstance(p.get("price"), str) and re.fullmatch(r"[+-]\d+", str(p.get("price") or "")), f"picks[{i}]: price", e)
