@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T14:16:17Z",
+  "updated_at": "2026-12-22T02:14:54Z",
   "games": [
     {
       "sport": "NBA",
@@ -27,10 +27,17 @@
           "impact": "-0.4 pts"
         },
         {
-          "team": "Los Angeles Lakers",
-          "player": "Matisse Thybulle",
+          "team": "Indiana Pacers",
+          "player": "T.J. McConnell",
           "status": "GTD",
           "play_prob": "44%",
+          "impact": "-0.2 pts"
+        },
+        {
+          "team": "Los Angeles Lakers",
+          "player": "Matisse Thybulle",
+          "status": "Not on report, missed last 1 game (estimate)",
+          "play_prob": "47%",
           "impact": "-0.2 pts"
         },
         {
@@ -48,18 +55,11 @@
           "impact": "-0.1 pts"
         },
         {
-          "team": "Indiana Pacers",
-          "player": "Jarace Walker",
-          "status": "Not on report, missed last 1 game (estimate)",
-          "play_prob": "47%",
-          "impact": "-0.1 pts"
-        },
-        {
           "team": "Los Angeles Lakers",
           "player": "Adou Thiero",
-          "status": "GTD",
-          "play_prob": "44%",
-          "impact": "-0.0 pts"
+          "status": "Out",
+          "play_prob": "10%",
+          "impact": "-0.1 pts"
         }
       ]
     },
@@ -67,6 +67,20 @@
       "sport": "NBA",
       "game": "Denver Nuggets at LA Clippers",
       "notes": [
+        {
+          "team": "LA Clippers",
+          "player": "Darius Garland",
+          "status": "Out",
+          "play_prob": "10%",
+          "impact": "-1.8 pts"
+        },
+        {
+          "team": "LA Clippers",
+          "player": "Isaiah Jackson",
+          "status": "Out",
+          "play_prob": "10%",
+          "impact": "-0.7 pts"
+        },
         {
           "team": "LA Clippers",
           "player": "Derrick Jones Jr.",
@@ -83,24 +97,17 @@
         },
         {
           "team": "LA Clippers",
-          "player": "Isaiah Jackson",
-          "status": "GTD",
-          "play_prob": "44%",
-          "impact": "-0.5 pts"
-        },
-        {
-          "team": "Denver Nuggets",
-          "player": "Aaron Gordon",
-          "status": "Out",
-          "play_prob": "10%",
-          "impact": "-0.4 pts"
-        },
-        {
-          "team": "LA Clippers",
           "player": "Rui Hachimura",
           "status": "Not on report, missed last 2 games (estimate)",
           "play_prob": "33%",
           "impact": "-0.4 pts"
+        },
+        {
+          "team": "Denver Nuggets",
+          "player": "Aaron Gordon",
+          "status": "Not on report, missed last 2 games (estimate)",
+          "play_prob": "33%",
+          "impact": "-0.3 pts"
         },
         {
           "team": "LA Clippers",
@@ -115,75 +122,6 @@
           "status": "Not on report, missed last 3 games (estimate)",
           "play_prob": "25%",
           "impact": "-0.0 pts"
-        },
-        {
-          "team": "Denver Nuggets",
-          "player": "Spencer Jones",
-          "status": "Not on report, missed last 8 games (estimate)",
-          "play_prob": "6%",
-          "impact": "+0.0 pts"
-        }
-      ]
-    },
-    {
-      "sport": "NHL",
-      "game": "Utah Mammoth at Vancouver Canucks",
-      "notes": [
-        {
-          "team": "Utah Mammoth",
-          "player": "Logan Cooley",
-          "status": "Day-To-Day",
-          "play_prob": "49%",
-          "impact": "-0.05 goals"
-        },
-        {
-          "team": "Vancouver Canucks",
-          "player": "Jake DeBrusk",
-          "status": "Injured Reserve",
-          "play_prob": "9%",
-          "impact": "-0.05 goals"
-        },
-        {
-          "team": "Vancouver Canucks",
-          "player": "Filip Chytil",
-          "status": "Injured Reserve",
-          "play_prob": "9%",
-          "impact": "-0.02 goals"
-        },
-        {
-          "team": "Vancouver Canucks",
-          "player": "Zeev Buium",
-          "status": "Injured Reserve",
-          "play_prob": "9%",
-          "impact": "-0.02 goals"
-        },
-        {
-          "team": "Utah Mammoth",
-          "player": "Daniil But",
-          "status": "Not on report, missed last 6 games (estimate)",
-          "play_prob": "4%",
-          "impact": "-0.02 goals"
-        },
-        {
-          "team": "Vancouver Canucks",
-          "player": "Leevi Merilainen (G)",
-          "status": "Starter Unconfirmed",
-          "play_prob": "60%",
-          "impact": "-0.04 goals"
-        },
-        {
-          "team": "Utah Mammoth",
-          "player": "Karel Vejmelka (G)",
-          "status": "Starter Unconfirmed",
-          "play_prob": "60%",
-          "impact": "+0.03 goals"
-        },
-        {
-          "team": "Utah Mammoth",
-          "player": "Zac Jones",
-          "status": "Not on report, missed last 2 games (estimate)",
-          "play_prob": "20%",
-          "impact": "-0.01 goals"
         }
       ]
     },
@@ -206,6 +144,13 @@
           "impact": "-0.04 goals"
         },
         {
+          "team": "Vegas Golden Knights",
+          "player": "Adin Hill (G)",
+          "status": "Starter Confirmed",
+          "play_prob": "97%",
+          "impact": "+0.07 goals"
+        },
+        {
           "team": "Carolina Hurricanes",
           "player": "Jesperi Kotkaniemi",
           "status": "Not on report, missed last 4 games (estimate)",
@@ -220,18 +165,11 @@
           "impact": "-0.02 goals"
         },
         {
-          "team": "Vegas Golden Knights",
-          "player": "Adin Hill (G)",
-          "status": "Starter Unconfirmed",
-          "play_prob": "60%",
-          "impact": "+0.05 goals"
-        },
-        {
           "team": "Carolina Hurricanes",
           "player": "Brandon Bussi (G)",
-          "status": "Starter Unconfirmed",
-          "play_prob": "60%",
-          "impact": "+0.03 goals"
+          "status": "Starter Likely",
+          "play_prob": "85%",
+          "impact": "+0.05 goals"
         },
         {
           "team": "Carolina Hurricanes",
@@ -239,135 +177,6 @@
           "status": "Not on report, missed last 3 games (estimate)",
           "play_prob": "16%",
           "impact": "-0.01 goals"
-        }
-      ]
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Belmont Bruins at Illinois State Redbirds",
-      "notes": [
-        {
-          "team": "Illinois State Redbirds",
-          "player": "Demarion Burch",
-          "status": "Not on report, missed last 8 games (estimate)",
-          "play_prob": "10%",
-          "impact": "+0.1 pts"
-        }
-      ]
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Northern Illinois Huskies at Arizona Wildcats",
-      "notes": [
-        {
-          "team": "Arizona Wildcats",
-          "player": "Ivan Kharchenkov",
-          "status": "Not on report, missed last 1 game (estimate)",
-          "play_prob": "40%",
-          "impact": "-0.9 pts"
-        },
-        {
-          "team": "Northern Illinois Huskies",
-          "player": "Trevor Polite",
-          "status": "Not on report, missed last 5 games (estimate)",
-          "play_prob": "10%",
-          "impact": "+0.4 pts"
-        },
-        {
-          "team": "Northern Illinois Huskies",
-          "player": "Jack Daugherty",
-          "status": "Not on report, missed last 4 games (estimate)",
-          "play_prob": "20%",
-          "impact": "+0.2 pts"
-        },
-        {
-          "team": "Northern Illinois Huskies",
-          "player": "Keller Hanson",
-          "status": "Not on report, missed last 4 games (estimate)",
-          "play_prob": "20%",
-          "impact": "+0.1 pts"
-        }
-      ]
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Kent State Golden Flashes at UTEP Miners",
-      "notes": [
-        {
-          "team": "UTEP Miners",
-          "player": "Ivan Perasovic",
-          "status": "Not on report, missed last 1 game (estimate)",
-          "play_prob": "40%",
-          "impact": "+0.0 pts"
-        }
-      ]
-    },
-    {
-      "sport": "NFL",
-      "game": "New England Patriots at Kansas City Chiefs",
-      "notes": [
-        {
-          "team": "New England Patriots",
-          "player": "Drake Maye",
-          "status": "Out",
-          "play_prob": "0% (default)",
-          "impact": "starting QB"
-        },
-        {
-          "team": "New England Patriots",
-          "player": "Tommy DeVito",
-          "status": "Questionable",
-          "play_prob": "75% (default)",
-          "impact": "backup QB"
-        },
-        {
-          "team": "New England Patriots",
-          "player": "DeMario Douglas",
-          "status": "Questionable",
-          "play_prob": "75% (default)",
-          "impact": "WR, information only"
-        },
-        {
-          "team": "New England Patriots",
-          "player": "Caleb Lomu",
-          "status": "Out",
-          "play_prob": "0% (default)",
-          "impact": "OT, information only"
-        },
-        {
-          "team": "New England Patriots",
-          "player": "Harold Landry III",
-          "status": "Out",
-          "play_prob": "0% (default)",
-          "impact": "LB, information only"
-        },
-        {
-          "team": "Kansas City Chiefs",
-          "player": "Jaylon Moore",
-          "status": "Questionable",
-          "play_prob": "75% (default)",
-          "impact": "OT, information only"
-        },
-        {
-          "team": "Kansas City Chiefs",
-          "player": "Bryson Eason",
-          "status": "Questionable",
-          "play_prob": "75% (default)",
-          "impact": "DT, information only"
-        },
-        {
-          "team": "Kansas City Chiefs",
-          "player": "Jeffrey Bassa",
-          "status": "Questionable",
-          "play_prob": "75% (default)",
-          "impact": "LB, information only"
-        },
-        {
-          "team": "Kansas City Chiefs",
-          "player": "Omarr Norman-Lott",
-          "status": "Questionable",
-          "play_prob": "75% (default)",
-          "impact": "DT, information only"
         }
       ]
     }
