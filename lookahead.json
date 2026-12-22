@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T02:25:54Z",
+  "updated_at": "2026-12-22T03:01:21Z",
   "note": "Week-ahead tracking, separate from games.json: games after tomorrow (UFC cards up to four weeks out) with the line when first seen, the opener where Action Network has one, the current line and locksAI's number where the model can make one. Books post NBA, NHL and NCAAB lines only a day or so ahead, so those sports mostly appear only once their lines are up. Information only, not picks. locksAI numbers for games more than a day out leave out injury and goalie news, and the football model has no injury model.",
   "horizon_days": {
     "NFL": "7",
@@ -432,7 +432,7 @@
       "open_spread": "-6.5",
       "market_total": "51.5",
       "open_total": "50.5",
-      "market_win_prob_home": "65%",
+      "market_win_prob_home": "64%",
       "open_win_prob_home": "64%",
       "books_quoted": "8",
       "opener_source": "Action Network opener",
@@ -853,30 +853,6 @@
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
       "weather_note": "kickoff forecast 46F, wind 4 mph, precipitation 0.0 mm",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
-    },
-    {
-      "sport": "NHL",
-      "game": "Carolina Hurricanes at Vegas Golden Knights",
-      "tip_time": "2026-12-21T19:00-08:00",
-      "lookahead": "yes",
-      "days_ahead": "2",
-      "market_spread": "",
-      "open_spread": "+1.5",
-      "market_total": "",
-      "open_total": "6.5",
-      "market_win_prob_home": "",
-      "open_win_prob_home": "37%",
-      "books_quoted": "0",
-      "opener_source": "Action Network opener",
-      "first_seen": "Dec 19, 10:57 PM PT",
-      "moved": "",
-      "locksai_margin": "Vegas Golden Knights +0.6",
-      "locksai_total": "6.5",
-      "locksai_win_prob_home": "41%",
-      "injury_adj": "-0.1",
-      "injury_notes": "injury/goalie adj -0.13 (trial): Vegas Golden Knights: Brett Howden (Injured Reserve, -0.04 goals); Vegas Golden Knights: Victor Olofsson (Not on report, missed last 2 games (estimate), -0.04 goals); Carolina Hurricanes: Jesperi Kotkaniemi (Not on report, missed last 4 games (estimate), -0.03 goals); Vegas Golden Knights: Dylan Coghlan (Not on report, missed last 5 games (estimate), -0.02 goals)",
-      "weather_note": "",
-      "model_trial": "trial adjustments live: injuries/goalies; shadow control tracked"
     }
   ],
   "moves": [
@@ -950,7 +926,7 @@
       "to": "Missouri Tigers -3",
       "change": "+4.5 pts toward Baylor Bears",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Spread: 72% of tickets and 82% of money on Missouri Tigers (money heavier than tickets: bigger bettors agree)",
+      "public_vs_sharp": "Spread: 71% of tickets and 81% of money on Missouri Tigers (money heavier than tickets: bigger bettors agree)",
       "model_view": "locksAI has Missouri Tigers -2.0 (market -3); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "10"
@@ -980,7 +956,7 @@
       "to": "48.5",
       "change": "-6 pts toward the under",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 61% of tickets and 76% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "public_vs_sharp": "Total: 61% of tickets and 77% of money on the over (money heavier than tickets: bigger bettors lean the over)",
       "model_view": "locksAI total 51.3; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -995,7 +971,7 @@
       "to": "Northwestern Wildcats -2.5",
       "change": "-4 pts toward Northwestern Wildcats",
       "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Spread: 57% of tickets and 61% of money on Northwestern Wildcats",
+      "public_vs_sharp": "Spread: 56% of tickets and 60% of money on Northwestern Wildcats",
       "model_view": "locksAI has Northwestern Wildcats -2.9 (market -2.5); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "5"
@@ -1055,7 +1031,7 @@
       "to": "Tulane Green Wave 46% win chance (no-vig)",
       "change": "+25% relative toward Tulane Green Wave",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Moneyline: 79% of tickets and 36% of money on Wyoming Cowboys (tickets heavier than money: bigger bettors lean Tulane Green Wave)",
+      "public_vs_sharp": "Moneyline: 79% of tickets and 35% of money on Wyoming Cowboys (tickets heavier than money: bigger bettors lean Tulane Green Wave)",
       "model_view": "locksAI Tulane Green Wave 43% vs market 46%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
@@ -1100,7 +1076,7 @@
       "to": "46.5",
       "change": "-4 pts toward the under",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 67% of tickets and 54% of money on the over (tickets heavier than money: bigger bettors lean the under)",
+      "public_vs_sharp": "Total: 68% of tickets and 55% of money on the over (tickets heavier than money: bigger bettors lean the under)",
       "model_view": "locksAI total 42.5; it agrees with the move (under side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "5"
@@ -1114,8 +1090,8 @@
       "from": "53.5",
       "to": "49.5",
       "change": "-4 pts toward the under",
-      "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Total: 59% of tickets and 77% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "why": "reverse line movement (line moved against the side most tickets are on)",
+      "public_vs_sharp": "Total: 60% of tickets and 77% of money on the over (money heavier than tickets: bigger bettors lean the over)",
       "model_view": "locksAI total 56.8; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "9"
@@ -1235,7 +1211,7 @@
       "to": "South Carolina Gamecocks -14.5",
       "change": "-2 pts toward South Carolina Gamecocks",
       "why": "sharp-money signal (money % well above tickets % on that side); public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 76% of tickets and 94% of money on South Carolina Gamecocks (money heavier than tickets: bigger bettors agree)",
+      "public_vs_sharp": "Spread: 76% of tickets and 93% of money on South Carolina Gamecocks (money heavier than tickets: bigger bettors agree)",
       "model_view": "locksAI has South Carolina Gamecocks -19.2 (market -14.5); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "8"
@@ -1249,8 +1225,8 @@
       "from": "58.5",
       "to": "55.5",
       "change": "-3 pts toward the under",
-      "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Total: 40% of tickets and 52% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "why": "No clear cause found (no injury or public-money explanation)",
+      "public_vs_sharp": "Total: 41% of tickets and 52% of money on the over (money heavier than tickets: bigger bettors lean the over)",
       "model_view": "locksAI total 72.8; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "12"
