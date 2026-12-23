@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T15:06:12Z",
+  "updated_at": "2026-12-23T17:52:51Z",
   "record": {
     "wins": 129,
     "losses": 130,
@@ -8095,7 +8095,7 @@
     ]
   },
   "clv_scorecard": {
-    "updated_at": "2026-12-23T15:06:36Z",
+    "updated_at": "2026-12-23T17:53:20Z",
     "note": "Closing line value of graded locksAI plays (daily picks, bet alerts, flagged plays) vs the Pinnacle close saved before the start; when no Pinnacle close was saved, the play's consensus closing line is used (consensus_fallback_count). Spread and total CLV in points, moneyline CLV in % at the close. Verdicts need at least 30 graded plays with a Pinnacle close; before that: building sample. Judge a model by CLV over 150-300+ plays, not one week's win rate. Saved data only, no Odds API calls.",
     "min_sample": 30,
     "overall": {
@@ -8104,16 +8104,16 @@
       "losses": 132,
       "pushes": 1,
       "record": "131-132-1",
-      "graded_with_pinnacle_close": 23,
-      "avg_clv_vs_pinnacle_close": 0.84,
-      "consensus_fallback_count": 236,
-      "avg_consensus_clv_fallback": 0.38,
+      "graded_with_pinnacle_close": 24,
+      "avg_clv_vs_pinnacle_close": 3.15,
+      "consensus_fallback_count": 235,
+      "avg_consensus_clv_fallback": 0.46,
       "clv_plays": 259,
-      "avg_clv_pts_or_prob": 0.42,
-      "beat_pinnacle_close_pct": 43.5,
-      "beat_close_pct": 38.6,
+      "avg_clv_pts_or_prob": 0.71,
+      "beat_pinnacle_close_pct": 45.8,
+      "beat_close_pct": 39.0,
       "status": "building sample",
-      "verdict": "building sample (n=23 of 30 with a Pinnacle close)"
+      "verdict": "building sample (n=24 of 30 with a Pinnacle close)"
     },
     "by_sport": {
       "ncaab": {
@@ -8139,16 +8139,16 @@
         "losses": 8,
         "pushes": 0,
         "record": "12-8-0",
-        "graded_with_pinnacle_close": 2,
-        "avg_clv_vs_pinnacle_close": -0.36,
-        "consensus_fallback_count": 17,
-        "avg_consensus_clv_fallback": -0.52,
+        "graded_with_pinnacle_close": 3,
+        "avg_clv_vs_pinnacle_close": 18.58,
+        "consensus_fallback_count": 16,
+        "avg_consensus_clv_fallback": 0.58,
         "clv_plays": 19,
-        "avg_clv_pts_or_prob": -0.5,
-        "beat_pinnacle_close_pct": 50.0,
-        "beat_close_pct": 52.6,
+        "avg_clv_pts_or_prob": 3.43,
+        "beat_pinnacle_close_pct": 66.7,
+        "beat_close_pct": 57.9,
         "status": "building sample",
-        "verdict": "building sample (n=2 of 30 with a Pinnacle close)"
+        "verdict": "building sample (n=3 of 30 with a Pinnacle close)"
       },
       "nhl": {
         "graded": 24,
@@ -8260,16 +8260,16 @@
         "losses": 56,
         "pushes": 1,
         "record": "44-56-1",
-        "graded_with_pinnacle_close": 6,
-        "avg_clv_vs_pinnacle_close": 2.29,
-        "consensus_fallback_count": 92,
-        "avg_consensus_clv_fallback": 0.69,
+        "graded_with_pinnacle_close": 7,
+        "avg_clv_vs_pinnacle_close": 10.03,
+        "consensus_fallback_count": 91,
+        "avg_consensus_clv_fallback": 0.9,
         "clv_plays": 98,
-        "avg_clv_pts_or_prob": 0.79,
-        "beat_pinnacle_close_pct": 66.7,
-        "beat_close_pct": 60.2,
+        "avg_clv_pts_or_prob": 1.55,
+        "beat_pinnacle_close_pct": 71.4,
+        "beat_close_pct": 61.2,
         "status": "building sample",
-        "verdict": "building sample (n=6 of 30 with a Pinnacle close)"
+        "verdict": "building sample (n=7 of 30 with a Pinnacle close)"
       }
     },
     "by_sport_market": {
@@ -8364,16 +8364,16 @@
         "losses": 5,
         "pushes": 0,
         "record": "10-5-0",
-        "graded_with_pinnacle_close": 1,
-        "avg_clv_vs_pinnacle_close": -1.22,
-        "consensus_fallback_count": 13,
-        "avg_consensus_clv_fallback": -1.21,
+        "graded_with_pinnacle_close": 2,
+        "avg_clv_vs_pinnacle_close": 27.62,
+        "consensus_fallback_count": 12,
+        "avg_consensus_clv_fallback": 0.2,
         "clv_plays": 14,
-        "avg_clv_pts_or_prob": -1.22,
-        "beat_pinnacle_close_pct": 0.0,
-        "beat_close_pct": 50.0,
+        "avg_clv_pts_or_prob": 4.11,
+        "beat_pinnacle_close_pct": 50.0,
+        "beat_close_pct": 57.1,
         "status": "building sample",
-        "verdict": "building sample (n=1 of 30 with a Pinnacle close)"
+        "verdict": "building sample (n=2 of 30 with a Pinnacle close)"
       },
       "nhl spread": {
         "graded": 3,
@@ -8513,9 +8513,9 @@
       }
     },
     "odds_api_tracking": {
-      "games": 119,
-      "games_with_pinnacle_close": 87,
-      "graded_plays_with_pinnacle_close": 23
+      "games": 134,
+      "games_with_pinnacle_close": 110,
+      "graded_plays_with_pinnacle_close": 24
     },
     "staking": {
       "method": "quarter Kelly (0.25 x full Kelly), 1 unit = 1% of bankroll",
