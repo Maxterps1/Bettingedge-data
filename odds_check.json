@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-23T06:12:58Z",
+ "updated_at": "2026-12-23T08:46:47Z",
  "games": [
   {
    "sport": "NCAAB",
@@ -7,7 +7,7 @@
    "tip_time": "2026-12-23T10:00-08:00",
    "consensus_spread": "Wagner Seahawks -2.5",
    "consensus_total": "131.5",
-   "spread_range": "0",
+   "spread_range": "0.5",
    "total_range": "0.5",
    "books_quoted": "7",
    "lines": [
@@ -54,7 +54,7 @@
     {
      "book": "Caesars",
      "via": "Action Network",
-     "spread": "Wagner Seahawks -2.5",
+     "spread": "Wagner Seahawks -3",
      "spread_odds": "-110",
      "total": "131.5",
      "over_odds": "-110",
@@ -85,14 +85,33 @@
    "public": [
     {
      "source": "Action Network",
+     "market": "spread",
+     "home_tickets": "54%",
+     "home_money": "62%"
+    },
+    {
+     "source": "Action Network",
      "market": "moneyline",
-     "home_tickets": "85%",
-     "home_money": "52%"
+     "home_tickets": "89%",
+     "home_money": "50%"
     }
    ],
    "status": "agree",
-   "note": "",
-   "reference_lines": [],
+   "note": "Caesars spread Wagner Seahawks -3 vs consensus Wagner Seahawks -2.5",
+   "reference_lines": [
+    {
+     "book": "Bovada",
+     "via": "Bovada public odds (reference, offshore)",
+     "spread": "Wagner -2.5",
+     "spread_odds": "-115",
+     "total": "131.5",
+     "over_odds": "-110",
+     "under_odds": "-110",
+     "moneyline_home": "-150",
+     "moneyline_away": "+130",
+     "spread_other_odds": "-105"
+    }
+   ],
    "pinnacle_no_vig_home": "",
    "odds_api_matched": true
   },
@@ -100,7 +119,7 @@
    "sport": "NCAAB",
    "game": "Ohio Bobcats at Robert Morris Colonials",
    "tip_time": "2026-12-23T11:00-08:00",
-   "consensus_spread": "Robert Morris Colonials +5.5",
+   "consensus_spread": "Robert Morris Colonials +6.5",
    "consensus_total": "147.5",
    "spread_range": "1",
    "total_range": "0.5",
@@ -113,8 +132,8 @@
      "spread_odds": "-106",
      "total": "147.5",
      "over_odds": "-110",
-     "moneyline_home": "+216",
-     "moneyline_away": "-266"
+     "moneyline_home": "+208",
+     "moneyline_away": "-256"
     },
     {
      "book": "FanDuel",
@@ -139,8 +158,8 @@
     {
      "book": "BetMGM",
      "via": "Action Network",
-     "spread": "Robert Morris Colonials +5.5",
-     "spread_odds": "-105",
+     "spread": "Robert Morris Colonials +6.5",
+     "spread_odds": "-118",
      "total": "147.5",
      "over_odds": "-115",
      "moneyline_home": "+200",
@@ -150,7 +169,7 @@
      "book": "bet365",
      "via": "Action Network",
      "spread": "Robert Morris Colonials +5.5",
-     "spread_odds": "-106",
+     "spread_odds": "-104",
      "total": "147.5",
      "over_odds": "-111",
      "moneyline_home": "+210",
@@ -159,12 +178,12 @@
     {
      "book": "Caesars",
      "via": "Action Network",
-     "spread": "Robert Morris Colonials +5.5",
+     "spread": "Robert Morris Colonials +6",
      "spread_odds": "-110",
      "total": "148",
      "over_odds": "-110",
-     "moneyline_home": "+210",
-     "moneyline_away": "-260"
+     "moneyline_home": "+205",
+     "moneyline_away": "-250"
     },
     {
      "book": "Fanatics",
@@ -201,12 +220,12 @@
     {
      "source": "Action Network",
      "market": "moneyline",
-     "home_tickets": "9%",
-     "home_money": "3%"
+     "home_tickets": "6%",
+     "home_money": "4%"
     }
    ],
    "status": "agree",
-   "note": "Caesars total 148 vs consensus 147.5",
+   "note": "Caesars spread Robert Morris Colonials +6 vs consensus Robert Morris Colonials +6.5; Caesars total 148 vs consensus 147.5",
    "reference_lines": [
     {
      "book": "Pinnacle",
@@ -243,28 +262,28 @@
    "consensus_spread": "Jacksonville State Gamecocks +3",
    "consensus_total": "48.5",
    "spread_range": "0.5",
-   "total_range": "1",
+   "total_range": "0.5",
    "books_quoted": "8",
    "lines": [
     {
      "book": "DraftKings",
      "via": "Action Network",
      "spread": "Jacksonville State Gamecocks +3",
-     "spread_odds": "-108",
-     "total": "49.5",
-     "over_odds": "-105",
+     "spread_odds": "-102",
+     "total": "48.5",
+     "over_odds": "-115",
      "moneyline_home": "+136",
      "moneyline_away": "-162"
     },
     {
      "book": "FanDuel",
      "via": "FanDuel direct",
-     "spread": "Jacksonville State Gamecocks +2.5",
-     "spread_odds": "+106",
+     "spread": "Jacksonville State Gamecocks +3.5",
+     "spread_odds": "-115",
      "total": "48.5",
      "over_odds": "-112",
-     "moneyline_home": "+132",
-     "moneyline_away": "-160"
+     "moneyline_home": "+140",
+     "moneyline_away": "-170"
     },
     {
      "book": "BetRivers",
@@ -279,42 +298,42 @@
     {
      "book": "BetMGM",
      "via": "Action Network",
-     "spread": "Jacksonville State Gamecocks +3",
-     "spread_odds": "-105",
+     "spread": "Jacksonville State Gamecocks +3.5",
+     "spread_odds": "-115",
      "total": "48.5",
-     "over_odds": "-112",
-     "moneyline_home": "+135",
-     "moneyline_away": "-160"
+     "over_odds": "-110",
+     "moneyline_home": "+138",
+     "moneyline_away": "-165"
     },
     {
      "book": "bet365",
      "via": "Action Network",
-     "spread": "Jacksonville State Gamecocks +2.5",
-     "spread_odds": "+106",
+     "spread": "Jacksonville State Gamecocks +3.5",
+     "spread_odds": "-116",
      "total": "48.5",
      "over_odds": "-112",
-     "moneyline_home": "+136",
-     "moneyline_away": "-161"
+     "moneyline_home": "+139",
+     "moneyline_away": "-164"
     },
     {
      "book": "Caesars",
      "via": "Action Network",
      "spread": "Jacksonville State Gamecocks +3",
-     "spread_odds": "-110",
+     "spread_odds": "-104",
      "total": "49",
      "over_odds": "-107",
-     "moneyline_home": "+132",
-     "moneyline_away": "-157"
+     "moneyline_home": "+137",
+     "moneyline_away": "-162"
     },
     {
      "book": "Fanatics",
      "via": "Action Network",
-     "spread": "Jacksonville State Gamecocks +3",
-     "spread_odds": "-110",
+     "spread": "Jacksonville State Gamecocks +3.5",
+     "spread_odds": "-120",
      "total": "49",
      "over_odds": "-110",
-     "moneyline_home": "+135",
-     "moneyline_away": "-160"
+     "moneyline_home": "+140",
+     "moneyline_away": "-170"
     },
     {
      "book": "Bally Bet",
@@ -331,20 +350,14 @@
     {
      "source": "Action Network",
      "market": "spread",
-     "home_tickets": "48%",
-     "home_money": "29%"
+     "home_tickets": "49%",
+     "home_money": "38%"
     },
     {
      "source": "Action Network",
      "market": "moneyline",
-     "home_tickets": "25%",
-     "home_money": "16%"
-    },
-    {
-     "source": "ScoresAndOdds",
-     "market": "moneyline",
-     "home_tickets": "28%",
-     "home_money": "22%"
+     "home_tickets": "23%",
+     "home_money": "10%"
     }
    ],
    "status": "agree",
@@ -426,7 +439,7 @@
      "book": "Fanatics",
      "via": "Action Network",
      "spread": "UConn Huskies -15",
-     "spread_odds": "-110",
+     "spread_odds": "-115",
      "total": "148.5",
      "over_odds": "-110",
      "moneyline_home": "-1400",
@@ -458,13 +471,13 @@
      "source": "Action Network",
      "market": "spread",
      "home_tickets": "60%",
-     "home_money": "74%"
+     "home_money": "68%"
     },
     {
      "source": "Action Network",
      "market": "moneyline",
      "home_tickets": "96%",
-     "home_money": "62%"
+     "home_money": "42%"
     }
    ],
    "status": "agree",
@@ -540,8 +553,8 @@
      "spread_odds": "-110",
      "total": "163.5",
      "over_odds": "-110",
-     "moneyline_home": "+126",
-     "moneyline_away": "-150"
+     "moneyline_home": "+122",
+     "moneyline_away": "-145"
     },
     {
      "book": "Fanatics",
@@ -577,9 +590,15 @@
    "public": [
     {
      "source": "Action Network",
+     "market": "spread",
+     "home_tickets": "52%",
+     "home_money": "52%"
+    },
+    {
+     "source": "Action Network",
      "market": "moneyline",
-     "home_tickets": "12%",
-     "home_money": "16%"
+     "home_tickets": "10%",
+     "home_money": "20%"
     }
    ],
    "status": "agree",
@@ -605,8 +624,8 @@
      "spread_odds": "-115",
      "total": "54.5",
      "over_odds": "-112",
-     "moneyline_home": "-355",
-     "moneyline_away": "+280"
+     "moneyline_home": "-375",
+     "moneyline_away": "+295"
     },
     {
      "book": "FanDuel",
@@ -615,24 +634,24 @@
      "spread_odds": "-120",
      "total": "54.5",
      "over_odds": "-110",
-     "moneyline_home": "-375",
-     "moneyline_away": "+290"
+     "moneyline_home": "-365",
+     "moneyline_away": "+285"
     },
     {
      "book": "BetRivers",
      "via": "Action Network",
      "spread": "Air Force Falcons -9",
-     "spread_odds": "-113",
+     "spread_odds": "-122",
      "total": "54.5",
      "over_odds": "-106",
-     "moneyline_home": "-385",
-     "moneyline_away": "+285"
+     "moneyline_home": "-420",
+     "moneyline_away": "+300"
     },
     {
      "book": "BetMGM",
      "via": "Action Network",
      "spread": "Air Force Falcons -10",
-     "spread_odds": "-108",
+     "spread_odds": "-110",
      "total": "54.5",
      "over_odds": "-110",
      "moneyline_home": "-375",
@@ -672,25 +691,25 @@
      "book": "Bally Bet",
      "via": "Action Network",
      "spread": "Air Force Falcons -9",
-     "spread_odds": "-112",
+     "spread_odds": "-121",
      "total": "54.5",
      "over_odds": "-105",
-     "moneyline_home": "-385",
-     "moneyline_away": "+285"
+     "moneyline_home": "-420",
+     "moneyline_away": "+300"
     }
    ],
    "public": [
     {
      "source": "Action Network",
      "market": "spread",
-     "home_tickets": "31%",
-     "home_money": "61%"
+     "home_tickets": "32%",
+     "home_money": "49%"
     },
     {
      "source": "Action Network",
      "market": "moneyline",
      "home_tickets": "91%",
-     "home_money": "64%"
+     "home_money": "60%"
     },
     {
      "source": "ScoresAndOdds",
@@ -792,7 +811,7 @@
     {
      "book": "Caesars",
      "via": "Action Network",
-     "spread": "Butler Bulldogs +8",
+     "spread": "Butler Bulldogs +7.5",
      "spread_odds": "-110",
      "total": "146.5",
      "over_odds": "-110",
@@ -834,12 +853,12 @@
     {
      "source": "Action Network",
      "market": "moneyline",
-     "home_tickets": "5%",
-     "home_money": "6%"
+     "home_tickets": "4%",
+     "home_money": "10%"
     }
    ],
    "status": "agree",
-   "note": "Caesars spread Butler Bulldogs +8 vs consensus Butler Bulldogs +8.5",
+   "note": "Caesars spread Butler Bulldogs +7.5 vs consensus Butler Bulldogs +8.5",
    "reference_lines": [
     {
      "book": "Pinnacle",
@@ -974,8 +993,8 @@
     {
      "source": "Action Network",
      "market": "moneyline",
-     "home_tickets": "79%",
-     "home_money": "30%"
+     "home_tickets": "90%",
+     "home_money": "57%"
     }
    ],
    "status": "agree",
@@ -1010,22 +1029,22 @@
     {
      "book": "DraftKings",
      "via": "Action Network",
-     "spread": "Orlando Magic -2.5",
-     "spread_odds": "-118",
-     "total": "207.5",
-     "over_odds": "-113",
-     "moneyline_home": "-148",
-     "moneyline_away": "+125"
+     "spread": "Orlando Magic -3.5",
+     "spread_odds": "-102",
+     "total": "208.5",
+     "over_odds": "-107",
+     "moneyline_home": "-154",
+     "moneyline_away": "+129"
     },
     {
      "book": "FanDuel",
      "via": "FanDuel direct",
      "spread": "Orlando Magic -3.5",
      "spread_odds": "-110",
-     "total": "206.5",
+     "total": "207.5",
      "over_odds": "-110",
-     "moneyline_home": "-152",
-     "moneyline_away": "+128"
+     "moneyline_home": "-148",
+     "moneyline_away": "+126"
     },
     {
      "book": "BetRivers",
@@ -1033,9 +1052,9 @@
      "spread": "Orlando Magic -2.5",
      "spread_odds": "-115",
      "total": "207.5",
-     "over_odds": "-118",
-     "moneyline_home": "-157",
-     "moneyline_away": "+125"
+     "over_odds": "-115",
+     "moneyline_home": "-152",
+     "moneyline_away": "+123"
     },
     {
      "book": "BetMGM",
@@ -1051,11 +1070,11 @@
      "book": "bet365",
      "via": "Action Network",
      "spread": "Orlando Magic -3.5",
-     "spread_odds": "-110",
+     "spread_odds": "-106",
      "total": "207.5",
-     "over_odds": "-109",
-     "moneyline_home": "-148",
-     "moneyline_away": "+124"
+     "over_odds": "-110",
+     "moneyline_home": "-150",
+     "moneyline_away": "+125"
     },
     {
      "book": "Caesars",
@@ -1073,16 +1092,16 @@
      "spread": "Orlando Magic -3.5",
      "spread_odds": "-102",
      "total": "207.5",
-     "over_odds": "-106",
+     "over_odds": "-110",
      "moneyline_home": "-149",
      "moneyline_away": "+125"
     },
     {
      "book": "Fanatics",
      "via": "Action Network",
-     "spread": "Orlando Magic -3",
-     "spread_odds": "-110",
-     "total": "207.5",
+     "spread": "Orlando Magic -3.5",
+     "spread_odds": "-105",
+     "total": "208",
      "over_odds": "-110",
      "moneyline_home": "-150",
      "moneyline_away": "+125"
@@ -1093,16 +1112,16 @@
      "spread": "Orlando Magic -2.5",
      "spread_odds": "-115",
      "total": "207.5",
-     "over_odds": "-118",
-     "moneyline_home": "-152",
-     "moneyline_away": "+128"
+     "over_odds": "-115",
+     "moneyline_home": "-150",
+     "moneyline_away": "+123"
     },
     {
      "book": "Hard Rock",
      "via": "Action Network",
      "spread": "Orlando Magic -3.5",
      "spread_odds": "-105",
-     "total": "206.5",
+     "total": "207.5",
      "over_odds": "-110",
      "moneyline_home": "-145",
      "moneyline_away": "+120"
@@ -1112,14 +1131,20 @@
     {
      "source": "Action Network",
      "market": "spread",
-     "home_tickets": "65%",
-     "home_money": "67%"
+     "home_tickets": "62%",
+     "home_money": "61%"
     },
     {
      "source": "Action Network",
      "market": "moneyline",
      "home_tickets": "79%",
-     "home_money": "77%"
+     "home_money": "53%"
+    },
+    {
+     "source": "ScoresAndOdds",
+     "market": "moneyline",
+     "home_tickets": "78%",
+     "home_money": "76%"
     }
    ],
    "status": "agree",
@@ -1168,7 +1193,7 @@
      "spread": "Washington Wizards +7.5",
      "spread_odds": "-109",
      "total": "227.5",
-     "over_odds": "-105",
+     "over_odds": "-110",
      "moneyline_home": "+258",
      "moneyline_away": "-319"
     },
@@ -1186,10 +1211,10 @@
      "book": "BetRivers",
      "via": "Action Network",
      "spread": "Washington Wizards +7.5",
-     "spread_odds": "-105",
+     "spread_odds": "-107",
      "total": "227.5",
      "over_odds": "-112",
-     "moneyline_home": "+250",
+     "moneyline_home": "+255",
      "moneyline_away": "-335"
     },
     {
@@ -1198,7 +1223,7 @@
      "spread": "Washington Wizards +7.5",
      "spread_odds": "-108",
      "total": "227.5",
-     "over_odds": "-105",
+     "over_odds": "-108",
      "moneyline_home": "",
      "moneyline_away": ""
     },
@@ -1208,7 +1233,7 @@
      "spread": "Washington Wizards +7.5",
      "spread_odds": "-110",
      "total": "227.5",
-     "over_odds": "-107",
+     "over_odds": "-108",
      "moneyline_home": "+250",
      "moneyline_away": "-310"
     },
@@ -1237,7 +1262,7 @@
      "via": "Action Network",
      "spread": "Washington Wizards +7.5",
      "spread_odds": "-110",
-     "total": "227",
+     "total": "227.5",
      "over_odds": "-110",
      "moneyline_home": "+250",
      "moneyline_away": "-320"
@@ -1246,7 +1271,7 @@
      "book": "Bally Bet",
      "via": "Action Network",
      "spread": "Washington Wizards +7.5",
-     "spread_odds": "-105",
+     "spread_odds": "-107",
      "total": "227.5",
      "over_odds": "-112",
      "moneyline_home": "+255",
@@ -1255,26 +1280,26 @@
     {
      "book": "Hard Rock",
      "via": "Action Network",
-     "spread": "Washington Wizards +7.5",
-     "spread_odds": "-110",
+     "spread": "",
+     "spread_odds": "",
      "total": "226.5",
      "over_odds": "-115",
-     "moneyline_home": "+260",
-     "moneyline_away": "-325"
+     "moneyline_home": "+210",
+     "moneyline_away": "-260"
     }
    ],
    "public": [
     {
      "source": "Action Network",
      "market": "spread",
-     "home_tickets": "62%",
-     "home_money": "67%"
+     "home_tickets": "63%",
+     "home_money": "55%"
     },
     {
      "source": "Action Network",
      "market": "moneyline",
      "home_tickets": "13%",
-     "home_money": "19%"
+     "home_money": "27%"
     }
    ],
    "status": "agree",
@@ -1300,7 +1325,7 @@
    "game": "Detroit Pistons at Atlanta Hawks",
    "tip_time": "2026-12-23T16:00-08:00",
    "consensus_spread": "Atlanta Hawks -1.5",
-   "consensus_total": "218.5",
+   "consensus_total": "219.5",
    "spread_range": "0",
    "total_range": "1",
    "books_quoted": "10",
@@ -1310,8 +1335,8 @@
      "via": "Action Network",
      "spread": "Atlanta Hawks -1.5",
      "spread_odds": "-111",
-     "total": "218.5",
-     "over_odds": "-115",
+     "total": "219.5",
+     "over_odds": "-113",
      "moneyline_home": "-121",
      "moneyline_away": "+102"
     },
@@ -1321,27 +1346,27 @@
      "spread": "Atlanta Hawks -1.5",
      "spread_odds": "-110",
      "total": "218.5",
-     "over_odds": "-105",
-     "moneyline_home": "-116",
-     "moneyline_away": "-102"
+     "over_odds": "-115",
+     "moneyline_home": "-118",
+     "moneyline_away": "+100"
     },
     {
      "book": "BetRivers",
      "via": "Action Network",
      "spread": "Atlanta Hawks -1.5",
-     "spread_odds": "-112",
+     "spread_odds": "-110",
      "total": "218.5",
      "over_odds": "-120",
-     "moneyline_home": "-129",
-     "moneyline_away": "+104"
+     "moneyline_home": "-127",
+     "moneyline_away": "+102"
     },
     {
      "book": "BetMGM",
      "via": "Action Network",
      "spread": "Atlanta Hawks -1.5",
      "spread_odds": "-108",
-     "total": "217.5",
-     "over_odds": "-108",
+     "total": "219.5",
+     "over_odds": "-105",
      "moneyline_home": "",
      "moneyline_away": ""
     },
@@ -1350,17 +1375,17 @@
      "via": "Action Network",
      "spread": "Atlanta Hawks -1.5",
      "spread_odds": "-110",
-     "total": "218.5",
-     "over_odds": "-110",
-     "moneyline_home": "-119",
-     "moneyline_away": "-101"
+     "total": "219.5",
+     "over_odds": "-111",
+     "moneyline_home": "-123",
+     "moneyline_away": "+103"
     },
     {
      "book": "Caesars",
      "via": "Action Network",
      "spread": "Atlanta Hawks -1.5",
      "spread_odds": "-109",
-     "total": "218.5",
+     "total": "219.5",
      "over_odds": "-110",
      "moneyline_home": "-120",
      "moneyline_away": "+102"
@@ -1370,8 +1395,8 @@
      "via": "Action Network",
      "spread": "Atlanta Hawks -1.5",
      "spread_odds": "-110",
-     "total": "217.5",
-     "over_odds": "-111",
+     "total": "219.5",
+     "over_odds": "-105",
      "moneyline_home": "-120",
      "moneyline_away": "+104"
     },
@@ -1380,7 +1405,7 @@
      "via": "Action Network",
      "spread": "Atlanta Hawks -1.5",
      "spread_odds": "-110",
-     "total": "218.5",
+     "total": "219.5",
      "over_odds": "-110",
      "moneyline_home": "-120",
      "moneyline_away": "+100"
@@ -1389,18 +1414,18 @@
      "book": "Bally Bet",
      "via": "Action Network",
      "spread": "Atlanta Hawks -1.5",
-     "spread_odds": "-112",
+     "spread_odds": "-110",
      "total": "218.5",
      "over_odds": "-120",
-     "moneyline_home": "-127",
-     "moneyline_away": "+105"
+     "moneyline_home": "-125",
+     "moneyline_away": "+104"
     },
     {
      "book": "Hard Rock",
      "via": "Action Network",
      "spread": "Atlanta Hawks -1.5",
      "spread_odds": "-110",
-     "total": "218.5",
+     "total": "219.5",
      "over_odds": "-110",
      "moneyline_home": "-120",
      "moneyline_away": "+100"
@@ -1410,14 +1435,20 @@
     {
      "source": "Action Network",
      "market": "spread",
-     "home_tickets": "57%",
-     "home_money": "59%"
+     "home_tickets": "53%",
+     "home_money": "58%"
     },
     {
      "source": "Action Network",
      "market": "moneyline",
      "home_tickets": "58%",
-     "home_money": "69%"
+     "home_money": "65%"
+    },
+    {
+     "source": "ScoresAndOdds",
+     "market": "moneyline",
+     "home_tickets": "57%",
+     "home_money": "75%"
     }
    ],
    "status": "agree",
@@ -1505,8 +1536,8 @@
      "spread_odds": "-110",
      "total": "142.5",
      "over_odds": "-110",
-     "moneyline_home": "-2400",
-     "moneyline_away": "+1150"
+     "moneyline_home": "",
+     "moneyline_away": ""
     },
     {
      "book": "Fanatics",
@@ -1543,13 +1574,26 @@
     {
      "source": "Action Network",
      "market": "moneyline",
-     "home_tickets": "98%",
-     "home_money": "96%"
+     "home_tickets": "97%",
+     "home_money": "76%"
     }
    ],
    "status": "agree",
    "note": "",
-   "reference_lines": [],
+   "reference_lines": [
+    {
+     "book": "Bovada",
+     "via": "Bovada public odds (reference, offshore)",
+     "spread": "Dayton -17.5",
+     "spread_odds": "-110",
+     "total": "142.5",
+     "over_odds": "-110",
+     "under_odds": "-110",
+     "moneyline_home": "-2200",
+     "moneyline_away": "+1000",
+     "spread_other_odds": "-110"
+    }
+   ],
    "pinnacle_no_vig_home": "",
    "odds_api_matched": true
   },
@@ -1585,9 +1629,9 @@
      "spread": "Miami Heat -8.5",
      "spread_odds": "-114",
      "total": "237.5",
-     "over_odds": "-108",
-     "moneyline_home": "-333",
-     "moneyline_away": "+268"
+     "over_odds": "-112",
+     "moneyline_home": "-345",
+     "moneyline_away": "+276"
     },
     {
      "book": "FanDuel",
@@ -1603,11 +1647,11 @@
      "book": "BetRivers",
      "via": "Action Network",
      "spread": "Miami Heat -8.5",
-     "spread_odds": "-106",
+     "spread_odds": "-118",
      "total": "236.5",
-     "over_odds": "-118",
-     "moneyline_home": "-360",
-     "moneyline_away": "+270"
+     "over_odds": "-112",
+     "moneyline_home": "-400",
+     "moneyline_away": "+295"
     },
     {
      "book": "BetMGM",
@@ -1625,9 +1669,9 @@
      "spread": "Miami Heat -8.5",
      "spread_odds": "-112",
      "total": "237.5",
-     "over_odds": "-109",
-     "moneyline_home": "-330",
-     "moneyline_away": "+265"
+     "over_odds": "-111",
+     "moneyline_home": "-340",
+     "moneyline_away": "+270"
     },
     {
      "book": "Caesars",
@@ -1663,19 +1707,19 @@
      "book": "Bally Bet",
      "via": "Action Network",
      "spread": "Miami Heat -8.5",
-     "spread_odds": "-106",
+     "spread_odds": "-118",
      "total": "236.5",
-     "over_odds": "-118",
-     "moneyline_home": "-345",
-     "moneyline_away": "+270"
+     "over_odds": "-112",
+     "moneyline_home": "-385",
+     "moneyline_away": "+295"
     },
     {
      "book": "Hard Rock",
      "via": "Action Network",
      "spread": "Miami Heat -8.5",
-     "spread_odds": "-110",
+     "spread_odds": "-115",
      "total": "236.5",
-     "over_odds": "-110",
+     "over_odds": "-115",
      "moneyline_home": "-350",
      "moneyline_away": "+275"
     }
@@ -1684,14 +1728,20 @@
     {
      "source": "Action Network",
      "market": "spread",
-     "home_tickets": "48%",
-     "home_money": "48%"
+     "home_tickets": "46%",
+     "home_money": "45%"
     },
     {
      "source": "Action Network",
      "market": "moneyline",
-     "home_tickets": "90%",
-     "home_money": "92%"
+     "home_tickets": "92%",
+     "home_money": "90%"
+    },
+    {
+     "source": "ScoresAndOdds",
+     "market": "moneyline",
+     "home_tickets": "88%",
+     "home_money": "86%"
     }
    ],
    "status": "agree",
@@ -1700,14 +1750,14 @@
     {
      "book": "Pinnacle",
      "via": "Pinnacle public odds (reference, offshore)",
-     "spread": "Miami Heat -8.5",
-     "spread_odds": "-113",
+     "spread": "Miami Heat -9.5",
+     "spread_odds": "-101",
      "total": "237.5",
      "over_odds": "-110",
      "under_odds": "-104",
-     "moneyline_home": "-335",
-     "moneyline_away": "+276",
-     "spread_other_odds": "+100"
+     "moneyline_home": "-343",
+     "moneyline_away": "+282",
+     "spread_other_odds": "-111"
     },
     {
      "book": "Bovada",
@@ -1722,14 +1772,14 @@
      "spread_other_odds": "-115"
     }
    ],
-   "pinnacle_no_vig_home": "74%"
+   "pinnacle_no_vig_home": "75%"
   },
   {
    "sport": "NBA",
    "game": "Houston Rockets at Philadelphia 76ers",
    "tip_time": "2026-12-23T16:30-08:00",
    "consensus_spread": "Philadelphia 76ers +6.5",
-   "consensus_total": "225.5",
+   "consensus_total": "224.5",
    "spread_range": "0",
    "total_range": "1",
    "books_quoted": "10",
@@ -1738,11 +1788,11 @@
      "book": "DraftKings",
      "via": "Action Network",
      "spread": "Philadelphia 76ers +6.5",
-     "spread_odds": "-113",
+     "spread_odds": "-108",
      "total": "224.5",
-     "over_odds": "-115",
-     "moneyline_home": "+196",
-     "moneyline_away": "-237"
+     "over_odds": "-105",
+     "moneyline_home": "+206",
+     "moneyline_away": "-250"
     },
     {
      "book": "FanDuel",
@@ -1758,19 +1808,19 @@
      "book": "BetRivers",
      "via": "Action Network",
      "spread": "Philadelphia 76ers +6.5",
-     "spread_odds": "-115",
+     "spread_odds": "-112",
      "total": "225.5",
-     "over_odds": "-113",
-     "moneyline_home": "+195",
+     "over_odds": "-109",
+     "moneyline_home": "+200",
      "moneyline_away": "-250"
     },
     {
      "book": "BetMGM",
      "via": "Action Network",
      "spread": "Philadelphia 76ers +6.5",
-     "spread_odds": "-110",
-     "total": "225.5",
-     "over_odds": "-105",
+     "spread_odds": "-105",
+     "total": "224.5",
+     "over_odds": "-108",
      "moneyline_home": "",
      "moneyline_away": ""
     },
@@ -1780,7 +1830,7 @@
      "spread": "Philadelphia 76ers +6.5",
      "spread_odds": "-109",
      "total": "224.5",
-     "over_odds": "-115",
+     "over_odds": "-110",
      "moneyline_home": "+205",
      "moneyline_away": "-250"
     },
@@ -1789,8 +1839,8 @@
      "via": "Action Network",
      "spread": "Philadelphia 76ers +6.5",
      "spread_odds": "-114",
-     "total": "225.5",
-     "over_odds": "-106",
+     "total": "224.5",
+     "over_odds": "-113",
      "moneyline_home": "+199",
      "moneyline_away": "-240"
     },
@@ -1799,17 +1849,17 @@
      "via": "Action Network",
      "spread": "Philadelphia 76ers +6.5",
      "spread_odds": "-110",
-     "total": "225.5",
-     "over_odds": "-105",
-     "moneyline_home": "+205",
-     "moneyline_away": "-250"
+     "total": "224.5",
+     "over_odds": "-111",
+     "moneyline_home": "+200",
+     "moneyline_away": "-238"
     },
     {
      "book": "Fanatics",
      "via": "Action Network",
      "spread": "Philadelphia 76ers +6.5",
      "spread_odds": "-110",
-     "total": "225",
+     "total": "224.5",
      "over_odds": "-110",
      "moneyline_home": "+200",
      "moneyline_away": "-245"
@@ -1818,19 +1868,19 @@
      "book": "Bally Bet",
      "via": "Action Network",
      "spread": "Philadelphia 76ers +6.5",
-     "spread_odds": "-115",
+     "spread_odds": "-112",
      "total": "225.5",
-     "over_odds": "-113",
-     "moneyline_home": "+195",
+     "over_odds": "-109",
+     "moneyline_home": "+200",
      "moneyline_away": "-245"
     },
     {
      "book": "Hard Rock",
      "via": "Action Network",
      "spread": "Philadelphia 76ers +6.5",
-     "spread_odds": "-115",
+     "spread_odds": "-110",
      "total": "224.5",
-     "over_odds": "-115",
+     "over_odds": "-110",
      "moneyline_home": "+190",
      "moneyline_away": "-240"
     }
@@ -1840,13 +1890,19 @@
      "source": "Action Network",
      "market": "spread",
      "home_tickets": "50%",
-     "home_money": "27%"
+     "home_money": "30%"
     },
     {
      "source": "Action Network",
      "market": "moneyline",
-     "home_tickets": "27%",
-     "home_money": "35%"
+     "home_tickets": "25%",
+     "home_money": "39%"
+    },
+    {
+     "source": "ScoresAndOdds",
+     "market": "moneyline",
+     "home_tickets": "28%",
+     "home_money": "36%"
     }
    ],
    "status": "agree",
@@ -1856,13 +1912,13 @@
      "book": "Pinnacle",
      "via": "Pinnacle public odds (reference, offshore)",
      "spread": "Philadelphia 76ers +6.5",
-     "spread_odds": "-110",
+     "spread_odds": "-106",
      "total": "225",
-     "over_odds": "+102",
-     "under_odds": "-116",
-     "moneyline_home": "+200",
-     "moneyline_away": "-234",
-     "spread_other_odds": "-103"
+     "over_odds": "-103",
+     "under_odds": "-112",
+     "moneyline_home": "+206",
+     "moneyline_away": "-241",
+     "spread_other_odds": "-106"
     },
     {
      "book": "Bovada",
@@ -1872,8 +1928,8 @@
      "total": "224",
      "over_odds": "-110",
      "under_odds": "-110",
-     "moneyline_home": "+200",
-     "moneyline_away": "-240",
+     "moneyline_home": "+205",
+     "moneyline_away": "-245",
      "spread_other_odds": "-110"
     }
    ],
@@ -1913,11 +1969,11 @@
      "book": "BetRivers",
      "via": "Action Network",
      "spread": "Boston Celtics -9.5",
-     "spread_odds": "-115",
+     "spread_odds": "-112",
      "total": "217.5",
-     "over_odds": "-118",
-     "moneyline_home": "-435",
-     "moneyline_away": "+320"
+     "over_odds": "-115",
+     "moneyline_home": "-455",
+     "moneyline_away": "+330"
     },
     {
      "book": "BetMGM",
@@ -1925,7 +1981,7 @@
      "spread": "Boston Celtics -9.5",
      "spread_odds": "-115",
      "total": "216.5",
-     "over_odds": "-108",
+     "over_odds": "-110",
      "moneyline_home": "",
      "moneyline_away": ""
     },
@@ -1936,14 +1992,14 @@
      "spread_odds": "-113",
      "total": "216.5",
      "over_odds": "-110",
-     "moneyline_home": "-410",
-     "moneyline_away": "+325"
+     "moneyline_home": "-400",
+     "moneyline_away": "+320"
     },
     {
      "book": "Caesars",
      "via": "Action Network",
-     "spread": "Boston Celtics -9.5",
-     "spread_odds": "-115",
+     "spread": "Boston Celtics -10",
+     "spread_odds": "-108",
      "total": "216.5",
      "over_odds": "-107",
      "moneyline_home": "-420",
@@ -1955,7 +2011,7 @@
      "spread": "Boston Celtics -9.5",
      "spread_odds": "-111",
      "total": "216.5",
-     "over_odds": "-114",
+     "over_odds": "-111",
      "moneyline_home": "-400",
      "moneyline_away": "+320"
     },
@@ -1973,11 +2029,11 @@
      "book": "Bally Bet",
      "via": "Action Network",
      "spread": "Boston Celtics -9.5",
-     "spread_odds": "-115",
+     "spread_odds": "-112",
      "total": "217.5",
-     "over_odds": "-118",
-     "moneyline_home": "-420",
-     "moneyline_away": "+320"
+     "over_odds": "-115",
+     "moneyline_home": "-455",
+     "moneyline_away": "+335"
     },
     {
      "book": "Hard Rock",
@@ -1985,9 +2041,9 @@
      "spread": "Boston Celtics -9.5",
      "spread_odds": "-115",
      "total": "216.5",
-     "over_odds": "-115",
-     "moneyline_home": "-450",
-     "moneyline_away": "+325"
+     "over_odds": "-110",
+     "moneyline_home": "-400",
+     "moneyline_away": "+300"
     }
    ],
    "public": [
@@ -1995,36 +2051,42 @@
      "source": "Action Network",
      "market": "spread",
      "home_tickets": "50%",
-     "home_money": "46%"
+     "home_money": "50%"
     },
     {
      "source": "Action Network",
      "market": "moneyline",
+     "home_tickets": "94%",
+     "home_money": "88%"
+    },
+    {
+     "source": "ScoresAndOdds",
+     "market": "moneyline",
      "home_tickets": "93%",
-     "home_money": "80%"
+     "home_money": "89%"
     }
    ],
    "status": "agree",
-   "note": "",
+   "note": "Caesars spread Boston Celtics -10 vs consensus Boston Celtics -9.5",
    "reference_lines": [
     {
      "book": "Pinnacle",
      "via": "Pinnacle public odds (reference, offshore)",
      "spread": "Boston Celtics -10",
-     "spread_odds": "-106",
+     "spread_odds": "-105",
      "total": "217.5",
-     "over_odds": "-105",
-     "under_odds": "-109",
-     "moneyline_home": "-393",
-     "moneyline_away": "+317",
-     "spread_other_odds": "-106"
+     "over_odds": "+101",
+     "under_odds": "-116",
+     "moneyline_home": "-391",
+     "moneyline_away": "+315",
+     "spread_other_odds": "-107"
     },
     {
      "book": "Bovada",
      "via": "Bovada public odds (reference, offshore)",
      "spread": "Boston Celtics -10",
      "spread_odds": "-110",
-     "total": "217.5",
+     "total": "216.5",
      "over_odds": "-110",
      "under_odds": "-110",
      "moneyline_home": "-410",
@@ -2040,8 +2102,8 @@
    "tip_time": "2026-12-23T16:30-08:00",
    "consensus_spread": "Brooklyn Nets +11.5",
    "consensus_total": "216.5",
-   "spread_range": "0",
-   "total_range": "1.5",
+   "spread_range": "1",
+   "total_range": "1",
    "books_quoted": "10",
    "lines": [
     {
@@ -2050,7 +2112,7 @@
      "spread": "Brooklyn Nets +11.5",
      "spread_odds": "-114",
      "total": "216.5",
-     "over_odds": "-105",
+     "over_odds": "-110",
      "moneyline_home": "+398",
      "moneyline_away": "-524"
     },
@@ -2067,12 +2129,12 @@
     {
      "book": "BetRivers",
      "via": "Action Network",
-     "spread": "Brooklyn Nets +11.5",
-     "spread_odds": "-113",
+     "spread": "Brooklyn Nets +10.5",
+     "spread_odds": "-108",
      "total": "216.5",
-     "over_odds": "-109",
-     "moneyline_home": "+420",
-     "moneyline_away": "-625"
+     "over_odds": "-108",
+     "moneyline_home": "+440",
+     "moneyline_away": "-670"
     },
     {
      "book": "BetMGM",
@@ -2080,7 +2142,7 @@
      "spread": "Brooklyn Nets +11.5",
      "spread_odds": "-112",
      "total": "216.5",
-     "over_odds": "-108",
+     "over_odds": "-110",
      "moneyline_home": "",
      "moneyline_away": ""
     },
@@ -2090,7 +2152,7 @@
      "spread": "Brooklyn Nets +11.5",
      "spread_odds": "-111",
      "total": "216.5",
-     "over_odds": "-107",
+     "over_odds": "-110",
      "moneyline_home": "+400",
      "moneyline_away": "-550"
     },
@@ -2110,7 +2172,7 @@
      "spread": "Brooklyn Nets +11.5",
      "spread_odds": "-110",
      "total": "216.5",
-     "over_odds": "-106",
+     "over_odds": "-110",
      "moneyline_home": "+400",
      "moneyline_away": "-526"
     },
@@ -2119,7 +2181,7 @@
      "via": "Action Network",
      "spread": "Brooklyn Nets +11.5",
      "spread_odds": "-115",
-     "total": "216",
+     "total": "216.5",
      "over_odds": "-110",
      "moneyline_home": "+390",
      "moneyline_away": "-525"
@@ -2127,12 +2189,12 @@
     {
      "book": "Bally Bet",
      "via": "Action Network",
-     "spread": "Brooklyn Nets +11.5",
-     "spread_odds": "-113",
+     "spread": "Brooklyn Nets +10.5",
+     "spread_odds": "-108",
      "total": "216.5",
-     "over_odds": "-109",
-     "moneyline_home": "+420",
-     "moneyline_away": "-560"
+     "over_odds": "-108",
+     "moneyline_home": "+440",
+     "moneyline_away": "-625"
     },
     {
      "book": "Hard Rock",
@@ -2141,22 +2203,22 @@
      "spread_odds": "-110",
      "total": "216.5",
      "over_odds": "-110",
-     "moneyline_home": "+425",
-     "moneyline_away": "-575"
+     "moneyline_home": "+375",
+     "moneyline_away": "-525"
     }
    ],
    "public": [
     {
      "source": "Action Network",
      "market": "spread",
-     "home_tickets": "58%",
-     "home_money": "61%"
+     "home_tickets": "55%",
+     "home_money": "60%"
     },
     {
      "source": "Action Network",
      "market": "moneyline",
-     "home_tickets": "7%",
-     "home_money": "11%"
+     "home_tickets": "6%",
+     "home_money": "10%"
     }
    ],
    "status": "agree",
@@ -2166,13 +2228,13 @@
      "book": "Pinnacle",
      "via": "Pinnacle public odds (reference, offshore)",
      "spread": "Brooklyn Nets +11",
-     "spread_odds": "-101",
+     "spread_odds": "-103",
      "total": "216",
-     "over_odds": "-112",
+     "over_odds": "-111",
      "under_odds": "-103",
-     "moneyline_home": "+404",
-     "moneyline_away": "-525",
-     "spread_other_odds": "-112"
+     "moneyline_home": "+381",
+     "moneyline_away": "-490",
+     "spread_other_odds": "-109"
     },
     {
      "book": "Bovada",
@@ -2187,7 +2249,7 @@
      "spread_other_odds": "-105"
     }
    ],
-   "pinnacle_no_vig_home": "19%"
+   "pinnacle_no_vig_home": "20%"
   },
   {
    "sport": "NBA",
@@ -2195,8 +2257,8 @@
    "tip_time": "2026-12-23T16:30-08:00",
    "consensus_spread": "New York Knicks -8.5",
    "consensus_total": "223.5",
-   "spread_range": "0.5",
-   "total_range": "1",
+   "spread_range": "1",
+   "total_range": "1.5",
    "books_quoted": "10",
    "lines": [
     {
@@ -2222,20 +2284,20 @@
     {
      "book": "BetRivers",
      "via": "Action Network",
-     "spread": "New York Knicks -8.5",
-     "spread_odds": "-108",
+     "spread": "New York Knicks -7.5",
+     "spread_odds": "-114",
      "total": "222.5",
-     "over_odds": "-120",
-     "moneyline_home": "-360",
-     "moneyline_away": "+270"
+     "over_odds": "-115",
+     "moneyline_home": "-335",
+     "moneyline_away": "+250"
     },
     {
      "book": "BetMGM",
      "via": "Action Network",
-     "spread": "New York Knicks -8.5",
-     "spread_odds": "-102",
+     "spread": "New York Knicks -7.5",
+     "spread_odds": "-118",
      "total": "223.5",
-     "over_odds": "-110",
+     "over_odds": "-112",
      "moneyline_home": "",
      "moneyline_away": ""
     },
@@ -2243,7 +2305,7 @@
      "book": "bet365",
      "via": "Action Network",
      "spread": "New York Knicks -8.5",
-     "spread_odds": "-107",
+     "spread_odds": "-105",
      "total": "223.5",
      "over_odds": "-108",
      "moneyline_home": "-300",
@@ -2274,7 +2336,7 @@
      "via": "Action Network",
      "spread": "New York Knicks -8",
      "spread_odds": "-110",
-     "total": "223.5",
+     "total": "224",
      "over_odds": "-110",
      "moneyline_home": "-300",
      "moneyline_away": "+240"
@@ -2282,36 +2344,36 @@
     {
      "book": "Bally Bet",
      "via": "Action Network",
-     "spread": "New York Knicks -8.5",
-     "spread_odds": "-108",
+     "spread": "New York Knicks -7.5",
+     "spread_odds": "-114",
      "total": "222.5",
-     "over_odds": "-120",
-     "moneyline_home": "-345",
-     "moneyline_away": "+270"
+     "over_odds": "-115",
+     "moneyline_home": "-315",
+     "moneyline_away": "+250"
     },
     {
      "book": "Hard Rock",
      "via": "Action Network",
-     "spread": "",
-     "spread_odds": "",
-     "total": "222.5",
-     "over_odds": "-115",
-     "moneyline_home": "",
-     "moneyline_away": "+250"
+     "spread": "New York Knicks -8.5",
+     "spread_odds": "-105",
+     "total": "223.5",
+     "over_odds": "-110",
+     "moneyline_home": "-300",
+     "moneyline_away": "+230"
     }
    ],
    "public": [
     {
      "source": "Action Network",
      "market": "spread",
-     "home_tickets": "47%",
-     "home_money": "32%"
+     "home_tickets": "41%",
+     "home_money": "36%"
     },
     {
      "source": "Action Network",
      "market": "moneyline",
-     "home_tickets": "92%",
-     "home_money": "75%"
+     "home_tickets": "93%",
+     "home_money": "83%"
     }
    ],
    "status": "agree",
@@ -2321,13 +2383,13 @@
      "book": "Pinnacle",
      "via": "Pinnacle public odds (reference, offshore)",
      "spread": "New York Knicks -8",
-     "spread_odds": "-106",
+     "spread_odds": "-105",
      "total": "224",
      "over_odds": "-107",
      "under_odds": "-107",
-     "moneyline_home": "-293",
-     "moneyline_away": "+245",
-     "spread_other_odds": "-106"
+     "moneyline_home": "-289",
+     "moneyline_away": "+243",
+     "spread_other_odds": "-107"
     },
     {
      "book": "Bovada",
@@ -2380,7 +2442,7 @@
      "spread": "Oregon State Beavers +1",
      "spread_odds": "-127",
      "total": "64.5",
-     "over_odds": "-115",
+     "over_odds": "-125",
      "moneyline_home": "-120",
      "moneyline_away": "-104"
     },
@@ -2390,7 +2452,7 @@
      "spread": "Oregon State Beavers -1.5",
      "spread_odds": "-110",
      "total": "64.5",
-     "over_odds": "-108",
+     "over_odds": "-110",
      "moneyline_home": "-120",
      "moneyline_away": "+100"
     },
@@ -2430,7 +2492,7 @@
      "spread": "Oregon State Beavers +1",
      "spread_odds": "-125",
      "total": "64.5",
-     "over_odds": "-114",
+     "over_odds": "-124",
      "moneyline_home": "-120",
      "moneyline_away": "-104"
     }
@@ -2440,13 +2502,13 @@
      "source": "Action Network",
      "market": "spread",
      "home_tickets": "63%",
-     "home_money": "75%"
+     "home_money": "76%"
     },
     {
      "source": "Action Network",
      "market": "moneyline",
      "home_tickets": "85%",
-     "home_money": "76%"
+     "home_money": "68%"
     },
     {
      "source": "ScoresAndOdds",
@@ -2542,8 +2604,8 @@
      "spread_odds": "-110",
      "total": "228.5",
      "over_odds": "-110",
-     "moneyline_home": "+350",
-     "moneyline_away": "-450"
+     "moneyline_home": "+355",
+     "moneyline_away": "-460"
     },
     {
      "book": "Caesars",
@@ -2600,14 +2662,20 @@
     {
      "source": "Action Network",
      "market": "spread",
-     "home_tickets": "40%",
-     "home_money": "47%"
+     "home_tickets": "39%",
+     "home_money": "40%"
     },
     {
      "source": "Action Network",
      "market": "moneyline",
-     "home_tickets": "5%",
+     "home_tickets": "4%",
      "home_money": "4%"
+    },
+    {
+     "source": "ScoresAndOdds",
+     "market": "moneyline",
+     "home_tickets": "6%",
+     "home_money": "5%"
     }
    ],
    "status": "agree",
@@ -2617,25 +2685,25 @@
      "book": "Pinnacle",
      "via": "Pinnacle public odds (reference, offshore)",
      "spread": "Milwaukee Bucks +10.5",
-     "spread_odds": "-104",
+     "spread_odds": "-103",
      "total": "228",
-     "over_odds": "-112",
-     "under_odds": "-102",
-     "moneyline_home": "+350",
-     "moneyline_away": "-442",
-     "spread_other_odds": "-108"
+     "over_odds": "-111",
+     "under_odds": "-103",
+     "moneyline_home": "+355",
+     "moneyline_away": "-449",
+     "spread_other_odds": "-109"
     },
     {
      "book": "Bovada",
      "via": "Bovada public odds (reference, offshore)",
      "spread": "Milwaukee Bucks +10.5",
-     "spread_odds": "-110",
+     "spread_odds": "-105",
      "total": "228.5",
      "over_odds": "-110",
      "under_odds": "-110",
-     "moneyline_home": "+340",
-     "moneyline_away": "-460",
-     "spread_other_odds": "-110"
+     "moneyline_home": "+345",
+     "moneyline_away": "-470",
+     "spread_other_odds": "-115"
     }
    ],
    "pinnacle_no_vig_home": "21%"
@@ -2645,7 +2713,7 @@
    "game": "Oklahoma City Thunder at New Orleans Pelicans",
    "tip_time": "2026-12-23T17:00-08:00",
    "consensus_spread": "New Orleans Pelicans -1.5",
-   "consensus_total": "226.5",
+   "consensus_total": "227.5",
    "spread_range": "1",
    "total_range": "1",
    "books_quoted": "10",
@@ -2655,8 +2723,8 @@
      "via": "Action Network",
      "spread": "New Orleans Pelicans -1.5",
      "spread_odds": "-103",
-     "total": "226.5",
-     "over_odds": "-115",
+     "total": "227.5",
+     "over_odds": "-108",
      "moneyline_home": "-113",
      "moneyline_away": "-105"
     },
@@ -2666,7 +2734,7 @@
      "spread": "New Orleans Pelicans -1.5",
      "spread_odds": "-106",
      "total": "226.5",
-     "over_odds": "-110",
+     "over_odds": "-115",
      "moneyline_home": "-112",
      "moneyline_away": "-104"
     },
@@ -2696,7 +2764,7 @@
      "spread": "New Orleans Pelicans -1.5",
      "spread_odds": "-106",
      "total": "226.5",
-     "over_odds": "-112",
+     "over_odds": "-113",
      "moneyline_home": "-115",
      "moneyline_away": "-105"
     },
@@ -2705,8 +2773,8 @@
      "via": "Action Network",
      "spread": "New Orleans Pelicans -1.5",
      "spread_odds": "-106",
-     "total": "226.5",
-     "over_odds": "-113",
+     "total": "227.5",
+     "over_odds": "-107",
      "moneyline_home": "-113",
      "moneyline_away": "-105"
     },
@@ -2746,7 +2814,7 @@
      "spread": "New Orleans Pelicans -1.5",
      "spread_odds": "-105",
      "total": "226.5",
-     "over_odds": "-110",
+     "over_odds": "-115",
      "moneyline_home": "-115",
      "moneyline_away": "-105"
     }
@@ -2755,14 +2823,14 @@
     {
      "source": "Action Network",
      "market": "spread",
-     "home_tickets": "39%",
-     "home_money": "43%"
+     "home_tickets": "30%",
+     "home_money": "26%"
     },
     {
      "source": "Action Network",
      "market": "moneyline",
-     "home_tickets": "30%",
-     "home_money": "22%"
+     "home_tickets": "36%",
+     "home_money": "25%"
     }
    ],
    "status": "agree",
@@ -2774,8 +2842,8 @@
      "spread": "New Orleans Pelicans -1.5",
      "spread_odds": "",
      "total": "227.5",
-     "over_odds": "-105",
-     "under_odds": "-115",
+     "over_odds": "-110",
+     "under_odds": "-110",
      "moneyline_home": "-115",
      "moneyline_away": "-105",
      "spread_other_odds": "-120"
@@ -2788,18 +2856,18 @@
    "game": "Toronto Raptors at Memphis Grizzlies",
    "tip_time": "2026-12-23T17:00-08:00",
    "consensus_spread": "Memphis Grizzlies -6.5",
-   "consensus_total": "216.5",
+   "consensus_total": "217.5",
    "spread_range": "1",
-   "total_range": "1",
+   "total_range": "2",
    "books_quoted": "10",
    "lines": [
     {
      "book": "DraftKings",
      "via": "Action Network",
-     "spread": "Memphis Grizzlies -7.5",
-     "spread_odds": "-103",
-     "total": "216.5",
-     "over_odds": "-110",
+     "spread": "Memphis Grizzlies -6.5",
+     "spread_odds": "-118",
+     "total": "217.5",
+     "over_odds": "-108",
      "moneyline_home": "-264",
      "moneyline_away": "+217"
     },
@@ -2817,19 +2885,19 @@
      "book": "BetRivers",
      "via": "Action Network",
      "spread": "Memphis Grizzlies -6.5",
-     "spread_odds": "-114",
-     "total": "217.5",
-     "over_odds": "-112",
-     "moneyline_home": "-278",
-     "moneyline_away": "+215"
+     "spread_odds": "-109",
+     "total": "218.5",
+     "over_odds": "-107",
+     "moneyline_home": "-265",
+     "moneyline_away": "+205"
     },
     {
      "book": "BetMGM",
      "via": "Action Network",
      "spread": "Memphis Grizzlies -6.5",
-     "spread_odds": "-115",
-     "total": "216.5",
-     "over_odds": "-110",
+     "spread_odds": "-118",
+     "total": "217.5",
+     "over_odds": "-105",
      "moneyline_home": "",
      "moneyline_away": ""
     },
@@ -2839,17 +2907,17 @@
      "spread": "Memphis Grizzlies -6.5",
      "spread_odds": "-118",
      "total": "216.5",
-     "over_odds": "-110",
+     "over_odds": "-116",
      "moneyline_home": "-265",
      "moneyline_away": "+215"
     },
     {
      "book": "Caesars",
      "via": "Action Network",
-     "spread": "Memphis Grizzlies -6.5",
-     "spread_odds": "-118",
-     "total": "216.5",
-     "over_odds": "-114",
+     "spread": "Memphis Grizzlies -7",
+     "spread_odds": "-109",
+     "total": "217.5",
+     "over_odds": "-107",
      "moneyline_home": "-275",
      "moneyline_away": "+220"
     },
@@ -2858,8 +2926,8 @@
      "via": "Action Network",
      "spread": "Memphis Grizzlies -6.5",
      "spread_odds": "-114",
-     "total": "216.5",
-     "over_odds": "-111",
+     "total": "217.5",
+     "over_odds": "-105",
      "moneyline_home": "-270",
      "moneyline_away": "+215"
     },
@@ -2868,28 +2936,28 @@
      "via": "Action Network",
      "spread": "Memphis Grizzlies -7",
      "spread_odds": "-110",
-     "total": "216.5",
-     "over_odds": "-110",
-     "moneyline_home": "-260",
-     "moneyline_away": "+210"
+     "total": "217.5",
+     "over_odds": "-105",
+     "moneyline_home": "-275",
+     "moneyline_away": "+220"
     },
     {
      "book": "Bally Bet",
      "via": "Action Network",
      "spread": "Memphis Grizzlies -6.5",
-     "spread_odds": "-114",
-     "total": "217.5",
-     "over_odds": "-112",
-     "moneyline_home": "-275",
-     "moneyline_away": "+215"
+     "spread_odds": "-109",
+     "total": "218.5",
+     "over_odds": "-107",
+     "moneyline_home": "-265",
+     "moneyline_away": "+210"
     },
     {
      "book": "Hard Rock",
      "via": "Action Network",
      "spread": "Memphis Grizzlies -7.5",
      "spread_odds": "-105",
-     "total": "216.5",
-     "over_odds": "-110",
+     "total": "217.5",
+     "over_odds": "-105",
      "moneyline_home": "-275",
      "moneyline_away": "+220"
     }
@@ -2898,30 +2966,36 @@
     {
      "source": "Action Network",
      "market": "spread",
-     "home_tickets": "59%",
-     "home_money": "69%"
+     "home_tickets": "53%",
+     "home_money": "70%"
     },
     {
      "source": "Action Network",
      "market": "moneyline",
-     "home_tickets": "88%",
-     "home_money": "92%"
+     "home_tickets": "90%",
+     "home_money": "85%"
+    },
+    {
+     "source": "ScoresAndOdds",
+     "market": "moneyline",
+     "home_tickets": "86%",
+     "home_money": "86%"
     }
    ],
    "status": "agree",
-   "note": "",
+   "note": "Caesars spread Memphis Grizzlies -7 vs consensus Memphis Grizzlies -6.5",
    "reference_lines": [
     {
      "book": "Bovada",
      "via": "Bovada public odds (reference, offshore)",
-     "spread": "Memphis Grizzlies -7.5",
-     "spread_odds": "",
-     "total": "216.5",
+     "spread": "Memphis Grizzlies -6.5",
+     "spread_odds": "-120",
+     "total": "217.5",
      "over_odds": "-110",
      "under_odds": "-110",
      "moneyline_home": "-285",
      "moneyline_away": "+235",
-     "spread_other_odds": "-120"
+     "spread_other_odds": ""
     }
    ],
    "pinnacle_no_vig_home": ""
@@ -2940,7 +3014,7 @@
      "book": "DraftKings",
      "via": "Action Network",
      "spread": "Arizona State Sun Devils -21.5",
-     "spread_odds": "-112",
+     "spread_odds": "-106",
      "total": "145.5",
      "over_odds": "-113",
      "moneyline_home": "-4500",
@@ -2980,7 +3054,7 @@
      "book": "bet365",
      "via": "Action Network",
      "spread": "Arizona State Sun Devils -21.5",
-     "spread_odds": "-113",
+     "spread_odds": "-109",
      "total": "145.5",
      "over_odds": "-111",
      "moneyline_home": "-6500",
@@ -2999,9 +3073,9 @@
     {
      "book": "Fanatics",
      "via": "Action Network",
-     "spread": "Arizona State Sun Devils -22",
+     "spread": "Arizona State Sun Devils -21.5",
      "spread_odds": "-110",
-     "total": "146",
+     "total": "145.5",
      "over_odds": "-110",
      "moneyline_home": "-7000",
      "moneyline_away": "+2500"
@@ -3020,9 +3094,9 @@
      "book": "Hard Rock",
      "via": "Action Network",
      "spread": "Arizona State Sun Devils -22.5",
-     "spread_odds": "-110",
+     "spread_odds": "-105",
      "total": "146.5",
-     "over_odds": "-110",
+     "over_odds": "+100",
      "moneyline_home": "",
      "moneyline_away": "+2250"
     }
@@ -3031,7 +3105,7 @@
     {
      "source": "Action Network",
      "market": "moneyline",
-     "home_tickets": "99%",
+     "home_tickets": "97%",
      "home_money": "100%"
     }
    ],
@@ -3041,26 +3115,26 @@
     {
      "book": "Pinnacle",
      "via": "Pinnacle public odds (reference, offshore)",
-     "spread": "Arizona State -22",
-     "spread_odds": "-102",
+     "spread": "Arizona State -21.5",
+     "spread_odds": "-108",
      "total": "146",
-     "over_odds": "-106",
-     "under_odds": "-115",
+     "over_odds": "-105",
+     "under_odds": "-116",
      "moneyline_home": "",
      "moneyline_away": "",
-     "spread_other_odds": "-115"
+     "spread_other_odds": "-108"
     },
     {
      "book": "Bovada",
      "via": "Bovada public odds (reference, offshore)",
      "spread": "Arizona State -21.5",
-     "spread_odds": "-115",
+     "spread_odds": "-110",
      "total": "145.5",
      "over_odds": "-110",
      "under_odds": "-110",
      "moneyline_home": "",
      "moneyline_away": "",
-     "spread_other_odds": "-105"
+     "spread_other_odds": "-110"
     }
    ],
    "pinnacle_no_vig_home": "",
@@ -3072,7 +3146,7 @@
    "tip_time": "2026-12-23T17:00-08:00",
    "consensus_spread": "Seton Hall Pirates +8.5",
    "consensus_total": "142.5",
-   "spread_range": "1",
+   "spread_range": "0.5",
    "total_range": "1",
    "books_quoted": "7",
    "lines": [
@@ -3080,7 +3154,7 @@
      "book": "DraftKings",
      "via": "Action Network",
      "spread": "Seton Hall Pirates +8.5",
-     "spread_odds": "-110",
+     "spread_odds": "-106",
      "total": "142.5",
      "over_odds": "-110",
      "moneyline_home": "+271",
@@ -3119,7 +3193,7 @@
     {
      "book": "Caesars",
      "via": "Action Network",
-     "spread": "Seton Hall Pirates +9",
+     "spread": "Seton Hall Pirates +8",
      "spread_odds": "-110",
      "total": "142.5",
      "over_odds": "-110",
@@ -3150,25 +3224,31 @@
    "public": [
     {
      "source": "Action Network",
+     "market": "spread",
+     "home_tickets": "48%",
+     "home_money": "57%"
+    },
+    {
+     "source": "Action Network",
      "market": "moneyline",
-     "home_tickets": "5%",
-     "home_money": "1%"
+     "home_tickets": "4%",
+     "home_money": "23%"
     }
    ],
    "status": "agree",
-   "note": "Caesars spread Seton Hall Pirates +9 vs consensus Seton Hall Pirates +8.5",
+   "note": "Caesars spread Seton Hall Pirates +8 vs consensus Seton Hall Pirates +8.5",
    "reference_lines": [
     {
      "book": "Bovada",
      "via": "Bovada public odds (reference, offshore)",
      "spread": "Seton Hall +8.5",
-     "spread_odds": "-110",
+     "spread_odds": "-105",
      "total": "142.5",
      "over_odds": "-110",
      "under_odds": "-110",
-     "moneyline_home": "+270",
-     "moneyline_away": "-340",
-     "spread_other_odds": "-110"
+     "moneyline_home": "+320",
+     "moneyline_away": "-430",
+     "spread_other_odds": "-115"
     }
    ],
    "pinnacle_no_vig_home": "",
@@ -3228,7 +3308,7 @@
      "book": "bet365",
      "via": "Action Network",
      "spread": "Phoenix Suns -2.5",
-     "spread_odds": "-115",
+     "spread_odds": "-117",
      "total": "224.5",
      "over_odds": "-112",
      "moneyline_home": "-142",
@@ -3289,14 +3369,20 @@
     {
      "source": "Action Network",
      "market": "spread",
-     "home_tickets": "50%",
-     "home_money": "59%"
+     "home_tickets": "48%",
+     "home_money": "61%"
     },
     {
      "source": "Action Network",
      "market": "moneyline",
-     "home_tickets": "74%",
-     "home_money": "72%"
+     "home_tickets": "75%",
+     "home_money": "74%"
+    },
+    {
+     "source": "ScoresAndOdds",
+     "market": "moneyline",
+     "home_tickets": "72%",
+     "home_money": "70%"
     }
    ],
    "status": "source conflict",
@@ -3424,8 +3510,8 @@
     {
      "source": "Action Network",
      "market": "spread",
-     "home_tickets": "56%",
-     "home_money": "46%"
+     "home_tickets": "55%",
+     "home_money": "54%"
     },
     {
      "source": "Action Network",
@@ -3487,24 +3573,24 @@
      "spread_odds": "-110",
      "total": "226.5",
      "over_odds": "-110",
-     "moneyline_home": "+186",
-     "moneyline_away": "-224"
+     "moneyline_home": "+180",
+     "moneyline_away": "-217"
     },
     {
      "book": "FanDuel",
      "via": "FanDuel direct",
      "spread": "Sacramento Kings +5.5",
-     "spread_odds": "-110",
+     "spread_odds": "-106",
      "total": "225.5",
      "over_odds": "-114",
-     "moneyline_home": "+180",
-     "moneyline_away": "-215"
+     "moneyline_home": "+184",
+     "moneyline_away": "-220"
     },
     {
      "book": "BetRivers",
      "via": "Action Network",
      "spread": "Sacramento Kings +5.5",
-     "spread_odds": "-106",
+     "spread_odds": "-108",
      "total": "225.5",
      "over_odds": "-115",
      "moneyline_home": "+180",
@@ -3514,7 +3600,7 @@
      "book": "BetMGM",
      "via": "Action Network",
      "spread": "Sacramento Kings +5.5",
-     "spread_odds": "-110",
+     "spread_odds": "-108",
      "total": "226.5",
      "over_odds": "-108",
      "moneyline_home": "",
@@ -3524,9 +3610,9 @@
      "book": "bet365",
      "via": "Action Network",
      "spread": "Sacramento Kings +5.5",
-     "spread_odds": "-110",
-     "total": "225.5",
-     "over_odds": "-114",
+     "spread_odds": "-109",
+     "total": "226.5",
+     "over_odds": "-110",
      "moneyline_home": "+180",
      "moneyline_away": "-220"
     },
@@ -3557,14 +3643,14 @@
      "spread_odds": "-110",
      "total": "226.5",
      "over_odds": "-110",
-     "moneyline_home": "+185",
-     "moneyline_away": "-225"
+     "moneyline_home": "+180",
+     "moneyline_away": "-220"
     },
     {
      "book": "Bally Bet",
      "via": "Action Network",
      "spread": "Sacramento Kings +5.5",
-     "spread_odds": "-106",
+     "spread_odds": "-108",
      "total": "225.5",
      "over_odds": "-115",
      "moneyline_home": "+185",
@@ -3576,7 +3662,7 @@
      "spread": "Sacramento Kings +5.5",
      "spread_odds": "-110",
      "total": "225.5",
-     "over_odds": "-105",
+     "over_odds": "-115",
      "moneyline_home": "+180",
      "moneyline_away": "-220"
     }
@@ -3585,19 +3671,38 @@
     {
      "source": "Action Network",
      "market": "spread",
-     "home_tickets": "15%",
-     "home_money": "14%"
+     "home_tickets": "19%",
+     "home_money": "15%"
     },
     {
      "source": "Action Network",
      "market": "moneyline",
-     "home_tickets": "6%",
-     "home_money": "11%"
+     "home_tickets": "5%",
+     "home_money": "3%"
+    },
+    {
+     "source": "ScoresAndOdds",
+     "market": "moneyline",
+     "home_tickets": "5%",
+     "home_money": "4%"
     }
    ],
    "status": "agree",
    "note": "",
-   "reference_lines": [],
+   "reference_lines": [
+    {
+     "book": "Bovada",
+     "via": "Bovada public odds (reference, offshore)",
+     "spread": "Sacramento Kings +5.5",
+     "spread_odds": "-110",
+     "total": "226.5",
+     "over_odds": "-110",
+     "under_odds": "-110",
+     "moneyline_home": "+165",
+     "moneyline_away": "-195",
+     "spread_other_odds": "-110"
+    }
+   ],
    "pinnacle_no_vig_home": ""
   },
   {
@@ -3617,8 +3722,8 @@
      "spread_odds": "-115",
      "total": "233.5",
      "over_odds": "-110",
-     "moneyline_home": "-191",
-     "moneyline_away": "+160"
+     "moneyline_home": "-185",
+     "moneyline_away": "+155"
     },
     {
      "book": "FanDuel",
@@ -3654,11 +3759,11 @@
      "book": "bet365",
      "via": "Action Network",
      "spread": "Los Angeles Lakers -4.5",
-     "spread_odds": "-110",
+     "spread_odds": "-109",
      "total": "233.5",
      "over_odds": "-110",
-     "moneyline_home": "-182",
-     "moneyline_away": "+152"
+     "moneyline_home": "-180",
+     "moneyline_away": "+150"
     },
     {
      "book": "Caesars",
@@ -3706,7 +3811,7 @@
      "spread": "Los Angeles Lakers -4.5",
      "spread_odds": "-110",
      "total": "233.5",
-     "over_odds": "-115",
+     "over_odds": "-110",
      "moneyline_home": "-180",
      "moneyline_away": "+150"
     }
@@ -3715,14 +3820,20 @@
     {
      "source": "Action Network",
      "market": "spread",
-     "home_tickets": "54%",
-     "home_money": "46%"
+     "home_tickets": "52%",
+     "home_money": "57%"
     },
     {
      "source": "Action Network",
      "market": "moneyline",
      "home_tickets": "87%",
-     "home_money": "84%"
+     "home_money": "83%"
+    },
+    {
+     "source": "ScoresAndOdds",
+     "market": "moneyline",
+     "home_tickets": "87%",
+     "home_money": "85%"
     }
    ],
    "status": "agree",
@@ -3732,48 +3843,48 @@
      "book": "Pinnacle",
      "via": "Pinnacle public odds (reference, offshore)",
      "spread": "Los Angeles Lakers -4.5",
-     "spread_odds": "-108",
+     "spread_odds": "-105",
      "total": "234",
      "over_odds": "-101",
-     "under_odds": "-113",
-     "moneyline_home": "-186",
-     "moneyline_away": "+162",
-     "spread_other_odds": "-104"
+     "under_odds": "-114",
+     "moneyline_home": "-177",
+     "moneyline_away": "+155",
+     "spread_other_odds": "-107"
     },
     {
      "book": "Bovada",
      "via": "Bovada public odds (reference, offshore)",
      "spread": "Los Angeles Lakers -4.5",
-     "spread_odds": "-110",
+     "spread_odds": "-115",
      "total": "233.5",
      "over_odds": "-110",
      "under_odds": "-110",
      "moneyline_home": "-185",
      "moneyline_away": "+160",
-     "spread_other_odds": "-110"
+     "spread_other_odds": "-105"
     }
    ],
-   "pinnacle_no_vig_home": "63%"
+   "pinnacle_no_vig_home": "62%"
   },
   {
    "sport": "NBA",
    "game": "Golden State Warriors at LA Clippers",
    "tip_time": "2026-12-23T19:30-08:00",
    "consensus_spread": "LA Clippers +4.5",
-   "consensus_total": "225.5",
-   "spread_range": "0",
-   "total_range": "1",
+   "consensus_total": "226.5",
+   "spread_range": "1",
+   "total_range": "2",
    "books_quoted": "10",
    "lines": [
     {
      "book": "DraftKings",
      "via": "Action Network",
-     "spread": "LA Clippers +4.5",
-     "spread_odds": "-110",
-     "total": "225.5",
-     "over_odds": "-110",
-     "moneyline_home": "+143",
-     "moneyline_away": "-170"
+     "spread": "LA Clippers +5.5",
+     "spread_odds": "-116",
+     "total": "227.5",
+     "over_odds": "-107",
+     "moneyline_home": "+151",
+     "moneyline_away": "-181"
     },
     {
      "book": "FanDuel",
@@ -3789,9 +3900,9 @@
      "book": "BetRivers",
      "via": "Action Network",
      "spread": "LA Clippers +4.5",
-     "spread_odds": "-110",
-     "total": "224.5",
-     "over_odds": "-121",
+     "spread_odds": "-112",
+     "total": "226.5",
+     "over_odds": "-115",
      "moneyline_home": "+145",
      "moneyline_away": "-180"
     },
@@ -3799,9 +3910,9 @@
      "book": "BetMGM",
      "via": "Action Network",
      "spread": "LA Clippers +4.5",
-     "spread_odds": "-108",
-     "total": "225.5",
-     "over_odds": "-110",
+     "spread_odds": "-105",
+     "total": "227.5",
+     "over_odds": "-105",
      "moneyline_home": "",
      "moneyline_away": ""
     },
@@ -3810,18 +3921,18 @@
      "via": "Action Network",
      "spread": "LA Clippers +4.5",
      "spread_odds": "-110",
-     "total": "225.5",
-     "over_odds": "-112",
-     "moneyline_home": "+145",
-     "moneyline_away": "-170"
+     "total": "226.5",
+     "over_odds": "-113",
+     "moneyline_home": "+146",
+     "moneyline_away": "-172"
     },
     {
      "book": "Caesars",
      "via": "Action Network",
      "spread": "LA Clippers +4.5",
      "spread_odds": "-109",
-     "total": "225.5",
-     "over_odds": "-109",
+     "total": "226.5",
+     "over_odds": "-113",
      "moneyline_home": "+143",
      "moneyline_away": "-170"
     },
@@ -3829,29 +3940,29 @@
      "book": "Unibet",
      "via": "Action Network",
      "spread": "LA Clippers +4.5",
-     "spread_odds": "-106",
-     "total": "225.5",
-     "over_odds": "-106",
-     "moneyline_home": "+145",
-     "moneyline_away": "-172"
+     "spread_odds": "-102",
+     "total": "226.5",
+     "over_odds": "-110",
+     "moneyline_home": "+150",
+     "moneyline_away": "-182"
     },
     {
      "book": "Fanatics",
      "via": "Action Network",
-     "spread": "LA Clippers +4.5",
+     "spread": "LA Clippers +5",
      "spread_odds": "-110",
-     "total": "225.5",
+     "total": "227",
      "over_odds": "-110",
-     "moneyline_home": "+140",
-     "moneyline_away": "-170"
+     "moneyline_home": "+150",
+     "moneyline_away": "-180"
     },
     {
      "book": "Bally Bet",
      "via": "Action Network",
      "spread": "LA Clippers +4.5",
-     "spread_odds": "-110",
-     "total": "224.5",
-     "over_odds": "-121",
+     "spread_odds": "-112",
+     "total": "226.5",
+     "over_odds": "-115",
      "moneyline_home": "+145",
      "moneyline_away": "-177"
     },
@@ -3860,7 +3971,7 @@
      "via": "Action Network",
      "spread": "LA Clippers +4.5",
      "spread_odds": "-110",
-     "total": "225.5",
+     "total": "226.5",
      "over_odds": "-110",
      "moneyline_home": "+140",
      "moneyline_away": "-165"
@@ -3869,15 +3980,464 @@
    "public": [
     {
      "source": "Action Network",
+     "market": "spread",
+     "home_tickets": "47%",
+     "home_money": "35%"
+    },
+    {
+     "source": "Action Network",
      "market": "moneyline",
-     "home_tickets": "18%",
-     "home_money": "30%"
+     "home_tickets": "13%",
+     "home_money": "19%"
     }
    ],
    "status": "agree",
    "note": "",
    "reference_lines": [],
    "pinnacle_no_vig_home": ""
+  },
+  {
+   "sport": "NCAAF",
+   "game": "Wyoming Cowboys at Tulane Green Wave",
+   "tip_time": "2026-12-24T11:30-08:00",
+   "consensus_spread": "Tulane Green Wave +1.5",
+   "consensus_total": "46.5",
+   "spread_range": "1",
+   "total_range": "1",
+   "books_quoted": "8",
+   "lines": [
+    {
+     "book": "DraftKings",
+     "via": "Action Network",
+     "spread": "Tulane Green Wave +1.5",
+     "spread_odds": "-110",
+     "total": "46.5",
+     "over_odds": "-108",
+     "moneyline_home": "+102",
+     "moneyline_away": "-122"
+    },
+    {
+     "book": "FanDuel",
+     "via": "FanDuel direct",
+     "spread": "Tulane Green Wave +1.5",
+     "spread_odds": "-110",
+     "total": "46.5",
+     "over_odds": "-110",
+     "moneyline_home": "+100",
+     "moneyline_away": "-120"
+    },
+    {
+     "book": "BetRivers",
+     "via": "Action Network",
+     "spread": "Tulane Green Wave +2.5",
+     "spread_odds": "-122",
+     "total": "45.5",
+     "over_odds": "-110",
+     "moneyline_home": "+105",
+     "moneyline_away": "-130"
+    },
+    {
+     "book": "BetMGM",
+     "via": "Action Network",
+     "spread": "Tulane Green Wave +1.5",
+     "spread_odds": "-110",
+     "total": "46.5",
+     "over_odds": "-108",
+     "moneyline_home": "+100",
+     "moneyline_away": "-120"
+    },
+    {
+     "book": "bet365",
+     "via": "Action Network",
+     "spread": "Tulane Green Wave +1.5",
+     "spread_odds": "-110",
+     "total": "46.5",
+     "over_odds": "-109",
+     "moneyline_home": "+102",
+     "moneyline_away": "-122"
+    },
+    {
+     "book": "Caesars",
+     "via": "Action Network",
+     "spread": "Tulane Green Wave +1.5",
+     "spread_odds": "-108",
+     "total": "46.5",
+     "over_odds": "-110",
+     "moneyline_home": "+105",
+     "moneyline_away": "-124"
+    },
+    {
+     "book": "Fanatics",
+     "via": "Action Network",
+     "spread": "Tulane Green Wave +1.5",
+     "spread_odds": "-110",
+     "total": "46.5",
+     "over_odds": "-110",
+     "moneyline_home": "+100",
+     "moneyline_away": "-120"
+    },
+    {
+     "book": "Bally Bet",
+     "via": "Action Network",
+     "spread": "Tulane Green Wave +2.5",
+     "spread_odds": "-121",
+     "total": "45.5",
+     "over_odds": "-109",
+     "moneyline_home": "+105",
+     "moneyline_away": "-130"
+    }
+   ],
+   "public": [
+    {
+     "source": "Action Network",
+     "market": "spread",
+     "home_tickets": "49%",
+     "home_money": "35%"
+    },
+    {
+     "source": "Action Network",
+     "market": "moneyline",
+     "home_tickets": "25%",
+     "home_money": "67%"
+    },
+    {
+     "source": "ScoresAndOdds",
+     "market": "moneyline",
+     "home_tickets": "22%",
+     "home_money": "72%"
+    }
+   ],
+   "status": "agree",
+   "note": "",
+   "reference_lines": [
+    {
+     "book": "Pinnacle",
+     "via": "Pinnacle public odds (reference, offshore)",
+     "spread": "Tulane +1.5",
+     "spread_odds": "-109",
+     "total": "45.5",
+     "over_odds": "-116",
+     "under_odds": "-103",
+     "moneyline_home": "+104",
+     "moneyline_away": "-119",
+     "spread_other_odds": "-107"
+    },
+    {
+     "book": "Bovada",
+     "via": "Bovada public odds (reference, offshore)",
+     "spread": "Tulane +1.5",
+     "spread_odds": "-110",
+     "total": "46.5",
+     "over_odds": "-108",
+     "under_odds": "-112",
+     "moneyline_home": "+102",
+     "moneyline_away": "-122",
+     "spread_other_odds": "-110"
+    }
+   ],
+   "pinnacle_no_vig_home": "47%"
+  },
+  {
+   "sport": "NCAAF",
+   "game": "San Diego State Aztecs at UNLV Rebels",
+   "tip_time": "2026-12-24T16:00-08:00",
+   "consensus_spread": "UNLV Rebels -2.5",
+   "consensus_total": "50.5",
+   "spread_range": "0.5",
+   "total_range": "0.5",
+   "books_quoted": "8",
+   "lines": [
+    {
+     "book": "DraftKings",
+     "via": "Action Network",
+     "spread": "UNLV Rebels -2.5",
+     "spread_odds": "-118",
+     "total": "50.5",
+     "over_odds": "-118",
+     "moneyline_home": "-148",
+     "moneyline_away": "+124"
+    },
+    {
+     "book": "FanDuel",
+     "via": "FanDuel direct",
+     "spread": "UNLV Rebels -2.5",
+     "spread_odds": "-116",
+     "total": "50.5",
+     "over_odds": "-115",
+     "moneyline_home": "-144",
+     "moneyline_away": "+120"
+    },
+    {
+     "book": "BetRivers",
+     "via": "Action Network",
+     "spread": "UNLV Rebels -2.5",
+     "spread_odds": "-108",
+     "total": "50.5",
+     "over_odds": "-115",
+     "moneyline_home": "-136",
+     "moneyline_away": "+110"
+    },
+    {
+     "book": "BetMGM",
+     "via": "Action Network",
+     "spread": "UNLV Rebels -3",
+     "spread_odds": "-105",
+     "total": "50.5",
+     "over_odds": "-118",
+     "moneyline_home": "-145",
+     "moneyline_away": "+120"
+    },
+    {
+     "book": "bet365",
+     "via": "Action Network",
+     "spread": "UNLV Rebels -2.5",
+     "spread_odds": "-116",
+     "total": "50.5",
+     "over_odds": "-116",
+     "moneyline_home": "-146",
+     "moneyline_away": "+123"
+    },
+    {
+     "book": "Caesars",
+     "via": "Action Network",
+     "spread": "UNLV Rebels -2.5",
+     "spread_odds": "-115",
+     "total": "51",
+     "over_odds": "-110",
+     "moneyline_home": "-136",
+     "moneyline_away": "+116"
+    },
+    {
+     "book": "Fanatics",
+     "via": "Action Network",
+     "spread": "UNLV Rebels -2.5",
+     "spread_odds": "-115",
+     "total": "51",
+     "over_odds": "-110",
+     "moneyline_home": "-145",
+     "moneyline_away": "+120"
+    },
+    {
+     "book": "Bally Bet",
+     "via": "Action Network",
+     "spread": "UNLV Rebels -2.5",
+     "spread_odds": "-108",
+     "total": "50.5",
+     "over_odds": "-114",
+     "moneyline_home": "-136",
+     "moneyline_away": "+110"
+    }
+   ],
+   "public": [
+    {
+     "source": "Action Network",
+     "market": "spread",
+     "home_tickets": "56%",
+     "home_money": "45%"
+    },
+    {
+     "source": "Action Network",
+     "market": "moneyline",
+     "home_tickets": "83%",
+     "home_money": "59%"
+    },
+    {
+     "source": "ScoresAndOdds",
+     "market": "moneyline",
+     "home_tickets": "83%",
+     "home_money": "57%"
+    }
+   ],
+   "status": "agree",
+   "note": "Caesars total 51 vs consensus 50.5",
+   "reference_lines": [
+    {
+     "book": "Pinnacle",
+     "via": "Pinnacle public odds (reference, offshore)",
+     "spread": "UNLV -2.5",
+     "spread_odds": "-114",
+     "total": "51.5",
+     "over_odds": "-101",
+     "under_odds": "-118",
+     "moneyline_home": "-140",
+     "moneyline_away": "+121",
+     "spread_other_odds": "-103"
+    },
+    {
+     "book": "Bovada",
+     "via": "Bovada public odds (reference, offshore)",
+     "spread": "UNLV -2.5",
+     "spread_odds": "-115",
+     "total": "51",
+     "over_odds": "-112",
+     "under_odds": "-108",
+     "moneyline_home": "-140",
+     "moneyline_away": "+120",
+     "spread_other_odds": "-105"
+    }
+   ],
+   "pinnacle_no_vig_home": "56%"
+  },
+  {
+   "sport": "NFL",
+   "game": "Houston Texans at Philadelphia Eagles",
+   "tip_time": "2026-12-24T17:15-08:00",
+   "consensus_spread": "Philadelphia Eagles +7",
+   "consensus_total": "36.5",
+   "spread_range": "0.5",
+   "total_range": "0",
+   "books_quoted": "10",
+   "lines": [
+    {
+     "book": "DraftKings",
+     "via": "Action Network",
+     "spread": "Philadelphia Eagles +7",
+     "spread_odds": "-107",
+     "total": "36.5",
+     "over_odds": "-108",
+     "moneyline_home": "+291",
+     "moneyline_away": "-364"
+    },
+    {
+     "book": "FanDuel",
+     "via": "FanDuel direct",
+     "spread": "Philadelphia Eagles +7",
+     "spread_odds": "-110",
+     "total": "36.5",
+     "over_odds": "-110",
+     "moneyline_home": "+295",
+     "moneyline_away": "-370"
+    },
+    {
+     "book": "BetRivers",
+     "via": "Action Network",
+     "spread": "Philadelphia Eagles +7",
+     "spread_odds": "-108",
+     "total": "36.5",
+     "over_odds": "-114",
+     "moneyline_home": "+265",
+     "moneyline_away": "-345"
+    },
+    {
+     "book": "BetMGM",
+     "via": "Action Network",
+     "spread": "Philadelphia Eagles +7",
+     "spread_odds": "-105",
+     "total": "36.5",
+     "over_odds": "-110",
+     "moneyline_home": "+290",
+     "moneyline_away": "-350"
+    },
+    {
+     "book": "bet365",
+     "via": "Action Network",
+     "spread": "Philadelphia Eagles +7.5",
+     "spread_odds": "-120",
+     "total": "36.5",
+     "over_odds": "-109",
+     "moneyline_home": "+290",
+     "moneyline_away": "-370"
+    },
+    {
+     "book": "Caesars",
+     "via": "Action Network",
+     "spread": "Philadelphia Eagles +7",
+     "spread_odds": "-108",
+     "total": "36.5",
+     "over_odds": "-113",
+     "moneyline_home": "+285",
+     "moneyline_away": "-360"
+    },
+    {
+     "book": "Unibet",
+     "via": "Action Network",
+     "spread": "Philadelphia Eagles +7.5",
+     "spread_odds": "-120",
+     "total": "36.5",
+     "over_odds": "-114",
+     "moneyline_home": "+300",
+     "moneyline_away": "-400"
+    },
+    {
+     "book": "Fanatics",
+     "via": "Action Network",
+     "spread": "Philadelphia Eagles +7",
+     "spread_odds": "-105",
+     "total": "36.5",
+     "over_odds": "-110",
+     "moneyline_home": "+290",
+     "moneyline_away": "-375"
+    },
+    {
+     "book": "Bally Bet",
+     "via": "Action Network",
+     "spread": "Philadelphia Eagles +7",
+     "spread_odds": "-108",
+     "total": "36.5",
+     "over_odds": "-114",
+     "moneyline_home": "+265",
+     "moneyline_away": "-345"
+    },
+    {
+     "book": "Hard Rock",
+     "via": "Action Network",
+     "spread": "Philadelphia Eagles +7",
+     "spread_odds": "-110",
+     "total": "36.5",
+     "over_odds": "-110",
+     "moneyline_home": "+275",
+     "moneyline_away": "-375"
+    }
+   ],
+   "public": [
+    {
+     "source": "Action Network",
+     "market": "spread",
+     "home_tickets": "50%",
+     "home_money": "45%"
+    },
+    {
+     "source": "Action Network",
+     "market": "moneyline",
+     "home_tickets": "31%",
+     "home_money": "31%"
+    },
+    {
+     "source": "ScoresAndOdds",
+     "market": "moneyline",
+     "home_tickets": "31%",
+     "home_money": "31%"
+    }
+   ],
+   "status": "agree",
+   "note": "",
+   "reference_lines": [
+    {
+     "book": "Pinnacle",
+     "via": "Pinnacle public odds (reference, offshore)",
+     "spread": "Philadelphia Eagles +7.5",
+     "spread_odds": "-115",
+     "total": "36.5",
+     "over_odds": "-108",
+     "under_odds": "-106",
+     "moneyline_home": "+290",
+     "moneyline_away": "-354",
+     "spread_other_odds": "+103"
+    },
+    {
+     "book": "Bovada",
+     "via": "Bovada public odds (reference, offshore)",
+     "spread": "Philadelphia Eagles +7",
+     "spread_odds": "-105",
+     "total": "36.5",
+     "over_odds": "-112",
+     "under_odds": "-108",
+     "moneyline_home": "+285",
+     "moneyline_away": "-360",
+     "spread_other_odds": "-115"
+    }
+   ],
+   "pinnacle_no_vig_home": "25%"
   }
  ]
 }

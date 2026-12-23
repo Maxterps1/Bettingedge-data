@@ -1,6 +1,6 @@
 {
 "meta": {
-"updated": "2026-12-23T06:09:25Z",
+"updated": "2026-12-23T08:43:19Z",
 "source": "ESPN public box scores (+ MoneyPuck xG for goalies); betting_model/player_ratings.py",
 "nba": "value_pts = margin points lost if the player sits (trial coefficient B x per-minute game score above average x minutes)",
 "nhl_goalies": "gsax60 = goals saved above expected per 60 (shrunk); value_goals = trial goals of margin vs average"
@@ -51,7 +51,7 @@
 "name": "T.J. McConnell",
 "team_id": "11",
 "minutes": 15.3,
-"value_pts": 0.31,
+"value_pts": 0.3,
 "last_game": "2026-12-20",
 "goalie": 0
 },
@@ -75,7 +75,7 @@
 "name": "Kentavious Caldwell-Pope",
 "team_id": "20",
 "minutes": 24.0,
-"value_pts": -0.99,
+"value_pts": -0.98,
 "last_game": "2026-12-21",
 "goalie": 0
 },
@@ -91,7 +91,7 @@
 "name": "Royce O'Neale",
 "team_id": "30",
 "minutes": 19.7,
-"value_pts": -0.63,
+"value_pts": -0.62,
 "last_game": "2026-11-28",
 "goalie": 0
 },
@@ -99,16 +99,16 @@
 "name": "Norman Powell",
 "team_id": "4",
 "minutes": 29.7,
-"value_pts": 0.59,
+"value_pts": 0.58,
 "last_game": "2026-12-21",
 "goalie": 0
 },
 "2596112": {
 "name": "Javonte Green",
 "team_id": "8",
-"minutes": 17.3,
-"value_pts": -0.29,
-"last_game": "2026-12-20",
+"minutes": 16.7,
+"value_pts": -0.27,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "2990962": {
@@ -122,16 +122,16 @@
 "2990969": {
 "name": "Georges Niang",
 "team_id": "9",
-"minutes": 17.7,
-"value_pts": -0.8,
-"last_game": "2026-12-20",
+"minutes": 17.6,
+"value_pts": -0.77,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "2990984": {
 "name": "Buddy Hield",
 "team_id": "4",
 "minutes": 19.5,
-"value_pts": 0.16,
+"value_pts": 0.15,
 "last_game": "2026-12-21",
 "goalie": 0
 },
@@ -139,7 +139,7 @@
 "name": "Marcus Smart",
 "team_id": "10",
 "minutes": 22.7,
-"value_pts": -0.89,
+"value_pts": -0.88,
 "last_game": "2026-12-20",
 "goalie": 0
 },
@@ -219,7 +219,7 @@
 "name": "Giannis Antetokounmpo",
 "team_id": "14",
 "minutes": 32.1,
-"value_pts": 3.06,
+"value_pts": 3.04,
 "last_game": "2026-12-21",
 "goalie": 0
 },
@@ -243,7 +243,7 @@
 "name": "Joel Embiid",
 "team_id": "20",
 "minutes": 31.7,
-"value_pts": 1.12,
+"value_pts": 1.1,
 "last_game": "2026-12-17",
 "goalie": 0
 },
@@ -259,7 +259,7 @@
 "name": "Josh Hart",
 "team_id": "18",
 "minutes": 31.6,
-"value_pts": -0.97,
+"value_pts": -0.96,
 "last_game": "2026-12-21",
 "goalie": 0
 },
@@ -331,7 +331,7 @@
 "name": "Nikola Jokic",
 "team_id": "7",
 "minutes": 35.8,
-"value_pts": 2.15,
+"value_pts": 2.14,
 "last_game": "2026-12-21",
 "goalie": 0
 },
@@ -339,7 +339,7 @@
 "name": "Svi Mykhailiuk",
 "team_id": "26",
 "minutes": 20.9,
-"value_pts": -0.64,
+"value_pts": -0.63,
 "last_game": "2026-12-20",
 "goalie": 0
 },
@@ -354,16 +354,16 @@
 "3133626": {
 "name": "Kenrich Williams",
 "team_id": "25",
-"minutes": 23.6,
-"value_pts": -0.34,
-"last_game": "2026-12-20",
+"minutes": 23.7,
+"value_pts": -0.29,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "3133628": {
 "name": "Myles Turner",
 "team_id": "15",
 "minutes": 25.9,
-"value_pts": -0.51,
+"value_pts": -0.5,
 "last_game": "2026-11-28",
 "goalie": 0
 },
@@ -378,9 +378,9 @@
 "3134903": {
 "name": "Gary Payton II",
 "team_id": "9",
-"minutes": 15.1,
-"value_pts": -0.17,
-"last_game": "2026-12-20",
+"minutes": 15.0,
+"value_pts": -0.19,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "3134907": {
@@ -427,7 +427,7 @@
 "name": "Devin Booker",
 "team_id": "21",
 "minutes": 35.6,
-"value_pts": 1.47,
+"value_pts": 1.46,
 "last_game": "2026-12-21",
 "goalie": 0
 },
@@ -435,7 +435,7 @@
 "name": "Karl-Anthony Towns",
 "team_id": "18",
 "minutes": 33.0,
-"value_pts": 1.81,
+"value_pts": 1.8,
 "last_game": "2026-12-21",
 "goalie": 0
 },
@@ -466,9 +466,9 @@
 "3138160": {
 "name": "Caleb Martin",
 "team_id": "6",
-"minutes": 23.8,
-"value_pts": -0.45,
-"last_game": "2026-12-19",
+"minutes": 24.0,
+"value_pts": -0.41,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "3138196": {
@@ -491,7 +491,7 @@
 "name": "Mikal Bridges",
 "team_id": "18",
 "minutes": 31.2,
-"value_pts": -0.54,
+"value_pts": -0.53,
 "last_game": "2026-12-21",
 "goalie": 0
 },
@@ -499,7 +499,7 @@
 "name": "Pascal Siakam",
 "team_id": "11",
 "minutes": 31.6,
-"value_pts": 1.01,
+"value_pts": 1.0,
 "last_game": "2026-12-21",
 "goalie": 0
 },
@@ -538,9 +538,9 @@
 "3157465": {
 "name": "Duncan Robinson",
 "team_id": "8",
-"minutes": 30.0,
-"value_pts": -0.3,
-"last_game": "2026-12-20",
+"minutes": 30.2,
+"value_pts": -0.2,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "3195": {
@@ -611,7 +611,7 @@
 "name": "Matisse Thybulle",
 "team_id": "13",
 "minutes": 22.9,
-"value_pts": -0.53,
+"value_pts": -0.52,
 "last_game": "2026-12-21",
 "goalie": 0
 },
@@ -627,23 +627,23 @@
 "name": "Donovan Mitchell",
 "team_id": "5",
 "minutes": 34.3,
-"value_pts": 1.39,
+"value_pts": 1.38,
 "last_game": "2026-12-21",
 "goalie": 0
 },
 "3908845": {
 "name": "John Collins",
 "team_id": "8",
-"minutes": 26.3,
-"value_pts": -0.14,
-"last_game": "2026-12-20",
+"minutes": 26.5,
+"value_pts": -0.17,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "3912848": {
 "name": "Dean Wade",
 "team_id": "20",
 "minutes": 25.6,
-"value_pts": -0.72,
+"value_pts": -0.71,
 "last_game": "2026-12-21",
 "goalie": 0
 },
@@ -683,7 +683,7 @@
 "name": "Jalen Brunson",
 "team_id": "18",
 "minutes": 35.6,
-"value_pts": 0.82,
+"value_pts": 0.81,
 "last_game": "2026-12-18",
 "goalie": 0
 },
@@ -715,7 +715,7 @@
 "name": "Jamal Murray",
 "team_id": "7",
 "minutes": 35.5,
-"value_pts": 1.85,
+"value_pts": 1.84,
 "last_game": "2026-12-21",
 "goalie": 0
 },
@@ -723,7 +723,7 @@
 "name": "Luka Doncic",
 "team_id": "13",
 "minutes": 36.4,
-"value_pts": 3.01,
+"value_pts": 2.99,
 "last_game": "2026-12-21",
 "goalie": 0
 },
@@ -731,7 +731,7 @@
 "name": "Stephen Curry",
 "team_id": "9",
 "minutes": 28.9,
-"value_pts": 2.45,
+"value_pts": 2.43,
 "last_game": "2026-12-20",
 "goalie": 0
 },
@@ -771,7 +771,7 @@
 "name": "Jayson Tatum",
 "team_id": "2",
 "minutes": 35.5,
-"value_pts": 1.96,
+"value_pts": 1.95,
 "last_game": "2026-12-20",
 "goalie": 0
 },
@@ -779,7 +779,7 @@
 "name": "Josh Okogie",
 "team_id": "26",
 "minutes": 15.4,
-"value_pts": -0.69,
+"value_pts": -0.68,
 "last_game": "2026-12-20",
 "goalie": 0
 },
@@ -811,7 +811,7 @@
 "name": "Ty Jerome",
 "team_id": "29",
 "minutes": 28.7,
-"value_pts": 0.64,
+"value_pts": 0.63,
 "last_game": "2026-12-05",
 "goalie": 0
 },
@@ -819,7 +819,7 @@
 "name": "Max Strus",
 "team_id": "12",
 "minutes": 24.8,
-"value_pts": -0.86,
+"value_pts": -0.85,
 "last_game": "2026-12-21",
 "goalie": 0
 },
@@ -867,7 +867,7 @@
 "name": "Bam Adebayo",
 "team_id": "14",
 "minutes": 33.7,
-"value_pts": 1.61,
+"value_pts": 1.6,
 "last_game": "2026-12-21",
 "goalie": 0
 },
@@ -922,9 +922,9 @@
 "4066372": {
 "name": "Kevin Huerter",
 "team_id": "8",
-"minutes": 27.4,
-"value_pts": -0.58,
-"last_game": "2026-12-20",
+"minutes": 27.3,
+"value_pts": -0.6,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "4066383": {
@@ -955,7 +955,7 @@
 "name": "Austin Reaves",
 "team_id": "13",
 "minutes": 36.5,
-"value_pts": 1.2,
+"value_pts": 1.19,
 "last_game": "2026-12-21",
 "goalie": 0
 },
@@ -963,7 +963,7 @@
 "name": "Rui Hachimura",
 "team_id": "12",
 "minutes": 29.3,
-"value_pts": -0.21,
+"value_pts": -0.2,
 "last_game": "2026-12-21",
 "goalie": 0
 },
@@ -979,7 +979,7 @@
 "name": "Sam Merrill",
 "team_id": "5",
 "minutes": 25.4,
-"value_pts": -0.41,
+"value_pts": -0.4,
 "last_game": "2026-12-21",
 "goalie": 0
 },
@@ -994,9 +994,9 @@
 "4222252": {
 "name": "Isaiah Hartenstein",
 "team_id": "25",
-"minutes": 27.3,
-"value_pts": -0.06,
-"last_game": "2026-12-20",
+"minutes": 27.7,
+"value_pts": -0.02,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "4251": {
@@ -1019,7 +1019,7 @@
 "name": "Herbert Jones",
 "team_id": "3",
 "minutes": 23.5,
-"value_pts": -1.5,
+"value_pts": -1.49,
 "last_game": "2026-12-21",
 "goalie": 0
 },
@@ -1035,7 +1035,7 @@
 "name": "Wendell Carter Jr.",
 "team_id": "19",
 "minutes": 30.9,
-"value_pts": -0.33,
+"value_pts": -0.32,
 "last_game": "2026-12-21",
 "goalie": 0
 },
@@ -1059,8 +1059,8 @@
 "name": "Trae Young",
 "team_id": "27",
 "minutes": 33.8,
-"value_pts": 0.57,
-"last_game": "2026-12-20",
+"value_pts": 0.52,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "4277919": {
@@ -1083,7 +1083,7 @@
 "name": "Luka Garza",
 "team_id": "2",
 "minutes": 13.9,
-"value_pts": -0.08,
+"value_pts": -0.07,
 "last_game": "2026-12-20",
 "goalie": 0
 },
@@ -1107,16 +1107,16 @@
 "name": "Nickeil Alexander-Walker",
 "team_id": "1",
 "minutes": 32.2,
-"value_pts": 0.3,
+"value_pts": 0.29,
 "last_game": "2026-12-20",
 "goalie": 0
 },
 "4278049": {
 "name": "Daniel Gafford",
 "team_id": "6",
-"minutes": 24.6,
-"value_pts": 0.53,
-"last_game": "2026-12-19",
+"minutes": 25.1,
+"value_pts": 0.58,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "4278053": {
@@ -1138,9 +1138,9 @@
 "4278073": {
 "name": "Shai Gilgeous-Alexander",
 "team_id": "25",
-"minutes": 34.6,
-"value_pts": 2.33,
-"last_game": "2026-12-20",
+"minutes": 34.7,
+"value_pts": 2.32,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "4278076": {
@@ -1163,7 +1163,7 @@
 "name": "P.J. Washington",
 "team_id": "6",
 "minutes": 30.2,
-"value_pts": -0.24,
+"value_pts": -0.23,
 "last_game": "2026-12-14",
 "goalie": 0
 },
@@ -1187,7 +1187,7 @@
 "name": "Obi Toppin",
 "team_id": "11",
 "minutes": 20.0,
-"value_pts": 0.23,
+"value_pts": 0.22,
 "last_game": "2026-12-21",
 "goalie": 0
 },
@@ -1202,9 +1202,9 @@
 "4278562": {
 "name": "Paul Reed",
 "team_id": "8",
-"minutes": 23.8,
-"value_pts": 0.22,
-"last_game": "2026-12-20",
+"minutes": 23.6,
+"value_pts": 0.29,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "4278572": {
@@ -1219,7 +1219,7 @@
 "name": "Sandro Mamukelashvili",
 "team_id": "13",
 "minutes": 19.2,
-"value_pts": -0.33,
+"value_pts": -0.32,
 "last_game": "2026-12-21",
 "goalie": 0
 },
@@ -1234,9 +1234,9 @@
 "4278594": {
 "name": "Naji Marshall",
 "team_id": "6",
-"minutes": 22.7,
-"value_pts": -0.09,
-"last_game": "2026-12-19",
+"minutes": 22.0,
+"value_pts": -0.12,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "4279318": {
@@ -1275,7 +1275,7 @@
 "name": "Goga Bitadze",
 "team_id": "19",
 "minutes": 21.0,
-"value_pts": -0.26,
+"value_pts": -0.25,
 "last_game": "2026-12-19",
 "goalie": 0
 },
@@ -1299,15 +1299,15 @@
 "name": "RJ Barrett",
 "team_id": "28",
 "minutes": 33.5,
-"value_pts": 0.02,
-"last_game": "2026-12-20",
+"value_pts": -0.25,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "4395626": {
 "name": "Tre Jones",
 "team_id": "4",
 "minutes": 20.6,
-"value_pts": 0.88,
+"value_pts": 0.87,
 "last_game": "2026-12-21",
 "goalie": 0
 },
@@ -1315,7 +1315,7 @@
 "name": "Zion Williamson",
 "team_id": "3",
 "minutes": 34.0,
-"value_pts": 1.28,
+"value_pts": 1.27,
 "last_game": "2026-12-21",
 "goalie": 0
 },
@@ -1331,7 +1331,7 @@
 "name": "Leaky Black",
 "team_id": "23",
 "minutes": 16.7,
-"value_pts": -0.45,
+"value_pts": -0.44,
 "last_game": "2026-12-21",
 "goalie": 0
 },
@@ -1346,16 +1346,16 @@
 "4395702": {
 "name": "Isaiah Joe",
 "team_id": "8",
-"minutes": 27.4,
-"value_pts": -0.02,
-"last_game": "2026-12-20",
+"minutes": 27.6,
+"value_pts": 0.05,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "4395712": {
 "name": "Andrew Nembhard",
 "team_id": "11",
 "minutes": 32.7,
-"value_pts": -0.63,
+"value_pts": -0.62,
 "last_game": "2026-12-21",
 "goalie": 0
 },
@@ -1370,9 +1370,9 @@
 "4395724": {
 "name": "Immanuel Quickley",
 "team_id": "28",
-"minutes": 32.6,
-"value_pts": 0.4,
-"last_game": "2026-12-20",
+"minutes": 32.7,
+"value_pts": 0.67,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "4395725": {
@@ -1411,7 +1411,7 @@
 "name": "Tyrese Haliburton",
 "team_id": "11",
 "minutes": 24.5,
-"value_pts": 0.92,
+"value_pts": 0.9,
 "last_game": "2026-12-16",
 "goalie": 0
 },
@@ -1443,15 +1443,15 @@
 "name": "Brandon Williams",
 "team_id": "9",
 "minutes": 16.1,
-"value_pts": 0.27,
-"last_game": "2026-12-20",
+"value_pts": 0.2,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "4397077": {
 "name": "Jaxson Hayes",
 "team_id": "26",
 "minutes": 22.7,
-"value_pts": 0.29,
+"value_pts": 0.28,
 "last_game": "2026-12-20",
 "goalie": 0
 },
@@ -1491,7 +1491,7 @@
 "name": "Jalen Smith",
 "team_id": "4",
 "minutes": 25.8,
-"value_pts": 0.23,
+"value_pts": 0.22,
 "last_game": "2026-12-18",
 "goalie": 0
 },
@@ -1562,9 +1562,9 @@
 "4397784": {
 "name": "Malachi Smith",
 "team_id": "28",
-"minutes": 9.3,
-"value_pts": -0.04,
-"last_game": "2026-12-20",
+"minutes": 8.6,
+"value_pts": -0.05,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "4397882": {
@@ -1578,9 +1578,9 @@
 "4397886": {
 "name": "Charles Bassey",
 "team_id": "9",
-"minutes": 19.4,
-"value_pts": 0.35,
-"last_game": "2026-12-20",
+"minutes": 20.0,
+"value_pts": 0.39,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "4398207": {
@@ -1595,7 +1595,7 @@
 "name": "Jalen Pickett",
 "team_id": "12",
 "minutes": 10.1,
-"value_pts": -0.1,
+"value_pts": -0.09,
 "last_game": "2026-12-21",
 "goalie": 0
 },
@@ -1619,7 +1619,7 @@
 "name": "Tyrese Maxey",
 "team_id": "20",
 "minutes": 34.8,
-"value_pts": 1.28,
+"value_pts": 1.27,
 "last_game": "2026-12-21",
 "goalie": 0
 },
@@ -1635,7 +1635,7 @@
 "name": "Onyeka Okongwu",
 "team_id": "1",
 "minutes": 30.7,
-"value_pts": 0.32,
+"value_pts": 0.31,
 "last_game": "2026-12-20",
 "goalie": 0
 },
@@ -1643,7 +1643,7 @@
 "name": "Trayce Jackson-Davis",
 "team_id": "28",
 "minutes": 8.9,
-"value_pts": 0.08,
+"value_pts": 0.07,
 "last_game": "2026-12-02",
 "goalie": 0
 },
@@ -1691,7 +1691,7 @@
 "name": "Toumani Camara",
 "team_id": "22",
 "minutes": 32.7,
-"value_pts": -0.87,
+"value_pts": -0.86,
 "last_game": "2026-12-21",
 "goalie": 0
 },
@@ -1746,9 +1746,9 @@
 "4431893": {
 "name": "Jamison Battle",
 "team_id": "28",
-"minutes": 20.8,
+"minutes": 21.0,
 "value_pts": -0.14,
-"last_game": "2026-12-20",
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "4431941": {
@@ -1787,7 +1787,7 @@
 "name": "Cade Cunningham",
 "team_id": "8",
 "minutes": 35.3,
-"value_pts": 1.15,
+"value_pts": 1.14,
 "last_game": "2026-11-22",
 "goalie": 0
 },
@@ -1795,7 +1795,7 @@
 "name": "Isaiah Jackson",
 "team_id": "12",
 "minutes": 15.2,
-"value_pts": 0.16,
+"value_pts": 0.15,
 "last_game": "2026-12-20",
 "goalie": 0
 },
@@ -1827,16 +1827,16 @@
 "name": "Day'Ron Sharpe",
 "team_id": "17",
 "minutes": 26.5,
-"value_pts": 0.45,
+"value_pts": 0.44,
 "last_game": "2026-12-20",
 "goalie": 0
 },
 "4432241": {
 "name": "Jamal Shead",
 "team_id": "28",
-"minutes": 23.5,
-"value_pts": -0.51,
-"last_game": "2026-12-20",
+"minutes": 24.1,
+"value_pts": -0.57,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "4432247": {
@@ -1858,17 +1858,17 @@
 "4432582": {
 "name": "Max Christie",
 "team_id": "6",
-"minutes": 15.1,
-"value_pts": -0.38,
-"last_game": "2026-12-19",
+"minutes": 16.1,
+"value_pts": -0.31,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "4432586": {
 "name": "Nate Bittle",
 "team_id": "28",
-"minutes": 9.3,
-"value_pts": -0.14,
-"last_game": "2026-12-20",
+"minutes": 8.3,
+"value_pts": -0.11,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "4432639": {
@@ -1931,7 +1931,7 @@
 "name": "Isaac Okoro",
 "team_id": "4",
 "minutes": 26.2,
-"value_pts": -0.79,
+"value_pts": -0.78,
 "last_game": "2026-12-21",
 "goalie": 0
 },
@@ -1979,7 +1979,7 @@
 "name": "Scottie Barnes",
 "team_id": "28",
 "minutes": 35.2,
-"value_pts": 2.13,
+"value_pts": 2.11,
 "last_game": "2026-12-16",
 "goalie": 0
 },
@@ -2010,9 +2010,9 @@
 "4433149": {
 "name": "LJ Cryer",
 "team_id": "9",
-"minutes": 11.4,
-"value_pts": 0.02,
-"last_game": "2026-12-16",
+"minutes": 11.8,
+"value_pts": -0.03,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "4433159": {
@@ -2027,7 +2027,7 @@
 "name": "Dylan Cardwell",
 "team_id": "23",
 "minutes": 11.9,
-"value_pts": -0.17,
+"value_pts": -0.16,
 "last_game": "2026-12-21",
 "goalie": 0
 },
@@ -2035,7 +2035,7 @@
 "name": "Devin Carter",
 "team_id": "2",
 "minutes": 7.2,
-"value_pts": -0.08,
+"value_pts": -0.07,
 "last_game": "2026-12-16",
 "goalie": 0
 },
@@ -2067,7 +2067,7 @@
 "name": "Moussa Diabate",
 "team_id": "30",
 "minutes": 29.3,
-"value_pts": 0.28,
+"value_pts": 0.27,
 "last_game": "2026-12-21",
 "goalie": 0
 },
@@ -2139,7 +2139,7 @@
 "name": "Bryce Hopkins",
 "team_id": "7",
 "minutes": 13.1,
-"value_pts": -0.18,
+"value_pts": -0.17,
 "last_game": "2026-11-30",
 "goalie": 0
 },
@@ -2147,7 +2147,7 @@
 "name": "Franz Wagner",
 "team_id": "19",
 "minutes": 35.0,
-"value_pts": 1.44,
+"value_pts": 1.43,
 "last_game": "2026-12-12",
 "goalie": 0
 },
@@ -2171,7 +2171,7 @@
 "name": "Peyton Watson",
 "team_id": "5",
 "minutes": 26.7,
-"value_pts": -0.54,
+"value_pts": -0.53,
 "last_game": "2026-12-20",
 "goalie": 0
 },
@@ -2211,7 +2211,7 @@
 "name": "Julian Champagnie",
 "team_id": "24",
 "minutes": 29.3,
-"value_pts": -0.83,
+"value_pts": -0.82,
 "last_game": "2026-12-21",
 "goalie": 0
 },
@@ -2219,7 +2219,7 @@
 "name": "Bones Hyland",
 "team_id": "16",
 "minutes": 19.4,
-"value_pts": 0.72,
+"value_pts": 0.71,
 "last_game": "2026-12-18",
 "goalie": 0
 },
@@ -2227,7 +2227,7 @@
 "name": "Jake LaRavia",
 "team_id": "13",
 "minutes": 27.4,
-"value_pts": -0.86,
+"value_pts": -0.85,
 "last_game": "2026-12-21",
 "goalie": 0
 },
@@ -2290,9 +2290,9 @@
 "4593125": {
 "name": "Santi Aldama",
 "team_id": "6",
-"minutes": 17.6,
-"value_pts": -0.03,
-"last_game": "2026-12-19",
+"minutes": 17.7,
+"value_pts": -0.04,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "4593841": {
@@ -2315,7 +2315,7 @@
 "name": "Keegan Murray",
 "team_id": "23",
 "minutes": 30.7,
-"value_pts": -0.94,
+"value_pts": -0.93,
 "last_game": "2026-12-16",
 "goalie": 0
 },
@@ -2323,7 +2323,7 @@
 "name": "Olivier-Maxence Prosper",
 "team_id": "29",
 "minutes": 11.7,
-"value_pts": -0.2,
+"value_pts": -0.19,
 "last_game": "2026-12-21",
 "goalie": 0
 },
@@ -2427,7 +2427,7 @@
 "name": "Jaylon Tyson",
 "team_id": "5",
 "minutes": 21.9,
-"value_pts": -1.05,
+"value_pts": -1.04,
 "last_game": "2026-12-16",
 "goalie": 0
 },
@@ -2450,9 +2450,9 @@
 "4683771": {
 "name": "Ronald Holland II",
 "team_id": "8",
-"minutes": 16.9,
-"value_pts": -0.12,
-"last_game": "2026-12-20",
+"minutes": 16.6,
+"value_pts": -0.06,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "4683774": {
@@ -2466,9 +2466,9 @@
 "4683778": {
 "name": "Jared McCain",
 "team_id": "25",
-"minutes": 28.8,
-"value_pts": -0.2,
-"last_game": "2026-12-20",
+"minutes": 29.0,
+"value_pts": -0.25,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "4683934": {
@@ -2490,17 +2490,17 @@
 "4684208": {
 "name": "Brooks Barnhizer",
 "team_id": "25",
-"minutes": 5.3,
-"value_pts": -0.01,
-"last_game": "2026-12-20",
+"minutes": 5.2,
+"value_pts": -0.02,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "4684272": {
 "name": "Ja'Kobe Walter",
 "team_id": "28",
-"minutes": 31.6,
-"value_pts": -0.91,
-"last_game": "2026-12-20",
+"minutes": 31.5,
+"value_pts": -1.01,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "4684682": {
@@ -2515,16 +2515,16 @@
 "name": "Amen Thompson",
 "team_id": "10",
 "minutes": 32.5,
-"value_pts": 0.61,
+"value_pts": 0.6,
 "last_game": "2026-12-20",
 "goalie": 0
 },
 "4684742": {
 "name": "Ausar Thompson",
 "team_id": "8",
-"minutes": 30.2,
-"value_pts": 0.5,
-"last_game": "2026-12-20",
+"minutes": 30.3,
+"value_pts": 0.61,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "4684793": {
@@ -2579,8 +2579,8 @@
 "name": "Moussa Cisse",
 "team_id": "6",
 "minutes": 5.7,
-"value_pts": -0.04,
-"last_game": "2026-12-19",
+"value_pts": -0.05,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "4701225": {
@@ -2595,7 +2595,7 @@
 "name": "Jalen Johnson",
 "team_id": "1",
 "minutes": 32.6,
-"value_pts": 0.69,
+"value_pts": 0.68,
 "last_game": "2026-12-12",
 "goalie": 0
 },
@@ -2619,7 +2619,7 @@
 "name": "Norchad Omier",
 "team_id": "5",
 "minutes": 11.1,
-"value_pts": -0.09,
+"value_pts": -0.08,
 "last_game": "2026-12-21",
 "goalie": 0
 },
@@ -2635,7 +2635,7 @@
 "name": "Kobe Sanders",
 "team_id": "12",
 "minutes": 18.8,
-"value_pts": -0.63,
+"value_pts": -0.62,
 "last_game": "2026-12-21",
 "goalie": 0
 },
@@ -2650,17 +2650,17 @@
 "4702384": {
 "name": "Nique Clifford",
 "team_id": "25",
-"minutes": 13.2,
-"value_pts": -0.38,
-"last_game": "2026-12-20",
+"minutes": 13.6,
+"value_pts": -0.33,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "4702656": {
 "name": "Alijah Martin",
 "team_id": "28",
-"minutes": 13.9,
-"value_pts": -0.28,
-"last_game": "2026-12-20",
+"minutes": 14.0,
+"value_pts": -0.32,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "4702670": {
@@ -2675,7 +2675,7 @@
 "name": "Amari Williams",
 "team_id": "2",
 "minutes": 3.3,
-"value_pts": -0.02,
+"value_pts": -0.01,
 "last_game": "2026-12-13",
 "goalie": 0
 },
@@ -2691,23 +2691,23 @@
 "name": "Jaron Pierre Jr.",
 "team_id": "3",
 "minutes": 14.3,
-"value_pts": -0.21,
+"value_pts": -0.2,
 "last_game": "2026-11-21",
 "goalie": 0
 },
 "4703396": {
 "name": "Graham Ike",
 "team_id": "9",
-"minutes": 7.5,
+"minutes": 8.6,
 "value_pts": -0.03,
-"last_game": "2026-12-16",
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "4703889": {
 "name": "Jayson Kent",
 "team_id": "22",
 "minutes": 16.0,
-"value_pts": -0.52,
+"value_pts": -0.51,
 "last_game": "2026-12-21",
 "goalie": 0
 },
@@ -2715,7 +2715,7 @@
 "name": "Chris Youngblood",
 "team_id": "22",
 "minutes": 9.2,
-"value_pts": -0.2,
+"value_pts": -0.19,
 "last_game": "2026-12-17",
 "goalie": 0
 },
@@ -2723,8 +2723,8 @@
 "name": "Brandin Podziemski",
 "team_id": "9",
 "minutes": 33.3,
-"value_pts": 0.11,
-"last_game": "2026-12-20",
+"value_pts": 0.4,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "4711272": {
@@ -2826,9 +2826,9 @@
 "4845374": {
 "name": "Bub Carrington",
 "team_id": "27",
-"minutes": 14.5,
+"minutes": 13.7,
 "value_pts": -0.36,
-"last_game": "2026-12-20",
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "4848625": {
@@ -2851,7 +2851,7 @@
 "name": "Dyson Daniels",
 "team_id": "1",
 "minutes": 32.8,
-"value_pts": 0.24,
+"value_pts": 0.23,
 "last_game": "2026-12-20",
 "goalie": 0
 },
@@ -2883,7 +2883,7 @@
 "name": "Alperen Sengun",
 "team_id": "10",
 "minutes": 33.1,
-"value_pts": 2.14,
+"value_pts": 2.13,
 "last_game": "2026-12-20",
 "goalie": 0
 },
@@ -2914,9 +2914,9 @@
 "4873153": {
 "name": "Morez Johnson Jr.",
 "team_id": "6",
-"minutes": 19.4,
-"value_pts": -0.36,
-"last_game": "2026-12-19",
+"minutes": 20.2,
+"value_pts": -0.27,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "4873201": {
@@ -2931,7 +2931,7 @@
 "name": "Ryan Dunn",
 "team_id": "21",
 "minutes": 16.6,
-"value_pts": -0.36,
+"value_pts": -0.35,
 "last_game": "2026-12-21",
 "goalie": 0
 },
@@ -2946,25 +2946,25 @@
 "4896372": {
 "name": "Walter Clayton Jr.",
 "team_id": "6",
-"minutes": 16.4,
-"value_pts": -0.05,
-"last_game": "2026-12-19",
+"minutes": 16.5,
+"value_pts": -0.1,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "4897262": {
 "name": "Will Richard",
 "team_id": "9",
-"minutes": 17.8,
-"value_pts": -0.34,
-"last_game": "2026-12-20",
+"minutes": 18.3,
+"value_pts": -0.31,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "4897449": {
 "name": "Malevy Leons",
 "team_id": "9",
-"minutes": 5.9,
-"value_pts": -0.04,
-"last_game": "2026-12-16",
+"minutes": 6.9,
+"value_pts": -0.05,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "4897943": {
@@ -3003,7 +3003,7 @@
 "name": "Cedric Coward",
 "team_id": "29",
 "minutes": 29.9,
-"value_pts": 0.77,
+"value_pts": 0.76,
 "last_game": "2026-12-21",
 "goalie": 0
 },
@@ -3042,9 +3042,9 @@
 "4997536": {
 "name": "Gui Santos",
 "team_id": "9",
-"minutes": 21.2,
-"value_pts": -0.23,
-"last_game": "2026-12-20",
+"minutes": 21.5,
+"value_pts": -0.15,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "4997538": {
@@ -3059,7 +3059,7 @@
 "name": "Tyrese Proctor",
 "team_id": "5",
 "minutes": 18.0,
-"value_pts": -0.51,
+"value_pts": -0.5,
 "last_game": "2026-12-16",
 "goalie": 0
 },
@@ -3067,7 +3067,7 @@
 "name": "Dylan Harper",
 "team_id": "24",
 "minutes": 30.0,
-"value_pts": 0.75,
+"value_pts": 0.74,
 "last_game": "2026-12-21",
 "goalie": 0
 },
@@ -3083,16 +3083,16 @@
 "name": "Cameron Boozer",
 "team_id": "29",
 "minutes": 29.2,
-"value_pts": 0.43,
+"value_pts": 0.42,
 "last_game": "2026-12-21",
 "goalie": 0
 },
 "5041939": {
 "name": "Cooper Flagg",
 "team_id": "6",
-"minutes": 35.4,
-"value_pts": 2.81,
-"last_game": "2026-12-19",
+"minutes": 35.5,
+"value_pts": 2.87,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "5041951": {
@@ -3187,7 +3187,7 @@
 "name": "Sidy Cissoko",
 "team_id": "22",
 "minutes": 25.1,
-"value_pts": -0.96,
+"value_pts": -0.95,
 "last_game": "2026-12-21",
 "goalie": 0
 },
@@ -3202,9 +3202,9 @@
 "5093267": {
 "name": "Collin Murray-Boyles",
 "team_id": "28",
-"minutes": 24.5,
-"value_pts": 0.31,
-"last_game": "2026-12-20",
+"minutes": 25.3,
+"value_pts": 0.49,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "5095151": {
@@ -3234,16 +3234,16 @@
 "5104155": {
 "name": "Bilal Coulibaly",
 "team_id": "27",
-"minutes": 22.9,
-"value_pts": -0.96,
-"last_game": "2026-12-20",
+"minutes": 23.0,
+"value_pts": -1.0,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "5104157": {
 "name": "Victor Wembanyama",
 "team_id": "24",
 "minutes": 32.5,
-"value_pts": 4.21,
+"value_pts": 4.19,
 "last_game": "2026-12-20",
 "goalie": 0
 },
@@ -3275,7 +3275,7 @@
 "name": "Donovan Clingan",
 "team_id": "22",
 "minutes": 27.8,
-"value_pts": 0.49,
+"value_pts": 0.48,
 "last_game": "2026-12-21",
 "goalie": 0
 },
@@ -3283,7 +3283,7 @@
 "name": "Cam Whitmore",
 "team_id": "7",
 "minutes": 8.3,
-"value_pts": 0.04,
+"value_pts": 0.03,
 "last_game": "2026-11-30",
 "goalie": 0
 },
@@ -3291,7 +3291,7 @@
 "name": "Kel'el Ware",
 "team_id": "15",
 "minutes": 24.6,
-"value_pts": 0.36,
+"value_pts": 0.35,
 "last_game": "2026-12-21",
 "goalie": 0
 },
@@ -3314,9 +3314,9 @@
 "5105800": {
 "name": "Josh Dix",
 "team_id": "25",
-"minutes": 14.8,
-"value_pts": -0.43,
-"last_game": "2026-12-20",
+"minutes": 14.9,
+"value_pts": -0.47,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "5105806": {
@@ -3363,7 +3363,7 @@
 "name": "Brice Sensabaugh",
 "team_id": "26",
 "minutes": 22.1,
-"value_pts": 0.2,
+"value_pts": 0.19,
 "last_game": "2026-12-20",
 "goalie": 0
 },
@@ -3379,7 +3379,7 @@
 "name": "Braden Smith",
 "team_id": "11",
 "minutes": 14.7,
-"value_pts": -0.23,
+"value_pts": -0.22,
 "last_game": "2026-12-17",
 "goalie": 0
 },
@@ -3411,7 +3411,7 @@
 "name": "Jarace Walker",
 "team_id": "11",
 "minutes": 14.6,
-"value_pts": -0.31,
+"value_pts": -0.3,
 "last_game": "2026-12-17",
 "goalie": 0
 },
@@ -3474,9 +3474,9 @@
 "5107199": {
 "name": "Daniss Jenkins",
 "team_id": "8",
-"minutes": 32.1,
-"value_pts": -0.2,
-"last_game": "2026-12-20",
+"minutes": 32.3,
+"value_pts": -0.11,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "5107818": {
@@ -3554,41 +3554,41 @@
 "5142718": {
 "name": "AJ Dybantsa",
 "team_id": "27",
-"minutes": 34.7,
-"value_pts": -0.45,
-"last_game": "2026-12-20",
+"minutes": 34.8,
+"value_pts": -0.34,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "5144091": {
 "name": "Jeremiah Fears",
 "team_id": "3",
 "minutes": 31.2,
-"value_pts": -0.5,
+"value_pts": -0.49,
 "last_game": "2026-12-21",
 "goalie": 0
 },
 "5144126": {
 "name": "Will Riley",
 "team_id": "27",
-"minutes": 14.6,
-"value_pts": -0.35,
-"last_game": "2026-12-20",
+"minutes": 15.3,
+"value_pts": -0.34,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "5149077": {
 "name": "Kingston Flemings",
 "team_id": "1",
 "minutes": 27.6,
-"value_pts": -0.64,
+"value_pts": -0.63,
 "last_game": "2026-12-20",
 "goalie": 0
 },
 "5149115": {
 "name": "Allen Graves",
 "team_id": "28",
-"minutes": 21.4,
-"value_pts": -0.55,
-"last_game": "2026-12-20",
+"minutes": 21.6,
+"value_pts": -0.65,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "5157066": {
@@ -3610,24 +3610,24 @@
 "5159925": {
 "name": "Nikola Topic",
 "team_id": "25",
-"minutes": 12.5,
-"value_pts": -0.23,
-"last_game": "2026-12-20",
+"minutes": 13.1,
+"value_pts": -0.26,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "5160992": {
 "name": "Alex Sarr",
 "team_id": "27",
-"minutes": 26.3,
-"value_pts": -0.23,
-"last_game": "2026-12-20",
+"minutes": 26.4,
+"value_pts": -0.25,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "5164559": {
 "name": "Nate Ament",
 "team_id": "15",
 "minutes": 19.6,
-"value_pts": -0.64,
+"value_pts": -0.63,
 "last_game": "2026-12-21",
 "goalie": 0
 },
@@ -3642,25 +3642,25 @@
 "5174563": {
 "name": "Kyshawn George",
 "team_id": "27",
-"minutes": 33.6,
-"value_pts": -0.21,
-"last_game": "2026-12-20",
+"minutes": 33.7,
+"value_pts": -0.18,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "5174655": {
 "name": "Chaney Johnson",
 "team_id": "17",
 "minutes": 13.1,
-"value_pts": -0.32,
+"value_pts": -0.31,
 "last_game": "2026-12-14",
 "goalie": 0
 },
 "5174983": {
 "name": "Aday Mara",
 "team_id": "25",
-"minutes": 24.8,
-"value_pts": 0.53,
-"last_game": "2026-12-20",
+"minutes": 25.2,
+"value_pts": 0.56,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "5175643": {
@@ -3675,7 +3675,7 @@
 "name": "Hugo Gonzalez",
 "team_id": "2",
 "minutes": 15.2,
-"value_pts": -0.49,
+"value_pts": -0.48,
 "last_game": "2026-12-20",
 "goalie": 0
 },
@@ -3683,15 +3683,15 @@
 "name": "Yaxel Lendeborg",
 "team_id": "9",
 "minutes": 31.9,
-"value_pts": 0.43,
-"last_game": "2026-12-20",
+"value_pts": 0.35,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "5177362": {
 "name": "Riley Minix",
 "team_id": "5",
 "minutes": 14.1,
-"value_pts": -0.17,
+"value_pts": -0.16,
 "last_game": "2026-11-14",
 "goalie": 0
 },
@@ -3706,9 +3706,9 @@
 "5211175": {
 "name": "Zaccharie Risacher",
 "team_id": "6",
-"minutes": 24.1,
-"value_pts": -0.32,
-"last_game": "2026-12-19",
+"minutes": 24.4,
+"value_pts": -0.21,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "5211176": {
@@ -3762,9 +3762,9 @@
 "5238230": {
 "name": "Tre Johnson",
 "team_id": "27",
-"minutes": 18.0,
-"value_pts": -0.59,
-"last_game": "2026-12-18",
+"minutes": 17.7,
+"value_pts": -0.66,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "5239561": {
@@ -3779,16 +3779,16 @@
 "name": "Liam McNeeley",
 "team_id": "30",
 "minutes": 8.9,
-"value_pts": -0.11,
+"value_pts": -0.1,
 "last_game": "2026-11-23",
 "goalie": 0
 },
 "5241364": {
 "name": "Bennett Stirtz",
 "team_id": "25",
-"minutes": 21.2,
-"value_pts": -0.15,
-"last_game": "2026-12-20",
+"minutes": 21.4,
+"value_pts": -0.2,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "5242496": {
@@ -3818,9 +3818,9 @@
 "5258459": {
 "name": "Ebuka Okorie",
 "team_id": "8",
-"minutes": 12.8,
-"value_pts": -0.07,
-"last_game": "2026-12-20",
+"minutes": 12.7,
+"value_pts": -0.09,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "5279130": {
@@ -3883,7 +3883,7 @@
 "name": "Nikola Vucevic",
 "team_id": "19",
 "minutes": 16.2,
-"value_pts": -0.2,
+"value_pts": -0.19,
 "last_game": "2026-12-21",
 "goalie": 0
 },
@@ -3891,16 +3891,16 @@
 "name": "Harrison Barnes",
 "team_id": "24",
 "minutes": 14.0,
-"value_pts": -0.51,
+"value_pts": -0.5,
 "last_game": "2026-12-21",
 "goalie": 0
 },
 "6583": {
 "name": "Anthony Davis",
 "team_id": "27",
-"minutes": 34.9,
-"value_pts": 2.19,
-"last_game": "2026-12-20",
+"minutes": 34.8,
+"value_pts": 2.18,
+"last_game": "2026-12-22",
 "goalie": 0
 },
 "6585": {
@@ -3915,7 +3915,7 @@
 "name": "Draymond Green",
 "team_id": "9",
 "minutes": 26.1,
-"value_pts": -0.92,
+"value_pts": -0.91,
 "last_game": "2026-12-16",
 "goalie": 0
 },
@@ -3923,16 +3923,16 @@
 "name": "Damian Lillard",
 "team_id": "22",
 "minutes": 30.2,
-"value_pts": 0.63,
+"value_pts": 0.62,
 "last_game": "2026-11-25",
 "goalie": 0
 },
 "6609": {
 "name": "Khris Middleton",
 "team_id": "27",
-"minutes": 14.5,
-"value_pts": -0.55,
-"last_game": "2026-12-20",
+"minutes": 13.9,
+"value_pts": -0.56,
+"last_game": "2026-12-22",
 "goalie": 0
 }
 },
