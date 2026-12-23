@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T21:45:52Z",
+  "updated_at": "2026-12-23T22:46:29Z",
   "moves": [
     {
       "sport": "NFL",
@@ -25,7 +25,7 @@
       "to": "Philadelphia Eagles 25% win chance (no-vig)",
       "change": "+64% relative toward Houston Texans",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 72% of tickets and 70% of money on Houston Texans",
+      "public_vs_sharp": "Moneyline: 72% of tickets and 69% of money on Houston Texans",
       "model_view": "locksAI Philadelphia Eagles 19% vs market 25%; locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     },
@@ -39,7 +39,7 @@
       "to": "New Orleans Pelicans +2.5",
       "change": "+4 pts toward Oklahoma City Thunder",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 63% of tickets and 71% of money on Oklahoma City Thunder",
+      "public_vs_sharp": "Spread: 62% of tickets and 70% of money on Oklahoma City Thunder",
       "model_view": "locksAI has New Orleans Pelicans +7.2 (market +2.5); locksAI agrees with the move",
       "play_note": "Playbook (spread move, public side): following won 50.6% and fading 49.4% (n=180); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
@@ -53,8 +53,22 @@
       "to": "Tulane Green Wave 47% win chance (no-vig)",
       "change": "+29% relative toward Tulane Green Wave",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Moneyline: 75% of tickets and 64% of money on Wyoming Cowboys (tickets heavier than money: bigger bettors lean Tulane Green Wave)",
+      "public_vs_sharp": "Moneyline: 74% of tickets and 63% of money on Wyoming Cowboys (tickets heavier than money: bigger bettors lean Tulane Green Wave)",
       "model_view": "locksAI Tulane Green Wave 43% vs market 47%; locksAI is against the move",
+      "play_note": "No playbook history for this kind of move yet. Treat it as information only."
+    },
+    {
+      "sport": "NCAAF",
+      "game": "Stanford Cardinal at Oregon State Beavers",
+      "detected_at": "Dec 9, 1:40 AM PT",
+      "tip_time": "2026-12-23T16:30-08:00",
+      "market": "total",
+      "from": "60.5",
+      "to": "65.5",
+      "change": "+5 pts toward the over",
+      "why": "sharp-money signal (money % well above tickets % on that side); public side (most tickets are on the side the line moved toward)",
+      "public_vs_sharp": "Total: 61% of tickets and 79% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "model_view": "locksAI total 71.0; it agrees with the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     },
     {
@@ -67,7 +81,7 @@
       "to": "45.5",
       "change": "+5 pts toward the over",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Total: 75% of tickets and 78% of money on the over",
+      "public_vs_sharp": "Total: 75% of tickets and 79% of money on the over",
       "model_view": "locksAI total 48.0; it agrees with the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     },
@@ -80,8 +94,8 @@
       "from": "204.5",
       "to": "208.5",
       "change": "+4 pts toward the over",
-      "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Total: 82% of tickets and 91% of money on the over",
+      "why": "public side (most tickets are on the side the line moved toward); steam (3 or more books moved together within an hour)",
+      "public_vs_sharp": "Total: 80% of tickets and 89% of money on the over",
       "model_view": "locksAI total 207.9; it is against the move (under side)",
       "play_note": "Playbook (total move, public side): following at the new number won 52.5% (n=360), a small historical lean to follow. Not a guarantee."
     },
@@ -95,37 +109,9 @@
       "to": "145.5",
       "change": "-4 pts toward the under",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 83% of tickets and 77% of money on the over",
+      "public_vs_sharp": "Total: 82% of tickets and 78% of money on the over",
       "model_view": "locksAI total 147.1; it is against the move (over side)",
       "play_note": "Playbook (total move, reverse line movement): following won 51.2% and fading 48.8% (n=983); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
-    },
-    {
-      "sport": "NCAAF",
-      "game": "Stanford Cardinal at Oregon State Beavers",
-      "detected_at": "Dec 9, 1:40 AM PT",
-      "tip_time": "2026-12-23T16:30-08:00",
-      "market": "total",
-      "from": "60.5",
-      "to": "64.5",
-      "change": "+4 pts toward the over",
-      "why": "sharp-money signal (money % well above tickets % on that side); public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Total: 61% of tickets and 78% of money on the over (money heavier than tickets: bigger bettors lean the over)",
-      "model_view": "locksAI total 71.0; it agrees with the move (over side)",
-      "play_note": "No playbook history for this kind of move yet. Treat it as information only."
-    },
-    {
-      "sport": "NBA",
-      "game": "Utah Jazz at New York Knicks",
-      "detected_at": "Dec 23, 7:16 AM PT",
-      "tip_time": "2026-12-23T16:30-08:00",
-      "market": "moneyline",
-      "from": "New York Knicks 73% win chance (no-vig)",
-      "to": "New York Knicks 68% win chance (no-vig)",
-      "change": "+18% relative toward Utah Jazz",
-      "why": "reverse line movement (line moved against the side most tickets are on); injury or goalie news: Jalen Brunson (Questionable (NBA official), -1.3 pts)",
-      "public_vs_sharp": "Moneyline: 94% of tickets and 90% of money on New York Knicks",
-      "model_view": "locksAI New York Knicks 73% vs market 68%; locksAI is against the move",
-      "play_note": "Playbook (moneyline move, reverse line movement): won 38.4% straight up; followed side's average closing no-vig chance 33.3%. Not a guarantee."
     },
     {
       "sport": "NBA",
@@ -136,8 +122,8 @@
       "from": "New York Knicks -8.5",
       "to": "New York Knicks -6.5",
       "change": "+2 pts toward Utah Jazz",
-      "why": "injury or goalie news: Jalen Brunson (Questionable (NBA official), -1.3 pts)",
-      "public_vs_sharp": "Spread: 54% of tickets and 61% of money on Utah Jazz",
+      "why": "injury or goalie news: Jalen Brunson (Questionable (NBA official), -1.3 pts); steam (3 or more books moved together within an hour)",
+      "public_vs_sharp": "Spread: 53% of tickets and 61% of money on Utah Jazz",
       "model_view": "locksAI has New York Knicks -7.6 (market -6.5); locksAI is against the move",
       "play_note": "Playbook (spread move, injury news): following at the new number won 53.6% (n=379), a small historical lean to follow. Not a guarantee."
     },
@@ -150,8 +136,8 @@
       "from": "221.5",
       "to": "224.5",
       "change": "+3 pts toward the over",
-      "why": "sharp-money signal (money % well above tickets % on that side); public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Total: 68% of tickets and 78% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "why": "public side (most tickets are on the side the line moved toward); steam (3 or more books moved together within an hour)",
+      "public_vs_sharp": "Total: 67% of tickets and 76% of money on the over",
       "model_view": "locksAI total 219.1; it is against the move (under side)",
       "play_note": "Playbook (total move, public side): following at the new number won 52.5% (n=360), a small historical lean to follow. Not a guarantee."
     },
@@ -165,7 +151,7 @@
       "to": "Philadelphia 76ers +5.5",
       "change": "+2 pts toward Houston Rockets",
       "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Spread: 56% of tickets and 63% of money on Houston Rockets",
+      "public_vs_sharp": "Spread: 55% of tickets and 62% of money on Houston Rockets",
       "model_view": "locksAI has Philadelphia 76ers +10.1 (market +5.5); locksAI agrees with the move",
       "play_note": "Playbook (spread move, all): following won 51.8% and fading 48.2% (n=652); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
@@ -178,8 +164,8 @@
       "from": "218.5",
       "to": "215.5",
       "change": "-3 pts toward the under",
-      "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 86% of tickets and 73% of money on the over (tickets heavier than money: bigger bettors lean the under)",
+      "why": "reverse line movement (line moved against the side most tickets are on)",
+      "public_vs_sharp": "Total: 84% of tickets and 76% of money on the over",
       "model_view": "locksAI total 217.6; it is against the move (over side)",
       "play_note": "Playbook (total move, reverse line movement): following won 52.3% and fading 47.7% (n=377); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
@@ -193,7 +179,7 @@
       "to": "Milwaukee Bucks +11.5",
       "change": "+2 pts toward Minnesota Timberwolves",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 68% of tickets and 49% of money on Minnesota Timberwolves (tickets heavier than money: bigger bettors lean Milwaukee Bucks)",
+      "public_vs_sharp": "Spread: 65% of tickets and 52% of money on Minnesota Timberwolves (tickets heavier than money: bigger bettors lean Milwaukee Bucks)",
       "model_view": "locksAI has Milwaukee Bucks +11.8 (market +11.5); locksAI agrees with the move",
       "play_note": "Playbook (spread move, public side): following won 50.6% and fading 49.4% (n=180); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
@@ -206,8 +192,8 @@
       "from": "Phoenix Suns -3.5",
       "to": "Phoenix Suns -1.5",
       "change": "+2 pts toward Indiana Pacers",
-      "why": "steam (3 or more books moved together within an hour)",
-      "public_vs_sharp": "Spread: 56% of tickets and 59% of money on Phoenix Suns",
+      "why": "No clear cause found (no injury or public-money explanation)",
+      "public_vs_sharp": "Spread: 55% of tickets and 58% of money on Phoenix Suns",
       "model_view": "locksAI has Phoenix Suns -1.1 (market -1.5); locksAI agrees with the move",
       "play_note": "Playbook (spread move, all): following won 51.8% and fading 48.2% (n=652); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
@@ -221,37 +207,9 @@
       "to": "Sacramento Kings +7.5",
       "change": "+2 pts toward Dallas Mavericks",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 70% of tickets and 69% of money on Dallas Mavericks",
+      "public_vs_sharp": "Spread: 70% of tickets and 73% of money on Dallas Mavericks",
       "model_view": "locksAI has Sacramento Kings +12.8 (market +7.5); locksAI agrees with the move",
       "play_note": "Playbook (spread move, public side): following won 50.6% and fading 49.4% (n=180); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Marquette Golden Eagles at Butler Bulldogs",
-      "detected_at": "Dec 22, 3:52 PM PT",
-      "tip_time": "2026-12-23T15:00-08:00",
-      "market": "spread",
-      "from": "Butler Bulldogs +6.5",
-      "to": "Butler Bulldogs +8.5",
-      "change": "+2 pts toward Marquette Golden Eagles",
-      "why": "reverse line movement (line moved against the side most tickets are on); steam (3 or more books moved together within an hour)",
-      "public_vs_sharp": "Spread: 61% of tickets and 61% of money on Butler Bulldogs",
-      "model_view": "locksAI has Butler Bulldogs +9.1 (market +8.5); locksAI agrees with the move",
-      "play_note": "Playbook (spread move, reverse line movement): following won 48.3% and fading 51.7% (n=690); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
-    },
-    {
-      "sport": "NCAAB",
-      "game": "St. John's Red Storm at Seton Hall Pirates",
-      "detected_at": "Dec 23, 9:57 AM PT",
-      "tip_time": "2026-12-23T17:00-08:00",
-      "market": "total",
-      "from": "143.5",
-      "to": "140.5",
-      "change": "-3 pts toward the under",
-      "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 86% of tickets and 72% of money on the over (tickets heavier than money: bigger bettors lean the under)",
-      "model_view": "locksAI total 137.6; it agrees with the move (under side)",
-      "play_note": "Playbook (total move, sharp money): following won 52.3% and fading 47.7% (n=386); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
     {
       "sport": "NFL",
@@ -269,20 +227,6 @@
     },
     {
       "sport": "NCAAF",
-      "game": "UTSA Roadrunners at Air Force Falcons",
-      "detected_at": "Dec 17, 12:51 PM PT",
-      "tip_time": "2026-12-23T14:30-08:00",
-      "market": "spread",
-      "from": "Air Force Falcons -7.5",
-      "to": "Air Force Falcons -9.5",
-      "change": "-2 pts toward Air Force Falcons",
-      "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Spread: 64% of tickets and 66% of money on UTSA Roadrunners",
-      "model_view": "locksAI has Air Force Falcons -0.8 (market -9.5); locksAI is against the move",
-      "play_note": "No playbook history for this kind of move yet. Treat it as information only."
-    },
-    {
-      "sport": "NCAAF",
       "game": "Wyoming Cowboys at Tulane Green Wave",
       "detected_at": "Dec 22, 8:48 AM PT",
       "tip_time": "2026-12-24T11:30-08:00",
@@ -291,7 +235,7 @@
       "to": "Tulane Green Wave +1.5",
       "change": "-2 pts toward Tulane Green Wave",
       "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Spread: 51% of tickets and 63% of money on Wyoming Cowboys (money heavier than tickets: bigger bettors agree)",
+      "public_vs_sharp": "Spread: 52% of tickets and 65% of money on Wyoming Cowboys (money heavier than tickets: bigger bettors agree)",
       "model_view": "locksAI has Tulane Green Wave +2.5 (market +1.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     }
@@ -306,7 +250,7 @@
       "current_line": "Philadelphia Eagles +7",
       "locksai_line": "Philadelphia Eagles +9.3",
       "gap": "11.8 pts at the open",
-      "price": "-113",
+      "price": "-112",
       "still_available": "no, the line has moved toward locksAI",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
@@ -319,7 +263,7 @@
       "current_line": "New Orleans Pelicans +2.5",
       "locksai_line": "New Orleans Pelicans +7.2",
       "gap": "8.7 pts at the open",
-      "price": "-105",
+      "price": "-107",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
@@ -332,7 +276,7 @@
       "current_line": "Sacramento Kings +7.5",
       "locksai_line": "Sacramento Kings +12.8",
       "gap": "7.3 pts at the open",
-      "price": "-107",
+      "price": "-106",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
@@ -345,7 +289,7 @@
       "current_line": "Philadelphia 76ers +5.5",
       "locksai_line": "Philadelphia 76ers +10.1",
       "gap": "6.6 pts at the open",
-      "price": "-112",
+      "price": "-111",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
@@ -371,20 +315,7 @@
       "current_line": "Oregon State Beavers -1.5",
       "locksai_line": "Oregon State Beavers -9.5",
       "gap": "8.0 pts at the open",
-      "price": "-106",
-      "still_available": "yes",
-      "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
-    },
-    {
-      "sport": "NCAAF",
-      "game": "UTSA Roadrunners at Air Force Falcons",
-      "tip_time": "Wed Dec 23, 2:30 PM PT",
-      "side": "UTSA Roadrunners +9.5",
-      "open_line": "Air Force Falcons -7.5",
-      "current_line": "Air Force Falcons -9.5",
-      "locksai_line": "Air Force Falcons -0.8",
-      "gap": "6.7 pts at the open",
-      "price": "-108",
+      "price": "-110",
       "still_available": "yes",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
@@ -397,7 +328,7 @@
       "current_line": "Washington Wizards +8.5",
       "locksai_line": "Washington Wizards +3.3",
       "gap": "4.2 pts at the open",
-      "price": "-108",
+      "price": "-107",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
@@ -410,7 +341,7 @@
       "current_line": "New Mexico Lobos +3",
       "locksai_line": "New Mexico Lobos -1.9",
       "gap": "5.4 pts at the open",
-      "price": "-110",
+      "price": "-111",
       "still_available": "yes",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
@@ -423,7 +354,7 @@
       "current_line": "Orlando Magic -3.5",
       "locksai_line": "Orlando Magic -6.2",
       "gap": "3.7 pts at the open",
-      "price": "-113",
+      "price": "-114",
       "still_available": "no, the line has moved toward locksAI",
       "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     }
