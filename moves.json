@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T03:57:34Z",
+  "updated_at": "2026-12-23T04:58:30Z",
   "moves": [
     {
       "sport": "NCAAF",
@@ -16,6 +16,20 @@
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     },
     {
+      "sport": "NBA",
+      "game": "Houston Rockets at Philadelphia 76ers",
+      "detected_at": "Dec 22, 2:45 PM PT",
+      "tip_time": "2026-12-23T16:30-08:00",
+      "market": "spread",
+      "from": "Philadelphia 76ers +3.5",
+      "to": "Philadelphia 76ers +6.5",
+      "change": "+3 pts toward Houston Rockets",
+      "why": "sharp-money signal (money % well above tickets % on that side); steam (3 or more books moved together within an hour)",
+      "public_vs_sharp": "Spread: 50% of tickets and 24% of money on Philadelphia 76ers (tickets heavier than money: bigger bettors lean Houston Rockets)",
+      "model_view": "locksAI has Philadelphia 76ers +9.5 (market +6.5); locksAI agrees with the move",
+      "play_note": "Playbook (spread move, sharp money): fading at the new number won 54.4% (n=114), a small historical lean to fade. Not a guarantee."
+    },
+    {
       "sport": "NCAAB",
       "game": "Idaho Vandals at Arizona State Sun Devils",
       "detected_at": "Dec 22, 2:45 PM PT",
@@ -24,10 +38,10 @@
       "from": "149.5",
       "to": "145.5",
       "change": "-4 pts toward the under",
-      "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "No public split for the total",
+      "why": "reverse line movement (line moved against the side most tickets are on)",
+      "public_vs_sharp": "Total: 78% of tickets and 70% of money on the over",
       "model_view": "locksAI total 147.8; it is against the move (over side)",
-      "play_note": "Playbook (total move, public side): following won 49.6% and fading 50.4% (n=820); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
+      "play_note": "Playbook (total move, reverse line movement): following won 51.2% and fading 48.8% (n=983); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
     {
       "sport": "NCAAF",
@@ -53,7 +67,7 @@
       "to": "Air Force Falcons -10",
       "change": "-2.5 pts toward Air Force Falcons",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Spread: 70% of tickets and 43% of money on UTSA Roadrunners (tickets heavier than money: bigger bettors lean Air Force Falcons)",
+      "public_vs_sharp": "Spread: 70% of tickets and 39% of money on UTSA Roadrunners (tickets heavier than money: bigger bettors lean Air Force Falcons)",
       "model_view": "locksAI has Air Force Falcons +0.2 (market -10); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     },
@@ -67,37 +81,9 @@
       "to": "207.5",
       "change": "+3 pts toward the over",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Total: 85% of tickets and 85% of money on the over",
+      "public_vs_sharp": "Total: 84% of tickets and 86% of money on the over",
       "model_view": "locksAI total 207.8; it agrees with the move (over side)",
       "play_note": "Playbook (total move, public side): following at the new number won 52.5% (n=360), a small historical lean to follow. Not a guarantee."
-    },
-    {
-      "sport": "NBA",
-      "game": "Houston Rockets at Philadelphia 76ers",
-      "detected_at": "Dec 22, 2:45 PM PT",
-      "tip_time": "2026-12-23T16:30-08:00",
-      "market": "spread",
-      "from": "Philadelphia 76ers +3.5",
-      "to": "Philadelphia 76ers +5.5",
-      "change": "+2 pts toward Houston Rockets",
-      "why": "sharp-money signal (money % well above tickets % on that side)",
-      "public_vs_sharp": "Spread: 51% of tickets and 22% of money on Philadelphia 76ers (tickets heavier than money: bigger bettors lean Houston Rockets)",
-      "model_view": "locksAI has Philadelphia 76ers +9.5 (market +5.5); locksAI agrees with the move",
-      "play_note": "Playbook (spread move, sharp money): fading at the new number won 54.4% (n=114), a small historical lean to fade. Not a guarantee."
-    },
-    {
-      "sport": "NBA",
-      "game": "Houston Rockets at Philadelphia 76ers",
-      "detected_at": "Dec 22, 2:45 PM PT",
-      "tip_time": "2026-12-23T16:30-08:00",
-      "market": "total",
-      "from": "227.5",
-      "to": "224.5",
-      "change": "-3 pts toward the under",
-      "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 65% of tickets and 53% of money on the over (tickets heavier than money: bigger bettors lean the under)",
-      "model_view": "locksAI total 223.3; it agrees with the move (under side)",
-      "play_note": "Playbook (total move, reverse line movement): following won 52.3% and fading 47.7% (n=377); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
     {
       "sport": "NBA",
@@ -108,10 +94,24 @@
       "from": "236.5",
       "to": "233.5",
       "change": "-3 pts toward the under",
-      "why": "steam (3 or more books moved together within an hour)",
-      "public_vs_sharp": "Total: 55% of tickets and 57% of money on the over",
+      "why": "No clear cause found (no injury or public-money explanation)",
+      "public_vs_sharp": "Total: 57% of tickets and 59% of money on the over",
       "model_view": "locksAI total 230.2; it agrees with the move (under side)",
       "play_note": "Playbook (total move, all): following won 52.2% and fading 47.8% (n=774); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Marquette Golden Eagles at Butler Bulldogs",
+      "detected_at": "Dec 22, 3:52 PM PT",
+      "tip_time": "2026-12-23T15:00-08:00",
+      "market": "spread",
+      "from": "Butler Bulldogs +6.5",
+      "to": "Butler Bulldogs +8.5",
+      "change": "+2 pts toward Marquette Golden Eagles",
+      "why": "public side (most tickets are on the side the line moved toward); steam (3 or more books moved together within an hour)",
+      "public_vs_sharp": "No public split for the spread",
+      "model_view": "locksAI has Butler Bulldogs +9.6 (market +8.5); locksAI agrees with the move",
+      "play_note": "Playbook (spread move, public side): fading at the new number won 52.5% (n=533), a small historical lean to fade. Not a guarantee."
     },
     {
       "sport": "NCAAB",
@@ -122,10 +122,10 @@
       "from": "143.5",
       "to": "146.5",
       "change": "+3 pts toward the over",
-      "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "No public split for the total",
+      "why": "public side (most tickets are on the side the line moved toward)",
+      "public_vs_sharp": "Total: 82% of tickets and 78% of money on the over",
       "model_view": "locksAI total 140.3; it is against the move (under side)",
-      "play_note": "Playbook (total move, all): following won 49.2% and fading 50.8% (n=2403); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
+      "play_note": "Playbook (total move, public side): following won 49.6% and fading 50.4% (n=820); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
     {
       "sport": "NCAAB",
@@ -151,7 +151,7 @@
       "to": "54.5",
       "change": "+3 pts toward the over",
       "why": "sharp-money signal (money % well above tickets % on that side)",
-      "public_vs_sharp": "Total: 57% of tickets and 68% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "public_vs_sharp": "Total: 58% of tickets and 68% of money on the over (money heavier than tickets: bigger bettors lean the over)",
       "model_view": "locksAI total 54.1; it is against the move (under side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     },
@@ -180,7 +180,20 @@
       "current_line": "New Orleans Pelicans -1.5",
       "locksai_line": "New Orleans Pelicans +8.8",
       "gap": "10.3 pts at the open",
-      "price": "-111",
+      "price": "-114",
+      "still_available": "yes",
+      "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
+    },
+    {
+      "sport": "NBA",
+      "game": "Dallas Mavericks at Sacramento Kings",
+      "tip_time": "Wed Dec 23, 7:00 PM PT",
+      "side": "Dallas Mavericks -5.5",
+      "open_line": "Sacramento Kings +5.5",
+      "current_line": "Sacramento Kings +5.5",
+      "locksai_line": "Sacramento Kings +12.5",
+      "gap": "7.0 pts at the open",
+      "price": "-110",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
@@ -201,13 +214,13 @@
       "sport": "NBA",
       "game": "Houston Rockets at Philadelphia 76ers",
       "tip_time": "Wed Dec 23, 4:30 PM PT",
-      "side": "Houston Rockets -5.5",
+      "side": "Houston Rockets -6.5",
       "open_line": "Philadelphia 76ers +3.5",
-      "current_line": "Philadelphia 76ers +5.5",
+      "current_line": "Philadelphia 76ers +6.5",
       "locksai_line": "Philadelphia 76ers +9.5",
       "gap": "6.0 pts at the open",
-      "price": "-114",
-      "still_available": "yes",
+      "price": "-105",
+      "still_available": "no, the line has moved toward locksAI",
       "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
     {
@@ -219,7 +232,7 @@
       "current_line": "Arizona State Sun Devils -21.5",
       "locksai_line": "Arizona State Sun Devils -15.6",
       "gap": "5.9 pts at the open",
-      "price": "-106",
+      "price": "-107",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 56.5% ATS (n=170, 95% CI 49-64%) in NCAAB; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
@@ -232,7 +245,7 @@
       "current_line": "Washington Wizards +7.5",
       "locksai_line": "Washington Wizards +1.7",
       "gap": "5.8 pts at the open",
-      "price": "-109",
+      "price": "-110",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
@@ -279,12 +292,12 @@
       "sport": "NCAAB",
       "game": "Marquette Golden Eagles at Butler Bulldogs",
       "tip_time": "Wed Dec 23, 3:00 PM PT",
-      "side": "Marquette Golden Eagles -7.5",
+      "side": "Marquette Golden Eagles -8.5",
       "open_line": "Butler Bulldogs +6.5",
-      "current_line": "Butler Bulldogs +7.5",
+      "current_line": "Butler Bulldogs +8.5",
       "locksai_line": "Butler Bulldogs +9.6",
       "gap": "3.1 pts at the open",
-      "price": "-114",
+      "price": "-104",
       "still_available": "no, the line has moved toward locksAI",
       "note": "Backtest at openers with a 4+ pt gap: 56.5% ATS (n=170, 95% CI 49-64%) in NCAAB; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     }
