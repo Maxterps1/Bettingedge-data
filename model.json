@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T11:53:55Z",
+  "updated_at": "2026-12-23T14:09:31Z",
   "model": "locksAI",
   "record": {
     "wins": 129,
@@ -13,14 +13,6 @@
   },
   "flags": [
     {
-      "sport": "NCAAB",
-      "game": "Idaho Vandals @ Arizona State Sun Devils",
-      "model_line": "-15.0",
-      "market_line": "-21.5",
-      "gap": 6.5,
-      "note": "spread (home view): model likes Idaho Vandals; flagged play"
-    },
-    {
       "sport": "NBA",
       "game": "Oklahoma City Thunder @ New Orleans Pelicans",
       "model_line": "+6.1",
@@ -29,11 +21,19 @@
       "note": "spread (home view): model likes Oklahoma City Thunder; informational only, not a flagged play"
     },
     {
+      "sport": "NCAAB",
+      "game": "Idaho Vandals @ Arizona State Sun Devils",
+      "model_line": "-15.0",
+      "market_line": "-21.5",
+      "gap": 6.5,
+      "note": "spread (home view): model likes Idaho Vandals; informational only, not a flagged play"
+    },
+    {
       "sport": "NBA",
       "game": "Dallas Mavericks @ Sacramento Kings",
       "model_line": "+12.8",
-      "market_line": "+5.5",
-      "gap": 7.3,
+      "market_line": "+6.5",
+      "gap": 6.3,
       "note": "spread (home view): model likes Dallas Mavericks; informational only, not a flagged play"
     },
     {
@@ -43,6 +43,14 @@
       "market_line": 148.5,
       "gap": 5.8,
       "note": "total: model likes the over; informational only, not a flagged play"
+    },
+    {
+      "sport": "NBA",
+      "game": "Utah Jazz @ New York Knicks",
+      "model_line": 219.1,
+      "market_line": 224.5,
+      "gap": 5.4,
+      "note": "total: model likes the under; informational only, not a flagged play"
     },
     {
       "sport": "NCAAB",
@@ -70,27 +78,19 @@
     },
     {
       "sport": "NBA",
-      "game": "Utah Jazz @ New York Knicks",
-      "model_line": 219.1,
-      "market_line": 223.5,
-      "gap": 4.4,
-      "note": "total: model likes the under; informational only, not a flagged play"
-    },
-    {
-      "sport": "NCAAB",
-      "game": "NJIT Highlanders @ Wagner Seahawks",
-      "model_line": 127.8,
-      "market_line": 131.5,
-      "gap": 3.7,
-      "note": "total: model likes the under; informational only, not a flagged play"
-    },
-    {
-      "sport": "NBA",
       "game": "Houston Rockets @ Philadelphia 76ers",
       "model_line": "+10.1",
       "market_line": "+6.5",
       "gap": 3.6,
       "note": "spread (home view): model likes Houston Rockets; informational only, not a flagged play"
+    },
+    {
+      "sport": "NBA",
+      "game": "Golden State Warriors @ LA Clippers",
+      "model_line": 222.9,
+      "market_line": 226.5,
+      "gap": 3.6,
+      "note": "total: model likes the under; informational only, not a flagged play"
     },
     {
       "sport": "NFL",
@@ -218,20 +218,6 @@
       "market_total": "146.5",
       "gap": "5.1",
       "confidence": "low",
-      "status": "unproven, tracking only"
-    },
-    {
-      "sport": "NCAAB",
-      "game": "St. John's Red Storm at Seton Hall Pirates",
-      "tip_time": "2026-12-23T17:00-08:00",
-      "side": "Under",
-      "line": "142.5",
-      "price": "-110",
-      "book": "assumed -110 (under price not in feed)",
-      "model_total": "137.6",
-      "market_total": "142.5",
-      "gap": "4.9",
-      "confidence": "low",
       "status": "unproven, tracking only; also a spotlight trial game"
     },
     {
@@ -337,14 +323,28 @@
       "game": "Utah Jazz at New York Knicks",
       "tip_time": "2026-12-23T16:30-08:00",
       "side": "Under",
-      "line": "223.5",
+      "line": "224.5",
       "price": "-110",
       "book": "assumed -110 (under price not in feed)",
       "model_total": "219.1",
-      "market_total": "223.5",
-      "gap": "4.4",
+      "market_total": "224.5",
+      "gap": "5.4",
       "confidence": "low",
       "status": "trial: spotlight Under (public-overs game), low confidence, not proven; why: popular, public, moved_up"
+    },
+    {
+      "sport": "NCAAB",
+      "game": "St. John's Red Storm at Seton Hall Pirates",
+      "tip_time": "2026-12-23T17:00-08:00",
+      "side": "Under",
+      "line": "142.5",
+      "price": "-110",
+      "book": "assumed -110 (under price not in feed)",
+      "model_total": "137.6",
+      "market_total": "142.5",
+      "gap": "4.9",
+      "confidence": "low",
+      "status": "trial: spotlight Under (public-overs game), low confidence, not proven; why: national, primetime, public"
     },
     {
       "sport": "NBA",
