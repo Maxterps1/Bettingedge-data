@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T14:09:31Z",
+  "updated_at": "2026-12-23T15:05:59Z",
   "model": "locksAI",
   "record": {
     "wins": 129,
@@ -12,6 +12,14 @@
     }
   },
   "flags": [
+    {
+      "sport": "NCAAB",
+      "game": "Georgetown Hoyas @ UConn Huskies",
+      "model_line": 154.3,
+      "market_line": 146.5,
+      "gap": 7.8,
+      "note": "total: model likes the over; informational only, not a flagged play"
+    },
     {
       "sport": "NBA",
       "game": "Oklahoma City Thunder @ New Orleans Pelicans",
@@ -37,14 +45,6 @@
       "note": "spread (home view): model likes Dallas Mavericks; informational only, not a flagged play"
     },
     {
-      "sport": "NCAAB",
-      "game": "Georgetown Hoyas @ UConn Huskies",
-      "model_line": 154.3,
-      "market_line": 148.5,
-      "gap": 5.8,
-      "note": "total: model likes the over; informational only, not a flagged play"
-    },
-    {
       "sport": "NBA",
       "game": "Utah Jazz @ New York Knicks",
       "model_line": 219.1,
@@ -61,14 +61,6 @@
       "note": "total: model likes the under; informational only, not a flagged play"
     },
     {
-      "sport": "NCAAB",
-      "game": "St. John's Red Storm @ Seton Hall Pirates",
-      "model_line": 137.6,
-      "market_line": 142.5,
-      "gap": 4.9,
-      "note": "total: model likes the under; informational only, not a flagged play"
-    },
-    {
       "sport": "NBA",
       "game": "Cleveland Cavaliers @ Washington Wizards",
       "model_line": "+2.6",
@@ -80,16 +72,24 @@
       "sport": "NBA",
       "game": "Houston Rockets @ Philadelphia 76ers",
       "model_line": "+10.1",
-      "market_line": "+6.5",
-      "gap": 3.6,
+      "market_line": "+5.5",
+      "gap": 4.6,
       "note": "spread (home view): model likes Houston Rockets; informational only, not a flagged play"
     },
     {
-      "sport": "NBA",
-      "game": "Golden State Warriors @ LA Clippers",
-      "model_line": 222.9,
-      "market_line": 226.5,
-      "gap": 3.6,
+      "sport": "NCAAB",
+      "game": "Ohio Bobcats @ Robert Morris Colonials",
+      "model_line": 144.6,
+      "market_line": 148.5,
+      "gap": 3.9,
+      "note": "total: model likes the under; informational only, not a flagged play"
+    },
+    {
+      "sport": "NCAAB",
+      "game": "St. John's Red Storm @ Seton Hall Pirates",
+      "model_line": 137.6,
+      "market_line": 141.5,
+      "gap": 3.9,
       "note": "total: model likes the under; informational only, not a flagged play"
     },
     {
@@ -309,12 +309,12 @@
       "game": "Houston Rockets at Philadelphia 76ers",
       "tip_time": "2026-12-23T16:30-08:00",
       "side": "Under",
-      "line": "224.5",
+      "line": "223.5",
       "price": "-110",
       "book": "assumed -110 (under price not in feed)",
       "model_total": "223.3",
-      "market_total": "224.5",
-      "gap": "1.2",
+      "market_total": "223.5",
+      "gap": "0.2",
       "confidence": "low",
       "status": "trial: spotlight Under (public-overs game), low confidence, not proven; why: popular, national, primetime, public"
     },
@@ -337,12 +337,12 @@
       "game": "St. John's Red Storm at Seton Hall Pirates",
       "tip_time": "2026-12-23T17:00-08:00",
       "side": "Under",
-      "line": "142.5",
+      "line": "141.5",
       "price": "-110",
       "book": "assumed -110 (under price not in feed)",
       "model_total": "137.6",
-      "market_total": "142.5",
-      "gap": "4.9",
+      "market_total": "141.5",
+      "gap": "3.9",
       "confidence": "low",
       "status": "trial: spotlight Under (public-overs game), low confidence, not proven; why: national, primetime, public"
     },
