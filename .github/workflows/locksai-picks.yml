@@ -34,6 +34,9 @@ jobs:
       BE_DATA_REPO: ${{ github.workspace }}
       BE_PICKS_LOG: ${{ github.workspace }}/engine/picks-log
       PYTHON: python
+      KENPOM_EMAIL: ${{ secrets.KENPOM_EMAIL }}
+      KENPOM_PASSWORD: ${{ secrets.KENPOM_PASSWORD }}
+      ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0 (pinned)
         with:
