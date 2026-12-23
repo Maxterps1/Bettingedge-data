@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T04:58:30Z",
+  "updated_at": "2026-12-23T06:13:02Z",
   "note": "Week-ahead tracking, separate from games.json: games after tomorrow (UFC cards up to four weeks out) with the line when first seen, the opener where Action Network has one, the current line and locksAI's number where the model can make one. Books post NBA, NHL and NCAAB lines only a day or so ahead, so those sports mostly appear only once their lines are up. Information only, not picks. locksAI numbers for games more than a day out leave out injury and goalie news, and the football model has no injury model.",
   "horizon_days": {
     "NFL": "7",
@@ -31,12 +31,12 @@
       "opener_source": "Action Network opener",
       "first_seen": "Dec 9, 5:46 AM PT",
       "moved": "spread Tulane Green Wave +3.5 to Tulane Green Wave +1.5; moneyline Tulane Green Wave 37% win chance (no-vig) to Tulane Green Wave 47% win chance (no-vig)",
-      "locksai_margin": "Tulane Green Wave +2.3",
+      "locksai_margin": "Tulane Green Wave +2.5",
       "locksai_total": "38.8",
       "locksai_win_prob_home": "43%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 35F, wind 10 mph, precipitation 0.0 mm; total -1.7 pts; spread +0.2 pts (home view, wind, trial); Weather: 10 mph wind (gusts 9), 35°F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 34F, wind 8 mph, precipitation 0.0 mm; total -1.8 pts; Weather: 8 mph wind (gusts 14), 34°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -56,11 +56,11 @@
       "first_seen": "Dec 9, 5:46 AM PT",
       "moved": "",
       "locksai_margin": "UNLV Rebels -0.3",
-      "locksai_total": "49.2",
+      "locksai_total": "48.9",
       "locksai_win_prob_home": "51%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 79F, wind 11 mph, precipitation 0.0 mm; spread -0.6 pts (home view, wind, trial); Weather: 11 mph wind (gusts 27), 79°F (outdoor, -1.8 pts total, trial)",
+      "weather_note": "kickoff forecast 79F, wind 11 mph, precipitation 0.0 mm; spread -0.5 pts (home view, wind, trial); Weather: 11 mph wind (gusts 29), 79°F (outdoor, -2.1 pts total, trial)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -104,7 +104,7 @@
       "first_seen": "Dec 21, 12:47 AM PT",
       "moved": "spread New York Knicks +1.5 to New York Knicks +3.5; total 228.5 to 214.5; moneyline New York Knicks 49% win chance (no-vig) to New York Knicks 41% win chance (no-vig)",
       "locksai_margin": "New York Knicks +7.3",
-      "locksai_total": "209.0",
+      "locksai_total": "209.1",
       "locksai_win_prob_home": "28%",
       "injury_adj": "+1.8",
       "injury_notes": "injury adj +1.79 not applied (replaced by the NBA lineup-ratings trial): San Antonio Spurs: Victor Wembanyama (Not on report, missed last 1 game (estimate), -3.0 pts); New York Knicks: Jalen Brunson (Not on report, missed last 1 game (estimate), -1.4 pts); San Antonio Spurs: De'Aaron Fox (Not on report, missed last 6 games (estimate), -0.6 pts); San Antonio Spurs: Devin Vassell (Not on report, missed last 1 game (estimate), -0.5 pts)",
@@ -127,12 +127,12 @@
       "opener_source": "Action Network opener",
       "first_seen": "Dec 22, 5:02 AM PT",
       "moved": "spread Chicago Bears -1.5 to Chicago Bears -3.5; moneyline Chicago Bears 52% win chance (no-vig) to Chicago Bears 62% win chance (no-vig)",
-      "locksai_margin": "Chicago Bears -5.7",
-      "locksai_total": "47.5",
-      "locksai_win_prob_home": "70%",
-      "injury_adj": "+0.6",
-      "injury_notes": "non-QB injury adj +0.6 pts (home view, trial): Green Bay Packers non-QB injuries 2.70: Collin Oliver DE Injured Reserve (snap share 46%, 0.59), Brandon Cisse CB Doubtful (snap share 56%, 0.48), Tucker Kraft TE Injured Reserve (snap share 78%, 0.45) ; Chicago Bears non-QB injuries 2.10: Kyler Gordon CB Doubtful (snap share 57%, 0.49), Coby Bryant S Injured Reserve (snap share 92%, 0.45), Austin Booker DE Questionable (snap share 68%, 0.22)",
-      "weather_note": "kickoff forecast 34F, wind 14 mph, precipitation 0.0 mm; total -2.9 pts; Weather: 14 mph wind (gusts 30), 34°F (outdoor, -2.5 pts total, trial)",
+      "locksai_margin": "Chicago Bears -6.2",
+      "locksai_total": "47.4",
+      "locksai_win_prob_home": "72%",
+      "injury_adj": "+1.1",
+      "injury_notes": "non-QB injury adj +1.1 pts (home view, trial): Green Bay Packers non-QB injuries 2.70: Collin Oliver DE Injured Reserve (snap share 46%, 0.59), Brandon Cisse CB Doubtful (snap share 56%, 0.48), Tucker Kraft TE Injured Reserve (snap share 78%, 0.45) ; Chicago Bears non-QB injuries 1.65: Kyler Gordon CB Doubtful (snap share 57%, 0.49), Austin Booker DE Questionable (snap share 68%, 0.22), Cam Lewis CB Questionable (snap share 82%, 0.20)",
+      "weather_note": "kickoff forecast 34F, wind 14 mph, precipitation 0.0 mm; total -2.9 pts; Weather: 14 mph wind (gusts 31), 32°F (outdoor, -2.6 pts total, trial)",
       "model_trial": "trial adjustments live: QB injury, non-QB injuries; shadow control tracked"
     },
     {
@@ -152,7 +152,7 @@
       "first_seen": "Dec 21, 12:47 AM PT",
       "moved": "total 230.5 to 227.5",
       "locksai_margin": "Boston Celtics -5.5",
-      "locksai_total": "225.5",
+      "locksai_total": "225.4",
       "locksai_win_prob_home": "67%",
       "injury_adj": "-0.2",
       "injury_notes": "injury adj -0.15 not applied (replaced by the NBA lineup-ratings trial): Boston Celtics: Neemias Queta (Not on report, missed last 1 game (estimate), -0.6 pts); Boston Celtics: Mike Conley (Not on report, missed last 2 games (estimate), -0.1 pts); Miami Heat: Simone Fontecchio (Not on report, missed last 2 games (estimate), -0.0 pts); Boston Celtics: Ron Harper Jr. (Not on report, missed last 1 game (estimate), -0.0 pts)",
@@ -180,7 +180,7 @@
       "locksai_win_prob_home": "37%",
       "injury_adj": "+0.5",
       "injury_notes": "non-QB injury adj +0.5 pts (home view, trial): Buffalo Bills non-QB injuries 1.40: Dee Alford CB Injured Reserve (snap share 39%, 0.45), Joshua Palmer WR Injured Reserve (snap share 31%, 0.36), Zane Durant DT Injured Reserve (snap share 50%, 0.36) ; Denver Broncos non-QB injuries 0.89: Caleb Lohner TE Injured Reserve (snap share 50%, 0.32), Mike McGlinchey OT Questionable (snap share 79%, 0.25), Eyioma Uwazurike DE Questionable (snap share 46%, 0.15)",
-      "weather_note": "kickoff forecast 48F, wind 3 mph, precipitation 0.0 mm; Weather: 4 mph wind (gusts 7), 46°F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 48F, wind 3 mph, precipitation 0.0 mm; Weather: 5 mph wind (gusts 6), 48°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: QB injury, non-QB injuries; shadow control tracked"
     },
     {
@@ -199,8 +199,8 @@
       "opener_source": "Action Network opener",
       "first_seen": "Dec 21, 12:47 AM PT",
       "moved": "spread Los Angeles Lakers -1.5 to Los Angeles Lakers -7.5; total 237 to 227.5; moneyline Los Angeles Lakers 51% win chance (no-vig) to Los Angeles Lakers 71% win chance (no-vig)",
-      "locksai_margin": "Los Angeles Lakers -9.7",
-      "locksai_total": "223.7",
+      "locksai_margin": "Los Angeles Lakers -9.6",
+      "locksai_total": "223.6",
       "locksai_win_prob_home": "78%",
       "injury_adj": "+0.7",
       "injury_notes": "injury adj +0.70 not applied (replaced by the NBA lineup-ratings trial): Philadelphia 76ers: Joel Embiid (Not on report, missed last 1 game (estimate), -0.7 pts); Philadelphia 76ers: Labaron Philon Jr. (Not on report, missed last 2 games (estimate), -0.1 pts); Los Angeles Lakers: Adou Thiero (Not on report, missed last 2 games (estimate), -0.0 pts); Philadelphia 76ers: Justin Edwards (Not on report, missed last 2 games (estimate), -0.0 pts)",
@@ -223,11 +223,11 @@
       "opener_source": "Action Network opener",
       "first_seen": "Dec 21, 12:47 AM PT",
       "moved": "total 233.5 to 225.5; moneyline Minnesota Timberwolves 41% win chance (no-vig) to Minnesota Timberwolves 59% win chance (no-vig)",
-      "locksai_margin": "Minnesota Timberwolves -1.8",
-      "locksai_total": "224.1",
-      "locksai_win_prob_home": "56%",
-      "injury_adj": "+0.7",
-      "injury_notes": "injury adj +0.65 not applied (replaced by the NBA lineup-ratings trial): Minnesota Timberwolves: Bones Hyland (Not on report, missed last 1 game (estimate), -0.8 pts); Oklahoma City Thunder: Ajay Mitchell (Not on report, missed last 1 game (estimate), -0.7 pts); Minnesota Timberwolves: Joan Beringer (Not on report, missed last 3 games (estimate), -0.5 pts); Oklahoma City Thunder: Alex Caruso (Not on report, missed last 2 games (estimate), -0.4 pts)",
+      "locksai_margin": "Minnesota Timberwolves -1.3",
+      "locksai_total": "225.3",
+      "locksai_win_prob_home": "54%",
+      "injury_adj": "+1.7",
+      "injury_notes": "injury adj +1.68 not applied (replaced by the NBA lineup-ratings trial): Oklahoma City Thunder: Ajay Mitchell (OFS, -1.6 pts); Minnesota Timberwolves: Bones Hyland (Not on report, missed last 1 game (estimate), -0.8 pts); Oklahoma City Thunder: Alex Caruso (Out, -0.6 pts); Minnesota Timberwolves: Joan Beringer (Not on report, missed last 3 games (estimate), -0.5 pts)",
       "weather_note": "",
       "model_trial": "trial adjustments live: NBA lineup ratings (includes injuries); shadow control tracked"
     },
@@ -252,7 +252,7 @@
       "locksai_win_prob_home": "79%",
       "injury_adj": "+2.8",
       "injury_notes": "non-QB injury adj +2.8 pts (home view, trial): Los Angeles Rams non-QB injuries 3.23: Warren McClendon Jr. OT Injured Reserve (snap share 99%, 1.00), Davante Adams WR Injured Reserve (snap share 81%, 0.80), Puka Nacua WR Injured Reserve (snap share 91%, 0.80) ; Seattle Seahawks non-QB injuries 0.47: Josh Jobe CB Questionable (snap share 86%, 0.20), Quenton Nelson G Questionable (snap share 96%, 0.12), Zach Charbonnet RB Questionable (snap share 59%, 0.07)",
-      "weather_note": "kickoff forecast 42F, wind 5 mph, precipitation 0.0 mm; total -1.0 pts; Weather: 5 mph wind (gusts 7), 42°F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 42F, wind 5 mph, precipitation 0.0 mm; total -1.0 pts; Weather: 11 mph wind (gusts 19), 44°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: QB injury, non-QB injuries; shadow control tracked"
     },
     {
@@ -271,11 +271,11 @@
       "opener_source": "Action Network opener",
       "first_seen": "Dec 21, 12:47 AM PT",
       "moved": "",
-      "locksai_margin": "Golden State Warriors +1.4",
-      "locksai_total": "229.6",
-      "locksai_win_prob_home": "46%",
-      "injury_adj": "-0.3",
-      "injury_notes": "injury adj -0.29 not applied (replaced by the NBA lineup-ratings trial): Golden State Warriors: De'Anthony Melton (Not on report, missed last 3 games (estimate), -0.5 pts); Denver Nuggets: Aaron Gordon (Not on report, missed last 3 games (estimate), -0.3 pts); Denver Nuggets: Trevon Brazile (Not on report, missed last 2 games (estimate), -0.3 pts); Golden State Warriors: LJ Cryer (Not on report, missed last 2 games (estimate), -0.1 pts)",
+      "locksai_margin": "Golden State Warriors -2.0",
+      "locksai_total": "230.5",
+      "locksai_win_prob_home": "56%",
+      "injury_adj": "-4.5",
+      "injury_notes": "injury adj -4.54 not applied (replaced by the NBA lineup-ratings trial): Golden State Warriors: Stephen Curry (Out, -2.0 pts); Golden State Warriors: De'Anthony Melton (Out, -0.6 pts); Denver Nuggets: Aaron Gordon (Not on report, missed last 3 games (estimate), -0.3 pts); Denver Nuggets: Trevon Brazile (Not on report, missed last 2 games (estimate), -0.3 pts)",
       "weather_note": "",
       "model_trial": "trial adjustments live: NBA lineup ratings (includes injuries); shadow control tracked"
     },
@@ -295,12 +295,12 @@
       "opener_source": "Action Network opener",
       "first_seen": "Dec 9, 5:46 AM PT",
       "moved": "spread Northwestern Wildcats +1.5 to Northwestern Wildcats -2.5",
-      "locksai_margin": "Northwestern Wildcats -3.1",
-      "locksai_total": "43.1",
-      "locksai_win_prob_home": "59%",
+      "locksai_margin": "Northwestern Wildcats -3.3",
+      "locksai_total": "43.9",
+      "locksai_win_prob_home": "60%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 46F, wind 13 mph, precipitation 0.0 mm; spread -1.8 pts (home view, wind, trial); Weather: 14 mph wind (gusts 32), 46°F (outdoor, -2.8 pts total, trial)",
+      "weather_note": "kickoff forecast 44F, wind 13 mph, precipitation 0.0 mm; total -0.1 pts; spread -1.7 pts (home view, wind, trial); Weather: 14 mph wind (gusts 28), 45°F (outdoor, -2.1 pts total, trial)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -319,12 +319,12 @@
       "opener_source": "Action Network opener",
       "first_seen": "Dec 9, 5:46 AM PT",
       "moved": "",
-      "locksai_margin": "Pittsburgh Panthers +7.1",
-      "locksai_total": "57.2",
-      "locksai_win_prob_home": "30%",
+      "locksai_margin": "Pittsburgh Panthers +7.4",
+      "locksai_total": "57.6",
+      "locksai_win_prob_home": "29%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 47F, wind 15 mph, precipitation 0.0 mm; spread +3.1 pts (home view, wind, trial); Weather: 15 mph wind (gusts 29), 47°F (outdoor, -2.3 pts total, trial)",
+      "weather_note": "kickoff forecast 46F, wind 15 mph, precipitation 0.0 mm; spread +2.7 pts (home view, wind, trial); Weather: 15 mph wind (gusts 27), 46°F (outdoor, -1.8 pts total, trial)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -348,7 +348,7 @@
       "locksai_win_prob_home": "55%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 49F, wind 8 mph, precipitation 0.0 mm; Weather: 8 mph wind (gusts 16), 49°F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 48F, wind 7 mph, precipitation 0.0 mm; Weather: 7 mph wind (gusts 14), 48°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -396,7 +396,7 @@
       "locksai_win_prob_home": "55%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 59F, wind 5 mph, precipitation 0.0 mm; Weather: 5 mph wind (gusts 9), 59°F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 59F, wind 5 mph, precipitation 0.0 mm; Weather: 5 mph wind (gusts 10), 59°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -420,7 +420,7 @@
       "locksai_win_prob_home": "57%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 63F, wind 1 mph, precipitation 0.0 mm; Weather: 1 mph wind (gusts 1), 63°F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 63F, wind 2 mph, precipitation 0.0 mm; Weather: 2 mph wind (gusts 1), 63°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -463,12 +463,12 @@
       "opener_source": "Action Network opener",
       "first_seen": "Dec 22, 5:02 AM PT",
       "moved": "spread New York Jets +6.5 to New York Jets -2.5; moneyline New York Jets 30% win chance (no-vig) to New York Jets 55% win chance (no-vig)",
-      "locksai_margin": "New York Jets +4.1",
+      "locksai_margin": "New York Jets +5.1",
       "locksai_total": "44.9",
-      "locksai_win_prob_home": "35%",
-      "injury_adj": "+0.2",
-      "injury_notes": "QB adj +0.0 pts (home view, trial): New England Patriots: QB Tommy DeVito starting (passing value 4.7 vs recent-starter level 5.4: the team rating was partly built with other QBs); -0.0 pts / non-QB injury adj +0.2 pts (home view, trial): New England Patriots non-QB injuries 1.32: A.J. Brown WR Injured Reserve (snap share 64%, 0.74), Harold Landry III LB Out (snap share 44%, 0.25), Caleb Lomu OT Injured Reserve (snap share 14%, 0.20) ; New York Jets non-QB injuries 1.16: Blake Freeland OT Injured Reserve (snap share 50%, 0.71), Tyler Baron DE Out (snap share 25%, 0.32), Dylan Parham G Quest...",
-      "weather_note": "kickoff forecast 48F, wind 4 mph, precipitation 0.0 mm; Weather: 1 mph wind (gusts 1), 48°F (outdoor, no total adjustment)",
+      "locksai_win_prob_home": "32%",
+      "injury_adj": "-0.8",
+      "injury_notes": "QB adj +0.0 pts (home view, trial): New England Patriots: QB Tommy DeVito starting (passing value 4.7 vs recent-starter level 5.4: the team rating was partly built with other QBs); -0.0 pts / non-QB injury adj -0.8 pts (home view, trial): New England Patriots non-QB injuries 0.33: Caleb Lomu OT Injured Reserve (snap share 14%, 0.20), TreVeyon Henderson RB Injured Reserve (snap share 25%, 0.13) ; New York Jets non-QB injuries 1.16: Blake Freeland OT Injured Reserve (snap share 50%, 0.71), Tyler Baron DE Out (snap share 25%, 0.32), Dylan Parham G Questionable (snap share 77%, 0.12)",
+      "weather_note": "kickoff forecast 48F, wind 4 mph, precipitation 0.0 mm; Weather: 5 mph wind (gusts 8), 45°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: QB injury, non-QB injuries; shadow control tracked"
     },
     {
@@ -492,7 +492,7 @@
       "locksai_win_prob_home": "44%",
       "injury_adj": "-1.4",
       "injury_notes": "QB adj +0.0 pts (home view, trial): Baltimore Ravens: QB Jacoby Brissett starting (passing value 5.3 vs recent-starter level 5.0: the team rating was partly built with other QBs); +0.0 pts / non-QB injury adj -1.4 pts (home view, trial): Cleveland Browns non-QB injuries 0.66: Tytus Howard OT Questionable (snap share 88%, 0.25), Tyson Campbell CB Questionable (snap share 89%, 0.20), Quincy Williams LB Questionable (snap share 88%, 0.10) ; Baltimore Ravens non-QB injuries 2.04: Rashod Bateman WR Out (snap share 78%, 0.80), Trey Hendrickson LB Injured Reserve (snap share 66%, 0.38), Devontez W...",
-      "weather_note": "kickoff forecast 47F, wind 6 mph, precipitation 0.0 mm; Weather: 6 mph wind (gusts 7), 48°F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 47F, wind 6 mph, precipitation 0.0 mm; Weather: 7 mph wind (gusts 11), 47°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: QB injury, non-QB injuries; shadow control tracked"
     },
     {
@@ -516,7 +516,7 @@
       "locksai_win_prob_home": "41%",
       "injury_adj": "+0.8",
       "injury_notes": "QB adj -0.0 pts (home view, trial): Miami Dolphins: QB Kyle McCord starting (passing value 4.4 vs recent-starter level 4.8: the team rating was partly built with other QBs); -0.0 pts / non-QB injury adj +0.8 pts (home view, trial): Los Angeles Chargers non-QB injuries 1.40: Isaiah World OT Out (snap share 50%, 0.71), Tre' Harris WR Questionable (snap share 73%, 0.20), Donte Jackson CB Questionable (snap share 67%, 0.19) ; Miami Dolphins non-QB injuries 0.60: Trey Moore LB Injured Reserve (snap share 50%, 0.29), Jonah Savaiinaea G Questionable (snap share 89%, 0.12), Dante Trader Jr. S Quest...",
-      "weather_note": "kickoff forecast 81F, wind 2 mph, precipitation 0.0 mm; Weather: 2 mph wind (gusts 2), 81°F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 83F, wind 8 mph, precipitation 0.0 mm; Weather: 8 mph wind (gusts 11), 83°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: QB injury, non-QB injuries; shadow control tracked"
     },
     {
@@ -588,7 +588,7 @@
       "locksai_win_prob_home": "48%",
       "injury_adj": "-0.6",
       "injury_notes": "QB adj -1.8 pts (home view, trial): Pittsburgh Steelers: QB Mason Rudolph out, expected starter Will Howard (passing value 4.6 vs recent-starter level 5.3 adj. net yds/dropback); -1.8 pts / non-QB injury adj +1.2 pts (home view, trial): Carolina Panthers non-QB injuries 2.43: Ikem Ekwonu OT Out (snap share 85%, 1.00), Jaycee Horn CB Injured Reserve (snap share 87%, 0.80), Devin Lloyd LB Doubtful (snap share 81%, 0.30) ; Pittsburgh Steelers non-QB injuries 1.24: Donte Kent CB Out (snap share 50%, 0.57), Mason McCormick G Injured Reserve (snap share 84%, 0.50), Keeanu Benton DT Questionable (...",
-      "weather_note": "kickoff forecast 42F, wind 6 mph, precipitation 0.1 mm; total -0.8 pts; Weather: 6 mph wind (gusts 17), 43°F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 42F, wind 6 mph, precipitation 0.1 mm; total -0.8 pts; Weather: 4 mph wind (gusts 5), 41°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: QB injury, non-QB injuries; shadow control tracked"
     },
     {
@@ -636,7 +636,7 @@
       "locksai_win_prob_home": "35%",
       "injury_adj": "+0.2",
       "injury_notes": "QB adj +0.0 pts (home view, trial): San Francisco 49ers: QB Brock Purdy starting (passing value 7.6 vs recent-starter level 7.4: the team rating was partly built with other QBs); +0.0 pts / non-QB injury adj +0.2 pts (home view, trial): San Francisco 49ers non-QB injuries 0.89: De'Zhaun Stribling WR Injured Reserve (snap share 32%, 0.37), Deommodore Lenoir CB Questionable (snap share 88%, 0.20), Mike Evans WR Questionable (snap share 63%, 0.18) ; Kansas City Chiefs non-QB injuries 0.72: Felix Anudike-Uzomah DE Doubtful (snap share 48%, 0.47), Jaylon Moore OT Questionable (snap share 79%, 0.25)",
-      "weather_note": "kickoff forecast 45F, wind 5 mph, precipitation 0.0 mm; total -0.1 pts; Weather: 6 mph wind (gusts 8), 45°F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 45F, wind 5 mph, precipitation 0.0 mm; total -0.1 pts; Weather: 8 mph wind (gusts 11), 45°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: QB injury, non-QB injuries; shadow control tracked"
     },
     {
@@ -669,22 +669,22 @@
       "tip_time": "2026-12-28T11:00-08:00",
       "lookahead": "yes",
       "days_ahead": "6",
-      "market_spread": "-2.5",
+      "market_spread": "-2",
       "open_spread": "-2.5",
       "market_total": "49.5",
       "open_total": "50.5",
-      "market_win_prob_home": "55%",
+      "market_win_prob_home": "54%",
       "open_win_prob_home": "55%",
       "books_quoted": "7",
       "opener_source": "Action Network opener",
       "first_seen": "Dec 9, 5:46 AM PT",
       "moved": "",
-      "locksai_margin": "Virginia Tech Hokies -4.9",
-      "locksai_total": "49.9",
-      "locksai_win_prob_home": "64%",
+      "locksai_margin": "Virginia Tech Hokies -3.8",
+      "locksai_total": "50.4",
+      "locksai_win_prob_home": "61%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 44F, wind 19 mph, precipitation 0.0 mm; total -0.2 pts; spread +5.4 pts (home view, wind, trial); Weather: 19 mph wind (gusts 35), 44°F (outdoor, -3.2 pts total, trial)",
+      "weather_note": "kickoff forecast 44F, wind 17 mph, precipitation 0.0 mm; total -0.2 pts; spread +4.2 pts (home view, wind, trial); Weather: 17 mph wind (gusts 32), 44°F (outdoor, -2.8 pts total, trial)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -703,12 +703,12 @@
       "opener_source": "Action Network opener",
       "first_seen": "Dec 9, 5:46 AM PT",
       "moved": "",
-      "locksai_margin": "Arizona Wildcats -4.2",
-      "locksai_total": "51.2",
-      "locksai_win_prob_home": "62%",
+      "locksai_margin": "Arizona Wildcats -2.4",
+      "locksai_total": "50.6",
+      "locksai_win_prob_home": "57%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 71F, wind 8 mph, precipitation 0.0 mm; Weather: 8 mph wind (gusts 8), 71°F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 68F, wind 13 mph, precipitation 0.0 mm; spread -1.8 pts (home view, wind, trial); Weather: 13 mph wind (gusts 12), 68°F (outdoor, -0.6 pts total, trial)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -727,11 +727,11 @@
       "opener_source": "Action Network opener",
       "first_seen": "Dec 22, 5:02 AM PT",
       "moved": "",
-      "locksai_margin": "Detroit Lions -7.4",
+      "locksai_margin": "Detroit Lions -6.7",
       "locksai_total": "51.2",
-      "locksai_win_prob_home": "76%",
-      "injury_adj": "-1.4",
-      "injury_notes": "non-QB injury adj -1.4 pts (home view, trial): New York Giants non-QB injuries 2.36: Chauncey Golston DE Injured Reserve (snap share 52%, 0.67), Bryan Hudson C Injured Reserve (snap share 100%, 0.50), Korie Black CB Injured Reserve (snap share 22%, 0.25) ; Detroit Lions non-QB injuries 3.77: Blake Miller OT Out (snap share 77%, 1.00), Penei Sewell OT Injured Reserve (snap share 75%, 1.00), Devin Cochran OT Out (snap share 46%, 0.66)",
+      "locksai_win_prob_home": "74%",
+      "injury_adj": "-2.1",
+      "injury_notes": "non-QB injury adj -2.1 pts (home view, trial): New York Giants non-QB injuries 1.69: Bryan Hudson C Injured Reserve (snap share 100%, 0.50), Korie Black CB Injured Reserve (snap share 22%, 0.25), Francis Mauigoa OT Questionable (snap share 99%, 0.25) ; Detroit Lions non-QB injuries 3.77: Blake Miller OT Out (snap share 77%, 1.00), Penei Sewell OT Injured Reserve (snap share 75%, 1.00), Devin Cochran OT Out (snap share 46%, 0.66)",
       "weather_note": "indoors (dome or closed roof): no weather effect; Weather: indoor (dome or closed roof), no weather adjustment",
       "model_trial": "trial adjustments live: QB injury, non-QB injuries; shadow control tracked"
     },
@@ -756,7 +756,7 @@
       "locksai_win_prob_home": "92%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 51F, wind 7 mph, precipitation 0.0 mm; Weather: 7 mph wind (gusts 9), 51°F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 49F, wind 7 mph, precipitation 0.0 mm; Weather: 7 mph wind (gusts 11), 49°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -780,7 +780,7 @@
       "locksai_win_prob_home": "30%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 66F, wind 8 mph, precipitation 0.0 mm; Weather: 8 mph wind (gusts 11), 66°F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 67F, wind 4 mph, precipitation 0.0 mm; Weather: 4 mph wind (gusts 6), 67°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -828,7 +828,7 @@
       "locksai_win_prob_home": "46%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 57F, wind 10 mph, precipitation 0.0 mm; Weather: 10 mph wind (gusts 17), 57°F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 57F, wind 6 mph, precipitation 0.0 mm; Weather: 6 mph wind (gusts 9), 57°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -852,7 +852,7 @@
       "locksai_win_prob_home": "52%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 43F, wind 6 mph, precipitation 0.0 mm; total -0.3 pts; Weather: 6 mph wind (gusts 7), 43°F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 44F, wind 6 mph, precipitation 0.0 mm; total -0.3 pts; Weather: 6 mph wind (gusts 8), 44°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -895,12 +895,12 @@
       "opener_source": "Action Network opener",
       "first_seen": "Dec 11, 1:06 AM PT",
       "moved": "",
-      "locksai_margin": "Nebraska Cornhuskers -0.3",
+      "locksai_margin": "Nebraska Cornhuskers +0.9",
       "locksai_total": "45.4",
-      "locksai_win_prob_home": "51%",
+      "locksai_win_prob_home": "47%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 67F, wind 8 mph, precipitation 0.5 mm; Weather: 8 mph wind (gusts 11), 67°F, rain 0.02 in/h (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 65F, wind 12 mph, precipitation 0.1 mm; spread -1.1 pts (home view, wind, trial); Weather: 12 mph wind (gusts 15), 65°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -924,7 +924,7 @@
       "locksai_win_prob_home": "66%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 57F, wind 2 mph, precipitation 0.0 mm; Weather: 2 mph wind (gusts 4), 57°F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 53F, wind 3 mph, precipitation 0.0 mm; Weather: 3 mph wind (gusts 5), 53°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -1063,12 +1063,12 @@
       "opener_source": "Action Network opener",
       "first_seen": "Dec 13, 1:11 AM PT",
       "moved": "spread Wisconsin Badgers +5.5 to Wisconsin Badgers +3; moneyline Wisconsin Badgers 31% win chance (no-vig) to Wisconsin Badgers 41% win chance (no-vig)",
-      "locksai_margin": "Wisconsin Badgers +1.3",
+      "locksai_margin": "Wisconsin Badgers +0.8",
       "locksai_total": "34.7",
-      "locksai_win_prob_home": "46%",
+      "locksai_win_prob_home": "48%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 64F, wind 6 mph, precipitation 0.0 mm; Weather: 6 mph wind (gusts 12), 64°F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 66F, wind 11 mph, precipitation 0.0 mm; spread +0.5 pts (home view, wind, trial); Weather: 11 mph wind (gusts 16), 66°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -1092,7 +1092,7 @@
       "locksai_win_prob_home": "53%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 60F, wind 6 mph, precipitation 0.0 mm; Weather: 6 mph wind (gusts 16), 60°F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 60F, wind 6 mph, precipitation 0.6 mm; Weather: 6 mph wind (gusts 18), 60°F, rain 0.02 in/h (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -1116,7 +1116,7 @@
       "locksai_win_prob_home": "76%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 71F, wind 7 mph, precipitation 0.0 mm; Weather: 7 mph wind (gusts 11), 71°F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 53F, wind 8 mph, precipitation 0.0 mm; Weather: 8 mph wind (gusts 9), 53°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -1135,12 +1135,12 @@
       "opener_source": "Action Network opener",
       "first_seen": "Dec 13, 1:11 AM PT",
       "moved": "",
-      "locksai_margin": "LSU Tigers -15.2",
-      "locksai_total": "55.3",
-      "locksai_win_prob_home": "87%",
+      "locksai_margin": "LSU Tigers -12.8",
+      "locksai_total": "52.3",
+      "locksai_win_prob_home": "83%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 52F, wind 4 mph, precipitation 0.0 mm; Weather: 4 mph wind (gusts 7), 52°F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 51F, wind 14 mph, precipitation 0.0 mm; spread -2.3 pts (home view, wind, trial); Weather: 14 mph wind (gusts 33), 51°F (outdoor, -3.0 pts total, trial)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     }
   ],
@@ -1185,8 +1185,8 @@
       "to": "New York Jets 55% win chance (no-vig)",
       "change": "+82% relative toward New York Jets",
       "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Moneyline: 58% of tickets and 84% of money on New England Patriots (money heavier than tickets: bigger bettors agree)",
-      "model_view": "locksAI New York Jets 35% vs market 55%; locksAI is against the move",
+      "public_vs_sharp": "Moneyline: 59% of tickets and 84% of money on New England Patriots (money heavier than tickets: bigger bettors agree)",
+      "model_view": "locksAI New York Jets 32% vs market 55%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "5"
     },
@@ -1231,7 +1231,7 @@
       "change": "-14 pts toward the under",
       "why": "No clear cause found (no injury or public-money explanation)",
       "public_vs_sharp": "Total: 59% of tickets and 59% of money on the over",
-      "model_view": "locksAI total 209.0; it agrees with the move (under side)",
+      "model_view": "locksAI total 209.1; it agrees with the move (under side)",
       "play_note": "Playbook (total move, all): following won 52.2% and fading 47.8% (n=774); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee.",
       "days_ahead": "3"
     },
@@ -1245,8 +1245,8 @@
       "to": "New York Jets -2.5",
       "change": "-9 pts toward New York Jets",
       "why": "crossed key number 3; reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Spread: 83% of tickets and 90% of money on New England Patriots",
-      "model_view": "locksAI has New York Jets +4.1 (market -2.5); locksAI is against the move",
+      "public_vs_sharp": "Spread: 84% of tickets and 90% of money on New England Patriots",
+      "model_view": "locksAI has New York Jets +5.1 (market -2.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "5"
     },
@@ -1320,7 +1320,7 @@
       "to": "Baltimore Ravens -2.5",
       "change": "+7.5 pts toward Cleveland Browns",
       "why": "crossed key numbers 3 and 7; public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 80% of tickets and 75% of money on Cleveland Browns",
+      "public_vs_sharp": "Spread: 81% of tickets and 76% of money on Cleveland Browns",
       "model_view": "locksAI has Baltimore Ravens +1.6 (market -2.5); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "5"
@@ -1335,7 +1335,7 @@
       "to": "Dallas Cowboys +4",
       "change": "+7 pts toward Jacksonville Jaguars",
       "why": "crossed key number 3; No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Spread: 58% of tickets and 45% of money on Jacksonville Jaguars (tickets heavier than money: bigger bettors lean Dallas Cowboys)",
+      "public_vs_sharp": "Spread: 59% of tickets and 45% of money on Jacksonville Jaguars (tickets heavier than money: bigger bettors lean Dallas Cowboys)",
       "model_view": "locksAI has Dallas Cowboys +9.6 (market +4); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "5"
@@ -1350,7 +1350,7 @@
       "to": "Pittsburgh Steelers +3",
       "change": "+6.5 pts toward Carolina Panthers",
       "why": "crossed key number 3; public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 66% of tickets and 65% of money on Carolina Panthers",
+      "public_vs_sharp": "Spread: 67% of tickets and 65% of money on Carolina Panthers",
       "model_view": "locksAI has Pittsburgh Steelers +0.5 (market +3); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "5"
@@ -1381,7 +1381,7 @@
       "change": "-9.5 pts toward the under",
       "why": "No clear cause found (no injury or public-money explanation)",
       "public_vs_sharp": "Total: 44% of tickets and 43% of money on the over",
-      "model_view": "locksAI total 223.7; it agrees with the move (under side)",
+      "model_view": "locksAI total 223.6; it agrees with the move (under side)",
       "play_note": "Playbook (total move, all): following won 52.2% and fading 47.8% (n=774); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee.",
       "days_ahead": "3"
     },
@@ -1396,7 +1396,7 @@
       "change": "+46% relative toward Minnesota Timberwolves",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
       "public_vs_sharp": "Moneyline: 77% of tickets and 54% of money on Oklahoma City Thunder (tickets heavier than money: bigger bettors lean Minnesota Timberwolves)",
-      "model_view": "locksAI Minnesota Timberwolves 56% vs market 59%; locksAI is against the move",
+      "model_view": "locksAI Minnesota Timberwolves 54% vs market 59%; locksAI is against the move",
       "play_note": "Playbook (moneyline move, sharp money): won 41.7% straight up; followed side's average closing no-vig chance 40.0%. Not a guarantee.",
       "days_ahead": "3"
     },
@@ -1411,7 +1411,7 @@
       "change": "-6 pts toward Los Angeles Lakers",
       "why": "reverse line movement (line moved against the side most tickets are on)",
       "public_vs_sharp": "Spread: 63% of tickets and 62% of money on Philadelphia 76ers",
-      "model_view": "locksAI has Los Angeles Lakers -9.7 (market -7.5); locksAI agrees with the move",
+      "model_view": "locksAI has Los Angeles Lakers -9.6 (market -7.5); locksAI agrees with the move",
       "play_note": "Playbook (spread move, reverse line movement): following at the new number won 53.1% (n=196), a small historical lean to follow. Not a guarantee.",
       "days_ahead": "3"
     },
@@ -1425,7 +1425,7 @@
       "to": "51.5",
       "change": "+9 pts toward the over",
       "why": "sharp-money signal (money % well above tickets % on that side); public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Total: 61% of tickets and 73% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "public_vs_sharp": "Total: 61% of tickets and 74% of money on the over (money heavier than tickets: bigger bettors lean the over)",
       "model_view": "locksAI total 54.8; it agrees with the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "5"
@@ -1440,10 +1440,25 @@
       "to": "Auburn Tigers -7.5",
       "change": "-6 pts toward Auburn Tigers",
       "why": "sharp-money signal (money % well above tickets % on that side); public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 64% of tickets and 90% of money on Auburn Tigers (money heavier than tickets: bigger bettors agree)",
+      "public_vs_sharp": "Spread: 65% of tickets and 90% of money on Auburn Tigers (money heavier than tickets: bigger bettors agree)",
       "model_view": "locksAI has Auburn Tigers +1.2 (market -7.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "8"
+    },
+    {
+      "sport": "NFL",
+      "game": "Cincinnati Bengals at Indianapolis Colts",
+      "detected_at": "Dec 22, 1:29 AM PT",
+      "tip_time": "2026-12-26T13:30-08:00",
+      "market": "spread",
+      "from": "Indianapolis Colts +1.5",
+      "to": "Indianapolis Colts +7",
+      "change": "+5.5 pts toward Cincinnati Bengals",
+      "why": "crossed key numbers 3 and 7; public side (most tickets are on the side the line moved toward)",
+      "public_vs_sharp": "Spread: 75% of tickets and 76% of money on Cincinnati Bengals",
+      "model_view": "locksAI has Indianapolis Colts +5.7 (market +7); locksAI is against the move",
+      "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
+      "days_ahead": "4"
     },
     {
       "sport": "NFL",
@@ -1457,21 +1472,6 @@
       "why": "public side (most tickets are on the side the line moved toward)",
       "public_vs_sharp": "Moneyline: 96% of tickets and 98% of money on Cincinnati Bengals",
       "model_view": "locksAI Indianapolis Colts 30% vs market 26%; locksAI is against the move",
-      "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
-      "days_ahead": "4"
-    },
-    {
-      "sport": "NFL",
-      "game": "Cincinnati Bengals at Indianapolis Colts",
-      "detected_at": "Dec 22, 1:29 AM PT",
-      "tip_time": "2026-12-26T13:30-08:00",
-      "market": "spread",
-      "from": "Indianapolis Colts +1.5",
-      "to": "Indianapolis Colts +7",
-      "change": "+5.5 pts toward Cincinnati Bengals",
-      "why": "crossed key numbers 3 and 7; public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 74% of tickets and 75% of money on Cincinnati Bengals",
-      "model_view": "locksAI has Indianapolis Colts +5.7 (market +7); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "4"
     },
@@ -1501,7 +1501,7 @@
       "change": "-8 pts toward the under",
       "why": "No clear cause found (no injury or public-money explanation)",
       "public_vs_sharp": "Total: 51% of tickets and 52% of money on the over",
-      "model_view": "locksAI total 224.1; it agrees with the move (under side)",
+      "model_view": "locksAI total 225.3; it agrees with the move (under side)",
       "play_note": "Playbook (total move, all): following won 52.2% and fading 47.8% (n=774); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee.",
       "days_ahead": "3"
     },
@@ -1521,21 +1521,6 @@
       "days_ahead": "3"
     },
     {
-      "sport": "NCAAF",
-      "game": "Louisville Cardinals at Auburn Tigers",
-      "detected_at": "Dec 10, 12:06 AM PT",
-      "tip_time": "2026-12-30T08:30-08:00",
-      "market": "moneyline",
-      "from": "Auburn Tigers 53% win chance (no-vig)",
-      "to": "Auburn Tigers 70% win chance (no-vig)",
-      "change": "+34% relative toward Auburn Tigers",
-      "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 95% of tickets and 96% of money on Auburn Tigers",
-      "model_view": "locksAI Auburn Tigers 46% vs market 70%; locksAI is against the move",
-      "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
-      "days_ahead": "8"
-    },
-    {
       "sport": "NFL",
       "game": "Washington Commanders at Minnesota Vikings",
       "detected_at": "Dec 22, 1:29 AM PT",
@@ -1545,7 +1530,7 @@
       "to": "Minnesota Vikings -7",
       "change": "-4.5 pts toward Minnesota Vikings",
       "why": "crossed key numbers 3 and 7; sharp-money signal (money % well above tickets % on that side); public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 73% of tickets and 85% of money on Minnesota Vikings (money heavier than tickets: bigger bettors agree)",
+      "public_vs_sharp": "Spread: 73% of tickets and 84% of money on Minnesota Vikings (money heavier than tickets: bigger bettors agree)",
       "model_view": "locksAI has Minnesota Vikings -8.5 (market -7); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "4"
@@ -1564,6 +1549,21 @@
       "model_view": "locksAI has Missouri Tigers -2.0 (market -3); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "9"
+    },
+    {
+      "sport": "NCAAF",
+      "game": "Louisville Cardinals at Auburn Tigers",
+      "detected_at": "Dec 10, 12:06 AM PT",
+      "tip_time": "2026-12-30T08:30-08:00",
+      "market": "moneyline",
+      "from": "Auburn Tigers 53% win chance (no-vig)",
+      "to": "Auburn Tigers 70% win chance (no-vig)",
+      "change": "+34% relative toward Auburn Tigers",
+      "why": "public side (most tickets are on the side the line moved toward)",
+      "public_vs_sharp": "Moneyline: 95% of tickets and 96% of money on Auburn Tigers",
+      "model_view": "locksAI Auburn Tigers 46% vs market 70%; locksAI is against the move",
+      "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
+      "days_ahead": "8"
     },
     {
       "sport": "NFL",
@@ -1620,8 +1620,8 @@
       "to": "Northwestern Wildcats -2.5",
       "change": "-4 pts toward Northwestern Wildcats",
       "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Spread: 58% of tickets and 62% of money on Northwestern Wildcats",
-      "model_view": "locksAI has Northwestern Wildcats -3.1 (market -2.5); locksAI agrees with the move",
+      "public_vs_sharp": "Spread: 58% of tickets and 61% of money on Northwestern Wildcats",
+      "model_view": "locksAI has Northwestern Wildcats -3.3 (market -2.5); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "4"
     },
@@ -1650,7 +1650,7 @@
       "to": "Clemson Tigers -2.5",
       "change": "-4 pts toward Clemson Tigers",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Spread: 68% of tickets and 49% of money on Oklahoma State Cowboys (tickets heavier than money: bigger bettors lean Clemson Tigers)",
+      "public_vs_sharp": "Spread: 68% of tickets and 48% of money on Oklahoma State Cowboys (tickets heavier than money: bigger bettors lean Clemson Tigers)",
       "model_view": "locksAI has Clemson Tigers +7.0 (market -2.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "7"
@@ -1666,7 +1666,7 @@
       "change": "+30% relative toward Wisconsin Badgers",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
       "public_vs_sharp": "Moneyline: 98% of tickets and 53% of money on Oklahoma Sooners (tickets heavier than money: bigger bettors lean Wisconsin Badgers)",
-      "model_view": "locksAI Wisconsin Badgers 46% vs market 41%; locksAI agrees with the move",
+      "model_view": "locksAI Wisconsin Badgers 48% vs market 41%; locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "11"
     },
@@ -1693,9 +1693,9 @@
       "market": "moneyline",
       "from": "Seattle Seahawks 50% win chance (no-vig)",
       "to": "Seattle Seahawks 63% win chance (no-vig)",
-      "change": "+27% relative toward Seattle Seahawks",
+      "change": "+26% relative toward Seattle Seahawks",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 79% of tickets and 71% of money on Seattle Seahawks",
+      "public_vs_sharp": "Moneyline: 80% of tickets and 70% of money on Seattle Seahawks (tickets heavier than money: bigger bettors lean Los Angeles Rams)",
       "model_view": "locksAI Seattle Seahawks 79% vs market 63%; locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
@@ -1714,21 +1714,6 @@
       "model_view": "locksAI North Carolina Tar Heels 55% vs market 67%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "4"
-    },
-    {
-      "sport": "NFL",
-      "game": "Green Bay Packers at Chicago Bears",
-      "detected_at": "Dec 22, 1:29 AM PT",
-      "tip_time": "2026-12-25T10:00-08:00",
-      "market": "moneyline",
-      "from": "Chicago Bears 52% win chance (no-vig)",
-      "to": "Chicago Bears 62% win chance (no-vig)",
-      "change": "+20% relative toward Chicago Bears",
-      "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 86% of tickets and 84% of money on Chicago Bears",
-      "model_view": "locksAI Chicago Bears 70% vs market 62%; locksAI agrees with the move",
-      "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
-      "days_ahead": "3"
     },
     {
       "sport": "NFL",
@@ -1770,7 +1755,7 @@
       "to": "46.5",
       "change": "-4 pts toward the under",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 70% of tickets and 65% of money on the over",
+      "public_vs_sharp": "Total: 70% of tickets and 66% of money on the over",
       "model_view": "locksAI total 42.5; it agrees with the move (under side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "4"
@@ -1785,7 +1770,7 @@
       "to": "49.5",
       "change": "-4 pts toward the under",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 65% of tickets and 79% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "public_vs_sharp": "Total: 65% of tickets and 77% of money on the over (money heavier than tickets: bigger bettors lean the over)",
       "model_view": "locksAI total 56.8; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "8"
@@ -1804,6 +1789,21 @@
       "model_view": "locksAI total 61.7; it agrees with the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "9"
+    },
+    {
+      "sport": "NFL",
+      "game": "Green Bay Packers at Chicago Bears",
+      "detected_at": "Dec 22, 1:29 AM PT",
+      "tip_time": "2026-12-25T10:00-08:00",
+      "market": "moneyline",
+      "from": "Chicago Bears 52% win chance (no-vig)",
+      "to": "Chicago Bears 62% win chance (no-vig)",
+      "change": "+19% relative toward Chicago Bears",
+      "why": "public side (most tickets are on the side the line moved toward)",
+      "public_vs_sharp": "Moneyline: 86% of tickets and 84% of money on Chicago Bears",
+      "model_view": "locksAI Chicago Bears 72% vs market 62%; locksAI agrees with the move",
+      "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
+      "days_ahead": "3"
     },
     {
       "sport": "NFL",
@@ -1830,8 +1830,8 @@
       "to": "Wisconsin Badgers +3",
       "change": "-2.5 pts toward Wisconsin Badgers",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Spread: 61% of tickets and 29% of money on Oklahoma Sooners (tickets heavier than money: bigger bettors lean Wisconsin Badgers)",
-      "model_view": "locksAI has Wisconsin Badgers +1.3 (market +3); locksAI agrees with the move",
+      "public_vs_sharp": "Spread: 62% of tickets and 31% of money on Oklahoma Sooners (tickets heavier than money: bigger bettors lean Wisconsin Badgers)",
+      "model_view": "locksAI has Wisconsin Badgers +0.8 (market +3); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "11"
     },
@@ -1845,7 +1845,7 @@
       "to": "UCF Knights 59% win chance (no-vig)",
       "change": "+16% relative toward UCF Knights",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 90% of tickets and 43% of money on UCF Knights (tickets heavier than money: bigger bettors lean Minnesota Golden Gophers)",
+      "public_vs_sharp": "Moneyline: 90% of tickets and 44% of money on UCF Knights (tickets heavier than money: bigger bettors lean Minnesota Golden Gophers)",
       "model_view": "locksAI UCF Knights 57% vs market 59%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "4"
@@ -1891,7 +1891,7 @@
       "change": "-3 pts toward the under",
       "why": "reverse line movement (line moved against the side most tickets are on)",
       "public_vs_sharp": "Total: 64% of tickets and 65% of money on the over",
-      "model_view": "locksAI total 225.5; it agrees with the move (under side)",
+      "model_view": "locksAI total 225.4; it agrees with the move (under side)",
       "play_note": "Playbook (total move, reverse line movement): following won 52.3% and fading 47.7% (n=377); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee.",
       "days_ahead": "3"
     },
@@ -1906,7 +1906,7 @@
       "change": "-2 pts toward Chicago Bears",
       "why": "crossed key number 3; public side (most tickets are on the side the line moved toward)",
       "public_vs_sharp": "Spread: 62% of tickets and 61% of money on Chicago Bears",
-      "model_view": "locksAI has Chicago Bears -5.7 (market -3.5); locksAI agrees with the move",
+      "model_view": "locksAI has Chicago Bears -6.2 (market -3.5); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
     },
@@ -1920,7 +1920,7 @@
       "to": "Seattle Seahawks -3.5",
       "change": "-2 pts toward Seattle Seahawks",
       "why": "crossed key number 3; No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Spread: 53% of tickets and 39% of money on Seattle Seahawks (tickets heavier than money: bigger bettors lean Los Angeles Rams)",
+      "public_vs_sharp": "Spread: 54% of tickets and 39% of money on Seattle Seahawks (tickets heavier than money: bigger bettors lean Los Angeles Rams)",
       "model_view": "locksAI has Seattle Seahawks -8.7 (market -3.5); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
@@ -1950,7 +1950,7 @@
       "to": "42.5",
       "change": "-3 pts toward the under",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 83% of tickets and 85% of money on the over",
+      "public_vs_sharp": "Total: 82% of tickets and 85% of money on the over",
       "model_view": "locksAI total 43.8; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "5"
@@ -1980,8 +1980,8 @@
       "to": "Tulane Green Wave +1.5",
       "change": "-2 pts toward Tulane Green Wave",
       "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Spread: 50% of tickets and 36% of money on Tulane Green Wave (tickets heavier than money: bigger bettors lean Wyoming Cowboys)",
-      "model_view": "locksAI has Tulane Green Wave +2.3 (market +1.5); locksAI is against the move",
+      "public_vs_sharp": "Spread: 51% of tickets and 65% of money on Wyoming Cowboys (money heavier than tickets: bigger bettors agree)",
+      "model_view": "locksAI has Tulane Green Wave +2.5 (market +1.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
     },
@@ -2010,7 +2010,7 @@
       "to": "42.5",
       "change": "-3 pts toward the under",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 90% of tickets and 94% of money on the over",
+      "public_vs_sharp": "Total: 91% of tickets and 94% of money on the over",
       "model_view": "locksAI total 49.7; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "9"
@@ -2025,7 +2025,7 @@
       "to": "55.5",
       "change": "-3 pts toward the under",
       "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Total: 50% of tickets and 63% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "public_vs_sharp": "Total: 51% of tickets and 64% of money on the over (money heavier than tickets: bigger bettors lean the over)",
       "model_view": "locksAI total 72.8; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "11"
@@ -2119,8 +2119,8 @@
       "side": "Los Angeles Lakers -7.5",
       "open_line": "Los Angeles Lakers -1.5",
       "current_line": "Los Angeles Lakers -7.5",
-      "locksai_line": "Los Angeles Lakers -9.7",
-      "gap": "8.2 pts at the open",
+      "locksai_line": "Los Angeles Lakers -9.6",
+      "gap": "8.1 pts at the open",
       "price": "-110",
       "still_available": "no, the line has moved toward locksAI",
       "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
@@ -2140,19 +2140,6 @@
     },
     {
       "sport": "NBA",
-      "game": "Oklahoma City Thunder at Minnesota Timberwolves",
-      "tip_time": "Fri Dec 25, 5:00 PM PT",
-      "side": "Minnesota Timberwolves -4.5",
-      "open_line": "Minnesota Timberwolves +4.5",
-      "current_line": "Minnesota Timberwolves -4.5",
-      "locksai_line": "Minnesota Timberwolves -1.8",
-      "gap": "6.3 pts at the open",
-      "price": "-108",
-      "still_available": "no, the line has moved toward locksAI",
-      "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
-    },
-    {
-      "sport": "NBA",
       "game": "San Antonio Spurs at New York Knicks",
       "tip_time": "Fri Dec 25, 9:00 AM PT",
       "side": "San Antonio Spurs -3.5",
@@ -2165,15 +2152,28 @@
       "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
     {
-      "sport": "NCAAF",
-      "game": "Iowa State Cyclones at LSU Tigers",
-      "tip_time": "Sat Jan 2, 4:30 PM PT",
-      "side": "LSU Tigers -7",
-      "open_line": "LSU Tigers -7.5",
-      "current_line": "LSU Tigers -7",
-      "locksai_line": "LSU Tigers -15.2",
-      "gap": "7.7 pts at the open",
-      "price": "-111",
+      "sport": "NBA",
+      "game": "Oklahoma City Thunder at Minnesota Timberwolves",
+      "tip_time": "Fri Dec 25, 5:00 PM PT",
+      "side": "Minnesota Timberwolves -4.5",
+      "open_line": "Minnesota Timberwolves +4.5",
+      "current_line": "Minnesota Timberwolves -4.5",
+      "locksai_line": "Minnesota Timberwolves -1.3",
+      "gap": "5.8 pts at the open",
+      "price": "-108",
+      "still_available": "no, the line has moved toward locksAI",
+      "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
+    },
+    {
+      "sport": "NFL",
+      "game": "Green Bay Packers at Chicago Bears",
+      "tip_time": "Fri Dec 25, 10:00 AM PT",
+      "side": "Chicago Bears -3.5",
+      "open_line": "Chicago Bears -1.5",
+      "current_line": "Chicago Bears -3.5",
+      "locksai_line": "Chicago Bears -6.2",
+      "gap": "4.7 pts at the open",
+      "price": "-107",
       "still_available": "yes",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
@@ -2200,19 +2200,6 @@
       "locksai_line": "Miami Dolphins +2.5",
       "gap": "4.5 pts at the open",
       "price": "-114",
-      "still_available": "no, the line has moved toward locksAI",
-      "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
-    },
-    {
-      "sport": "NFL",
-      "game": "Green Bay Packers at Chicago Bears",
-      "tip_time": "Fri Dec 25, 10:00 AM PT",
-      "side": "Chicago Bears -3.5",
-      "open_line": "Chicago Bears -1.5",
-      "current_line": "Chicago Bears -3.5",
-      "locksai_line": "Chicago Bears -5.7",
-      "gap": "4.2 pts at the open",
-      "price": "-107",
       "still_available": "no, the line has moved toward locksAI",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
@@ -2256,6 +2243,19 @@
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
     {
+      "sport": "NBA",
+      "game": "Denver Nuggets at Golden State Warriors",
+      "tip_time": "Fri Dec 25, 7:30 PM PT",
+      "side": "Golden State Warriors +1.5",
+      "open_line": "Golden State Warriors +2.5",
+      "current_line": "Golden State Warriors +1.5",
+      "locksai_line": "Golden State Warriors -2.0",
+      "gap": "4.5 pts at the open",
+      "price": "-115",
+      "still_available": "yes",
+      "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
+    },
+    {
       "sport": "NCAAF",
       "game": "Baylor Bears at Missouri Tigers",
       "tip_time": "Thu Dec 31, 4:30 PM PT",
@@ -2282,16 +2282,16 @@
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
     {
-      "sport": "NFL",
-      "game": "New York Giants at Detroit Lions",
-      "tip_time": "Mon Dec 28, 5:15 PM PT",
-      "side": "Detroit Lions -5.5",
-      "open_line": "Detroit Lions -4.5",
-      "current_line": "Detroit Lions -5.5",
-      "locksai_line": "Detroit Lions -7.4",
-      "gap": "2.9 pts at the open",
-      "price": "-110",
-      "still_available": "no, the line has moved toward locksAI",
+      "sport": "NCAAF",
+      "game": "Iowa State Cyclones at LSU Tigers",
+      "tip_time": "Sat Jan 2, 4:30 PM PT",
+      "side": "LSU Tigers -7",
+      "open_line": "LSU Tigers -7.5",
+      "current_line": "LSU Tigers -7",
+      "locksai_line": "LSU Tigers -12.8",
+      "gap": "5.3 pts at the open",
+      "price": "-111",
+      "still_available": "yes",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
     {
@@ -2301,9 +2301,22 @@
       "side": "Northwestern Wildcats -2.5",
       "open_line": "Northwestern Wildcats +1.5",
       "current_line": "Northwestern Wildcats -2.5",
-      "locksai_line": "Northwestern Wildcats -3.1",
-      "gap": "4.6 pts at the open",
+      "locksai_line": "Northwestern Wildcats -3.3",
+      "gap": "4.8 pts at the open",
       "price": "-110",
+      "still_available": "no, the line has moved toward locksAI",
+      "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
+    },
+    {
+      "sport": "NCAAF",
+      "game": "Oklahoma Sooners at Wisconsin Badgers",
+      "tip_time": "Sat Jan 2, 9:00 AM PT",
+      "side": "Wisconsin Badgers +3",
+      "open_line": "Wisconsin Badgers +5.5",
+      "current_line": "Wisconsin Badgers +3",
+      "locksai_line": "Wisconsin Badgers +0.8",
+      "gap": "4.7 pts at the open",
+      "price": "-114",
       "still_available": "no, the line has moved toward locksAI",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
@@ -2322,14 +2335,14 @@
     },
     {
       "sport": "NCAAF",
-      "game": "Oklahoma Sooners at Wisconsin Badgers",
-      "tip_time": "Sat Jan 2, 9:00 AM PT",
-      "side": "Wisconsin Badgers +3",
-      "open_line": "Wisconsin Badgers +5.5",
-      "current_line": "Wisconsin Badgers +3",
-      "locksai_line": "Wisconsin Badgers +1.3",
-      "gap": "4.2 pts at the open",
-      "price": "-114",
+      "game": "Duke Blue Devils at Arizona Wildcats",
+      "tip_time": "Mon Dec 28, 2:00 PM PT",
+      "side": "Duke Blue Devils +5.5",
+      "open_line": "Arizona Wildcats -6.5",
+      "current_line": "Arizona Wildcats -5.5",
+      "locksai_line": "Arizona Wildcats -2.4",
+      "gap": "4.1 pts at the open",
+      "price": "-111",
       "still_available": "no, the line has moved toward locksAI",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     }

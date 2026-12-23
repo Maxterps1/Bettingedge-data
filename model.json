@@ -1,24 +1,24 @@
 {
-  "updated_at": "2026-12-23T02:17:46Z",
+  "updated_at": "2026-12-23T06:02:01Z",
   "model": "locksAI",
   "record": {
-    "wins": 122,
-    "losses": 124,
+    "wins": 127,
+    "losses": 130,
     "pushes": 1,
     "last7": {
-      "wins": 75,
-      "losses": 55,
+      "wins": 80,
+      "losses": 61,
       "pushes": 1
     }
   },
   "flags": [
     {
-      "sport": "NCAAB",
-      "game": "Alabama State Hornets @ Hawai'i Rainbow Warriors",
-      "model_line": "-17.8",
-      "market_line": "-22.5",
-      "gap": 4.7,
-      "note": "spread (home view): model likes Alabama State Hornets; informational only, not a flagged play"
+      "sport": "NFL",
+      "game": "New England Patriots @ New York Jets",
+      "model_line": "+5.1",
+      "market_line": "-2.5",
+      "gap": 7.6,
+      "note": "spread (home view): model likes New England Patriots; informational only, not a flagged play"
     },
     {
       "sport": "NFL",
@@ -27,14 +27,6 @@
       "market_line": 42.5,
       "gap": 7.1,
       "note": "total: model likes the under; informational only, not a flagged play"
-    },
-    {
-      "sport": "NFL",
-      "game": "New England Patriots @ New York Jets",
-      "model_line": "+4.1",
-      "market_line": "-2.5",
-      "gap": 6.6,
-      "note": "spread (home view): model likes New England Patriots; informational only, not a flagged play"
     },
     {
       "sport": "NFL",
@@ -95,9 +87,9 @@
     {
       "sport": "NCAAF",
       "game": "UTSA Roadrunners @ Air Force Falcons",
-      "model_line": "+0.2",
+      "model_line": "-0.6",
       "market_line": "-8.5",
-      "gap": 8.7,
+      "gap": 7.9,
       "note": "spread (home view): model likes UTSA Roadrunners; informational only, not a flagged play"
     },
     {
@@ -126,11 +118,19 @@
     },
     {
       "sport": "NCAAF",
-      "game": "Marshall Thundering Herd @ Central Michigan Chippewas",
-      "model_line": 42.5,
-      "market_line": 48.5,
-      "gap": 6.0,
-      "note": "total: model likes the under; informational only, not a flagged play"
+      "game": "James Madison Dukes @ Pittsburgh Panthers",
+      "model_line": 57.6,
+      "market_line": 51.5,
+      "gap": 6.1,
+      "note": "total: model likes the over; informational only, not a flagged play"
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Alabama State Hornets @ Hawai'i Rainbow Warriors",
+      "model_line": "-17.8",
+      "market_line": "-22.5",
+      "gap": 4.7,
+      "note": "spread (home view): model likes Alabama State Hornets; informational only, not a flagged play"
     },
     {
       "sport": "NBA",
@@ -150,9 +150,9 @@
       "line": "131.5",
       "price": "-110",
       "book": "assumed -110 (under price not in feed)",
-      "model_total": "127.0",
+      "model_total": "126.8",
       "market_total": "131.5",
-      "gap": "4.5",
+      "gap": "4.7",
       "confidence": "low",
       "status": "unproven, tracking only"
     },
@@ -164,9 +164,9 @@
       "line": "146.5",
       "price": "-110",
       "book": "assumed -110 (under price not in feed)",
-      "model_total": "140.3",
+      "model_total": "141.1",
       "market_total": "146.5",
-      "gap": "6.2",
+      "gap": "5.4",
       "confidence": "low",
       "status": "unproven, tracking only; also a spotlight trial game"
     },
@@ -178,9 +178,9 @@
       "line": "142.5",
       "price": "-110",
       "book": "assumed -110 (under price not in feed)",
-      "model_total": "135.5",
+      "model_total": "135.8",
       "market_total": "142.5",
-      "gap": "7.0",
+      "gap": "6.7",
       "confidence": "low",
       "status": "unproven, tracking only; also a spotlight trial game"
     },
@@ -259,12 +259,12 @@
       "game": "Portland Trail Blazers at Boston Celtics",
       "tip_time": "2026-12-23T16:30-08:00",
       "side": "Under",
-      "line": "217.5",
+      "line": "216.5",
       "price": "-110",
       "book": "assumed -110 (under price not in feed)",
       "model_total": "215.7",
-      "market_total": "217.5",
-      "gap": "1.8",
+      "market_total": "216.5",
+      "gap": "0.8",
       "confidence": "low",
       "status": "trial: spotlight Under (public-overs game), low confidence, not proven; why: popular, public, moved_up"
     },
@@ -273,12 +273,12 @@
       "game": "Houston Rockets at Philadelphia 76ers",
       "tip_time": "2026-12-23T16:30-08:00",
       "side": "Under",
-      "line": "224.5",
+      "line": "225.5",
       "price": "-110",
       "book": "assumed -110 (under price not in feed)",
       "model_total": "223.3",
-      "market_total": "224.5",
-      "gap": "1.2",
+      "market_total": "225.5",
+      "gap": "2.2",
       "confidence": "low",
       "status": "trial: spotlight Under (public-overs game), low confidence, not proven; why: popular, national, primetime, public"
     },
@@ -287,26 +287,12 @@
       "game": "Utah Jazz at New York Knicks",
       "tip_time": "2026-12-23T16:30-08:00",
       "side": "Under",
-      "line": "221.5",
+      "line": "223.5",
       "price": "-110",
       "book": "assumed -110 (under price not in feed)",
-      "model_total": "219.0",
-      "market_total": "221.5",
-      "gap": "2.5",
-      "confidence": "low",
-      "status": "trial: spotlight Under (public-overs game), low confidence, not proven; why: popular, public, moved_up"
-    },
-    {
-      "sport": "NBA",
-      "game": "Minnesota Timberwolves at Milwaukee Bucks",
-      "tip_time": "2026-12-23T17:00-08:00",
-      "side": "Under",
-      "line": "229.5",
-      "price": "-110",
-      "book": "assumed -110 (under price not in feed)",
-      "model_total": "229.3",
-      "market_total": "229.5",
-      "gap": "0.2",
+      "model_total": "219.1",
+      "market_total": "223.5",
+      "gap": "4.4",
       "confidence": "low",
       "status": "trial: spotlight Under (public-overs game), low confidence, not proven; why: popular, public, moved_up"
     },
