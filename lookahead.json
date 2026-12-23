@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T01:44:43Z",
+  "updated_at": "2026-12-23T02:29:15Z",
   "note": "Week-ahead tracking, separate from games.json: games after tomorrow (UFC cards up to four weeks out) with the line when first seen, the opener where Action Network has one, the current line and locksAI's number where the model can make one. Books post NBA, NHL and NCAAB lines only a day or so ahead, so those sports mostly appear only once their lines are up. Information only, not picks. locksAI numbers for games more than a day out leave out injury and goalie news, and the football model has no injury model.",
   "horizon_days": {
     "NFL": "7",
@@ -79,12 +79,12 @@
       "opener_source": "Action Network opener",
       "first_seen": "Dec 22, 5:02 AM PT",
       "moved": "spread Philadelphia Eagles -2.5 to Philadelphia Eagles +7; moneyline Philadelphia Eagles 54% win chance (no-vig) to Philadelphia Eagles 25% win chance (no-vig)",
-      "locksai_margin": "Philadelphia Eagles +8.1",
-      "locksai_total": "38.3",
-      "locksai_win_prob_home": "23%",
-      "injury_adj": "+0.1",
-      "injury_notes": "QB adj -1.1 pts (home view, trial): Philadelphia Eagles: QB Joe Milton III doubtful, expected starter Tanner McKee (passing value 4.4 vs recent-starter level 4.9 adj. net yds/dropback); -1.1 pts / non-QB injury adj +1.1 pts (home view, trial): Houston Texans non-QB injuries 2.41: Dylan Horton DE Injured Reserve (snap share 33%, 0.42), Ed Ingram G Doubtful (snap share 76%, 0.38), Will Anderson Jr. DE Questionable (snap share 67%, 0.21) ; Philadelphia Eagles non-QB injuries 1.27: Riq Woolen CB Questionable (snap share 88%, 0.20), Darius Cooper WR Questionable (snap share 76%, 0.20), Landon Di...",
-      "weather_note": "kickoff forecast 51F, wind 12 mph, precipitation 4.0 mm; total -1.4 pts; Weather: 11 mph wind (gusts 26), 51°F, rain 0.16 in/h (outdoor, -3.1 pts total, trial)",
+      "locksai_margin": "Philadelphia Eagles +9.0",
+      "locksai_total": "37.2",
+      "locksai_win_prob_home": "20%",
+      "injury_adj": "-0.8",
+      "injury_notes": "QB adj -1.1 pts (home view, trial): Philadelphia Eagles: QB Joe Milton III doubtful, expected starter Tanner McKee (passing value 4.4 vs recent-starter level 4.9 adj. net yds/dropback); -1.1 pts / non-QB injury adj +0.2 pts (home view, trial): Houston Texans non-QB injuries 1.49: Dylan Horton DE Injured Reserve (snap share 33%, 0.42), Ed Ingram G Doubtful (snap share 76%, 0.38), Dominique Robinson DE Injured Reserve (snap share 12%, 0.16) ; Philadelphia Eagles non-QB injuries 1.27: Darius Cooper WR Questionable (snap share 76%, 0.20), Riq Woolen CB Questionable (snap share 88%, 0.20), Lando...",
+      "weather_note": "kickoff forecast 51F, wind 17 mph, precipitation 5.0 mm; total -0.9 pts; Weather: 15 mph wind (gusts 30), 52°F, rain 0.20 in/h (outdoor, -4.2 pts total, trial)",
       "model_trial": "trial adjustments live: QB injury, non-QB injuries; shadow control tracked"
     },
     {
@@ -97,12 +97,12 @@
       "open_spread": "+1.5",
       "market_total": "214.5",
       "open_total": "228.5",
-      "market_win_prob_home": "42%",
+      "market_win_prob_home": "41%",
       "open_win_prob_home": "49%",
       "books_quoted": "10",
       "opener_source": "Action Network opener",
       "first_seen": "Dec 21, 12:47 AM PT",
-      "moved": "spread New York Knicks +1.5 to New York Knicks +3.5; total 228.5 to 214.5; moneyline New York Knicks 49% win chance (no-vig) to New York Knicks 42% win chance (no-vig)",
+      "moved": "spread New York Knicks +1.5 to New York Knicks +3.5; total 228.5 to 214.5; moneyline New York Knicks 49% win chance (no-vig) to New York Knicks 41% win chance (no-vig)",
       "locksai_margin": "New York Knicks +7.3",
       "locksai_total": "209.0",
       "locksai_win_prob_home": "28%",
@@ -132,7 +132,7 @@
       "locksai_win_prob_home": "70%",
       "injury_adj": "+0.6",
       "injury_notes": "non-QB injury adj +0.6 pts (home view, trial): Green Bay Packers non-QB injuries 2.70: Collin Oliver DE Injured Reserve (snap share 46%, 0.59), Brandon Cisse CB Doubtful (snap share 56%, 0.48), Tucker Kraft TE Injured Reserve (snap share 78%, 0.45) ; Chicago Bears non-QB injuries 2.10: Kyler Gordon CB Doubtful (snap share 57%, 0.49), Coby Bryant S Injured Reserve (snap share 92%, 0.45), Austin Booker DE Questionable (snap share 68%, 0.22)",
-      "weather_note": "kickoff forecast 34F, wind 13 mph, precipitation 0.0 mm; total -2.9 pts; Weather: 14 mph wind (gusts 30), 34°F (outdoor, -2.5 pts total, trial)",
+      "weather_note": "kickoff forecast 34F, wind 14 mph, precipitation 0.0 mm; total -2.9 pts; Weather: 14 mph wind (gusts 30), 34°F (outdoor, -2.5 pts total, trial)",
       "model_trial": "trial adjustments live: QB injury, non-QB injuries; shadow control tracked"
     },
     {
@@ -175,11 +175,11 @@
       "opener_source": "Action Network opener",
       "first_seen": "Dec 22, 5:02 AM PT",
       "moved": "spread Denver Broncos +1.5 to Denver Broncos +3; total 46.5 to 52.5",
-      "locksai_margin": "Denver Broncos +4.0",
+      "locksai_margin": "Denver Broncos +3.6",
       "locksai_total": "51.5",
-      "locksai_win_prob_home": "35%",
-      "injury_adj": "+0.1",
-      "injury_notes": "non-QB injury adj +0.1 pts (home view, trial): Buffalo Bills non-QB injuries 1.04: Dee Alford CB Injured Reserve (snap share 39%, 0.45), Joshua Palmer WR Injured Reserve (snap share 31%, 0.36), Landon Jackson DE Questionable (snap share 30%, 0.10) ; Denver Broncos non-QB injuries 0.89: Caleb Lohner TE Injured Reserve (snap share 50%, 0.32), Mike McGlinchey OT Questionable (snap share 79%, 0.25), Eyioma Uwazurike DE Questionable (snap share 46%, 0.15)",
+      "locksai_win_prob_home": "37%",
+      "injury_adj": "+0.5",
+      "injury_notes": "non-QB injury adj +0.5 pts (home view, trial): Buffalo Bills non-QB injuries 1.40: Dee Alford CB Injured Reserve (snap share 39%, 0.45), Joshua Palmer WR Injured Reserve (snap share 31%, 0.36), Zane Durant DT Injured Reserve (snap share 50%, 0.36) ; Denver Broncos non-QB injuries 0.89: Caleb Lohner TE Injured Reserve (snap share 50%, 0.32), Mike McGlinchey OT Questionable (snap share 79%, 0.25), Eyioma Uwazurike DE Questionable (snap share 46%, 0.15)",
       "weather_note": "kickoff forecast 48F, wind 3 mph, precipitation 0.0 mm; Weather: 4 mph wind (gusts 7), 46°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: QB injury, non-QB injuries; shadow control tracked"
     },
@@ -203,7 +203,7 @@
       "locksai_total": "223.7",
       "locksai_win_prob_home": "78%",
       "injury_adj": "+0.7",
-      "injury_notes": "injury adj +0.74 not applied (replaced by the NBA lineup-ratings trial): Philadelphia 76ers: Joel Embiid (Not on report, missed last 1 game (estimate), -0.7 pts); Philadelphia 76ers: Labaron Philon Jr. (Not on report, missed last 2 games (estimate), -0.1 pts); Philadelphia 76ers: Justin Edwards (Not on report, missed last 2 games (estimate), -0.0 pts); Los Angeles Lakers: Adou Thiero (GTD, -0.0 pts)",
+      "injury_notes": "injury adj +0.70 not applied (replaced by the NBA lineup-ratings trial): Philadelphia 76ers: Joel Embiid (Not on report, missed last 1 game (estimate), -0.7 pts); Philadelphia 76ers: Labaron Philon Jr. (Not on report, missed last 2 games (estimate), -0.1 pts); Los Angeles Lakers: Adou Thiero (Not on report, missed last 2 games (estimate), -0.0 pts); Philadelphia 76ers: Justin Edwards (Not on report, missed last 2 games (estimate), -0.0 pts)",
       "weather_note": "",
       "model_trial": "trial adjustments live: NBA lineup ratings (includes injuries); shadow control tracked"
     },
@@ -247,12 +247,12 @@
       "opener_source": "Action Network opener",
       "first_seen": "Dec 22, 5:02 AM PT",
       "moved": "spread Seattle Seahawks -1.5 to Seattle Seahawks -3.5; total 46.5 to 40.5; moneyline Seattle Seahawks 50% win chance (no-vig) to Seattle Seahawks 63% win chance (no-vig)",
-      "locksai_margin": "Seattle Seahawks -7.9",
+      "locksai_margin": "Seattle Seahawks -8.7",
       "locksai_total": "36.2",
-      "locksai_win_prob_home": "77%",
-      "injury_adj": "+2.0",
-      "injury_notes": "non-QB injury adj +2.0 pts (home view, trial): Los Angeles Rams non-QB injuries 2.93: Warren McClendon Jr. OT Injured Reserve (snap share 99%, 1.00), Davante Adams WR Injured Reserve (snap share 81%, 0.80), Puka Nacua WR Injured Reserve (snap share 91%, 0.80) ; Seattle Seahawks non-QB injuries 0.95: Ty Okada S Out (snap share 92%, 0.45), Josh Jobe CB Questionable (snap share 86%, 0.20), Nehemiah Pritchett CB Questionable (snap share 28%, 0.08)",
-      "weather_note": "kickoff forecast 41F, wind 4 mph, precipitation 0.0 mm; total -1.1 pts; Weather: 5 mph wind (gusts 7), 42°F (outdoor, no total adjustment)",
+      "locksai_win_prob_home": "79%",
+      "injury_adj": "+2.8",
+      "injury_notes": "non-QB injury adj +2.8 pts (home view, trial): Los Angeles Rams non-QB injuries 3.23: Warren McClendon Jr. OT Injured Reserve (snap share 99%, 1.00), Davante Adams WR Injured Reserve (snap share 81%, 0.80), Puka Nacua WR Injured Reserve (snap share 91%, 0.80) ; Seattle Seahawks non-QB injuries 0.47: Josh Jobe CB Questionable (snap share 86%, 0.20), Quenton Nelson G Questionable (snap share 96%, 0.12), Zach Charbonnet RB Questionable (snap share 59%, 0.07)",
+      "weather_note": "kickoff forecast 42F, wind 5 mph, precipitation 0.0 mm; total -1.0 pts; Weather: 5 mph wind (gusts 7), 42°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: QB injury, non-QB injuries; shadow control tracked"
     },
     {
@@ -271,11 +271,11 @@
       "opener_source": "Action Network opener",
       "first_seen": "Dec 21, 12:47 AM PT",
       "moved": "",
-      "locksai_margin": "Golden State Warriors +1.1",
+      "locksai_margin": "Golden State Warriors +1.4",
       "locksai_total": "229.6",
-      "locksai_win_prob_home": "47%",
-      "injury_adj": "-0.4",
-      "injury_notes": "injury adj -0.36 not applied (replaced by the NBA lineup-ratings trial): Golden State Warriors: De'Anthony Melton (Not on report, missed last 3 games (estimate), -0.5 pts); Denver Nuggets: Aaron Gordon (Not on report, missed last 3 games (estimate), -0.3 pts); Denver Nuggets: Trevon Brazile (GTD, -0.2 pts); Golden State Warriors: LJ Cryer (Not on report, missed last 2 games (estimate), -0.1 pts)",
+      "locksai_win_prob_home": "46%",
+      "injury_adj": "-0.3",
+      "injury_notes": "injury adj -0.29 not applied (replaced by the NBA lineup-ratings trial): Golden State Warriors: De'Anthony Melton (Not on report, missed last 3 games (estimate), -0.5 pts); Denver Nuggets: Aaron Gordon (Not on report, missed last 3 games (estimate), -0.3 pts); Denver Nuggets: Trevon Brazile (Not on report, missed last 2 games (estimate), -0.3 pts); Golden State Warriors: LJ Cryer (Not on report, missed last 2 games (estimate), -0.1 pts)",
       "weather_note": "",
       "model_trial": "trial adjustments live: NBA lineup ratings (includes injuries); shadow control tracked"
     },
@@ -367,11 +367,11 @@
       "opener_source": "Action Network opener",
       "first_seen": "Dec 22, 5:02 AM PT",
       "moved": "spread Indianapolis Colts +1.5 to Indianapolis Colts +7; moneyline Indianapolis Colts 47% win chance (no-vig) to Indianapolis Colts 26% win chance (no-vig)",
-      "locksai_margin": "Indianapolis Colts +6.1",
+      "locksai_margin": "Indianapolis Colts +5.7",
       "locksai_total": "49.5",
-      "locksai_win_prob_home": "28%",
-      "injury_adj": "-1.8",
-      "injury_notes": "QB adj +0.3 pts (home view, trial): Cincinnati Bengals: QB Joe Burrow questionable, expected starter Joe Flacco (passing value 5.1 vs recent-starter level 6.9 adj. net yds/dropback), 25% weight; -0.3 pts / non-QB injury adj -2.0 pts (home view, trial): Cincinnati Bengals non-QB injuries 0.75: Cedric Johnson DE Out (snap share 22%, 0.28), Swayze Bozeman LB Out (snap share 32%, 0.18), Colbie Young WR Questionable (snap share 45%, 0.13) ; Indianapolis Colts non-QB injuries 2.80: Sauce Gardner CB Injured Reserve (snap share 74%, 0.80), Alec Pierce WR Injured Reserve (snap share 42%, 0.49), Grov...",
+      "locksai_win_prob_home": "30%",
+      "injury_adj": "-1.4",
+      "injury_notes": "QB adj +0.3 pts (home view, trial): Cincinnati Bengals: QB Joe Burrow questionable, expected starter Joe Flacco (passing value 5.1 vs recent-starter level 6.9 adj. net yds/dropback), 25% weight; -0.3 pts / non-QB injury adj -1.6 pts (home view, trial): Cincinnati Bengals non-QB injuries 0.75: Cedric Johnson DE Out (snap share 22%, 0.28), Swayze Bozeman LB Out (snap share 32%, 0.18), Colbie Young WR Questionable (snap share 45%, 0.13) ; Indianapolis Colts non-QB injuries 2.40: Alec Pierce WR Injured Reserve (snap share 42%, 0.49), Grover Stewart DT Injured Reserve (snap share 57%, 0.41), Ake...",
       "weather_note": "indoors (dome or closed roof): no weather effect; Weather: indoor (dome or closed roof), no weather adjustment",
       "model_trial": "trial adjustments live: QB injury, non-QB injuries; shadow control tracked"
     },
@@ -492,7 +492,7 @@
       "locksai_win_prob_home": "44%",
       "injury_adj": "-1.4",
       "injury_notes": "QB adj +0.0 pts (home view, trial): Baltimore Ravens: QB Jacoby Brissett starting (passing value 5.3 vs recent-starter level 5.0: the team rating was partly built with other QBs); +0.0 pts / non-QB injury adj -1.4 pts (home view, trial): Cleveland Browns non-QB injuries 0.66: Tytus Howard OT Questionable (snap share 88%, 0.25), Tyson Campbell CB Questionable (snap share 89%, 0.20), Quincy Williams LB Questionable (snap share 88%, 0.10) ; Baltimore Ravens non-QB injuries 2.04: Rashod Bateman WR Out (snap share 78%, 0.80), Trey Hendrickson LB Injured Reserve (snap share 66%, 0.38), Devontez W...",
-      "weather_note": "kickoff forecast 52F, wind 1 mph, precipitation 0.0 mm; Weather: 6 mph wind (gusts 7), 48°F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 47F, wind 6 mph, precipitation 0.0 mm; Weather: 6 mph wind (gusts 7), 48°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: QB injury, non-QB injuries; shadow control tracked"
     },
     {
@@ -511,12 +511,12 @@
       "opener_source": "Action Network opener",
       "first_seen": "Dec 22, 5:02 AM PT",
       "moved": "spread Miami Dolphins +7 to Miami Dolphins +4.5; total 45.5 to 41.5; moneyline Miami Dolphins 24% win chance (no-vig) to Miami Dolphins 34% win chance (no-vig)",
-      "locksai_margin": "Miami Dolphins +3.2",
+      "locksai_margin": "Miami Dolphins +2.5",
       "locksai_total": "40.5",
-      "locksai_win_prob_home": "38%",
-      "injury_adj": "+0.1",
-      "injury_notes": "QB adj -0.0 pts (home view, trial): Miami Dolphins: QB Kyle McCord starting (passing value 4.4 vs recent-starter level 4.8: the team rating was partly built with other QBs); -0.0 pts / non-QB injury adj +0.1 pts (home view, trial): Los Angeles Chargers non-QB injuries 0.69: Tre' Harris WR Questionable (snap share 73%, 0.20), Donte Jackson CB Questionable (snap share 67%, 0.19), Kimani Vidal RB Doubtful (snap share 35%, 0.13) ; Miami Dolphins non-QB injuries 0.60: Trey Moore LB Injured Reserve (snap share 50%, 0.29), Jonah Savaiinaea G Questionable (snap share 89%, 0.12), Dante Trader Jr. S...",
-      "weather_note": "kickoff forecast 76F, wind 12 mph, precipitation 0.2 mm; total +0.2 pts; Weather: 2 mph wind (gusts 2), 81°F (outdoor, no total adjustment)",
+      "locksai_win_prob_home": "41%",
+      "injury_adj": "+0.8",
+      "injury_notes": "QB adj -0.0 pts (home view, trial): Miami Dolphins: QB Kyle McCord starting (passing value 4.4 vs recent-starter level 4.8: the team rating was partly built with other QBs); -0.0 pts / non-QB injury adj +0.8 pts (home view, trial): Los Angeles Chargers non-QB injuries 1.40: Isaiah World OT Out (snap share 50%, 0.71), Tre' Harris WR Questionable (snap share 73%, 0.20), Donte Jackson CB Questionable (snap share 67%, 0.19) ; Miami Dolphins non-QB injuries 0.60: Trey Moore LB Injured Reserve (snap share 50%, 0.29), Jonah Savaiinaea G Questionable (snap share 89%, 0.12), Dante Trader Jr. S Quest...",
+      "weather_note": "kickoff forecast 81F, wind 2 mph, precipitation 0.0 mm; Weather: 2 mph wind (gusts 2), 81°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: QB injury, non-QB injuries; shadow control tracked"
     },
     {
@@ -535,11 +535,11 @@
       "opener_source": "Action Network opener",
       "first_seen": "Dec 22, 5:02 AM PT",
       "moved": "",
-      "locksai_margin": "New Orleans Saints -10.1",
+      "locksai_margin": "New Orleans Saints -10.0",
       "locksai_total": "50.1",
-      "locksai_win_prob_home": "83%",
-      "injury_adj": "+2.1",
-      "injury_notes": "QB adj +0.0 pts (home view, trial): Arizona Cardinals: QB Carson Beck starting (passing value 4.3 vs recent-starter level 4.7: the team rating was partly built with other QBs); -0.0 pts; New Orleans Saints: QB Spencer Rattler starting (passing value 4.8 vs recent-starter level 5.1: the team rating was partly built with other QBs); -0.0 pts / non-QB injury adj +2.1 pts (home view, trial): Arizona Cardinals non-QB injuries 2.46: Jayden Williams OT Out (snap share 84%, 1.00), Hjalte Froholdt C Out (snap share 76%, 0.50), L.J. Collier DE Out (snap share 39%, 0.50) ; New Orleans Saints non-QB in...",
+      "locksai_win_prob_home": "82%",
+      "injury_adj": "+2.0",
+      "injury_notes": "QB adj +0.0 pts (home view, trial): Arizona Cardinals: QB Carson Beck starting (passing value 4.3 vs recent-starter level 4.7: the team rating was partly built with other QBs); -0.0 pts; New Orleans Saints: QB Spencer Rattler starting (passing value 4.8 vs recent-starter level 5.1: the team rating was partly built with other QBs); -0.0 pts / non-QB injury adj +2.0 pts (home view, trial): Arizona Cardinals non-QB injuries 2.46: Jayden Williams OT Out (snap share 84%, 1.00), Hjalte Froholdt C Out (snap share 76%, 0.50), L.J. Collier DE Out (snap share 39%, 0.50) ; New Orleans Saints non-QB in...",
       "weather_note": "indoors (dome or closed roof): no weather effect; Weather: indoor (dome or closed roof), no weather adjustment",
       "model_trial": "trial adjustments live: QB injury, non-QB injuries; shadow control tracked"
     },
@@ -588,7 +588,7 @@
       "locksai_win_prob_home": "48%",
       "injury_adj": "-0.6",
       "injury_notes": "QB adj -1.8 pts (home view, trial): Pittsburgh Steelers: QB Mason Rudolph out, expected starter Will Howard (passing value 4.6 vs recent-starter level 5.3 adj. net yds/dropback); -1.8 pts / non-QB injury adj +1.2 pts (home view, trial): Carolina Panthers non-QB injuries 2.43: Ikem Ekwonu OT Out (snap share 85%, 1.00), Jaycee Horn CB Injured Reserve (snap share 87%, 0.80), Devin Lloyd LB Doubtful (snap share 81%, 0.30) ; Pittsburgh Steelers non-QB injuries 1.24: Donte Kent CB Out (snap share 50%, 0.57), Mason McCormick G Injured Reserve (snap share 84%, 0.50), Keeanu Benton DT Questionable (...",
-      "weather_note": "kickoff forecast 44F, wind 3 mph, precipitation 0.1 mm; total -0.3 pts; Weather: 6 mph wind (gusts 17), 43°F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 42F, wind 6 mph, precipitation 0.1 mm; total -0.8 pts; Weather: 6 mph wind (gusts 17), 43°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: QB injury, non-QB injuries; shadow control tracked"
     },
     {
@@ -636,7 +636,7 @@
       "locksai_win_prob_home": "35%",
       "injury_adj": "+0.2",
       "injury_notes": "QB adj +0.0 pts (home view, trial): San Francisco 49ers: QB Brock Purdy starting (passing value 7.6 vs recent-starter level 7.4: the team rating was partly built with other QBs); +0.0 pts / non-QB injury adj +0.2 pts (home view, trial): San Francisco 49ers non-QB injuries 0.89: De'Zhaun Stribling WR Injured Reserve (snap share 32%, 0.37), Deommodore Lenoir CB Questionable (snap share 88%, 0.20), Mike Evans WR Questionable (snap share 63%, 0.18) ; Kansas City Chiefs non-QB injuries 0.72: Felix Anudike-Uzomah DE Doubtful (snap share 48%, 0.47), Jaylon Moore OT Questionable (snap share 79%, 0.25)",
-      "weather_note": "kickoff forecast 47F, wind 9 mph, precipitation 0.0 mm; Weather: 6 mph wind (gusts 8), 45°F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 45F, wind 5 mph, precipitation 0.0 mm; total -0.1 pts; Weather: 6 mph wind (gusts 8), 45°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: QB injury, non-QB injuries; shadow control tracked"
     },
     {
@@ -852,7 +852,7 @@
       "locksai_win_prob_home": "52%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 42F, wind 7 mph, precipitation 0.0 mm; total -0.5 pts; Weather: 6 mph wind (gusts 7), 43°F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 43F, wind 6 mph, precipitation 0.0 mm; total -0.3 pts; Weather: 6 mph wind (gusts 7), 43°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -1140,7 +1140,7 @@
       "locksai_win_prob_home": "87%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 60F, wind 4 mph, precipitation 0.7 mm; Weather: 4 mph wind (gusts 7), 52°F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 52F, wind 4 mph, precipitation 0.0 mm; Weather: 4 mph wind (gusts 7), 52°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     }
   ],
@@ -1185,7 +1185,7 @@
       "to": "New York Jets 55% win chance (no-vig)",
       "change": "+82% relative toward New York Jets",
       "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Moneyline: 55% of tickets and 84% of money on New England Patriots (money heavier than tickets: bigger bettors agree)",
+      "public_vs_sharp": "Moneyline: 56% of tickets and 84% of money on New England Patriots (money heavier than tickets: bigger bettors agree)",
       "model_view": "locksAI New York Jets 35% vs market 55%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "5"
@@ -1215,8 +1215,8 @@
       "to": "Philadelphia Eagles +7",
       "change": "+9.5 pts toward Houston Texans",
       "why": "crossed key numbers 3 and 7; No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Spread: 51% of tickets and 44% of money on Philadelphia Eagles",
-      "model_view": "locksAI has Philadelphia Eagles +8.1 (market +7); locksAI agrees with the move",
+      "public_vs_sharp": "Spread: 50% of tickets and 43% of money on Philadelphia Eagles",
+      "model_view": "locksAI has Philadelphia Eagles +9.0 (market +7); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
     },
@@ -1245,7 +1245,7 @@
       "to": "New York Jets -2.5",
       "change": "-9 pts toward New York Jets",
       "why": "crossed key number 3; reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Spread: 82% of tickets and 89% of money on New England Patriots",
+      "public_vs_sharp": "Spread: 83% of tickets and 90% of money on New England Patriots",
       "model_view": "locksAI has New York Jets +4.1 (market -2.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "5"
@@ -1276,7 +1276,7 @@
       "change": "+64% relative toward Houston Texans",
       "why": "public side (most tickets are on the side the line moved toward)",
       "public_vs_sharp": "Moneyline: 67% of tickets and 70% of money on Houston Texans",
-      "model_view": "locksAI Philadelphia Eagles 23% vs market 25%; locksAI agrees with the move",
+      "model_view": "locksAI Philadelphia Eagles 20% vs market 25%; locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
     },
@@ -1425,7 +1425,7 @@
       "to": "51.5",
       "change": "+9 pts toward the over",
       "why": "sharp-money signal (money % well above tickets % on that side); public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Total: 61% of tickets and 74% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "public_vs_sharp": "Total: 62% of tickets and 74% of money on the over (money heavier than tickets: bigger bettors lean the over)",
       "model_view": "locksAI total 54.8; it agrees with the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "5"
@@ -1453,10 +1453,10 @@
       "market": "moneyline",
       "from": "Indianapolis Colts 47% win chance (no-vig)",
       "to": "Indianapolis Colts 26% win chance (no-vig)",
-      "change": "+42% relative toward Cincinnati Bengals",
+      "change": "+41% relative toward Cincinnati Bengals",
       "why": "public side (most tickets are on the side the line moved toward)",
       "public_vs_sharp": "Moneyline: 96% of tickets and 98% of money on Cincinnati Bengals",
-      "model_view": "locksAI Indianapolis Colts 28% vs market 26%; locksAI is against the move",
+      "model_view": "locksAI Indianapolis Colts 30% vs market 26%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "4"
     },
@@ -1470,8 +1470,8 @@
       "to": "Indianapolis Colts +7",
       "change": "+5.5 pts toward Cincinnati Bengals",
       "why": "crossed key numbers 3 and 7; public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 73% of tickets and 74% of money on Cincinnati Bengals",
-      "model_view": "locksAI has Indianapolis Colts +6.1 (market +7); locksAI is against the move",
+      "public_vs_sharp": "Spread: 74% of tickets and 75% of money on Cincinnati Bengals",
+      "model_view": "locksAI has Indianapolis Colts +5.7 (market +7); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "4"
     },
@@ -1485,8 +1485,8 @@
       "to": "Miami Dolphins 34% win chance (no-vig)",
       "change": "+40% relative toward Miami Dolphins",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Moneyline: 89% of tickets and 88% of money on Los Angeles Chargers",
-      "model_view": "locksAI Miami Dolphins 38% vs market 34%; locksAI agrees with the move",
+      "public_vs_sharp": "Moneyline: 89% of tickets and 87% of money on Los Angeles Chargers",
+      "model_view": "locksAI Miami Dolphins 41% vs market 34%; locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "5"
     },
@@ -1696,7 +1696,7 @@
       "change": "+26% relative toward Seattle Seahawks",
       "why": "public side (most tickets are on the side the line moved toward)",
       "public_vs_sharp": "Moneyline: 79% of tickets and 72% of money on Seattle Seahawks",
-      "model_view": "locksAI Seattle Seahawks 77% vs market 63%; locksAI agrees with the move",
+      "model_view": "locksAI Seattle Seahawks 79% vs market 63%; locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
     },
@@ -1723,7 +1723,7 @@
       "market": "moneyline",
       "from": "Chicago Bears 52% win chance (no-vig)",
       "to": "Chicago Bears 63% win chance (no-vig)",
-      "change": "+22% relative toward Chicago Bears",
+      "change": "+21% relative toward Chicago Bears",
       "why": "public side (most tickets are on the side the line moved toward)",
       "public_vs_sharp": "Moneyline: 86% of tickets and 85% of money on Chicago Bears",
       "model_view": "locksAI Chicago Bears 70% vs market 63%; locksAI agrees with the move",
@@ -1740,7 +1740,7 @@
       "to": "42.5",
       "change": "-4 pts toward the under",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 79% of tickets and 71% of money on the over",
+      "public_vs_sharp": "Total: 78% of tickets and 72% of money on the over",
       "model_view": "locksAI total 35.4; it agrees with the move (under side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "4"
@@ -1755,7 +1755,7 @@
       "to": "41.5",
       "change": "-4 pts toward the under",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 78% of tickets and 86% of money on the over",
+      "public_vs_sharp": "Total: 78% of tickets and 85% of money on the over",
       "model_view": "locksAI total 40.5; it agrees with the move (under side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "5"
@@ -1770,7 +1770,7 @@
       "to": "46.5",
       "change": "-4 pts toward the under",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 70% of tickets and 65% of money on the over",
+      "public_vs_sharp": "Total: 69% of tickets and 64% of money on the over",
       "model_view": "locksAI total 42.5; it agrees with the move (under side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "4"
@@ -1816,7 +1816,7 @@
       "change": "-2.5 pts toward Miami Dolphins",
       "why": "crossed key number 7; sharp-money signal (money % well above tickets % on that side)",
       "public_vs_sharp": "Spread: 57% of tickets and 47% of money on Los Angeles Chargers (tickets heavier than money: bigger bettors lean Miami Dolphins)",
-      "model_view": "locksAI has Miami Dolphins +3.2 (market +4.5); locksAI agrees with the move",
+      "model_view": "locksAI has Miami Dolphins +2.5 (market +4.5); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "5"
     },
@@ -1857,11 +1857,11 @@
       "tip_time": "2026-12-25T09:00-08:00",
       "market": "moneyline",
       "from": "New York Knicks 49% win chance (no-vig)",
-      "to": "New York Knicks 42% win chance (no-vig)",
+      "to": "New York Knicks 41% win chance (no-vig)",
       "change": "+16% relative toward San Antonio Spurs",
       "why": "sharp-money signal (money % well above tickets % on that side)",
       "public_vs_sharp": "Moneyline: 57% of tickets and 43% of money on New York Knicks (tickets heavier than money: bigger bettors lean San Antonio Spurs)",
-      "model_view": "locksAI New York Knicks 28% vs market 42%; locksAI agrees with the move",
+      "model_view": "locksAI New York Knicks 28% vs market 41%; locksAI agrees with the move",
       "play_note": "Playbook (moneyline move, sharp money): won 41.7% straight up; followed side's average closing no-vig chance 40.0%. Not a guarantee.",
       "days_ahead": "3"
     },
@@ -1920,8 +1920,8 @@
       "to": "Seattle Seahawks -3.5",
       "change": "-2 pts toward Seattle Seahawks",
       "why": "crossed key number 3; No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Spread: 52% of tickets and 37% of money on Seattle Seahawks (tickets heavier than money: bigger bettors lean Los Angeles Rams)",
-      "model_view": "locksAI has Seattle Seahawks -7.9 (market -3.5); locksAI agrees with the move",
+      "public_vs_sharp": "Spread: 52% of tickets and 38% of money on Seattle Seahawks (tickets heavier than money: bigger bettors lean Los Angeles Rams)",
+      "model_view": "locksAI has Seattle Seahawks -8.7 (market -3.5); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
     },
@@ -1935,7 +1935,7 @@
       "to": "40.5",
       "change": "-3 pts toward the under",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 81% of tickets and 78% of money on the over",
+      "public_vs_sharp": "Total: 80% of tickets and 77% of money on the over",
       "model_view": "locksAI total 40.5; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "5"
@@ -1950,7 +1950,7 @@
       "to": "42.5",
       "change": "-3 pts toward the under",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 84% of tickets and 86% of money on the over",
+      "public_vs_sharp": "Total: 83% of tickets and 85% of money on the over",
       "model_view": "locksAI total 43.8; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "5"
@@ -1980,7 +1980,7 @@
       "to": "Tulane Green Wave +1.5",
       "change": "-2 pts toward Tulane Green Wave",
       "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Spread: 51% of tickets and 38% of money on Tulane Green Wave (tickets heavier than money: bigger bettors lean Wyoming Cowboys)",
+      "public_vs_sharp": "Spread: 51% of tickets and 37% of money on Tulane Green Wave (tickets heavier than money: bigger bettors lean Wyoming Cowboys)",
       "model_view": "locksAI has Tulane Green Wave +2.3 (market +1.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -2041,7 +2041,7 @@
       "change": "+1.5 pts toward Buffalo Bills",
       "why": "crossed key number 3; No clear cause found (no injury or public-money explanation)",
       "public_vs_sharp": "Spread: 58% of tickets and 45% of money on Buffalo Bills (tickets heavier than money: bigger bettors lean Denver Broncos)",
-      "model_view": "locksAI has Denver Broncos +4.0 (market +3); locksAI agrees with the move",
+      "model_view": "locksAI has Denver Broncos +3.6 (market +3); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
     }
@@ -2080,10 +2080,23 @@
       "side": "Houston Texans -7",
       "open_line": "Philadelphia Eagles -2.5",
       "current_line": "Philadelphia Eagles +7",
-      "locksai_line": "Philadelphia Eagles +8.1",
-      "gap": "10.6 pts at the open",
+      "locksai_line": "Philadelphia Eagles +9.0",
+      "gap": "11.5 pts at the open",
       "price": "-111",
       "still_available": "no, the line has moved toward locksAI",
+      "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
+    },
+    {
+      "sport": "NFL",
+      "game": "Los Angeles Rams at Seattle Seahawks",
+      "tip_time": "Fri Dec 25, 5:15 PM PT",
+      "side": "Seattle Seahawks -3.5",
+      "open_line": "Seattle Seahawks -1.5",
+      "current_line": "Seattle Seahawks -3.5",
+      "locksai_line": "Seattle Seahawks -8.7",
+      "gap": "7.2 pts at the open",
+      "price": "-110",
+      "still_available": "yes",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
     {
@@ -2111,19 +2124,6 @@
       "price": "-110",
       "still_available": "no, the line has moved toward locksAI",
       "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
-    },
-    {
-      "sport": "NFL",
-      "game": "Los Angeles Rams at Seattle Seahawks",
-      "tip_time": "Fri Dec 25, 5:15 PM PT",
-      "side": "Seattle Seahawks -3.5",
-      "open_line": "Seattle Seahawks -1.5",
-      "current_line": "Seattle Seahawks -3.5",
-      "locksai_line": "Seattle Seahawks -7.9",
-      "gap": "6.4 pts at the open",
-      "price": "-110",
-      "still_available": "yes",
-      "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
     {
       "sport": "NFL",
@@ -2184,22 +2184,22 @@
       "side": "New Orleans Saints -6.5",
       "open_line": "New Orleans Saints -5.5",
       "current_line": "New Orleans Saints -6.5",
-      "locksai_line": "New Orleans Saints -10.1",
-      "gap": "4.6 pts at the open",
+      "locksai_line": "New Orleans Saints -10.0",
+      "gap": "4.5 pts at the open",
       "price": "-107",
       "still_available": "yes",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
     {
       "sport": "NFL",
-      "game": "Cincinnati Bengals at Indianapolis Colts",
-      "tip_time": "Sat Dec 26, 1:30 PM PT",
-      "side": "Cincinnati Bengals -7",
-      "open_line": "Indianapolis Colts +1.5",
-      "current_line": "Indianapolis Colts +7",
-      "locksai_line": "Indianapolis Colts +6.1",
-      "gap": "4.6 pts at the open",
-      "price": "-110",
+      "game": "Los Angeles Chargers at Miami Dolphins",
+      "tip_time": "Sun Dec 27, 10:00 AM PT",
+      "side": "Miami Dolphins +4.5",
+      "open_line": "Miami Dolphins +7",
+      "current_line": "Miami Dolphins +4.5",
+      "locksai_line": "Miami Dolphins +2.5",
+      "gap": "4.5 pts at the open",
+      "price": "-114",
       "still_available": "no, the line has moved toward locksAI",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
@@ -2212,7 +2212,7 @@
       "current_line": "Chicago Bears -3.5",
       "locksai_line": "Chicago Bears -5.7",
       "gap": "4.2 pts at the open",
-      "price": "-109",
+      "price": "-106",
       "still_available": "no, the line has moved toward locksAI",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
@@ -2231,6 +2231,19 @@
     },
     {
       "sport": "NFL",
+      "game": "Cincinnati Bengals at Indianapolis Colts",
+      "tip_time": "Sat Dec 26, 1:30 PM PT",
+      "side": "Cincinnati Bengals -7",
+      "open_line": "Indianapolis Colts +1.5",
+      "current_line": "Indianapolis Colts +7",
+      "locksai_line": "Indianapolis Colts +5.7",
+      "gap": "4.2 pts at the open",
+      "price": "-110",
+      "still_available": "no, the line has moved toward locksAI",
+      "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
+    },
+    {
+      "sport": "NFL",
       "game": "Carolina Panthers at Pittsburgh Steelers",
       "tip_time": "Sun Dec 27, 10:00 AM PT",
       "side": "Carolina Panthers -3",
@@ -2239,19 +2252,6 @@
       "locksai_line": "Pittsburgh Steelers +0.5",
       "gap": "4.0 pts at the open",
       "price": "-106",
-      "still_available": "no, the line has moved toward locksAI",
-      "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
-    },
-    {
-      "sport": "NFL",
-      "game": "Los Angeles Chargers at Miami Dolphins",
-      "tip_time": "Sun Dec 27, 10:00 AM PT",
-      "side": "Miami Dolphins +4.5",
-      "open_line": "Miami Dolphins +7",
-      "current_line": "Miami Dolphins +4.5",
-      "locksai_line": "Miami Dolphins +3.2",
-      "gap": "3.8 pts at the open",
-      "price": "-114",
       "still_available": "no, the line has moved toward locksAI",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
@@ -2329,19 +2329,6 @@
       "current_line": "Wisconsin Badgers +3",
       "locksai_line": "Wisconsin Badgers +1.3",
       "gap": "4.2 pts at the open",
-      "price": "-114",
-      "still_available": "no, the line has moved toward locksAI",
-      "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
-    },
-    {
-      "sport": "NFL",
-      "game": "Buffalo Bills at Denver Broncos",
-      "tip_time": "Fri Dec 25, 1:30 PM PT",
-      "side": "Buffalo Bills -3",
-      "open_line": "Denver Broncos +1.5",
-      "current_line": "Denver Broncos +3",
-      "locksai_line": "Denver Broncos +4.0",
-      "gap": "2.5 pts at the open",
       "price": "-114",
       "still_available": "no, the line has moved toward locksAI",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
