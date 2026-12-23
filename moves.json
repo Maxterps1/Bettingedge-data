@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T18:02:35Z",
+  "updated_at": "2026-12-23T18:06:46Z",
   "moves": [
     {
       "sport": "NFL",
@@ -30,32 +30,46 @@
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     },
     {
-      "sport": "NBA",
-      "game": "Oklahoma City Thunder at New Orleans Pelicans",
-      "detected_at": "Dec 23, 10:02 AM PT",
-      "tip_time": "2026-12-23T17:00-08:00",
-      "market": "spread",
-      "from": "New Orleans Pelicans -1.5",
-      "to": "New Orleans Pelicans +2.5",
-      "change": "+4 pts toward Oklahoma City Thunder",
-      "why": "public side (most tickets are on the side the line moved toward); steam (3 or more books moved together within an hour)",
-      "public_vs_sharp": "Spread: 65% of tickets and 62% of money on Oklahoma City Thunder",
-      "model_view": "locksAI has New Orleans Pelicans +6.6 (market +2.5); locksAI agrees with the move",
-      "play_note": "Playbook (spread move, public side): following won 50.6% and fading 49.4% (n=180); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
-    },
-    {
       "sport": "NCAAF",
       "game": "Louisiana Ragin' Cajuns at Jacksonville State Gamecocks",
       "detected_at": "Dec 23, 8:55 AM PT",
       "tip_time": "2026-12-23T11:00-08:00",
       "market": "spread",
       "from": "Jacksonville State Gamecocks +1.5",
-      "to": "Jacksonville State Gamecocks +5.5",
-      "change": "+4 pts toward Louisiana Ragin' Cajuns",
+      "to": "Jacksonville State Gamecocks +6",
+      "change": "+4.5 pts toward Louisiana Ragin' Cajuns",
       "why": "sharp-money signal (money % well above tickets % on that side)",
       "public_vs_sharp": "Spread: 53% of tickets and 69% of money on Louisiana Ragin' Cajuns (money heavier than tickets: bigger bettors agree)",
-      "model_view": "locksAI has Jacksonville State Gamecocks -0.7 (market +5.5); locksAI is against the move",
+      "model_view": "locksAI has Jacksonville State Gamecocks -0.7 (market +6); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
+    },
+    {
+      "sport": "NCAAF",
+      "game": "Louisiana Ragin' Cajuns at Jacksonville State Gamecocks",
+      "detected_at": "Dec 23, 9:57 AM PT",
+      "tip_time": "2026-12-23T11:00-08:00",
+      "market": "moneyline",
+      "from": "Jacksonville State Gamecocks 49% win chance (no-vig)",
+      "to": "Jacksonville State Gamecocks 33% win chance (no-vig)",
+      "change": "+30% relative toward Louisiana Ragin' Cajuns",
+      "why": "sharp-money signal (money % well above tickets % on that side); public side (most tickets are on the side the line moved toward)",
+      "public_vs_sharp": "Moneyline: 79% of tickets and 91% of money on Louisiana Ragin' Cajuns (money heavier than tickets: bigger bettors agree)",
+      "model_view": "locksAI Jacksonville State Gamecocks 52% vs market 33%; locksAI is against the move",
+      "play_note": "No playbook history for this kind of move yet. Treat it as information only."
+    },
+    {
+      "sport": "NBA",
+      "game": "Oklahoma City Thunder at New Orleans Pelicans",
+      "detected_at": "Dec 23, 9:57 AM PT",
+      "tip_time": "2026-12-23T17:00-08:00",
+      "market": "spread",
+      "from": "New Orleans Pelicans -1.5",
+      "to": "New Orleans Pelicans +2.5",
+      "change": "+4 pts toward Oklahoma City Thunder",
+      "why": "public side (most tickets are on the side the line moved toward)",
+      "public_vs_sharp": "Spread: 65% of tickets and 62% of money on Oklahoma City Thunder",
+      "model_view": "locksAI has New Orleans Pelicans +6.6 (market +2.5); locksAI agrees with the move",
+      "play_note": "Playbook (spread move, public side): following won 50.6% and fading 49.4% (n=180); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
     {
       "sport": "NCAAF",
@@ -83,20 +97,6 @@
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
       "public_vs_sharp": "Moneyline: 74% of tickets and 35% of money on Wyoming Cowboys (tickets heavier than money: bigger bettors lean Tulane Green Wave)",
       "model_view": "locksAI Tulane Green Wave 43% vs market 48%; locksAI is against the move",
-      "play_note": "No playbook history for this kind of move yet. Treat it as information only."
-    },
-    {
-      "sport": "NCAAF",
-      "game": "Louisiana Ragin' Cajuns at Jacksonville State Gamecocks",
-      "detected_at": "Dec 22, 10:02 PM PT",
-      "tip_time": "2026-12-23T11:00-08:00",
-      "market": "moneyline",
-      "from": "Jacksonville State Gamecocks 49% win chance (no-vig)",
-      "to": "Jacksonville State Gamecocks 34% win chance (no-vig)",
-      "change": "+30% relative toward Louisiana Ragin' Cajuns",
-      "why": "sharp-money signal (money % well above tickets % on that side); public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 79% of tickets and 91% of money on Louisiana Ragin' Cajuns (money heavier than tickets: bigger bettors agree)",
-      "model_view": "locksAI Jacksonville State Gamecocks 52% vs market 34%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     },
     {
@@ -284,7 +284,7 @@
     {
       "sport": "NCAAB",
       "game": "St. John's Red Storm at Seton Hall Pirates",
-      "detected_at": "Dec 23, 10:02 AM PT",
+      "detected_at": "Dec 23, 9:57 AM PT",
       "tip_time": "2026-12-23T17:00-08:00",
       "market": "total",
       "from": "143.5",
@@ -394,12 +394,12 @@
       "sport": "NCAAF",
       "game": "Stanford Cardinal at Oregon State Beavers",
       "tip_time": "Wed Dec 23, 4:30 PM PT",
-      "side": "Oregon State Beavers -1",
+      "side": "Oregon State Beavers -1.5",
       "open_line": "Oregon State Beavers -1.5",
-      "current_line": "Oregon State Beavers -1",
+      "current_line": "Oregon State Beavers -1.5",
       "locksai_line": "Oregon State Beavers -9.5",
       "gap": "8.0 pts at the open",
-      "price": "-113",
+      "price": "-108",
       "still_available": "yes",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
@@ -438,7 +438,7 @@
       "current_line": "New Mexico Lobos +3",
       "locksai_line": "New Mexico Lobos -1.9",
       "gap": "5.4 pts at the open",
-      "price": "-110",
+      "price": "-112",
       "still_available": "yes",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
