@@ -14,83 +14,11 @@
   "flags": [
     {
       "sport": "NCAAB",
-      "game": "Pacific Tigers @ Sacramento State Hornets",
-      "model_line": 137.2,
-      "market_line": 146.5,
-      "gap": 9.3,
-      "note": "total: model likes the under; informational only, not a flagged play"
-    },
-    {
-      "sport": "NCAAB",
-      "game": "North Dakota State Bison @ Cal State Northridge Matadors",
-      "model_line": 173.6,
-      "market_line": 165.5,
-      "gap": 8.1,
-      "note": "total: model likes the over; informational only, not a flagged play"
-    },
-    {
-      "sport": "NCAAB",
       "game": "Alabama State Hornets @ Hawai'i Rainbow Warriors",
       "model_line": "-17.8",
       "market_line": "-22.5",
       "gap": 4.7,
       "note": "spread (home view): model likes Alabama State Hornets; informational only, not a flagged play"
-    },
-    {
-      "sport": "NCAAB",
-      "game": "UC Davis Aggies @ Seattle U Redhawks",
-      "model_line": 137.0,
-      "market_line": 141.5,
-      "gap": 4.5,
-      "note": "total: model likes the under; informational only, not a flagged play"
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Western Michigan Broncos @ USC Trojans",
-      "model_line": 144.5,
-      "market_line": 148.5,
-      "gap": 4.0,
-      "note": "total: model likes the under; informational only, not a flagged play"
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Cal Poly Mustangs @ UNLV Rebels",
-      "model_line": 162.5,
-      "market_line": 166.5,
-      "gap": 4.0,
-      "note": "total: model likes the under; informational only, not a flagged play"
-    },
-    {
-      "sport": "NBA",
-      "game": "Dallas Mavericks @ Golden State Warriors",
-      "model_line": 225.4,
-      "market_line": 221.5,
-      "gap": 3.9,
-      "note": "total: model likes the over; informational only, not a flagged play"
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Western Michigan Broncos @ USC Trojans",
-      "model_line": "-19.3",
-      "market_line": "-22.5",
-      "gap": 3.2,
-      "note": "spread (home view): model likes Western Michigan Broncos; informational only, not a flagged play"
-    },
-    {
-      "sport": "NCAAB",
-      "game": "UC Davis Aggies @ Seattle U Redhawks",
-      "model_line": "-12.7",
-      "market_line": "-15.5",
-      "gap": 2.8,
-      "note": "spread (home view): model likes UC Davis Aggies; informational only, not a flagged play"
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Washington State Cougars @ Eastern Washington Eagles",
-      "model_line": 147.8,
-      "market_line": 149.5,
-      "gap": 1.7,
-      "note": "total: model likes the under; informational only, not a flagged play"
     },
     {
       "sport": "NFL",
@@ -203,51 +131,17 @@
       "market_line": 48.5,
       "gap": 6.0,
       "note": "total: model likes the under; informational only, not a flagged play"
+    },
+    {
+      "sport": "NBA",
+      "game": "Dallas Mavericks @ Golden State Warriors",
+      "model_line": 225.4,
+      "market_line": 221.5,
+      "gap": 3.9,
+      "note": "total: model likes the over; informational only, not a flagged play"
     }
   ],
   "totals_leans": [
-    {
-      "sport": "NCAAB",
-      "game": "Pacific Tigers at Sacramento State Hornets",
-      "tip_time": "2026-12-22T19:00-08:00",
-      "side": "Under",
-      "line": "146.5",
-      "price": "-110",
-      "book": "assumed -110 (under price not in feed)",
-      "model_total": "137.2",
-      "market_total": "146.5",
-      "gap": "9.3",
-      "confidence": "low",
-      "status": "unproven, tracking only"
-    },
-    {
-      "sport": "NCAAB",
-      "game": "UC Davis Aggies at Seattle U Redhawks",
-      "tip_time": "2026-12-22T19:00-08:00",
-      "side": "Under",
-      "line": "141.5",
-      "price": "-110",
-      "book": "assumed -110 (under price not in feed)",
-      "model_total": "137.0",
-      "market_total": "141.5",
-      "gap": "4.5",
-      "confidence": "low",
-      "status": "unproven, tracking only"
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Western Michigan Broncos at USC Trojans",
-      "tip_time": "2026-12-22T19:00-08:00",
-      "side": "Under",
-      "line": "148.5",
-      "price": "-110",
-      "book": "assumed -110 (under price not in feed)",
-      "model_total": "144.5",
-      "market_total": "148.5",
-      "gap": "4.0",
-      "confidence": "low",
-      "status": "unproven, tracking only"
-    },
     {
       "sport": "NCAAB",
       "game": "NJIT Highlanders at Wagner Seahawks",
@@ -387,6 +281,20 @@
       "gap": "1.2",
       "confidence": "low",
       "status": "trial: spotlight Under (public-overs game), low confidence, not proven; why: popular, national, primetime, public"
+    },
+    {
+      "sport": "NBA",
+      "game": "Utah Jazz at New York Knicks",
+      "tip_time": "2026-12-23T16:30-08:00",
+      "side": "Under",
+      "line": "221.5",
+      "price": "-110",
+      "book": "assumed -110 (under price not in feed)",
+      "model_total": "219.0",
+      "market_total": "221.5",
+      "gap": "2.5",
+      "confidence": "low",
+      "status": "trial: spotlight Under (public-overs game), low confidence, not proven; why: popular, public, moved_up"
     },
     {
       "sport": "NBA",
