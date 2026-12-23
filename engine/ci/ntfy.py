@@ -47,7 +47,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 PT = ZoneInfo("America/Los_Angeles")
 NTFY = "https://ntfy.sh/"
-SITE = "https://bettingedge.grok.me"
+SITE = "https://locksai.app"
 BOX_QUIET_H = 1.5
 ALERT_MAX_AGE_H = 3.0
 ALERTS = ROOT / "alerts"
