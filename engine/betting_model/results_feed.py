@@ -260,6 +260,7 @@ def next_improvements() -> list[str]:
             "Add NCAAB injury reports from a second public source (ESPN publishes none for college)"]
 
 
+PROPS_FEED_CAP = 1500         # player_props.json row cap (300 before Dec 22 2026: today + tomorrow + started games)
 PROPS_CARRY_MAX_AGE_H = 8      # a posted line from the last published update this recent may be carried over
 PROPS_NOLINE_PER_GAME = 2      # games with no posted prop line at all: keep this many projection-only rows
 
@@ -338,7 +339,7 @@ def build_props_doc(entries: list[dict]) -> dict:
     Fields: sport, game, player, stat (Points, Rebounds, Assists, Shots on goal), projection and market_line (text, kept for
     older readers), line (number or null), side (Over/Under), price, book, model_projection (number), edge (a plain
     sentence), label (ready to show), note."""
-    ent = sorted(trim_lineless_props(entries), key=lambda e: (e["market_line"] == "", e["sport"], e["game"]))[:300]
+    ent = sorted(trim_lineless_props(entries), key=lambda e: (e["market_line"] == "", e["sport"], e["game"]))[:PROPS_FEED_CAP]
     out = []
     for e in ent:
         row = {k: _clean(e[k]) for k in ("sport", "game", "player", "stat", "projection", "market_line")}

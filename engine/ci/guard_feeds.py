@@ -63,6 +63,24 @@ def ts(doc) -> dt.datetime | None:
         return None
 
 
+def _flag_key(sport, game) -> tuple[str, str]:
+    return str(sport or "").upper(), re.sub(r"\s+", " ", str(game or "").replace(" @ ", " at ")).strip().lower()
+
+
+def _board_keys(repo: Path):
+    keys = set()
+    found = False
+    for name in ("games.json", "football_week.json"):
+        p = Path(repo) / name
+        try:
+            doc = json.loads(p.read_text())
+        except Exception:
+            continue
+        found = True
+        keys |= {_flag_key(g.get("sport"), g.get("game")) for g in doc.get("games") or [] if isinstance(g, dict)}
+    return keys if found else None
+
+
 def upcoming(row: dict, now: dt.datetime) -> bool:
     t = row.get("tip_time")
     if not t:
@@ -365,6 +383,15 @@ def main() -> int:
             sports_new = {str(r.get("sport", "")).upper() for r in rows_new if isinstance(r, dict)}
             add = [r for r in rows_old if isinstance(r, dict) and str(r.get("sport", "")).upper() not in sports_new
                    and upcoming(r, now)]
+            if name == "model" and key == "flags" and add:
+                # Dec 22 2026: model flags carry no tip time, so upcoming() is always True for them. When the prune had
+                # removed the last NBA flag (Dallas Mavericks @ Golden State Warriors, started 7:30 PM PT) the sport looked
+                # lost and the started game's flag came back, so watchdog kept warning about it. Only restore flags whose
+                # game is still on the working board (games.json / football_week.json).
+                board = _board_keys(repo)
+                if board is not None:
+                    add = [r for r in add if str(r.get("sport", "")).upper() == "UFC"
+                           or _flag_key(r.get("sport"), r.get("game")) in board]
             if name == "public":
                 # public.json leaves out games with no split at all (Dec 8 2026): a sport whose only rows on <ref> are
                 # fully blank was not lost, so do not put those blank rows back.

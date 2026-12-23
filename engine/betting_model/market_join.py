@@ -153,7 +153,11 @@ TEAM_ALIASES = {"Albany Great Danes": "UAlbany Great Danes",
                 # listed the same game twice (the board-name row kept only FanDuel/ESPN lines, the AN row had 8-9 books)
                 "North Carolina State Wolfpack": "NC State Wolfpack",
                 "Delaware Fightin Blue Hens": "Delaware Blue Hens",
-                "West Virginia Tech": "WVU Tech Golden Bears"}
+                "West Virginia Tech": "WVU Tech Golden Bears",
+                # 2026-12-22 evening: Action Network spellings in public.json / moves.json that games.json spells
+                # differently, so the site could not join those rows (watchdog join warnings)
+                "Los Angeles Clippers": "LA Clippers", "Connecticut Huskies": "UConn Huskies",
+                "N.J.I.T. Highlanders": "NJIT Highlanders", "Southeastern Louisiana Lions": "SE Louisiana Lions"}
 
 
 def _flip_pct(v):

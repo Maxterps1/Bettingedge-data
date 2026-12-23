@@ -472,6 +472,13 @@ def main():
             print(f"wrote {fw}  n={len(w)} sports={dict(Counter(x['sport'] for x in w))}")
         except Exception as e:  # never lose games.json over the week feed
             print(f"football_week.json skipped: {e!r}", file=sys.stderr)
+    try:  # Dec 22 2026: tomorrow's injury notes and player props (injuries.json / player_props.json held today only)
+        import time as _time
+        from betting_model.side_feeds import add_tomorrow
+        _t0 = _time.time()
+        print(f"tomorrow injuries/props: {add_tomorrow(a.date, Path(a.out), load_sport)} ({_time.time() - _t0:.1f} s)")
+    except Exception as e:
+        print(f"tomorrow injuries/props skipped: {e!r}", file=sys.stderr)
     _finalize(a.out)
 
 

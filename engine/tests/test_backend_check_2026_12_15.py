@@ -36,7 +36,8 @@ def test_side_feeds_drop_started_games(tmp_path):
     _w(tmp_path, "moves.json", {"updated_at": "x", "moves": [{"sport": "NBA", "game": done, "tip_time": "2026-12-14T16:00-08:00"}],
                                 "opening_value": [{"sport": "NBA", "game": live, "tip_time": "2026-12-15T20:00-08:00"}]})
     st = feed.prune_started_feeds(tmp_path, now=now)
-    assert st["injuries_started_dropped"] == 1 and st["player_props_started_dropped"] == 1
+    # Dec 22 2026: injuries/props keep today's started games until the end of the Pacific day; earlier days are dropped
+    assert st["injuries_previous_days_dropped"] == 1 and st["player_props_previous_days_dropped"] == 1
     assert st["public_started_dropped"] == 1 and st["moves_started_dropped"] == 1 and st["odds_check_started_dropped"] == 1
     inj = json.loads((tmp_path / "injuries.json").read_text())
     assert [g["game"] for g in inj["games"]] == [live, "Unknown at Game"]       # unknown tip time: kept

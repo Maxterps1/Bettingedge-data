@@ -595,8 +595,7 @@ def prune_started_side_feeds(out_dir: Path, now: dt.datetime, tips: dict | None 
             t = tips.get(_game_key(row.get("sport"), row.get("game")))
         return t is not None and t + dt.timedelta(hours=grace_h) <= now
 
-    for name, keys, grace in (("injuries.json", ["games"], 0), ("player_props.json", ["props"], 0),
-                              ("public.json", ["games"], 0), ("moves.json", ["moves", "opening_value"], 0),
+    for name, keys, grace in (("public.json", ["games"], 0), ("moves.json", ["moves", "opening_value"], 0),
                               ("odds_check.json", ["games"], ODDS_CHECK_GRACE_H)):
         p = out_dir / name
         if not p.exists():
@@ -617,6 +616,11 @@ def prune_started_side_feeds(out_dir: Path, now: dt.datetime, tips: dict | None 
         if dropped:
             _write_json(p, doc)
             stats[name.replace(".json", "") + "_started_dropped"] = dropped
+    try:  # Dec 22 2026: injuries.json / player_props.json keep today's started games until the end of the Pacific day
+        from .side_feeds import retain_same_day
+        stats.update(retain_same_day(out_dir, now, tips))
+    except Exception as e:
+        stats["side_feeds_retain"] = f"skipped: {e!r}"[:160]
     return stats
 
 
@@ -1060,7 +1064,7 @@ PROP_KEYS_OLD = ["sport", "game", "player", "stat", "projection", "market_line",
 PROP_KEYS = ["sport", "game", "player", "stat", "projection", "market_line", "line", "side", "price", "book",
              "model_projection", "edge", "label", "note"]
 PROP_STRS = [k for k in PROP_KEYS if k not in ("line", "model_projection")]
-CAPS = {"props": 300, "moves": 40, "opening_value": 20, "recent": 120, "lessons": 16, "move_playbook": 80, "games": 400}
+CAPS = {"props": 1500, "moves": 40, "opening_value": 20, "recent": 120, "lessons": 16, "move_playbook": 80, "games": 400}
 
 
 def _is_plain(v) -> bool:

@@ -4,6 +4,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import re
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from .config import REPORTS, ROOT
@@ -190,6 +191,104 @@ def _pt(iso: str) -> str:
         return ""
 
 
+
+ODDS_API_NAME_PREFIX = "The Odds API"
+_BUDGET_RE = re.compile(r"Free tier: (\d+|\?) of 500 monthly requests left; budget guard (\d+)/(\d+) credits used today")
+
+
+def _health_git_roots() -> list[Path]:
+    """Folders that may be the data repo checkout holding health.json (box: sibling repo; Actions: parent of engine/)."""
+    import os
+    roots = []
+    env = os.environ.get("BE_DATA_REPO")
+    if env:
+        roots.append(Path(env))
+    roots += [ROOT.parent, ROOT.parent / "bettingedge-data-repo"]
+    return [r for r in roots if (r / ".git").exists() and (r / "health.json").exists()]
+
+
+def published_budget(now: dt.datetime | None = None) -> dict:
+    """Real Odds API budget for a runner without the key or without data_cache/odds_api_budget.json (GitHub Actions
+    backup, Dec 22 2026: health.json said "0/15 credits used today" and "? of 500" while the budget was 15/15 and 473
+    left). Reads the Odds API row of the published health.json history (git log, newest first, last 3 Pacific days):
+    daily_used = the newest truthful count written on today's Pacific date (0 if none yet today); remaining = the newest
+    truthful monthly count from this calendar month. Never calls the API. Returns {} when nothing is found."""
+    import subprocess
+    now_pt = (now or dt.datetime.now(dt.timezone.utc)).astimezone(TZ)
+    today = now_pt.date()
+    for repo in _health_git_roots():
+        try:
+            log = subprocess.run(["git", "-C", str(repo), "log", "--format=%H %cI", "-n", "80", "--since",
+                                  (today - dt.timedelta(days=3)).isoformat(), "--", "health.json"],
+                                 capture_output=True, text=True, timeout=20).stdout.split("\n")
+        except Exception:
+            continue
+        out: dict = {}
+        for line in log:
+            parts = line.split()
+            if len(parts) != 2:
+                continue
+            sha, when = parts
+            try:
+                day = dt.datetime.fromisoformat(when).astimezone(TZ).date()
+            except ValueError:
+                continue
+            try:
+                doc = json.loads(subprocess.run(["git", "-C", str(repo), "show", f"{sha}:health.json"],
+                                                capture_output=True, text=True, timeout=20).stdout or "{}")
+            except Exception:
+                continue
+            for s in doc.get("sources", []) if isinstance(doc, dict) else []:
+                if not str(s.get("name", "")).startswith(ODDS_API_NAME_PREFIX):
+                    continue
+                m = _BUDGET_RE.search(str(s.get("note", "")))
+                if not m or m.group(1) == "?":
+                    continue
+                if "remaining" not in out and day.year == today.year and day.month == today.month:
+                    out["remaining"] = int(m.group(1))
+                if "daily_used" not in out and day == today:
+                    out["daily_used"] = int(m.group(2))
+            if "remaining" in out and "daily_used" in out:
+                break
+        if out:
+            out.setdefault("daily_used", 0)
+            return out
+    return {}
+
+
+def _budget_for_note(b: dict, st: dict):
+    """(remaining, daily_used) for the Odds API health note; falls back to published_budget() when this runner has no
+    budget file (backup runner)."""
+    from . import odds_api
+    rem = b.get("remaining", st.get("remaining"))
+    daily_used = b.get("daily_used")
+    # The daily count is only known here when this runner has the budget file. A missing file makes budget() return
+    # daily_used 0, and the saved status can still carry the monthly remaining, so neither proves today's count.
+    budget_known = odds_api.BUDGET.exists() and daily_used is not None
+    if not budget_known:
+        st_daily = st.get("daily_used")
+        if st_daily is not None and _status_is_today(st):
+            daily_used, budget_known = st_daily, True
+    if not budget_known or rem is None:
+        pub = published_budget()
+        if rem is None and pub.get("remaining") is not None:
+            rem = pub["remaining"]
+        if not budget_known and pub.get("daily_used") is not None:
+            daily_used = pub["daily_used"]
+    return rem, (daily_used or 0)
+
+
+def _status_is_today(st: dict) -> bool:
+    """True when the saved Odds API status was written on today's Pacific date."""
+    try:
+        ts = st.get("updated_epoch")
+        if ts:
+            return dt.datetime.fromtimestamp(float(ts), dt.timezone.utc).astimezone(TZ).date() == dt.datetime.now(dt.timezone.utc).astimezone(TZ).date()
+    except Exception:
+        pass
+    return False
+
+
 def _paid_source_rows() -> list[dict]:
     """KenPom and The Odds API rows (Dec 22 2026), from their saved status files in data_cache. Never raises."""
     rows = []
@@ -228,10 +327,10 @@ def _paid_source_rows() -> list[dict]:
             games = sum(int(v.get("events", 0)) for v in sps.values())
             pin = sum(int(v.get("with_pinnacle", 0)) for v in sps.values())
             fresh = time_fresh(st.get("updated_epoch"), 36)
-            rem = b.get("remaining", st.get("remaining"))
+            rem, daily_used = _budget_for_note(b, st)
             parts = ", ".join(f"{k.upper()} {v.get('events', 0)}" for k, v in sps.items())
             note = (f"{games} games fetched ({parts}); {pin} with Pinnacle lines. Free tier: {rem if rem is not None else '?'} "
-                    f"of 500 monthly requests left; budget guard {b.get('daily_used', 0)}/{odds_api.DAILY_CREDIT_CAP} credits "
+                    f"of 500 monthly requests left; budget guard {daily_used}/{odds_api.DAILY_CREDIT_CAP} credits "
                     f"used today, reserve floor {odds_api.RESERVE_FLOOR}")
             status = "ok" if sps and fresh else ("degraded" if sps else "down")
             if not odds_api.configured():

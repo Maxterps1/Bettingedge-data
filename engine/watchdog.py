@@ -104,8 +104,7 @@ def check_side_feeds_started(repo: Path, items):
     except Exception:
         return
     tips = feed._board_tips(repo)
-    for name, keys in (("injuries.json", ["games"]), ("player_props.json", ["props"]), ("public.json", ["games"]),
-                       ("moves.json", ["moves", "opening_value"])):
+    for name, keys in (("public.json", ["games"]), ("moves.json", ["moves", "opening_value"])):
         p = repo / name
         if not p.exists():
             continue
@@ -121,9 +120,33 @@ def check_side_feeds_started(repo: Path, items):
                     n += 1
         if n:
             add(items, "WARN", "started", f"{name}: {n} row(s) for games that already started (pruned at the next refresh)")
+    # Dec 22 2026: injuries.json / player_props.json keep today's started games until the end of the Pacific day (game
+    # pages of live/final games show them). Only rows whose game tipped before today's Pacific midnight are stale.
+    try:
+        from betting_model import side_feeds
+        tips = side_feeds.tip_map(repo)
+        start = side_feeds.pt_day_start(NOW)
+        for name, key in side_feeds.SIDE.items():
+            doc = docs_side = None
+            p = repo / name
+            if not p.exists():
+                continue
+            try:
+                doc = json.loads(p.read_text())
+            except ValueError:
+                continue
+            n = 0
+            for r in doc.get(key) or []:
+                t = side_feeds._row_tip(r, tips, NOW)
+                if t is not None and t < start:
+                    n += 1
+            if n:
+                add(items, "WARN", "started", f"{name}: {n} row(s) for games from an earlier Pacific day (dropped at the next refresh)")
+    except Exception:
+        pass
 
 
-def check_names(docs, items):
+def check_names(docs, items, repo: Path | None = None):
     g = docs.get("games.json", {}).get("games", [])
     keys = {(x["sport"], norm(x["game"])) for x in g}
     if not keys:
@@ -135,6 +158,21 @@ def check_names(docs, items):
         miss = sorted({norm(r["game"]) for r in rows if (r["sport"], norm(r["game"])) not in keys})
         if f == "odds_check.json":  # extra D1 games without a model row are expected
             continue
+        if miss and f in ("injuries.json", "player_props.json"):
+            # Dec 22 2026: these feeds keep today's started games (which left games.json) until the end of the Pacific
+            # day, so the site's live/final game pages can show them. Only names unknown to closing.json too are a problem.
+            try:
+                from betting_model import side_feeds
+                tips = side_feeds.tip_map(repo)
+                start = side_feeds.pt_day_start(NOW)
+                kept_today = set()
+                for r in rows:
+                    t = side_feeds._row_tip(r, tips, NOW)
+                    if t is not None and start <= t <= NOW:
+                        kept_today.add(norm(r["game"]))
+                miss = [m for m in miss if m not in kept_today]
+            except Exception:
+                pass
         if miss:
             label = f if sect in ("games", "moves", "props") else f"{f} {sect}"
             add(items, "WARN", "join", f"{label}: {len(miss)} game name(s) not in games.json (site cannot match): {miss[:4]}")
@@ -366,7 +404,11 @@ def main():
     a = ap.parse_args()
     items, repo = [], Path(a.repo)
     docs = check_feeds(repo, items)
-    check_names(docs, items)
+    try:  # closing.json is only used to recognise today's started games kept in injuries/props (Dec 22 2026)
+        docs["closing.json"] = json.loads((repo / "closing.json").read_text())
+    except Exception:
+        pass
+    check_names(docs, items, repo)
     check_content(docs, items)
     check_git(repo, items)
     check_repo_size(repo, items)
