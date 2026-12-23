@@ -4,3 +4,7 @@ pandas==3.0.6
 requests==2.34.2
 tabulate==0.10.0
 pytest==9.2.0
+# 2026-12-22: KenPom needs curl_cffi (browser TLS impersonation; plain requests gets 403) and bs4 + lxml to parse its ratings table
+curl_cffi==0.17.1
+beautifulsoup4==4.15.0
+lxml==6.2.1

@@ -14,6 +14,7 @@ FEEDS="games.json football_week.json lookahead.json odds_check.json injuries.jso
 STATE="engine/state_stamp.json engine/history/tracking.sqlite engine/bets/bets.sqlite engine/bets/ufc_paper.json engine/alerts/bet_alerts_log.json engine/alerts/bet_alerts_state.json engine/alerts/sent_state.json engine/alerts/totals_leans_log.json engine/alerts/totals_spotlight_log.json engine/alerts/props_under_log.json engine/alerts/push_log.json engine/alerts/source_health_state.json engine/history/backup_lines.json.gz engine/history/source_status.json engine/history/last_coverage.json engine/history/playbook.json engine/history/pick_gates_last.json engine/history/trials_state.json engine/history/spotlight_trial_state.json engine/history/pinnacle_anchor.json engine/history/book_intel.json engine/history/player_value.json engine/history/weak_markets.json engine/picks-log engine/history/sharp_lines.sqlite engine/history/trial_model_log.sqlite engine/history/pick_signals.sqlite engine/history/trial_shadow.csv"
 # weekly retune backup only: its outputs (model parameters, changelog, decision log, last-run status)
 [ "$JOB" = "weekly-retune" ] && STATE="$STATE engine/calibration.json engine/CHANGELOG.md engine/history/retune_log.jsonl engine/history/weekly_retune_status.json engine/history/move_samples_backfill.jsonl"
+FORCED="${LOCKSAI_FORCE:-false}"
 MODE=$(python3 -c "import json;print(json.load(open('control.json')).get('actions_mode','auto'))" 2>/dev/null || echo auto)
 START=$(git rev-parse HEAD)
 out() { [ -n "${GITHUB_OUTPUT:-}" ] && echo "$1" >> "$GITHUB_OUTPUT"; return 0; }   # pushed=true|false|nochange for the phone-alert step
@@ -31,7 +32,12 @@ OURS=$(git rev-parse HEAD)
 
 for attempt in 1 2 3 4; do
   git fetch -q origin main
-  if [ "$MODE" != "on" ]; then
+  if [ "$MODE" = "off" ]; then echo "control.json mode off: standing down, not pushing"; out pushed=false; exit 0; fi
+  # 2026-12-22: a manual workflow_dispatch with force=true (LOCKSAI_FORCE=true, set by the workflow) pushes even if the box
+  # pushed within the last 60 min, unless control.json is off. Scheduled auto runs keep standing down.
+  if [ "$MODE" != "on" ] && [ "$FORCED" = "true" ]; then
+    [ "$attempt" = 1 ] && echo "manual force=true (mode $MODE): pushing even if the box pushed recently"
+  elif [ "$MODE" != "on" ]; then
     BOXAGE=$(git log -n 50 --format='%ct%x09%an' origin/main | python3 -c "import sys,time
 for l in sys.stdin:
     t,_,a=l.rstrip('\n').partition('\t')

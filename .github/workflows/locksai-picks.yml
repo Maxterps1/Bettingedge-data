@@ -31,6 +31,7 @@ jobs:
     timeout-minutes: 150
     env:
       TZ: America/Los_Angeles
+      LOCKSAI_FORCE: ${{ (github.event_name == 'workflow_dispatch' && inputs.force) && 'true' || 'false' }}   # 2026-12-22: manual force also lets the commit step push
       BE_DATA_REPO: ${{ github.workspace }}
       BE_PICKS_LOG: ${{ github.workspace }}/engine/picks-log
       PYTHON: python
