@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T17:51:24Z",
+  "updated_at": "2026-12-24T20:54:40Z",
   "model": "locksAI",
   "record": {
     "wins": 132,
@@ -31,9 +31,9 @@
     {
       "sport": "NFL",
       "game": "Jacksonville Jaguars @ Dallas Cowboys",
-      "model_line": "+9.6",
+      "model_line": "+9.7",
       "market_line": "+3.5",
-      "gap": 6.1,
+      "gap": 6.2,
       "note": "spread (home view): model likes Jacksonville Jaguars; informational only, not a flagged play"
     },
     {
@@ -42,14 +42,6 @@
       "model_line": 50.1,
       "market_line": 44.5,
       "gap": 5.6,
-      "note": "total: model likes the over; informational only, not a flagged play"
-    },
-    {
-      "sport": "NFL",
-      "game": "Houston Texans @ Philadelphia Eagles",
-      "model_line": 40.6,
-      "market_line": 35.5,
-      "gap": 5.1,
       "note": "total: model likes the over; informational only, not a flagged play"
     },
     {
@@ -67,6 +59,14 @@
       "market_line": 53.5,
       "gap": 4.0,
       "note": "total: model likes the under; informational only, not a flagged play"
+    },
+    {
+      "sport": "NFL",
+      "game": "Arizona Cardinals @ New Orleans Saints",
+      "model_line": "-10.5",
+      "market_line": "-6.5",
+      "gap": 4.0,
+      "note": "spread (home view): model likes New Orleans Saints; informational only, not a flagged play"
     },
     {
       "sport": "NFL",
@@ -128,6 +128,20 @@
   "totals_leans": [
     {
       "sport": "NFL",
+      "game": "Los Angeles Rams at Seattle Seahawks",
+      "tip_time": "2026-12-25T17:15-08:00",
+      "side": "Under",
+      "line": "39",
+      "price": "-110",
+      "book": "assumed -110 (under price not in feed)",
+      "model_total": "35.3",
+      "market_total": "39",
+      "gap": "3.7",
+      "confidence": "low",
+      "status": "unproven, tracking only"
+    },
+    {
+      "sport": "NFL",
       "game": "Cincinnati Bengals at Indianapolis Colts",
       "tip_time": "2026-12-26T13:30-08:00",
       "side": "Under",
@@ -173,12 +187,12 @@
       "game": "San Antonio Spurs at New York Knicks",
       "tip_time": "2026-12-25T09:00-08:00",
       "side": "Under",
-      "line": "214.5",
+      "line": "213.5",
       "price": "-110",
       "book": "assumed -110 (under price not in feed)",
       "model_total": "208.5",
-      "market_total": "214.5",
-      "gap": "6.0",
+      "market_total": "213.5",
+      "gap": "5.0",
       "confidence": "low",
       "status": "trial: spotlight Under (public-overs game), low confidence, not proven; why: popular, national, public, moved_up"
     },

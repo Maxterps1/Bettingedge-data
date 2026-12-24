@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T17:51:24Z",
+  "updated_at": "2026-12-24T20:54:40Z",
   "games": [
     {
       "sport": "NFL",
@@ -99,18 +99,18 @@
       "game": "San Antonio Spurs at New York Knicks",
       "notes": [
         {
-          "team": "New York Knicks",
-          "player": "Landry Shamet",
-          "status": "Out",
-          "play_prob": "14%",
-          "impact": "-0.6 pts"
-        },
-        {
           "team": "San Antonio Spurs",
           "player": "De'Aaron Fox",
           "status": "Out",
           "play_prob": "14%",
           "impact": "-0.5 pts"
+        },
+        {
+          "team": "New York Knicks",
+          "player": "Landry Shamet",
+          "status": "GTD",
+          "play_prob": "47%",
+          "impact": "-0.3 pts"
         },
         {
           "team": "San Antonio Spurs",
@@ -121,16 +121,16 @@
         },
         {
           "team": "New York Knicks",
-          "player": "Miles McBride",
-          "status": "Out",
-          "play_prob": "14%",
-          "impact": "-0.1 pts"
-        },
-        {
-          "team": "New York Knicks",
           "player": "Mohamed Diawara",
           "status": "Out",
           "play_prob": "14%",
+          "impact": "-0.0 pts"
+        },
+        {
+          "team": "New York Knicks",
+          "player": "Miles McBride",
+          "status": "GTD",
+          "play_prob": "47%",
           "impact": "-0.0 pts"
         }
       ]
@@ -175,17 +175,17 @@
         },
         {
           "team": "Philadelphia 76ers",
-          "player": "LeBron James",
-          "status": "Out",
-          "play_prob": "14%",
-          "impact": "-1.7 pts"
-        },
-        {
-          "team": "Philadelphia 76ers",
           "player": "Joel Embiid",
           "status": "Out",
           "play_prob": "14%",
           "impact": "-1.5 pts"
+        },
+        {
+          "team": "Philadelphia 76ers",
+          "player": "LeBron James",
+          "status": "GTD",
+          "play_prob": "47%",
+          "impact": "-0.8 pts"
         }
       ]
     },
@@ -202,13 +202,6 @@
         },
         {
           "team": "Minnesota Timberwolves",
-          "player": "Terrence Shannon Jr.",
-          "status": "Out",
-          "play_prob": "14%",
-          "impact": "-0.7 pts"
-        },
-        {
-          "team": "Minnesota Timberwolves",
           "player": "Joan Beringer",
           "status": "Out",
           "play_prob": "14%",
@@ -220,6 +213,13 @@
           "status": "Out",
           "play_prob": "14%",
           "impact": "-0.5 pts"
+        },
+        {
+          "team": "Minnesota Timberwolves",
+          "player": "Terrence Shannon Jr.",
+          "status": "GTD",
+          "play_prob": "47%",
+          "impact": "-0.3 pts"
         },
         {
           "team": "Oklahoma City Thunder",
@@ -235,25 +235,25 @@
       "game": "Denver Nuggets at Golden State Warriors",
       "notes": [
         {
-          "team": "Golden State Warriors",
-          "player": "De'Anthony Melton",
-          "status": "Out",
-          "play_prob": "14%",
-          "impact": "-0.5 pts"
-        },
-        {
-          "team": "Denver Nuggets",
-          "player": "Trevon Brazile",
-          "status": "Out",
-          "play_prob": "14%",
-          "impact": "-0.4 pts"
-        },
-        {
           "team": "Denver Nuggets",
           "player": "Aaron Gordon",
           "status": "Not on report, missed last 4 games (estimate)",
           "play_prob": "17%",
           "impact": "-0.4 pts"
+        },
+        {
+          "team": "Golden State Warriors",
+          "player": "De'Anthony Melton",
+          "status": "GTD",
+          "play_prob": "47%",
+          "impact": "-0.2 pts"
+        },
+        {
+          "team": "Denver Nuggets",
+          "player": "Trevon Brazile",
+          "status": "GTD",
+          "play_prob": "47%",
+          "impact": "-0.2 pts"
         },
         {
           "team": "Golden State Warriors",
@@ -277,72 +277,58 @@
       "notes": [
         {
           "team": "Green Bay Packers",
-          "player": "Josh Jacobs",
-          "status": "Questionable",
-          "play_prob": "75% (default)",
-          "impact": "RB, information only"
-        },
-        {
-          "team": "Green Bay Packers",
-          "player": "Christian Watson",
-          "status": "Questionable",
-          "play_prob": "75% (default)",
-          "impact": "WR, information only"
-        },
-        {
-          "team": "Green Bay Packers",
-          "player": "Lukas Van Ness",
-          "status": "Questionable",
-          "play_prob": "75% (default)",
-          "impact": "DE, information only"
+          "player": "Brandon Cisse",
+          "status": "Out",
+          "play_prob": "0% (default)",
+          "impact": "CB, information only"
         },
         {
           "team": "Green Bay Packers",
           "player": "Kamal Hadden",
-          "status": "Questionable",
-          "play_prob": "75% (default)",
+          "status": "Out",
+          "play_prob": "0% (default)",
           "impact": "CB, information only"
         },
         {
           "team": "Green Bay Packers",
-          "player": "Brandon Cisse",
-          "status": "Doubtful",
-          "play_prob": "25% (default)",
-          "impact": "CB, information only"
+          "player": "Warren Brinson",
+          "status": "Questionable",
+          "play_prob": "75% (default)",
+          "impact": "DT, information only"
         },
         {
           "team": "Chicago Bears",
           "player": "Clark Phillips III",
-          "status": "Questionable",
-          "play_prob": "75% (default)",
+          "status": "Out",
+          "play_prob": "0% (default)",
           "impact": "CB, information only"
         },
         {
           "team": "Chicago Bears",
           "player": "Kyler Gordon",
-          "status": "Doubtful",
-          "play_prob": "25% (default)",
+          "status": "Out",
+          "play_prob": "0% (default)",
           "impact": "CB, information only"
+        },
+        {
+          "team": "Chicago Bears",
+          "player": "Buddy Johnson",
+          "status": "Out",
+          "play_prob": "0% (default)",
+          "impact": "LB, information only"
+        },
+        {
+          "team": "Chicago Bears",
+          "player": "Elijah Hicks",
+          "status": "Out",
+          "play_prob": "0% (default)",
+          "impact": "S, information only"
         },
         {
           "team": "Chicago Bears",
           "player": "Dillon Thieneman",
           "status": "Questionable",
           "play_prob": "75% (default)",
-          "impact": "S, information only"
-        },
-        {
-          "team": "Chicago Bears",
-          "player": "Buddy Johnson",
-          "status": "Questionable",
-          "play_prob": "75% (default)",
-          "impact": "LB, information only"
-        },
-        {
-          "team": "Chicago Bears",
-          "player": "Elijah Hicks",
-          "status": "Doubtful",
-          "play_prob": "25% (default)",
           "impact": "S, information only"
         }
       ]
