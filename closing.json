@@ -1,24 +1,7 @@
 {
-  "updated_at": "2026-12-24T01:43:53Z",
+  "updated_at": "2026-12-24T02:34:25Z",
   "note": "Last consensus line and price before the game started. snapshot_at is when we saw it and minutes_before_start how close that was to the start; a close taken more than 30 minutes early is only approximate. Missing numbers are null.",
   "games": [
-    {
-      "sport": "NCAAB",
-      "game": "Howard Bison at UTEP Miners",
-      "start_time": "2026-12-20T18:00-08:00",
-      "snapshot_at": "2026-12-21T01:26:46Z",
-      "minutes_before_start": 33,
-      "books_quoted": 9,
-      "close_spread_home": -6.5,
-      "close_spread_odds_home": -112.5,
-      "close_spread_odds_away": -107.5,
-      "close_total": 141.5,
-      "close_over_odds": -110,
-      "close_under_odds": -110,
-      "close_ml_home": -295.0,
-      "close_ml_away": 238.0,
-      "close_win_prob_home": 0.7163
-    },
     {
       "sport": "NBA",
       "game": "Indiana Pacers at Los Angeles Clippers",
@@ -3146,6 +3129,40 @@
       "close_ml_home": 275.0,
       "close_ml_away": -350.0,
       "close_win_prob_home": 0.2553
+    },
+    {
+      "sport": "NBA",
+      "game": "Indiana Pacers at Phoenix Suns",
+      "start_time": "2026-12-23T18:00-08:00",
+      "snapshot_at": "2026-12-24T01:43:49Z",
+      "minutes_before_start": 16,
+      "books_quoted": 10,
+      "close_spread_home": -1.5,
+      "close_spread_odds_home": -116.0,
+      "close_spread_odds_away": -105.0,
+      "close_total": 223.5,
+      "close_over_odds": -111.0,
+      "close_under_odds": -109.5,
+      "close_ml_home": -128.0,
+      "close_ml_away": 109.0,
+      "close_win_prob_home": 0.5399
+    },
+    {
+      "sport": "NCAAF",
+      "game": "Liberty Flames at New Mexico Lobos",
+      "start_time": "2026-12-23T18:00-08:00",
+      "snapshot_at": "2026-12-24T01:43:49Z",
+      "minutes_before_start": 16,
+      "books_quoted": 8,
+      "close_spread_home": 3.0,
+      "close_spread_odds_home": -113.0,
+      "close_spread_odds_away": -107.0,
+      "close_total": 45.5,
+      "close_over_odds": -106.0,
+      "close_under_odds": -114.5,
+      "close_ml_home": 124.0,
+      "close_ml_away": -149.0,
+      "close_win_prob_home": 0.4267
     }
   ]
 }
