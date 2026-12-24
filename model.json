@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T08:37:29Z",
+  "updated_at": "2026-12-24T11:39:41Z",
   "model": "locksAI",
   "record": {
     "wins": 132,
@@ -55,18 +55,10 @@
     {
       "sport": "NFL",
       "game": "Los Angeles Rams @ Seattle Seahawks",
-      "model_line": 35.2,
+      "model_line": 35.4,
       "market_line": 40.0,
-      "gap": 4.8,
+      "gap": 4.6,
       "note": "total: model likes the under; informational only, not a flagged play"
-    },
-    {
-      "sport": "NFL",
-      "game": "Carolina Panthers @ Pittsburgh Steelers",
-      "model_line": 47.0,
-      "market_line": 42.5,
-      "gap": 4.5,
-      "note": "total: model likes the over; informational only, not a flagged play"
     },
     {
       "sport": "NFL",
@@ -75,6 +67,14 @@
       "market_line": 53.5,
       "gap": 4.0,
       "note": "total: model likes the under; informational only, not a flagged play"
+    },
+    {
+      "sport": "NFL",
+      "game": "Cleveland Browns @ Baltimore Ravens",
+      "model_line": "+1.0",
+      "market_line": "-3.0",
+      "gap": 4.0,
+      "note": "spread (home view): model likes Cleveland Browns; informational only, not a flagged play"
     },
     {
       "sport": "NCAAF",
@@ -86,11 +86,27 @@
     },
     {
       "sport": "NCAAF",
+      "game": "Oklahoma State Cowboys @ Clemson Tigers",
+      "model_line": "+7.0",
+      "market_line": "-2.5",
+      "gap": 9.5,
+      "note": "spread (home view): model likes Oklahoma State Cowboys; informational only, not a flagged play"
+    },
+    {
+      "sport": "NCAAF",
       "game": "Louisville Cardinals @ Auburn Tigers",
       "model_line": "+1.2",
       "market_line": "-7.5",
       "gap": 8.7,
       "note": "spread (home view): model likes Louisville Cardinals; informational only, not a flagged play"
+    },
+    {
+      "sport": "NCAAF",
+      "game": "Oklahoma State Cowboys @ Clemson Tigers",
+      "model_line": 58.9,
+      "market_line": 51.5,
+      "gap": 7.4,
+      "note": "total: model likes the over; informational only, not a flagged play"
     },
     {
       "sport": "NCAAF",
@@ -107,22 +123,6 @@
       "market_line": 45.5,
       "gap": 6.7,
       "note": "total: model likes the under; informational only, not a flagged play"
-    },
-    {
-      "sport": "NCAAF",
-      "game": "East Carolina Pirates @ South Carolina Gamecocks",
-      "model_line": "-19.2",
-      "market_line": "-12.5",
-      "gap": 6.7,
-      "note": "spread (home view): model likes South Carolina Gamecocks; informational only, not a flagged play"
-    },
-    {
-      "sport": "NCAAF",
-      "game": "Oklahoma State Cowboys @ Clemson Tigers",
-      "model_line": 57.8,
-      "market_line": 51.5,
-      "gap": 6.3,
-      "note": "total: model likes the over; informational only, not a flagged play"
     }
   ],
   "totals_leans": [
@@ -148,9 +148,9 @@
       "line": "40",
       "price": "-110",
       "book": "assumed -110 (under price not in feed)",
-      "model_total": "35.2",
+      "model_total": "35.4",
       "market_total": "40",
-      "gap": "4.8",
+      "gap": "4.6",
       "confidence": "low",
       "status": "unproven, tracking only"
     },
@@ -193,20 +193,6 @@
       "model_total": "35.4",
       "market_total": "42.5",
       "gap": "7.1",
-      "confidence": "low",
-      "status": "unproven, tracking only"
-    },
-    {
-      "sport": "NFL",
-      "game": "San Francisco 49ers at Kansas City Chiefs",
-      "tip_time": "2026-12-27T13:25-08:00",
-      "side": "Under",
-      "line": "47.5",
-      "price": "-110",
-      "book": "assumed -110 (under price not in feed)",
-      "model_total": "44.4",
-      "market_total": "47.5",
-      "gap": "3.1",
       "confidence": "low",
       "status": "unproven, tracking only"
     },
