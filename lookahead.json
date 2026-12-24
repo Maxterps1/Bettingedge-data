@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T17:56:51Z",
+  "updated_at": "2026-12-24T17:59:43Z",
   "note": "Week-ahead tracking, separate from games.json: games after tomorrow (UFC cards up to four weeks out) with the line when first seen, the opener where Action Network has one, the current line and locksAI's number where the model can make one. Books post NBA, NHL and NCAAB lines only a day or so ahead, so those sports mostly appear only once their lines are up. Information only, not picks. locksAI numbers for games more than a day out leave out injury and goalie news, and the football model has no injury model.",
   "horizon_days": {
     "NFL": "7",
@@ -367,11 +367,11 @@
       "opener_source": "Action Network opener",
       "first_seen": "Dec 22, 5:02 AM PT",
       "moved": "spread Minnesota Vikings -2.5 to Minnesota Vikings -7; total 46.5 to 42.5; moneyline Minnesota Vikings 55% win chance (no-vig) to Minnesota Vikings 74% win chance (no-vig)",
-      "locksai_margin": "Minnesota Vikings -8.6",
+      "locksai_margin": "Minnesota Vikings -9.5",
       "locksai_total": "35.4",
-      "locksai_win_prob_home": "79%",
-      "injury_adj": "+1.1",
-      "injury_notes": "QB adj +0.0 pts (home view, trial): Minnesota Vikings: QB Kirk Cousins starting (passing value 5.9 vs recent-starter level 5.7: the team rating was partly built with other QBs); +0.0 pts / non-QB injury adj +1.1 pts (home view, trial): Washington Commanders non-QB injuries 2.05: Treylon Burks WR Doubtful (snap share 74%, 0.60), Quan Martin S Doubtful (snap share 46%, 0.22), Charles Omenihu DE Questionable (snap share 63%, 0.20) ; Minnesota Vikings non-QB injuries 0.97: Josh Oliver TE Injured Reserve (snap share 55%, 0.36), Kyle Van Noy LB Doubtful (snap share 48%, 0.21), James Pierre CB Que...",
+      "locksai_win_prob_home": "81%",
+      "injury_adj": "+2.0",
+      "injury_notes": "QB adj +0.0 pts (home view, trial): Minnesota Vikings: QB Kirk Cousins starting (passing value 5.9 vs recent-starter level 5.7: the team rating was partly built with other QBs); +0.0 pts / non-QB injury adj +2.0 pts (home view, trial): Washington Commanders non-QB injuries 2.94: Charles Omenihu DE Out (snap share 63%, 0.81), Treylon Burks WR Out (snap share 74%, 0.80), Quan Martin S Out (snap share 46%, 0.30) ; Minnesota Vikings non-QB injuries 0.97: Josh Oliver TE Injured Reserve (snap share 55%, 0.36), Kyle Van Noy LB Doubtful (snap share 48%, 0.21), James Pierre CB Questionable (snap sha...",
       "weather_note": "indoors (dome or closed roof): no weather effect; Weather: indoor (dome or closed roof), no weather adjustment",
       "model_trial": "trial adjustments live: QB injury, non-QB injuries; shadow control tracked"
     },
@@ -1546,7 +1546,7 @@
       "change": "-4.5 pts toward Minnesota Vikings",
       "why": "crossed key numbers 3 and 7; public side (most tickets are on the side the line moved toward)",
       "public_vs_sharp": "Spread: 70% of tickets and 75% of money on Minnesota Vikings",
-      "model_view": "locksAI has Minnesota Vikings -8.6 (market -7); locksAI agrees with the move",
+      "model_view": "locksAI has Minnesota Vikings -9.5 (market -7); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
     },
@@ -1576,7 +1576,7 @@
       "change": "+34% relative toward Minnesota Vikings",
       "why": "public side (most tickets are on the side the line moved toward)",
       "public_vs_sharp": "Moneyline: 96% of tickets and 94% of money on Minnesota Vikings",
-      "model_view": "locksAI Minnesota Vikings 79% vs market 74%; locksAI agrees with the move",
+      "model_view": "locksAI Minnesota Vikings 81% vs market 74%; locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
     },
@@ -1925,6 +1925,19 @@
     },
     {
       "sport": "NFL",
+      "game": "Washington Commanders at Minnesota Vikings",
+      "tip_time": "Sat Dec 26, 5:00 PM PT",
+      "side": "Minnesota Vikings -7",
+      "open_line": "Minnesota Vikings -2.5",
+      "current_line": "Minnesota Vikings -7",
+      "locksai_line": "Minnesota Vikings -9.5",
+      "gap": "7.0 pts at the open",
+      "price": "-110",
+      "still_available": "yes",
+      "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
+    },
+    {
+      "sport": "NFL",
       "game": "San Francisco 49ers at Kansas City Chiefs",
       "tip_time": "Sun Dec 27, 1:25 PM PT",
       "side": "San Francisco 49ers -3",
@@ -1933,19 +1946,6 @@
       "locksai_line": "Kansas City Chiefs +3.7",
       "gap": "6.7 pts at the open",
       "price": "-115",
-      "still_available": "no, the line has moved toward locksAI",
-      "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
-    },
-    {
-      "sport": "NFL",
-      "game": "Washington Commanders at Minnesota Vikings",
-      "tip_time": "Sat Dec 26, 5:00 PM PT",
-      "side": "Minnesota Vikings -7",
-      "open_line": "Minnesota Vikings -2.5",
-      "current_line": "Minnesota Vikings -7",
-      "locksai_line": "Minnesota Vikings -8.6",
-      "gap": "6.1 pts at the open",
-      "price": "-110",
       "still_available": "no, the line has moved toward locksAI",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
