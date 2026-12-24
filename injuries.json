@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T20:55:37Z",
+  "updated_at": "2026-12-23T23:51:37Z",
   "games": [
     {
       "sport": "NBA",
@@ -8,9 +8,9 @@
         {
           "team": "Washington Wizards",
           "player": "Anthony Davis",
-          "status": "Questionable (NBA official)",
-          "play_prob": "50%",
-          "impact": "-1.6 pts"
+          "status": "Out (NBA official)",
+          "play_prob": "13%",
+          "impact": "-3.3 pts"
         },
         {
           "team": "Cleveland Cavaliers",
@@ -22,8 +22,8 @@
         {
           "team": "Cleveland Cavaliers",
           "player": "Peyton Watson",
-          "status": "Questionable (NBA official)",
-          "play_prob": "50%",
+          "status": "Not on report, missed last 1 game (estimate)",
+          "play_prob": "47%",
           "impact": "-0.2 pts"
         },
         {
@@ -178,11 +178,11 @@
           "impact": "-0.7 pts"
         },
         {
-          "team": "Portland Trail Blazers",
-          "player": "Robert Williams III",
-          "status": "Questionable (NBA official)",
-          "play_prob": "50%",
-          "impact": "-0.3 pts"
+          "team": "Boston Celtics",
+          "player": "Neemias Queta",
+          "status": "Not on report, missed last 1 game (estimate)",
+          "play_prob": "47%",
+          "impact": "-0.6 pts"
         },
         {
           "team": "Boston Celtics",
@@ -190,13 +190,6 @@
           "status": "Not on report, missed last 2 games (estimate)",
           "play_prob": "33%",
           "impact": "-0.1 pts"
-        },
-        {
-          "team": "Boston Celtics",
-          "player": "Neemias Queta",
-          "status": "Probable (NBA official)",
-          "play_prob": "85%",
-          "impact": "-0.0 pts"
         },
         {
           "team": "Boston Celtics",
@@ -283,8 +276,15 @@
         {
           "team": "Chicago Bulls",
           "player": "Noa Essengue",
-          "status": "Doubtful (NBA official)",
-          "play_prob": "20%",
+          "status": "Out (NBA official)",
+          "play_prob": "13%",
+          "impact": "-0.2 pts"
+        },
+        {
+          "team": "Chicago Bulls",
+          "player": "Patrick Williams",
+          "status": "Out (NBA official)",
+          "play_prob": "13%",
           "impact": "-0.2 pts"
         },
         {
@@ -292,13 +292,6 @@
           "player": "Caleb Wilson",
           "status": "Out (NBA official)",
           "play_prob": "13%",
-          "impact": "-0.1 pts"
-        },
-        {
-          "team": "Chicago Bulls",
-          "player": "Patrick Williams",
-          "status": "Questionable (NBA official)",
-          "play_prob": "50%",
           "impact": "-0.1 pts"
         },
         {
@@ -338,9 +331,9 @@
         {
           "team": "New York Knicks",
           "player": "Jalen Brunson",
-          "status": "Questionable (NBA official)",
-          "play_prob": "50%",
-          "impact": "-1.3 pts"
+          "status": "Not on report, missed last 1 game (estimate)",
+          "play_prob": "47%",
+          "impact": "-1.4 pts"
         },
         {
           "team": "Utah Jazz",
@@ -419,13 +412,6 @@
           "impact": "-1.4 pts"
         },
         {
-          "team": "Houston Rockets",
-          "player": "Tari Eason",
-          "status": "Questionable (NBA official)",
-          "play_prob": "50%",
-          "impact": "-0.7 pts"
-        },
-        {
           "team": "Philadelphia 76ers",
           "player": "Labaron Philon Jr.",
           "status": "Not on report, missed last 2 games (estimate)",
@@ -445,13 +431,6 @@
           "status": "Not on report, missed last 2 games (estimate)",
           "play_prob": "33%",
           "impact": "-0.0 pts"
-        },
-        {
-          "team": "Houston Rockets",
-          "player": "Marcus Smart",
-          "status": "Questionable (NBA official)",
-          "play_prob": "50%",
-          "impact": "+0.0 pts"
         }
       ]
     },
@@ -735,13 +714,6 @@
       "game": "Dallas Mavericks at Sacramento Kings",
       "notes": [
         {
-          "team": "Sacramento Kings",
-          "player": "Domantas Sabonis",
-          "status": "Questionable (NBA official)",
-          "play_prob": "50%",
-          "impact": "-1.0 pts"
-        },
-        {
           "team": "Dallas Mavericks",
           "player": "Kyrie Irving",
           "status": "Out (NBA official)",
@@ -765,8 +737,8 @@
         {
           "team": "Sacramento Kings",
           "player": "Leaky Black",
-          "status": "Doubtful (NBA official)",
-          "play_prob": "20%",
+          "status": "Out (NBA official)",
+          "play_prob": "13%",
           "impact": "-0.1 pts"
         },
         {
@@ -775,13 +747,6 @@
           "status": "Out (NBA official)",
           "play_prob": "13%",
           "impact": "-0.1 pts"
-        },
-        {
-          "team": "Sacramento Kings",
-          "player": "Daeqwon Plowden",
-          "status": "Questionable (NBA official)",
-          "play_prob": "50%",
-          "impact": "-0.0 pts"
         },
         {
           "team": "Dallas Mavericks",
@@ -1054,78 +1019,50 @@
         {
           "team": "Houston Texans",
           "player": "Marlin Klein",
-          "status": "Questionable",
-          "play_prob": "75% (default)",
+          "status": "Out",
+          "play_prob": "0% (default)",
           "impact": "TE, information only"
         },
         {
           "team": "Houston Texans",
-          "player": "Logan Hall",
-          "status": "Questionable",
-          "play_prob": "75% (default)",
-          "impact": "DE, information only"
-        },
-        {
-          "team": "Houston Texans",
-          "player": "Ed Ingram",
-          "status": "Doubtful",
-          "play_prob": "25% (default)",
-          "impact": "G, information only"
+          "player": "Henry To'oTo'o",
+          "status": "Out",
+          "play_prob": "0% (default)",
+          "impact": "LB, information only"
         },
         {
           "team": "Houston Texans",
           "player": "Tommy Togiai",
-          "status": "Questionable",
-          "play_prob": "75% (default)",
+          "status": "Out",
+          "play_prob": "0% (default)",
           "impact": "DT, information only"
         },
         {
           "team": "Houston Texans",
-          "player": "Henry To'oTo'o",
-          "status": "Questionable",
-          "play_prob": "75% (default)",
-          "impact": "LB, information only"
-        },
-        {
-          "team": "Philadelphia Eagles",
-          "player": "Joe Milton III",
-          "status": "Doubtful",
-          "play_prob": "25% (default)",
-          "impact": "starting QB"
+          "player": "Ed Ingram",
+          "status": "Out",
+          "play_prob": "0% (default)",
+          "impact": "G, information only"
         },
         {
           "team": "Philadelphia Eagles",
           "player": "Darius Cooper",
-          "status": "Questionable",
-          "play_prob": "75% (default)",
+          "status": "Out",
+          "play_prob": "0% (default)",
           "impact": "WR, information only"
         },
         {
           "team": "Philadelphia Eagles",
           "player": "Will Shipley",
-          "status": "Questionable",
-          "play_prob": "75% (default)",
+          "status": "Out",
+          "play_prob": "0% (default)",
           "impact": "RB, information only"
-        },
-        {
-          "team": "Philadelphia Eagles",
-          "player": "Saquon Barkley",
-          "status": "Questionable",
-          "play_prob": "75% (default)",
-          "impact": "RB, information only"
-        },
-        {
-          "team": "Philadelphia Eagles",
-          "player": "Eli Stowers",
-          "status": "Questionable",
-          "play_prob": "75% (default)",
-          "impact": "TE, information only"
         },
         {
           "team": "Philadelphia Eagles",
           "player": "Riq Woolen",
-          "status": "Questionable",
-          "play_prob": "75% (default)",
+          "status": "Out",
+          "play_prob": "0% (default)",
           "impact": "CB, information only"
         },
         {
@@ -1141,6 +1078,13 @@
           "status": "Questionable",
           "play_prob": "75% (default)",
           "impact": "CB, information only"
+        },
+        {
+          "team": "Philadelphia Eagles",
+          "player": "Jalen Carter",
+          "status": "Questionable",
+          "play_prob": "75% (default)",
+          "impact": "DT, information only"
         }
       ]
     },
