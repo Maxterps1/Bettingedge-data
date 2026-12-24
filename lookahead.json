@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T16:54:50Z",
+  "updated_at": "2026-12-24T17:56:51Z",
   "note": "Week-ahead tracking, separate from games.json: games after tomorrow (UFC cards up to four weeks out) with the line when first seen, the opener where Action Network has one, the current line and locksAI's number where the model can make one. Books post NBA, NHL and NCAAB lines only a day or so ahead, so those sports mostly appear only once their lines are up. Information only, not picks. locksAI numbers for games more than a day out leave out injury and goalie news, and the football model has no injury model.",
   "horizon_days": {
     "NFL": "7",
@@ -25,7 +25,7 @@
       "open_spread": "+1.5",
       "market_total": "42.5",
       "open_total": "41.5",
-      "market_win_prob_home": "57%",
+      "market_win_prob_home": "56%",
       "open_win_prob_home": "49%",
       "books_quoted": "8",
       "opener_source": "Action Network opener",
@@ -492,7 +492,7 @@
       "locksai_win_prob_home": "46%",
       "injury_adj": "-0.8",
       "injury_notes": "QB adj +0.0 pts (home view, trial): Baltimore Ravens: QB Jacoby Brissett starting (passing value 5.3 vs recent-starter level 5.0: the team rating was partly built with other QBs); +0.0 pts / non-QB injury adj -0.8 pts (home view, trial): Cleveland Browns non-QB injuries 1.81: Tytus Howard OT Questionable (snap share 88%, 0.25), KC Concepcion WR Questionable (snap share 78%, 0.20), Tyson Campbell CB Questionable (snap share 89%, 0.20) ; Baltimore Ravens non-QB injuries 2.64: Rashod Bateman WR Out (snap share 78%, 0.80), Trey Hendrickson LB Injured Reserve (snap share 66%, 0.38), Devontez Wal...",
-      "weather_note": "kickoff forecast 46F, wind 11 mph, precipitation 0.0 mm; total +0.1 pts; Weather: 11 mph wind (gusts 22), 47°F (outdoor, -0.5 pts total, trial)",
+      "weather_note": "kickoff forecast 42F, wind 9 mph, precipitation 0.0 mm; total -0.8 pts; Weather: 11 mph wind (gusts 22), 47°F (outdoor, -0.5 pts total, trial)",
       "model_trial": "trial adjustments live: QB injury, non-QB injuries; shadow control tracked"
     },
     {
@@ -511,11 +511,11 @@
       "opener_source": "Action Network opener",
       "first_seen": "Dec 22, 5:02 AM PT",
       "moved": "spread Miami Dolphins +7 to Miami Dolphins +4.5; total 45.5 to 41.5; moneyline Miami Dolphins 24% win chance (no-vig) to Miami Dolphins 34% win chance (no-vig)",
-      "locksai_margin": "Miami Dolphins +3.0",
+      "locksai_margin": "Miami Dolphins +3.2",
       "locksai_total": "40.5",
-      "locksai_win_prob_home": "39%",
-      "injury_adj": "+0.3",
-      "injury_notes": "QB adj -0.0 pts (home view, trial): Miami Dolphins: QB Kyle McCord starting (passing value 4.4 vs recent-starter level 4.8: the team rating was partly built with other QBs); -0.0 pts / non-QB injury adj +0.3 pts (home view, trial): Los Angeles Chargers non-QB injuries 1.16: Isaiah World OT Out (snap share 50%, 0.71), Tre' Harris WR Questionable (snap share 73%, 0.20), Daiyan Henley LB Questionable (snap share 84%, 0.10) ; Miami Dolphins non-QB injuries 0.88: Trey Moore LB Injured Reserve (snap share 50%, 0.29), JuJu Brents CB Questionable (snap share 86%, 0.20), Jonah Savaiinaea G Questiona...",
+      "locksai_win_prob_home": "38%",
+      "injury_adj": "+0.1",
+      "injury_notes": "QB adj -0.0 pts (home view, trial): Miami Dolphins: QB Kyle McCord starting (passing value 4.4 vs recent-starter level 4.8: the team rating was partly built with other QBs); -0.0 pts / non-QB injury adj +0.1 pts (home view, trial): Los Angeles Chargers non-QB injuries 1.16: Isaiah World OT Out (snap share 50%, 0.71), Tre' Harris WR Questionable (snap share 73%, 0.20), Daiyan Henley LB Questionable (snap share 84%, 0.10) ; Miami Dolphins non-QB injuries 1.02: Trey Moore LB Injured Reserve (snap share 50%, 0.29), JuJu Brents CB Questionable (snap share 86%, 0.20), Jalen Reagor WR Doubtful (sn...",
       "weather_note": "kickoff forecast 78F, wind 8 mph, precipitation 0.0 mm; Weather: 8 mph wind (gusts 8), 78°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: QB injury, non-QB injuries; shadow control tracked"
     },
@@ -697,7 +697,7 @@
       "open_spread": "-6.5",
       "market_total": "51.5",
       "open_total": "50.5",
-      "market_win_prob_home": "65%",
+      "market_win_prob_home": "66%",
       "open_win_prob_home": "64%",
       "books_quoted": "8",
       "opener_source": "Action Network opener",
@@ -708,7 +708,7 @@
       "locksai_win_prob_home": "62%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 73F, wind 4 mph, precipitation 0.0 mm; Weather: 4 mph wind (gusts 6), 73°F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 70F, wind 4 mph, precipitation 0.0 mm; Weather: 4 mph wind (gusts 6), 73°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -981,7 +981,7 @@
       "tip_time": "2027-01-01T09:00-08:00",
       "lookahead": "yes",
       "days_ahead": "8",
-      "market_spread": "-9.5",
+      "market_spread": "-10",
       "open_spread": "-10.5",
       "market_total": "43.5",
       "open_total": "43.5",
@@ -1111,12 +1111,12 @@
       "opener_source": "Action Network opener",
       "first_seen": "Dec 13, 1:11 AM PT",
       "moved": "",
-      "locksai_margin": "North Dakota State Bison -2.2",
+      "locksai_margin": "North Dakota State Bison -5.0",
       "locksai_total": "50.2",
-      "locksai_win_prob_home": "57%",
+      "locksai_win_prob_home": "65%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 50F, wind 22 mph, precipitation 0.6 mm; spread -7.2 pts (home view, wind, trial); Weather: 22 mph wind (gusts 29), 50°F, rain 0.02 in/h (outdoor, -3.8 pts total, trial)",
+      "weather_note": "kickoff forecast 52F, wind 18 mph, precipitation 0.0 mm; spread -4.4 pts (home view, wind, trial); Weather: 22 mph wind (gusts 29), 50°F, rain 0.02 in/h (outdoor, -3.8 pts total, trial)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -1318,9 +1318,9 @@
       "market": "moneyline",
       "from": "Baltimore Ravens 77% win chance (no-vig)",
       "to": "Baltimore Ravens 60% win chance (no-vig)",
-      "change": "+76% relative toward Cleveland Browns",
+      "change": "+77% relative toward Cleveland Browns",
       "why": "sharp-money signal (money % well above tickets % on that side)",
-      "public_vs_sharp": "Moneyline: 58% of tickets and 85% of money on Cleveland Browns (money heavier than tickets: bigger bettors agree)",
+      "public_vs_sharp": "Moneyline: 58% of tickets and 84% of money on Cleveland Browns (money heavier than tickets: bigger bettors agree)",
       "model_view": "locksAI Baltimore Ravens 46% vs market 60%; locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
@@ -1357,21 +1357,6 @@
     },
     {
       "sport": "NFL",
-      "game": "Carolina Panthers at Pittsburgh Steelers",
-      "detected_at": "Dec 24, 8:54 AM PT",
-      "tip_time": "2026-12-27T10:00-08:00",
-      "market": "moneyline",
-      "from": "Pittsburgh Steelers 63% win chance (no-vig)",
-      "to": "Pittsburgh Steelers 41% win chance (no-vig)",
-      "change": "+60% relative toward Carolina Panthers",
-      "why": "sharp-money signal (money % well above tickets % on that side); public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 80% of tickets and 92% of money on Carolina Panthers (money heavier than tickets: bigger bettors agree)",
-      "model_view": "locksAI Pittsburgh Steelers 47% vs market 41%; locksAI is against the move",
-      "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
-      "days_ahead": "3"
-    },
-    {
-      "sport": "NFL",
       "game": "Jacksonville Jaguars at Dallas Cowboys",
       "detected_at": "Dec 22, 1:29 AM PT",
       "tip_time": "2026-12-27T17:20-08:00",
@@ -1387,6 +1372,21 @@
     },
     {
       "sport": "NFL",
+      "game": "Carolina Panthers at Pittsburgh Steelers",
+      "detected_at": "Dec 24, 8:54 AM PT",
+      "tip_time": "2026-12-27T10:00-08:00",
+      "market": "moneyline",
+      "from": "Pittsburgh Steelers 63% win chance (no-vig)",
+      "to": "Pittsburgh Steelers 41% win chance (no-vig)",
+      "change": "+59% relative toward Carolina Panthers",
+      "why": "sharp-money signal (money % well above tickets % on that side); public side (most tickets are on the side the line moved toward)",
+      "public_vs_sharp": "Moneyline: 80% of tickets and 91% of money on Carolina Panthers (money heavier than tickets: bigger bettors agree)",
+      "model_view": "locksAI Pittsburgh Steelers 47% vs market 41%; locksAI is against the move",
+      "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
+      "days_ahead": "3"
+    },
+    {
+      "sport": "NFL",
       "game": "Cleveland Browns at Baltimore Ravens",
       "detected_at": "Dec 22, 1:29 AM PT",
       "tip_time": "2026-12-27T10:00-08:00",
@@ -1395,7 +1395,7 @@
       "to": "Baltimore Ravens -3",
       "change": "+7 pts toward Cleveland Browns",
       "why": "crossed key numbers 3 and 7; public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 83% of tickets and 86% of money on Cleveland Browns",
+      "public_vs_sharp": "Spread: 84% of tickets and 86% of money on Cleveland Browns",
       "model_view": "locksAI has Baltimore Ravens +1.0 (market -3); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
@@ -1425,7 +1425,7 @@
       "to": "Dallas Cowboys +3.5",
       "change": "+6.5 pts toward Jacksonville Jaguars",
       "why": "crossed key number 3; No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Spread: 56% of tickets and 44% of money on Jacksonville Jaguars (tickets heavier than money: bigger bettors lean Dallas Cowboys)",
+      "public_vs_sharp": "Spread: 55% of tickets and 44% of money on Jacksonville Jaguars (tickets heavier than money: bigger bettors lean Dallas Cowboys)",
       "model_view": "locksAI has Dallas Cowboys +9.6 (market +3.5); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
@@ -1455,7 +1455,7 @@
       "to": "Indianapolis Colts +7.5",
       "change": "+6 pts toward Cincinnati Bengals",
       "why": "crossed key numbers 3 and 7; public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 77% of tickets and 81% of money on Cincinnati Bengals",
+      "public_vs_sharp": "Spread: 78% of tickets and 83% of money on Cincinnati Bengals",
       "model_view": "locksAI has Indianapolis Colts +5.4 (market +7.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1500,7 +1500,7 @@
       "to": "Indianapolis Colts 24% win chance (no-vig)",
       "change": "+44% relative toward Cincinnati Bengals",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 96% of tickets and 98% of money on Cincinnati Bengals",
+      "public_vs_sharp": "Moneyline: 96% of tickets and 97% of money on Cincinnati Bengals",
       "model_view": "locksAI Indianapolis Colts 31% vs market 24%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1514,9 +1514,9 @@
       "from": "Miami Dolphins 24% win chance (no-vig)",
       "to": "Miami Dolphins 34% win chance (no-vig)",
       "change": "+41% relative toward Miami Dolphins",
-      "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Moneyline: 89% of tickets and 81% of money on Los Angeles Chargers",
-      "model_view": "locksAI Miami Dolphins 39% vs market 34%; locksAI agrees with the move",
+      "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
+      "public_vs_sharp": "Moneyline: 89% of tickets and 79% of money on Los Angeles Chargers (tickets heavier than money: bigger bettors lean Miami Dolphins)",
+      "model_view": "locksAI Miami Dolphins 38% vs market 34%; locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
     },
@@ -1545,7 +1545,7 @@
       "to": "Minnesota Vikings -7",
       "change": "-4.5 pts toward Minnesota Vikings",
       "why": "crossed key numbers 3 and 7; public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 69% of tickets and 75% of money on Minnesota Vikings",
+      "public_vs_sharp": "Spread: 70% of tickets and 75% of money on Minnesota Vikings",
       "model_view": "locksAI has Minnesota Vikings -8.6 (market -7); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1560,7 +1560,7 @@
       "to": "Missouri Tigers -3",
       "change": "+4.5 pts toward Baylor Bears",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Spread: 75% of tickets and 72% of money on Missouri Tigers",
+      "public_vs_sharp": "Spread: 76% of tickets and 72% of money on Missouri Tigers",
       "model_view": "locksAI has Missouri Tigers -2.0 (market -3); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "7"
@@ -1575,7 +1575,7 @@
       "to": "Minnesota Vikings 74% win chance (no-vig)",
       "change": "+34% relative toward Minnesota Vikings",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 96% of tickets and 95% of money on Minnesota Vikings",
+      "public_vs_sharp": "Moneyline: 96% of tickets and 94% of money on Minnesota Vikings",
       "model_view": "locksAI Minnesota Vikings 79% vs market 74%; locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1604,8 +1604,8 @@
       "from": "Northwestern Wildcats +1.5",
       "to": "Northwestern Wildcats -2.5",
       "change": "-4 pts toward Northwestern Wildcats",
-      "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Spread: 59% of tickets and 66% of money on Northwestern Wildcats",
+      "why": "public side (most tickets are on the side the line moved toward)",
+      "public_vs_sharp": "Spread: 60% of tickets and 67% of money on Northwestern Wildcats",
       "model_view": "locksAI has Northwestern Wildcats -4.1 (market -2.5); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1620,7 +1620,7 @@
       "to": "North Carolina Tar Heels -6.5",
       "change": "-4 pts toward North Carolina Tar Heels",
       "why": "sharp-money signal (money % well above tickets % on that side)",
-      "public_vs_sharp": "Spread: 55% of tickets and 43% of money on Illinois Fighting Illini (tickets heavier than money: bigger bettors lean North Carolina Tar Heels)",
+      "public_vs_sharp": "Spread: 54% of tickets and 34% of money on Illinois Fighting Illini (tickets heavier than money: bigger bettors lean North Carolina Tar Heels)",
       "model_view": "locksAI has North Carolina Tar Heels -1.8 (market -6.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1650,7 +1650,7 @@
       "to": "North Carolina Tar Heels 69% win chance (no-vig)",
       "change": "+25% relative toward North Carolina Tar Heels",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 94% of tickets and 24% of money on North Carolina Tar Heels (tickets heavier than money: bigger bettors lean Illinois Fighting Illini)",
+      "public_vs_sharp": "Moneyline: 93% of tickets and 25% of money on North Carolina Tar Heels (tickets heavier than money: bigger bettors lean Illinois Fighting Illini)",
       "model_view": "locksAI North Carolina Tar Heels 55% vs market 69%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1694,7 +1694,7 @@
       "from": "45.5",
       "to": "41.5",
       "change": "-4 pts toward the under",
-      "why": "reverse line movement (line moved against the side most tickets are on); steam (3 or more books moved together within an hour)",
+      "why": "reverse line movement (line moved against the side most tickets are on)",
       "public_vs_sharp": "Total: 77% of tickets and 75% of money on the over",
       "model_view": "locksAI total 40.5; it agrees with the move (under side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
@@ -1740,8 +1740,8 @@
       "to": "Miami Dolphins +4.5",
       "change": "-2.5 pts toward Miami Dolphins",
       "why": "crossed key number 7; No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Spread: 56% of tickets and 51% of money on Los Angeles Chargers",
-      "model_view": "locksAI has Miami Dolphins +3.0 (market +4.5); locksAI agrees with the move",
+      "public_vs_sharp": "Spread: 55% of tickets and 50% of money on Los Angeles Chargers",
+      "model_view": "locksAI has Miami Dolphins +3.2 (market +4.5); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
     },
@@ -1770,7 +1770,7 @@
       "to": "UCF Knights 59% win chance (no-vig)",
       "change": "+18% relative toward UCF Knights",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 90% of tickets and 52% of money on UCF Knights (tickets heavier than money: bigger bettors lean Minnesota Golden Gophers)",
+      "public_vs_sharp": "Moneyline: 90% of tickets and 51% of money on UCF Knights (tickets heavier than money: bigger bettors lean Minnesota Golden Gophers)",
       "model_view": "locksAI UCF Knights 57% vs market 59%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1785,7 +1785,7 @@
       "to": "42.5",
       "change": "-3 pts toward the under",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 84% of tickets and 85% of money on the over",
+      "public_vs_sharp": "Total: 84% of tickets and 86% of money on the over",
       "model_view": "locksAI total 43.8; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
@@ -1800,7 +1800,7 @@
       "to": "54.5",
       "change": "+3 pts toward the over",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Total: 66% of tickets and 75% of money on the over",
+      "public_vs_sharp": "Total: 67% of tickets and 75% of money on the over",
       "model_view": "locksAI total 55.9; it agrees with the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
@@ -1814,8 +1814,8 @@
       "from": "UCF Knights -1.5",
       "to": "UCF Knights -3.5",
       "change": "-2 pts toward UCF Knights",
-      "why": "sharp-money signal (money % well above tickets % on that side)",
-      "public_vs_sharp": "Spread: 57% of tickets and 46% of money on Minnesota Golden Gophers (tickets heavier than money: bigger bettors lean UCF Knights)",
+      "why": "No clear cause found (no injury or public-money explanation)",
+      "public_vs_sharp": "Spread: 57% of tickets and 48% of money on Minnesota Golden Gophers",
       "model_view": "locksAI has UCF Knights -2.3 (market -3.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1845,7 +1845,7 @@
       "to": "42.5",
       "change": "-3 pts toward the under",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 94% of tickets and 96% of money on the over",
+      "public_vs_sharp": "Total: 93% of tickets and 96% of money on the over",
       "model_view": "locksAI total 49.7; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "7"
@@ -1860,7 +1860,7 @@
       "to": "55.5",
       "change": "-3 pts toward the under",
       "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Total: 54% of tickets and 67% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "public_vs_sharp": "Total: 55% of tickets and 67% of money on the over (money heavier than tickets: bigger bettors lean the over)",
       "model_view": "locksAI total 69.6; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "9"
@@ -1875,7 +1875,7 @@
       "to": "Atlanta Falcons +3",
       "change": "+1.5 pts toward Tampa Bay Buccaneers",
       "why": "crossed key number 3; No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Spread: 50% of tickets and 50% of money on Atlanta Falcons",
+      "public_vs_sharp": "Spread: 51% of tickets and 51% of money on Tampa Bay Buccaneers",
       "model_view": "locksAI has Atlanta Falcons +2.5 (market +3); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
@@ -1945,21 +1945,8 @@
       "current_line": "Minnesota Vikings -7",
       "locksai_line": "Minnesota Vikings -8.6",
       "gap": "6.1 pts at the open",
-      "price": "-109",
+      "price": "-110",
       "still_available": "no, the line has moved toward locksAI",
-      "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
-    },
-    {
-      "sport": "NCAAF",
-      "game": "Ohio Bobcats at North Dakota State Bison",
-      "tip_time": "Sat Jan 2, 1:30 PM PT",
-      "side": "Ohio Bobcats +10",
-      "open_line": "North Dakota State Bison -10.5",
-      "current_line": "North Dakota State Bison -10",
-      "locksai_line": "North Dakota State Bison -2.2",
-      "gap": "8.3 pts at the open",
-      "price": "-108",
-      "still_available": "yes",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
     {
@@ -2003,19 +1990,6 @@
     },
     {
       "sport": "NFL",
-      "game": "Los Angeles Chargers at Miami Dolphins",
-      "tip_time": "Sun Dec 27, 10:00 AM PT",
-      "side": "Miami Dolphins +4.5",
-      "open_line": "Miami Dolphins +7",
-      "current_line": "Miami Dolphins +4.5",
-      "locksai_line": "Miami Dolphins +3.0",
-      "gap": "4.0 pts at the open",
-      "price": "-114",
-      "still_available": "no, the line has moved toward locksAI",
-      "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
-    },
-    {
-      "sport": "NFL",
       "game": "Cincinnati Bengals at Indianapolis Colts",
       "tip_time": "Sat Dec 26, 1:30 PM PT",
       "side": "Cincinnati Bengals -7.5",
@@ -2024,6 +1998,19 @@
       "locksai_line": "Indianapolis Colts +5.4",
       "gap": "3.9 pts at the open",
       "price": "-110",
+      "still_available": "no, the line has moved toward locksAI",
+      "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
+    },
+    {
+      "sport": "NFL",
+      "game": "Los Angeles Chargers at Miami Dolphins",
+      "tip_time": "Sun Dec 27, 10:00 AM PT",
+      "side": "Miami Dolphins +4.5",
+      "open_line": "Miami Dolphins +7",
+      "current_line": "Miami Dolphins +4.5",
+      "locksai_line": "Miami Dolphins +3.2",
+      "gap": "3.8 pts at the open",
+      "price": "-114",
       "still_available": "no, the line has moved toward locksAI",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
@@ -2102,6 +2089,19 @@
       "locksai_line": "Clemson Tigers +7.0",
       "gap": "5.5 pts at the open",
       "price": "-110",
+      "still_available": "yes",
+      "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
+    },
+    {
+      "sport": "NCAAF",
+      "game": "Ohio Bobcats at North Dakota State Bison",
+      "tip_time": "Sat Jan 2, 1:30 PM PT",
+      "side": "Ohio Bobcats +10",
+      "open_line": "North Dakota State Bison -10.5",
+      "current_line": "North Dakota State Bison -10",
+      "locksai_line": "North Dakota State Bison -5.0",
+      "gap": "5.5 pts at the open",
+      "price": "-108",
       "still_available": "yes",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
