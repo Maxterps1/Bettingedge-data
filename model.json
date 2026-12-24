@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-23T23:51:37Z",
+  "updated_at": "2026-12-24T02:18:10Z",
   "model": "locksAI",
   "record": {
     "wins": 129,
-    "losses": 130,
+    "losses": 131,
     "pushes": 1,
     "last7": {
       "wins": 73,
-      "losses": 53,
+      "losses": 54,
       "pushes": 1
     }
   },
@@ -37,20 +37,36 @@
       "note": "total: model likes the under; informational only, not a flagged play"
     },
     {
+      "sport": "NBA",
+      "game": "Dallas Mavericks @ Sacramento Kings",
+      "model_line": 224.8,
+      "market_line": 227.5,
+      "gap": 2.7,
+      "note": "total: model likes the under; informational only, not a flagged play"
+    },
+    {
+      "sport": "NBA",
+      "game": "Golden State Warriors @ LA Clippers",
+      "model_line": "+6.2",
+      "market_line": "+4.5",
+      "gap": 1.7,
+      "note": "spread (home view): model likes Golden State Warriors; informational only, not a flagged play"
+    },
+    {
+      "sport": "NBA",
+      "game": "Denver Nuggets @ Los Angeles Lakers",
+      "model_line": "-4.5",
+      "market_line": "-3.5",
+      "gap": 1.0,
+      "note": "spread (home view): model likes Los Angeles Lakers; informational only, not a flagged play"
+    },
+    {
       "sport": "NFL",
       "game": "Washington Commanders @ Minnesota Vikings",
       "model_line": 35.4,
       "market_line": 42.5,
       "gap": 7.1,
       "note": "total: model likes the under; informational only, not a flagged play"
-    },
-    {
-      "sport": "NFL",
-      "game": "Jacksonville Jaguars @ Dallas Cowboys",
-      "model_line": "+10.2",
-      "market_line": "+3.5",
-      "gap": 6.7,
-      "note": "spread (home view): model likes Jacksonville Jaguars; informational only, not a flagged play"
     },
     {
       "sport": "NFL",
@@ -62,27 +78,19 @@
     },
     {
       "sport": "NFL",
+      "game": "Jacksonville Jaguars @ Dallas Cowboys",
+      "model_line": "+9.6",
+      "market_line": "+3.5",
+      "gap": 6.1,
+      "note": "spread (home view): model likes Jacksonville Jaguars; informational only, not a flagged play"
+    },
+    {
+      "sport": "NFL",
       "game": "Arizona Cardinals @ New Orleans Saints",
       "model_line": 50.1,
       "market_line": 44.5,
       "gap": 5.6,
       "note": "total: model likes the over; informational only, not a flagged play"
-    },
-    {
-      "sport": "NFL",
-      "game": "Houston Texans @ Philadelphia Eagles",
-      "model_line": 41.0,
-      "market_line": 35.5,
-      "gap": 5.5,
-      "note": "total: model likes the over; informational only, not a flagged play"
-    },
-    {
-      "sport": "NFL",
-      "game": "Los Angeles Rams @ Seattle Seahawks",
-      "model_line": 35.4,
-      "market_line": 40.5,
-      "gap": 5.1,
-      "note": "total: model likes the under; informational only, not a flagged play"
     },
     {
       "sport": "NFL",
@@ -94,10 +102,26 @@
     },
     {
       "sport": "NFL",
+      "game": "Los Angeles Rams @ Seattle Seahawks",
+      "model_line": 35.2,
+      "market_line": 40.0,
+      "gap": 4.8,
+      "note": "total: model likes the under; informational only, not a flagged play"
+    },
+    {
+      "sport": "NFL",
       "game": "Carolina Panthers @ Pittsburgh Steelers",
       "model_line": 47.0,
       "market_line": 42.5,
       "gap": 4.5,
+      "note": "total: model likes the over; informational only, not a flagged play"
+    },
+    {
+      "sport": "NFL",
+      "game": "New England Patriots @ New York Jets",
+      "model_line": 44.9,
+      "market_line": 40.5,
+      "gap": 4.4,
       "note": "total: model likes the over; informational only, not a flagged play"
     },
     {
@@ -142,11 +166,11 @@
     },
     {
       "sport": "NCAAF",
-      "game": "Liberty Flames @ New Mexico Lobos",
-      "model_line": 48.0,
-      "market_line": 41.5,
-      "gap": 6.5,
-      "note": "total: model likes the over; informational only, not a flagged play"
+      "game": "Marshall Thundering Herd @ Central Michigan Chippewas",
+      "model_line": 42.5,
+      "market_line": 48.5,
+      "gap": 6.0,
+      "note": "total: model likes the under; informational only, not a flagged play"
     }
   ],
   "totals_leans": [
@@ -169,12 +193,12 @@
       "game": "Los Angeles Rams at Seattle Seahawks",
       "tip_time": "2026-12-25T17:15-08:00",
       "side": "Under",
-      "line": "40.5",
+      "line": "40",
       "price": "-110",
       "book": "assumed -110 (under price not in feed)",
-      "model_total": "35.4",
-      "market_total": "40.5",
-      "gap": "5.1",
+      "model_total": "35.2",
+      "market_total": "40",
+      "gap": "4.8",
       "confidence": "low",
       "status": "unproven, tracking only"
     },
@@ -217,6 +241,20 @@
       "model_total": "35.4",
       "market_total": "42.5",
       "gap": "7.1",
+      "confidence": "low",
+      "status": "unproven, tracking only"
+    },
+    {
+      "sport": "NFL",
+      "game": "San Francisco 49ers at Kansas City Chiefs",
+      "tip_time": "2026-12-27T13:25-08:00",
+      "side": "Under",
+      "line": "47.5",
+      "price": "-110",
+      "book": "assumed -110 (under price not in feed)",
+      "model_total": "44.4",
+      "market_total": "47.5",
+      "gap": "3.1",
       "confidence": "low",
       "status": "unproven, tracking only"
     },

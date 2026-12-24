@@ -1,40 +1,6 @@
 {
-  "updated_at": "2026-12-23T23:58:28Z",
+  "updated_at": "2026-12-24T02:25:06Z",
   "games": [
-    {
-      "sport": "NBA",
-      "game": "Indiana Pacers at Phoenix Suns",
-      "tip_time": "2026-12-23T18:00-08:00",
-      "locksai_margin": "Phoenix Suns -1.1",
-      "locksai_total": "226.4",
-      "locksai_win_prob_home": "54%",
-      "market_spread": "-1.5",
-      "market_total": "223.5",
-      "agreement": "agree",
-      "edge_rank": 5,
-      "edge_score": 10,
-      "edge_market": "total",
-      "edge_side": "Over 223.5",
-      "edge_points": 2.9,
-      "edge_note": "locksAI is 2.9 points from the market total on Over 223.5 (raw 56% vs market 50%); score cut for model Overs not paying in the backtest, uncertain injury news, books split."
-    },
-    {
-      "sport": "NCAAF",
-      "game": "Liberty Flames at New Mexico Lobos",
-      "tip_time": "2026-12-23T18:00-08:00",
-      "locksai_margin": "New Mexico Lobos -1.9",
-      "locksai_total": "48.0",
-      "locksai_win_prob_home": "56%",
-      "market_spread": "+3.0",
-      "market_total": "41.5",
-      "agreement": "lean",
-      "edge_rank": 1,
-      "edge_score": 61,
-      "edge_market": "spread",
-      "edge_side": "New Mexico +3",
-      "edge_points": 4.9,
-      "edge_note": "locksAI is 4.9 points from the market spread on New Mexico +3 (raw 63% vs market 49%); score cut for books differ by a point or more."
-    },
     {
       "sport": "NBA",
       "game": "Dallas Mavericks at Sacramento Kings",
@@ -45,7 +11,7 @@
       "market_spread": "+7.5",
       "market_total": "227.5",
       "agreement": "disagree",
-      "edge_rank": 2,
+      "edge_rank": 1,
       "edge_score": 52,
       "edge_market": "spread",
       "edge_side": "Mavericks -7.5",
@@ -62,12 +28,12 @@
       "market_spread": "-3.5",
       "market_total": "233.5",
       "agreement": "lean",
-      "edge_rank": 4,
-      "edge_score": 17,
+      "edge_rank": 3,
+      "edge_score": 18,
       "edge_market": "total",
       "edge_side": "Under 233.5",
       "edge_points": 3.3,
-      "edge_note": "locksAI is 3.3 points from the market total on Under 233.5 (raw 57% vs market 50%); score cut for uncertain injury news, books split."
+      "edge_note": "locksAI is 3.3 points from the market total on Under 233.5 (raw 57% vs market 50%); score cut for books split."
     },
     {
       "sport": "NBA",
@@ -79,12 +45,12 @@
       "market_spread": "+4.5",
       "market_total": "228.5",
       "agreement": "lean",
-      "edge_rank": 3,
-      "edge_score": 21,
+      "edge_rank": 2,
+      "edge_score": 36,
       "edge_market": "total",
       "edge_side": "Under 228.5",
       "edge_points": 5.6,
-      "edge_note": "locksAI is 5.6 points from the market total on Under 228.5 (raw 62% vs market 50%); score cut for uncertain injury news, books split."
+      "edge_note": "locksAI is 5.6 points from the market total on Under 228.5 (raw 62% vs market 50%); score cut for uncertain injury news, books differ by a point or more."
     },
     {
       "sport": "NCAAF",
@@ -96,7 +62,7 @@
       "market_spread": "+2.5",
       "market_total": "45.5",
       "agreement": "agree",
-      "edge_rank": 2,
+      "edge_rank": 1,
       "edge_score": 45,
       "edge_market": "total",
       "edge_side": "Under 45.5",
@@ -108,7 +74,7 @@
       "game": "San Diego State Aztecs at UNLV Rebels",
       "tip_time": "2026-12-24T16:00-08:00",
       "locksai_margin": "UNLV Rebels -0.8",
-      "locksai_total": "49.4",
+      "locksai_total": "49.8",
       "locksai_win_prob_home": "52%",
       "market_spread": "-2.5",
       "market_total": "51.5",
@@ -125,17 +91,17 @@
       "game": "Houston Texans at Philadelphia Eagles",
       "tip_time": "2026-12-24T17:15-08:00",
       "locksai_margin": "Philadelphia Eagles +9.5",
-      "locksai_total": "41.0",
+      "locksai_total": "38.1",
       "locksai_win_prob_home": "19%",
       "market_spread": "+7.0",
       "market_total": "35.5",
       "agreement": "lean",
-      "edge_rank": 1,
-      "edge_score": 48,
-      "edge_market": "total",
-      "edge_side": "Over 35.5",
-      "edge_points": 5.5,
-      "edge_note": "locksAI is 5.5 points from the market total on Over 35.5 (raw 66% vs market 50%); score cut for uncertain injury news, books differ by a point or more."
+      "edge_rank": 2,
+      "edge_score": 35,
+      "edge_market": "spread",
+      "edge_side": "Texans -7",
+      "edge_points": 2.5,
+      "edge_note": "locksAI is 2.5 points from the market spread on Texans -7 (raw 57% vs market 48%); score cut for uncertain injury news."
     }
   ]
 }

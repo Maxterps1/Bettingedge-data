@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T01:07:22Z",
+  "updated_at": "2026-12-24T02:29:27Z",
   "moves": [
     {
       "sport": "NFL",
@@ -11,7 +11,7 @@
       "to": "Philadelphia Eagles +7",
       "change": "+9.5 pts toward Houston Texans",
       "why": "crossed key numbers 3 and 7; No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Spread: 51% of tickets and 59% of money on Houston Texans",
+      "public_vs_sharp": "Spread: 53% of tickets and 60% of money on Houston Texans",
       "model_view": "locksAI has Philadelphia Eagles +9.5 (market +7); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     },
@@ -23,9 +23,9 @@
       "market": "moneyline",
       "from": "Philadelphia Eagles 54% win chance (no-vig)",
       "to": "Philadelphia Eagles 25% win chance (no-vig)",
-      "change": "+64% relative toward Houston Texans",
+      "change": "+63% relative toward Houston Texans",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 73% of tickets and 68% of money on Houston Texans",
+      "public_vs_sharp": "Moneyline: 73% of tickets and 70% of money on Houston Texans",
       "model_view": "locksAI Philadelphia Eagles 19% vs market 25%; locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     },
@@ -39,37 +39,9 @@
       "to": "Tulane Green Wave 47% win chance (no-vig)",
       "change": "+29% relative toward Tulane Green Wave",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Moneyline: 74% of tickets and 60% of money on Wyoming Cowboys (tickets heavier than money: bigger bettors lean Tulane Green Wave)",
+      "public_vs_sharp": "Moneyline: 74% of tickets and 59% of money on Wyoming Cowboys (tickets heavier than money: bigger bettors lean Tulane Green Wave)",
       "model_view": "locksAI Tulane Green Wave 43% vs market 47%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
-    },
-    {
-      "sport": "NCAAF",
-      "game": "Liberty Flames at New Mexico Lobos",
-      "detected_at": "Dec 15, 12:33 PM PT",
-      "tip_time": "2026-12-23T18:00-08:00",
-      "market": "total",
-      "from": "40.5",
-      "to": "45.5",
-      "change": "+5 pts toward the over",
-      "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Total: 75% of tickets and 80% of money on the over",
-      "model_view": "locksAI total 48.0; it agrees with the move (over side)",
-      "play_note": "No playbook history for this kind of move yet. Treat it as information only."
-    },
-    {
-      "sport": "NBA",
-      "game": "Indiana Pacers at Phoenix Suns",
-      "detected_at": "Dec 23, 1:45 PM PT",
-      "tip_time": "2026-12-23T18:00-08:00",
-      "market": "spread",
-      "from": "Phoenix Suns -3.5",
-      "to": "Phoenix Suns -1.5",
-      "change": "+2 pts toward Indiana Pacers",
-      "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Spread: 51% of tickets and 55% of money on Indiana Pacers",
-      "model_view": "locksAI has Phoenix Suns -1.1 (market -1.5); locksAI agrees with the move",
-      "play_note": "Playbook (spread move, all): following won 51.8% and fading 48.2% (n=652); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
     {
       "sport": "NBA",
@@ -80,8 +52,8 @@
       "from": "236.5",
       "to": "233.5",
       "change": "-3 pts toward the under",
-      "why": "reverse line movement (line moved against the side most tickets are on); steam (3 or more books moved together within an hour)",
-      "public_vs_sharp": "Total: 70% of tickets and 62% of money on the over",
+      "why": "reverse line movement (line moved against the side most tickets are on)",
+      "public_vs_sharp": "Total: 71% of tickets and 63% of money on the over",
       "model_view": "locksAI total 230.2; it agrees with the move (under side)",
       "play_note": "Playbook (total move, reverse line movement): following won 52.3% and fading 47.7% (n=377); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
@@ -109,8 +81,8 @@
       "to": "35.5",
       "change": "-3 pts toward the under",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 79% of tickets and 69% of money on the over (tickets heavier than money: bigger bettors lean the under)",
-      "model_view": "locksAI total 41.0; it is against the move (over side)",
+      "public_vs_sharp": "Total: 79% of tickets and 62% of money on the over (tickets heavier than money: bigger bettors lean the under)",
+      "model_view": "locksAI total 38.1; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     },
     {
@@ -123,7 +95,7 @@
       "to": "Tulane Green Wave +1.5",
       "change": "-2 pts toward Tulane Green Wave",
       "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Spread: 52% of tickets and 56% of money on Wyoming Cowboys",
+      "public_vs_sharp": "Spread: 52% of tickets and 53% of money on Wyoming Cowboys",
       "model_view": "locksAI has Tulane Green Wave +2.5 (market +1.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     }
@@ -154,19 +126,6 @@
       "price": "-105",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
-    },
-    {
-      "sport": "NCAAF",
-      "game": "Liberty Flames at New Mexico Lobos",
-      "tip_time": "Wed Dec 23, 6:00 PM PT",
-      "side": "New Mexico Lobos +3",
-      "open_line": "New Mexico Lobos +3.5",
-      "current_line": "New Mexico Lobos +3",
-      "locksai_line": "New Mexico Lobos -1.9",
-      "gap": "5.4 pts at the open",
-      "price": "-111",
-      "still_available": "yes",
-      "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     }
   ]
 }
