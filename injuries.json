@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T17:47:43Z",
+  "updated_at": "2026-12-25T20:48:32Z",
   "games": [
     {
       "sport": "NBA",
@@ -93,13 +93,6 @@
           "status": "Probable (NBA official)",
           "play_prob": "85%",
           "impact": "+0.3 pts"
-        },
-        {
-          "team": "Philadelphia 76ers",
-          "player": "Adem Bona",
-          "status": "Probable (NBA official)",
-          "play_prob": "85%",
-          "impact": "+0.0 pts"
         }
       ]
     },
@@ -119,7 +112,14 @@
           "player": "Ajay Mitchell",
           "status": "Out (NBA official)",
           "play_prob": "14%",
-          "impact": "-1.1 pts"
+          "impact": "-1.2 pts"
+        },
+        {
+          "team": "Minnesota Timberwolves",
+          "player": "Jonathan Kuminga",
+          "status": "Out (NBA official)",
+          "play_prob": "14%",
+          "impact": "-0.7 pts"
         },
         {
           "team": "Minnesota Timberwolves",
@@ -140,13 +140,6 @@
           "player": "Alex Caruso",
           "status": "Not on report, missed last 4 games (estimate)",
           "play_prob": "17%",
-          "impact": "-0.4 pts"
-        },
-        {
-          "team": "Minnesota Timberwolves",
-          "player": "Jonathan Kuminga",
-          "status": "Questionable (NBA official)",
-          "play_prob": "56%",
           "impact": "-0.4 pts"
         },
         {
@@ -191,6 +184,20 @@
           "impact": "-0.4 pts"
         },
         {
+          "team": "Golden State Warriors",
+          "player": "Stephen Curry",
+          "status": "Questionable (NBA official)",
+          "play_prob": "54%",
+          "impact": "-0.1 pts"
+        },
+        {
+          "team": "Denver Nuggets",
+          "player": "Rui Hachimura",
+          "status": "Out (NBA official)",
+          "play_prob": "14%",
+          "impact": "-0.0 pts"
+        },
+        {
           "team": "Denver Nuggets",
           "player": "Spencer Jones",
           "status": "Out (NBA official)",
@@ -200,20 +207,6 @@
         {
           "team": "Golden State Warriors",
           "player": "LJ Cryer",
-          "status": "Not on report, missed last 1 game (estimate)",
-          "play_prob": "47%",
-          "impact": "-0.0 pts"
-        },
-        {
-          "team": "Golden State Warriors",
-          "player": "Draymond Green",
-          "status": "Probable (NBA official)",
-          "play_prob": "85%",
-          "impact": "-0.0 pts"
-        },
-        {
-          "team": "Golden State Warriors",
-          "player": "Graham Ike",
           "status": "Not on report, missed last 1 game (estimate)",
           "play_prob": "47%",
           "impact": "-0.0 pts"
@@ -307,6 +300,13 @@
           "status": "Out",
           "play_prob": "0% (default)",
           "impact": "LB, information only"
+        },
+        {
+          "team": "Chicago Bears",
+          "player": "Jonah Jackson",
+          "status": "Questionable",
+          "play_prob": "75% (default)",
+          "impact": "G, information only"
         }
       ]
     },
@@ -314,6 +314,27 @@
       "sport": "NFL",
       "game": "Buffalo Bills at Denver Broncos",
       "notes": [
+        {
+          "team": "Buffalo Bills",
+          "player": "Skyler Bell",
+          "status": "Out",
+          "play_prob": "0% (default)",
+          "impact": "WR, information only"
+        },
+        {
+          "team": "Buffalo Bills",
+          "player": "Jude Bowry",
+          "status": "Out",
+          "play_prob": "0% (default)",
+          "impact": "OT, information only"
+        },
+        {
+          "team": "Buffalo Bills",
+          "player": "Mike Danna",
+          "status": "Out",
+          "play_prob": "0% (default)",
+          "impact": "DE, information only"
+        },
         {
           "team": "Buffalo Bills",
           "player": "Landon Jackson",
@@ -330,24 +351,45 @@
         },
         {
           "team": "Buffalo Bills",
-          "player": "Greg Rousseau",
-          "status": "Questionable",
-          "play_prob": "75% (default)",
-          "impact": "LB, information only"
+          "player": "Jalon Kilgore",
+          "status": "Out",
+          "play_prob": "0% (default)",
+          "impact": "S, information only"
         },
         {
           "team": "Denver Broncos",
-          "player": "Mike McGlinchey",
-          "status": "Questionable",
-          "play_prob": "75% (default)",
+          "player": "Sam Ehlinger",
+          "status": "Out",
+          "play_prob": "0% (default)",
+          "impact": "backup QB"
+        },
+        {
+          "team": "Denver Broncos",
+          "player": "Dallen Bentley",
+          "status": "Out",
+          "play_prob": "0% (default)",
+          "impact": "TE, information only"
+        },
+        {
+          "team": "Denver Broncos",
+          "player": "Kage Casey",
+          "status": "Out",
+          "play_prob": "0% (default)",
           "impact": "OT, information only"
         },
         {
           "team": "Denver Broncos",
-          "player": "Jonathon Cooper",
+          "player": "Tyler Onyedim",
           "status": "Out",
           "play_prob": "0% (default)",
-          "impact": "LB, information only"
+          "impact": "DT, information only"
+        },
+        {
+          "team": "Denver Broncos",
+          "player": "Taylor Rapp",
+          "status": "Out",
+          "play_prob": "0% (default)",
+          "impact": "S, information only"
         },
         {
           "team": "Denver Broncos",
@@ -358,10 +400,10 @@
         },
         {
           "team": "Denver Broncos",
-          "player": "Malcolm Roach",
-          "status": "Questionable",
-          "play_prob": "75% (default)",
-          "impact": "DT, information only"
+          "player": "Jonathon Cooper",
+          "status": "Out",
+          "play_prob": "0% (default)",
+          "impact": "LB, information only"
         }
       ]
     },
