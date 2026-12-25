@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T09:53:03Z",
+  "updated_at": "2026-12-25T10:51:35Z",
   "note": "Week-ahead tracking, separate from games.json: games after tomorrow (UFC cards up to four weeks out) with the line when first seen, the opener where Action Network has one, the current line and locksAI's number where the model can make one. Books post NBA, NHL and NCAAB lines only a day or so ahead, so those sports mostly appear only once their lines are up. Information only, not picks. locksAI numbers for games more than a day out leave out injury and goalie news, and the football model has no injury model.",
   "horizon_days": {
     "NFL": "7",
@@ -1217,8 +1217,8 @@
       "from": "Louisiana Tech Bulldogs -3.5",
       "to": "Louisiana Tech Bulldogs +8.5",
       "change": "+12 pts toward Memphis Tigers",
-      "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Public split not available",
+      "why": "sharp-money signal (money % well above tickets % on that side); public side (most tickets are on the side the line moved toward)",
+      "public_vs_sharp": "Spread: 68% of tickets and 85% of money on Memphis Tigers (money heavier than tickets: bigger bettors agree)",
       "model_view": "locksAI has Louisiana Tech Bulldogs +0.9 (market +8.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "8"
@@ -1338,7 +1338,7 @@
       "to": "Dallas Cowboys +4",
       "change": "+7 pts toward Jacksonville Jaguars",
       "why": "crossed key number 3; public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 61% of tickets and 52% of money on Jacksonville Jaguars",
+      "public_vs_sharp": "Spread: 61% of tickets and 53% of money on Jacksonville Jaguars",
       "model_view": "locksAI has Dallas Cowboys +9.6 (market +4); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1383,7 +1383,7 @@
       "to": "51.5",
       "change": "+9 pts toward the over",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Total: 71% of tickets and 77% of money on the over",
+      "public_vs_sharp": "Total: 71% of tickets and 78% of money on the over",
       "model_view": "locksAI total 54.8; it agrees with the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1412,8 +1412,8 @@
       "from": "Miami Dolphins 24% win chance (no-vig)",
       "to": "Miami Dolphins 34% win chance (no-vig)",
       "change": "+41% relative toward Miami Dolphins",
-      "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Moneyline: 90% of tickets and 81% of money on Los Angeles Chargers",
+      "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
+      "public_vs_sharp": "Moneyline: 90% of tickets and 79% of money on Los Angeles Chargers (tickets heavier than money: bigger bettors lean Miami Dolphins)",
       "model_view": "locksAI Miami Dolphins 38% vs market 34%; locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1518,7 +1518,7 @@
       "to": "41.5",
       "change": "-4 pts toward the under",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 79% of tickets and 77% of money on the over",
+      "public_vs_sharp": "Total: 79% of tickets and 78% of money on the over",
       "model_view": "locksAI total 40.5; it agrees with the move (under side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
