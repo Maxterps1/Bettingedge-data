@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T23:47:29Z",
+  "updated_at": "2026-12-25T02:16:27Z",
   "games": [
     {
       "sport": "NFL",
@@ -8,8 +8,8 @@
         {
           "team": "Houston Texans",
           "player": "Tank Dell",
-          "status": "Questionable",
-          "play_prob": "75% (default)",
+          "status": "Out",
+          "play_prob": "0% (default)",
           "impact": "WR, information only"
         },
         {
@@ -18,6 +18,20 @@
           "status": "Out",
           "play_prob": "0% (default)",
           "impact": "TE, information only"
+        },
+        {
+          "team": "Houston Texans",
+          "player": "Wyatt Teller",
+          "status": "Out",
+          "play_prob": "0% (default)",
+          "impact": "G, information only"
+        },
+        {
+          "team": "Houston Texans",
+          "player": "Jaden Crumedy",
+          "status": "Out",
+          "play_prob": "0% (default)",
+          "impact": "DT, information only"
         },
         {
           "team": "Houston Texans",
@@ -42,6 +56,13 @@
         },
         {
           "team": "Philadelphia Eagles",
+          "player": "Will Shipley",
+          "status": "Out",
+          "play_prob": "0% (default)",
+          "impact": "RB, information only"
+        },
+        {
+          "team": "Philadelphia Eagles",
           "player": "Darius Cooper",
           "status": "Out",
           "play_prob": "0% (default)",
@@ -49,10 +70,10 @@
         },
         {
           "team": "Philadelphia Eagles",
-          "player": "Will Shipley",
+          "player": "Jonathan Jones",
           "status": "Out",
           "play_prob": "0% (default)",
-          "impact": "RB, information only"
+          "impact": "CB, information only"
         },
         {
           "team": "Philadelphia Eagles",
@@ -63,24 +84,17 @@
         },
         {
           "team": "Philadelphia Eagles",
-          "player": "Kelee Ringo",
-          "status": "Questionable",
-          "play_prob": "75% (default)",
-          "impact": "CB, information only"
+          "player": "Grant Calcaterra",
+          "status": "Out",
+          "play_prob": "0% (default)",
+          "impact": "TE, information only"
         },
         {
           "team": "Philadelphia Eagles",
-          "player": "Jonathan Jones",
-          "status": "Questionable",
-          "play_prob": "75% (default)",
-          "impact": "CB, information only"
-        },
-        {
-          "team": "Philadelphia Eagles",
-          "player": "Jalen Carter",
-          "status": "Questionable",
-          "play_prob": "75% (default)",
-          "impact": "DT, information only"
+          "player": "Ajani Cornelius",
+          "status": "Out",
+          "play_prob": "0% (default)",
+          "impact": "OT, information only"
         }
       ]
     },
@@ -169,23 +183,30 @@
         {
           "team": "Los Angeles Lakers",
           "player": "Luka Doncic",
-          "status": "GTD",
-          "play_prob": "47%",
-          "impact": "-1.9 pts"
+          "status": "Out (NBA official)",
+          "play_prob": "14%",
+          "impact": "-3.7 pts"
         },
         {
           "team": "Philadelphia 76ers",
           "player": "Joel Embiid",
-          "status": "Out",
+          "status": "Out (NBA official)",
           "play_prob": "14%",
           "impact": "-1.5 pts"
         },
         {
           "team": "Philadelphia 76ers",
           "player": "LeBron James",
-          "status": "GTD",
-          "play_prob": "47%",
-          "impact": "-0.8 pts"
+          "status": "Probable (NBA official)",
+          "play_prob": "85%",
+          "impact": "+0.3 pts"
+        },
+        {
+          "team": "Philadelphia 76ers",
+          "player": "Adem Bona",
+          "status": "Probable (NBA official)",
+          "play_prob": "85%",
+          "impact": "+0.0 pts"
         }
       ]
     },
@@ -251,9 +272,23 @@
         {
           "team": "Denver Nuggets",
           "player": "DeMar DeRozan",
-          "status": "Out",
+          "status": "Out (NBA official)",
           "play_prob": "14%",
           "impact": "-0.6 pts"
+        },
+        {
+          "team": "Golden State Warriors",
+          "player": "De'Anthony Melton",
+          "status": "Out (NBA official)",
+          "play_prob": "14%",
+          "impact": "-0.5 pts"
+        },
+        {
+          "team": "Denver Nuggets",
+          "player": "Trevon Brazile",
+          "status": "Out (NBA official)",
+          "play_prob": "14%",
+          "impact": "-0.4 pts"
         },
         {
           "team": "Denver Nuggets",
@@ -263,24 +298,24 @@
           "impact": "-0.4 pts"
         },
         {
-          "team": "Golden State Warriors",
-          "player": "De'Anthony Melton",
-          "status": "GTD",
-          "play_prob": "47%",
-          "impact": "-0.2 pts"
-        },
-        {
           "team": "Denver Nuggets",
-          "player": "Trevon Brazile",
-          "status": "GTD",
-          "play_prob": "47%",
-          "impact": "-0.2 pts"
+          "player": "Spencer Jones",
+          "status": "Out (NBA official)",
+          "play_prob": "14%",
+          "impact": "+0.0 pts"
         },
         {
           "team": "Golden State Warriors",
           "player": "LJ Cryer",
           "status": "Not on report, missed last 1 game (estimate)",
           "play_prob": "47%",
+          "impact": "-0.0 pts"
+        },
+        {
+          "team": "Golden State Warriors",
+          "player": "Draymond Green",
+          "status": "Probable (NBA official)",
+          "play_prob": "85%",
           "impact": "-0.0 pts"
         },
         {

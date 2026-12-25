@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T23:47:29Z",
+  "updated_at": "2026-12-25T02:16:27Z",
   "model": "locksAI",
   "record": {
     "wins": 132,
@@ -46,6 +46,14 @@
     },
     {
       "sport": "NFL",
+      "game": "Carolina Panthers @ Pittsburgh Steelers",
+      "model_line": 47.0,
+      "market_line": 42.5,
+      "gap": 4.5,
+      "note": "total: model likes the over; informational only, not a flagged play"
+    },
+    {
+      "sport": "NFL",
       "game": "New England Patriots @ New York Jets",
       "model_line": 44.9,
       "market_line": 40.5,
@@ -69,14 +77,6 @@
       "note": "total: model likes the under; informational only, not a flagged play"
     },
     {
-      "sport": "NFL",
-      "game": "Cleveland Browns @ Baltimore Ravens",
-      "model_line": "+1.0",
-      "market_line": "-3.0",
-      "gap": 4.0,
-      "note": "spread (home view): model likes Cleveland Browns; informational only, not a flagged play"
-    },
-    {
       "sport": "NCAAF",
       "game": "Minnesota Golden Gophers @ UCF Knights",
       "model_line": 52.6,
@@ -86,19 +86,19 @@
     },
     {
       "sport": "NCAAF",
-      "game": "Oklahoma State Cowboys @ Clemson Tigers",
-      "model_line": "+7.0",
-      "market_line": "-2.5",
-      "gap": 9.5,
-      "note": "spread (home view): model likes Oklahoma State Cowboys; informational only, not a flagged play"
-    },
-    {
-      "sport": "NCAAF",
       "game": "Louisville Cardinals @ Auburn Tigers",
       "model_line": "+1.2",
       "market_line": "-7.5",
       "gap": 8.7,
       "note": "spread (home view): model likes Louisville Cardinals; informational only, not a flagged play"
+    },
+    {
+      "sport": "NCAAF",
+      "game": "Oklahoma State Cowboys @ Clemson Tigers",
+      "model_line": "+6.1",
+      "market_line": "-2.5",
+      "gap": 8.6,
+      "note": "spread (home view): model likes Oklahoma State Cowboys; informational only, not a flagged play"
     },
     {
       "sport": "NCAAF",
@@ -183,6 +183,20 @@
       "status": "unproven, tracking only"
     },
     {
+      "sport": "NFL",
+      "game": "Cleveland Browns at Baltimore Ravens",
+      "tip_time": "2026-12-27T10:00-08:00",
+      "side": "Under",
+      "line": "41.5",
+      "price": "-110",
+      "book": "assumed -110 (under price not in feed)",
+      "model_total": "38.3",
+      "market_total": "41.5",
+      "gap": "3.2",
+      "confidence": "low",
+      "status": "unproven, tracking only"
+    },
+    {
       "sport": "NBA",
       "game": "San Antonio Spurs at New York Knicks",
       "tip_time": "2026-12-25T09:00-08:00",
@@ -229,12 +243,12 @@
       "game": "Denver Nuggets at Golden State Warriors",
       "tip_time": "2026-12-25T19:30-08:00",
       "side": "Under",
-      "line": "236.5",
+      "line": "234.5",
       "price": "-110",
       "book": "assumed -110 (under price not in feed)",
       "model_total": "230.8",
-      "market_total": "236.5",
-      "gap": "5.7",
+      "market_total": "234.5",
+      "gap": "3.7",
       "confidence": "low",
       "status": "trial: spotlight Under (public-overs game), low confidence, not proven; why: popular, national, primetime, public, moved_up"
     }
