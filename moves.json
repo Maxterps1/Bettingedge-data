@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T08:40:06Z",
+  "updated_at": "2026-12-25T09:11:11Z",
   "moves": [
     {
       "sport": "NBA",
@@ -137,7 +137,7 @@
       "to": "North Carolina Tar Heels -7",
       "change": "-4.5 pts toward North Carolina Tar Heels",
       "why": "sharp-money signal (money % well above tickets % on that side)",
-      "public_vs_sharp": "Spread: 51% of tickets and 27% of money on Illinois Fighting Illini (tickets heavier than money: bigger bettors lean North Carolina Tar Heels)",
+      "public_vs_sharp": "Spread: 50% of tickets and 75% of money on North Carolina Tar Heels (money heavier than tickets: bigger bettors agree)",
       "model_view": "locksAI has North Carolina Tar Heels -1.8 (market -7); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     },
@@ -193,7 +193,7 @@
       "to": "Northwestern Wildcats -2.5",
       "change": "-4 pts toward Northwestern Wildcats",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 60% of tickets and 69% of money on Northwestern Wildcats",
+      "public_vs_sharp": "Spread: 60% of tickets and 68% of money on Northwestern Wildcats",
       "model_view": "locksAI has Northwestern Wildcats -4.6 (market -2.5); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     },
@@ -235,7 +235,7 @@
       "to": "North Carolina Tar Heels 69% win chance (no-vig)",
       "change": "+26% relative toward North Carolina Tar Heels",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 93% of tickets and 45% of money on North Carolina Tar Heels (tickets heavier than money: bigger bettors lean Illinois Fighting Illini)",
+      "public_vs_sharp": "Moneyline: 93% of tickets and 46% of money on North Carolina Tar Heels (tickets heavier than money: bigger bettors lean Illinois Fighting Illini)",
       "model_view": "locksAI North Carolina Tar Heels 55% vs market 69%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     },
@@ -282,20 +282,6 @@
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     },
     {
-      "sport": "NFL",
-      "game": "Green Bay Packers at Chicago Bears",
-      "detected_at": "Dec 22, 1:29 AM PT",
-      "tip_time": "2026-12-25T10:00-08:00",
-      "market": "moneyline",
-      "from": "Chicago Bears 52% win chance (no-vig)",
-      "to": "Chicago Bears 62% win chance (no-vig)",
-      "change": "+19% relative toward Chicago Bears",
-      "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 87% of tickets and 88% of money on Chicago Bears",
-      "model_view": "locksAI Chicago Bears 69% vs market 62%; locksAI agrees with the move",
-      "play_note": "No playbook history for this kind of move yet. Treat it as information only."
-    },
-    {
       "sport": "NCAAF",
       "game": "Minnesota Golden Gophers at UCF Knights",
       "detected_at": "Dec 9, 1:40 AM PT",
@@ -307,6 +293,20 @@
       "why": "public side (most tickets are on the side the line moved toward)",
       "public_vs_sharp": "Moneyline: 89% of tickets and 57% of money on UCF Knights (tickets heavier than money: bigger bettors lean Minnesota Golden Gophers)",
       "model_view": "locksAI UCF Knights 57% vs market 60%; locksAI is against the move",
+      "play_note": "No playbook history for this kind of move yet. Treat it as information only."
+    },
+    {
+      "sport": "NFL",
+      "game": "Green Bay Packers at Chicago Bears",
+      "detected_at": "Dec 22, 1:29 AM PT",
+      "tip_time": "2026-12-25T10:00-08:00",
+      "market": "moneyline",
+      "from": "Chicago Bears 52% win chance (no-vig)",
+      "to": "Chicago Bears 61% win chance (no-vig)",
+      "change": "+18% relative toward Chicago Bears",
+      "why": "public side (most tickets are on the side the line moved toward)",
+      "public_vs_sharp": "Moneyline: 87% of tickets and 88% of money on Chicago Bears",
+      "model_view": "locksAI Chicago Bears 69% vs market 61%; locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     },
     {
@@ -362,7 +362,7 @@
       "change": "+2 pts toward James Madison Dukes",
       "why": "sharp-money signal (money % well above tickets % on that side)",
       "public_vs_sharp": "Spread: 54% of tickets and 44% of money on Pittsburgh Panthers (tickets heavier than money: bigger bettors lean James Madison Dukes)",
-      "model_view": "locksAI has Pittsburgh Panthers +9.4 (market +5.5); locksAI agrees with the move",
+      "model_view": "locksAI has Pittsburgh Panthers +9.3 (market +5.5); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     },
     {
@@ -443,7 +443,7 @@
       "current_line": "Indianapolis Colts +7.5",
       "locksai_line": "Indianapolis Colts +6.2",
       "gap": "4.7 pts at the open",
-      "price": "-112",
+      "price": "-111",
       "still_available": "no, the line has moved toward locksAI",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
@@ -461,19 +461,6 @@
       "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
     {
-      "sport": "NFL",
-      "game": "Green Bay Packers at Chicago Bears",
-      "tip_time": "Fri Dec 25, 10:00 AM PT",
-      "side": "Chicago Bears -3.5",
-      "open_line": "Chicago Bears -1.5",
-      "current_line": "Chicago Bears -3.5",
-      "locksai_line": "Chicago Bears -5.3",
-      "gap": "3.8 pts at the open",
-      "price": "-103",
-      "still_available": "no, the line has moved toward locksAI",
-      "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
-    },
-    {
       "sport": "NCAAF",
       "game": "Virginia Cavaliers at Northwestern Wildcats",
       "tip_time": "Sat Dec 26, 9:00 AM PT",
@@ -483,6 +470,19 @@
       "locksai_line": "Northwestern Wildcats -4.6",
       "gap": "6.1 pts at the open",
       "price": "-111",
+      "still_available": "no, the line has moved toward locksAI",
+      "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
+    },
+    {
+      "sport": "NFL",
+      "game": "Green Bay Packers at Chicago Bears",
+      "tip_time": "Fri Dec 25, 10:00 AM PT",
+      "side": "Chicago Bears -3.5",
+      "open_line": "Chicago Bears -1.5",
+      "current_line": "Chicago Bears -3.5",
+      "locksai_line": "Chicago Bears -5.3",
+      "gap": "3.8 pts at the open",
+      "price": "-101",
       "still_available": "no, the line has moved toward locksAI",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
@@ -500,19 +500,6 @@
       "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
     {
-      "sport": "NCAAF",
-      "game": "James Madison Dukes at Pittsburgh Panthers",
-      "tip_time": "Sat Dec 26, 11:00 AM PT",
-      "side": "James Madison Dukes -5.5",
-      "open_line": "Pittsburgh Panthers +3.5",
-      "current_line": "Pittsburgh Panthers +5.5",
-      "locksai_line": "Pittsburgh Panthers +9.4",
-      "gap": "5.9 pts at the open",
-      "price": "-112",
-      "still_available": "no, the line has moved toward locksAI",
-      "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
-    },
-    {
       "sport": "NHL",
       "game": "Columbus Blue Jackets at Washington Capitals",
       "tip_time": "Sat Dec 26, 5:00 PM PT",
@@ -524,6 +511,19 @@
       "price": "+159",
       "still_available": "yes",
       "note": "NHL opening-value signal is untested in the backtest. Estimate only."
+    },
+    {
+      "sport": "NCAAF",
+      "game": "James Madison Dukes at Pittsburgh Panthers",
+      "tip_time": "Sat Dec 26, 11:00 AM PT",
+      "side": "James Madison Dukes -5.5",
+      "open_line": "Pittsburgh Panthers +3.5",
+      "current_line": "Pittsburgh Panthers +5.5",
+      "locksai_line": "Pittsburgh Panthers +9.3",
+      "gap": "5.8 pts at the open",
+      "price": "-112",
+      "still_available": "no, the line has moved toward locksAI",
+      "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
     {
       "sport": "NHL",
