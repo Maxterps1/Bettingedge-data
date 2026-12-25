@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T09:11:11Z",
+  "updated_at": "2026-12-25T09:53:03Z",
   "note": "Week-ahead tracking, separate from games.json: games after tomorrow (UFC cards up to four weeks out) with the line when first seen, the opener where Action Network has one, the current line and locksAI's number where the model can make one. Books post NBA, NHL and NCAAB lines only a day or so ahead, so those sports mostly appear only once their lines are up. Information only, not picks. locksAI numbers for games more than a day out leave out injury and goalie news, and the football model has no injury model.",
   "horizon_days": {
     "NFL": "7",
@@ -333,7 +333,7 @@
       "tip_time": "2026-12-29T11:00-08:00",
       "lookahead": "yes",
       "days_ahead": "4",
-      "market_spread": "-14.5",
+      "market_spread": "-15.5",
       "open_spread": "-12.5",
       "market_total": "46.5",
       "open_total": "44.5",
@@ -342,7 +342,7 @@
       "books_quoted": "8",
       "opener_source": "Action Network opener",
       "first_seen": "Dec 9, 5:46 AM PT",
-      "moved": "spread South Carolina Gamecocks -12.5 to South Carolina Gamecocks -14.5",
+      "moved": "spread South Carolina Gamecocks -12.5 to South Carolina Gamecocks -15.5",
       "locksai_margin": "South Carolina Gamecocks -19.2",
       "locksai_total": "44.6",
       "locksai_win_prob_home": "92%",
@@ -1338,7 +1338,7 @@
       "to": "Dallas Cowboys +4",
       "change": "+7 pts toward Jacksonville Jaguars",
       "why": "crossed key number 3; public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 61% of tickets and 53% of money on Jacksonville Jaguars",
+      "public_vs_sharp": "Spread: 61% of tickets and 52% of money on Jacksonville Jaguars",
       "model_view": "locksAI has Dallas Cowboys +9.6 (market +4); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1383,7 +1383,7 @@
       "to": "51.5",
       "change": "+9 pts toward the over",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Total: 70% of tickets and 77% of money on the over",
+      "public_vs_sharp": "Total: 71% of tickets and 77% of money on the over",
       "model_view": "locksAI total 54.8; it agrees with the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1494,6 +1494,21 @@
       "days_ahead": "6"
     },
     {
+      "sport": "NCAAF",
+      "game": "East Carolina Pirates at South Carolina Gamecocks",
+      "detected_at": "Dec 14, 4:18 PM PT",
+      "tip_time": "2026-12-29T11:00-08:00",
+      "market": "spread",
+      "from": "South Carolina Gamecocks -12.5",
+      "to": "South Carolina Gamecocks -15.5",
+      "change": "-3 pts toward South Carolina Gamecocks",
+      "why": "sharp-money signal (money % well above tickets % on that side); public side (most tickets are on the side the line moved toward)",
+      "public_vs_sharp": "Spread: 76% of tickets and 93% of money on South Carolina Gamecocks (money heavier than tickets: bigger bettors agree)",
+      "model_view": "locksAI has South Carolina Gamecocks -19.2 (market -15.5); locksAI agrees with the move",
+      "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
+      "days_ahead": "4"
+    },
+    {
       "sport": "NFL",
       "game": "Los Angeles Chargers at Miami Dolphins",
       "detected_at": "Dec 22, 1:29 AM PT",
@@ -1503,7 +1518,7 @@
       "to": "41.5",
       "change": "-4 pts toward the under",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 78% of tickets and 77% of money on the over",
+      "public_vs_sharp": "Total: 79% of tickets and 77% of money on the over",
       "model_view": "locksAI total 40.5; it agrees with the move (under side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1582,21 +1597,6 @@
       "model_view": "locksAI total 56.2; it agrees with the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
-    },
-    {
-      "sport": "NCAAF",
-      "game": "East Carolina Pirates at South Carolina Gamecocks",
-      "detected_at": "Dec 14, 4:18 PM PT",
-      "tip_time": "2026-12-29T11:00-08:00",
-      "market": "spread",
-      "from": "South Carolina Gamecocks -12.5",
-      "to": "South Carolina Gamecocks -14.5",
-      "change": "-2 pts toward South Carolina Gamecocks",
-      "why": "sharp-money signal (money % well above tickets % on that side); public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 76% of tickets and 93% of money on South Carolina Gamecocks (money heavier than tickets: bigger bettors agree)",
-      "model_view": "locksAI has South Carolina Gamecocks -19.2 (market -14.5); locksAI agrees with the move",
-      "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
-      "days_ahead": "4"
     },
     {
       "sport": "NCAAF",
@@ -1729,13 +1729,13 @@
       "sport": "NCAAF",
       "game": "East Carolina Pirates at South Carolina Gamecocks",
       "tip_time": "Tue Dec 29, 11:00 AM PT",
-      "side": "South Carolina Gamecocks -14.5",
+      "side": "South Carolina Gamecocks -15.5",
       "open_line": "South Carolina Gamecocks -12.5",
-      "current_line": "South Carolina Gamecocks -14.5",
+      "current_line": "South Carolina Gamecocks -15.5",
       "locksai_line": "South Carolina Gamecocks -19.2",
       "gap": "6.7 pts at the open",
-      "price": "-110",
-      "still_available": "yes",
+      "price": "-108",
+      "still_available": "no, the line has moved toward locksAI",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
     {
@@ -1760,7 +1760,7 @@
       "current_line": "Miami Dolphins +4.5",
       "locksai_line": "Miami Dolphins +3.3",
       "gap": "3.7 pts at the open",
-      "price": "-114",
+      "price": "-113",
       "still_available": "no, the line has moved toward locksAI",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
