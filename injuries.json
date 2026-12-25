@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T14:54:21Z",
+  "updated_at": "2026-12-25T17:47:43Z",
   "games": [
     {
       "sport": "NBA",
@@ -226,6 +226,20 @@
       "notes": [
         {
           "team": "Green Bay Packers",
+          "player": "Kaleb Johnson",
+          "status": "Out",
+          "play_prob": "0% (default)",
+          "impact": "RB, information only"
+        },
+        {
+          "team": "Green Bay Packers",
+          "player": "Travis Glover",
+          "status": "Out",
+          "play_prob": "0% (default)",
+          "impact": "OT, information only"
+        },
+        {
+          "team": "Green Bay Packers",
           "player": "Kamal Hadden",
           "status": "Out",
           "play_prob": "0% (default)",
@@ -240,10 +254,31 @@
         },
         {
           "team": "Green Bay Packers",
-          "player": "Warren Brinson",
-          "status": "Questionable",
-          "play_prob": "75% (default)",
-          "impact": "DT, information only"
+          "player": "Donovan Jennings",
+          "status": "Out",
+          "play_prob": "0% (default)",
+          "impact": "G, information only"
+        },
+        {
+          "team": "Green Bay Packers",
+          "player": "Jager Burton",
+          "status": "Out",
+          "play_prob": "0% (default)",
+          "impact": "C, information only"
+        },
+        {
+          "team": "Chicago Bears",
+          "player": "Case Keenum",
+          "status": "Out",
+          "play_prob": "0% (default)",
+          "impact": "backup QB"
+        },
+        {
+          "team": "Chicago Bears",
+          "player": "Salvon Ahmed",
+          "status": "Out",
+          "play_prob": "0% (default)",
+          "impact": "RB, information only"
         },
         {
           "team": "Chicago Bears",
@@ -258,6 +293,13 @@
           "status": "Out",
           "play_prob": "0% (default)",
           "impact": "CB, information only"
+        },
+        {
+          "team": "Chicago Bears",
+          "player": "Jordan van den Berg",
+          "status": "Out",
+          "play_prob": "0% (default)",
+          "impact": "DT, information only"
         },
         {
           "team": "Chicago Bears",
@@ -371,9 +413,9 @@
         {
           "team": "Washington Wizards",
           "player": "Anthony Davis",
-          "status": "Out",
-          "play_prob": "14%",
-          "impact": "-3.0 pts"
+          "status": "GTD",
+          "play_prob": "47%",
+          "impact": "-1.5 pts"
         },
         {
           "team": "Portland Trail Blazers",
@@ -385,9 +427,9 @@
         {
           "team": "Portland Trail Blazers",
           "player": "Ja Morant",
-          "status": "Out",
-          "play_prob": "14%",
-          "impact": "-0.7 pts"
+          "status": "GTD",
+          "play_prob": "47%",
+          "impact": "-0.1 pts"
         },
         {
           "team": "Portland Trail Blazers",
@@ -403,18 +445,18 @@
       "game": "Charlotte Hornets at Atlanta Hawks",
       "notes": [
         {
-          "team": "Charlotte Hornets",
-          "player": "Moussa Diabate",
-          "status": "Out",
-          "play_prob": "14%",
-          "impact": "-1.3 pts"
-        },
-        {
           "team": "Atlanta Hawks",
           "player": "Jalen Johnson",
           "status": "Out",
           "play_prob": "14%",
           "impact": "-1.2 pts"
+        },
+        {
+          "team": "Charlotte Hornets",
+          "player": "Moussa Diabate",
+          "status": "GTD",
+          "play_prob": "47%",
+          "impact": "-0.7 pts"
         },
         {
           "team": "Charlotte Hornets",
@@ -500,18 +542,18 @@
           "impact": "-0.1 pts"
         },
         {
-          "team": "Indiana Pacers",
-          "player": "Braden Smith",
-          "status": "Out",
-          "play_prob": "14%",
-          "impact": "-0.1 pts"
-        },
-        {
           "team": "Utah Jazz",
           "player": "Josh Green",
           "status": "Out",
           "play_prob": "14%",
           "impact": "+0.1 pts"
+        },
+        {
+          "team": "Indiana Pacers",
+          "player": "Braden Smith",
+          "status": "GTD",
+          "play_prob": "47%",
+          "impact": "-0.0 pts"
         }
       ]
     },
@@ -522,9 +564,9 @@
         {
           "team": "New Orleans Pelicans",
           "player": "Zion Williamson",
-          "status": "Out",
-          "play_prob": "14%",
-          "impact": "-2.4 pts"
+          "status": "GTD",
+          "play_prob": "47%",
+          "impact": "-1.3 pts"
         },
         {
           "team": "Brooklyn Nets",
@@ -563,17 +605,17 @@
         },
         {
           "team": "New Orleans Pelicans",
-          "player": "Karlo Matkovic",
-          "status": "Out",
-          "play_prob": "14%",
-          "impact": "-0.1 pts"
-        },
-        {
-          "team": "New Orleans Pelicans",
           "player": "Dejounte Murray",
           "status": "Not on report, missed last 20 games (estimate)",
           "play_prob": "7%",
           "impact": "-0.1 pts"
+        },
+        {
+          "team": "Brooklyn Nets",
+          "player": "Chaney Johnson",
+          "status": "Not on report, missed last 5 games (estimate)",
+          "play_prob": "7%",
+          "impact": "-0.0 pts"
         }
       ]
     },
@@ -596,20 +638,6 @@
           "impact": "-1.9 pts"
         },
         {
-          "team": "Toronto Raptors",
-          "player": "Jakob Poeltl",
-          "status": "Out",
-          "play_prob": "14%",
-          "impact": "-0.9 pts"
-        },
-        {
-          "team": "Toronto Raptors",
-          "player": "Jamison Battle",
-          "status": "Out",
-          "play_prob": "14%",
-          "impact": "-0.6 pts"
-        },
-        {
           "team": "Orlando Magic",
           "player": "Goga Bitadze",
           "status": "OFS",
@@ -617,11 +645,25 @@
           "impact": "-0.5 pts"
         },
         {
+          "team": "Toronto Raptors",
+          "player": "Jakob Poeltl",
+          "status": "GTD",
+          "play_prob": "47%",
+          "impact": "-0.4 pts"
+        },
+        {
+          "team": "Toronto Raptors",
+          "player": "Jamison Battle",
+          "status": "GTD",
+          "play_prob": "47%",
+          "impact": "-0.3 pts"
+        },
+        {
           "team": "Orlando Magic",
           "player": "Jase Richardson",
-          "status": "Out",
-          "play_prob": "14%",
-          "impact": "-0.1 pts"
+          "status": "GTD",
+          "play_prob": "47%",
+          "impact": "-0.0 pts"
         }
       ]
     },
@@ -629,13 +671,6 @@
       "sport": "NBA",
       "game": "Detroit Pistons at Chicago Bulls",
       "notes": [
-        {
-          "team": "Chicago Bulls",
-          "player": "Jalen Smith",
-          "status": "Out",
-          "play_prob": "14%",
-          "impact": "-0.9 pts"
-        },
         {
           "team": "Detroit Pistons",
           "player": "Cade Cunningham",
@@ -645,23 +680,30 @@
         },
         {
           "team": "Chicago Bulls",
-          "player": "Noa Essengue",
-          "status": "Out",
-          "play_prob": "14%",
-          "impact": "-0.2 pts"
-        },
-        {
-          "team": "Chicago Bulls",
-          "player": "Patrick Williams",
-          "status": "Out",
-          "play_prob": "14%",
-          "impact": "-0.2 pts"
+          "player": "Jalen Smith",
+          "status": "GTD",
+          "play_prob": "47%",
+          "impact": "-0.4 pts"
         },
         {
           "team": "Chicago Bulls",
           "player": "Caleb Wilson",
-          "status": "Out",
-          "play_prob": "14%",
+          "status": "GTD",
+          "play_prob": "47%",
+          "impact": "+0.3 pts"
+        },
+        {
+          "team": "Chicago Bulls",
+          "player": "Noa Essengue",
+          "status": "GTD",
+          "play_prob": "47%",
+          "impact": "-0.1 pts"
+        },
+        {
+          "team": "Chicago Bulls",
+          "player": "Patrick Williams",
+          "status": "GTD",
+          "play_prob": "47%",
           "impact": "-0.1 pts"
         }
       ]
@@ -679,27 +721,6 @@
         },
         {
           "team": "Dallas Mavericks",
-          "player": "Kyrie Irving",
-          "status": "Out",
-          "play_prob": "14%",
-          "impact": "-0.9 pts"
-        },
-        {
-          "team": "Phoenix Suns",
-          "player": "Collin Gillespie",
-          "status": "Out",
-          "play_prob": "14%",
-          "impact": "-0.6 pts"
-        },
-        {
-          "team": "Dallas Mavericks",
-          "player": "Naji Marshall",
-          "status": "Out",
-          "play_prob": "14%",
-          "impact": "-0.6 pts"
-        },
-        {
-          "team": "Dallas Mavericks",
           "player": "P.J. Washington",
           "status": "Out",
           "play_prob": "14%",
@@ -711,6 +732,27 @@
           "status": "Not on report, missed last 10 games (estimate)",
           "play_prob": "7%",
           "impact": "-0.4 pts"
+        },
+        {
+          "team": "Dallas Mavericks",
+          "player": "Naji Marshall",
+          "status": "GTD",
+          "play_prob": "47%",
+          "impact": "-0.3 pts"
+        },
+        {
+          "team": "Phoenix Suns",
+          "player": "Collin Gillespie",
+          "status": "GTD",
+          "play_prob": "47%",
+          "impact": "-0.3 pts"
+        },
+        {
+          "team": "Dallas Mavericks",
+          "player": "Kyrie Irving",
+          "status": "GTD",
+          "play_prob": "47%",
+          "impact": "-0.3 pts"
         }
       ]
     },
@@ -741,13 +783,6 @@
         },
         {
           "team": "LA Clippers",
-          "player": "Isaiah Jackson",
-          "status": "Out",
-          "play_prob": "14%",
-          "impact": "-0.6 pts"
-        },
-        {
-          "team": "LA Clippers",
           "player": "Rui Hachimura",
           "status": "Not on report, missed last 4 games (estimate)",
           "play_prob": "17%",
@@ -755,17 +790,24 @@
         },
         {
           "team": "LA Clippers",
-          "player": "Keaton Wagler",
-          "status": "Out",
-          "play_prob": "14%",
-          "impact": "-0.5 pts"
-        },
-        {
-          "team": "LA Clippers",
           "player": "Kris Dunn",
           "status": "Not on report, missed last 4 games (estimate)",
           "play_prob": "17%",
           "impact": "-0.4 pts"
+        },
+        {
+          "team": "LA Clippers",
+          "player": "Isaiah Jackson",
+          "status": "GTD",
+          "play_prob": "47%",
+          "impact": "-0.3 pts"
+        },
+        {
+          "team": "LA Clippers",
+          "player": "Keaton Wagler",
+          "status": "GTD",
+          "play_prob": "47%",
+          "impact": "-0.3 pts"
         },
         {
           "team": "Memphis Grizzlies",
