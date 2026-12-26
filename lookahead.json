@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T10:40:39Z",
+  "updated_at": "2026-12-26T11:36:56Z",
   "note": "Week-ahead tracking, separate from games.json: games after tomorrow (UFC cards up to four weeks out) with the line when first seen, the opener where Action Network has one, the current line and locksAI's number where the model can make one. Books post NBA, NHL and NCAAB lines only a day or so ahead, so those sports mostly appear only once their lines are up. Information only, not picks. locksAI numbers for games more than a day out leave out injury and goalie news, and the football model has no injury model.",
   "horizon_days": {
     "NFL": "7",
@@ -132,7 +132,7 @@
       "locksai_win_prob_home": "92%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 46F, wind 10 mph, precipitation 0.1 mm; Weather: 10 mph wind (gusts 16), 46°F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 44F, wind 9 mph, precipitation 0.0 mm; total -0.2 pts; Weather: 10 mph wind (gusts 16), 46°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -348,7 +348,7 @@
       "locksai_win_prob_home": "51%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 63F, wind 5 mph, precipitation 0.0 mm; Weather: 5 mph wind (gusts 6), 63°F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 63F, wind 6 mph, precipitation 0.0 mm; Weather: 5 mph wind (gusts 6), 63°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -559,12 +559,12 @@
       "opener_source": "Action Network opener",
       "first_seen": "Dec 13, 1:11 AM PT",
       "moved": "",
-      "locksai_margin": "North Dakota State Bison -6.7",
+      "locksai_margin": "North Dakota State Bison -2.2",
       "locksai_total": "52.6",
-      "locksai_win_prob_home": "69%",
+      "locksai_win_prob_home": "57%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 51F, wind 15 mph, precipitation 0.1 mm; spread -2.6 pts (home view, wind, trial); Weather: 15 mph wind (gusts 20), 51°F (outdoor, -1.3 pts total, trial)",
+      "weather_note": "kickoff forecast 51F, wind 22 mph, precipitation 0.6 mm; spread -7.2 pts (home view, wind, trial); Weather: 15 mph wind (gusts 20), 51°F (outdoor, -1.3 pts total, trial)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -816,7 +816,7 @@
       "to": "Auburn Tigers -7.5",
       "change": "-6 pts toward Auburn Tigers",
       "why": "sharp-money signal (money % well above tickets % on that side); public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 66% of tickets and 91% of money on Auburn Tigers (money heavier than tickets: bigger bettors agree)",
+      "public_vs_sharp": "Spread: 66% of tickets and 92% of money on Auburn Tigers (money heavier than tickets: bigger bettors agree)",
       "model_view": "locksAI has Auburn Tigers +1.2 (market -7.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "4"
@@ -891,7 +891,7 @@
       "to": "62.5",
       "change": "+5 pts toward the over",
       "why": "sharp-money signal (money % well above tickets % on that side)",
-      "public_vs_sharp": "Total: 45% of tickets and 64% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "public_vs_sharp": "Total: 46% of tickets and 64% of money on the over (money heavier than tickets: bigger bettors lean the over)",
       "model_view": "locksAI total 61.7; it is against the move (under side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "5"
@@ -921,7 +921,7 @@
       "to": "49.5",
       "change": "-4 pts toward the under",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 72% of tickets and 76% of money on the over",
+      "public_vs_sharp": "Total: 71% of tickets and 76% of money on the over",
       "model_view": "locksAI total 56.8; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "4"
@@ -973,6 +973,19 @@
     }
   ],
   "opening_value": [
+    {
+      "sport": "NCAAF",
+      "game": "Ohio Bobcats at North Dakota State Bison",
+      "tip_time": "Sat Jan 2, 1:30 PM PT",
+      "side": "Ohio Bobcats +10",
+      "open_line": "North Dakota State Bison -10.5",
+      "current_line": "North Dakota State Bison -10",
+      "locksai_line": "North Dakota State Bison -2.2",
+      "gap": "8.3 pts at the open",
+      "price": "-108",
+      "still_available": "yes",
+      "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
+    },
     {
       "sport": "NCAAF",
       "game": "Iowa State Cyclones at LSU Tigers",
