@@ -1,24 +1,7 @@
 {
-  "updated_at": "2026-12-26T20:03:27Z",
+  "updated_at": "2026-12-26T20:39:10Z",
   "note": "Last consensus line and price before the game started. snapshot_at is when we saw it and minutes_before_start how close that was to the start; a close taken more than 30 minutes early is only approximate. Missing numbers are null.",
   "games": [
-    {
-      "sport": "NCAAB",
-      "game": "Boise State Broncos at New Mexico Lobos",
-      "start_time": "2026-12-23T12:30-08:00",
-      "snapshot_at": "2026-12-23T20:00:05Z",
-      "minutes_before_start": 30,
-      "books_quoted": 9,
-      "close_spread_home": -3.5,
-      "close_spread_odds_home": -105.0,
-      "close_spread_odds_away": -115.0,
-      "close_total": 162.5,
-      "close_over_odds": -108,
-      "close_under_odds": -112,
-      "close_ml_home": -160.0,
-      "close_ml_away": 135.0,
-      "close_win_prob_home": 0.5912
-    },
     {
       "sport": "NCAAF",
       "game": "UTSA Roadrunners at Air Force Falcons",
@@ -647,6 +630,40 @@
       "close_ml_home": 315.0,
       "close_ml_away": -415.0,
       "close_win_prob_home": 0.2296
+    },
+    {
+      "sport": "NBA",
+      "game": "Charlotte Hornets at Atlanta Hawks",
+      "start_time": "2026-12-26T12:30-08:00",
+      "snapshot_at": "2026-12-26T20:03:23Z",
+      "minutes_before_start": 27,
+      "books_quoted": 10,
+      "close_spread_home": -5.5,
+      "close_spread_odds_home": -110.0,
+      "close_spread_odds_away": -110.0,
+      "close_total": 211.5,
+      "close_over_odds": -109.0,
+      "close_under_odds": -110.0,
+      "close_ml_home": -216.0,
+      "close_ml_away": 178.0,
+      "close_win_prob_home": 0.6556
+    },
+    {
+      "sport": "NCAAF",
+      "game": "Illinois Fighting Illini at North Carolina Tar Heels",
+      "start_time": "2026-12-26T12:30-08:00",
+      "snapshot_at": "2026-12-26T20:03:23Z",
+      "minutes_before_start": 27,
+      "books_quoted": 8,
+      "close_spread_home": -8.5,
+      "close_spread_odds_home": -107.5,
+      "close_spread_odds_away": -112.5,
+      "close_total": 45.5,
+      "close_over_odds": -109.0,
+      "close_under_odds": -111.5,
+      "close_ml_home": -335.0,
+      "close_ml_away": 265.0,
+      "close_win_prob_home": 0.7376
     }
   ]
 }
