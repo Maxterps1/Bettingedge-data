@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T21:02:32Z",
+  "updated_at": "2026-12-26T21:39:49Z",
   "note": "Week-ahead tracking, separate from games.json: games after tomorrow (UFC cards up to four weeks out) with the line when first seen, the opener where Action Network has one, the current line and locksAI's number where the model can make one. Books post NBA, NHL and NCAAB lines only a day or so ahead, so those sports mostly appear only once their lines are up. Information only, not picks. locksAI numbers for games more than a day out leave out injury and goalie news, and the football model has no injury model.",
   "horizon_days": {
     "NFL": "7",
@@ -265,12 +265,12 @@
       "open_spread": "-1.5",
       "market_total": "49.5",
       "open_total": "53.5",
-      "market_win_prob_home": "71%",
+      "market_win_prob_home": "70%",
       "open_win_prob_home": "53%",
       "books_quoted": "8",
       "opener_source": "Action Network opener",
       "first_seen": "Dec 10, 12:06 AM PT",
-      "moved": "spread Auburn Tigers -1.5 to Auburn Tigers -7.5; total 53.5 to 49.5; moneyline Auburn Tigers 53% win chance (no-vig) to Auburn Tigers 71% win chance (no-vig)",
+      "moved": "spread Auburn Tigers -1.5 to Auburn Tigers -7.5; total 53.5 to 49.5; moneyline Auburn Tigers 53% win chance (no-vig) to Auburn Tigers 70% win chance (no-vig)",
       "locksai_margin": "Auburn Tigers +1.2",
       "locksai_total": "56.8",
       "locksai_win_prob_home": "46%",
@@ -784,7 +784,7 @@
       "market": "moneyline",
       "from": "Louisiana Tech Bulldogs 59% win chance (no-vig)",
       "to": "Louisiana Tech Bulldogs 26% win chance (no-vig)",
-      "change": "+78% relative toward Memphis Tigers",
+      "change": "+79% relative toward Memphis Tigers",
       "why": "public side (most tickets are on the side the line moved toward)",
       "public_vs_sharp": "Moneyline: 98% of tickets and 97% of money on Memphis Tigers",
       "model_view": "locksAI Louisiana Tech Bulldogs 43% vs market 26%; locksAI is against the move",
@@ -823,21 +823,6 @@
     },
     {
       "sport": "NCAAF",
-      "game": "Louisville Cardinals at Auburn Tigers",
-      "detected_at": "Dec 10, 12:06 AM PT",
-      "tip_time": "2026-12-30T08:30-08:00",
-      "market": "moneyline",
-      "from": "Auburn Tigers 53% win chance (no-vig)",
-      "to": "Auburn Tigers 71% win chance (no-vig)",
-      "change": "+34% relative toward Auburn Tigers",
-      "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 96% of tickets and 91% of money on Auburn Tigers",
-      "model_view": "locksAI Auburn Tigers 46% vs market 71%; locksAI is against the move",
-      "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
-      "days_ahead": "4"
-    },
-    {
-      "sport": "NCAAF",
       "game": "Baylor Bears at Missouri Tigers",
       "detected_at": "Dec 11, 1:06 AM PT",
       "tip_time": "2026-12-31T16:30-08:00",
@@ -850,6 +835,21 @@
       "model_view": "locksAI has Missouri Tigers -2.0 (market -3); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "5"
+    },
+    {
+      "sport": "NCAAF",
+      "game": "Louisville Cardinals at Auburn Tigers",
+      "detected_at": "Dec 10, 12:06 AM PT",
+      "tip_time": "2026-12-30T08:30-08:00",
+      "market": "moneyline",
+      "from": "Auburn Tigers 53% win chance (no-vig)",
+      "to": "Auburn Tigers 70% win chance (no-vig)",
+      "change": "+34% relative toward Auburn Tigers",
+      "why": "public side (most tickets are on the side the line moved toward)",
+      "public_vs_sharp": "Moneyline: 96% of tickets and 91% of money on Auburn Tigers",
+      "model_view": "locksAI Auburn Tigers 46% vs market 70%; locksAI is against the move",
+      "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
+      "days_ahead": "4"
     },
     {
       "sport": "NCAAF",
@@ -1092,7 +1092,7 @@
       "current_line": "Virginia Tech Hokies -1.5",
       "locksai_line": "Virginia Tech Hokies -7.8",
       "gap": "5.3 pts at the open",
-      "price": "-113",
+      "price": "-110",
       "still_available": "yes",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
