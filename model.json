@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T14:48:06Z",
+  "updated_at": "2026-12-26T17:41:35Z",
   "model": "locksAI",
   "record": {
     "wins": 132,
@@ -14,11 +14,35 @@
   "flags": [
     {
       "sport": "NBA",
+      "game": "Charlotte Hornets @ Atlanta Hawks",
+      "model_line": 216.2,
+      "market_line": 211.5,
+      "gap": 4.7,
+      "note": "total: model likes the over; informational only, not a flagged play"
+    },
+    {
+      "sport": "NBA",
       "game": "Detroit Pistons @ Chicago Bulls",
       "model_line": "PK",
-      "market_line": "+3.5",
-      "gap": 3.5,
+      "market_line": "+4.5",
+      "gap": 4.5,
       "note": "spread (home view): model likes Chicago Bulls; informational only, not a flagged play"
+    },
+    {
+      "sport": "NBA",
+      "game": "Detroit Pistons @ Chicago Bulls",
+      "model_line": 227.9,
+      "market_line": 223.5,
+      "gap": 4.4,
+      "note": "total: model likes the over; informational only, not a flagged play"
+    },
+    {
+      "sport": "NBA",
+      "game": "Phoenix Suns @ Dallas Mavericks",
+      "model_line": "-6.7",
+      "market_line": "-2.5",
+      "gap": 4.2,
+      "note": "spread (home view): model likes Dallas Mavericks; informational only, not a flagged play"
     },
     {
       "sport": "NBA",
@@ -30,19 +54,11 @@
     },
     {
       "sport": "NBA",
-      "game": "Phoenix Suns @ Dallas Mavericks",
-      "model_line": "-6.7",
-      "market_line": "-3.5",
+      "game": "Indiana Pacers @ Utah Jazz",
+      "model_line": 230.3,
+      "market_line": 233.5,
       "gap": 3.2,
-      "note": "spread (home view): model likes Dallas Mavericks; informational only, not a flagged play"
-    },
-    {
-      "sport": "NBA",
-      "game": "Toronto Raptors @ Orlando Magic",
-      "model_line": 218.3,
-      "market_line": 215.5,
-      "gap": 2.8,
-      "note": "total: model likes the over; informational only, not a flagged play"
+      "note": "total: model likes the under; informational only, not a flagged play"
     },
     {
       "sport": "NFL",
@@ -118,19 +134,19 @@
     },
     {
       "sport": "NCAAF",
+      "game": "Oklahoma State Cowboys @ Clemson Tigers",
+      "model_line": "+7.0",
+      "market_line": "-2.5",
+      "gap": 9.5,
+      "note": "spread (home view): model likes Oklahoma State Cowboys; informational only, not a flagged play"
+    },
+    {
+      "sport": "NCAAF",
       "game": "Louisville Cardinals @ Auburn Tigers",
       "model_line": "+1.2",
       "market_line": "-7.5",
       "gap": 8.7,
       "note": "spread (home view): model likes Louisville Cardinals; informational only, not a flagged play"
-    },
-    {
-      "sport": "NCAAF",
-      "game": "Oklahoma State Cowboys @ Clemson Tigers",
-      "model_line": "+6.1",
-      "market_line": "-2.5",
-      "gap": 8.6,
-      "note": "spread (home view): model likes Oklahoma State Cowboys; informational only, not a flagged play"
     },
     {
       "sport": "NCAAF",
@@ -197,6 +213,20 @@
       "model_total": "35.6",
       "market_total": "42.5",
       "gap": "6.9",
+      "confidence": "low",
+      "status": "unproven, tracking only"
+    },
+    {
+      "sport": "NHL",
+      "game": "Edmonton Oilers at Columbus Blue Jackets",
+      "tip_time": "2026-12-27T15:00-08:00",
+      "side": "Under",
+      "line": "6.5",
+      "price": "-110",
+      "book": "assumed -110 (under price not in feed)",
+      "model_total": "6.0",
+      "market_total": "6.5",
+      "gap": "0.5",
       "confidence": "low",
       "status": "unproven, tracking only"
     }
