@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T21:17:14Z",
+  "updated_at": "2026-12-26T21:54:00Z",
   "note": "Last consensus line and price before the game started. snapshot_at is when we saw it and minutes_before_start how close that was to the start; a close taken more than 30 minutes early is only approximate. Missing numbers are null.",
   "games": [
     {
@@ -664,6 +664,23 @@
       "close_ml_home": -335.0,
       "close_ml_away": 265.0,
       "close_win_prob_home": 0.7376
+    },
+    {
+      "sport": "NFL",
+      "game": "Cincinnati Bengals at Indianapolis Colts",
+      "start_time": "2026-12-26T13:30-08:00",
+      "snapshot_at": "2026-12-26T21:17:09Z",
+      "minutes_before_start": 13,
+      "books_quoted": 10,
+      "close_spread_home": 9.5,
+      "close_spread_odds_home": -108.0,
+      "close_spread_odds_away": -111.0,
+      "close_total": 53.5,
+      "close_over_odds": -110.0,
+      "close_under_odds": -110.0,
+      "close_ml_home": 363.0,
+      "close_ml_away": -473.0,
+      "close_win_prob_home": 0.2074
     }
   ]
 }
