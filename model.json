@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-25T23:45:18Z",
+  "updated_at": "2026-12-26T02:04:30Z",
   "model": "locksAI",
   "record": {
     "wins": 132,
-    "losses": 132,
+    "losses": 133,
     "pushes": 1,
     "last7": {
       "wins": 62,
-      "losses": 50,
+      "losses": 51,
       "pushes": 1
     }
   },
@@ -16,17 +16,9 @@
       "sport": "NBA",
       "game": "Denver Nuggets @ Golden State Warriors",
       "model_line": 230.8,
-      "market_line": 235.5,
-      "gap": 4.7,
+      "market_line": 236.5,
+      "gap": 5.7,
       "note": "total: model likes the under; informational only, not a flagged play"
-    },
-    {
-      "sport": "NBA",
-      "game": "Denver Nuggets @ Golden State Warriors",
-      "model_line": "+3.3",
-      "market_line": "+4.5",
-      "gap": 1.2,
-      "note": "spread (home view): model likes Golden State Warriors; informational only, not a flagged play"
     },
     {
       "sport": "NFL",
@@ -39,9 +31,9 @@
     {
       "sport": "NFL",
       "game": "New England Patriots @ New York Jets",
-      "model_line": "+3.9",
-      "market_line": "-3.0",
-      "gap": 6.9,
+      "model_line": "+4.0",
+      "market_line": "-2.5",
+      "gap": 6.5,
       "note": "spread (home view): model likes New England Patriots; informational only, not a flagged play"
     },
     {
@@ -62,6 +54,14 @@
     },
     {
       "sport": "NFL",
+      "game": "Carolina Panthers @ Pittsburgh Steelers",
+      "model_line": 47.2,
+      "market_line": 42.5,
+      "gap": 4.7,
+      "note": "total: model likes the over; informational only, not a flagged play"
+    },
+    {
+      "sport": "NFL",
       "game": "Cleveland Browns @ Baltimore Ravens",
       "model_line": "+1.7",
       "market_line": "-3.0",
@@ -70,27 +70,19 @@
     },
     {
       "sport": "NFL",
-      "game": "Carolina Panthers @ Pittsburgh Steelers",
-      "model_line": 47.1,
-      "market_line": 42.5,
-      "gap": 4.6,
-      "note": "total: model likes the over; informational only, not a flagged play"
-    },
-    {
-      "sport": "NFL",
-      "game": "Los Angeles Rams @ Seattle Seahawks",
-      "model_line": "-7.8",
-      "market_line": "-3.5",
-      "gap": 4.3,
-      "note": "spread (home view): model likes Seattle Seahawks; informational only, not a flagged play"
-    },
-    {
-      "sport": "NFL",
       "game": "Cincinnati Bengals @ Indianapolis Colts",
       "model_line": 49.5,
       "market_line": 53.5,
       "gap": 4.0,
       "note": "total: model likes the under; informational only, not a flagged play"
+    },
+    {
+      "sport": "NFL",
+      "game": "New England Patriots @ New York Jets",
+      "model_line": 45.0,
+      "market_line": 41.0,
+      "gap": 4.0,
+      "note": "total: model likes the over; informational only, not a flagged play"
     },
     {
       "sport": "NCAAF",
@@ -126,19 +118,19 @@
     },
     {
       "sport": "NCAAF",
-      "game": "Oklahoma State Cowboys @ Clemson Tigers",
-      "model_line": 59.4,
-      "market_line": 51.5,
-      "gap": 7.9,
-      "note": "total: model likes the over; informational only, not a flagged play"
-    },
-    {
-      "sport": "NCAAF",
       "game": "Louisville Cardinals @ Auburn Tigers",
       "model_line": 56.8,
       "market_line": 49.5,
       "gap": 7.3,
       "note": "total: model likes the over; informational only, not a flagged play"
+    },
+    {
+      "sport": "NCAAF",
+      "game": "Army Black Knights @ Virginia Tech Hokies",
+      "model_line": "-10.7",
+      "market_line": "-3.5",
+      "gap": 7.2,
+      "note": "spread (home view): model likes Virginia Tech Hokies; informational only, not a flagged play"
     }
   ],
   "totals_leans": [
@@ -189,12 +181,12 @@
       "game": "Denver Nuggets at Golden State Warriors",
       "tip_time": "2026-12-25T19:30-08:00",
       "side": "Under",
-      "line": "235.5",
+      "line": "236.5",
       "price": "-110",
       "book": "assumed -110 (under price not in feed)",
       "model_total": "230.8",
-      "market_total": "235.5",
-      "gap": "4.7",
+      "market_total": "236.5",
+      "gap": "5.7",
       "confidence": "low",
       "status": "trial: spotlight Under (public-overs game), low confidence, not proven; why: popular, national, primetime, public, moved_up"
     }
