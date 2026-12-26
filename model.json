@@ -1,17 +1,49 @@
 {
-  "updated_at": "2026-12-26T05:51:43Z",
+  "updated_at": "2026-12-26T08:22:39Z",
   "model": "locksAI",
   "record": {
     "wins": 132,
-    "losses": 133,
+    "losses": 134,
     "pushes": 1,
     "last7": {
-      "wins": 62,
-      "losses": 51,
+      "wins": 40,
+      "losses": 40,
       "pushes": 1
     }
   },
   "flags": [
+    {
+      "sport": "NBA",
+      "game": "Detroit Pistons @ Chicago Bulls",
+      "model_line": "-0.1",
+      "market_line": "+3.5",
+      "gap": 3.5,
+      "note": "spread (home view): model likes Chicago Bulls; informational only, not a flagged play"
+    },
+    {
+      "sport": "NBA",
+      "game": "Phoenix Suns @ Dallas Mavericks",
+      "model_line": 224.8,
+      "market_line": 221.5,
+      "gap": 3.3,
+      "note": "total: model likes the over; informational only, not a flagged play"
+    },
+    {
+      "sport": "NBA",
+      "game": "Phoenix Suns @ Dallas Mavericks",
+      "model_line": "-6.8",
+      "market_line": "-3.5",
+      "gap": 3.3,
+      "note": "spread (home view): model likes Dallas Mavericks; informational only, not a flagged play"
+    },
+    {
+      "sport": "NBA",
+      "game": "Toronto Raptors @ Orlando Magic",
+      "model_line": 218.3,
+      "market_line": 215.5,
+      "gap": 2.8,
+      "note": "total: model likes the over; informational only, not a flagged play"
+    },
     {
       "sport": "NFL",
       "game": "Washington Commanders @ Minnesota Vikings",
@@ -86,6 +118,14 @@
     },
     {
       "sport": "NCAAF",
+      "game": "Oklahoma State Cowboys @ Clemson Tigers",
+      "model_line": "+6.9",
+      "market_line": "-2.5",
+      "gap": 9.4,
+      "note": "spread (home view): model likes Oklahoma State Cowboys; informational only, not a flagged play"
+    },
+    {
+      "sport": "NCAAF",
       "game": "Louisville Cardinals @ Auburn Tigers",
       "model_line": "+1.2",
       "market_line": "-7.5",
@@ -115,14 +155,6 @@
       "market_line": 49.5,
       "gap": 7.3,
       "note": "total: model likes the over; informational only, not a flagged play"
-    },
-    {
-      "sport": "NCAAF",
-      "game": "Army Black Knights @ Virginia Tech Hokies",
-      "model_line": "-10.7",
-      "market_line": "-3.5",
-      "gap": 7.2,
-      "note": "spread (home view): model likes Virginia Tech Hokies; informational only, not a flagged play"
     }
   ],
   "totals_leans": [
