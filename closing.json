@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T20:04:18Z",
+  "updated_at": "2026-12-27T20:40:03Z",
   "note": "Last consensus line and price before the game started. snapshot_at is when we saw it and minutes_before_start how close that was to the start; a close taken more than 30 minutes early is only approximate. Missing numbers are null.",
   "games": [
     {
@@ -732,6 +732,23 @@
       "close_ml_home": 125.0,
       "close_ml_away": -150.0,
       "close_win_prob_home": 0.4255
+    },
+    {
+      "sport": "NBA",
+      "game": "Oklahoma City Thunder at Houston Rockets",
+      "start_time": "2026-12-27T12:30-08:00",
+      "snapshot_at": "2026-12-27T20:04:14Z",
+      "minutes_before_start": 26,
+      "books_quoted": 10,
+      "close_spread_home": -17.5,
+      "close_spread_odds_home": -113.0,
+      "close_spread_odds_away": -105.5,
+      "close_total": 218.5,
+      "close_over_odds": -113,
+      "close_under_odds": -110,
+      "close_ml_home": -1400.0,
+      "close_ml_away": 850.0,
+      "close_win_prob_home": 0.8986
     }
   ]
 }
