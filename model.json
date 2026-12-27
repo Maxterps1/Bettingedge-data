@@ -13,14 +13,6 @@
   },
   "flags": [
     {
-      "sport": "NBA",
-      "game": "Memphis Grizzlies @ LA Clippers",
-      "model_line": 220.3,
-      "market_line": 222.5,
-      "gap": 2.2,
-      "note": "total: model likes the under; informational only, not a flagged play"
-    },
-    {
       "sport": "NFL",
       "game": "New England Patriots @ New York Jets",
       "model_line": "+4.4",
@@ -134,6 +126,20 @@
     }
   ],
   "totals_leans": [
+    {
+      "sport": "NBA",
+      "game": "Indiana Pacers at Denver Nuggets",
+      "tip_time": "2026-12-27T17:00-08:00",
+      "side": "Under",
+      "line": "231.5",
+      "price": "-110",
+      "book": "assumed -110 (under price not in feed)",
+      "model_total": "229.2",
+      "market_total": "231.5",
+      "gap": "2.3",
+      "confidence": "low",
+      "status": "trial: spotlight Under (public-overs game), low confidence, not proven; why: popular, public, moved_up"
+    },
     {
       "sport": "NBA",
       "game": "Minnesota Timberwolves at Golden State Warriors",
