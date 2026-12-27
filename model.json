@@ -14,46 +14,6 @@
   "flags": [
     {
       "sport": "NBA",
-      "game": "Detroit Pistons @ Chicago Bulls",
-      "model_line": "-0.5",
-      "market_line": "+4.5",
-      "gap": 5.0,
-      "note": "spread (home view): model likes Chicago Bulls; informational only, not a flagged play"
-    },
-    {
-      "sport": "NBA",
-      "game": "Phoenix Suns @ Dallas Mavericks",
-      "model_line": 224.8,
-      "market_line": 220.5,
-      "gap": 4.3,
-      "note": "total: model likes the over; informational only, not a flagged play"
-    },
-    {
-      "sport": "NBA",
-      "game": "Phoenix Suns @ Dallas Mavericks",
-      "model_line": "-6.7",
-      "market_line": "-2.5",
-      "gap": 4.2,
-      "note": "spread (home view): model likes Dallas Mavericks; informational only, not a flagged play"
-    },
-    {
-      "sport": "NBA",
-      "game": "Toronto Raptors @ Orlando Magic",
-      "model_line": 218.3,
-      "market_line": 215.5,
-      "gap": 2.8,
-      "note": "total: model likes the over; informational only, not a flagged play"
-    },
-    {
-      "sport": "NBA",
-      "game": "Detroit Pistons @ Chicago Bulls",
-      "model_line": 227.9,
-      "market_line": 225.5,
-      "gap": 2.4,
-      "note": "total: model likes the over; informational only, not a flagged play"
-    },
-    {
-      "sport": "NBA",
       "game": "Memphis Grizzlies @ LA Clippers",
       "model_line": 220.3,
       "market_line": 222.5,
@@ -67,14 +27,6 @@
       "market_line": "-2.5",
       "gap": 6.9,
       "note": "spread (home view): model likes New England Patriots; informational only, not a flagged play"
-    },
-    {
-      "sport": "NFL",
-      "game": "Washington Commanders @ Minnesota Vikings",
-      "model_line": 35.6,
-      "market_line": 41.5,
-      "gap": 5.9,
-      "note": "total: model likes the under; informational only, not a flagged play"
     },
     {
       "sport": "NFL",
@@ -125,12 +77,12 @@
       "note": "total: model likes the over; informational only, not a flagged play"
     },
     {
-      "sport": "NCAAF",
-      "game": "Minnesota Golden Gophers @ UCF Knights",
-      "model_line": 52.6,
-      "market_line": 41.5,
-      "gap": 11.1,
-      "note": "total: model likes the over; informational only, not a flagged play"
+      "sport": "NFL",
+      "game": "Arizona Cardinals @ New Orleans Saints",
+      "model_line": "-9.2",
+      "market_line": "-6.5",
+      "gap": 2.7,
+      "note": "spread (home view): model likes New Orleans Saints; informational only, not a flagged play"
     },
     {
       "sport": "NCAAF",
@@ -171,23 +123,16 @@
       "market_line": "-3.5",
       "gap": 7.9,
       "note": "spread (home view): model likes Virginia Tech Hokies; informational only, not a flagged play"
-    }
-  ],
-  "totals_leans": [
+    },
     {
-      "sport": "NFL",
-      "game": "Washington Commanders at Minnesota Vikings",
-      "tip_time": "2026-12-26T17:00-08:00",
-      "side": "Under",
-      "line": "41.5",
-      "price": "-110",
-      "book": "assumed -110 (under price not in feed)",
-      "model_total": "35.6",
-      "market_total": "41.5",
-      "gap": "5.9",
-      "confidence": "low",
-      "status": "unproven, tracking only"
+      "sport": "NCAAF",
+      "game": "Louisville Cardinals @ Auburn Tigers",
+      "model_line": 56.8,
+      "market_line": 49.5,
+      "gap": 7.3,
+      "note": "total: model likes the over; informational only, not a flagged play"
     }
   ],
+  "totals_leans": [],
   "totals_leans_note": "Totals leans are unproven, tracking only. Rule: NCAAB, Under, locksAI total 4 to 10 points below the market total. Backtest 2025-26 and 2026-27, closing totals, -110: NCAAB Unders with a model gap of 4+ points won 51.9% (635-588, n=1223); out of sample in 2026-27 they won 51.4% (197-186, n=383). Break-even is 52.4%, so no proven edge. NBA showed no usable pattern and NCAAB model Overs lost. Not a bet recommendation; results are tracked as their own category. Rows marked 'trial: spotlight Under' are a separate low-confidence trial (NBA and NCAAB for now): the Under only in select games where the public tends to bet the Over (popular teams, national TV, primetime, heavy public over tickets, a total that rose from the open). Small held-out samples (NBA 37 games, NCAAB 55) looked better than every Under but are not proven; the trial is compared with the broad leans and switched off automatically if it does clearly worse."
 }
