@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T18:56:29Z",
+  "updated_at": "2026-12-28T19:53:31Z",
   "note": "Week-ahead tracking, separate from games.json: games after tomorrow (UFC cards up to four weeks out) with the line when first seen, the opener where Action Network has one, the current line and locksAI's number where the model can make one. Books post NBA, NHL and NCAAB lines only a day or so ahead, so those sports mostly appear only once their lines are up. Information only, not picks. locksAI numbers for games more than a day out leave out injury and goalie news, and the football model has no injury model.",
   "horizon_days": {
     "NFL": "7",
@@ -216,7 +216,7 @@
       "open_spread": "-10.5",
       "market_total": "43.5",
       "open_total": "43.5",
-      "market_win_prob_home": "77%",
+      "market_win_prob_home": "76%",
       "open_win_prob_home": "78%",
       "books_quoted": "8",
       "opener_source": "Action Network opener",
@@ -536,7 +536,7 @@
       "to": "Auburn Tigers -10.5",
       "change": "-9 pts toward Auburn Tigers",
       "why": "sharp-money signal (money % well above tickets % on that side); public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 64% of tickets and 95% of money on Auburn Tigers (money heavier than tickets: bigger bettors agree)",
+      "public_vs_sharp": "Spread: 63% of tickets and 94% of money on Auburn Tigers (money heavier than tickets: bigger bettors agree)",
       "model_view": "locksAI has Auburn Tigers +1.2 (market -10.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -611,7 +611,7 @@
       "to": "Missouri Tigers -3",
       "change": "+4.5 pts toward Baylor Bears",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Spread: 78% of tickets and 49% of money on Missouri Tigers (tickets heavier than money: bigger bettors lean Baylor Bears)",
+      "public_vs_sharp": "Spread: 77% of tickets and 48% of money on Missouri Tigers (tickets heavier than money: bigger bettors lean Baylor Bears)",
       "model_view": "locksAI has Missouri Tigers -2.0 (market -3); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
@@ -625,8 +625,8 @@
       "from": "51.5",
       "to": "46.5",
       "change": "-5 pts toward the under",
-      "why": "sharp-money signal (money % well above tickets % on that side); steam (3 or more books moved together within an hour)",
-      "public_vs_sharp": "Total: 52% of tickets and 12% of money on the over (tickets heavier than money: bigger bettors lean the under)",
+      "why": "sharp-money signal (money % well above tickets % on that side)",
+      "public_vs_sharp": "Total: 51% of tickets and 6% of money on the over (tickets heavier than money: bigger bettors lean the under)",
       "model_view": "No locksAI projection for this game yet",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "4"
@@ -641,7 +641,7 @@
       "to": "UCLA Bruins -7.5",
       "change": "-3 pts toward UCLA Bruins",
       "why": "sharp-money signal (money % well above tickets % on that side); public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 64% of tickets and 82% of money on UCLA Bruins (money heavier than tickets: bigger bettors agree)",
+      "public_vs_sharp": "Spread: 63% of tickets and 82% of money on UCLA Bruins (money heavier than tickets: bigger bettors agree)",
       "model_view": "locksAI has UCLA Bruins -5.5 (market -7.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
@@ -671,7 +671,7 @@
       "to": "Wisconsin Badgers +3",
       "change": "-2.5 pts toward Wisconsin Badgers",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Spread: 72% of tickets and 25% of money on Oklahoma Sooners (tickets heavier than money: bigger bettors lean Wisconsin Badgers)",
+      "public_vs_sharp": "Spread: 72% of tickets and 26% of money on Oklahoma Sooners (tickets heavier than money: bigger bettors lean Wisconsin Badgers)",
       "model_view": "locksAI has Wisconsin Badgers +1.3 (market +3); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "5"
