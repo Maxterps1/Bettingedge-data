@@ -1,6 +1,6 @@
 {
 "meta": {
-"updated": "2026-12-28T14:25:40Z",
+"updated": "2026-12-28T17:53:42Z",
 "source": "ESPN public box scores (+ MoneyPuck xG for goalies); betting_model/player_ratings.py",
 "nba": "value_pts = margin points lost if the player sits (trial coefficient B x per-minute game score above average x minutes)",
 "nhl_goalies": "gsax60 = goals saved above expected per 60 (shrunk); value_goals = trial goals of margin vs average"
@@ -2615,6 +2615,14 @@
 "last_game": "2026-12-26",
 "goalie": 0
 },
+"4701225": {
+"name": "PJ Hall",
+"team_id": "30",
+"minutes": 6.2,
+"value_pts": -0.01,
+"last_game": "2026-10-30",
+"goalie": 0
+},
 "4701230": {
 "name": "Jalen Johnson",
 "team_id": "1",
@@ -2701,6 +2709,14 @@
 "minutes": 3.3,
 "value_pts": -0.01,
 "last_game": "2026-12-13",
+"goalie": 0
+},
+"4702972": {
+"name": "Chris Manon",
+"team_id": "13",
+"minutes": 3.5,
+"value_pts": -0.0,
+"last_game": "2026-10-30",
 "goalie": 0
 },
 "4703115": {
