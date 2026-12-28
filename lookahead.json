@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T03:07:01Z",
+  "updated_at": "2026-12-28T04:01:14Z",
   "note": "Week-ahead tracking, separate from games.json: games after tomorrow (UFC cards up to four weeks out) with the line when first seen, the opener where Action Network has one, the current line and locksAI's number where the model can make one. Books post NBA, NHL and NCAAB lines only a day or so ahead, so those sports mostly appear only once their lines are up. Information only, not picks. locksAI numbers for games more than a day out leave out injury and goalie news, and the football model has no injury model.",
   "horizon_days": {
     "NFL": "7",
@@ -94,14 +94,14 @@
       "days_ahead": "2",
       "market_spread": "+1.5",
       "open_spread": "-1.5",
-      "market_total": "158.5",
+      "market_total": "157.5",
       "open_total": "160.5",
-      "market_win_prob_home": "48%",
+      "market_win_prob_home": "49%",
       "open_win_prob_home": "51%",
       "books_quoted": "6",
       "opener_source": "Action Network opener",
       "first_seen": "Dec 25, 12:31 AM PT",
-      "moved": "",
+      "moved": "total 160.5 to 157.5",
       "locksai_margin": "Florida State Seminoles +1.4",
       "locksai_total": "156.5",
       "locksai_win_prob_home": "45%",
@@ -659,7 +659,7 @@
       "to": "Wisconsin Badgers 42% win chance (no-vig)",
       "change": "+33% relative toward Wisconsin Badgers",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Moneyline: 97% of tickets and 32% of money on Oklahoma Sooners (tickets heavier than money: bigger bettors lean Wisconsin Badgers)",
+      "public_vs_sharp": "Moneyline: 97% of tickets and 33% of money on Oklahoma Sooners (tickets heavier than money: bigger bettors lean Wisconsin Badgers)",
       "model_view": "locksAI Wisconsin Badgers 46% vs market 42%; locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "6"
@@ -725,6 +725,21 @@
       "days_ahead": "6"
     },
     {
+      "sport": "NCAAB",
+      "game": "Syracuse Orange at Florida State Seminoles",
+      "detected_at": "Dec 27, 8:01 PM PT",
+      "tip_time": "2026-12-29T15:00-08:00",
+      "market": "total",
+      "from": "160.5",
+      "to": "157.5",
+      "change": "-3 pts toward the under",
+      "why": "reverse line movement (line moved against the side most tickets are on)",
+      "public_vs_sharp": "Total: 93% of tickets and 89% of money on the over",
+      "model_view": "locksAI total 156.5; it agrees with the move (under side)",
+      "play_note": "Playbook (total move, reverse line movement): following won 51.3% and fading 48.7% (n=1007); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee.",
+      "days_ahead": "2"
+    },
+    {
       "sport": "NCAAF",
       "game": "East Carolina Pirates at South Carolina Gamecocks",
       "detected_at": "Dec 14, 4:18 PM PT",
@@ -734,7 +749,7 @@
       "to": "South Carolina Gamecocks -14.5",
       "change": "-2 pts toward South Carolina Gamecocks",
       "why": "sharp-money signal (money % well above tickets % on that side); public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 66% of tickets and 91% of money on South Carolina Gamecocks (money heavier than tickets: bigger bettors agree)",
+      "public_vs_sharp": "Spread: 66% of tickets and 87% of money on South Carolina Gamecocks (money heavier than tickets: bigger bettors agree)",
       "model_view": "locksAI has South Carolina Gamecocks -18.9 (market -14.5); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
