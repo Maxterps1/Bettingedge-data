@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T12:01:11Z",
+  "updated_at": "2026-12-28T14:20:22Z",
   "model": "locksAI",
   "record": {
     "wins": 134,
@@ -12,14 +12,6 @@
     }
   },
   "flags": [
-    {
-      "sport": "NCAAB",
-      "game": "Mississippi Valley State Delta Devils @ Texas Tech Red Raiders",
-      "model_line": "-33.2",
-      "market_line": "-37.5",
-      "gap": 4.3,
-      "note": "spread (home view): model likes Mississippi Valley State Delta Devils; flagged play"
-    },
     {
       "sport": "NBA",
       "game": "Golden State Warriors @ Phoenix Suns",
@@ -45,12 +37,12 @@
       "note": "spread (home view): model likes UL Monroe Warhawks; informational only, not a flagged play"
     },
     {
-      "sport": "NBA",
-      "game": "Golden State Warriors @ Phoenix Suns",
-      "model_line": 223.0,
-      "market_line": 218.5,
-      "gap": 4.5,
-      "note": "total: model likes the over; informational only, not a flagged play"
+      "sport": "NCAAB",
+      "game": "Mississippi Valley State Delta Devils @ Texas Tech Red Raiders",
+      "model_line": "-33.2",
+      "market_line": "-38.5",
+      "gap": 5.3,
+      "note": "spread (home view): model likes Mississippi Valley State Delta Devils; informational only, not a flagged play"
     },
     {
       "sport": "NCAAB",
@@ -59,6 +51,22 @@
       "market_line": 151.5,
       "gap": 3.6,
       "note": "total: model likes the under; informational only, not a flagged play"
+    },
+    {
+      "sport": "NBA",
+      "game": "Minnesota Timberwolves @ Denver Nuggets",
+      "model_line": 226.9,
+      "market_line": 230.5,
+      "gap": 3.5,
+      "note": "total: model likes the under; informational only, not a flagged play"
+    },
+    {
+      "sport": "NBA",
+      "game": "Golden State Warriors @ Phoenix Suns",
+      "model_line": 223.0,
+      "market_line": 219.5,
+      "gap": 3.5,
+      "note": "total: model likes the over; informational only, not a flagged play"
     },
     {
       "sport": "NCAAB",
@@ -85,14 +93,6 @@
       "note": "total: model likes the under; informational only, not a flagged play"
     },
     {
-      "sport": "NBA",
-      "game": "Minnesota Timberwolves @ Denver Nuggets",
-      "model_line": 226.9,
-      "market_line": 229.5,
-      "gap": 2.5,
-      "note": "total: model likes the under; informational only, not a flagged play"
-    },
-    {
       "sport": "NCAAB",
       "game": "Jackson State Tigers @ Ole Miss Rebels",
       "model_line": "-32.4",
@@ -110,18 +110,18 @@
     },
     {
       "sport": "NCAAB",
-      "game": "Stetson Hatters @ Central Arkansas Bears",
-      "model_line": 158.1,
-      "market_line": 156.5,
-      "gap": 1.6,
-      "note": "total: model likes the over; informational only, not a flagged play"
+      "game": "Washington State Cougars @ LSU Tigers",
+      "model_line": "-21.2",
+      "market_line": "-19.5",
+      "gap": 1.7,
+      "note": "spread (home view): model likes LSU Tigers; informational only, not a flagged play"
     },
     {
-      "sport": "NBA",
-      "game": "New Orleans Pelicans @ Toronto Raptors",
-      "model_line": 225.0,
-      "market_line": 223.5,
-      "gap": 1.5,
+      "sport": "NCAAB",
+      "game": "West Florida Argonauts @ Tarleton State Texans",
+      "model_line": 144.2,
+      "market_line": 142.5,
+      "gap": 1.7,
       "note": "total: model likes the over; informational only, not a flagged play"
     },
     {
@@ -175,18 +175,18 @@
     {
       "sport": "NFL",
       "game": "Washington Commanders @ Jacksonville Jaguars",
-      "model_line": 42.4,
-      "market_line": 46.5,
-      "gap": 4.1,
-      "note": "total: model likes the under; informational only, not a flagged play"
-    },
-    {
-      "sport": "NFL",
-      "game": "Washington Commanders @ Jacksonville Jaguars",
       "model_line": "-10.9",
       "market_line": "-7.0",
       "gap": 3.9,
       "note": "spread (home view): model likes Jacksonville Jaguars; informational only, not a flagged play"
+    },
+    {
+      "sport": "NFL",
+      "game": "Minnesota Vikings @ New York Jets",
+      "model_line": "+1.1",
+      "market_line": "+4.5",
+      "gap": 3.4,
+      "note": "spread (home view): model likes New York Jets; informational only, not a flagged play"
     },
     {
       "sport": "NCAAF",
@@ -239,16 +239,30 @@
   ],
   "totals_leans": [
     {
+      "sport": "NCAAB",
+      "game": "Mississippi Valley State Delta Devils at Texas Tech Red Raiders",
+      "tip_time": "2026-12-28T16:30-08:00",
+      "side": "Under",
+      "line": "132.5",
+      "price": "-110",
+      "book": "assumed -110 (under price not in feed)",
+      "model_total": "127.0",
+      "market_total": "132.5",
+      "gap": "5.5",
+      "confidence": "low",
+      "status": "unproven, tracking only"
+    },
+    {
       "sport": "NFL",
       "game": "Washington Commanders at Jacksonville Jaguars",
       "tip_time": "2027-01-02T13:30-08:00",
       "side": "Under",
-      "line": "46.5",
+      "line": "45.5",
       "price": "-110",
       "book": "assumed -110 (under price not in feed)",
       "model_total": "42.4",
-      "market_total": "46.5",
-      "gap": "4.1",
+      "market_total": "45.5",
+      "gap": "3.1",
       "confidence": "low",
       "status": "unproven, tracking only"
     },
@@ -299,14 +313,14 @@
       "game": "Minnesota Timberwolves at Denver Nuggets",
       "tip_time": "2026-12-28T19:30-08:00",
       "side": "Under",
-      "line": "229.5",
+      "line": "230.5",
       "price": "-110",
       "book": "assumed -110 (under price not in feed)",
       "model_total": "226.9",
-      "market_total": "229.5",
-      "gap": "2.6",
+      "market_total": "230.5",
+      "gap": "3.6",
       "confidence": "low",
-      "status": "trial: spotlight Under (public-overs game), low confidence, not proven; why: popular, national, primetime"
+      "status": "trial: spotlight Under (public-overs game), low confidence, not proven; why: popular, national, primetime, public"
     },
     {
       "sport": "NCAAB",
