@@ -1,88 +1,56 @@
 {
-  "updated_at": "2026-12-27T23:43:12Z",
+  "updated_at": "2026-12-28T02:59:48Z",
   "model": "locksAI",
   "record": {
     "wins": 134,
-    "losses": 138,
+    "losses": 139,
     "pushes": 1,
     "last7": {
       "wins": 32,
-      "losses": 31,
+      "losses": 32,
       "pushes": 0
     }
   },
   "flags": [
     {
-      "sport": "NBA",
-      "game": "Minnesota Timberwolves @ Golden State Warriors",
-      "model_line": 224.2,
-      "market_line": 229.5,
-      "gap": 5.3,
-      "note": "total: model likes the under; informational only, not a flagged play"
-    },
-    {
-      "sport": "NBA",
-      "game": "Philadelphia 76ers @ LA Clippers",
-      "model_line": "+5.7",
-      "market_line": "+9.5",
-      "gap": 3.9,
-      "note": "spread (home view): model likes LA Clippers; informational only, not a flagged play"
-    },
-    {
-      "sport": "NBA",
-      "game": "Memphis Grizzlies @ Los Angeles Lakers",
-      "model_line": 223.9,
-      "market_line": 222.5,
-      "gap": 1.4,
-      "note": "total: model likes the over; informational only, not a flagged play"
-    },
-    {
-      "sport": "NFL",
-      "game": "Jacksonville Jaguars @ Dallas Cowboys",
-      "model_line": "+9.5",
-      "market_line": "+3.0",
-      "gap": 6.5,
-      "note": "spread (home view): model likes Jacksonville Jaguars; informational only, not a flagged play"
-    },
-    {
       "sport": "NFL",
       "game": "Kansas City Chiefs @ Los Angeles Chargers",
-      "model_line": 39.9,
+      "model_line": 38.9,
       "market_line": 45.5,
-      "gap": 5.6,
-      "note": "total: model likes the under; informational only, not a flagged play"
-    },
-    {
-      "sport": "NFL",
-      "game": "Washington Commanders @ Jacksonville Jaguars",
-      "model_line": "-13.0",
-      "market_line": "-7.5",
-      "gap": 5.5,
-      "note": "spread (home view): model likes Jacksonville Jaguars; informational only, not a flagged play"
-    },
-    {
-      "sport": "NFL",
-      "game": "Washington Commanders @ Jacksonville Jaguars",
-      "model_line": 42.2,
-      "market_line": 46.5,
-      "gap": 4.3,
+      "gap": 6.6,
       "note": "total: model likes the under; informational only, not a flagged play"
     },
     {
       "sport": "NFL",
       "game": "Kansas City Chiefs @ Los Angeles Chargers",
-      "model_line": "+11.3",
-      "market_line": "+7.5",
-      "gap": 3.8,
+      "model_line": "+12.4",
+      "market_line": "+8.0",
+      "gap": 4.4,
       "note": "spread (home view): model likes Kansas City Chiefs; informational only, not a flagged play"
     },
     {
       "sport": "NFL",
-      "game": "New York Giants @ Detroit Lions",
-      "model_line": "-7.6",
-      "market_line": "-6.0",
-      "gap": 1.6,
-      "note": "spread (home view): model likes Detroit Lions; informational only, not a flagged play"
+      "game": "Washington Commanders @ Jacksonville Jaguars",
+      "model_line": "-11.5",
+      "market_line": "-7.5",
+      "gap": 4.0,
+      "note": "spread (home view): model likes Jacksonville Jaguars; informational only, not a flagged play"
+    },
+    {
+      "sport": "NFL",
+      "game": "Washington Commanders @ Jacksonville Jaguars",
+      "model_line": 42.6,
+      "market_line": 46.5,
+      "gap": 3.9,
+      "note": "total: model likes the under; informational only, not a flagged play"
+    },
+    {
+      "sport": "NCAAF",
+      "game": "Oklahoma State Cowboys @ Clemson Tigers",
+      "model_line": "+7.0",
+      "market_line": "-2.5",
+      "gap": 9.5,
+      "note": "spread (home view): model likes Oklahoma State Cowboys; informational only, not a flagged play"
     },
     {
       "sport": "NCAAF",
@@ -111,18 +79,10 @@
     {
       "sport": "NCAAF",
       "game": "Oklahoma State Cowboys @ Clemson Tigers",
-      "model_line": 59.3,
+      "model_line": 59.5,
       "market_line": 51.5,
-      "gap": 7.8,
+      "gap": 8.0,
       "note": "total: model likes the over; informational only, not a flagged play"
-    },
-    {
-      "sport": "NCAAF",
-      "game": "Oklahoma State Cowboys @ Clemson Tigers",
-      "model_line": "+4.9",
-      "market_line": "-2.5",
-      "gap": 7.4,
-      "note": "spread (home view): model likes Oklahoma State Cowboys; informational only, not a flagged play"
     },
     {
       "sport": "NCAAF",
@@ -135,20 +95,6 @@
   ],
   "totals_leans": [
     {
-      "sport": "NCAAB",
-      "game": "Mississippi Valley State Delta Devils at Texas Tech Red Raiders",
-      "tip_time": "2026-12-28T16:30-08:00",
-      "side": "Under",
-      "line": "135.5",
-      "price": "-110",
-      "book": "assumed -110 (under price not in feed)",
-      "model_total": "127.0",
-      "market_total": "135.5",
-      "gap": "8.5",
-      "confidence": "low",
-      "status": "unproven, tracking only"
-    },
-    {
       "sport": "NFL",
       "game": "Washington Commanders at Jacksonville Jaguars",
       "tip_time": "2027-01-02T13:30-08:00",
@@ -156,9 +102,9 @@
       "line": "46.5",
       "price": "-110",
       "book": "assumed -110 (under price not in feed)",
-      "model_total": "42.2",
+      "model_total": "42.6",
       "market_total": "46.5",
-      "gap": "4.3",
+      "gap": "3.9",
       "confidence": "low",
       "status": "unproven, tracking only"
     },
@@ -170,25 +116,11 @@
       "line": "45.5",
       "price": "-110",
       "book": "assumed -110 (under price not in feed)",
-      "model_total": "39.9",
+      "model_total": "38.9",
       "market_total": "45.5",
-      "gap": "5.6",
+      "gap": "6.6",
       "confidence": "low",
       "status": "unproven, tracking only"
-    },
-    {
-      "sport": "NBA",
-      "game": "Minnesota Timberwolves at Golden State Warriors",
-      "tip_time": "2026-12-27T17:30-08:00",
-      "side": "Under",
-      "line": "229.5",
-      "price": "-110",
-      "book": "assumed -110 (under price not in feed)",
-      "model_total": "224.2",
-      "market_total": "229.5",
-      "gap": "5.3",
-      "confidence": "low",
-      "status": "trial: spotlight Under (public-overs game), low confidence, not proven; why: popular, public, moved_up"
     },
     {
       "sport": "NBA",
@@ -198,9 +130,9 @@
       "line": "223.5",
       "price": "-110",
       "book": "assumed -110 (under price not in feed)",
-      "model_total": "222.8",
+      "model_total": "222.4",
       "market_total": "223.5",
-      "gap": "0.7",
+      "gap": "1.1",
       "confidence": "low",
       "status": "trial: spotlight Under (public-overs game), low confidence, not proven; why: popular, national, primetime, public, moved_up"
     },
@@ -209,12 +141,12 @@
       "game": "Incarnate Word Cardinals at Arizona Wildcats",
       "tip_time": "2026-12-28T18:00-08:00",
       "side": "Under",
-      "line": "150.5",
+      "line": "151.5",
       "price": "-110",
       "book": "assumed -110 (under price not in feed)",
       "model_total": "147.9",
-      "market_total": "150.5",
-      "gap": "2.6",
+      "market_total": "151.5",
+      "gap": "3.6",
       "confidence": "low",
       "status": "trial: spotlight Under (public-overs game), low confidence, not proven; why: popular, national, primetime, moved_up"
     },

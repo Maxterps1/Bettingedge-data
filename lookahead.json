@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T01:14:21Z",
+  "updated_at": "2026-12-28T03:07:01Z",
   "note": "Week-ahead tracking, separate from games.json: games after tomorrow (UFC cards up to four weeks out) with the line when first seen, the opener where Action Network has one, the current line and locksAI's number where the model can make one. Books post NBA, NHL and NCAAB lines only a day or so ahead, so those sports mostly appear only once their lines are up. Information only, not picks. locksAI numbers for games more than a day out leave out injury and goalie news, and the football model has no injury model.",
   "horizon_days": {
     "NFL": "7",
@@ -54,12 +54,12 @@
       "opener_source": "Action Network opener",
       "first_seen": "Dec 9, 5:46 AM PT",
       "moved": "spread South Carolina Gamecocks -12.5 to South Carolina Gamecocks -14.5; total 44.5 to 47.5",
-      "locksai_margin": "South Carolina Gamecocks -19.2",
-      "locksai_total": "44.6",
+      "locksai_margin": "South Carolina Gamecocks -18.9",
+      "locksai_total": "44.2",
       "locksai_win_prob_home": "92%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 49F, wind 10 mph, precipitation 0.0 mm; Weather: 10 mph wind (gusts 16), 49°F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 44F, wind 10 mph, precipitation 0.0 mm; total -0.2 pts; spread -0.3 pts (home view, wind, trial); Weather: 10 mph wind (gusts 22), 44°F (outdoor, -0.5 pts total, trial)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -78,12 +78,12 @@
       "opener_source": "Action Network opener",
       "first_seen": "Dec 9, 5:46 AM PT",
       "moved": "spread Clemson Tigers +1.5 to Clemson Tigers -2.5",
-      "locksai_margin": "Clemson Tigers +4.9",
-      "locksai_total": "59.3",
-      "locksai_win_prob_home": "36%",
+      "locksai_margin": "Clemson Tigers +7.0",
+      "locksai_total": "59.5",
+      "locksai_win_prob_home": "30%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 62F, wind 14 mph, precipitation 0.0 mm; spread +2.1 pts (home view, wind, trial); Weather: 12 mph wind (gusts 17), 62°F (outdoor, -0.1 pts total, trial)",
+      "weather_note": "kickoff forecast 56F, wind 9 mph, precipitation 0.0 mm; Weather: 9 mph wind (gusts 19), 56°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -203,7 +203,7 @@
       "locksai_win_prob_home": "46%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 51F, wind 5 mph, precipitation 0.0 mm; Weather: 5 mph wind (gusts 7), 51°F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 51F, wind 5 mph, precipitation 0.0 mm; Weather: 5 mph wind (gusts 8), 51°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -227,7 +227,7 @@
       "locksai_win_prob_home": "52%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 48F, wind 1 mph, precipitation 0.0 mm; Weather: 1 mph wind (gusts 2), 49°F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 48F, wind 1 mph, precipitation 0.0 mm; Weather: 1 mph wind (gusts 3), 48°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -275,7 +275,7 @@
       "locksai_win_prob_home": "51%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 59F, wind 8 mph, precipitation 0.0 mm; Weather: 8 mph wind (gusts 10), 61°F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 59F, wind 8 mph, precipitation 0.0 mm; Weather: 8 mph wind (gusts 9), 59°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -299,7 +299,7 @@
       "locksai_win_prob_home": "66%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 57F, wind 3 mph, precipitation 0.0 mm; Weather: 4 mph wind (gusts 8), 57°F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 57F, wind 3 mph, precipitation 0.0 mm; Weather: 3 mph wind (gusts 7), 57°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -443,7 +443,7 @@
       "locksai_win_prob_home": "46%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 67F, wind 4 mph, precipitation 0.0 mm; Weather: 5 mph wind (gusts 6), 67°F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 67F, wind 4 mph, precipitation 0.0 mm; Weather: 4 mph wind (gusts 5), 67°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -467,7 +467,7 @@
       "locksai_win_prob_home": "42%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 69F, wind 17 mph, precipitation 0.0 mm; spread -4.0 pts (home view, wind, trial); Weather: 18 mph wind (gusts 36), 69°F (outdoor, -3.4 pts total, trial)",
+      "weather_note": "kickoff forecast 69F, wind 17 mph, precipitation 0.0 mm; spread -4.0 pts (home view, wind, trial); Weather: 17 mph wind (gusts 38), 69°F (outdoor, -3.8 pts total, trial)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -487,11 +487,11 @@
       "first_seen": "Dec 13, 1:11 AM PT",
       "moved": "",
       "locksai_margin": "North Dakota State Bison -3.0",
-      "locksai_total": "51.1",
+      "locksai_total": "50.6",
       "locksai_win_prob_home": "59%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 53F, wind 21 mph, precipitation 0.3 mm; spread -6.4 pts (home view, wind, trial); Weather: 20 mph wind (gusts 24), 54°F, rain 0.01 in/h (outdoor, -2.9 pts total, trial)",
+      "weather_note": "kickoff forecast 53F, wind 21 mph, precipitation 0.3 mm; spread -6.4 pts (home view, wind, trial); Weather: 21 mph wind (gusts 24), 53°F, rain 0.01 in/h (outdoor, -3.4 pts total, trial)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -511,11 +511,11 @@
       "first_seen": "Dec 13, 1:11 AM PT",
       "moved": "",
       "locksai_margin": "LSU Tigers -15.1",
-      "locksai_total": "55.3",
+      "locksai_total": "52.7",
       "locksai_win_prob_home": "87%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 59F, wind 10 mph, precipitation 0.0 mm; spread -0.1 pts (home view, wind, trial); Weather: 6 mph wind (gusts 18), 59°F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 59F, wind 10 mph, precipitation 0.0 mm; spread -0.1 pts (home view, wind, trial); Weather: 10 mph wind (gusts 31), 59°F (outdoor, -2.6 pts total, trial)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -629,7 +629,7 @@
       "to": "64.5",
       "change": "+7 pts toward the over",
       "why": "sharp-money signal (money % well above tickets % on that side)",
-      "public_vs_sharp": "Total: 43% of tickets and 68% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "public_vs_sharp": "Total: 43% of tickets and 67% of money on the over (money heavier than tickets: bigger bettors lean the over)",
       "model_view": "locksAI total 61.7; it is against the move (under side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "4"
@@ -644,7 +644,7 @@
       "to": "Missouri Tigers -3",
       "change": "+4.5 pts toward Baylor Bears",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Spread: 79% of tickets and 47% of money on Missouri Tigers (tickets heavier than money: bigger bettors lean Baylor Bears)",
+      "public_vs_sharp": "Spread: 78% of tickets and 47% of money on Missouri Tigers (tickets heavier than money: bigger bettors lean Baylor Bears)",
       "model_view": "locksAI has Missouri Tigers -2.0 (market -3); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "4"
@@ -675,7 +675,7 @@
       "change": "-4 pts toward Clemson Tigers",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
       "public_vs_sharp": "Spread: 60% of tickets and 40% of money on Oklahoma State Cowboys (tickets heavier than money: bigger bettors lean Clemson Tigers)",
-      "model_view": "locksAI has Clemson Tigers +4.9 (market -2.5); locksAI is against the move",
+      "model_view": "locksAI has Clemson Tigers +7.0 (market -2.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
     },
@@ -719,7 +719,7 @@
       "to": "Wisconsin Badgers +3",
       "change": "-2.5 pts toward Wisconsin Badgers",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Spread: 72% of tickets and 22% of money on Oklahoma Sooners (tickets heavier than money: bigger bettors lean Wisconsin Badgers)",
+      "public_vs_sharp": "Spread: 71% of tickets and 22% of money on Oklahoma Sooners (tickets heavier than money: bigger bettors lean Wisconsin Badgers)",
       "model_view": "locksAI has Wisconsin Badgers +1.3 (market +3); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "6"
@@ -735,7 +735,7 @@
       "change": "-2 pts toward South Carolina Gamecocks",
       "why": "sharp-money signal (money % well above tickets % on that side); public side (most tickets are on the side the line moved toward)",
       "public_vs_sharp": "Spread: 66% of tickets and 91% of money on South Carolina Gamecocks (money heavier than tickets: bigger bettors agree)",
-      "model_view": "locksAI has South Carolina Gamecocks -19.2 (market -14.5); locksAI agrees with the move",
+      "model_view": "locksAI has South Carolina Gamecocks -18.9 (market -14.5); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
     },
@@ -749,8 +749,8 @@
       "to": "47.5",
       "change": "+3 pts toward the over",
       "why": "sharp-money signal (money % well above tickets % on that side); public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Total: 63% of tickets and 74% of money on the over (money heavier than tickets: bigger bettors lean the over)",
-      "model_view": "locksAI total 44.6; it is against the move (under side)",
+      "public_vs_sharp": "Total: 62% of tickets and 74% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "model_view": "locksAI total 44.2; it is against the move (under side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
     },
@@ -764,7 +764,7 @@
       "to": "UCLA Bruins -6.5",
       "change": "-2 pts toward UCLA Bruins",
       "why": "sharp-money signal (money % well above tickets % on that side); public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 64% of tickets and 81% of money on UCLA Bruins (money heavier than tickets: bigger bettors agree)",
+      "public_vs_sharp": "Spread: 63% of tickets and 81% of money on UCLA Bruins (money heavier than tickets: bigger bettors agree)",
       "model_view": "locksAI has UCLA Bruins -5.5 (market -6.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "4"
@@ -795,7 +795,7 @@
       "change": "-3 pts toward the under",
       "why": "No clear cause found (no injury or public-money explanation)",
       "public_vs_sharp": "Total: 47% of tickets and 60% of money on the over (money heavier than tickets: bigger bettors lean the over)",
-      "model_view": "locksAI total 69.4; it is against the move (over side)",
+      "model_view": "locksAI total 69.0; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "6"
     }
@@ -834,8 +834,8 @@
       "side": "South Carolina Gamecocks -14.5",
       "open_line": "South Carolina Gamecocks -12.5",
       "current_line": "South Carolina Gamecocks -14.5",
-      "locksai_line": "South Carolina Gamecocks -19.2",
-      "gap": "6.7 pts at the open",
+      "locksai_line": "South Carolina Gamecocks -18.9",
+      "gap": "6.4 pts at the open",
       "price": "-108",
       "still_available": "yes",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
@@ -864,6 +864,19 @@
       "gap": "5.5 pts at the open",
       "price": "-110",
       "still_available": "no, the line has moved toward locksAI",
+      "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
+    },
+    {
+      "sport": "NCAAF",
+      "game": "Oklahoma State Cowboys at Clemson Tigers",
+      "tip_time": "Tue Dec 29, 2:30 PM PT",
+      "side": "Oklahoma State Cowboys +2.5",
+      "open_line": "Clemson Tigers +1.5",
+      "current_line": "Clemson Tigers -2.5",
+      "locksai_line": "Clemson Tigers +7.0",
+      "gap": "5.5 pts at the open",
+      "price": "-110",
+      "still_available": "yes",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
     {
