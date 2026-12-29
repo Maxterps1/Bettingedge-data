@@ -128,6 +128,19 @@ def splits(cons: pd.DataFrame) -> list[dict]:
     return out
 
 
+def _split_clv(d):
+    from betting_model.tracking import clv_breakdown
+    return clv_breakdown(d)
+
+
+def _split_clv_average(d):
+    from betting_model.tracking import clv_breakdown
+    b = clv_breakdown(d)
+    if len(b) == 1:
+        return round(float(next(iter(b.values()))["average"]), 3)
+    return None
+
+
 def plays(cons: pd.DataFrame) -> list[dict]:
     t = sqlite3.connect(TRACK_DB)
     df = pd.read_sql("select * from tracked where result in ('W','L','P')", t)
@@ -141,13 +154,13 @@ def plays(cons: pd.DataFrame) -> list[dict]:
         clv = d.clv.dropna()
         out.append({"source": src, "hours_before_tip": str(b), "n": len(d), "w": int((d.result == "W").sum()), "l": int((d.result == "L").sum()),
                     "units": round(float(d.units.sum()), 2), "roi": round(100 * float(d.units.sum()) / len(d), 1),
-                    "clv_avg": round(float(clv.mean()), 3) if len(clv) else None,
+                    "clv_avg": _split_clv_average(d), "clv_by_market": _split_clv(d),
                     "clv_pos_pct": round(100 * float((clv > 0).mean()), 0) if len(clv) else None, "n_clv": len(clv)})
     for (sp_, b), d in df.groupby(["sport", "bucket"], observed=True):
         clv = d.clv.dropna()
         out.append({"source": "all", "sport": sp_.upper(), "hours_before_tip": str(b), "n": len(d), "w": int((d.result == "W").sum()), "l": int((d.result == "L").sum()),
                     "units": round(float(d.units.sum()), 2), "roi": round(100 * float(d.units.sum()) / len(d), 1),
-                    "clv_avg": round(float(clv.mean()), 3) if len(clv) else None,
+                    "clv_avg": _split_clv_average(d), "clv_by_market": _split_clv(d),
                     "clv_pos_pct": round(100 * float((clv > 0).mean()), 0) if len(clv) else None, "n_clv": len(clv)})
     # by tag (public side, sharp money, reverse line move) on the graded move plays
     tg = pd.read_sql("select * from tracked where result in ('W','L','P') and source='big_move'", t)

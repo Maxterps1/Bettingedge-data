@@ -51,7 +51,7 @@
       "roi": "+26.3%"
     }
   },
-  "clv_avg": "+0.55",
+  "clv_avg": "spreads +0.30 pts (145); totals -0.59 pts (22); moneylines +1.12% (109)",
   "recent": [
     {
       "date": "2026-12-29",
@@ -1496,7 +1496,8 @@
   ],
   "lessons": [
     "Settled daily picks + flagged plays 135-145-1, +19.16 units. Under 300 plays this is mostly noise.",
-    "Average closing line value +0.55 over 276 daily picks and flagged plays. Beating the close is the best early sign of an edge.",
+    "Closing line value against Pinnacle by bet type: spreads +0.48 pts (22); totals +0.25 pts (4); moneylines +1.65% (16). 42 graded plays have a Pinnacle close; differing bet types are not averaged together.",
+    "Average closing line value by bet type: spreads +0.30 pts (145); totals -0.59 pts (22); moneylines +1.12% (109), over 276 daily picks and flagged plays. Beat the close on 61% of 174 plays whose line changed; 102 unchanged. Beating the close is the best early sign of an edge.",
     "Three Dec 14 edge and confidence rules (4% NCAAB minimum edge, 5% overall minimum edge, and low-confidence NCAAB penalty) were rolled back on Dec 29 because the plays they excluded returned +27% to +34% while kept plays stayed flat.",
     "On trial, skip bet types that keep losing (NBA spread underdogs, NCAAB spread favorites, NHL moneyline underdogs): on 157 later plays it never saw, kept plays went -7.3% vs -10.7% for all (+7.07u), but most of that came from one day, so it only lowers confidence and does not block plays.",
     "NBA injury model: used (2026-27 test log loss 0.63286 without vs 0.63692 with).",
@@ -2280,7 +2281,7 @@
     }
   ],
   "scorecard": {
-    "note": "CLV % = share of graded plays whose number or price beat the closing line (a faster sign of real edge than win-loss). units = flat 1 unit per play; units_sized = the same plays sized by edge (0.5u to 2u), blank when no edge was logged. Small samples: treat every record as early.",
+    "note": "CLV % = share of graded plays whose number or price beat the closing line (a faster sign of real edge than win-loss). units = flat 1 unit per play; Units if sized by edge = the same plays sized by edge (0.5u to 2u), blank when no edge was logged. Small samples: treat every record as early.",
     "categories": {
       "daily_picks": {
         "label": "Daily picks (9 AM and midnight cards)",
@@ -10335,6 +10336,29 @@
       "max_units": 2.0,
       "risk_cap_units": 1.0,
       "risk_cap_when": "confidence low/lean, injury or goalie risk flagged, or sport Pinnacle CLV sample under 30"
+    }
+  },
+  "clv_breakdown": {
+    "spread": {
+      "average": 0.3,
+      "median": 0.0,
+      "plays": 145,
+      "unit": "points",
+      "beat_close_pct_excluding_ties": 69.1
+    },
+    "total": {
+      "average": -0.59,
+      "median": 0.0,
+      "plays": 22,
+      "unit": "points",
+      "beat_close_pct_excluding_ties": 18.2
+    },
+    "moneyline": {
+      "average": 1.12,
+      "median": 1.3,
+      "plays": 109,
+      "unit": "%",
+      "beat_close_pct_excluding_ties": 62.0
     }
   }
 }

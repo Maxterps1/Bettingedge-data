@@ -295,11 +295,19 @@ def segment_table(plays: pd.DataFrame, by: list[str]) -> list[dict]:
         dec = int((x.result != "P").sum())
         lo, hi = wilson(w, dec)
         clv = pd.to_numeric(x.clv, errors="coerce")
-        out.append({"segment": "|".join(map(str, k if isinstance(k, tuple) else (k,))), "n": n, "w": w,
+        split = None
+        if "market" in x.columns:
+            from .tracking import clv_breakdown
+            split = clv_breakdown(x)
+        mixed = split is not None and len({v["unit"] for v in split.values()}) > 1
+        row = {"segment": "|".join(map(str, k if isinstance(k, tuple) else (k,))), "n": n, "w": w,
                     "l": int((x.result == "L").sum()), "units": round(float(x.units.sum()), 2),
                     "roi": round(100 * float(x.units.sum()) / n, 1), "win_ci95": f"{100 * lo:.0f}-{100 * hi:.0f}%",
-                    "clv_avg": round(float(clv.mean()), 2) if clv.notna().any() else None,
-                    "beat_close_pct": round(100 * float((clv > 0).mean()), 0) if clv.notna().any() else None})
+                    "clv_avg": round(float(clv.mean()), 2) if clv.notna().any() and not mixed else None,
+                    "beat_close_pct": round(100 * float((clv > 0).mean()), 0) if clv.notna().any() else None}
+        if split is not None:
+            row["clv_by_market"] = split
+        out.append(row)
     return sorted(out, key=lambda r: -r["n"])
 
 

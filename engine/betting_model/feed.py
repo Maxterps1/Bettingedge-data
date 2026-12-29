@@ -23,7 +23,7 @@ SPORT_LABEL = {"nba": "NBA", "nhl": "NHL", "ncaab": "NCAAB", "nfl": "NFL", "ncaa
 
 PICK_KEYS = ["sport", "game", "tip_time", "pick", "line", "price", "book", "checked_at", "confidence", "edge", "reasoning", "risk"]
 PICK_OPTIONAL = ["units", "sharp_signal", "bet_timing", "trial_features", "signal_notes", "recommended_units", "staking_note"]   # 2026-12-15/16: optional, after PICK_KEYS, in this order (PICKS_FORMAT.md)
-RESULTS_OPTIONAL = ("scorecard", "trials", "model_compare", "timing_guide", "market_study", "calibration", "pinnacle_anchor", "clv_scorecard", "market_groups")            # 2026-12-15: optional trailing results.json keys (PICKS_FORMAT.md)
+RESULTS_OPTIONAL = ("scorecard", "trials", "model_compare", "timing_guide", "market_study", "calibration", "pinnacle_anchor", "clv_scorecard", "market_groups", "clv_breakdown")            # 2026-12-15: optional trailing results.json keys (PICKS_FORMAT.md)
 PREGAME_KEYS = ["date", "sport", "game", "pick", "tip_time", "status", "reason", "checked_at"]
 FLAG_KEYS = ["sport", "game", "model_line", "market_line", "gap", "note"]
 GAME_KEYS = ["sport", "game", "tip_time", "locksai_margin", "locksai_total", "locksai_win_prob_home",
@@ -1273,7 +1273,8 @@ def validate_extra(name: str, doc: dict) -> list[str]:
         _check(list(doc) == ["updated_at", "sources", "coverage", "history", "clv", "changes", "next_improvements"],
                f"health: top keys {list(doc)}", e)
         for i, s in enumerate(doc.get("sources", [])):
-            _strs(s, SOURCE_KEYS, f"health.sources[{i}]", e)
+            _keys = SOURCE_KEYS + (["status_label"] if isinstance(s, dict) and "status_label" in s else [])
+            _strs(s, _keys, f"health.sources[{i}]", e)
             _check(s.get("status") in ("ok", "degraded", "down", "unavailable", "Using saved data"), f"health.sources[{i}].status", e)
         _strs(doc.get("coverage", {}), COVERAGE_KEYS, "health.coverage", e, ints=COVERAGE_INTS)
         _strs(doc.get("history", {}), HISTORY_KEYS, "health.history", e,

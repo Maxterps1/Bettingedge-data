@@ -31,6 +31,24 @@ def playbook_rows() -> tuple[list[dict], int]:
     return [{k: (_clean(v) if isinstance(v, str) else v) for k, v in r.items()} for r in rows], len(live)
 
 
+def pinnacle_lesson(sc: dict) -> str:
+    """Separate Pinnacle averages in a field both websites already display."""
+    o = sc.get("overall") or {}
+    markets = sc.get("by_market") or {}
+    parts = []
+    for m, label in (("spread", "spreads"), ("total", "totals"), ("moneyline", "moneylines")):
+        b = markets.get(m) or {}
+        p = b.get("pinnacle_clv") or {}
+        if p.get("plays") and p.get("average") is not None:
+            unit = "%" if m == "moneyline" else " pts"
+            parts.append(f"{label} {p['average']:+.2f}{unit} ({p['plays']})")
+    if not parts:
+        return ""
+    return _clean(f"Closing line value against Pinnacle by bet type: {'; '.join(parts)}. "
+                  f"{o.get('graded_with_pinnacle_close', 0)} graded plays have a Pinnacle close; "
+                  "differing bet types are not averaged together.")
+
+
 def lessons(summ: dict, pb: list[dict], recal: dict, inj: dict) -> list[str]:
     L = []
     r = summ["record"]
@@ -40,7 +58,7 @@ def lessons(summ: dict, pb: list[dict], recal: dict, inj: dict) -> list[str]:
     else:
         L.append(f"Settled daily picks + flagged plays {r['wins']}-{r['losses']}-{r['pushes']}, {r['units']} units. Under 300 plays this is mostly noise.")
     if summ.get("clv_avg"):
-        L.append(f"Average closing line value {summ['clv_avg']} over {summ['clv_samples']} daily picks and flagged plays. Beating the close is the best early sign of an edge.")
+        L.append(f"Average closing line value by bet type: {summ['clv_avg']}, over {summ['clv_samples']} daily picks and flagged plays. " + (summ.get("clv_rate_note", "") + " " if summ.get("clv_rate_note") else "") + "Beating the close is the best early sign of an edge.")
     if "over 0 months" not in str(recal.get("text", "")):
         L.append(recal.get("text", ""))
     try:  # weekly walk-forward self-learning (betting_model/learn.py): adopted / probation / rejected rules
@@ -218,6 +236,9 @@ def build_results(today: dt.date) -> tuple[dict, dict]:
     try:                                   # 2026-12-22 Part 3: Pinnacle CLV scorecard by sport and market (additive key)
         from . import staking
         doc["clv_scorecard"] = staking.clv_scorecard()
+        pin_note = pinnacle_lesson(doc["clv_scorecard"])
+        if pin_note:
+            doc["lessons"] = (doc["lessons"][:1] + [pin_note] + doc["lessons"][1:])[:16]
     except Exception as ex:
         print("clv scorecard skipped:", repr(ex)[:120])
     try:
@@ -225,6 +246,7 @@ def build_results(today: dt.date) -> tuple[dict, dict]:
         integrity.snapshot_ledger()
     except Exception:
         pass
+    doc["clv_breakdown"] = summ.get("clv_breakdown", {})
     return doc, {"summary": summ, "recal": recal, "n_live_moves": n_live, "playbook": pb}
 
 
@@ -236,7 +258,7 @@ def daily_report(today: dt.date, doc: dict, extra: dict, settled_now: int, impor
          "## Record (daily picks + locksAI flagged plays)", "",
          f"- Overall: {doc['record']['wins']}-{doc['record']['losses']}-{doc['record']['pushes']}, units {doc['record']['units']}, ROI {doc['record']['roi'] or 'n/a'}",
          f"- Last 7 days: {doc['last7']['wins']}-{doc['last7']['losses']}-{doc['last7']['pushes']}, units {doc['last7']['units']}",
-         f"- Average CLV: {doc['clv_avg'] or 'n/a'} ({s['clv_samples']} plays)"]
+         f"- Average CLV by bet type: {doc['clv_avg'] or 'n/a'} ({s['clv_samples']} plays)"]
     for sp, r in doc["by_sport"].items():
         L.append(f"- {sp}: {r['wins']}-{r['losses']}-{r['pushes']}, {r['units']} units")
     L += ["", "## By source (includes monitor signals)", ""]

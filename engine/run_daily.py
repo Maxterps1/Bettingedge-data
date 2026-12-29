@@ -85,6 +85,16 @@ def override_lines(p, sport):
 all_markets, flagged_all, proj_all, sections, xsrc = [], [], [], [], []
 injury_entries, injury_tilts = [], []
 props_all, props_status = [], []
+if __name__ == "__main__" and __import__("os").environ.get("LOCKSAI_WARM_KENPOM") == "1":
+    # Warm runs share KenPom even when this day's slate has no college basketball games.
+    try:
+        from betting_model import kenpom as _warm_kp
+        _warm_kp.load_ratings()
+        _ws = _warm_kp.status()
+        print("KenPom warm refresh:", {k: _ws.get(k) for k in ("state", "configured", "logged_in", "teams", "last_ok", "error")})
+    except Exception as e:
+        print(f"KenPom warm refresh skipped: {type(e).__name__}")
+
 if __name__ == "__main__":
     try:
         from betting_model.preload import preload

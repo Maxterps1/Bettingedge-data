@@ -24,7 +24,7 @@ case "$JOB" in nightly|midnight|weekly-retune) STATE="$STATE engine/history/odds
 FORCED="${LOCKSAI_FORCE:-false}"
 MODE=$(python3 -c "import json;print(json.load(open('control.json')).get('actions_mode','auto'))" 2>/dev/null || echo auto)
 STATE="$STATE engine/history/kenpom_shared.json"
-(cd engine && timeout 60 python -c "from betting_model import kenpom; import sys; kenpom.export_shared(sys.argv[1])" "$PWD") || echo "KenPom sharing failed (continuing)"
+(cd engine && timeout 60 python -c "from betting_model import kenpom; import sys; kenpom.export_shared(sys.argv[1])" ..) || echo "KenPom sharing failed (continuing)"
 if [ -e results.json ]; then
   (cd engine && timeout 120 python -m betting_model.pinnacle_anchor --repo ..) || echo "Pinnacle test summary refresh failed (continuing)"
 fi

@@ -383,7 +383,7 @@ def _covers_ncaab_row() -> dict | None:
             return None
         teams = len({r["team_slug"] for r in rows})
         note = (f"{len(rows)} NCAAB injury listings across {teams} teams; used as the NCAAB injury report in the "
-                "player injury adjustment, injuries.json and the injury gate (stale notes dropped when the player "
+                "player injury adjustment, injuries.json and the injury check (stale notes dropped when the player "
                 "has played since); missed-game estimates fill in otherwise")
         stamp = dt.datetime.fromtimestamp(f.stat().st_mtime, dt.timezone.utc).isoformat()
         return {"name": "Covers NCAAB injury report", "status": "ok", "last_ok": _pt(stamp), "note": _clean(note)}
@@ -573,6 +573,17 @@ def _mark_saved_sources(sources: list[dict], st: dict) -> None:
                 pass
 
 
+def public_status(rows: list[dict]) -> None:
+    """Publish degraded for consumers while displaying why: the source is using saved data."""
+    for row in rows:
+        if row.get("status") == USING_SAVED:
+            row["status"] = "degraded"
+            row["status_label"] = USING_SAVED
+            note = str(row.get("note") or "")
+            if not note.startswith(USING_SAVED + ":"):
+                row["note"] = _clean(f"{USING_SAVED}: {note}")
+
+
 def build(coverage: dict, summary: dict, next_improvements: list[str]) -> dict:
     st = json.loads(STATE.read_text()) if STATE.exists() else {}
     sources = []
@@ -598,6 +609,7 @@ def build(coverage: dict, summary: dict, next_improvements: list[str]) -> dict:
         sources.append({"name": "Record integrity check", "status": "degraded", "last_ok": "",
                         "note": f"Record integrity check could not run: {type(e).__name__}"})
     _mark_saved_sources(sources, st)
+    public_status(sources)
     bt, seasons = backtest_games()
     clv_n = int(summary.get("clv_samples", 0))
     return {
@@ -608,9 +620,9 @@ def build(coverage: dict, summary: dict, next_improvements: list[str]) -> dict:
                     "settled_moves": int(summary.get("n_settled_signals", 0))},
         "clv": {"avg": str(summary.get("clv_avg", "")), "samples": clv_n,
                 "note": ("No settled plays with a closing line yet." if clv_n == 0 else
-                         "Average points (spreads/totals) or percent (moneylines) beaten vs the closing line. "
-                         "Needs a few hundred samples before it means much." if clv_n < 300 else
-                         "Average closing line value over settled plays.")},
+                         "Average closing line value by bet type: spreads and totals in points, moneylines in percent. "
+                         + (str(summary.get("clv_rate_note") or "") + " " if summary.get("clv_rate_note") else "")
+                         + ("Needs a few hundred samples before it means much." if clv_n < 300 else "")).strip()},
         "changes": changes(10),
         "next_improvements": [_clean(x) for x in next_improvements][:8],
     }

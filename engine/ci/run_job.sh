@@ -71,7 +71,7 @@ case "$JOB" in
     ;;
   warm)         # box is active: only keep the Actions download cache warm (no feeds, no state, no commit)
     step timeout 40m $PY backfill_boxscores.py
-    step $PY run_daily.py --date "$D" --no-feed --no-site
+    step env LOCKSAI_WARM_KENPOM=1 $PY run_daily.py --date "$D" --no-feed --no-site
     echo "cache warmed"; exit 0
     ;;
   *) echo "unknown job $JOB"; exit 2;;

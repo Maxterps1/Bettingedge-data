@@ -105,9 +105,10 @@
     },
     {
       "name": "KenPom",
-      "status": "Using saved data",
+      "status": "degraded",
       "last_ok": "Dec 29, 12:59 AM PT",
-      "note": "KenPom refused the request on Dec 29, 2:47 PM PT; using saved ratings for 365 D-I teams, saved Dec 29, 12:59 AM PT. KenPom is still used in the college basketball rating blend trial. The next run will try to refresh them automatically."
+      "note": "Using saved data: KenPom refused the request on Dec 29, 2:47 PM PT; using saved ratings for 365 D-I teams, saved Dec 29, 12:59 AM PT. KenPom is still used in the college basketball rating blend trial. The next run will try to refresh them automatically.",
+      "status_label": "Using saved data"
     },
     {
       "name": "The Odds API (Pinnacle + US books)",
@@ -119,7 +120,7 @@
       "name": "Covers NCAAB injury report",
       "status": "ok",
       "last_ok": "Dec 29, 1:15 PM PT",
-      "note": "175 NCAAB injury listings across 95 teams; used as the NCAAB injury report in the player injury adjustment, the injuries feed and the injury gate (stale notes dropped when the player has played since); missed-game estimates fill in otherwise"
+      "note": "175 NCAAB injury listings across 95 teams; used as the NCAAB injury report in the player injury adjustment, the injuries feed and the injury check (stale notes dropped when the player has played since); missed-game estimates fill in otherwise"
     },
     {
       "name": "Open-Meteo outdoor weather",
@@ -155,9 +156,9 @@
     "settled_moves": 6369
   },
   "clv": {
-    "avg": "+0.55",
+    "avg": "spreads +0.30 pts (145); totals -0.59 pts (22); moneylines +1.12% (109)",
     "samples": 276,
-    "note": "Average points (spreads/totals) or percent (moneylines) beaten vs the closing line. Needs a few hundred samples before it means much."
+    "note": "Average closing line value by bet type: spreads and totals in points, moneylines in percent. Beat the close on 61% of 174 plays whose line changed; 102 unchanged. Needs a few hundred samples before it means much."
   },
   "changes": [
     {

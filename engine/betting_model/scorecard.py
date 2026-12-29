@@ -144,6 +144,6 @@ def build(db: Path = DB) -> dict:
             by[sp] = _rec([r for r in rs if str(r["sport"] or "").upper() == sp])
         cats[key] = {"label": label, "status": status, "status_note": STATUS_NOTE[status], "combined": _rec(rs), "by_sport": by}
     note = ("CLV % = share of graded plays whose number or price beat the closing line (a faster sign of real edge than "
-            "win-loss). units = flat 1 unit per play; units_sized = the same plays sized by edge (0.5u to 2u), blank when "
+            "win-loss). units = flat 1 unit per play; Units if sized by edge = the same plays sized by edge (0.5u to 2u), blank when "
             "no edge was logged. Small samples: treat every record as early.")
     return {"note": note, "categories": cats}

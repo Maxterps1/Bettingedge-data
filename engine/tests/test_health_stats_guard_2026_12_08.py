@@ -110,6 +110,6 @@ def test_guard_turns_cached_fallback_degraded_into_ok(tmp_path):
     (repo / "health.json").write_text(json.dumps(_health("2026-12-08T18:19:11Z", 10644, src), indent=2))
     _guard(repo)
     got = json.loads((repo / "health.json").read_text())["sources"]
-    assert got[0]["status"] == "Using saved data"
-    assert got[0]["note"] == "stats.nba.com was slow; using the last saved copy"
+    assert got[0]["status"] == "degraded" and got[0]["status_label"] == "Using saved data"
+    assert got[0]["note"] == "Using saved data: stats.nba.com was slow; using the last saved copy"
     assert got[1]["status"] == "unavailable" and got[1]["note"] == "paywalled; not used"   # site nav "Data issue" condition

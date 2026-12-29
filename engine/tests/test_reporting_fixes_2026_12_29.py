@@ -103,7 +103,9 @@ def test_kenpom_uses_newest_shared_copy_without_exposing_it(kp):
     assert got["updated_at_epoch"] == new["updated_at_epoch"]
     assert got["copied_from"] == "shared backup"
     row = next(r for r in health._paid_source_rows() if r["name"] == "KenPom")
-    assert row["status"] == "Using saved data"
+    health.public_status([row])
+    assert row["status"] == "degraded" and row["status_label"] == "Using saved data"
+    assert row["note"].startswith("Using saved data:")
     assert "refused the request" in row["note"] and "backup" in row["note"]
 
     newest = _kp(now - 60)
@@ -160,13 +162,16 @@ def test_pinnacle_summary_refreshes_and_preserves_better_history(tmp_path, monke
 def test_manifest_freshness_matches_target(tmp_path):
     import manifest
     now = dt.datetime.now(dt.timezone.utc)
-    for name, age in (("moves", 60), ("public", 61), ("health", 77)):
+    for name, age in (("moves", 60), ("public", 150), ("health", 151)):
         ua = (now - dt.timedelta(minutes=age)).strftime("%Y-%m-%dT%H:%M:%SZ")
         (tmp_path / f"{name}.json").write_text(json.dumps({"updated_at": ua}))
     got = {f["file"]: f for f in manifest.build(tmp_path, now=now)["feeds"]}
     assert got["moves.json"]["status"] == "fresh"
-    assert got["public.json"]["status"] == "stale"
+    assert got["public.json"]["status"] == "fresh"
+    assert "delayed" in got["public.json"]["freshness_note"]
     assert got["health.json"]["status"] == "stale"
+    assert got["health.json"]["expected_refresh_minutes"] == 60
+    assert got["health.json"]["stale_after_minutes"] == 150
 
 
 def test_moneypuck_audit_uses_all_teams(tmp_path, monkeypatch):

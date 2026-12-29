@@ -669,6 +669,54 @@ def category_rows(df: pd.DataFrame, today: dt.date, days: int = RECENT_DAYS) -> 
     return out
 
 
+def clv_market(market) -> str:
+    m = str(market or "").strip().lower()
+    if m in ("moneyline", "ml", "h2h"):
+        return "moneyline"
+    if m in ("spread", "puck line", "spreads"):
+        return "spread"
+    if m in ("total", "totals", "first_half_total"):
+        return "total"
+    return ""
+
+
+def clv_breakdown(df: pd.DataFrame) -> dict:
+    """Closing line value per bet type. Points and percentages are never averaged together."""
+    out = {}
+    if df is None or len(df) == 0:
+        return out
+    markets = df["market"].map(clv_market)
+    values = pd.to_numeric(df["clv"], errors="coerce")
+    for m in ("spread", "total", "moneyline"):
+        v = values[(markets == m) & values.notna()]
+        if len(v) == 0:
+            continue
+        beat, worse = int((v > 0).sum()), int((v < 0).sum())
+        out[m] = {"average": round(float(v.mean()), 2), "median": round(float(v.median()), 2),
+                  "plays": int(len(v)), "unit": "%" if m == "moneyline" else "points",
+                  "beat_close_pct_excluding_ties": round(100 * beat / (beat + worse), 1) if beat + worse else None}
+    return out
+
+
+def clv_display(df: pd.DataFrame) -> str:
+    d = clv_breakdown(df)
+    labels = {"spread": "spreads", "total": "totals", "moneyline": "moneylines"}
+    return "; ".join(
+        f"{labels[m]} {v['average']:+.2f}" + ("%" if v["unit"] == "%" else " pts") + f" ({v['plays']})"
+        for m, v in d.items())
+
+
+def clv_rate_note(df: pd.DataFrame) -> str:
+    if df is None or len(df) == 0:
+        return ""
+    v = pd.to_numeric(df["clv"], errors="coerce").dropna()
+    beat, worse = int((v > 0).sum()), int((v < 0).sum())
+    if not beat + worse:
+        return "No closing line changed." if len(v) else ""
+    return (f"Beat the close on {round(100 * beat / (beat + worse))}% of {beat + worse} plays whose line changed; "
+            f"{int(len(v)) - beat - worse} unchanged.")
+
+
 def summary(today: dt.date) -> dict:
     df = load()
     settled = df[df.result.isin(["W", "L", "P"])]
@@ -692,7 +740,8 @@ def summary(today: dt.date) -> dict:
     return {"record": _rec(plays), "last7": _rec(last7), "by_sport": by_sport, "by_source": by_source,
             "by_category": by_category, "recent_all": category_rows(df, today),
             "overlap_plays": int(len(_overlaps(df) & set(plays.key))),
-            "clv_avg": f"{clv.mean():+.2f}" if len(clv) else "", "clv_samples": int(len(clv)),
+            "clv_avg": clv_display(plays), "clv_samples": int(len(clv)),
+            "clv_breakdown": clv_breakdown(plays), "clv_rate_note": clv_rate_note(plays),
             "recent": recent, "n_settled_plays": int(len(plays)), "n_settled_signals": int(len(settled) - len(plays)),
             "n_open": int(df.result.isna().sum()), "n_unparsed": int((df.result == "unparsed").sum())}
 

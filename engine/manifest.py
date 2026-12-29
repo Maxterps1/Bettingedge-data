@@ -15,10 +15,18 @@ import json
 import os
 from pathlib import Path
 
-# minutes between expected refreshes; a feed is "stale" once it is older than this target
+# minutes between expected refreshes. GitHub delays and the backup safety net mean a feed gets grace time before it is stale.
 CADENCE = {"games.json": 180, "football_week.json": 180, "lookahead.json": 360, "odds_check.json": 180, "injuries.json": 180,
            "player_props.json": 180, "model.json": 180, "ufc.json": 180, "results.json": 180,
            "moves.json": 60, "public.json": 60, "health.json": 60, "picks.json": 1440, "status.json": 1440, "pregame.json": 1440, "closing.json": 1440}
+STALE_MULTIPLIER = 2
+
+
+def stale_limit(cad):
+    # Hourly backups are often delayed by GitHub; observed gaps reached about 145 minutes.
+    if cad is None:
+        return None
+    return 150 if cad == 60 else cad * STALE_MULTIPLIER
 ROWS = ("games", "props", "moves", "picks", "events", "sources")
 
 
@@ -103,7 +111,7 @@ def build(repo: Path, now: dt.datetime | None = None) -> dict:
         if ua:
             try:
                 age = round((now - dt.datetime.fromisoformat(ua.replace("Z", "+00:00"))).total_seconds() / 60)
-                status = "fresh" if cad is None or age <= cad else "stale"
+                status = "fresh" if cad is None or age <= stale_limit(cad) else "stale"
             except ValueError:
                 status = "bad updated_at"
         issues = []
@@ -115,7 +123,23 @@ def build(repo: Path, now: dt.datetime | None = None) -> dict:
                     and isinstance(d.get(k), list)), rows)
         entry = {"file": p.name, "updated_at": ua or "", "version": hashlib.sha1(raw).hexdigest()[:12],
                       "bytes": len(raw), "rows": row, "expected_refresh_minutes": cad,
-                      "age_minutes_at_generation": age, "status": status}
+                      "age_minutes_at_generation": age, "status": status,
+                      "stale_after_minutes": stale_limit(cad),
+                      "grace_minutes": stale_limit(cad) - cad if cad is not None else None}
+        if p.name == "pregame.json":
+            entry["stale_after_minutes"] = None
+            entry["grace_minutes"] = None
+            entry["freshness_note"] = "Checked against the daily reset and upcoming pregame checks"
+        elif age is not None and cad is not None:
+            limit = stale_limit(cad)
+            if status == "stale":
+                entry["freshness_note"] = f"Stale: older than {limit} minutes (expected every {cad} minutes, plus {limit-cad} minutes of grace)"
+            elif age > cad:
+                entry["freshness_note"] = f"Refresh delayed but still within the allowed {limit} minutes (expected every {cad} minutes)"
+            else:
+                entry["freshness_note"] = f"On time: expected every {cad} minutes; stale after {limit} minutes"
+        else:
+            entry["freshness_note"] = ""
         if issues:
             entry["note"] = "; ".join(issues)
         feeds.append(entry)
@@ -130,7 +154,8 @@ def main():
     doc = build(repo)
     out = repo / "manifest.json"
     key = lambda d: [(f["file"], f.get("version"), f.get("status"), f.get("expected_refresh_minutes"),
-                      f.get("note"), f.get("rows") if f["file"] == "pregame.json" else None) for f in d.get("feeds", [])]
+                      f.get("note"), f.get("freshness_note"), f.get("stale_after_minutes"),
+                      f.get("rows") if f["file"] == "pregame.json" else None) for f in d.get("feeds", [])]
     if out.exists():
         try:
             _old = json.loads(out.read_text())
@@ -141,7 +166,7 @@ def main():
             pass
     _now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     doc = {"generated_at": _now, "updated_at": _now,       # updated_at: every feed has one (the site shows "Last updated")
-           "note": "Poll this file; refetch a feed only when its version changes. Ages are as of generated_at.", **doc}
+           "note": "Poll this file; refetch a feed only when its version changes. Ages are as of generated_at. A feed becomes stale after stale_after_minutes, which allows for delayed updates.", **doc}
     tmp = out.with_suffix(".json.tmp")
     tmp.write_text(json.dumps(doc, indent=1) + "\n")
     os.replace(tmp, out)

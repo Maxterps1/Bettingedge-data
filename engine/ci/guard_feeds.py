@@ -222,6 +222,9 @@ def carry_stats(name: str, new: dict, old: dict, ref: str) -> bool:
     if name == "health":
         for sect, key in HEALTH_STATS:
             n_s, o_s = new.get(sect), old.get(sect)
+            if (sect, key) == ("clv", "avg") and isinstance(o_s, dict) and isinstance(n_s, dict) \
+                    and "by bet type" not in str(o_s.get("note") or ""):
+                continue   # never restore the old average that mixed points and percentages
             if isinstance(n_s, dict) and isinstance(o_s, dict) and key in o_s and _empty(n_s.get(key)) \
                     and not _empty(o_s.get(key)):
                 was = n_s.get(key)
@@ -301,6 +304,14 @@ def fix_source_notes(new: dict, now: dt.datetime) -> bool:
         if not isinstance(s, dict):
             continue
         note = str(s.get("note") or "")
+        legacy = s.get("status") == "Using saved data"
+        if legacy:
+            s["status"] = "degraded"
+            s["status_label"] = "Using saved data"
+            if not note.startswith("Using saved data:"):
+                s["note"] = "Using saved data: " + note
+            note = s["note"]
+            changed = True
         cached_fallback = s.get("status") == "degraded" and "cached copy used" in note
         if not (cached_fallback or RAW_ERROR.search(note)):
             continue
@@ -309,11 +320,14 @@ def fix_source_notes(new: dict, now: dt.datetime) -> bool:
         short = _short_source(s.get("name", ""))
         age_h = saved_copy_age_h(s.get("last_ok", ""), now)
         if cached_fallback and age_h is not None and -24 <= age_h < CACHED_FALLBACK_FRESH_H:
-            s["status"] = "Using saved data"   # the saved copy is usable, but the source itself failed: do not report ok
-            s["note"] = f"{short} {failure_phrase(err)}; using the last saved copy"
+            s["status"] = "degraded"   # the saved copy is usable, but the source itself failed: do not report ok
+            s["status_label"] = "Using saved data"
+            s["note"] = f"Using saved data: {short} {failure_phrase(err)}; using the last saved copy"
         elif cached_fallback:
             s["status"] = "down"
             s["note"] = f"{short} {failure_phrase(err)}; the last saved copy is more than a day old"
+        elif s.get("status_label") == "Using saved data":
+            s["note"] = f"Using saved data: {short} {failure_phrase(err)}; using the last saved copy"
         else:
             s["note"] = f"{short} {failure_phrase(err)}"
         if s["note"] != note or cached_fallback:
