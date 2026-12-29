@@ -318,3 +318,9 @@ def espn_bpi_home_win(sport: str, game_id: str) -> float | None:
         return float(j["predictor"]["homeTeam"]["gameProjection"]) / 100
     except Exception:
         return None
+
+
+# One load per daily run, shared by the daily run and its child processes.
+from .run_cache import shared as _shared_run
+fetch_games = _shared_run(fetch_games)
+fetch_historical_lines = _shared_run(fetch_historical_lines)

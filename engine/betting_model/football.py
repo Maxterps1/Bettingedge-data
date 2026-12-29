@@ -450,3 +450,9 @@ def apply_live(sport: str, games: pd.DataFrame, comp: pd.DataFrame, date: str, p
             injury_notes(inj, r.home_name, usual_name.get(r.home_name))
         entries.append({"sport": sport.upper(), "game": f"{r.away_name} at {r.home_name}", "notes": notes})
     return comp, entries, info
+
+
+# One load per daily run, shared by the daily run and its child processes.
+from .run_cache import shared as _shared_run
+qb_starters = _shared_run(qb_starters)
+football_factors = _shared_run(football_factors)

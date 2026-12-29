@@ -147,3 +147,8 @@ def load_sport(sport: str, today: dt.date, with_lines: bool = True, with_extras:
         from .moneypuck import attach, team_games
         games = attach(games, team_games(2024))
     return games
+
+
+# One load per daily run, shared by the daily run and its child processes.
+from .run_cache import shared as _shared_run
+load_sport = _shared_run(load_sport)

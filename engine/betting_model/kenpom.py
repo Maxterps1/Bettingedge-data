@@ -193,12 +193,19 @@ def load_ratings(max_age_h: float = TTL_H, allow_fetch: bool = True, force: bool
         return doc["teams"]
     if not allow_fetch:
         return doc.get("teams", {})
-    if not configured() and not doc.get("teams") and os.environ.get("KENPOM_PUBLIC_OK") != "1":
+    public_ok = os.environ.get("KENPOM_PUBLIC_OK") == "1" or (
+        os.environ.get("GITHUB_ACTIONS") == "true" and os.environ.get("KENPOM_PUBLIC_OK") != "0")
+    if not configured() and not doc.get("teams") and not public_ok:
         st = status()
         st.update({"configured": False, "checked_at": _now()})
         st.setdefault("state", "not_configured")
         _write(STATUS, st)
         return {}
+    from .run_cache import active as _run_cache_active
+    _rc = _run_cache_active()
+    _failed = _rc / "kenpom-failed" if _rc is not None else None
+    if _failed is not None and _failed.exists() and not force:
+        return doc.get("teams", {})
     teams, info = fetch_live()
     now = time.time()
     if len(teams) >= MIN_TEAMS:
@@ -215,6 +222,11 @@ def load_ratings(max_age_h: float = TTL_H, allow_fetch: bool = True, force: bool
                "http": info.get("http"), "logged_in": info.get("logged_in"),
                "state": "cached" if doc.get("teams") else ("not_configured" if not configured() else "failed")})
     _write(STATUS, st)
+    if _failed is not None:
+        try:   # try again automatically on the next run; don't repeat a failed request within this run
+            _failed.touch()
+        except OSError:
+            pass
     return doc.get("teams", {})
 
 

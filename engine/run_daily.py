@@ -40,6 +40,9 @@ ap.add_argument("--no-site", action="store_true", help="skip the bettingedge.gro
 ap.add_argument("--no-feed", action="store_true", help="skip writing the JSON feed")
 ap.add_argument("--feed-dir", default=None, help="feed output folder (default /workspace/bettingedge-data-repo)")
 args = ap.parse_args()
+if __name__ == "__main__":
+    from betting_model import run_cache as _run_cache
+    _run_cache.start()
 logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(name)s: %(message)s")
 date = args.date
 today = dt.date.fromisoformat(date)
@@ -457,3 +460,16 @@ if not args.no_feed:
     print(r.stdout[-3000:], r.stderr[-1500:])
     if r.returncode != 0:
         print(f"slate export (today+tomorrow) failed: exit {r.returncode}; box_push guard restores missing days")
+
+# Website Top 10: publish the full gated model ranking after the final today+tomorrow slate is built.
+if not args.no_feed:
+    try:
+        from pathlib import Path as _Top10Path
+        from betting_model.feed import DEFAULT_DIR as _TOP10_DEFAULT
+        from betting_model.top10 import refresh as _refresh_top10
+        print("Top 10:", _refresh_top10(_Top10Path(args.feed_dir) if args.feed_dir else _TOP10_DEFAULT))
+    except Exception as e:
+        print(f"Top 10 refresh failed: {e!r}")
+
+if __name__ == "__main__":
+    print("Shared history cache:", _run_cache.summary())

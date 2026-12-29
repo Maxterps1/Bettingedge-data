@@ -44,7 +44,7 @@ ALIAS = {"iupui": "iu indianapolis", "ole miss": "mississippi", "uconn": "connec
 DROP = {"university", "the"}
 
 
-def norm(s: str) -> str:
+def _norm_uncached(s: str) -> str:
     s = unicodedata.normalize("NFKD", str(s or "")).encode("ascii", "ignore").decode().lower()
     s = s.replace("&", " and ").replace("'", "").replace(".", "")
     s = re.sub(r"\((.*?)\)", r" \1 ", s)
@@ -60,7 +60,17 @@ def norm(s: str) -> str:
     return ALIAS.get(s, s)
 
 
-def sim(a: str, b: str) -> float:
+import functools
+
+_norm_cached = functools.lru_cache(maxsize=32768)(_norm_uncached)
+
+
+def norm(s: str) -> str:
+    return _norm_cached(str(s or ""))
+
+
+@functools.lru_cache(maxsize=131072)
+def _sim_cached(a: str, b: str) -> float:
     a, b = norm(a), norm(b)
     if not a or not b:
         return 0.0
@@ -72,6 +82,10 @@ def sim(a: str, b: str) -> float:
     ta, tb = set(a.split()), set(b.split())
     jac = len(ta & tb) / len(ta | tb)
     return max(difflib.SequenceMatcher(None, a, b).ratio(), jac)
+
+
+def sim(a: str, b: str) -> float:
+    return _sim_cached(str(a or ""), str(b or ""))
 
 
 def _ts(s):

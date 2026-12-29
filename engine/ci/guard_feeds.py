@@ -128,6 +128,20 @@ def row_key(row: dict) -> tuple:
     return str(row.get("sport", "")).upper(), game, pt_day(row)
 
 
+def _rescheduled(old: dict, rows: list[dict]) -> bool:
+    """The newer board already lists this matchup on a nearby date (the game was moved)."""
+    try:
+        day = dt.date.fromisoformat(pt_day(old))
+    except ValueError:
+        return False
+    key = row_key(old)[:2]
+    for r in rows:
+        if row_key(r)[:2] == key and pt_day(r) and pt_day(r) != pt_day(old):
+            if abs((dt.date.fromisoformat(pt_day(r)) - day).days) <= 2:
+                return True
+    return False
+
+
 def restore_missing_days(name: str, key: str, new: dict, old: dict, ref: str, now: dt.datetime) -> bool:
     """Rule 4: put back upcoming <ref> games of any (sport, Pacific date) the working copy has fewer of."""
     rows_new = [r for r in (new.get(key) or []) if isinstance(r, dict)]
@@ -145,7 +159,7 @@ def restore_missing_days(name: str, key: str, new: dict, old: dict, ref: str, no
     add, lost = [], []
     for sd, rows in sorted(groups_old.items()):
         if len(rows) > count_new.get(sd, 0):
-            missing = [r for r in rows if row_key(r) not in have]
+            missing = [r for r in rows if row_key(r) not in have and not _rescheduled(r, rows_new)]
             if missing:
                 add += missing
                 lost.append(f"{sd[0]} {sd[1]}: {count_new.get(sd, 0)} -> {count_new.get(sd, 0) + len(missing)}")
@@ -396,6 +410,10 @@ def main() -> int:
                 # public.json leaves out games with no split at all (Dec 8 2026): a sport whose only rows on <ref> are
                 # fully blank was not lost, so do not put those blank rows back.
                 add = [r for r in add if not public_row_blank(r)]
+            cap = LIST_CAPS.get((name, key))
+            if add and cap and len(rows_new) >= cap:
+                # A newer, full top-ranked list can legitimately drop a sport from its selection.
+                add = []
             if add:
                 lost = sorted({str(r.get("sport", "")).upper() for r in add})
                 new[key] = rows_new + add

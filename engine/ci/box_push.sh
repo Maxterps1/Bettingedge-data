@@ -21,6 +21,10 @@ timeout 180 python3 "$BM/ci/reference_lines.py" --repo "$REPO" >/dev/null 2>&1 |
 # missing upcoming games of a sport on a Pacific date (e.g. a today-only games.json from run_daily.py).
 git fetch -q origin main 2>/dev/null || true
 python3 "$BM/ci/guard_feeds.py" --ref origin/main --repo "$REPO" || echo "box_push: guard_feeds failed (continuing)"
+case " $FEEDS " in *" games.json "*)
+  REPO_ABS="$(cd "$REPO" && pwd)"
+  (cd "$BM" && timeout 120 python3 -m betting_model.top10 --repo "$REPO_ABS") || echo "box_push: Top 10 refresh failed (continuing)";;
+esac
 python3 "$BM/manifest.py" --repo "$REPO"
 python3 "$BM/ci/validate_feeds.py" --repo "$REPO" >/dev/null || { echo "box_push: feed validation failed, nothing committed"; exit 1; }
 for f in $FEEDS status.json manifest.json; do [ -e "$f" ] && git add -- "$f"; done

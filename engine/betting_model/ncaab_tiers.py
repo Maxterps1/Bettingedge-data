@@ -38,6 +38,14 @@ def conference_map(season_year: int = 2027) -> dict:
     return out
 
 
+_SHARED_CONFERENCES: dict = {}
+
+
+def use_shared_conferences(data: dict) -> None:
+    _SHARED_CONFERENCES.clear()
+    _SHARED_CONFERENCES.update(data or {})
+
+
 def tier_of_conf(conf: str | None) -> str | None:
     if not conf:
         return None
@@ -45,7 +53,7 @@ def tier_of_conf(conf: str | None) -> str | None:
 
 
 def team_conf(name: str, season_year: int = 2027) -> str | None:
-    cm = conference_map(season_year)
+    cm = conference_map(season_year) or _SHARED_CONFERENCES
     k = espn_key(str(name))
     if k in cm:
         return cm[k]

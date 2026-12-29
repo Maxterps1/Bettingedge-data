@@ -421,3 +421,8 @@ def current_team_ratings(log: pd.DataFrame) -> pd.DataFrame:
     t["drtg"] = 100 * t.pa / t.poss
     t["net"] = t.ortg - t.drtg
     return t.drop(columns=["poss", "pf", "pa"]).round(2).sort_values("net", ascending=False)
+
+
+# One load per daily run, shared by the daily run and its child processes.
+from .run_cache import shared as _shared_run
+features_for = _shared_run(features_for)

@@ -282,3 +282,8 @@ def live_adjustments(games: pd.DataFrame, comp: pd.DataFrame, inj: dict, prm_qb:
                 notes.append(f"{getattr(r, f'{sd}_name')}: {v['note']}{w}; {pts[sd]:+.1f} pts")
         out[r.game_id] = {"adj_home": adj, "notes": notes, "home": sides["home"], "away": sides["away"]}
     return out
+
+
+# One load per daily run, shared by the daily run and its child processes.
+from .run_cache import shared as _shared_run
+summaries = _shared_run(summaries)

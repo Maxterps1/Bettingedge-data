@@ -58,6 +58,9 @@ def _frame_digest(df) -> bytes:
 
 def _memo_by_frames(fn, frame_args=(0,), frame_kwargs=()):
     """Memoise fn on the content of selected DataFrame arguments (+ all other arguments). Deep-copies results."""
+    from betting_model.run_cache import active as _shared_active
+    if _shared_active() is not None and getattr(fn, "__wrapped__", None) is not None and getattr(fn, "_run_shared", False):
+        return fn
     cache: dict = {}
 
     @_functools.wraps(fn)
@@ -95,6 +98,9 @@ def _scalar_key(v):
 
 def _memo_call(fn):
     """Memoise fn on its (hashable) arguments; deep-copies results."""
+    from betting_model.run_cache import active as _shared_active
+    if _shared_active() is not None and getattr(fn, "__wrapped__", None) is not None and getattr(fn, "_run_shared", False):
+        return fn
     cache: dict = {}
 
     @_functools.wraps(fn)

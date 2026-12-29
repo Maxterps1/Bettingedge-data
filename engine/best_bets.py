@@ -116,13 +116,27 @@ def norm(game: str) -> str:
     return " ".join(s.split())
 
 
-def load_model_run(now: dt.datetime, reports: Path = REPORTS) -> pd.DataFrame:
-    """Rows of all_markets_<date>.csv for the Pacific dates yesterday..tomorrow (newest model output on disk)."""
+def load_model_run(now: dt.datetime, reports: Path | None = None, repo: Path | None = None) -> pd.DataFrame:
+    """Newest full-model rows for yesterday..tomorrow, shared by the box and GitHub Actions backups."""
+    use_shared = reports is None or repo is not None
+    reports = REPORTS if reports is None else reports
+    shared = {}
+    if use_shared:
+        from betting_model import top10_shared
+        target = Path(repo) if repo is not None else top10_shared.default_repo()
+        shared = top10_shared.read(target)
     frames = []
     for off in (-1, 0, 1):
         d = (now.astimezone(PT) + dt.timedelta(days=off)).strftime("%Y-%m-%d")
         f = reports / d / f"all_markets_{d}.csv"
-        if f.exists():
+        entry = (shared.get("runs") or {}).get(d)
+        local_ts = f.stat().st_mtime if f.exists() else 0
+        if entry and (not f.exists() or float(entry.get("generated_at", 0)) > local_ts):
+            import io
+            df = pd.read_csv(io.StringIO(entry["csv"]))
+            df["run_file"] = f"shared model run {d}"
+            frames.append(df)
+        elif f.exists():
             df = pd.read_csv(f)
             df["run_file"] = str(f)
             frames.append(df)
@@ -291,7 +305,9 @@ def current_quote(odds: dict, r: dict) -> tuple[bool, float | None, str | None]:
 
 # -------------------------------------------------------------------------------------------------- core
 def build_candidates(docs: dict, model_run: pd.DataFrame, now: dt.datetime, sport: str | None = None,
-                     date: str | None = None, min_ev: float = MIN_EV_DEFAULT) -> tuple[list[dict], list[dict], list[str]]:
+                     date: str | None = None, min_ev: float = MIN_EV_DEFAULT, *,
+                     record: bool = True, include_staking: bool = True,
+                     repo: Path | None = None) -> tuple[list[dict], list[dict], list[str]]:
     """Returns (ranked candidates, exclusions, header warnings). Pure function of its inputs."""
     from betting_model.odds import expected_value
     warns: list[str] = []
@@ -305,7 +321,7 @@ def build_candidates(docs: dict, model_run: pd.DataFrame, now: dt.datetime, spor
         pass
     odds_by = {norm(g["game"]): g for g in odds_doc.get("games", [])}
     inj_by = {norm(g["game"]): g for g in (docs.get("injuries") or {}).get("games", [])}
-    wx_by = weather_notes()
+    wx_by = weather_notes(offline=True, repo=Path(repo)) if repo is not None else weather_notes()
     pub_by = {norm(g["game"]): g for g in (docs.get("public") or {}).get("games", []) if isinstance(g, dict) and g.get("game")}
     mv_by: dict[str, list] = {}
     for m in (docs.get("moves") or {}).get("moves", []):
@@ -430,7 +446,7 @@ def build_candidates(docs: dict, model_run: pd.DataFrame, now: dt.datetime, spor
     cands.sort(key=lambda r: (-r["ev_best"], -CONF_RANK.get(str(r.get("confidence")), 0)))   # control ranking
     try:   # 2026-12-15 trial signals + trial ranking (betting_model/pick_signals.py); control rank kept as rank_control
         from betting_model import pick_signals
-        cands = pick_signals.apply(cands, odds_by, norm, now)
+        cands = pick_signals.apply(cands, odds_by, norm, now) if record else pick_signals.apply(cands, odds_by, norm, now, record=False)
     except Exception as e:
         warns.append(f"trial pick signals skipped: {e!r}"[:160])
     # 2026-12-21 sport & market-aware trial gates (control gates kept in r["gates"] / r["gates_ok"])
@@ -449,7 +465,8 @@ def build_candidates(docs: dict, model_run: pd.DataFrame, now: dt.datetime, spor
             note = (f"Sport/market trial gates: PASS ({sm_why})" if r["gates_trial_ok"]
                     else f"Sport/market trial gates: FAIL ({pick_gates.short_fail(r['gates_trial'])})")
             r["signal_notes"] = " | ".join(x for x in (r.get("signal_notes"), note) if x)
-    add_staking(cands)
+    if include_staking:
+        add_staking(cands)
     return cands, exclusions, warns
 
 

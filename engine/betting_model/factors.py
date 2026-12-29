@@ -94,3 +94,8 @@ def market_factors(snaps_df: pd.DataFrame) -> pd.DataFrame:
     out["public_tickets"] = np.where(ok, t - 50, np.nan)
     out["sharp_gap"] = np.where(ok, m - t, np.nan)
     return out
+
+
+# One load per daily run, shared by the daily run and its child processes.
+from .run_cache import shared as _shared_run
+team_factors = _shared_run(team_factors)

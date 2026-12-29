@@ -523,3 +523,9 @@ def summarise(an: pd.DataFrame, matches: pd.DataFrame, use_cache: bool = True) -
         except Exception:
             pass
     return pd.DataFrame(rows)
+
+
+# One load per daily run, shared by the daily run and its child processes.
+from .run_cache import shared as _shared_run
+fetch_lines = _shared_run(fetch_lines)
+match_games = _shared_run(match_games)

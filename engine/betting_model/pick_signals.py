@@ -233,7 +233,7 @@ def calibrate_candidate(r: dict, state: dict) -> dict:
     return out
 
 
-def apply(cands: list[dict], odds_by: dict, norm, now: dt.datetime) -> list[dict]:
+def apply(cands: list[dict], odds_by: dict, norm, now: dt.datetime, record: bool = True) -> list[dict]:
     """Annotate, log, and re-rank candidates (trial). Control order = EV, then confidence (the old ranking)."""
     if not cands:
         return cands
@@ -259,10 +259,11 @@ def apply(cands: list[dict], odds_by: dict, norm, now: dt.datetime) -> list[dict
     order = sorted(cands, key=lambda r: (-r["trial_score"], -r["rank_control"] * 0))
     for i, r in enumerate(order):
         r["rank_trial"] = i + 1
-    try:
-        log(order, now)
-    except Exception:
-        pass
+    if record:
+        try:
+            log(order, now)
+        except Exception:
+            pass
     return order
 
 

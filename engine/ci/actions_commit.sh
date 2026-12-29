@@ -21,6 +21,8 @@ out() { [ -n "${GITHUB_OUTPUT:-}" ] && echo "$1" >> "$GITHUB_OUTPUT"; return 0; 
 
 git fetch -q origin main || true
 python engine/ci/guard_feeds.py --ref origin/main --repo . || true
+(cd engine && timeout 120 python -m betting_model.top10 --repo ..) || echo "Top 10 refresh failed (continuing)"
+STATE="$STATE engine/history/top10_shared.json.gz"
 python engine/manifest.py --repo . || exit 1
 python engine/ci/validate_feeds.py --repo . || { echo "feed validation failed: nothing committed"; exit 1; }
 git config user.name "locksAI bot"
@@ -56,8 +58,9 @@ for l in sys.stdin:
       fi
     done
     python engine/ci/guard_feeds.py --ref origin/main --repo . || true
+    (cd engine && timeout 120 python -m betting_model.top10 --repo ..) || echo "Top 10 refresh failed (continuing)"
     python engine/manifest.py --repo . >/dev/null
-    for f in $KEEP $FEEDS manifest.json; do [ -e "$f" ] && git add -- "$f"; done
+    for f in $KEEP $FEEDS manifest.json engine/history/top10_shared.json.gz; do [ -e "$f" ] && git add -- "$f"; done
     if ! git diff --cached --quiet; then
       git commit -q -m "$MSG" || { echo "recommit failed (attempt $attempt)"; sleep $((2 + RANDOM % 5)); continue; }
     fi

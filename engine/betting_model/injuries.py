@@ -61,6 +61,18 @@ def status_prob(status: str, fantasy: str = "", table: dict | None = None) -> fl
 
 
 # --------------------------------------------------------------------------------------------- engine
+def _new_player_state() -> list:
+    return [0.0, 0.0, 0.0, "", ""]
+
+
+def _new_goalie_state() -> list:
+    return [0.0, 0.0]
+
+
+def _new_return_state() -> list:
+    return [0, 0]
+
+
 class Availability:
     """Walks dates in order, keeping recency-weighted player/team state built ONLY from earlier games."""
 
@@ -71,12 +83,12 @@ class Availability:
         self.team_w = defaultdict(float)                       # team -> weighted team games
         self.tp = {}                                           # (team, pid) -> dict
         self.by_team = defaultdict(set)                        # team -> pids with a (team, pid) entry
-        self.pr = defaultdict(lambda: [0.0, 0.0, 0.0, "", ""])  # pid -> [w gmsc, w minutes, w games played, name, last team]
-        self.gk = defaultdict(lambda: [0.0, 0.0])               # goalie pid -> [w shots against, w saves]
+        self.pr = defaultdict(_new_player_state)  # pid -> [w gmsc, w minutes, w games played, name, last team]
+        self.gk = defaultdict(_new_goalie_state)               # goalie pid -> [w shots against, w saves]
         self.last_day = None
         self.season = None
         self.league = [0.0, 0.0]                               # w gmsc, w minutes (league prior rate)
-        self.returns = defaultdict(lambda: [0, 0])             # missed-streak n -> [cases, played next]
+        self.returns = defaultdict(_new_return_state)             # missed-streak n -> [cases, played next]
 
     # ---- helpers
     def _decay(self, day: dt.date):
@@ -676,7 +688,7 @@ def calibrated_status_probs(sport: str, pg: pd.DataFrame, games: pd.DataFrame, m
     teamgames = pd.concat([gd.rename(columns={"home_id": "tid"})[["game_id", "date", "tid"]],
                            gd.rename(columns={"away_id": "tid"})[["game_id", "date", "tid"]]])
     pteam = pg.drop_duplicates("player_id", keep="last").set_index("player_id").team_id
-    res = defaultdict(lambda: [0, 0])
+    res = defaultdict(_new_return_state)
     for r in rep.itertuples(index=False):
         tid = pteam.get(r.pid)
         if tid is None:
@@ -912,3 +924,9 @@ def _btv_game_columns(btv_side: dict, ctrl_home: float, adj_home: float, adopted
             "btv_total_trial": tot if available else 0.0,
             "btv_matched": int(h.get("matched", 0)) + int(a.get("matched", 0)),
             "btv_available": bool(available), "btv_live": bool(live)}
+
+
+# One load per daily run, shared by the daily run and its child processes.
+from .run_cache import shared as _shared_run
+history_features = _shared_run(history_features)
+calibrated_status_probs = _shared_run(calibrated_status_probs)
