@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T08:42:59Z",
+  "updated_at": "2026-12-29T10:36:13Z",
   "note": "Week-ahead tracking, separate from games.json: games after tomorrow (UFC cards up to four weeks out) with the line when first seen, the opener where Action Network has one, the current line and locksAI's number where the model can make one. Books post NBA, NHL and NCAAB lines only a day or so ahead, so those sports mostly appear only once their lines are up. Information only, not picks. locksAI numbers for games more than a day out leave out injury and goalie news, and the football model has no injury model.",
   "horizon_days": {
     "NFL": "7",
@@ -12,7 +12,7 @@
   "games_by_sport": {
     "NCAAB": "1",
     "NCAAF": "11",
-    "NHL": "1"
+    "NHL": "3"
   },
   "games": [
     {
@@ -38,6 +38,30 @@
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
       "weather_note": "kickoff forecast 61F, wind 10 mph, precipitation 0.0 mm; Weather: 10 mph wind (gusts 11), 61°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
+    },
+    {
+      "sport": "NHL",
+      "game": "Montreal Canadiens at Tampa Bay Lightning",
+      "tip_time": "2026-12-31T11:00-08:00",
+      "lookahead": "yes",
+      "days_ahead": "2",
+      "market_spread": "",
+      "open_spread": "-1.5",
+      "market_total": "",
+      "open_total": "5.5",
+      "market_win_prob_home": "",
+      "open_win_prob_home": "56%",
+      "books_quoted": "0",
+      "opener_source": "Action Network opener",
+      "first_seen": "Dec 29, 2:36 AM PT",
+      "moved": "",
+      "locksai_margin": "Tampa Bay Lightning -0.4",
+      "locksai_total": "6.2",
+      "locksai_win_prob_home": "57%",
+      "injury_adj": "",
+      "injury_notes": "",
+      "weather_note": "",
+      "model_trial": ""
     },
     {
       "sport": "NCAAF",
@@ -94,15 +118,15 @@
       "lookahead": "yes",
       "days_ahead": "2",
       "market_spread": "+1.5",
-      "open_spread": "",
+      "open_spread": "+1.5",
       "market_total": "6",
-      "open_total": "",
+      "open_total": "6.5",
       "market_win_prob_home": "47%",
-      "open_win_prob_home": "",
+      "open_win_prob_home": "50%",
       "books_quoted": "1",
-      "opener_source": "first line we saw",
+      "opener_source": "Action Network opener",
       "first_seen": "Dec 28, 12:51 AM PT",
-      "moved": "",
+      "moved": "total 6.5 to 6",
       "locksai_margin": "Utah Mammoth +0.3",
       "locksai_total": "6.5",
       "locksai_win_prob_home": "46%",
@@ -182,6 +206,30 @@
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
       "weather_note": "indoors (dome or closed roof): no weather effect; Weather: indoor (dome or closed roof), no weather adjustment",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
+    },
+    {
+      "sport": "NHL",
+      "game": "Minnesota Wild at Pittsburgh Penguins",
+      "tip_time": "2027-01-01T15:00-08:00",
+      "lookahead": "yes",
+      "days_ahead": "3",
+      "market_spread": "",
+      "open_spread": "+1.5",
+      "market_total": "",
+      "open_total": "6.5",
+      "market_win_prob_home": "",
+      "open_win_prob_home": "47%",
+      "books_quoted": "0",
+      "opener_source": "Action Network opener",
+      "first_seen": "Dec 29, 2:36 AM PT",
+      "moved": "",
+      "locksai_margin": "Pittsburgh Penguins +0.7",
+      "locksai_total": "6.4",
+      "locksai_win_prob_home": "40%",
+      "injury_adj": "",
+      "injury_notes": "",
+      "weather_note": "",
+      "model_trial": ""
     },
     {
       "sport": "NCAAF",
@@ -339,7 +387,7 @@
       "to": "Louisiana Tech Bulldogs +10.5",
       "change": "+14 pts toward Memphis Tigers",
       "why": "sharp-money signal (money % well above tickets % on that side)",
-      "public_vs_sharp": "Spread: 58% of tickets and 79% of money on Memphis Tigers (money heavier than tickets: bigger bettors agree)",
+      "public_vs_sharp": "Spread: 59% of tickets and 79% of money on Memphis Tigers (money heavier than tickets: bigger bettors agree)",
       "model_view": "locksAI has Louisiana Tech Bulldogs +0.4 (market +10.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "4"
@@ -399,7 +447,7 @@
       "to": "Missouri Tigers -2.5",
       "change": "+5 pts toward Baylor Bears",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Spread: 78% of tickets and 51% of money on Missouri Tigers (tickets heavier than money: bigger bettors lean Baylor Bears)",
+      "public_vs_sharp": "Spread: 77% of tickets and 51% of money on Missouri Tigers (tickets heavier than money: bigger bettors lean Baylor Bears)",
       "model_view": "locksAI has Missouri Tigers -1.2 (market -2.5); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -429,7 +477,7 @@
       "to": "Ole Miss Rebels -1.5",
       "change": "-4 pts toward Ole Miss Rebels",
       "why": "sharp-money signal (money % well above tickets % on that side); public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 63% of tickets and 93% of money on Ole Miss Rebels (money heavier than tickets: bigger bettors agree)",
+      "public_vs_sharp": "Spread: 62% of tickets and 93% of money on Ole Miss Rebels (money heavier than tickets: bigger bettors agree)",
       "model_view": "locksAI has Ole Miss Rebels +0.1 (market -1.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -444,7 +492,7 @@
       "to": "45.5",
       "change": "-6 pts toward the under",
       "why": "sharp-money signal (money % well above tickets % on that side)",
-      "public_vs_sharp": "Total: 48% of tickets and 4% of money on the over (tickets heavier than money: bigger bettors lean the under)",
+      "public_vs_sharp": "Total: 49% of tickets and 4% of money on the over (tickets heavier than money: bigger bettors lean the under)",
       "model_view": "locksAI total 51.4; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
@@ -459,7 +507,7 @@
       "to": "UCLA Bruins -7.5",
       "change": "-3 pts toward UCLA Bruins",
       "why": "sharp-money signal (money % well above tickets % on that side); public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 62% of tickets and 80% of money on UCLA Bruins (money heavier than tickets: bigger bettors agree)",
+      "public_vs_sharp": "Spread: 61% of tickets and 76% of money on UCLA Bruins (money heavier than tickets: bigger bettors agree)",
       "model_view": "locksAI has UCLA Bruins -6.5 (market -7.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -474,7 +522,7 @@
       "to": "Wisconsin Badgers +2.5",
       "change": "-3 pts toward Wisconsin Badgers",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Spread: 72% of tickets and 29% of money on Oklahoma Sooners (tickets heavier than money: bigger bettors lean Wisconsin Badgers)",
+      "public_vs_sharp": "Spread: 73% of tickets and 29% of money on Oklahoma Sooners (tickets heavier than money: bigger bettors lean Wisconsin Badgers)",
       "model_view": "locksAI has Wisconsin Badgers +0.8 (market +2.5); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "4"
@@ -487,11 +535,26 @@
       "market": "moneyline",
       "from": "Ole Miss Rebels 44% win chance (no-vig)",
       "to": "Ole Miss Rebels 54% win chance (no-vig)",
-      "change": "+20% relative toward Ole Miss Rebels",
+      "change": "+21% relative toward Ole Miss Rebels",
       "why": "sharp-money signal (money % well above tickets % on that side)",
-      "public_vs_sharp": "Moneyline: 50% of tickets and 76% of money on Ole Miss Rebels (money heavier than tickets: bigger bettors agree)",
+      "public_vs_sharp": "Moneyline: 50% of tickets and 77% of money on Ole Miss Rebels (money heavier than tickets: bigger bettors agree)",
       "model_view": "locksAI Ole Miss Rebels 50% vs market 54%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
+      "days_ahead": "2"
+    },
+    {
+      "sport": "NHL",
+      "game": "Colorado Avalanche at Utah Mammoth",
+      "detected_at": "Dec 29, 2:36 AM PT",
+      "tip_time": "2026-12-31T15:00-08:00",
+      "market": "total",
+      "from": "6.5",
+      "to": "6",
+      "change": "-0.5 goals toward the under",
+      "why": "public side (most tickets are on the side the line moved toward)",
+      "public_vs_sharp": "No public split for the total",
+      "model_view": "locksAI total 6.5; it is against the move (over side)",
+      "play_note": "Playbook (total move, public side): following won 51.3% and fading 48.7% (n=275); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee.",
       "days_ahead": "2"
     },
     {
@@ -519,7 +582,7 @@
       "to": "55.5",
       "change": "-3 pts toward the under",
       "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Total: 46% of tickets and 59% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "public_vs_sharp": "Total: 45% of tickets and 59% of money on the over (money heavier than tickets: bigger bettors lean the over)",
       "model_view": "locksAI total 73.2; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "4"

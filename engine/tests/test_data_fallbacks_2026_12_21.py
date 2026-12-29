@@ -95,7 +95,7 @@ def test_health_reports_espn_fallback_active(monkeypatch, tmp_path):
     monkeypatch.setattr(nba_stats, "FALLBACK_STATE", p)
     rows = [{"name": "stats.nba.com (NBA pace and efficiency)", "status": "down", "last_ok": "", "note": "stale"}]
     health._apply_fallback_notes(rows)
-    assert rows[0]["status"] == "ok" and "ESPN fallback active" in rows[0]["note"] and "30 teams" in rows[0]["note"]
+    assert rows[0]["status"] == "degraded" and "ESPN fallback active" in rows[0]["note"] and "30 teams" in rows[0]["note"]
 
 
 def test_fanduel_college_prop_names_drop_team_suffix():
@@ -113,7 +113,7 @@ def test_props_use_fanduel_when_action_network_is_empty(monkeypatch, tmp_path):
     assert st["fanduel_lines"] == 2 and st["an_problem"] == "did not respond"
     rows = [{"name": "Action Network player props page", "status": "down", "last_ok": "", "note": "x"}]
     health._apply_fallback_notes(rows)
-    assert rows[0]["status"] == "ok" and "FanDuel direct is supplying player prop lines" in rows[0]["note"]
+    assert rows[0]["status"] == "degraded" and "FanDuel direct is supplying player prop lines" in rows[0]["note"]
 
 
 def test_haslametrics_name_matching():
