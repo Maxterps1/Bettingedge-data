@@ -16,6 +16,7 @@ from zoneinfo import ZoneInfo
 import numpy as np
 import pandas as pd
 
+from betting_model.display_copy import injury_status
 from betting_model import betlog
 from betting_model.config import FOOTBALL, REPORTS, SPORTS
 from betting_model.crosscheck import ratings_report
@@ -168,7 +169,7 @@ for sport in args.sports.split(","):
                 continue
             comp.at[idx[0], "injury_adj"] = float(r.inj_adj_home if _adopted else r.inj_adj_home_unadopted)
             nts = notes_by_gid.get(r.game_id, [])
-            txt = "; ".join(f"{n['team']}: {n['player']} ({n['status']}, {n['impact']})" for n in nts[:4])
+            txt = "; ".join(f"{n['team']}: {n['player']} ({injury_status(n)}, {n['impact']})" for n in nts[:4])
             _nba_rep = sport == "nba" and _nba_lineup_live()
             if _adopted and _trial and not _nba_rep:
                 comp.at[idx[0], "shadow_margin_adj"] = -float(r.inj_adj_home)

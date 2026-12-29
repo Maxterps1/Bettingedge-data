@@ -52,11 +52,11 @@ def build(cands: list[dict], now: dt.datetime, house_rule=None, odds_by: dict | 
     else:
         legs, mixed = ok[:max_legs], True
     doc = {"book": None, "stake_example": 10, "combined_price": None, "model_hit_prob": None, "ev": None, "legs": [],
-           "rules": "2-4 legs, spreads/totals that pass every gate, one per game, one book when possible",
+           "rules": "2-4 legs, spreads/totals that pass every check, one per game, one book when possible",
            "note": ""}
     if len(legs) < MIN_LEGS:
-        doc["note"] = (f"No parlay tonight: only {len(legs)} spread/total leg passed every check (need {MIN_LEGS}+ from "
-                       "different games). Nothing forced.")
+        doc["note"] = (f"No parlay tonight: only {len(legs)} spread or total pick passed every check. "
+                       f"A parlay needs at least {MIN_LEGS} qualifying picks from different games.")
         return doc
     dec, hit = 1.0, 1.0
     for r in legs:

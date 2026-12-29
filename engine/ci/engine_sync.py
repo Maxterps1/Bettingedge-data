@@ -16,6 +16,7 @@ import datetime as dt
 import json
 import os
 import shutil
+import sys
 import sqlite3
 from pathlib import Path
 
@@ -166,6 +167,22 @@ def export(repo: Path) -> list[str]:
         if (BOX / rel).exists() and _copy(BOX / rel, eng / rel):
             changed.append(rel)
     for p in _picks_files(BOX_PICKS):
+        if p.name.endswith("_locksai_parlay.json"):
+            try:
+                doc = json.loads(p.read_text())
+                note = doc.get("note")
+                if isinstance(note, str):
+                    if str(BOX) not in sys.path:
+                        sys.path.insert(0, str(BOX))
+                    from betting_model.display_copy import plain_parlay_note
+                    cleaned = plain_parlay_note(note)
+                    if cleaned != note:
+                        doc["note"] = cleaned
+                        tmp = p.with_suffix(".json.tmp")
+                        tmp.write_text(json.dumps(doc, indent=2) + "\n")
+                        os.replace(tmp, p)
+            except (OSError, ValueError):
+                pass
         if _copy(p, eng / "picks-log" / p.name):
             changed.append(f"picks-log/{p.name}")
     gi = eng / ".gitignore"

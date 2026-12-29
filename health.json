@@ -125,13 +125,13 @@
       "name": "Open-Meteo outdoor weather",
       "status": "ok",
       "last_ok": "Dec 29, 8:04 AM PT",
-      "note": "Hourly kickoff forecast (wind, gusts, rain, snow, temperature) for outdoor NFL/NCAAF stadiums, 3 h cache; NFL 16 games: 13 outdoor (13 with a kickoff forecast), 3 indoor, 4 with a weather total adjustment; NCAAF 6 games: 4 outdoor (4 with a kickoff forecast), 2 indoor, 0 with a weather total adjustment. Used by the outdoor_weather_totals trial (live totals, pre-weather control tracked)."
+      "note": "Hourly kickoff forecast (wind, gusts, rain, snow, temperature) for outdoor NFL/NCAAF stadiums, 3 h cache; NFL 16 games: 13 outdoor (13 with a kickoff forecast), 3 indoor, 4 with a weather total adjustment; NCAAF 6 games: 4 outdoor (4 with a kickoff forecast), 2 indoor, 0 with a weather total adjustment. Used by the outdoor weather totals trial (live totals, pre-weather control tracked)."
     },
     {
       "name": "BartTorvik NCAAB player stats",
       "status": "ok",
       "last_ok": "Dec 29, 12:10 AM PT",
-      "note": "5216 D-I players across 365 teams, 2026-27 season (year 2027), 18 h cache: minutes %, usage, PORPAGATU! and BPM. Used by the ncaab_barttorvik_player_injuries trial to price injured NCAAB players by replacement value (previous injury adjustment kept as control)."
+      "note": "5216 D-I players across 365 teams, 2026-27 season (year 2027), 18 h cache: minutes %, usage and player performance ratings. Used by the college basketball player injuries trial to price injured NCAAB players by replacement value (previous injury adjustment kept as control)."
     }
   ],
   "coverage": {
@@ -157,7 +157,7 @@
     {
       "date": "2026-12-22",
       "change": "The Odds API free credits now go to the sharpest times of day",
-      "reason": "Live sweeps only run in two Pacific windows, 8:00-11:30 AM PT (morning lines) and 3:00-5:30 PM PT (pre-tip Pinnacle lines); every other run (midnight early picks, nightly rebuilds, midday and evening checks) reuses the saved rows for 0 credits. A sport with no game still to start on today's Pacific slate (checked on the free ESPN scoreboard, saved Odds API rows from today as fallback, otherwise assumed to have games) is skipped as \"skipped: no games today\". The morning window keeps a pre-tip reserve of 3 credits per active sport, and sports are swept ncaab, nba, nhl, nfl. Daily cap raised from 12 to 15 with a monthly pace guard: min(15, ceil((remaining - 40) / Pacific days left in the month)), and the 40-credit reserve floor is unchanged. ODDS_API_FORCE=1 or refresh(force=True) ignores the windows and the morning reserve, never the caps. the data feed gains a sweep_plan block; existing keys unchanged."
+      "reason": "Live sweeps only run in two Pacific windows, 8:00-11:30 AM PT (morning lines) and 3:00-5:30 PM PT (pre-tip Pinnacle lines); every other run (midnight early picks, nightly rebuilds, midday and evening checks) reuses the saved rows for 0 credits. A sport with no game still to start on today's Pacific slate (checked on the free ESPN scoreboard, saved Odds API rows from today as fallback, otherwise assumed to have games) is skipped as \"skipped: no games today\". The morning window keeps a pre-tip reserve of 3 credits per active sport, and sports are swept ncaab, nba, nhl, nfl. Daily cap raised from 12 to 15 with a monthly pace guard: min(15, ceil((remaining - 40) / Pacific days left in the month)), and the 40-credit reserve floor is unchanged. A forced refresh can run outside these windows and use the morning reserve, but never exceeds the limits. The site now receives the schedule for updating odds."
     },
     {
       "date": "2026-12-22",
@@ -166,8 +166,8 @@
     },
     {
       "date": "2026-12-09",
-      "change": "Week-ahead tracking: monitor now snapshots games after tomorrow (NFL 7 dates, NCAAF 21, NBA 5, NHL 4, NCAAB 5, only once a line is posted) and upcoming UFC fights (28 days) against the opener or first-seen line; export slate games projects them (under dateover /lookahead_projections_under dateover .csv, tomorrow's games included for the move model view); results go to the new the data feed (separate from the games feed, the football week feed, the line moves feed, the public money feed, the picks feed, each row marked lookahead=yes); a week-ahead game first seen already moved is listed but does not alert, later moves alert, week-ahead opening-value gaps are listed only; sent_state keeps week-ahead keys 25 days; football weather projections reuse the real today's Open-Meteo requests",
-      "reason": "Vikings at Patriots entered the slate after its total had already moved 43.5 to 39.5 and the line moves feed had no locksAI projection for tomorrow's games No thresholds, pick gates, picks or site feeds changed; the site needs a Grok Build change to show the data feed."
+      "change": "locksAI now tracks games later in the week (NFL 7 days, NCAAF 21, NBA 5, NHL 4, NCAAB 5) and UFC fights up to 28 days ahead, starting when a line is posted. These projections are shown separately from today's games. If a game has already moved when first seen, it is listed without an alert; later moves can trigger alerts. Football weather projections reuse the same day's forecasts.",
+      "reason": "Vikings at Patriots entered the slate after its total had already moved from 43.5 to 39.5, and there was no locksAI projection for future games. No betting rules or picks changed."
     },
     {
       "date": "2026-12-08",

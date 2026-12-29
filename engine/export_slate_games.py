@@ -22,6 +22,7 @@ from zoneinfo import ZoneInfo
 import numpy as np
 import pandas as pd
 
+from betting_model.display_copy import injury_status
 from betting_model.config import REPORTS, SPORTS
 from betting_model.feed import DEFAULT_DIR, build_games, write_feed
 from betting_model.model import apply_inputs, components, finalize, load_params
@@ -191,7 +192,7 @@ def _project(sport: str, date: str, today: dt.date, games: pd.DataFrame | None =
                     comp.at[idx[0], "shadow_margin_adj"] = -float(r.inj_adj_home)
                 comp.at[idx[0], "injury_adj"] = float(r.inj_adj_home)
                 nts = by_gid.get(str(r.game_id), [])
-                txt = "; ".join(f"{n['team']}: {n['player']} ({n['status']}, {n['impact']})" for n in nts[:4])
+                txt = "; ".join(f"{n['team']}: {n['player']} ({injury_status(n)}, {n['impact']})" for n in nts[:4])
                 if nba_replaced:
                     txt = (f"injury adj {float(r.inj_adj_home):+.2f} not applied (replaced by the NBA lineup-ratings trial): " + txt) if txt else ""
                 elif inj.get("trial"):
@@ -206,7 +207,7 @@ def _project(sport: str, date: str, today: dt.date, games: pd.DataFrame | None =
                 if not len(idx):
                     continue
                 nts = by_gid.get(str(r.game_id), [])
-                txt = "; ".join(f"{n['team']}: {n['player']} ({n['status']}, {n['impact']})" for n in nts[:4])
+                txt = "; ".join(f"{n['team']}: {n['player']} ({injury_status(n)}, {n['impact']})" for n in nts[:4])
                 comp.at[idx[0], "injury_adj"] = float(r.inj_adj_home_unadopted)
                 comp.at[idx[0], "injury_notes"] = ("injury tilt not applied (not adopted): " + txt) if txt else ""
     except Exception:

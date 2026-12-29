@@ -28,6 +28,7 @@ from zoneinfo import ZoneInfo
 import pandas as pd
 
 from betting_model import linehistory, lookahead as la_mod, tracking
+from betting_model.display_copy import plain_move
 from betting_model.actionnetwork import _n
 from betting_model.config import (MOVE_THRESHOLDS, OPEN_VALUE, OPEN_VALUE_MIN_PRICE, REPORTS, ROOT, STEAM_MIN_BOOKS,
                                   STEAM_MIN_STEP)
@@ -320,7 +321,7 @@ def run(args):
                 continue
             item = {"sport": SPORT_LABEL[sport], "game": game, "detected_at": detected_text,
                     "tip_time": tip_time(s.get("start_utc")) or "", "market": mkt,
-                    "from": fr, "to": to, "change": f"{ch} toward {tow_name}", "why": why_txt,
+                    "from": fr, "to": to, "change": plain_move({"from": fr, "to": to, "change": f"{ch} toward {tow_name}"}), "why": why_txt,
                     "public_vs_sharp": public_text(s, mv["market"]), "model_view": model_view(sport, mv["market"], s, p, mv["toward"]),
                     "play_note": playbook_note(pb_rows, sport, mv["market"], tags)}
             if la:
@@ -428,7 +429,7 @@ def run(args):
         proj = {"p_home_win": s["p_model_a"]} if s.get("p_model_a") is not None else None
         item = {"sport": "UFC", "game": game, "detected_at": detected_text, "tip_time": tip_time(s.get("start_utc")) or "",
                 "market": "moneyline", "from": fr, "to": to,
-                "change": f"{change_phrase('ufc', 'moneyline', mv['change'])} toward {tow_name}",
+                "change": plain_move({"from": fr, "to": to, "change": f"{change_phrase('ufc', 'moneyline', mv['change'])} toward {tow_name}"}),
                 "why": "No clear cause found (no public split for UFC; check weigh-in, injury or opponent news)",
                 "public_vs_sharp": "No public split for UFC", "model_view": model_view("ufc", "moneyline", s, proj, mv["toward"]),
                 "play_note": "UFC line moves are not in the playbook. Information only."}

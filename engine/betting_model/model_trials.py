@@ -326,7 +326,7 @@ def totals_item(write_state: bool = True) -> dict:
     return {"key": TOTALS_KEY,
             "label": "NCAAB totals blend (KenPom AdjO/AdjD/AdjT 35% + BartTorvik total 35% + Haslametrics 30%, moved halfway)",
             "status": st, "started": TOTALS_SINCE,
-            "control": "old total (BartTorvik total projection with BPI/Haslametrics backup), kept as proj_total_control",
+            "control": "old total (BartTorvik total projection with BPI/Haslametrics backup), saved for comparison",
             "rule": f"rolled back automatically if, after {TOTALS_MIN_GAMES}+ graded games, its average total error is worse "
                     f"than the old model's by {TOTALS_MAE_TOL:g}+ points",
             "evidence": ev, **{k: v for k, v in r.items() if k != "games"}, "games": r.get("games", 0)}
@@ -420,7 +420,7 @@ def weather_totals_item(write_state: bool = True) -> dict:
     return {"key": WX_KEY,
             "label": "Outdoor kickoff weather totals (NFL + NCAAF, Open-Meteo hourly wind/gusts/rain/snow/cold)",
             "status": st, "started": WX_SINCE,
-            "control": "pre-weather total (no weather total adjustment), kept as proj_total_weather_control; the previous "
+            "control": "pre-weather total (no weather total adjustment), saved for comparison; the previous "
                        "model with the older adopted weather factors is logged too",
             "rule": f"rolled back automatically to the previous model if, after {WX_MIN_GAMES}+ graded weather-affected "
                     f"games, its average total error is worse than the pre-weather control by {WX_MAE_TOL:g}+ points",
@@ -516,10 +516,9 @@ def btv_injuries_item(write_state: bool = True) -> dict:
     else:
         ev = f"no graded injury-affected games yet; logging started Dec 22, 2026 ({r.get('logged', 0)} NCAAB games logged)"
     return {"key": BTV_KEY,
-            "label": "NCAAB player-level injury impact from BartTorvik minutes %, PORPAGATU! and BPM (replacement value)",
+            "label": "NCAAB player-level injury impact from BartTorvik player minutes and performance ratings",
             "status": st, "started": BTV_SINCE,
-            "control": "previous NCAAB injury adjustment (box-score game score per minute), kept as btv_margin_control / "
-                       "btv_total_control in the trial log",
+            "control": "previous NCAAB injury adjustment (box-score game score per minute), saved for comparison",
             "rule": f"rolled back automatically to the previous injury adjustment if, after {BTV_MIN_GAMES}+ graded "
                     f"injury-affected games, its margin error is worse by {BTV_MAE_TOL:g}+ points or its log loss is worse "
                     f"by {BTV_LL_TOL:g}+",

@@ -391,6 +391,12 @@ FEED_WORDS = {"games": "the games feed", "model": "the model feed", "results": "
 # Plain-language versions of CHANGELOG entries for the site's "Recent model changes" list. Matched on a distinctive
 # phrase of the (file-name cleaned) change text. CHANGELOG.md itself keeps the developer detail.
 PLAIN_CHANGES = [
+    ('The Odds API free credits now go to the sharpest times of day',
+     'The Odds API free credits now go to the sharpest times of day',
+     'Live sweeps only run in two Pacific windows, 8:00-11:30 AM PT (morning lines) and 3:00-5:30 PM PT (pre-tip Pinnacle lines); every other run (midnight early picks, nightly rebuilds, midday and evening checks) reuses the saved rows for 0 credits. A sport with no game still to start on today\'s Pacific slate (checked on the free ESPN scoreboard, saved Odds API rows from today as fallback, otherwise assumed to have games) is skipped as "skipped: no games today". The morning window keeps a pre-tip reserve of 3 credits per active sport, and sports are swept ncaab, nba, nhl, nfl. Daily cap raised from 12 to 15 with a monthly pace guard: min(15, ceil((remaining - 40) / Pacific days left in the month)), and the 40-credit reserve floor is unchanged. A forced refresh can run outside these windows and use the morning reserve, but never exceeds the limits. The site now receives the schedule for updating odds.'),
+    ('Week-ahead tracking: monitor',
+     "locksAI now tracks games later in the week (NFL 7 days, NCAAF 21, NBA 5, NHL 4, NCAAB 5) and UFC fights up to 28 days ahead, starting when a line is posted. These projections are shown separately from today's games. If a game has already moved when first seen, it is listed without an alert; later moves can trigger alerts. Football weather projections reuse the same day's forecasts.",
+     'Vikings at Patriots entered the slate after its total had already moved from 43.5 to 39.5, and there was no locksAI projection for future games. No betting rules or picks changed.'),
     ("gains six optional edge fields",
      "Games now show an edge score and rank: where locksAI differs most from the market, in our direction.",
      "The score starts from the model's edge over the market and is lowered for huge spreads, very large gaps, "
@@ -560,7 +566,7 @@ def _barttorvik_players_row() -> dict | None:
         bp = src.get("barttorvik_players") or {}
         teams = len({r["team"] for r in rows})
         note = (f"{len(rows)} D-I players across {teams} teams, 2026-27 season (year {BP.SEASON_YEAR}), 18 h cache: minutes %, "
-                "usage, PORPAGATU! and BPM. Used by the ncaab_barttorvik_player_injuries trial to price injured NCAAB "
+                "usage and player performance ratings. Used by the college basketball player injuries trial to price injured NCAAB "
                 "players by replacement value (previous injury adjustment kept as control)")
         if bp:
             note += f"; last run source: {bp.get('source')}"
@@ -613,7 +619,7 @@ def _open_meteo_outdoor_row() -> dict | None:
                              f"{c.get('adjusted', 0)} with a weather total adjustment")
         note = "Hourly kickoff forecast (wind, gusts, rain, snow, temperature) for outdoor NFL/NCAAF stadiums, 3 h cache; "
         note += "; ".join(parts) if parts else "no football slate checked yet"
-        note += ". Used by the outdoor_weather_totals trial (live totals, pre-weather control tracked)."
+        note += ". Used by the outdoor weather totals trial (live totals, pre-weather control tracked)."
         if ok_age is not None and ok_age <= 36 and not (st.get("last_error") and err_age is not None and err_age < ok_age):
             status = "ok"
         elif ok_age is not None and ok_age <= 72:

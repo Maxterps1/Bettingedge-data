@@ -9,6 +9,7 @@ from .config import REPORTS, ROOT
 from .feed import now_utc_iso, plain
 from .movebook import build_playbook
 from . import tracking
+from .display_copy import injury_status, last7_text
 
 PLAYBOOK = ROOT / "history" / "playbook.json"
 RECENT_CAP = 120  # balanced across all categories so high-volume flags never crowd out other tabs
@@ -89,7 +90,7 @@ def build_records(summ: dict) -> dict:
     for key, r in summ["by_category"].items():
         out[key] = {"label": RECORD_LABELS[key], "plays": r["plays"],
                     **{k: r[k] for k in ("wins", "losses", "pushes", "units", "roi")},
-                    "last7": f"{r['last7']['wins']}-{r['last7']['losses']}-{r['last7']['pushes']}, {r['last7']['units']} units"}
+                    "last7": last7_text(r['last7'])}
     return out
 
 
@@ -204,7 +205,7 @@ def build_injuries(entries: list[dict]) -> dict:
     games = []
     for e in entries[:400]:
         games.append({"sport": _clean(e["sport"]), "game": _clean(e["game"]),
-                      "notes": [{k: _clean(n[k]) for k in ("team", "player", "status", "play_prob", "impact")}
+                      "notes": [{k: _clean(injury_status(n) if k == "status" else n[k]) for k in ("team", "player", "status", "play_prob", "impact")}
                                 for n in e["notes"]]})
     return {"updated_at": now_utc_iso(), "games": games}
 

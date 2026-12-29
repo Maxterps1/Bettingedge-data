@@ -2164,7 +2164,7 @@
       "pushes": 0,
       "units": "+0.26",
       "roi": "+1.7%",
-      "last7": "0-0-0, +0.00 units"
+      "last7": "Last 7 days: no graded plays"
     },
     "flagged_plays": {
       "label": "locksAI flagged plays (paper bets)",
@@ -2174,7 +2174,7 @@
       "pushes": 1,
       "units": "+21.90",
       "roi": "+8.4%",
-      "last7": "6-12-0, -1.67 units"
+      "last7": "Last 7 days: 6-12-0, -1.67 units"
     },
     "move_signals": {
       "label": "Big-move signals (alerts, not bets)",
@@ -2184,7 +2184,7 @@
       "pushes": 5,
       "units": "-64.92",
       "roi": "-7.1%",
-      "last7": "82-87-0, -18.17 units"
+      "last7": "Last 7 days: 82-87-0, -18.17 units"
     },
     "opening_value_signals": {
       "label": "Opening-line value signals (alerts, not bets)",
@@ -2194,7 +2194,7 @@
       "pushes": 2,
       "units": "+7.61",
       "roi": "+2.7%",
-      "last7": "25-20-1, +3.94 units"
+      "last7": "Last 7 days: 25-20-1, +3.94 units"
     },
     "bet_alerts": {
       "label": "Bet alerts (actionable line-move and value alerts, 1 unit each)",
@@ -2204,7 +2204,7 @@
       "pushes": 0,
       "units": "-0.11",
       "roi": "-2.8%",
-      "last7": "0-0-0, +0.00 units"
+      "last7": "Last 7 days: no graded plays"
     },
     "totals_leans": {
       "label": "Totals leans (Unders, all sports combined, unproven, tracking only, 1 unit each at -110)",
@@ -2214,7 +2214,7 @@
       "pushes": 0,
       "units": "-11.37",
       "roi": "-7.8%",
-      "last7": "5-10-0, -5.46 units"
+      "last7": "Last 7 days: 5-10-0, -5.46 units"
     }
   },
   "open_bet_alerts": [],
@@ -2884,7 +2884,7 @@
       },
       {
         "key": "learned_gates",
-        "label": "Per-sport learned gates (NCAAB needs a 4% edge)",
+        "label": "Pick checks learned for each sport (NCAAB needs a 4% edge)",
         "status": "rolled back",
         "started": "2026-12-15",
         "control": "every play at the old 2.5% bar",
@@ -2917,7 +2917,7 @@
       },
       {
         "key": "parlay_rules",
-        "label": "Nightly parlay: 2-4 legs, one per game, gated legs only",
+        "label": "Nightly parlay: 2-4 legs, one per game, only picks that passed every check",
         "status": "trial",
         "started": "2026-12-15",
         "control": "earlier 4 spreads + 4 totals card",
@@ -2926,11 +2926,11 @@
       },
       {
         "key": "sport_market_gates",
-        "label": "Sport & market-tuned pick gates (tight totals/NFL, soft-market NCAAB/NHL/underdog MLs)",
+        "label": "Pick checks for each sport and bet type (tight totals/NFL, soft-market NCAAB/NHL/underdog MLs)",
         "status": "trial",
         "started": "2026-12-15",
-        "control": "flat one-size-fits-all pick gates (4% NCAAB bar, no MLs on card)",
-        "rule": "rolled back if, after 50+ kept plays since 2026-12-15, trial-gate ROI trails control ROI by 2+ points",
+        "control": "the same pick checks for every sport and bet type (4% NCAAB bar, no MLs on card)",
+        "rule": "rolled back if, after 50+ kept plays since 2026-12-15, the return for the trial checks trails the previous checks by 2+ points",
         "evidence": "Dec 3-21 graded plays: NCAAB underdog MLs +19.5% ROI (68% CLV), NBA underdog MLs +52.2% ROI, NHL MLs 57% CLV, while NCAAB totals lost -44.4% ROI (15% CLV) and NFL went 0-5; owner-approved trial Dec 21, 2026",
         "control_rec": {
           "plays": 100,
@@ -3810,7 +3810,7 @@
         "label": "NCAAB totals blend (KenPom AdjO/AdjD/AdjT 35% + BartTorvik total 35% + Haslametrics 30%, moved halfway)",
         "status": "trial",
         "started": "2026-12-22",
-        "control": "old total (BartTorvik total projection with BPI/Haslametrics backup), kept as proj_total_control",
+        "control": "old total (BartTorvik total projection with BPI/Haslametrics backup), saved for comparison",
         "rule": "rolled back automatically if, after 150+ graded games, its average total error is worse than the old model's by 0.3+ points",
         "evidence": "graded games so far: 79; average total error 12.39 (trial) vs 12.7 (old model); over/under picks 2+ pts from the market total: trial 28-21, old model 30-22",
         "mae_control": 12.7,
@@ -3824,7 +3824,7 @@
         "label": "Outdoor kickoff weather totals (NFL + NCAAF, Open-Meteo hourly wind/gusts/rain/snow/cold)",
         "status": "trial",
         "started": "2026-12-22",
-        "control": "pre-weather total (no weather total adjustment), kept as proj_total_weather_control; the previous model with the older adopted weather factors is logged too",
+        "control": "pre-weather total (no weather total adjustment), saved for comparison; the previous model with the older adopted weather factors is logged too",
         "rule": "rolled back automatically to the previous model if, after 60+ graded weather-affected games, its average total error is worse than the pre-weather control by 0.3+ points",
         "evidence": "graded weather-affected games so far: 2; average total error 9.37 (trial) vs 7.89 (pre-weather control) vs 7.86 (previous model with old weather factors); over/under picks 2+ pts from the market total: trial 1-1, control 1-0",
         "mae_control": 7.89,
@@ -3836,10 +3836,10 @@
       },
       {
         "key": "ncaab_barttorvik_player_injuries",
-        "label": "NCAAB player-level injury impact from BartTorvik minutes %, PORPAGATU! and BPM (replacement value)",
+        "label": "NCAAB player-level injury impact from BartTorvik player minutes and performance ratings",
         "status": "trial",
         "started": "2026-12-22",
-        "control": "previous NCAAB injury adjustment (box-score game score per minute), kept as btv_margin_control / btv_total_control in the trial log",
+        "control": "previous NCAAB injury adjustment (box-score game score per minute), saved for comparison",
         "rule": "rolled back automatically to the previous injury adjustment if, after 150+ graded injury-affected games, its margin error is worse by 0.3+ points or its log loss is worse by 0.003+",
         "evidence": "graded injury-affected games so far: 77; margin error 8.24 (trial) vs 8.25 (previous injury adjustment); log loss 0.2839 vs 0.2833; total error 12.4 vs 12.48",
         "margin_mae_control": 8.25,
@@ -4468,7 +4468,7 @@
   },
   "calibration": {
     "updated_at": "2026-12-15T08:04:37Z",
-    "note": "Do the win chances we state come true? Each row compares predicted vs actual rates on past games (2025-26 fit season, 2026-27 test season, never used to fit the test). 'model_raw' is locksAI's own number, 'pick_probability' is the model blended with the no-vig market (what picks use), 'market' is the no-vig sportsbook number. Brier and log loss: lower is better; ECE = average gap between predicted and actual, lower is better.",
+    "note": "Do the win chances we state come true? Each row compares predicted vs actual rates on past games (2025-26 fit season, 2026-27 test season, never used to fit the test). 'The model' is locksAI's own number, the win chance used for picks is the model blended with the no-vig market (what picks use), the market column is the no-vig sportsbook number. Brier and log loss: lower is better; ECE = average gap between predicted and actual, lower is better.",
     "summary": {
       "verdict": "The raw model is overconfident on spreads and totals: its stated edges over the market are mostly not real. The blended pick probability is close to calibrated but still slightly overstates the gap on the plays it likes most. A shrink-toward-market calibration is live as a trial for 5 sport and market groups.",
       "model_raw": {
@@ -4512,7 +4512,7 @@
       "test_season": "2026-27",
       "games": 35945
     },
-    "method": "p_calibrated = p_market + k x (p_blended - p_market), k from 0 to 1 per sport and market group, fit by log loss on 2025-26 and tested on 2026-27. Platt and isotonic fits are reported for comparison.",
+    "method": "The adjusted win chance starts with the sportsbooks' chance and moves part of the way toward the combined model and market estimate. How far it moves depends on the sport and bet type. This adjustment was fit using past results from 2025-26 and tested on 2026-27. Other adjustment methods were tested for comparison.",
     "gap_buckets_all": [
       {
         "bin": "gap under 1 pt",
@@ -8107,7 +8107,7 @@
   },
   "clv_scorecard": {
     "updated_at": "2026-12-29T16:03:15Z",
-    "note": "Closing line value of graded locksAI plays (daily picks, bet alerts, flagged plays) vs the Pinnacle close saved before the start; when no Pinnacle close was saved, the play's consensus closing line is used (consensus_fallback_count). Spread and total CLV in points, moneyline CLV in % at the close. Verdicts need at least 30 graded plays with a Pinnacle close; before that: building sample. Judge a model by CLV over 150-300+ plays, not one week's win rate. Saved data only, no Odds API calls.",
+    "note": "Closing line value of graded locksAI plays (daily picks, bet alerts, flagged plays) vs the Pinnacle close saved before the start; when no Pinnacle close was saved, the play is compared with the consensus closing line. Spread and total CLV in points, moneyline CLV in % at the close. Verdicts need at least 30 graded plays with a Pinnacle close; before that: building sample. Judge a model by CLV over 150-300+ plays, not one week's win rate. Saved data only, no Odds API calls.",
     "min_sample": 30,
     "overall": {
       "graded": 282,

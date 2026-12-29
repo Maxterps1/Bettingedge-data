@@ -253,8 +253,8 @@ def clv_scorecard(plays: list[dict] | None = None, gs: list[dict] | None = None)
     return {
         "updated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "note": ("Closing line value of graded locksAI plays (daily picks, bet alerts, flagged plays) vs the Pinnacle close "
-                 "saved before the start; when no Pinnacle close was saved, the play's consensus closing line is used "
-                 "(consensus_fallback_count). Spread and total CLV in points, moneyline CLV in % at the close. "
+                 "saved before the start; when no Pinnacle close was saved, the play is compared with the consensus closing "
+                 "line. Spread and total CLV in points, moneyline CLV in % at the close. "
                  f"Verdicts need at least {MIN_SAMPLE} graded plays with a Pinnacle close; before that: building sample. "
                  "Judge a model by CLV over 150-300+ plays, not one week's win rate. Saved data only, no Odds API calls."),
         "min_sample": MIN_SAMPLE,

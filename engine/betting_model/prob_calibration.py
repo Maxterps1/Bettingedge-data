@@ -25,6 +25,7 @@ import datetime as dt
 import json
 import sqlite3
 from pathlib import Path
+from .display_copy import CALIBRATION_START, plain_calibration
 
 import numpy as np
 import pandas as pd
@@ -303,8 +304,8 @@ def build(rows_path: Path = ROWS, write_fit: bool = True, today: dt.date | None 
     block = {
         "updated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "note": ("Do the win chances we state come true? Each row compares predicted vs actual rates on past games "
-                 f"({FIT_SEASON} fit season, {TEST_SEASON} test season, never used to fit the test). 'model_raw' is locksAI's own number, "
-                 "'pick_probability' is the model blended with the no-vig market (what picks use), 'market' is the no-vig sportsbook "
+                 f"({FIT_SEASON} fit season, {TEST_SEASON} test season, never used to fit the test). 'The model' is locksAI's own number, "
+                 "the win chance used for picks is the model blended with the no-vig market (what picks use), the market column is the no-vig sportsbook "
                  "number. Brier and log loss: lower is better; ECE = average gap between predicted and actual, lower is better."),
         "summary": {
             "verdict": ("The raw model is overconfident on spreads and totals: its stated edges over the market are mostly not real. The blended "
@@ -312,8 +313,8 @@ def build(rows_path: Path = ROWS, write_fit: bool = True, today: dt.date | None 
                         f"A shrink-toward-market calibration is live as a trial for {n_adopt} sport and market groups."),
             "model_raw": tot_models, "pick_probability": tot_blend,
             "adopted_groups": n_adopt, "fit_season": FIT_SEASON, "test_season": TEST_SEASON, "games": int(len(df))},
-        "method": ("p_calibrated = p_market + k x (p_blended - p_market), k from 0 to 1 per sport and market group, fit by log loss on "
-                   f"{FIT_SEASON} and tested on {TEST_SEASON}. Platt and isotonic fits are reported for comparison."),
+        "method": (CALIBRATION_START +
+                   f"{FIT_SEASON} and tested on {TEST_SEASON}. Other adjustment methods were tested for comparison."),
         "gap_buckets_all": edge.get("ALL", []),
         "trial": {"key": "prob_calibration", "status": status,
                   "rule": "rolled back if, after 50+ graded plays, plays that stay +EV after calibration trail the rest by 5+ ROI points, or if the weekly refit's calibrated log loss is worse than the uncalibrated blend on the newest games"},
@@ -343,7 +344,7 @@ def feed_block() -> dict | None:
         status = "trial"
     block["trial"]["status"] = status
     block["live_paper_bets"] = live_buckets()
-    return block
+    return plain_calibration(block)
 
 
 def check_rollback(df: pd.DataFrame | None = None, today: dt.date | None = None) -> dict | None:
