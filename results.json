@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T22:17:47Z",
+  "updated_at": "2026-12-29T22:31:33Z",
   "record": {
     "wins": 135,
     "losses": 145,
@@ -4024,7 +4024,7 @@
   "model_compare": {
     "model_version": "locksAI 2026-12-15 (trial: edge sizing, learned per-sport gates, 2-4 leg parlay rules, market-behavior rules)",
     "since": "2026-12-15",
-    "note": "Same graded plays, two ways: the old model (every play, flat 1 unit) vs the new model (learned gates, bet size by edge). 'since' is when the new model went live; 'history' replays both on earlier plays, but the learned gates were fit on those same plays, so 'history' flatters the new model; only the live numbers since that date are a fair test. Small samples: expect noise for weeks.",
+    "note": "Same graded plays, two ways: the old model (every play, flat 1 unit) vs the original Dec 15 trial recipe (learned checks, bet size by edge), scored as each play was recorded. Both parts of that recipe were later rolled back, so see the separate current-model comparison for the model running today. 'since' is when the new model went live; 'history' replays both on earlier plays, but the learned checks were fit on those same plays, so 'history' flatters the new model; only the live numbers since that date are a fair test. Small samples: expect noise for weeks.",
     "control": {
       "label": "Old model (control): every play, flat 1 unit",
       "combined": {
@@ -4103,7 +4103,7 @@
       }
     },
     "trial": {
-      "label": "New model (trial): learned gates + bet size by edge",
+      "label": "Original Dec 15 trial recipe, as recorded: learned checks + bet size by edge (both since rolled back)",
       "combined": {
         "plays": 100,
         "wins": 46,
@@ -4176,6 +4176,68 @@
           "clv_plays": 14,
           "units_sized": "+6.29",
           "staked_sized": "7.75"
+        }
+      }
+    },
+    "live_now": {
+      "since": "2026-12-29",
+      "note": "Forward test of the model as it runs today, on plays recorded since 2026-12-29: the control takes every play at a flat 1 unit; the live model applies the sport and bet-type checks, a flat 1 unit, and halves the stake on caution rules. The learned checks and bet size by edge are rolled back and are not part of it. The headline comparison above keeps the original Dec 15 recipe as each play was recorded, so earlier history is unchanged.",
+      "control": {
+        "label": "Every play, flat 1 unit",
+        "combined": {
+          "plays": 3,
+          "wins": 0,
+          "losses": 3,
+          "pushes": 0,
+          "units": "-3.00",
+          "roi": "-100.0%",
+          "clv_pct": "100%",
+          "clv_plays": 3,
+          "units_sized": "-2.50",
+          "staked_sized": "2.50"
+        },
+        "by_sport": {
+          "NCAAB": {
+            "plays": 3,
+            "wins": 0,
+            "losses": 3,
+            "pushes": 0,
+            "units": "-3.00",
+            "roi": "-100.0%",
+            "clv_pct": "100%",
+            "clv_plays": 3,
+            "units_sized": "-2.50",
+            "staked_sized": "2.50"
+          }
+        }
+      },
+      "live": {
+        "label": "Live model today: sport and bet-type checks, flat 1 unit, caution rules halve the stake",
+        "combined": {
+          "plays": 2,
+          "wins": 0,
+          "losses": 2,
+          "pushes": 0,
+          "units": "-1.50",
+          "roi": "-100.0%",
+          "clv_pct": "100%",
+          "clv_plays": 2,
+          "units_sized": "-1.50",
+          "staked_sized": "1.50"
+        },
+        "by_sport": {
+          "NCAAB": {
+            "plays": 2,
+            "wins": 0,
+            "losses": 2,
+            "pushes": 0,
+            "units": "-1.50",
+            "roi": "-100.0%",
+            "clv_pct": "100%",
+            "clv_plays": 2,
+            "units_sized": "-1.50",
+            "staked_sized": "1.50"
+          }
         }
       }
     },
@@ -4638,7 +4700,7 @@
         }
       },
       "trial": {
-        "label": "New model (trial): learned gates + bet size by edge",
+        "label": "Original Dec 15 trial recipe, as recorded: learned checks + bet size by edge (both since rolled back)",
         "combined": {
           "plays": 61,
           "wins": 27,
@@ -8356,7 +8418,7 @@
     ]
   },
   "clv_scorecard": {
-    "updated_at": "2026-12-29T22:17:59Z",
+    "updated_at": "2026-12-29T22:31:42Z",
     "note": "Closing line value of graded locksAI plays (daily picks, bet alerts, flagged plays) vs the Pinnacle close saved before the start; when no Pinnacle close was saved, the play is compared with the consensus closing line. Spread and total CLV in points, moneyline CLV in % at the close. Verdicts need at least 30 graded plays with a Pinnacle close; before that: building sample. Judge a model by CLV over 150-300+ plays, not one week's win rate. Saved data only, no Odds API calls.",
     "min_sample": 30,
     "overall": {
