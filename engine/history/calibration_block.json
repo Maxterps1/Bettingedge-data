@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-15T08:04:37Z",
- "note": "Do the win chances we state come true? Each row compares predicted vs actual rates on past games (2025-26 fit season, 2026-27 test season, never used to fit the test). 'model_raw' is locksAI's own number, 'pick_probability' is the model blended with the no-vig market (what picks use), 'market' is the no-vig sportsbook number. Brier and log loss: lower is better; ECE = average gap between predicted and actual, lower is better.",
+ "updated_at": "2026-12-29T21:37:22Z",
+ "note": "Do the win chances we state come true? Each row compares predicted vs actual rates on past games (2025-26 fit season, 2026-27 test season, never used to fit the test). 'The model' is locksAI's own number, the win chance used for picks is the model blended with the no-vig market (what picks use), the market column is the no-vig sportsbook number. Brier and log loss: lower is better; ECE = average gap between predicted and actual, lower is better.",
  "summary": {
   "verdict": "The raw model is overconfident on spreads and totals: its stated edges over the market are mostly not real. The blended pick probability is close to calibrated but still slightly overstates the gap on the plays it likes most. A shrink-toward-market calibration is live as a trial for 5 sport and market groups.",
   "model_raw": {
@@ -44,7 +44,7 @@
   "test_season": "2026-27",
   "games": 35945
  },
- "method": "p_calibrated = p_market + k x (p_blended - p_market), k from 0 to 1 per sport and market group, fit by log loss on 2025-26 and tested on 2026-27. Platt and isotonic fits are reported for comparison.",
+ "method": "The adjusted win chance starts with the sportsbooks' chance and moves part of the way toward the combined model and market estimate. How far it moves depends on the sport and bet type. This adjustment was fit using past results from 2025-26 and tested on 2026-27. Other adjustment methods were tested for comparison.",
  "gap_buckets_all": [
   {
    "bin": "gap under 1 pt",
@@ -82,47 +82,237 @@
  },
  "live_paper_bets": {
   "ALL": {
-   "n": 88,
-   "brier": 0.2415,
-   "log_loss": 0.6757,
-   "ece": 0.095,
-   "avg_predicted": 0.463,
-   "actual_rate": 0.386,
+   "n": 265,
+   "brier": 0.2424,
+   "log_loss": 0.6776,
+   "ece": 0.014,
+   "avg_predicted": 0.466,
+   "actual_rate": 0.479,
    "buckets": [
     {
      "bin": "0-35%",
-     "predicted": 0.317,
-     "actual": 0.267,
-     "n": 15
+     "predicted": 0.304,
+     "actual": 0.289,
+     "n": 45
     },
     {
      "bin": "35-40%",
-     "predicted": 0.376,
-     "actual": 0.308,
-     "n": 13
+     "predicted": 0.378,
+     "actual": 0.438,
+     "n": 32
     },
     {
      "bin": "40-45%",
      "predicted": 0.425,
-     "actual": 0.625,
-     "n": 8
+     "actual": 0.588,
+     "n": 17
     },
     {
      "bin": "45-50%",
-     "predicted": 0.473,
-     "actual": 0.0,
-     "n": 2
+     "predicted": 0.48,
+     "actual": 0.333,
+     "n": 9
     },
     {
      "bin": "50-55%",
-     "predicted": 0.53,
-     "actual": 0.357,
-     "n": 42
+     "predicted": 0.528,
+     "actual": 0.524,
+     "n": 147
     },
     {
      "bin": "55-60%",
      "predicted": 0.555,
-     "actual": 0.857,
+     "actual": 0.667,
+     "n": 12
+    },
+    {
+     "bin": "60-65%",
+     "predicted": 0.629,
+     "actual": 0.5,
+     "n": 2
+    },
+    {
+     "bin": "65-100%",
+     "predicted": 0.654,
+     "actual": 1.0,
+     "n": 1
+    }
+   ]
+  },
+  "NCAAB": {
+   "n": 191,
+   "brier": 0.2441,
+   "log_loss": 0.6813,
+   "ece": 0.018,
+   "avg_predicted": 0.485,
+   "actual_rate": 0.482,
+   "buckets": [
+    {
+     "bin": "0-35%",
+     "predicted": 0.304,
+     "actual": 0.292,
+     "n": 24
+    },
+    {
+     "bin": "35-40%",
+     "predicted": 0.379,
+     "actual": 0.467,
+     "n": 15
+    },
+    {
+     "bin": "40-45%",
+     "predicted": 0.425,
+     "actual": 0.444,
+     "n": 9
+    },
+    {
+     "bin": "45-50%",
+     "predicted": 0.492,
+     "actual": 0.0,
+     "n": 4
+    },
+    {
+     "bin": "50-55%",
+     "predicted": 0.53,
+     "actual": 0.519,
+     "n": 129
+    },
+    {
+     "bin": "55-60%",
+     "predicted": 0.555,
+     "actual": 0.7,
+     "n": 10
+    }
+   ]
+  },
+  "NHL": {
+   "n": 26,
+   "brier": 0.2401,
+   "log_loss": 0.6732,
+   "ece": 0.092,
+   "avg_predicted": 0.37,
+   "actual_rate": 0.462,
+   "buckets": [
+    {
+     "bin": "0-35%",
+     "predicted": 0.312,
+     "actual": 0.364,
+     "n": 11
+    },
+    {
+     "bin": "35-40%",
+     "predicted": 0.379,
+     "actual": 0.333,
+     "n": 9
+    },
+    {
+     "bin": "40-45%",
+     "predicted": 0.427,
+     "actual": 1.0,
+     "n": 2
+    },
+    {
+     "bin": "45-50%",
+     "predicted": 0.471,
+     "actual": 0.667,
+     "n": 3
+    },
+    {
+     "bin": "50-55%",
+     "predicted": 0.504,
+     "actual": 1.0,
+     "n": 1
+    }
+   ]
+  },
+  "NBA": {
+   "n": 27,
+   "brier": 0.2396,
+   "log_loss": 0.6719,
+   "ece": 0.098,
+   "avg_predicted": 0.42,
+   "actual_rate": 0.519,
+   "buckets": [
+    {
+     "bin": "0-35%",
+     "predicted": 0.281,
+     "actual": 0.286,
+     "n": 7
+    },
+    {
+     "bin": "35-40%",
+     "predicted": 0.377,
+     "actual": 0.5,
+     "n": 6
+    },
+    {
+     "bin": "40-45%",
+     "predicted": 0.422,
+     "actual": 0.667,
+     "n": 3
+    },
+    {
+     "bin": "45-50%",
+     "predicted": 0.48,
+     "actual": 1.0,
+     "n": 1
+    },
+    {
+     "bin": "50-55%",
+     "predicted": 0.517,
+     "actual": 0.571,
+     "n": 7
+    },
+    {
+     "bin": "55-60%",
+     "predicted": 0.557,
+     "actual": 0.5,
+     "n": 2
+    },
+    {
+     "bin": "60-65%",
+     "predicted": 0.634,
+     "actual": 1.0,
+     "n": 1
+    }
+   ]
+  },
+  "NFL": {
+   "n": 14,
+   "brier": 0.2391,
+   "log_loss": 0.6704,
+   "ece": 0.254,
+   "avg_predicted": 0.468,
+   "actual_rate": 0.214,
+   "buckets": [
+    {
+     "bin": "0-35%",
+     "predicted": 0.338,
+     "actual": 0.0,
+     "n": 2
+    },
+    {
+     "bin": "35-40%",
+     "predicted": 0.365,
+     "actual": 0.5,
+     "n": 2
+    },
+    {
+     "bin": "40-45%",
+     "predicted": 0.427,
+     "actual": 0.0,
+     "n": 1
+    },
+    {
+     "bin": "45-50%",
+     "predicted": 0.458,
+     "actual": 0.0,
+     "n": 1
+    },
+    {
+     "bin": "50-55%",
+     "predicted": 0.52,
+     "actual": 0.286,
      "n": 7
     },
     {
@@ -133,159 +323,35 @@
     }
    ]
   },
-  "NCAAB": {
-   "n": 65,
-   "brier": 0.2495,
-   "log_loss": 0.6923,
-   "ece": 0.124,
-   "avg_predicted": 0.487,
-   "actual_rate": 0.385,
+  "NCAAF": {
+   "n": 7,
+   "brier": 0.2207,
+   "log_loss": 0.6313,
+   "ece": 0.46,
+   "avg_predicted": 0.483,
+   "actual_rate": 0.857,
    "buckets": [
     {
      "bin": "0-35%",
-     "predicted": 0.317,
-     "actual": 0.375,
-     "n": 8
-    },
-    {
-     "bin": "35-40%",
-     "predicted": 0.379,
-     "actual": 0.25,
-     "n": 4
+     "predicted": 0.298,
+     "actual": 0.0,
+     "n": 1
     },
     {
      "bin": "40-45%",
-     "predicted": 0.427,
-     "actual": 0.5,
-     "n": 6
-    },
-    {
-     "bin": "45-50%",
-     "predicted": 0.487,
-     "actual": 0.0,
-     "n": 1
-    },
-    {
-     "bin": "50-55%",
-     "predicted": 0.53,
-     "actual": 0.325,
-     "n": 40
-    },
-    {
-     "bin": "55-60%",
-     "predicted": 0.553,
-     "actual": 0.833,
-     "n": 6
-    }
-   ]
-  },
-  "NHL": {
-   "n": 12,
-   "brier": 0.2027,
-   "log_loss": 0.5957,
-   "ece": 0.139,
-   "avg_predicted": 0.368,
-   "actual_rate": 0.25,
-   "buckets": [
-    {
-     "bin": "0-35%",
-     "predicted": 0.318,
-     "actual": 0.25,
-     "n": 4
-    },
-    {
-     "bin": "35-40%",
-     "predicted": 0.378,
-     "actual": 0.167,
-     "n": 6
-    },
-    {
-     "bin": "40-45%",
-     "predicted": 0.414,
+     "predicted": 0.426,
      "actual": 1.0,
-     "n": 1
-    },
-    {
-     "bin": "45-50%",
-     "predicted": 0.46,
-     "actual": 0.0,
-     "n": 1
-    }
-   ]
-  },
-  "NBA": {
-   "n": 6,
-   "brier": 0.2387,
-   "log_loss": 0.6678,
-   "ece": 0.35,
-   "avg_predicted": 0.406,
-   "actual_rate": 0.667,
-   "buckets": [
-    {
-     "bin": "0-35%",
-     "predicted": 0.268,
-     "actual": 0.0,
-     "n": 1
-    },
-    {
-     "bin": "35-40%",
-     "predicted": 0.367,
-     "actual": 0.667,
-     "n": 3
-    },
-    {
-     "bin": "50-55%",
-     "predicted": 0.503,
-     "actual": 1.0,
-     "n": 1
-    },
-    {
-     "bin": "55-60%",
-     "predicted": 0.564,
-     "actual": 1.0,
-     "n": 1
-    }
-   ]
-  },
-  "NFL": {
-   "n": 3,
-   "brier": 0.2058,
-   "log_loss": 0.6007,
-   "ece": 0.433,
-   "avg_predicted": 0.433,
-   "actual_rate": 0.0,
-   "buckets": [
-    {
-     "bin": "0-35%",
-     "predicted": 0.338,
-     "actual": 0.0,
      "n": 2
     },
     {
-     "bin": "60-65%",
-     "predicted": 0.623,
-     "actual": 0.0,
-     "n": 1
-    }
-   ]
-  },
-  "NCAAF": {
-   "n": 2,
-   "brier": 0.2776,
-   "log_loss": 0.749,
-   "ece": 0.524,
-   "avg_predicted": 0.476,
-   "actual_rate": 1.0,
-   "buckets": [
-    {
-     "bin": "40-45%",
-     "predicted": 0.421,
+     "bin": "50-55%",
+     "predicted": 0.525,
      "actual": 1.0,
-     "n": 1
+     "n": 3
     },
     {
-     "bin": "50-55%",
-     "predicted": 0.531,
+     "bin": "65-100%",
+     "predicted": 0.654,
      "actual": 1.0,
      "n": 1
     }

@@ -495,8 +495,12 @@ def build_candidates(docs: dict, model_run: pd.DataFrame, now: dt.datetime, spor
                 r["daily_card_ok"] = True
                 r["daily_card_why"] = ""
             r["daily_card_control_ok"] = bool(r.get("market") != "moneyline" and not _why and r.get("gates_ok"))
-    except Exception:
-        pass
+    except Exception as e:
+        warns.append(f"daily_card_ok check failed: {type(e).__name__}: {e}"[:160])
+        for r in cands:
+            r.setdefault("daily_card_ok", False)
+            r.setdefault("daily_card_why", "daily card check error")
+            r.setdefault("daily_card_control_ok", False)
     return cands, exclusions, warns
 
 

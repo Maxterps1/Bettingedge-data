@@ -121,8 +121,16 @@ def test_prairie_view_spread_still_fails_its_own_existing_range_limit():
          "lines": [{"book": b, "via": "Action Network", "spread": f"Texas A&M Aggies {s:g}", "total": f"{t:g}"}
                    for b, s, t in rows]}
     assert source_merge.conflicting_markets(o) == {"total"}
+    # On a 36.5-pt blowout spread (>= 20 pts), a 1.0-pt book range is within the 1.5-pt large-spread limit;
+    # a 1.5-pt range still fails, and a 1.0-pt range on a normal (<20 pt) spread still fails.
     gate = pick_gates.gate_books("ncaab", "spread", o)
-    assert gate["status"] == "fail" and "on the spread" in gate["why"]
+    assert gate["status"] == "pass"
+    wide = copy.deepcopy(o)
+    wide["spread_range"] = "1.5"
+    assert pick_gates.gate_books("ncaab", "spread", wide)["status"] == "fail"
+    normal = copy.deepcopy(o)
+    normal["consensus_spread"] = "Texas A&M Aggies -5.5"
+    assert pick_gates.gate_books("ncaab", "spread", normal)["status"] == "fail"
     agreed = copy.deepcopy(o)
     agreed["spread_range"] = "0"
     for line in agreed["lines"]:

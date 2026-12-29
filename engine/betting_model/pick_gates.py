@@ -29,7 +29,7 @@ from __future__ import annotations
 
 import re
 
-from .source_merge import CONFLICT
+from .source_merge import CONFLICT, market_split_limit
 
 WORST_PRICE = -120.0          # "near -110": no worse than -120 (spreads and totals)
 ML_WORST_PRICE = -500.0       # daily-card moneyline trial: exclude favorites heavier than -500 (-500 allowed)
@@ -104,7 +104,7 @@ def gate_started(tip, now) -> dict:
     return _g("fail", "game started") if tip <= now else _g("pass")
 
 
-def gate_books(sport: str, market: str, odds_row: dict | None) -> dict:
+def gate_books(sport: str, market: str, odds_row: dict | None, line=None) -> dict:
     if not odds_row:
         return _g("fail", "no odds_check row for this game")
     status = str(odds_row.get("status") or "")
@@ -114,7 +114,10 @@ def gate_books(sport: str, market: str, odds_row: dict | None) -> dict:
             return _g("fail", status)
     mk = "total" if market == "total" else "spread"
     rng = _num(odds_row.get("total_range" if mk == "total" else "spread_range"))
-    thr = CONFLICT.get(sport, 1.0)
+    sp_mag = line
+    if sp_mag is None and mk == "spread":
+        sp_mag = _num(str(odds_row.get("consensus_spread") or "").rpartition(" ")[2])
+    thr = market_split_limit(sport, mk, sp_mag)
     if rng is not None and rng + 1e-9 >= thr:
         return _g("fail", f"books differ by {rng:g} on the {mk} (limit under {thr:g})")
     return _g("pass", f"status {status or 'n/a'}, {mk} range {rng:g}" if rng is not None else f"status {status or 'n/a'}")

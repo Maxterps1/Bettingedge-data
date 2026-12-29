@@ -444,6 +444,40 @@ def check_actions(items):
             add(items, "WARN", "actions", f"{name}: last {n} runs failed")
 
 
+def check_books(docs, items):
+    """Surface retired sportsbooks still appearing in live odds or active US books with unusually low coverage."""
+    oc = docs.get("odds_check.json") if isinstance(docs, dict) else None
+    games = (oc or {}).get("games") or []
+    if not games:
+        return
+    try:
+        from betting_model import actionnetwork as an
+        retired = set(getattr(an, "RETIRED_BOOKS", {}).values())
+        expected = {an.BOOKS[b] for b in getattr(an, "REAL_BOOKS", []) if b in an.BOOKS}
+    except Exception:
+        retired, expected = {"Unibet"}, set()
+    counts: dict[str, int] = {}
+    for g in games:
+        seen = set()
+        for l in g.get("lines") or []:
+            if isinstance(l, dict) and l.get("book"):
+                seen.add(str(l["book"]))
+        for b in seen:
+            counts[b] = counts.get(b, 0) + 1
+    for b in sorted(retired):
+        if counts.get(b, 0) > 0:
+            add(items, "WARN", "books", f"retired sportsbook {b} still appears on {counts[b]} live game(s) in odds_check.json")
+    if len(games) >= 20 and expected:
+        active_vals = sorted(counts.get(b, 0) for b in expected if counts.get(b, 0) > 0)
+        if active_vals:
+            med = active_vals[len(active_vals) // 2]
+            if med >= 10:
+                for b in sorted(expected):
+                    c = counts.get(b, 0)
+                    if c < max(2, int(med * 0.15)):
+                        add(items, "WARN", "books", f"US sportsbook {b} has very low live coverage ({c}/{len(games)} games vs median {med}); check if stale or exited US")
+
+
 def check_trial_alerts(docs, items):
     res = docs.get("results.json") if isinstance(docs, dict) else None
     alerts = ((res or {}).get("trials") or {}).get("alerts") or []
@@ -473,6 +507,7 @@ def main():
     check_calibration(items)
     check_monitor(items)
     check_learning(items)
+    check_books(docs, items)
     check_trial_alerts(docs, items)
     check_pregame(repo, items)
     check_actions(items)

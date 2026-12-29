@@ -32,6 +32,24 @@ PT = ZoneInfo("America/Los_Angeles")
 SPLIT_SPREAD = {"nba": 1.5, "ncaab": 1.5, "nhl": 1.0, "nfl": 1.5, "ncaaf": 2.0}
 SPLIT_TOTAL = {"nba": 2.0, "ncaab": 2.0, "nhl": 1.0, "nfl": 1.5, "ncaaf": 2.0}
 CONFLICT = {"nba": 1.0, "ncaab": 1.0, "nhl": 0.5, "nfl": 1.0, "ncaaf": 1.5}
+LARGE_SPREAD_PTS = 20.0
+
+
+def market_split_limit(sport: str, market: str, line=None) -> float:
+    """Shared book-split limit for odds_check status, pick_gates.gate_books, and early_picks.
+    Normal spreads/totals use CONFLICT[sport]. Very large spreads (|spread| >= 20 pts, e.g. NCAAB blowouts)
+    allow SPLIT_SPREAD[sport] (1.5 pts in basketball/NFL, 2.0 in NCAAF) so a normal 1-pt difference on a
+    30-pt spread is not treated as a book split."""
+    sp = str(sport or "").lower()
+    mk = "total" if str(market or "").lower() == "total" else "spread"
+    base = CONFLICT.get(sp, 1.0)
+    if mk == "spread" and sp in ("nba", "ncaab", "nfl", "ncaaf") and line is not None:
+        try:
+            if abs(float(line)) >= LARGE_SPREAD_PTS:
+                return max(base, SPLIT_SPREAD.get(sp, 1.5))
+        except (TypeError, ValueError):
+            pass
+    return base
 SPLIT_CONFLICT_PCT = 15
 ESPN_PATH = {"nba": "basketball/nba", "nhl": "hockey/nhl", "ncaab": "basketball/mens-college-basketball",
              "nfl": "football/nfl", "ncaaf": "football/college-football"}
@@ -400,6 +418,19 @@ def build(sport: str, d: dt.date, today: dt.date | None = None) -> list[dict]:
         if off:
             status = "books split"
             notes.append("books off the consensus: " + ", ".join(off))
+        # Keep odds_check status aligned with gate_books: never report "agree" when a market range hits the gate limit.
+        sp_lim = market_split_limit(sport, "spread", cons_sp)
+        tot_lim = market_split_limit(sport, "total", cons_tot)
+        if sp_rng + 1e-9 >= sp_lim:
+            if status == "agree":
+                status = "books split"
+            if not any("spread" in n for n in notes):
+                notes.append(f"books differ by {sp_rng:g} on the spread (limit under {sp_lim:g})")
+        if tot_rng + 1e-9 >= tot_lim:
+            if status == "agree":
+                status = "books split"
+            if not any("total" in n for n in notes):
+                notes.append(f"books differ by {tot_rng:g} on the total (limit under {tot_lim:g})")
         # Caesars is shown in its own box on the site while the table uses the consensus: say so when they differ
         cz = next((l for l in lines if l["book"] == "Caesars"), None)
         if cz:
@@ -651,9 +682,11 @@ def conflicting_markets(g: dict, sport: str | None = None) -> set[str] | None:
 
     # A legacy row may have lost its individual lines. Use the recorded range at the pick-gate limit.
     if not affected:
+        cons_sp = _finite(str(g.get("consensus_spread") or "").rpartition(" ")[2])
         for market in ("spread", "total"):
             rng = ranges[market]
-            if rng is not None and rng + 1e-9 >= CONFLICT.get(sport, 1.0):
+            lim = market_split_limit(sport, market, cons_sp if market == "spread" else None)
+            if rng is not None and rng + 1e-9 >= lim:
                 affected.add(market)
     if not affected and not public:
         return None

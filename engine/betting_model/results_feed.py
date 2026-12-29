@@ -137,6 +137,52 @@ def _select_recent(rows: list[dict], cap: int = RECENT_CAP) -> list[dict]:
     return chosen
 
 
+def build_market_groups() -> dict:
+    """Separate settled records (W-L-P, units, ROI, beat-the-close CLV) for Spreads & Totals vs Moneylines."""
+    import sqlite3
+    db = ROOT / "history" / "tracking.sqlite"
+    empty = lambda label: {"label": label, "plays": 0, "wins": 0, "losses": 0, "pushes": 0,
+                           "units": "+0.00", "roi": "+0.0%", "clv_pct": "", "clv_plays": 0}
+    out = {
+        "daily_picks": {"spreads_totals": empty("Daily picks — spreads & totals"),
+                        "moneylines": empty("Daily picks — moneylines (trial)")},
+        "flagged_plays": {"spreads_totals": empty("Flagged plays — spreads & totals"),
+                          "moneylines": empty("Flagged plays — moneylines")},
+    }
+    if not db.exists():
+        return out
+    try:
+        con = sqlite3.connect(db)
+        rows = con.execute(
+            "SELECT source, market, result, units, clv FROM tracked "
+            "WHERE source IN ('daily_pick', 'locksai_flag') AND result IN ('W', 'L', 'P')"
+        ).fetchall()
+        con.close()
+    except Exception:
+        return out
+    buckets: dict[tuple[str, str], list] = {}
+    for src, mkt, res, u, clv in rows:
+        cat = "daily_picks" if src == "daily_pick" else "flagged_plays"
+        grp = "moneylines" if str(mkt or "").lower() == "moneyline" else "spreads_totals"
+        buckets.setdefault((cat, grp), []).append((res, float(u or 0.0), clv))
+    for (cat, grp), items in buckets.items():
+        w = sum(1 for r, _, _ in items if r == "W")
+        l = sum(1 for r, _, _ in items if r == "L")
+        p = sum(1 for r, _, _ in items if r == "P")
+        n = w + l + p
+        units = sum(u for _, u, _ in items)
+        clvs = [c for _, _, c in items if c is not None]
+        clv_pos = sum(1 for c in clvs if c > 0)
+        out[cat][grp].update({
+            "plays": n, "wins": w, "losses": l, "pushes": p,
+            "units": f"{units:+.2f}",
+            "roi": f"{100.0 * units / n:+.1f}%" if n else "+0.0%",
+            "clv_pct": f"{100.0 * clv_pos / len(clvs):.0f}%" if clvs else "",
+            "clv_plays": len(clvs),
+        })
+    return out
+
+
 def build_results(today: dt.date) -> tuple[dict, dict]:
     summ = tracking.summary(today)
     pb, n_live = playbook_rows()
@@ -148,6 +194,7 @@ def build_results(today: dt.date) -> tuple[dict, dict]:
            "clv_avg": summ["clv_avg"], "recent": recent,
            "lessons": lessons(summ, pb, recal, inj), "move_playbook": pb[:80],
            "record_label": record_label(summ), "records": build_records(summ),
+           "market_groups": build_market_groups(),
            "open_bet_alerts": open_bet_alerts()}
     try:                                   # 2026-12-15: per-sport + combined records, CLV %, sized units, status
         from . import scorecard

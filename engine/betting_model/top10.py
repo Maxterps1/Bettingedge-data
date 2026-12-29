@@ -498,7 +498,9 @@ def build(repo: Path | str, now: dt.datetime | None = None, model_run: pd.DataFr
         return play
 
     plays = []
+    ml_plays = []
     seen_games = set()
+    seen_ml_games = set()
     for r in cands:
         sp = txt(r.get("sport_up") or r.get("sport")).lower()
         key = (sp, bb.norm(r.get("matchup", "")))
@@ -508,8 +510,13 @@ def build(repo: Path | str, now: dt.datetime | None = None, model_run: pd.DataFr
         tip = bb.parse_ts(g.get("tip_time"))
         if tip is None or tip <= now or tip.astimezone(PT).date().isoformat() not in days:
             continue
-        plays.append(serialize(r, g, True))
-        seen_games.add(key)
+        item = serialize(r, g, True)
+        if txt(r.get("market")).lower() == "moneyline":
+            ml_plays.append(item)
+            seen_ml_games.add(key)
+        else:
+            plays.append(item)
+            seen_games.add(key)
 
     # Fill thin slates and sport filters with other games, always marked Skip because best_bets did not select them.
     excl = {}
@@ -623,15 +630,59 @@ def build(repo: Path | str, now: dt.datetime | None = None, model_run: pd.DataFr
         v = shown_value(p)
         return v if v is not None else -999.0
 
-    def order_for(flag):
-        ranked = sorted(plays, key=lambda p: (not p[flag], -shown(p), p["tip_time"], p["game"], p["selection"]))
-        return ranked
+    # Keep published daily picks from today's picks.json visible as skips if they later stop qualifying.
+    picks_doc = load(repo, "picks")
+    if txt(picks_doc.get("date")) == today.isoformat():
+        for grp_key, target_list in (("picks", plays), ("moneylines", ml_plays)):
+            for pub in picks_doc.get(grp_key) or []:
+                if not isinstance(pub, dict):
+                    continue
+                pub_game = txt(pub.get("game"))
+                pub_sp = txt(pub.get("sport")).upper()
+                pub_tip = bb.parse_ts(pub.get("tip_time"))
+                if not pub_game or (pub_tip is not None and pub_tip <= now):
+                    continue
+                match = next((x for x in target_list if x["sport"] == pub_sp and bb.norm(x["game"]) == bb.norm(pub_game)), None)
+                if match is not None:
+                    match["published_today"] = True
+                    if not match.get("qualified"):
+                        match["label"] = "Published pick — now skipped"
+                else:
+                    pub_sel = clean(txt(pub.get("pick")))
+                    pub_line = txt(pub.get("line"))
+                    is_ml = grp_key == "moneylines" or pub_line.upper() == "ML"
+                    skip_why = "Published earlier today, but line or price movement means it no longer clears every check."
+                    target_list.append({
+                        "sport": pub_sp, "game": pub_game,
+                        "tip_time": pub_tip.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") if pub_tip else "",
+                        "selection": pub_sel, "market": "Moneyline" if is_ml else ("Total" if pub_sel.lower().startswith(("over ", "under ")) else "Spread"),
+                        "price": txt(pub.get("price")), "book": clean(txt(pub.get("book"))),
+                        "qualified": False, "published_today": True,
+                        "label": "Published pick — now skipped", "control_qualified": False,
+                        "primary": False, "negative_value": False, "score": None,
+                        "confidence": clean(txt(pub.get("confidence"))) or "Low",
+                        "model_probability": None, "market_probability": None, "blended_probability": None,
+                        "calibrated_probability": None, "ev": None, "calibrated_ev": None,
+                        "model_rank": None, "control_rank": None, "full_model": True,
+                        "reasons": [skip_why], "warnings": [], "risks": [], "signals": [],
+                        "other_models": "", "kenpom": "", "sources": [],
+                        "value": None, "value_label": "Value unavailable", "thin": False,
+                        "summary": skip_why, "details": [skip_why],
+                    })
 
-    current = order_for("qualified")
-    plays = current
+    def order_group(items, flag):
+        return sorted(items, key=lambda p: (not p[flag], not p.get("published_today", False), -shown(p), p["tip_time"], p["game"], p["selection"]))
+
+    plays = order_group(plays, "qualified")
     for i, p in enumerate(plays, 1):
         p["model_order"] = i
-    for i, p in enumerate(order_for("control_qualified"), 1):
+    for i, p in enumerate(order_group(plays, "control_qualified"), 1):
+        p["control_order"] = i
+
+    ml_plays = order_group(ml_plays, "qualified")
+    for i, p in enumerate(ml_plays, 1):
+        p["model_order"] = i
+    for i, p in enumerate(order_group(ml_plays, "control_qualified"), 1):
         p["control_order"] = i
 
     source_rows = (load(repo, "health").get("sources") or [])
@@ -652,6 +703,7 @@ def build(repo: Path | str, now: dt.datetime | None = None, model_run: pd.DataFr
         "stale": bool(core_stale),
         "notice": ("Some information is out of date: " + ", ".join(core_stale) + ". Check current lines before betting.") if core_stale else "",
         "plays": plays,
+        "moneylines": ml_plays,
         "sources": sources,
     }
 

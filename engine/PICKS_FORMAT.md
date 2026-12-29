@@ -11,9 +11,13 @@ The site already shows the pick and the line. Put the team and the number in `pi
 {
   "date": "2026-12-03",
   "updated_at": "2026-12-03T18:34:17Z",
-  "picks": [ ]
+  "picks": [ ],
+  "moneylines": [ ]
 }
 ```
+
+- `picks` holds up to 4 spreads and totals.
+- `moneylines` (optional array, trial) holds up to 2 moneyline plays (`-500` to `+300`), ranked separately by EV so they never take spread/total slots.
 
 - `date` is the Pacific calendar date (`YYYY-MM-DD`).
 - `updated_at` is UTC with a trailing `Z`.
@@ -26,7 +30,7 @@ The site already shows the pick and the line. Put the team and the number in `pi
 | `game` | Away at Home (use " at ", not "@") | `"South Dakota Coyotes at North Florida Ospreys"` |
 | `tip_time` | Pacific ISO with offset | `"2026-12-03T16:00-08:00"` |
 | `pick` | Team and the number once. Moneyline: team only. Never "Team -1.5 -1.5" and never append the book or price. | `"North Florida Ospreys -1.5"` |
-| `line` | The number only. Empty string for a moneyline. Use a leading + when the side is getting points. | `"-1.5"`, `"+1.5"`, `"-1"`, `""` |
+| `line` | The number only, or `"ML"` for a moneyline. Use a leading + when the side is getting points. | `"-1.5"`, `"+1.5"`, `"-1"`, `"ML"` |
 | `price` | American price only. No book, no time, no extra numbers. | `"-110"`, `"+165"` |
 | `book` | The book that price came from. Caesars when it is available; otherwise the book you used. | `"Caesars"` |
 | `checked_at` | Clock time in Pacific, with "PT". | `"10:24 AM PT"` |

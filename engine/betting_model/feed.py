@@ -23,7 +23,7 @@ SPORT_LABEL = {"nba": "NBA", "nhl": "NHL", "ncaab": "NCAAB", "nfl": "NFL", "ncaa
 
 PICK_KEYS = ["sport", "game", "tip_time", "pick", "line", "price", "book", "checked_at", "confidence", "edge", "reasoning", "risk"]
 PICK_OPTIONAL = ["units", "sharp_signal", "bet_timing", "trial_features", "signal_notes", "recommended_units", "staking_note"]   # 2026-12-15/16: optional, after PICK_KEYS, in this order (PICKS_FORMAT.md)
-RESULTS_OPTIONAL = ("scorecard", "trials", "model_compare", "timing_guide", "market_study", "calibration", "pinnacle_anchor", "clv_scorecard")            # 2026-12-15: optional trailing results.json keys (PICKS_FORMAT.md)
+RESULTS_OPTIONAL = ("scorecard", "trials", "model_compare", "timing_guide", "market_study", "calibration", "pinnacle_anchor", "clv_scorecard", "market_groups")            # 2026-12-15: optional trailing results.json keys (PICKS_FORMAT.md)
 PREGAME_KEYS = ["date", "sport", "game", "pick", "tip_time", "status", "reason", "checked_at"]
 FLAG_KEYS = ["sport", "game", "model_line", "market_line", "gap", "note"]
 GAME_KEYS = ["sport", "game", "tip_time", "locksai_margin", "locksai_total", "locksai_win_prob_home",
@@ -394,30 +394,33 @@ def validate(name: str, doc: dict) -> list[str]:
     if name == "picks":
         _check(re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(doc.get("date", ""))) is not None, "picks: date", e)
         _check(isinstance(doc.get("picks"), list), "picks: picks list", e)
-        for i, p in enumerate(doc.get("picks", [])):
-            _check(list(p)[:len(PICK_KEYS)] == PICK_KEYS and list(p)[len(PICK_KEYS):] == [k for k in PICK_OPTIONAL if k in p],
-                   f"picks[{i}]: keys {list(p)}", e)
-            _check(p.get("bet_timing", "") in ("now", "wait", ""), f"picks[{i}]: bet_timing", e)
-            _check("trial_features" not in p or (isinstance(p["trial_features"], str) and re.fullmatch(r"[a-z0-9_]+(,[a-z0-9_]+)*", p["trial_features"]) is not None),
-                   f"picks[{i}]: trial_features comma list", e)
-            _check("signal_notes" not in p or (isinstance(p["signal_notes"], str) and plain(p["signal_notes"]) == p["signal_notes"]
-                                               and len(p["signal_notes"]) <= 280 and "..." not in p["signal_notes"]),
-                   f"picks[{i}]: signal_notes plain text, 280 max", e)
-            _check("units" not in p or re.fullmatch(r"|\d+(?:\.\d+)?", str(p.get("units"))) is not None, f"picks[{i}]: units", e)
-            _check("recommended_units" not in p or re.fullmatch(r"\d+(?:\.\d+)?", str(p.get("recommended_units"))) is not None,
-                   f"picks[{i}]: recommended_units", e)
-            _check("staking_note" not in p or (isinstance(p["staking_note"], str) and plain(p["staking_note"]) == p["staking_note"]
-                                             and len(p["staking_note"]) <= 280), f"picks[{i}]: staking_note", e)
-            _check("sharp_signal" not in p or (isinstance(p["sharp_signal"], str) and plain(p["sharp_signal"]) == p["sharp_signal"]),
-                   f"picks[{i}]: sharp_signal plain text", e)
-            _check(isinstance(p.get("price"), str) and re.fullmatch(r"[+-]\d+", str(p.get("price") or "")), f"picks[{i}]: price", e)
-            _check(isinstance(p.get("line"), str) and re.fullmatch(r"|ML|[+-]?\d+(?:\.\d+)?", str(p.get("line") or "")), f"picks[{i}]: line", e)
-            for k in ("sport", "game", "pick", "book", "checked_at", "confidence", "edge", "reasoning", "risk"):
-                _check(isinstance(p.get(k), str) and plain(p[k]) == p[k], f"picks[{i}]: {k} plain text", e)
-            for k in ("edge", "reasoning", "risk"):
-                _check(len(p.get(k) or "") <= 280, f"picks[{i}]: {k} length", e)
-                _check("..." not in (p.get(k) or ""), f"picks[{i}]: {k} ellipsis", e)
-            _check("PT" in (p.get("checked_at") or ""), f"picks[{i}]: checked_at PT", e)
+        if "moneylines" in doc:
+            _check(isinstance(doc.get("moneylines"), list), "picks: moneylines list", e)
+        for grp_name in ("picks", "moneylines"):
+            for i, p in enumerate(doc.get(grp_name, []) or []):
+                _check(list(p)[:len(PICK_KEYS)] == PICK_KEYS and list(p)[len(PICK_KEYS):] == [k for k in PICK_OPTIONAL if k in p],
+                       f"{grp_name}[{i}]: keys {list(p)}", e)
+                _check(p.get("bet_timing", "") in ("now", "wait", ""), f"{grp_name}[{i}]: bet_timing", e)
+                _check("trial_features" not in p or (isinstance(p["trial_features"], str) and re.fullmatch(r"[a-z0-9_]+(,[a-z0-9_]+)*", p["trial_features"]) is not None),
+                       f"{grp_name}[{i}]: trial_features comma list", e)
+                _check("signal_notes" not in p or (isinstance(p["signal_notes"], str) and plain(p["signal_notes"]) == p["signal_notes"]
+                                                   and len(p["signal_notes"]) <= 280 and "..." not in p["signal_notes"]),
+                       f"{grp_name}[{i}]: signal_notes plain text, 280 max", e)
+                _check("units" not in p or re.fullmatch(r"|\d+(?:\.\d+)?", str(p.get("units"))) is not None, f"{grp_name}[{i}]: units", e)
+                _check("recommended_units" not in p or re.fullmatch(r"\d+(?:\.\d+)?", str(p.get("recommended_units"))) is not None,
+                       f"{grp_name}[{i}]: recommended_units", e)
+                _check("staking_note" not in p or (isinstance(p["staking_note"], str) and plain(p["staking_note"]) == p["staking_note"]
+                                                 and len(p["staking_note"]) <= 280), f"{grp_name}[{i}]: staking_note", e)
+                _check("sharp_signal" not in p or (isinstance(p["sharp_signal"], str) and plain(p["sharp_signal"]) == p["sharp_signal"]),
+                       f"{grp_name}[{i}]: sharp_signal plain text", e)
+                _check(isinstance(p.get("price"), str) and re.fullmatch(r"[+-]\d+", str(p.get("price") or "")), f"{grp_name}[{i}]: price", e)
+                _check(isinstance(p.get("line"), str) and re.fullmatch(r"|ML|[+-]?\d+(?:\.\d+)?", str(p.get("line") or "")), f"{grp_name}[{i}]: line", e)
+                for k in ("sport", "game", "pick", "book", "checked_at", "confidence", "edge", "reasoning", "risk"):
+                    _check(isinstance(p.get(k), str) and plain(p[k]) == p[k], f"{grp_name}[{i}]: {k} plain text", e)
+                for k in ("edge", "reasoning", "risk"):
+                    _check(len(p.get(k) or "") <= 280, f"{grp_name}[{i}]: {k} length", e)
+                    _check("..." not in (p.get(k) or ""), f"{grp_name}[{i}]: {k} ellipsis", e)
+                _check("PT" in (p.get("checked_at") or ""), f"{grp_name}[{i}]: checked_at PT", e)
     elif name == "model":
         _check(doc.get("model") == MODEL_NAME, "model: name", e)
         r = doc.get("record", {})

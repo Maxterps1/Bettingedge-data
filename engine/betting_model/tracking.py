@@ -221,7 +221,7 @@ def import_picks(today: dt.date) -> dict:
     cache = {}
     files = _pick_files()
     box_dates = {str(d.get("date") or f[:10]) for f, d in files
-                 if isinstance(d, dict) and d.get("picks") and pick_origin(f, d) == "locksai-box" and not f.startswith("picks.json")
+                 if isinstance(d, dict) and (d.get("picks") or d.get("moneylines")) and pick_origin(f, d) == "locksai-box" and not f.startswith("picks.json")
                  and "_" not in Path(f).stem}
     for fname, doc in files:
         stats["files"] += 1
@@ -234,7 +234,7 @@ def import_picks(today: dt.date) -> dict:
         if origin == "github-backup" and date in box_dates:
             stats["skipped_backup"] = stats.get("skipped_backup", 0) + 1
             continue
-        for p in doc.get("picks", []) or []:
+        for p in list(doc.get("picks") or []) + list(doc.get("moneylines") or []):
             stats["picks"] += 1
             sport = SPORT_KEYS.get(str(p.get("sport", "")).upper(), str(p.get("sport", "")).lower())
             if sport not in ("nba", "nhl", "ncaab", "nfl", "ncaaf"):

@@ -26,6 +26,38 @@ from . import market_rules, scorecard, sizing
 
 ROOT = Path(__file__).resolve().parent.parent
 STATE = ROOT / "history" / "trials_state.json"
+ALERTS_FILE = ROOT / "history" / "trial_alerts.json"
+ALERT_KEEP_DAYS = 2
+
+
+def _persist_alerts(new_alerts: list[dict], today_d: dt.date, write_state: bool = True) -> list[dict]:
+    """Keep trial alerts durable for ALERT_KEEP_DAYS days so hourly runs cannot consume an alert before nightly sees it."""
+    saved: list[dict] = []
+    try:
+        if ALERTS_FILE.exists():
+            raw = json.loads(ALERTS_FILE.read_text())
+            if isinstance(raw, list):
+                saved = [a for a in raw if isinstance(a, dict)]
+    except Exception:
+        saved = []
+    merged: dict[tuple[str, str, str], dict] = {}
+    for a in saved + list(new_alerts or []):
+        at = str(a.get("at") or today_d.isoformat())
+        try:
+            age = (today_d - dt.date.fromisoformat(at[:10])).days
+        except ValueError:
+            age = 0
+        if 0 <= age <= ALERT_KEEP_DAYS:
+            k = (str(a.get("key", "")), str(a.get("kind", "")), at[:10])
+            merged[k] = dict(a, at=at[:10])
+    out = sorted(merged.values(), key=lambda x: (x.get("at", ""), x.get("key", "")), reverse=True)
+    if write_state and (new_alerts or len(out) != len(saved)):
+        try:
+            ALERTS_FILE.parent.mkdir(exist_ok=True)
+            ALERTS_FILE.write_text(json.dumps(out, indent=1) + "\n")
+        except OSError:
+            pass
+    return out
 MODEL_VERSION = "locksAI 2026-12-15 (trial: edge sizing, learned per-sport gates, 2-4 leg parlay rules, market-behavior rules)"
 SINCE = "2026-12-15"
 FREEZE_UNTIL = "2026-12-29"   # owner-approved trial freeze (2026-12-15): no new model trials until this date, except prob_calibration
@@ -266,6 +298,7 @@ def build(today: dt.date | None = None, write_state: bool = True) -> tuple[dict,
     trials = {"model_version": MODEL_VERSION,
               "note": note,
               "items": [{k: v for k, v in i.items() if v is not None} for i in items]}
+    alerts = _persist_alerts(alerts, today_d, write_state=write_state)
     if alerts:
         trials["alerts"] = alerts
     if freeze:

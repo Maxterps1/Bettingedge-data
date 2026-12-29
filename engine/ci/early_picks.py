@@ -233,8 +233,12 @@ def house_rule_reason(r: dict, odds_row: dict | None, now: dt.datetime) -> str |
     return None
 
 
+MAX_ML_PICKS = 2   # separate daily-card cap for moneylines (trial) so they never take spread/total slots
+
+
 def build(repo: Path, now: dt.datetime, max_n: int = 4, card: str = "midnight", docs: dict | None = None,
-          run=None, skipped: list | None = None, use_gates: bool = True, report: dict | None = None) -> dict:
+          run=None, skipped: list | None = None, use_gates: bool = True, report: dict | None = None,
+          max_ml: int = MAX_ML_PICKS) -> dict:
     """use_gates=False reproduces the card before the 2026-12-08 cross-check gates (kept for before/after comparisons).
     report (optional dict) is filled with the candidates, why each skipped play was skipped, and an honest note."""
     if docs is None:
@@ -267,33 +271,55 @@ def build(repo: Path, now: dt.datetime, max_n: int = 4, card: str = "midnight", 
             skipped.append((r["matchup"], pick_gates.short_fail(active_gates)))
             continue
         passed.append(r)
-    # Moneylines, spreads, and totals stay ranked together by payout-aware expected value (calibrated when live)
-    kept, dropped = pick_gates.select_one_per_game(passed, max_n)      # one pick per game, no same-game correlated pair
-    skipped.extend(dropped)
-    note = ""
-    if use_gates and len(kept) < max_n:
-        note = (f"Only {len(kept)} of up to {max_n} plays passed every cross-check today, so this card is short on purpose."
-                if kept else "")
+    # Separate spreads/totals (up to max_n) from moneylines (up to max_ml) so moneylines never take spread/total slots
+    # and k=0.1 spread shrinkage never distorts cross-market ranking. Each group is ranked by EV within its own group.
+    passed_st = [r for r in passed if r.get("market") != "moneyline"]
+    passed_ml = [r for r in passed if r.get("market") == "moneyline"]
+    kept_st, dropped_st = pick_gates.select_one_per_game(passed_st, max_n)
+    st_games = {" ".join(str(r["matchup"]).lower().split()) for r in kept_st}
+    ml_eligible = []
+    for r in passed_ml:
+        if " ".join(str(r["matchup"]).lower().split()) in st_games:
+            skipped.append((r["matchup"], "already on spread/total card (one pick per game)"))
+        else:
+            ml_eligible.append(r)
+    kept_ml, dropped_ml = pick_gates.select_one_per_game(ml_eligible, max_ml)
+    skipped.extend(dropped_st)
+    skipped.extend(dropped_ml)
+    kept = kept_st + kept_ml
+    note_st = ""
+    if use_gates and len(kept_st) < max_n:
+        note_st = (f"Only {len(kept_st)} of up to {max_n} spread/total plays passed every cross-check today, so this card is short on purpose."
+                   if kept_st else "")
+    note_ml = ""
+    if use_gates and ml_live and len(kept_ml) < max_ml and kept_ml:
+        note_ml = f"Only {len(kept_ml)} of up to {max_ml} moneyline plays passed every cross-check today."
     pub_by = {" ".join(str(g.get("game", "")).replace(" @ ", " at ").lower().split()): g
               for g in (docs.get("public") or {}).get("games", [])}
-    picks = []
-    for r in kept:
-        p = to_pick(r, now, note, pub_by.get(" ".join(str(r["matchup"]).lower().split())))
+    picks, moneylines = [], []
+    for r in kept_st:
+        p = to_pick(r, now, note_st, pub_by.get(" ".join(str(r["matchup"]).lower().split())))
         if p:
             if r["market"] == "total" and p["confidence"] != "Low":
                 p["confidence"] = "Low"          # totals and overs: Low confidence at most
             picks.append(p)
+    for r in kept_ml:
+        p = to_pick(r, now, note_ml, pub_by.get(" ".join(str(r["matchup"]).lower().split())))
+        if p:
+            moneylines.append(p)
     for w in warns:
         print("warning:", w)
     if report is not None:
-        report.update({"date": today, "card": card, "candidates": len(cands), "kept": len(picks), "control_passed": control_passed_n, "trial_passed": len(passed),
+        report.update({"date": today, "card": card, "candidates": len(cands), "kept": len(picks) + len(moneylines),
+                       "kept_spreads_totals": len(picks), "kept_moneylines": len(moneylines),
+                       "control_passed": control_passed_n, "trial_passed": len(passed),
                        "skipped": [{"game": g, "why": w} for g, w in skipped],
-                       "note": note or (f"No play passed every cross-check; the card is empty on purpose (nothing forced)."
-                                        if use_gates and not picks else ""),
+                       "note": note_st or note_ml or (f"No play passed every cross-check; the card is empty on purpose (nothing forced)."
+                                                      if use_gates and not picks and not moneylines else ""),
                        "gates": {r["matchup"]: {k: v["status"] for k, v in (r.get("gates") or {}).items()} for r in kept}})
     doc = {"date": today, "updated_at": now.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-           "picks": picks, "source": SOURCE, "card": card}
-    if not picks:                       # 2026-12-15: clean "nothing worth betting" card (PICKS_FORMAT.md no_bet_note)
+           "picks": picks, "moneylines": moneylines, "source": SOURCE, "card": card}
+    if not picks and not moneylines:    # 2026-12-15: clean "nothing worth betting" card (PICKS_FORMAT.md no_bet_note)
         doc["no_bet_note"] = ("Nothing worth betting on this card: no play cleared every check. "
                               "locksAI does not force picks; passing is a normal, good result.")
     return doc

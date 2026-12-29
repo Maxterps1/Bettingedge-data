@@ -134,7 +134,9 @@ def range_split_reason(odds_row: dict | None, sport: str, market: str) -> str | 
     if market == "total":
         key, thr = "total_range", TOTAL_SPLIT_RANGE.get(str(sport).lower(), 1.5)
     elif market == "spread":
-        key, thr = "spread_range", SPREAD_SPLIT_RANGE
+        from betting_model.source_merge import market_split_limit
+        sp_mag = _num(str(odds_row.get("consensus_spread") or "").rpartition(" ")[2])
+        key, thr = "spread_range", max(SPREAD_SPLIT_RANGE, market_split_limit(sport, "spread", sp_mag))
     else:
         return None
     rng = _num(odds_row.get(key))
