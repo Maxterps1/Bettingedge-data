@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T06:16:49Z",
+  "updated_at": "2026-12-29T07:25:32Z",
   "note": "Week-ahead tracking, separate from games.json: games after tomorrow (UFC cards up to four weeks out) with the line when first seen, the opener where Action Network has one, the current line and locksAI's number where the model can make one. Books post NBA, NHL and NCAAB lines only a day or so ahead, so those sports mostly appear only once their lines are up. Information only, not picks. locksAI numbers for games more than a day out leave out injury and goalie news, and the football model has no injury model.",
   "horizon_days": {
     "NFL": "7",
@@ -481,8 +481,8 @@
       "from": "Louisiana Tech Bulldogs -3.5",
       "to": "Louisiana Tech Bulldogs +10.5",
       "change": "+14 pts toward Memphis Tigers",
-      "why": "sharp-money signal (money % well above tickets % on that side)",
-      "public_vs_sharp": "Spread: 59% of tickets and 81% of money on Memphis Tigers (money heavier than tickets: bigger bettors agree)",
+      "why": "sharp-money signal (money % well above tickets % on that side); public side (most tickets are on the side the line moved toward)",
+      "public_vs_sharp": "Spread: 60% of tickets and 81% of money on Memphis Tigers (money heavier than tickets: bigger bettors agree)",
       "model_view": "locksAI has Louisiana Tech Bulldogs +0.1 (market +10.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "5"
@@ -512,7 +512,7 @@
       "to": "Auburn Tigers -11.5",
       "change": "-10 pts toward Auburn Tigers",
       "why": "sharp-money signal (money % well above tickets % on that side); public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 60% of tickets and 93% of money on Auburn Tigers (money heavier than tickets: bigger bettors agree)",
+      "public_vs_sharp": "Spread: 61% of tickets and 92% of money on Auburn Tigers (money heavier than tickets: bigger bettors agree)",
       "model_view": "locksAI has Auburn Tigers +1.2 (market -11.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -557,7 +557,7 @@
       "to": "66.5",
       "change": "+9 pts toward the over",
       "why": "sharp-money signal (money % well above tickets % on that side)",
-      "public_vs_sharp": "Total: 41% of tickets and 70% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "public_vs_sharp": "Total: 41% of tickets and 69% of money on the over (money heavier than tickets: bigger bettors lean the over)",
       "model_view": "locksAI total 61.7; it is against the move (under side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
@@ -587,7 +587,7 @@
       "to": "Wisconsin Badgers 42% win chance (no-vig)",
       "change": "+34% relative toward Wisconsin Badgers",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Moneyline: 96% of tickets and 37% of money on Oklahoma Sooners (tickets heavier than money: bigger bettors lean Wisconsin Badgers)",
+      "public_vs_sharp": "Moneyline: 96% of tickets and 38% of money on Oklahoma Sooners (tickets heavier than money: bigger bettors lean Wisconsin Badgers)",
       "model_view": "locksAI Wisconsin Badgers 46% vs market 42%; locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "5"
@@ -602,7 +602,7 @@
       "to": "Ole Miss Rebels -1.5",
       "change": "-4 pts toward Ole Miss Rebels",
       "why": "sharp-money signal (money % well above tickets % on that side); public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 62% of tickets and 93% of money on Ole Miss Rebels (money heavier than tickets: bigger bettors agree)",
+      "public_vs_sharp": "Spread: 63% of tickets and 94% of money on Ole Miss Rebels (money heavier than tickets: bigger bettors agree)",
       "model_view": "locksAI has Ole Miss Rebels -0.6 (market -1.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
@@ -617,7 +617,7 @@
       "to": "45.5",
       "change": "-6 pts toward the under",
       "why": "sharp-money signal (money % well above tickets % on that side)",
-      "public_vs_sharp": "Total: 49% of tickets and 4% of money on the over (tickets heavier than money: bigger bettors lean the under)",
+      "public_vs_sharp": "Total: 48% of tickets and 4% of money on the over (tickets heavier than money: bigger bettors lean the under)",
       "model_view": "No locksAI projection for this game yet",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "4"
@@ -632,7 +632,7 @@
       "to": "UCLA Bruins -7.5",
       "change": "-3 pts toward UCLA Bruins",
       "why": "sharp-money signal (money % well above tickets % on that side); public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 62% of tickets and 81% of money on UCLA Bruins (money heavier than tickets: bigger bettors agree)",
+      "public_vs_sharp": "Spread: 62% of tickets and 80% of money on UCLA Bruins (money heavier than tickets: bigger bettors agree)",
       "model_view": "locksAI has UCLA Bruins -5.5 (market -7.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
@@ -654,6 +654,21 @@
     },
     {
       "sport": "NCAAF",
+      "game": "USC Trojans at Ole Miss Rebels",
+      "detected_at": "Dec 28, 5:53 PM PT",
+      "tip_time": "2026-12-31T12:45-08:00",
+      "market": "moneyline",
+      "from": "Ole Miss Rebels 44% win chance (no-vig)",
+      "to": "Ole Miss Rebels 53% win chance (no-vig)",
+      "change": "+20% relative toward Ole Miss Rebels",
+      "why": "sharp-money signal (money % well above tickets % on that side)",
+      "public_vs_sharp": "Moneyline: 50% of tickets and 76% of money on Ole Miss Rebels (money heavier than tickets: bigger bettors agree)",
+      "model_view": "locksAI Ole Miss Rebels 52% vs market 53%; locksAI is against the move",
+      "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
+      "days_ahead": "3"
+    },
+    {
+      "sport": "NCAAF",
       "game": "Louisville Cardinals at Auburn Tigers",
       "detected_at": "Dec 10, 12:06 AM PT",
       "tip_time": "2026-12-30T08:30-08:00",
@@ -662,25 +677,10 @@
       "to": "49.5",
       "change": "-4 pts toward the under",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 63% of tickets and 73% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "public_vs_sharp": "Total: 63% of tickets and 74% of money on the over (money heavier than tickets: bigger bettors lean the over)",
       "model_view": "locksAI total 56.8; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
-    },
-    {
-      "sport": "NCAAF",
-      "game": "USC Trojans at Ole Miss Rebels",
-      "detected_at": "Dec 28, 5:53 PM PT",
-      "tip_time": "2026-12-31T12:45-08:00",
-      "market": "moneyline",
-      "from": "Ole Miss Rebels 44% win chance (no-vig)",
-      "to": "Ole Miss Rebels 53% win chance (no-vig)",
-      "change": "+18% relative toward Ole Miss Rebels",
-      "why": "sharp-money signal (money % well above tickets % on that side)",
-      "public_vs_sharp": "Moneyline: 50% of tickets and 76% of money on Ole Miss Rebels (money heavier than tickets: bigger bettors agree)",
-      "model_view": "locksAI Ole Miss Rebels 52% vs market 53%; locksAI is against the move",
-      "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
-      "days_ahead": "3"
     },
     {
       "sport": "NCAAF",
@@ -692,7 +692,7 @@
       "to": "Kentucky Wildcats -4.5",
       "change": "-2 pts toward Kentucky Wildcats",
       "why": "sharp-money signal (money % well above tickets % on that side); public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 66% of tickets and 80% of money on Kentucky Wildcats (money heavier than tickets: bigger bettors agree)",
+      "public_vs_sharp": "Spread: 66% of tickets and 81% of money on Kentucky Wildcats (money heavier than tickets: bigger bettors agree)",
       "model_view": "locksAI has Kentucky Wildcats -0.6 (market -4.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -707,7 +707,7 @@
       "to": "42.5",
       "change": "-3 pts toward the under",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 78% of tickets and 84% of money on the over",
+      "public_vs_sharp": "Total: 77% of tickets and 84% of money on the over",
       "model_view": "locksAI total 49.7; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
