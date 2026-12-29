@@ -33,6 +33,7 @@ import json
 import os
 import subprocess
 import re
+import sys
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -437,6 +438,23 @@ def main() -> int:
             print(f"guard: model.json lost its totals_leans section; restored it from {a.ref}")
         if changed:
             _atomic_write(p, json.dumps(new, indent=2, ensure_ascii=False) + "\n")
+    # Last check before publishing, including feeds restored from an older copy.
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from betting_model.feed import fix_moves_public_text
+    from betting_model.source_merge import reconcile_published_odds
+    fixed = fix_moves_public_text(repo)
+    op = repo / "odds_check.json"
+    if op.exists():
+        raw = op.read_text()
+        doc = json.loads(raw)
+        n = reconcile_published_odds(doc)
+        if n:
+            m = re.search(r"\n( +)\"", raw)
+            _atomic_write(op, json.dumps(doc, indent=len(m.group(1)) if m else 1, ensure_ascii=False) +
+                          ("\n" if raw.endswith("\n") else ""))
+            fixed += n
+    if fixed:
+        print(f"guard: corrected {fixed} move explanations or odds checks")
     return 0
 
 

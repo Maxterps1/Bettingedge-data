@@ -102,15 +102,16 @@ def pct(v):
     return "" if v is None or pd.isna(v) else f"{int(round(float(v)))}%"
 
 
-UNKNOWN_REASON = "No clear cause found (no injury or public-money explanation)"
+from betting_model.movebook import UNKNOWN_REASON
 
 
 def public_text(snap, market="spread"):
     """Public tickets / money split for the market that moved. Total moves use the over/under split; moneyline moves use
     the moneyline split; spread (puck line) moves use the spread split. Missing split: a plain 'no public split' line."""
+    from betting_model.movebook import posted_split
     if market == "total":
         t, m = snap.get("total_over_tickets"), snap.get("total_over_money")
-        if t is None or m is None or (t == 0 and m == 0):
+        if not posted_split(t, m):
             return "No public split for the total"
         s = f"Total: {t}% of tickets and {m if m is not None else t}% of money on the over"
         if m is not None and m - t >= 10:
@@ -120,7 +121,7 @@ def public_text(snap, market="spread"):
         return s
     key, label = ("ml", "Moneyline") if market == "moneyline" else ("spread", "Spread")
     t, m = snap.get(f"{key}_tickets_home"), snap.get(f"{key}_money_home")
-    if t is None or m is None or (t == 0 and m == 0):
+    if not posted_split(t, m):
         return "Public split not available" if market != "moneyline" else "No public split for the moneyline"
     fav = snap["home"] if t >= 50 else snap["away"]
     tt = t if t >= 50 else 100 - t
@@ -160,32 +161,7 @@ def model_view(sport, market, snap, proj, toward):
     return f"locksAI has {snap['home']} {(-m):+.1f} (market {cur:+g}); locksAI {agree} the move"
 
 
-def playbook_note(rows, sport, market, tags):
-    def find(tag):
-        label = TAG_LABEL.get(tag, tag)
-        return next((r for r in rows if r["sport"] == sport.upper() and r["type"] == f"{market} move, {label}"), None)
-    r = None
-    for t in tags:
-        r = find(t)
-        if r and r["samples"] >= 30:
-            break
-        r = None
-    r = r or find("all")
-    if not r:
-        return "No playbook history for this kind of move yet. Treat it as information only."
-    if r["samples"] < 30:
-        return f"Playbook: {r['type']} has only {r['samples']} past cases, insufficient data. Information only."
-    fw = float(r["follow_win_pct"].rstrip("%"))
-    if market == "moneyline":
-        verdict = f"won {fw:.1f}% straight up; {r['note']}"
-    elif fw >= 52.4:
-        verdict = f"following at the new number won {fw:.1f}% (n={r['samples']}), a small historical lean to follow"
-    elif 100 - fw >= 52.4:
-        verdict = f"fading at the new number won {100 - fw:.1f}% (n={r['samples']}), a small historical lean to fade"
-    else:
-        verdict = (f"following won {fw:.1f}% and fading {100 - fw:.1f}% (n={r['samples']}); neither beats the 52.4% "
-                   "needed at -110, so the edge was in betting before the move")
-    return f"Playbook ({r['type']}): {verdict}. Not a guarantee."
+from betting_model.movebook import playbook_note
 
 
 def change_phrase(sport, market, change):
@@ -265,6 +241,12 @@ def run(args):
             print(f"lookahead UFC snapshots skipped: {e!r}")
     snaps = [s for s in snaps if not s.get("lookahead") or la_mod.has_lines(s)]   # nothing to track before a line exists
     linehistory.store(ts, snaps + ufc_snaps)
+    try:
+        corrected = tracking.correct_unsupported_public_moves()
+        if corrected:
+            print(f"corrected {corrected} tracked moves with unsupported public-betting causes")
+    except Exception as e:
+        print(f"tracked move cause correction skipped: {e!r}")
     try:   # NCAAB first-half total leans (tracking only, weak-market check 2026-12-15)
         from betting_model import first_half_leans
         first_half_leans.log_today()

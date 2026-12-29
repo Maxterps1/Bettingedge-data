@@ -183,11 +183,13 @@ def line_factor(odds: dict | None, game: dict, market: str, now: dt.datetime, od
     if odds is None:
         return 0.8, "no live book quotes"
     f, why = 1.0, []
-    if str(odds.get("status")) == "books split":
+    from .source_merge import books_split_blocks_market
+    market_split = books_split_blocks_market(odds, market)
+    if market_split:
         f *= 0.5
         why.append("books split")
     rng = _f(odds.get("spread_range" if market == "spread" else "total_range"))
-    if rng is not None and rng >= 1.0 and str(odds.get("status")) != "books split":
+    if rng is not None and rng >= 1.0 and not market_split:
         f *= 0.85
         why.append("books differ by a point or more")
     nb = _f(odds.get("books_quoted"))

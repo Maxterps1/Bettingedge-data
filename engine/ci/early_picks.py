@@ -176,7 +176,17 @@ def house_rule_reason(r: dict, odds_row: dict | None, now: dt.datetime) -> str |
     price = _f(r.get("price"))
     if price is None or price < -150:
         return "price worse than -150"
-    if "books split" in str(r.get("warnings", "")) or (odds_row or {}).get("status") == "books split":
+    warnings = [w.strip() for w in str(r.get("warnings", "") or "").split(";")]
+    blocked_warning = False
+    for w in warnings:
+        if "books split" not in w:
+            continue
+        warned_market = next((m for m in ("spread", "total") if f"books split on {m}" in w), None)
+        candidate_market = "spread" if market in ("spread", "puck line", "moneyline") else market
+        if warned_market is None or warned_market == candidate_market:
+            blocked_warning = True
+    from betting_model.source_merge import books_split_blocks_market
+    if blocked_warning or books_split_blocks_market(odds_row, market, sport):
         return "books split"
     why = range_split_reason(odds_row, sport, market)
     if why:

@@ -796,8 +796,9 @@ def move_public_from_public_feed(move: dict, pub: dict) -> str | None:
     if not label or not home:
         return None
     if market == "total":
+        from .movebook import posted_split
         t, m = _pct_num(pub.get("total_over_tickets")), _pct_num(pub.get("total_over_money"))
-        if t is None and m is None:
+        if not posted_split(t, m):
             return "No public split for the total"
         t = t if t is not None else m
         txt = f"Total: {t:.0f}% of tickets and {(m if m is not None else t):.0f}% of money on the over"
@@ -808,8 +809,9 @@ def move_public_from_public_feed(move: dict, pub: dict) -> str | None:
                 txt += " (tickets heavier than money: bigger bettors lean the under)"
         return txt
     key = "ml" if market == "moneyline" else "spread"
+    from .movebook import posted_split
     t, m = _pct_num(pub.get(f"{key}_tickets_home")), _pct_num(pub.get(f"{key}_money_home"))
-    if t is None and m is None:
+    if not posted_split(t, m):
         return f"No public split for the {market}"
     t = t if t is not None else m
     m = m if m is not None else t
@@ -826,38 +828,87 @@ def move_public_from_public_feed(move: dict, pub: dict) -> str | None:
 
 def fix_moves_public_text(out_dir: Path = DEFAULT_DIR) -> int:
     """moves.json hygiene on every run: public_vs_sharp describes the market that moved (a total move no longer shows
-    the spread split), and 'Reason unknown' becomes a plain sentence. Uses public.json; idempotent."""
+    the spread split), and 'Reason unknown' becomes a plain sentence. Uses public.json; idempotent.
+    Also removes public-betting explanations unsupported by that market, here and in the week-ahead feed."""
+    from .movebook import posted_split, reconcile_published_move
     out_dir = Path(out_dir)
     mp, pp = out_dir / "moves.json", out_dir / "public.json"
-    if not mp.exists():
-        return 0
-    doc = json.loads(mp.read_text())
     pubs = {}
     if pp.exists():
         for g in json.loads(pp.read_text()).get("games", []):
             pubs[(str(g.get("sport", "")).upper(), g.get("game"))] = g
-    n = 0
-    for mv in doc.get("moves", []):
-        before = (mv.get("public_vs_sharp", ""), mv.get("why"))
-        old = mv.get("public_vs_sharp", "")
-        if str(mv.get("why", "")).strip().lower() in ("reason unknown", "unknown"):
-            mv["why"] = "No clear cause found (no injury or public-money explanation)"
-        pub = pubs.get((str(mv.get("sport", "")).upper(), mv.get("game")))
-        label = MOVE_MARKET_LABEL.get(str(mv.get("market", "")).lower())
-        wrong_market = bool(label) and old.startswith(("Spread:", "Total:", "Moneyline:")) and not old.startswith(label + ":")
-        if pub is None and label and old == "Public split not available":
-            # public.json leaves out games with no split at all (Dec 8 2026): a missing row means no split, so use the
-            # same wording a blank row used to give ("No public split for the spread").
-            pub = {}
-        if pub is not None and (wrong_market or old in ("Public split not available", "")):
-            new = move_public_from_public_feed(mv, pub)
-            if new and new != old:
-                mv["public_vs_sharp"] = new
-        if (mv.get("public_vs_sharp", ""), mv.get("why")) != before:
-            n += 1
-    if n:
-        _write_json(mp, doc)
-    return n
+    pb_rows = None
+
+    def playbook():
+        nonlocal pb_rows
+        if pb_rows is None:
+            from .config import ROOT
+            try:
+                pb_rows = json.loads((ROOT / "history" / "playbook.json").read_text()).get("rows", [])
+            except (OSError, ValueError, AttributeError):
+                pb_rows = []
+        return pb_rows
+
+    count = 0
+    for path in (mp, out_dir / "lookahead.json"):
+        if not path.exists():
+            continue
+        raw = path.read_text()
+        try:
+            doc = json.loads(raw)
+        except ValueError:
+            if path == mp:
+                raise
+            continue
+        n = 0
+        keys = ["moves"] if path == mp else ["moves", "ufc_moves"]
+        for key in keys:
+            for mv in doc.get(key, []) or []:
+                before = (mv.get("public_vs_sharp", ""), mv.get("why"), mv.get("play_note"))
+                old = mv.get("public_vs_sharp", "") or ""
+                if str(mv.get("why", "")).strip().lower() in ("reason unknown", "unknown"):
+                    from .movebook import UNKNOWN_REASON
+                    mv["why"] = UNKNOWN_REASON
+                market = str(mv.get("market", "")).lower()
+                label = MOVE_MARKET_LABEL.get(market)
+                pub = pubs.get((str(mv.get("sport", "")).upper(), mv.get("game"))) if path == mp else None
+                wrong_market = bool(label) and old.startswith(("Spread:", "Total:", "Moneyline:")) and not old.startswith(label + ":")
+                if pub is None and label and path == mp and old == "Public split not available":
+                    pub = {}
+                if pub is not None and (wrong_market or old in ("Public split not available", "")):
+                    new = move_public_from_public_feed(mv, pub)
+                    if new and new != old:
+                        mv["public_vs_sharp"] = new
+                why = str(mv.get("why") or "")
+                if any(k in why for k in ("public side", "reverse line movement", "sharp-money signal")):
+                    # An explicit public.json row for this game and market takes precedence when it says no split.
+                    if pub and label:
+                        f = {"total": ("total_over_tickets", "total_over_money"),
+                             "moneyline": ("ml_tickets_home", "ml_money_home")}.get(market, ("spread_tickets_home", "spread_money_home"))
+                        if f[0] in pub and f[1] in pub and not posted_split(pub[f[0]], pub[f[1]]):
+                            mv["public_vs_sharp"] = move_public_from_public_feed(
+                                mv, {**pub, f[0]: "", f[1]: ""}) or mv.get("public_vs_sharp", "")
+                        elif f[0] in pub and f[1] in pub and posted_split(pub[f[0]], pub[f[1]]):
+                            # If the saved move lost its split but the public feed now has one, show that same-market split.
+                            cur = str(mv.get("public_vs_sharp") or "")
+                            if not cur.startswith(label + ":"):
+                                mv["public_vs_sharp"] = move_public_from_public_feed(mv, pub) or cur
+                    import copy
+                    probe = copy.copy(mv)
+                    # Load history only if a correction is actually needed.
+                    reconcile_published_move(probe, [])
+                    if probe != mv:
+                        reconcile_published_move(mv, playbook())
+                if (mv.get("public_vs_sharp", ""), mv.get("why"), mv.get("play_note")) != before:
+                    n += 1
+        if n:
+            m = re.search(r"\n( +)\"", raw)
+            indent = len(m.group(1)) if m else 2
+            tmp = path.with_suffix(path.suffix + ".tmp")
+            tmp.write_text(json.dumps(doc, indent=indent, ensure_ascii=False) + ("\n" if raw.endswith("\n") else ""))
+            os.replace(tmp, path)
+            count += n
+    return count
 
 
 def clean_health_text(out_dir: Path = DEFAULT_DIR) -> int:

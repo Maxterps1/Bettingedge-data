@@ -95,7 +95,8 @@ def build_leans(games_doc: dict, odds_doc: dict | None, now: dt.datetime | None 
             if sport not in ("NFL", "NCAAF"):     # football_week.json market totals are already a consensus line
                 continue
         else:
-            if str(o.get("status")) == "books split":
+            from .source_merge import books_split_blocks_market
+            if books_split_blocks_market(o, "total", sport):
                 continue
             nb, rng = _f(o.get("books_quoted")), _f(o.get("total_range"))
             if nb is None or nb < rule["min_books"] or (rng is not None and rng > rule["max_book_range"]):

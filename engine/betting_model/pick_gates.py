@@ -107,7 +107,9 @@ def gate_books(sport: str, market: str, odds_row: dict | None) -> dict:
         return _g("fail", "no odds_check row for this game")
     status = str(odds_row.get("status") or "")
     if status in ("books split", "source conflict"):
-        return _g("fail", status)
+        from .source_merge import status_blocks_market
+        if status_blocks_market(odds_row, market, sport):
+            return _g("fail", status)
     mk = "total" if market == "total" else "spread"
     rng = _num(odds_row.get("total_range" if mk == "total" else "spread_range"))
     thr = CONFLICT.get(sport, 1.0)

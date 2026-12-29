@@ -515,6 +515,9 @@ def build(repo: Path | str, now: dt.datetime | None = None, model_run: pd.DataFr
     excl = {}
     for e in exclusions:
         excl.setdefault(bb.norm(e.get("game", "")), txt(e.get("why")))
+    market_exclusions = {}
+    for e in exclusions:
+        market_exclusions.setdefault(bb.norm(e.get("game", "")), []).append(txt(e.get("why")))
     extras = []
     for key, g in board.items():
         sp, k = key
@@ -571,6 +574,14 @@ def build(repo: Path | str, now: dt.datetime | None = None, model_run: pd.DataFr
                 r["confidence"] = ""
             pick_signals.calibrate_candidate(r, state)
             reason = excl.get(k, "")
+            selected_market = "spread" if r.get("market") == "puck line" else r.get("market")
+            def excluded_market(why):
+                prefix = why.split(":", 1)[0]
+                if prefix in ("spread", "puck line", "total", "moneyline") and "split" in why.lower():
+                    return "spread" if prefix == "puck line" else prefix
+                return None
+            if excluded_market(reason) not in (None, selected_market):
+                reason = next((w for w in market_exclusions.get(k, []) if excluded_market(w) in (None, selected_market)), "")
             if not available:
                 reason = reason or "There is no current usable price for this play."
             if not reason:

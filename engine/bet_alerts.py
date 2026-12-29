@@ -312,7 +312,8 @@ def playbook_alerts(moves: list[dict], rows: list[dict], odds_by: dict, quote_fn
         if mv["sport"] == "NHL" and mv["market"] == "spread" and (mv["frm"] * mv["to"] < 0 or abs(mv["frm"] - mv["to"]) >= 2):
             skipped.append((label, "puck-line side flip"))
             continue
-        if (odds_by.get(_norm(label)) or {}).get("status") == "books split":
+        from betting_model.source_merge import books_split_blocks_market
+        if books_split_blocks_market(odds_by.get(_norm(label)), mv["market"], mv["sport"]):
             skipped.append((label, "books are split"))
             continue
         why_rng = range_split_reason(odds_by.get(_norm(label)), mv["sport"], mv["market"])

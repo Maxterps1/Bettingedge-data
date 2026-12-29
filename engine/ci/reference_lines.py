@@ -188,12 +188,18 @@ def main() -> int:
     if not any(by.values()):
         print("reference_lines: every source failed, odds_check.json left as is:", "; ".join(status))
         _enrich_odds_api(doc)
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+        from betting_model.source_merge import reconcile_published_odds
+        reconcile_published_odds(doc)
         tmp = path.with_suffix(".json.tmp")
         tmp.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
         tmp.replace(path)
         return 0
     n = attach(doc, by)
     _enrich_odds_api(doc)
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from betting_model.source_merge import reconcile_published_odds
+    reconcile_published_odds(doc)
     try:   # 2026-12-15: keep every Pinnacle/Bovada snapshot (openers and closers) for book_intel.py
         sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
         from betting_model.book_intel import log_reference

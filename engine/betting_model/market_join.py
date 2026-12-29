@@ -222,10 +222,13 @@ def orient_to_board(repo: Path) -> dict:
         dedup = dedupe_book_lines(doc)
         out["odds_check_partial_game_lines_blanked"] = blank_partial_game_lines(doc)
         empty = drop_duplicate_empty_games(doc, board)
+        from .source_merge import reconcile_published_odds
+        checked = reconcile_published_odds(doc)
+        out["odds_check_reconciled"] = checked
         out["odds_check"] += aliased
         out["odds_check_book_rows_removed"] = dedup
         out["odds_check_empty_duplicates_removed"] = empty
-        if out["odds_check"] or merged or dedup or empty or out.get("odds_check_partial_game_lines_blanked"):
+        if out["odds_check"] or merged or dedup or empty or checked or out.get("odds_check_partial_game_lines_blanked"):
             _write(p, doc)
     p = repo / "public.json"
     if p.exists():
@@ -286,9 +289,19 @@ def _merge_duplicate_rows(doc: dict) -> int:
         base, other = (a, b) if len(a.get("lines", [])) >= len(b.get("lines", [])) else (b, a)
         have = {(l["book"], l["via"]) for l in base.get("lines", [])}
         base["lines"] = base.get("lines", []) + [l for l in other.get("lines", []) if (l["book"], l["via"]) not in have]
+        conflict_ranges = [r for r in (base, other) if r.get("status") == "source conflict"]
         for f in ("consensus_spread", "consensus_total", "spread_range", "total_range", "books_quoted"):
             if not base.get(f) and other.get(f):
                 base[f] = other[f]
+        severity = {"agree": 0, "books split": 1, "source conflict": 2}
+        if severity.get(other.get("status"), 0) > severity.get(base.get("status"), 0):
+            base["status"] = other["status"]
+        for r in conflict_ranges:
+            for f in ("spread_range", "total_range"):
+                base[f] = f"{max(_num(base.get(f)) or 0, _num(r.get(f)) or 0):g}"
+        if other.get("note"):
+            from .source_merge import split_odds_notes
+            base["note"] = "; ".join(dict.fromkeys(split_odds_notes(base.get("note")) + split_odds_notes(other["note"])))
         if not base.get("public"):
             base["public"] = other.get("public", [])
         seen[k] = base
@@ -339,8 +352,21 @@ def dedupe_book_lines(doc: dict) -> int:
             for other in rows:
                 if other is best:
                     continue
+                # Check before removing duplicate book rows: a conflicting copy must remain a conflict.
+                from .source_merge import reconcile_published_odds
+                pair = {**g, "lines": [best, other]}
+                reconcile_published_odds({"games": [pair]})
+                if pair.get("status") == "source conflict":
+                    for f in ("status", "note"):
+                        g[f] = pair.get(f, "")
+                    for f in ("spread_range", "total_range"):
+                        g[f] = f"{max(_num(g.get(f)) or 0, _num(pair.get(f)) or 0):g}"
+                original = dict(best)
                 for k in _LINE_KEYS + _PRICE_KEYS:
                     if not str(best.get(k) or "").strip() and str(other.get(k) or "").strip():
+                        market = "spread" if k == "spread_odds" else "total" if k == "over_odds" else None
+                        if market and str(original.get(market) or "").strip() and original.get(market) != other.get(market):
+                            continue   # never attach another line's price
                         best[k] = other[k]
             removed += len(rows) - 1
             out.append(best)

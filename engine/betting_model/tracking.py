@@ -59,6 +59,58 @@ def add(row: dict) -> bool:
     return new
 
 
+def correct_unsupported_public_moves(lines_db=None) -> int:
+    """Correct tracked moves whose public-side label came from Action Network's missing 0%/0% split.
+    Uses two bulk reads; rows without their original snapshot are left unchanged."""
+    from pathlib import Path as _Path
+    from . import linehistory
+    lines_db = _Path(lines_db or linehistory.DB)
+    if not lines_db.exists() or not DB.exists():
+        return 0
+    fields = {"spread": ("spread_tickets_home", "spread_money_home"),
+              "puck line": ("spread_tickets_home", "spread_money_home"),
+              "moneyline": ("ml_tickets_home", "ml_money_home"),
+              "total": ("total_over_tickets", "total_over_money")}
+    con = connect()
+    try:
+        rows = con.execute("SELECT key, detected_at, sport, an_id, market, tags FROM tracked "
+                           "WHERE source='big_move' AND tags LIKE '%public_side%'").fetchall()
+        if not rows:
+            return 0
+        src = sqlite3.connect(f"file:{lines_db}?mode=ro", uri=True)
+        src.row_factory = sqlite3.Row
+        try:
+            snaps = {(r["ts"], r["sport"], r["an_id"]): r for r in src.execute(
+                "SELECT ts, sport, an_id, spread_tickets_home, spread_money_home, ml_tickets_home, ml_money_home, "
+                "total_over_tickets, total_over_money FROM cons WHERE "
+                "(spread_tickets_home=0 AND spread_money_home=0) OR (ml_tickets_home=0 AND ml_money_home=0) OR "
+                "(total_over_tickets=0 AND total_over_money=0)")}
+        finally:
+            src.close()
+        updates = []
+        for key, ts, sport, aid, market, raw in rows:
+            s = snaps.get((ts, sport, aid))
+            f = fields.get(market)
+            if s is None or not f or s[f[0]] != 0 or s[f[1]] != 0:
+                continue
+            try:
+                data = json.loads(raw)
+                tags = data.get("tags", [])
+            except (ValueError, AttributeError):
+                continue
+            if "public_side" not in tags:
+                continue
+            data["original_tags"] = list(tags)
+            data["tags"] = [t for t in tags if t != "public_side"]
+            updates.append((json.dumps(data), key))
+        if updates:
+            con.executemany("UPDATE tracked SET tags=? WHERE key=?", updates)
+            con.commit()
+        return len(updates)
+    finally:
+        con.close()
+
+
 def load() -> pd.DataFrame:
     con = connect()
     df = pd.read_sql("SELECT * FROM tracked", con)

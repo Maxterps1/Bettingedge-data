@@ -371,8 +371,10 @@ def build_candidates(docs: dict, model_run: pd.DataFrame, now: dt.datetime, spor
             exclusions.append({"game": label, "why": "no live book lines in odds_check (or the game name differs between feeds)"})
             continue
         if odds.get("status") == "books split":
-            exclusions.append({"game": label, "why": "books are split on the line (odds_check status)"})
-            continue
+            from betting_model.source_merge import books_split_blocks_market
+            if all(books_split_blocks_market(odds, mk, sp) for mk in ("spread", "total", "moneyline")):
+                exclusions.append({"game": label, "why": "books are split on the line (odds_check status)"})
+                continue
         prm = load_params(sp)
         rows = []
         if run_ok and k in run_games:
@@ -395,6 +397,11 @@ def build_candidates(docs: dict, model_run: pd.DataFrame, now: dt.datetime, spor
             if not r.get("flagged") or r["ev_best"] < min_ev:
                 continue
             r["matchup"] = str(r["matchup"]).replace(" @ ", " at ")
+            if odds.get("status") == "books split":
+                from betting_model.source_merge import books_split_blocks_market
+                if books_split_blocks_market(odds, str(r["market"]), sp):
+                    exclusions.append({"game": label, "why": f"{r['market']}: books are split on the line (odds_check status)"})
+                    continue
             if r["row_source"] == "model run" and r["market"] in ("spread", "total") and \
                     f"books split on {r['market']}" in str(r.get("warnings", "")):
                 exclusions.append({"game": label, "why": f"{r['market']}: books split (model run warning)"})

@@ -16,6 +16,7 @@ Rules (also in README "Data sources"):
 from __future__ import annotations
 
 import datetime as dt
+import math
 import re
 import statistics
 from zoneinfo import ZoneInfo
@@ -120,6 +121,76 @@ def _espn_spread(o: dict):
         return None
 
 
+def _finite(v):
+    try:
+        f = float(v)
+    except (TypeError, ValueError):
+        return None
+    return f if math.isfinite(f) else None
+
+
+def _espn_price(v):
+    if v is None:
+        return None
+    if str(v).strip().upper() in ("EVEN", "EV", "EVS"):
+        return 100
+    f = _finite(str(v).strip())
+    return int(f) if f is not None and abs(f) >= 100 else None
+
+
+def _espn_quote(o: dict, market: str, side: str, when: str) -> dict:
+    m = o.get(market) or {}
+    s = m.get(side) or {}
+    q = s.get(when) or {}
+    return q if isinstance(q, dict) else {}
+
+
+def _espn_prices(o: dict) -> dict:
+    """ESPN now puts DraftKings prices under current/close (close is ESPN's name for the latest pregame quote).
+    Take each price only from the same line that is published; never substitute an opening price."""
+    out = {"spread_odds_home": None, "spread_odds_away": None, "over_odds": None, "under_odds": None,
+           "ml_home": _espn_price((o.get("homeTeamOdds") or {}).get("moneyLine")),
+           "ml_away": _espn_price((o.get("awayTeamOdds") or {}).get("moneyLine"))}
+    spread = _espn_spread(o)
+    if spread is not None:
+        for when in ("current", "close", "open"):
+            h = _espn_quote(o, "pointSpread", "home", when)
+            if h.get("line") is not None:
+                if when != "open":
+                    out["spread_odds_home"] = _espn_price(h.get("odds"))
+                    a = _espn_quote(o, "pointSpread", "away", when)
+                    try:
+                        av = float(str(a.get("line")).upper().replace("PK", "0"))
+                    except (TypeError, ValueError):
+                        av = None
+                    if av is not None and abs(av + spread) < 1e-9:
+                        out["spread_odds_away"] = _espn_price(a.get("odds"))
+                break
+    total = _finite(o.get("overUnder"))
+    if total is not None:
+        for when in ("current", "close"):
+            found = False
+            for side, key, prefix in (("over", "over_odds", "o"), ("under", "under_odds", "u")):
+                q = _espn_quote(o, "total", side, when)
+                line = str(q.get("line") or "").strip().lower()
+                if line.startswith(prefix):
+                    line = line[1:]
+                n = _finite(line)
+                if n is not None and abs(n - total) < 1e-9:
+                    out[key] = _espn_price(q.get("odds"))
+                found = found or bool(q)
+            if found:
+                break
+    for side in ("home", "away"):
+        if out[f"ml_{side}"] is None:
+            for when in ("current", "close"):
+                q = _espn_quote(o, "moneyline", side, when)
+                if q:
+                    out[f"ml_{side}"] = _espn_price(q.get("odds"))
+                    break
+    return out
+
+
 def espn_slate(sport: str, d: dt.date) -> list[dict]:
     """Every game on ESPN's scoreboard for calendar date d (NCAAB: Division I group 50, including exhibitions
     against non-D1 opponents). Games without odds are still returned."""
@@ -134,12 +205,14 @@ def espn_slate(sport: str, d: dt.date) -> list[dict]:
         if not h or not a:
             continue
         o = (c.get("odds") or [None])[0] or {}
+        spread = _espn_spread(o) if o else None
+        if spread is None and o and not (o.get("pointSpread") or {}):
+            spread = _finite(o.get("spread"))
         out.append({"home": clean_team_name(h["team"]), "away": clean_team_name(a["team"]),
                     "home_abbr": h["team"].get("abbreviation", ""), "away_abbr": a["team"].get("abbreviation", ""),
                     "start_utc": e.get("date", ""), "book": (o.get("provider") or {}).get("name", "ESPN"),
-                    "spread_home": _espn_spread(o) if o else None, "total": o.get("overUnder"),
-                    "ml_home": (o.get("homeTeamOdds") or {}).get("moneyLine"),
-                    "ml_away": (o.get("awayTeamOdds") or {}).get("moneyLine"), "books": {}, "an_split": {}})
+                    "spread_home": spread, "total": o.get("overUnder"),
+                    **_espn_prices(o), "books": {}, "an_split": {}})
     return out
 
 
@@ -297,25 +370,33 @@ def build(sport: str, d: dt.date, today: dt.date | None = None) -> list[dict]:
         if e:
             lines.append({"book": "DraftKings" if "draft" in e["book"].lower() else e["book"], "via": "ESPN",
                           "spread_home": e["spread_home"], "total": e["total"], "ml_home": e["ml_home"],
-                          "ml_away": e["ml_away"]})
-        cons_sp = an.mode_spread(real_sp) if real_sp else None
-        cons_tot = an._mode_line(real_tot) if real_tot else None
-        sp_rng = an.spread_range(real_sp) if real_sp else 0.0
-        tot_rng = max(real_tot) - min(real_tot) if real_tot else 0.0
+                          "ml_away": e["ml_away"],
+                          **{k: e.get(k) for k in ("spread_odds_home", "spread_odds_away", "over_odds", "under_odds")}})
+        # Compare every book shown for the game, including FanDuel direct and DraftKings via ESPN.
+        # Keep the Action Network consensus when it exists; use fallback books only for a missing market.
+        all_sp = [_finite(x.get("spread_home")) for x in lines if _finite(x.get("spread_home")) is not None]
+        all_tot = [_finite(x.get("total")) for x in lines if _finite(x.get("total")) is not None]
+        cons_sp = an.mode_spread(real_sp) if real_sp else (an.mode_spread(all_sp) if all_sp else None)
+        cons_tot = an._mode_line(real_tot) if real_tot else (an._mode_line(all_tot) if all_tot else None)
+        sp_rng = an.spread_range(all_sp) if all_sp else 0.0
+        tot_rng = max(all_tot) - min(all_tot) if all_tot else 0.0
         notes, status = [], "agree"
-        raw_sp_rng = (max(real_sp) - min(real_sp)) if real_sp else 0.0
-        if real_sp and raw_sp_rng > sp_rng + 1e-9:
+        raw_sp_rng = (max(all_sp) - min(all_sp)) if all_sp else 0.0
+        if all_sp and raw_sp_rng > sp_rng + 1e-9:
             notes.append("books list both sides of the same spread or puck line; consensus uses the more common side")
         off = []
         for l in lines:
-            if cons_sp is not None and l.get("spread_home") is not None:
-                sv = l["spread_home"]
+            sv = _finite(l.get("spread_home"))
+            if cons_sp is not None and sv is not None:
+                shown = sv
                 if an.is_side_flip(sv, cons_sp):
                     sv = cons_sp
-                if abs(float(sv) - cons_sp) >= SPLIT_SPREAD[sport]:
-                    off.append(f"{l['book']} {l['spread_home']:g}")
-            if cons_tot is not None and l.get("total") is not None and abs(float(l["total"]) - cons_tot) >= SPLIT_TOTAL[sport]:
-                off.append(f"{l['book']} {l['total']:g}")
+                if abs(sv - cons_sp) >= SPLIT_SPREAD[sport]:
+                    off.append(f"{l['book']} {shown:g}")
+            tv = _finite(l.get("total"))
+            if cons_tot is not None and tv is not None and abs(tv - cons_tot) >= SPLIT_TOTAL[sport]:
+                off.append(f"{l['book']} {tv:g}")
+        off = list(dict.fromkeys(off))
         if off:
             status = "books split"
             notes.append("books off the consensus: " + ", ".join(off))
@@ -498,10 +579,197 @@ def merge_same_game_rows(games: list[dict]) -> list[dict]:
         for f, v in other.items():
             if not merged.get(f) and v:
                 merged[f] = v
+        severity = {"agree": 0, "books split": 1, "source conflict": 2}
+        worst = max((base, other), key=lambda r: severity.get(r.get("status"), 0))
+        if worst.get("status"):
+            merged["status"] = worst["status"]
+        if worst.get("status") == "source conflict":
+            for f in ("spread_range", "total_range"):
+                merged[f] = _fmt(max(_finite(base.get(f)) or 0, _finite(other.get(f)) or 0))
+        merged["note"] = "; ".join(dict.fromkeys(n for r in (base, other) for n in split_odds_notes(r.get("note"))))
         merged["books_quoted"] = str(len({l.get("book") for l in lines})) if lines else str(
             max(int(a.get("books_quoted") or 0), int(g.get("books_quoted") or 0)))
         out[i] = merged
     return out
+
+
+_DIFF_NOTE = re.compile(r"^books differ on the (?:spread|total) by ")
+
+
+def split_odds_notes(note) -> list[str]:
+    """Split note fields while preserving the semicolon inside the side-flip explanation."""
+    flip = "books list both sides of the same spread or puck line; consensus uses the more common side"
+    text = str(note or "").replace(flip, "\x00")
+    return list(dict.fromkeys(n.replace("\x00", flip) for n in text.split("; ") if n))
+
+
+def conflicting_markets(g: dict, sport: str | None = None) -> set[str] | None:
+    """Markets affected by a game-level 'books split' or 'source conflict'.
+    None means the affected market cannot be determined; callers must then block every market."""
+    sport = str(sport or g.get("sport") or "").lower()
+    status = str(g.get("status") or "")
+    if status not in ("books split", "source conflict"):
+        return set()
+    from .market_join import _spread_for_home, _teams
+    affected = set()
+    notes = split_odds_notes(g.get("note"))
+    public = False
+    for n in notes:
+        m = re.search(r" (spread|total): .* on .* vs .*", n)
+        if status == "source conflict" and m:
+            affected.add(m.group(1))
+        m = re.match(r"public (spread|total|moneyline) tickets differ:", n)
+        if status == "source conflict" and m:
+            affected.add(m.group(1))
+            public = True
+
+    ranges = {}
+    for market in ("spread", "total"):
+        ranges[market] = _finite(g.get(f"{market}_range"))
+
+    teams = _teams(g.get("game", ""))
+    if teams and sport in SPLIT_SPREAD:
+        away, home = teams
+        cs = _finite(_spread_for_home(g.get("consensus_spread", ""), home, away)) if g.get("consensus_spread") else None
+        ct = _finite(g.get("consensus_total"))
+        parsed = []
+        for l in g.get("lines") or []:
+            sp = _finite(_spread_for_home(l.get("spread", ""), home, away)) if l.get("spread") else None
+            tot = _finite(l.get("total"))
+            parsed.append((l, sp, tot))
+            if cs is not None and sp is not None:
+                aligned = cs if an.is_side_flip(sp, cs) else sp
+                if abs(aligned - cs) >= SPLIT_SPREAD[sport]:
+                    affected.add("spread")
+            if ct is not None and tot is not None and abs(tot - ct) >= SPLIT_TOTAL[sport]:
+                affected.add("total")
+
+    for market, thresholds in (("spread", SPLIT_SPREAD), ("total", SPLIT_TOTAL)):
+        rng = ranges[market]
+        if rng is not None and rng >= thresholds.get(sport, 1.5):
+            affected.add(market)
+
+    # A legacy row may have lost its individual lines. Use the recorded range at the pick-gate limit.
+    if not affected:
+        for market in ("spread", "total"):
+            rng = ranges[market]
+            if rng is not None and rng + 1e-9 >= CONFLICT.get(sport, 1.0):
+                affected.add(market)
+    if not affected and not public:
+        return None
+    return affected
+
+
+def status_blocks_market(g: dict | None, market: str, sport: str | None = None) -> bool:
+    if not g or str(g.get("status") or "") not in ("books split", "source conflict"):
+        return False
+    market = str(market or "").lower()
+    market = "spread" if market == "puck line" else market
+    affected = conflicting_markets(g, sport)
+    if affected is None:
+        return True
+    if market == "moneyline":
+        return bool(affected & {"moneyline", "spread"})
+    if market not in ("spread", "total"):
+        return True
+    return market in affected
+
+
+def books_split_blocks_market(g: dict | None, market: str, sport: str | None = None) -> bool:
+    return bool(g) and str(g.get("status") or "") == "books split" and status_blocks_market(g, market, sport)
+
+
+def reconcile_published_odds(doc: dict) -> int:
+    """Final cross-check of the book lines actually published in odds_check.json.
+    Runs after duplicate-game merges, book deduplication, partial-line removal and saved Odds API enrichment.
+    Reference-only lines (Pinnacle/Bovada) are not sportsbook lines in this comparison. Idempotent."""
+    from .market_join import _spread_for_home, _teams
+    changed = 0
+    for g in doc.get("games", []) or []:
+        sport = str(g.get("sport", "")).lower()
+        teams = _teams(g.get("game", ""))
+        if sport not in SPLIT_SPREAD or not teams:
+            continue
+        away, home = teams
+        lines = g.get("lines") or []
+        if not lines and not g.get("consensus_spread") and not g.get("consensus_total"):
+            continue
+        before = dict(g)
+        spreads, totals, off = [], [], []
+        parsed = []
+        for l in lines:
+            sp = _finite(_spread_for_home(l.get("spread", ""), home, away)) if l.get("spread") else None
+            tot = _finite(l.get("total"))
+            parsed.append((l, sp, tot))
+            if sp is not None:
+                spreads.append(sp)
+            if tot is not None:
+                totals.append(tot)
+        cs = _finite(_spread_for_home(g.get("consensus_spread", ""), home, away)) if g.get("consensus_spread") else None
+        ct = _finite(g.get("consensus_total"))
+        if cs is None and spreads:
+            cs = an.mode_spread(spreads)
+            g["consensus_spread"] = f"{home} {_fmt(cs, True)}"
+        if ct is None and totals:
+            ct = an._mode_line(totals)
+            g["consensus_total"] = _fmt(ct)
+        sr = an.spread_range(spreads) if spreads else 0.0
+        tr = max(totals) - min(totals) if totals else 0.0
+        status = str(g.get("status") or "agree")
+        # Deduplication can remove a conflicting second copy of one book. Keep the disagreement already recorded.
+        if status == "source conflict":
+            sr = max(sr, _finite(g.get("spread_range")) or 0.0)
+            tr = max(tr, _finite(g.get("total_range")) or 0.0)
+        for l, sp, tot in parsed:
+            book = str(l.get("book") or "")
+            if cs is not None and sp is not None:
+                aligned = cs if an.is_side_flip(sp, cs) else sp
+                if abs(aligned - cs) >= SPLIT_SPREAD[sport]:
+                    off.append(f"{book} {sp:g}")
+            if ct is not None and tot is not None and abs(tot - ct) >= SPLIT_TOTAL[sport]:
+                off.append(f"{book} {tot:g}")
+        notes = split_odds_notes(g.get("note"))
+        notes = [n for n in notes if not _DIFF_NOTE.match(n)]
+        off = list(dict.fromkeys(off))
+        if off and status == "agree":
+            status = "books split"
+        if off and not any(n.startswith("books off the consensus:") for n in notes):
+            notes.append("books off the consensus: " + ", ".join(off))
+
+        # The same sportsbook reported by two sources.
+        for i, (x, xs, xt) in enumerate(parsed):
+            for y, ys, yt in parsed[i + 1:]:
+                if str(x.get("book") or "").lower() != str(y.get("book") or "").lower():
+                    continue
+                for xv, yv, market in ((xs, ys, "spread"), (xt, yt, "total")):
+                    if xv is None or yv is None:
+                        continue
+                    if market == "spread" and an.is_side_flip(xv, yv):
+                        continue
+                    if abs(xv - yv) >= CONFLICT[sport]:
+                        status = "source conflict"
+                        note = (f"{x.get('book')} {market}: {xv:g} on {x.get('via', '')} vs "
+                                f"{yv:g} on {y.get('via', '')}")
+                        if not any(n.startswith(f"{x.get('book')} {market}: ") for n in notes):
+                            notes.append(note)
+
+        flip_note = "books list both sides of the same spread or puck line; consensus uses the more common side"
+        if spreads and max(spreads) - min(spreads) > an.spread_range(spreads) + 1e-9 and flip_note not in notes:
+            notes.append(flip_note)
+        # Smaller differences still cause picks on that market to be skipped by the existing book gate.
+        for market, rng in (("spread", sr), ("total", tr)):
+            if rng + 1e-9 >= CONFLICT[sport]:
+                unit = "goal" if sport == "nhl" else "point"
+                notes.append(f"books differ on the {market} by {rng:g} {unit}{'' if rng <= 1 else 's'}")
+        g["spread_range"] = _fmt(sr)
+        g["total_range"] = _fmt(tr)
+        g["status"] = status
+        g["note"] = "; ".join(notes)
+        if lines:
+            g["books_quoted"] = str(len({str(l.get("book") or "").lower() for l in lines}))
+        if g != before:
+            changed += 1
+    return changed
 
 
 def document(sports=("nba", "nhl", "ncaab", "nfl", "ncaaf"), d: dt.date | None = None, days: int = 2) -> dict:
@@ -538,5 +806,6 @@ def document(sports=("nba", "nhl", "ncaab", "nfl", "ncaaf"), d: dt.date | None =
         games = reconcile_espn_schedule(games, s, schedule, d, days)
     games = merge_same_game_rows(games)
     games = drop_swapped_duplicates(games)
+    reconcile_published_odds({"games": games})
     games.sort(key=lambda g: (g["tip_time"], g["sport"], g["game"]))
     return {"updated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "games": games}
