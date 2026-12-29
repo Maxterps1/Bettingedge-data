@@ -122,6 +122,166 @@ def kenpom_for_game(g: dict, K: dict, klg: dict | None) -> tuple[dict | None, fl
         return None, None, None
 
 
+# ------------------------------------------------------------------------------------------------ plain English
+def _pct(v: str) -> str:
+    try:
+        return f"{float(v):+.1f}%"
+    except ValueError:
+        return v
+
+
+def plain_detail(text_in: str) -> list[str]:
+    """Turn one stored reason, warning or risk into short plain-English sentences (possibly several)."""
+    s = txt(text_in)
+    if not s:
+        return []
+    out: list[str] = []
+    # Weather appears twice in football notes; keep one plain version.
+    weather = re.search(r"kickoff weather (-?\d+)F, wind (\d+) mph, precip ([\d.]+) mm", s)
+    if weather:
+        temp, wind, precip = weather.groups()
+        rain = "no rain" if float(precip) == 0 else "rain expected"
+        out.append(f"Kickoff weather: {temp}\u00b0F, wind {wind} mph, {rain}.")
+        s = re.sub(r";?\s*kickoff weather [^;]*", "", s)
+        s = re.sub(r";?\s*Weather: [^;]*", "", s)
+    parts: list[str] = []
+    for piece in [x.strip() for x in s.split(";") if x.strip()]:
+        # Keep lists together ("injuries: A (X, Out); B (Y, Out)", "line moved: spread ...; moneyline ...").
+        if parts and ((parts[-1].lower().startswith(("injuries:", "line moved:")) or "college injury reports are limited" in parts[-1].lower()) or "questionable:" in parts[-1].lower()) \
+                and not piece.lower().startswith(("goalie", "situational", "injury model", "tz shift", "market rules", "line moved", "injuries:")):
+            parts[-1] += "; " + piece
+        else:
+            parts.append(piece)
+    for part in parts:
+        low = part.lower()
+        m = re.match(r"tz shift ([+-][\d.]+) pts", part)
+        if m:
+            v = float(m.group(1))
+            out.append(f"Travel across time zones shifts the projection by {abs(v):.1f} points.")
+            continue
+        m = re.match(r"injury model ([+-][\d.]+) pts", part)
+        if m:
+            v = float(m.group(1))
+            out.append("Injuries make little difference to the projection." if abs(v) < 0.05 else
+                       f"Injuries move the projection by {abs(v):.1f} points toward the {'home' if v > 0 else 'away'} team.")
+            continue
+        m = re.match(r"situational factors ([+-][\d.]+)", part)
+        if m:
+            v = float(m.group(1))
+            out.append("Schedule and travel factors make little difference." if abs(v) < 0.05 else
+                       f"Schedule and travel factors move the projection by {abs(v):.1f} points toward the {'home' if v > 0 else 'away'} team.")
+            continue
+        if "goalie" in low:
+            out.append("Starting goalies are not both confirmed yet.")
+            continue
+        m = re.match(r"books differ by ([\d.]+) on the (\w+)", part.split(": ", 1)[-1])
+        if m:
+            amount = m.group(1)
+            unit = "point" if amount in ("1", "1.0") else "points"
+            out.append(f"Sportsbooks disagree on the {m.group(2)} by {amount} {unit}.")
+            continue
+        if "books split" in low or "books are split" in low:
+            out.append("Sportsbooks are split on the line.")
+            continue
+        m = re.search(r"totals tightened: EV ([+-][\d.]+%) is under the ([\d.]+%) bar", part)
+        if m:
+            out.append(f"Totals need at least {m.group(2)} value; this one has {_pct(m.group(1).rstrip('%'))}.")
+            continue
+        m = re.search(r"soft-market EV ([+-][\d.]+%) is under ([\d.]+%)", part)
+        if m:
+            out.append(f"This market needs at least {m.group(2)} value; this play has {_pct(m.group(1).rstrip('%'))}.")
+            continue
+        m = re.search(r"edge ([\d.]+)% is under the learned ([\d.]+)% bar(?: for (\w+))?", part)
+        if m:
+            sport = f" for {m.group(3).upper()}" if m.group(3) else ""
+            out.append(f"Past results say edges under {m.group(2)}%{sport} have not held up; this edge is {m.group(1)}%.")
+            continue
+        m = re.search(r"(\w+) (\w+) (\w+) has lost on our own record", part)
+        if m and part.startswith("Past results"):
+            names = {"ncaab": "College basketball", "nba": "NBA", "nhl": "NHL", "nfl": "NFL", "ncaaf": "College football"}
+            kind = {"spread": "spreads", "total": "totals", "moneyline": "moneylines"}.get(m.group(2), m.group(2))
+            role = {"fav": "favorites", "dog": "underdogs", "over": "overs", "under": "unders"}.get(m.group(3), m.group(3))
+            out.append(f"{names.get(m.group(1), m.group(1).upper())} {role} on {kind} have lost money on our own record.")
+            continue
+        if part.startswith("Other models"):
+            rest = part.split(":", 2)[-1].strip()
+            out.append("Other rating systems side with the market: " + rest.replace("sides with market", "sides with the market") + ".")
+            continue
+        if low.startswith("after calibration"):
+            m = re.search(r"([+-][\d.]+%)", part)
+            out.append(f"After adjusting for past results, the value is {m.group(1)}." if m else part)
+            continue
+        if low.startswith("injuries:"):
+            out.append("Injuries: " + part.split(":", 1)[1].strip().replace("Day-To-Day", "day-to-day") + ".")
+            continue
+        if low.startswith("line moved:"):
+            out.append("Line moved since opening: " + part.split(":", 1)[1].strip().replace(" (fair)", "").replace("  ", " ") + ".")
+            continue
+        if "bigger bettors are on the other side" in low:
+            out.append("Bigger bettors are backing the other side.")
+            continue
+        if "college injury reports are limited" in low:
+            out.append("College injury reports are limited, so check injuries before betting.")
+            continue
+        m = re.search(r"questionable: (.+)$", part)
+        if m and ":" in part and not low.startswith("injuries"):
+            out.append(f"{part.split(' questionable:')[0]} has a questionable player: {m.group(1)}.")
+            continue
+        cleaned = part.replace(" (adopted)", "").replace(" (probation)", "").replace(" (home view)", "")
+        cleaned = cleaned[0].upper() + cleaned[1:]
+        if not cleaned.endswith("."):
+            cleaned += "."
+        out.append(cleaned)
+    return out
+
+
+def plain_kenpom(note: str) -> str:
+    s = txt(note)
+    s = re.sub(r"This comparison uses saved KenPom ratings from ([\d.]+) days ago\.",
+               lambda m: f"KenPom ratings are from {float(m.group(1)):.0f} days ago.", s)
+    return s
+
+
+def dedupe(items: list[str]) -> list[str]:
+    seen, out = set(), []
+    for x in items:
+        key = re.sub(r"[^a-z0-9]", "", x.lower())
+        if key and key not in seen:
+            seen.add(key)
+            out.append(x)
+    return out
+
+
+def shown_value(p: dict) -> float | None:
+    return p["calibrated_ev"] if p.get("calibrated_ev") is not None else p.get("ev")
+
+
+def value_text(v: float | None) -> str:
+    return "Value unavailable" if v is None else f"{v * 100:+.1f}% value"
+
+
+def summarize(p: dict) -> str:
+    """One short plain-English sentence for the card."""
+    if p["qualified"]:
+        v = shown_value(p)
+        if p["negative_value"] or (v is not None and v <= 0):
+            return "Passed every check, but the value turns negative after adjusting for past results."
+        return "Passed every model check."
+    if p.get("primary") and p.get("control_qualified") and not p.get("qualified"):
+        first = "The current model's checks did not clear this play."
+    else:
+        first = ""
+    reasons = p.get("reasons") or []
+    plain = []
+    for r in reasons:
+        plain.extend(plain_detail(r))
+    plain = dedupe(plain)
+    if not plain:
+        return first or "Did not clear every model check."
+    text_out = " ".join(plain[:2])
+    return (first + " " + text_out).strip()
+
+
 def build(repo: Path | str, now: dt.datetime | None = None, model_run: pd.DataFrame | None = None) -> dict:
     from . import kenpom, odds_api_lines, pick_gates, pick_signals
     from .model import load_params
@@ -278,7 +438,7 @@ def build(repo: Path | str, now: dt.datetime | None = None, model_run: pd.DataFr
         for s in txt(r.get("trial_signals")).split(","):
             base = s.rstrip("+-")
             labels = {
-                "sharp_pinnacle": "Sharp-market comparison", "soft_book_lag": "Better price at this sportsbook",
+                "sharp_pinnacle": "", "soft_book_lag": "Better price at this sportsbook",
                 "move_timing_now": "Line expected to move toward this side", "move_timing_wait": "Line may improve later",
                 "ncaab_mid_major": "Mid-major college game",
             }
@@ -289,7 +449,7 @@ def build(repo: Path | str, now: dt.datetime | None = None, model_run: pd.DataFr
             if value and value not in signals:
                 signals.append(value)
 
-        return {
+        play = {
             "sport": sp.upper(), "game": txt(g.get("game")),
             "tip_time": tip.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") if tip else "",
             "selection": clean(selection(r)), "market": market_label,
@@ -310,6 +470,24 @@ def build(repo: Path | str, now: dt.datetime | None = None, model_run: pd.DataFr
             "signals": signals, "other_models": clean(ext), "kenpom": clean(kp_note),
             "sources": list(dict.fromkeys(sources)),
         }
+        play["value"] = shown_value(play)
+        play["value_label"] = value_text(play["value"])
+        play["thin"] = bool(qualified and (negative or (play["value"] is not None and play["value"] <= 0)))
+        play["summary"] = summarize(play)
+        details = []
+        for group in (failures, warnings, risks):
+            for item in group:
+                details.extend(plain_detail(item))
+        details.extend(x if x.endswith(".") else x + "." for x in signals)
+        if ext:
+            details.append("Other rating systems: " + clean(ext).replace("sides with market", "sides with the market") + ".")
+        if kp_note:
+            details.append(plain_kenpom(clean(kp_note)))
+        summary_parts = {re.sub(r"[^a-z0-9]", "", x.lower()) for x in re.split(r"(?<=\.)\s+", play["summary"])}
+        listed = " ".join(d for d in details if d.startswith("Injuries:"))
+        details = [d for d in details if not ("questionable player:" in d and d.rsplit(": ", 1)[-1].rstrip(".") in listed)]
+        play["details"] = [d for d in dedupe(details) if re.sub(r"[^a-z0-9]", "", d.lower()) not in summary_parts]
+        return play
 
     plays = []
     seen_games = set()
@@ -420,8 +598,22 @@ def build(repo: Path | str, now: dt.datetime | None = None, model_run: pd.DataFr
         kept.append(p)
     kept.sort(key=extra_key)
     plays.extend(kept)
+    # Plays that cleared every check come first; within each group, highest value (after adjusting for past
+    # results) first. Same order for the previous-model view, using its own qualification decisions.
+    def shown(p):
+        v = shown_value(p)
+        return v if v is not None else -999.0
+
+    def order_for(flag):
+        ranked = sorted(plays, key=lambda p: (not p[flag], -shown(p), p["tip_time"], p["game"], p["selection"]))
+        return ranked
+
+    current = order_for("qualified")
+    plays = current
     for i, p in enumerate(plays, 1):
         p["model_order"] = i
+    for i, p in enumerate(order_for("control_qualified"), 1):
+        p["control_order"] = i
 
     source_rows = (load(repo, "health").get("sources") or [])
     sources = []

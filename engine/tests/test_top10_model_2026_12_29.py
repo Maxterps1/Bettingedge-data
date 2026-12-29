@@ -75,11 +75,16 @@ def test_publishes_model_order_and_gates_without_changing_legacy_games(tmp_path,
     assert doc["games"] == games
     assert doc["updated_at"] == "2026-12-29T08:20:00Z"
     plays = doc["top10"]["plays"]
-    assert [p["game"] for p in plays] == [games[2]["game"], games[0]["game"], games[1]["game"]]
-    assert plays[0]["label"] == "Skip" and plays[0]["score"] is None
-    assert plays[1]["qualified"] and plays[1]["score"] > 0
-    assert plays[2]["qualified"] and plays[2]["negative_value"] and plays[2]["score"] is None
-    assert plays[2]["calibrated_probability"] == 0.5038
+    # Plays that cleared every check come first, highest value (after adjusting for past results) first.
+    assert [p["game"] for p in plays] == [games[0]["game"], games[1]["game"], games[2]["game"]]
+    assert [p["model_order"] for p in plays] == [1, 2, 3]
+    assert plays[2]["label"] == "Skip" and plays[2]["score"] is None
+    assert plays[0]["qualified"] and plays[0]["value_label"] == "+2.0% value" and not plays[0]["thin"]
+    assert plays[1]["qualified"] and plays[1]["negative_value"] and plays[1]["thin"]
+    assert plays[1]["value_label"] == "-2.5% value"
+    assert plays[1]["summary"].startswith("Passed every check, but the value turns negative")
+    assert plays[2]["control_order"] == 3
+    assert plays[1]["calibrated_probability"] == 0.5038
     assert calls == [{"record": False, "include_staking": False, "repo": repo}]
     from betting_model import feed
     assert not any("top10" in e for e in feed.validate("games", doc))
@@ -151,3 +156,22 @@ def test_actions_can_use_public_kenpom_without_login(tmp_path, monkeypatch):
     assert len(calls) == 1
     assert len(kenpom.load_ratings()) == kenpom.MIN_TEAMS
     assert len(calls) == 1
+
+
+def test_plain_english_details_drop_jargon_and_duplicates():
+    assert top10.plain_detail("Sportsbook agreement: books differ by 1 on the spread (limit under 1)") == [
+        "Sportsbooks disagree on the spread by 1 point."]
+    assert top10.plain_detail("Starting goalies: goalies not both confirmed") == ["Starting goalies are not both confirmed yet."]
+    assert top10.plain_detail("goalie: check the confirmed starter before betting") == ["Starting goalies are not both confirmed yet."]
+    weather = top10.plain_detail(
+        "tz shift +0.44 pts (margin); kickoff weather 56F, wind 7 mph, precip 0.0 mm; "
+        "Weather: 7 mph wind (gusts 15), 56°F (outdoor, no total adjustment)")
+    assert weather == ["Kickoff weather: 56°F, wind 7 mph, no rain.",
+                       "Travel across time zones shifts the projection by 0.4 points."]
+    assert top10.plain_detail("Past results: ncaab spread fav has lost on our own record (learned 2026-12-14, probation)") == [
+        "College basketball favorites on spreads have lost money on our own record."]
+    joined = top10.plain_detail("Flames questionable: Zayne Parekh; goalies not both confirmed; situational factors +0.14 (home view)")
+    assert joined[0] == "Flames has a questionable player: Zayne Parekh."
+    assert not any("home view" in x for x in joined)
+    assert top10.dedupe(["Starting goalies are not both confirmed yet.", "starting goalies are not both confirmed yet"]) == [
+        "Starting goalies are not both confirmed yet."]
