@@ -104,5 +104,32 @@
     "alerted_at": "2026-12-22T09:03-08:00",
     "origin": "locksai-box",
     "id": "2026-12-22|NCAAB|longwood lancers at georgia tech yellow jackets|spread"
+  },
+  "2026-12-29|NCAAB|northwestern state demons at stephen f. austin lumberjacks|spread": {
+    "date": "2026-12-29",
+    "sport": "NCAAB",
+    "game": "Northwestern State Demons at Stephen F. Austin Lumberjacks",
+    "tip_time": "2026-12-29T16:30-08:00",
+    "bet": "Northwestern State Demons +8.5",
+    "market": "spread",
+    "toward": "away",
+    "line": 8.5,
+    "price": -107.0,
+    "book": "Bally Bet",
+    "reason": "Spread moved -5.5 to -8.5 (home view) toward Stephen F. Austin Lumberjacks (no single clear cause). Fading at the new number won 55.6% (n=915, spread move, big (1.5x threshold+)). Past rate, not a promise.",
+    "kind": "playbook",
+    "playbook": {
+      "pattern": "spread move, big (1.5x threshold+)",
+      "samples": 915,
+      "rate": "55.6%",
+      "action": "fade"
+    },
+    "model_prob": 0.5848,
+    "market_prob": 0.5,
+    "ev": null,
+    "confidence": "Low",
+    "alerted_at": "2026-12-29T12:52-08:00",
+    "origin": "locksai-box",
+    "id": "2026-12-29|NCAAB|northwestern state demons at stephen f. austin lumberjacks|spread"
   }
 }

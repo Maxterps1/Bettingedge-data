@@ -1,6 +1,6 @@
 {
 "meta": {
-"updated": "2026-12-29T16:47:09Z",
+"updated": "2026-12-29T20:50:14Z",
 "source": "ESPN public box scores (+ MoneyPuck xG for goalies); betting_model/player_ratings.py",
 "nba": "value_pts = margin points lost if the player sits (trial coefficient B x per-minute game score above average x minutes)",
 "nhl_goalies": "gsax60 = goals saved above expected per 60 (shrunk); value_goals = trial goals of margin vs average"
@@ -3924,7 +3924,7 @@
 "2517899": {
 "name": "frederik andersen",
 "team_id": "7",
-"gsax60": 0.028,
+"gsax60": 0.026,
 "value_goals": 0.006,
 "starts": 51,
 "last_game": "2026-06-06"
@@ -3932,47 +3932,47 @@
 "2590824": {
 "name": "john gibson",
 "team_id": "5",
-"gsax60": -0.168,
-"value_goals": -0.039,
+"gsax60": -0.16,
+"value_goals": -0.037,
 "starts": 74,
 "last_game": "2026-12-18"
 },
 "2590874": {
 "name": "jordan binnington",
 "team_id": "19",
-"gsax60": -0.316,
-"value_goals": -0.073,
+"gsax60": -0.301,
+"value_goals": -0.069,
 "starts": 52,
 "last_game": "2026-12-21"
 },
 "2610321": {
 "name": "darcy kuemper",
 "team_id": "8",
-"gsax60": 0.016,
-"value_goals": 0.004,
+"gsax60": 0.015,
+"value_goals": 0.003,
 "starts": 67,
 "last_game": "2026-12-15"
 },
 "2976847": {
 "name": "andrei vasilevskiy",
 "team_id": "20",
-"gsax60": 0.281,
-"value_goals": 0.065,
-"starts": 87,
-"last_game": "2026-12-22"
+"gsax60": 0.2,
+"value_goals": 0.046,
+"starts": 88,
+"last_game": "2026-12-28"
 },
 "3020225": {
 "name": "connor hellebuyck",
 "team_id": "11",
-"gsax60": 0.173,
-"value_goals": 0.04,
+"gsax60": 0.166,
+"value_goals": 0.038,
 "starts": 76,
 "last_game": "2026-12-22"
 },
 "3025540": {
 "name": "casey desmith",
 "team_id": "9",
-"gsax60": -0.026,
+"gsax60": -0.025,
 "value_goals": -0.006,
 "starts": 37,
 "last_game": "2026-12-20"
@@ -3980,7 +3980,7 @@
 "3026526": {
 "name": "laurent brossoit",
 "team_id": "25",
-"gsax60": -0.031,
+"gsax60": -0.029,
 "value_goals": -0.007,
 "starts": 9,
 "last_game": "2026-12-01"
@@ -3988,23 +3988,23 @@
 "3036851": {
 "name": "anton forsberg",
 "team_id": "8",
-"gsax60": 0.11,
-"value_goals": 0.025,
-"starts": 53,
-"last_game": "2026-12-22"
+"gsax60": 0.115,
+"value_goals": 0.026,
+"starts": 54,
+"last_game": "2026-12-28"
 },
 "3042020": {
 "name": "tristan jarry",
 "team_id": "6",
-"gsax60": 0.151,
-"value_goals": 0.035,
-"starts": 46,
-"last_game": "2026-12-19"
+"gsax60": 0.204,
+"value_goals": 0.047,
+"starts": 47,
+"last_game": "2026-12-28"
 },
 "3042057": {
 "name": "eric comrie",
 "team_id": "28",
-"gsax60": -0.003,
+"gsax60": -0.002,
 "value_goals": -0.001,
 "starts": 25,
 "last_game": "2026-04-16"
@@ -4012,7 +4012,7 @@
 "3042069": {
 "name": "spencer martin",
 "team_id": "13",
-"gsax60": -0.027,
+"gsax60": -0.025,
 "value_goals": -0.006,
 "starts": 7,
 "last_game": "2026-10-15"
@@ -4028,23 +4028,23 @@
 "3042109": {
 "name": "juuse saros",
 "team_id": "27",
-"gsax60": 0.086,
-"value_goals": 0.02,
+"gsax60": 0.083,
+"value_goals": 0.019,
 "starts": 83,
 "last_game": "2026-12-22"
 },
 "3067313": {
 "name": "anthony stolarz",
 "team_id": "21",
-"gsax60": 0.109,
-"value_goals": 0.025,
+"gsax60": 0.104,
+"value_goals": 0.024,
 "starts": 43,
 "last_game": "2026-12-19"
 },
 "4419662": {
 "name": "matt murray",
 "team_id": "27",
-"gsax60": 0.017,
+"gsax60": 0.016,
 "value_goals": 0.004,
 "starts": 1,
 "last_game": "2026-10-10"
@@ -4052,7 +4052,7 @@
 "3069266": {
 "name": "joonas korpisalo",
 "team_id": "13",
-"gsax60": -0.036,
+"gsax60": -0.035,
 "value_goals": -0.008,
 "starts": 43,
 "last_game": "2026-12-22"
@@ -4060,16 +4060,16 @@
 "3069285": {
 "name": "linus ullmark",
 "team_id": "14",
-"gsax60": 0.308,
-"value_goals": 0.071,
+"gsax60": 0.296,
+"value_goals": 0.068,
 "starts": 72,
 "last_game": "2026-12-20"
 },
 "3069614": {
 "name": "matt tomkins",
 "team_id": "6",
-"gsax60": -0.007,
-"value_goals": -0.002,
+"gsax60": -0.006,
+"value_goals": -0.001,
 "starts": 2,
 "last_game": "2026-11-05"
 },
@@ -4084,8 +4084,8 @@
 "3095975": {
 "name": "charlie lindgren",
 "team_id": "23",
-"gsax60": -0.111,
-"value_goals": -0.026,
+"gsax60": -0.105,
+"value_goals": -0.024,
 "starts": 28,
 "last_game": "2026-11-21"
 },
@@ -4100,10 +4100,10 @@
 "3114994": {
 "name": "alex nedeljkovic",
 "team_id": "18",
-"gsax60": 0.061,
-"value_goals": 0.014,
-"starts": 54,
-"last_game": "2026-12-22"
+"gsax60": 0.189,
+"value_goals": 0.043,
+"starts": 55,
+"last_game": "2026-12-28"
 },
 "3114996": {
 "name": "vitek vanecek",
@@ -4124,15 +4124,15 @@
 "3115546": {
 "name": "jonas johansson",
 "team_id": "14",
-"gsax60": -0.077,
-"value_goals": -0.018,
+"gsax60": -0.072,
+"value_goals": -0.017,
 "starts": 29,
 "last_game": "2026-11-01"
 },
 "3151038": {
 "name": "elvis merzlikins",
 "team_id": "29",
-"gsax60": -0.004,
+"gsax60": -0.003,
 "value_goals": -0.001,
 "starts": 30,
 "last_game": "2026-04-02"
@@ -4148,16 +4148,16 @@
 "3151297": {
 "name": "igor shesterkin",
 "team_id": "13",
-"gsax60": 0.062,
-"value_goals": 0.014,
+"gsax60": 0.058,
+"value_goals": 0.013,
 "starts": 53,
 "last_game": "2026-10-09"
 },
 "3151981": {
 "name": "ilya sorokin",
 "team_id": "12",
-"gsax60": 0.294,
-"value_goals": 0.068,
+"gsax60": 0.282,
+"value_goals": 0.065,
 "starts": 77,
 "last_game": "2026-12-20"
 },
@@ -4180,40 +4180,40 @@
 "3759": {
 "name": "semyon varlamov",
 "team_id": "12",
-"gsax60": 0.233,
-"value_goals": 0.054,
+"gsax60": 0.221,
+"value_goals": 0.051,
 "starts": 12,
 "last_game": "2026-12-22"
 },
 "3870": {
 "name": "james reimer",
 "team_id": "13",
-"gsax60": -0.044,
-"value_goals": -0.01,
+"gsax60": -0.041,
+"value_goals": -0.009,
 "starts": 15,
 "last_game": "2026-10-26"
 },
 "3904177": {
 "name": "mackenzie blackwood",
 "team_id": "17",
-"gsax60": 0.111,
-"value_goals": 0.025,
+"gsax60": 0.106,
+"value_goals": 0.024,
 "starts": 61,
 "last_game": "2026-12-01"
 },
 "3939714": {
 "name": "adin hill",
 "team_id": "37",
-"gsax60": 0.128,
-"value_goals": 0.03,
+"gsax60": 0.123,
+"value_goals": 0.028,
 "starts": 44,
 "last_game": "2026-12-21"
 },
 "3942065": {
 "name": "karel vejmelka",
 "team_id": "129764",
-"gsax60": -0.126,
-"value_goals": -0.029,
+"gsax60": -0.121,
+"value_goals": -0.028,
 "starts": 93,
 "last_game": "2026-12-21"
 },
@@ -4228,7 +4228,7 @@
 "3942459": {
 "name": "dan vladar",
 "team_id": "15",
-"gsax60": 0.021,
+"gsax60": 0.02,
 "value_goals": 0.005,
 "starts": 75,
 "last_game": "2026-11-30"
@@ -4236,7 +4236,7 @@
 "3942714": {
 "name": "sam montembeault",
 "team_id": "10",
-"gsax60": 0.003,
+"gsax60": 0.002,
 "value_goals": 0.001,
 "starts": 25,
 "last_game": "2026-03-06"
@@ -4245,14 +4245,14 @@
 "name": "david rittich",
 "team_id": "12",
 "gsax60": 0.002,
-"value_goals": 0.001,
+"value_goals": 0.0,
 "starts": 30,
 "last_game": "2026-04-14"
 },
 "4063522": {
 "name": "connor ingram",
 "team_id": "6",
-"gsax60": 0.009,
+"gsax60": 0.008,
 "value_goals": 0.002,
 "starts": 37,
 "last_game": "2026-04-30"
@@ -4260,16 +4260,16 @@
 "4064582": {
 "name": "carter hart",
 "team_id": "37",
-"gsax60": 0.099,
-"value_goals": 0.023,
-"starts": 57,
-"last_game": "2026-12-22"
+"gsax60": 0.048,
+"value_goals": 0.011,
+"starts": 58,
+"last_game": "2026-12-28"
 },
 "4196914": {
 "name": "jake oettinger",
 "team_id": "9",
-"gsax60": 0.249,
-"value_goals": 0.057,
+"gsax60": 0.24,
+"value_goals": 0.055,
 "starts": 85,
 "last_game": "2026-12-22"
 },
@@ -4284,7 +4284,7 @@
 "4233889": {
 "name": "ukko-pekka luukkonen",
 "team_id": "2",
-"gsax60": 0.032,
+"gsax60": 0.03,
 "value_goals": 0.007,
 "starts": 59,
 "last_game": "2026-12-20"
@@ -4292,15 +4292,15 @@
 "4268767": {
 "name": "stuart skinner",
 "team_id": "28",
-"gsax60": 0.144,
-"value_goals": 0.033,
-"starts": 77,
-"last_game": "2026-12-22"
+"gsax60": 0.027,
+"value_goals": 0.006,
+"starts": 78,
+"last_game": "2026-12-28"
 },
 "4271212": {
 "name": "jiri patera",
 "team_id": "22",
-"gsax60": -0.002,
+"gsax60": -0.001,
 "value_goals": -0.0,
 "starts": 1,
 "last_game": "2025-11-17"
@@ -4308,31 +4308,31 @@
 "4271575": {
 "name": "joseph woll",
 "team_id": "15",
-"gsax60": -0.117,
-"value_goals": -0.027,
+"gsax60": -0.112,
+"value_goals": -0.026,
 "starts": 58,
 "last_game": "2026-12-21"
 },
 "4272674": {
 "name": "filip gustavsson",
 "team_id": "30",
-"gsax60": -0.148,
-"value_goals": -0.034,
-"starts": 56,
-"last_game": "2026-12-22"
+"gsax60": -0.195,
+"value_goals": -0.045,
+"starts": 57,
+"last_game": "2026-12-28"
 },
 "4272888": {
 "name": "logan thompson",
 "team_id": "23",
-"gsax60": 0.231,
-"value_goals": 0.053,
-"starts": 81,
-"last_game": "2026-12-21"
+"gsax60": 0.241,
+"value_goals": 0.055,
+"starts": 82,
+"last_game": "2026-12-28"
 },
 "4319911": {
 "name": "devin cooley",
 "team_id": "3",
-"gsax60": 0.036,
+"gsax60": 0.034,
 "value_goals": 0.008,
 "starts": 46,
 "last_game": "2026-12-19"
@@ -4340,26 +4340,26 @@
 "4341584": {
 "name": "kevin lankinen",
 "team_id": "22",
-"gsax60": -0.148,
-"value_goals": -0.034,
-"starts": 58,
-"last_game": "2026-12-14"
+"gsax60": -0.132,
+"value_goals": -0.03,
+"starts": 59,
+"last_game": "2026-12-28"
 },
 "4392765": {
 "name": "michael dipietro",
 "team_id": "1",
-"gsax60": 0.192,
-"value_goals": 0.044,
+"gsax60": 0.182,
+"value_goals": 0.042,
 "starts": 10,
 "last_game": "2026-12-19"
 },
 "4393408": {
 "name": "justus annunen",
 "team_id": "27",
-"gsax60": -0.071,
-"value_goals": -0.016,
-"starts": 39,
-"last_game": "2026-12-20"
+"gsax60": -0.036,
+"value_goals": -0.008,
+"starts": 40,
+"last_game": "2026-12-28"
 },
 "4565234": {
 "name": "spencer knight",
@@ -4372,23 +4372,23 @@
 "4565259": {
 "name": "pyotr kochetkov",
 "team_id": "7",
-"gsax60": 0.21,
-"value_goals": 0.048,
-"starts": 28,
-"last_game": "2026-12-18"
+"gsax60": 0.219,
+"value_goals": 0.05,
+"starts": 29,
+"last_game": "2026-12-28"
 },
 "4565260": {
 "name": "mads sogaard",
 "team_id": "20",
-"gsax60": -0.02,
-"value_goals": -0.005,
+"gsax60": -0.019,
+"value_goals": -0.004,
 "starts": 3,
 "last_game": "2026-12-20"
 },
 "4576894": {
 "name": "arturs silovs",
 "team_id": "16",
-"gsax60": -0.03,
+"gsax60": -0.029,
 "value_goals": -0.007,
 "starts": 60,
 "last_game": "2026-12-18"
@@ -4396,7 +4396,7 @@
 "4587815": {
 "name": "samuel ersson",
 "team_id": "14",
-"gsax60": -0.019,
+"gsax60": -0.018,
 "value_goals": -0.004,
 "starts": 46,
 "last_game": "2026-12-14"
@@ -4412,10 +4412,10 @@
 "4587845": {
 "name": "akira schmid",
 "team_id": "26",
-"gsax60": 0.086,
-"value_goals": 0.02,
-"starts": 47,
-"last_game": "2026-12-14"
+"gsax60": 0.112,
+"value_goals": 0.026,
+"starts": 48,
+"last_game": "2026-12-28"
 },
 "4587855": {
 "name": "cayden primeau",
@@ -4428,32 +4428,32 @@
 "4587909": {
 "name": "joel hofer",
 "team_id": "19",
-"gsax60": 0.323,
-"value_goals": 0.074,
+"gsax60": 0.311,
+"value_goals": 0.072,
 "starts": 70,
 "last_game": "2026-12-22"
 },
 "4587952": {
 "name": "dustin wolf",
 "team_id": "3",
-"gsax60": 0.162,
-"value_goals": 0.037,
+"gsax60": 0.155,
+"value_goals": 0.036,
 "starts": 75,
 "last_game": "2026-12-22"
 },
 "4587994": {
 "name": "daniil tarasov",
 "team_id": "5",
-"gsax60": 0.116,
-"value_goals": 0.027,
+"gsax60": 0.11,
+"value_goals": 0.025,
 "starts": 47,
 "last_game": "2026-12-12"
 },
 "4588165": {
 "name": "lukas dostal",
 "team_id": "25",
-"gsax60": -0.235,
-"value_goals": -0.054,
+"gsax60": -0.225,
+"value_goals": -0.052,
 "starts": 84,
 "last_game": "2026-12-20"
 },
@@ -4468,8 +4468,8 @@
 "4697450": {
 "name": "drew commesso",
 "team_id": "4",
-"gsax60": 0.121,
-"value_goals": 0.028,
+"gsax60": 0.114,
+"value_goals": 0.026,
 "starts": 8,
 "last_game": "2026-12-20"
 },
@@ -4484,31 +4484,31 @@
 "4697683": {
 "name": "nico daws",
 "team_id": "28",
-"gsax60": 0.242,
-"value_goals": 0.056,
+"gsax60": 0.23,
+"value_goals": 0.053,
 "starts": 17,
 "last_game": "2026-12-19"
 },
 "4697686": {
 "name": "jakub dobes",
 "team_id": "10",
-"gsax60": 0.133,
-"value_goals": 0.031,
+"gsax60": 0.127,
+"value_goals": 0.029,
 "starts": 75,
 "last_game": "2026-12-18"
 },
 "4697705": {
 "name": "dylan garand",
 "team_id": "13",
-"gsax60": 0.206,
-"value_goals": 0.047,
+"gsax60": 0.198,
+"value_goals": 0.045,
 "starts": 24,
 "last_game": "2026-12-20"
 },
 "4712036": {
 "name": "jeremy swayman",
 "team_id": "1",
-"gsax60": -0.032,
+"gsax60": -0.031,
 "value_goals": -0.007,
 "starts": 84,
 "last_game": "2026-12-22"
@@ -4516,23 +4516,23 @@
 "4736758": {
 "name": "colten ellis",
 "team_id": "2",
-"gsax60": 0.091,
-"value_goals": 0.021,
-"starts": 28,
-"last_game": "2026-12-22"
+"gsax60": 0.029,
+"value_goals": 0.007,
+"starts": 29,
+"last_game": "2026-12-28"
 },
 "4874732": {
 "name": "sebastian cossa",
 "team_id": "129764",
-"gsax60": -0.121,
-"value_goals": -0.028,
+"gsax60": -0.115,
+"value_goals": -0.026,
 "starts": 13,
 "last_game": "2026-12-21"
 },
 "4874737": {
 "name": "jesper wallstedt",
 "team_id": "30",
-"gsax60": 0.05,
+"gsax60": 0.048,
 "value_goals": 0.011,
 "starts": 73,
 "last_game": "2026-12-22"
@@ -4540,47 +4540,47 @@
 "4894366": {
 "name": "jet greaves",
 "team_id": "29",
-"gsax60": -0.127,
-"value_goals": -0.029,
+"gsax60": -0.121,
+"value_goals": -0.028,
 "starts": 70,
 "last_game": "2026-12-22"
 },
 "4894487": {
 "name": "devon levi",
 "team_id": "6",
-"gsax60": 0.249,
-"value_goals": 0.057,
+"gsax60": 0.238,
+"value_goals": 0.055,
 "starts": 19,
 "last_game": "2026-12-20"
 },
 "4894703": {
 "name": "leevi merilainen",
 "team_id": "22",
-"gsax60": 0.099,
-"value_goals": 0.023,
+"gsax60": 0.095,
+"value_goals": 0.022,
 "starts": 43,
 "last_game": "2026-12-21"
 },
 "4894729": {
 "name": "arvid soderblom",
 "team_id": "4",
-"gsax60": -0.086,
-"value_goals": -0.02,
+"gsax60": -0.08,
+"value_goals": -0.018,
 "starts": 30,
 "last_game": "2026-11-07"
 },
 "4996097": {
 "name": "brandon bussi",
 "team_id": "7",
-"gsax60": 0.179,
-"value_goals": 0.041,
+"gsax60": 0.17,
+"value_goals": 0.039,
 "starts": 54,
 "last_game": "2026-12-21"
 },
 "5080225": {
 "name": "nikke kokko",
 "team_id": "124292",
-"gsax60": -0.04,
+"gsax60": -0.038,
 "value_goals": -0.009,
 "starts": 5,
 "last_game": "2026-12-08"
@@ -4588,40 +4588,48 @@
 "5104219": {
 "name": "arsenii sergeev",
 "team_id": "3",
-"gsax60": -0.016,
-"value_goals": -0.004,
+"gsax60": -0.015,
+"value_goals": -0.003,
 "starts": 2,
 "last_game": "2026-10-31"
 },
 "5104602": {
 "name": "clay stevenson",
 "team_id": "23",
-"gsax60": 0.011,
-"value_goals": 0.003,
+"gsax60": 0.01,
+"value_goals": 0.002,
 "starts": 9,
 "last_game": "2026-11-28"
 },
 "5111": {
 "name": "jake allen",
 "team_id": "11",
-"gsax60": -0.096,
-"value_goals": -0.022,
+"gsax60": -0.091,
+"value_goals": -0.021,
 "starts": 50,
 "last_game": "2026-12-19"
+},
+"5149847": {
+"name": "domenic divincentiis",
+"team_id": "28",
+"gsax60": 0.069,
+"value_goals": 0.016,
+"starts": 1,
+"last_game": "2026-12-28"
 },
 "5174160": {
 "name": "dennis hildeby",
 "team_id": "20",
-"gsax60": 0.063,
-"value_goals": 0.014,
-"starts": 30,
-"last_game": "2026-12-19"
+"gsax60": 0.122,
+"value_goals": 0.028,
+"starts": 31,
+"last_game": "2026-12-28"
 },
 "5188331": {
 "name": "aleksei kolosov",
 "team_id": "15",
-"gsax60": 0.065,
-"value_goals": 0.015,
+"gsax60": 0.061,
+"value_goals": 0.014,
 "starts": 5,
 "last_game": "2026-12-20"
 },
@@ -4636,8 +4644,8 @@
 "5188437": {
 "name": "jacob fowler",
 "team_id": "10",
-"gsax60": 0.213,
-"value_goals": 0.049,
+"gsax60": 0.205,
+"value_goals": 0.047,
 "starts": 40,
 "last_game": "2026-12-22"
 },
@@ -4645,7 +4653,7 @@
 "name": "nikita tolopilo",
 "team_id": "22",
 "gsax60": -0.002,
-"value_goals": -0.001,
+"value_goals": -0.0,
 "starts": 23,
 "last_game": "2026-11-22"
 },
@@ -4684,7 +4692,7 @@
 "5206956": {
 "name": "cooper black",
 "team_id": "26",
-"gsax60": 0.002,
+"gsax60": 0.001,
 "value_goals": 0.0,
 "starts": 1,
 "last_game": "2026-10-22"
@@ -4700,32 +4708,32 @@
 "5216932": {
 "name": "carter george",
 "team_id": "8",
-"gsax60": 0.125,
-"value_goals": 0.029,
+"gsax60": 0.117,
+"value_goals": 0.027,
 "starts": 1,
 "last_game": "2026-12-20"
 },
 "5302578": {
 "name": "michal postava",
 "team_id": "5",
-"gsax60": 0.207,
-"value_goals": 0.048,
-"starts": 6,
-"last_game": "2026-12-22"
+"gsax60": 0.254,
+"value_goals": 0.058,
+"starts": 7,
+"last_game": "2026-12-28"
 },
 "5452": {
 "name": "jacob markstrom",
 "team_id": "26",
-"gsax60": 0.119,
-"value_goals": 0.027,
+"gsax60": 0.114,
+"value_goals": 0.026,
 "starts": 63,
 "last_game": "2026-12-21"
 },
 "5524": {
 "name": "calvin pickard",
 "team_id": "30",
-"gsax60": -0.046,
-"value_goals": -0.011,
+"gsax60": -0.043,
+"value_goals": -0.01,
 "starts": 19,
 "last_game": "2026-11-07"
 },
@@ -4748,15 +4756,15 @@
 "5622": {
 "name": "scott wedgewood",
 "team_id": "17",
-"gsax60": -0.042,
-"value_goals": -0.01,
+"gsax60": -0.04,
+"value_goals": -0.009,
 "starts": 67,
 "last_game": "2026-12-18"
 },
 "5657": {
 "name": "philipp grubauer",
 "team_id": "124292",
-"gsax60": -0.084,
+"gsax60": -0.081,
 "value_goals": -0.019,
 "starts": 50,
 "last_game": "2026-12-22"
@@ -4764,8 +4772,8 @@
 "5734": {
 "name": "cam talbot",
 "team_id": "29",
-"gsax60": 0.124,
-"value_goals": 0.029,
+"gsax60": 0.119,
+"value_goals": 0.027,
 "starts": 53,
 "last_game": "2026-12-21"
 }
