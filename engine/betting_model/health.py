@@ -524,6 +524,12 @@ def build(coverage: dict, summary: dict, next_improvements: list[str]) -> dict:
     _btvp = _barttorvik_players_row()
     if _btvp:
         sources.append(_btvp)
+    try:
+        from . import integrity
+        sources.append(integrity.health_row(repo_dir=None))
+    except Exception as e:
+        sources.append({"name": "Record integrity check", "status": "degraded", "last_ok": "",
+                        "note": f"Record integrity check could not run: {type(e).__name__}"})
     bt, seasons = backtest_games()
     clv_n = int(summary.get("clv_samples", 0))
     return {

@@ -16,6 +16,8 @@ STATE="engine/state_stamp.json engine/history/tracking.sqlite engine/bets/bets.s
 [ "$JOB" = "weekly-retune" ] && STATE="$STATE engine/calibration.json engine/CHANGELOG.md engine/history/retune_log.jsonl engine/history/weekly_retune_status.json engine/history/move_samples_backfill.jsonl"
 # 2026-12-29: persist the remaining shared state. Dec 20 and Dec 27 backup retunes computed learning results,
 # but those results were discarded because these files were not committed.
+# 2026-12-29: append-only graded-results ledger and durable record-integrity alerts
+STATE="$STATE engine/history/results_ledger.json engine/history/integrity_alerts.json"
 STATE="$STATE engine/history/learned_rules.json engine/history/learn_log.jsonl engine/history/market_rules.json engine/history/trial_log.jsonl engine/history/calibration_fit.json engine/history/calibration_block.json engine/history/totals_lean_rules.json engine/history/spotlight_rules.json"
 # Derived from the committed sharp-lines database; save it on daily runs to limit repository growth.
 case "$JOB" in nightly|midnight|weekly-retune) STATE="$STATE engine/history/odds_api_tracking.json";; esac

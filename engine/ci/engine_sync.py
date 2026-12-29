@@ -46,6 +46,8 @@ STATE = ["history/tracking.sqlite", "bets/bets.sqlite", "bets/ufc_paper.json", "
          "history/pinnacle_anchor.json", "history/weak_markets.json",
          # 2026-12-22: Pinnacle closes / US book moves from saved Odds API rows + CLV vs Pinnacle close
          "history/odds_api_tracking.json",
+         # 2026-12-29: append-only graded-results ledger and durable integrity alerts (unioned, never overwritten)
+         "history/results_ledger.json", "history/integrity_alerts.json",
          # player-prop Under log (props_under.py) and the per-sport totals Under backtest rules (totals_under_backtest.py)
          "alerts/props_under_log.json", "history/totals_lean_rules.json",
          "alerts/totals_spotlight_log.json", "history/spotlight_rules.json", "history/spotlight_trial_state.json",
@@ -149,6 +151,50 @@ def _merge_tracking(box_copy: Path, target: Path) -> int:
     return n
 
 
+LEDGER_STATE = {"history/results_ledger.json": "plays", "history/integrity_alerts.json": None}
+
+
+def _merge_ledger_state(rel: str, a: Path, b: Path, dest: Path) -> None:
+    """Union append-only ledger / durable alert files so neither the box nor a backup copy loses entries."""
+    def load(p):
+        try:
+            return json.loads(p.read_text()) if p.exists() else None
+        except Exception:
+            return None
+    da, db = load(a), load(b)
+    if rel.endswith("results_ledger.json"):
+        pa = (da or {}).get("plays") if isinstance(da, dict) else None
+        pb = (db or {}).get("plays") if isinstance(db, dict) else None
+        pa = pa if isinstance(pa, dict) else {}
+        pb = pb if isinstance(pb, dict) else {}
+        merged = dict(pa)
+        for k, v in pb.items():
+            if k not in merged:
+                merged[k] = v
+            elif isinstance(merged[k], dict) and isinstance(v, dict) and merged[k].get("trial_keep") is None and v.get("trial_keep") is not None:
+                merged[k] = v
+        base = da if isinstance(da, dict) else (db if isinstance(db, dict) else {})
+        doc = dict(base, plays=dict(sorted(merged.items())), count=len(merged))
+    else:
+        la = da if isinstance(da, list) else []
+        lb = db if isinstance(db, list) else []
+        by = {}
+        for item in la + lb:
+            if not isinstance(item, dict):
+                continue
+            m = str(item.get("message"))
+            prev = by.get(m)
+            if prev is None or str(item.get("last_seen", "")) >= str(prev.get("last_seen", "")):
+                if prev is not None:
+                    item = dict(item, first_seen=min(str(prev.get("first_seen", "")), str(item.get("first_seen", ""))))
+                by[m] = item
+        doc = list(by.values())
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dest.with_name(dest.name + ".sync.tmp")
+    tmp.write_text(json.dumps(doc, indent=1) + "\n")
+    os.replace(tmp, dest)
+
+
 def read_stamp(repo: Path) -> dict:
     try:
         return json.loads((repo / "engine" / STAMP).read_text())
@@ -164,6 +210,12 @@ def export(repo: Path) -> list[str]:
             if src.is_file() and "__pycache__" not in src.parts and _copy(src, eng / src.relative_to(BOX)):
                 changed.append(str(src.relative_to(BOX)))
     for rel in STATE:
+        if rel in LEDGER_STATE and ((BOX / rel).exists() or (eng / rel).exists()):
+            before = (eng / rel).read_text() if (eng / rel).exists() else None
+            _merge_ledger_state(rel, eng / rel, BOX / rel, eng / rel)
+            if (eng / rel).read_text() != before:
+                changed.append(rel)
+            continue
         if (BOX / rel).exists() and _copy(BOX / rel, eng / rel):
             changed.append(rel)
     for p in _picks_files(BOX_PICKS):
@@ -222,6 +274,10 @@ def adopt(repo: Path, force: bool = False) -> list[str]:
         if mine.exists():
             (bak / rel).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(mine, bak / rel)
+        if rel in LEDGER_STATE:
+            _merge_ledger_state(rel, mine, src, mine)
+            taken.append(f"{rel} (union)")
+            continue
         if rel in JSON_UNION and mine.exists():
             # alert logs and dedupe state: union, so nothing either side raised is lost or raised twice
             try:

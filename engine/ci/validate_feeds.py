@@ -40,13 +40,8 @@ def check(repo: Path) -> dict:
             if "<" in blob:
                 errs.append(f"{name}: HTML")
         out[p.name] = errs
-    try:
-        from betting_model import integrity
-        ierrs = integrity.check_all(repo)
-        if ierrs:
-            out["results.json"] = list(out.get("results.json") or []) + ierrs
-    except Exception as e:
-        out["results.json"] = list(out.get("results.json") or []) + [f"integrity check error: {e}"]
+    # Record integrity problems are reported loudly by the watchdog (CRITICAL), health.json and phone alerts.
+    # They deliberately do NOT fail validation: a false alarm must never stop site updates.
     return out
 
 

@@ -1,3 +1,9 @@
+## 2026-12-29 (record-check follow-up)
+- Record integrity problems no longer fail feed validation, so a false alarm cannot stop site updates. They are raised as watchdog CRITICAL items (forwarded to phone alerts), a health-page row, and a durable alert list kept for 3 days after clearing.
+- ROI and units tolerances now follow display rounding, including one-play records, pushes, and edge-sized stakes.
+- The graded-results ledger and integrity alerts are shared state: box and backup copies are unioned, and backup commits persist them.
+- Headline model comparison label now says it measures the original Dec 15 recipe (learned checks + bet size by edge, both since rolled back) as recorded. Added a forward comparison of the model running today from Dec 29, without changing earlier history.
+
 ## 2026-12-29 (deep fine-tuning, frozen trial ledger & integrity checks)
 - Frozen as-lived trial fields in `tracking.sqlite` (`ev_value`, `trial_keep`, `smg_keep`, `trial_stake`, `trial_frozen_at`, `trial_rules_ver`), backfilled from exact pre-change `learned_rules.json` so removing stale rules never retroactively rewrites `model_compare` or trial history (restored trial `model_compare` to 100 plays, +1.27u, +1.5% ROI).
 - Added `betting_model/integrity.py` with append-only `history/results_ledger.json` and cross-feed consistency/plausibility checks, wired into `results_feed.py`, `watchdog.py`, and `ci/validate_feeds.py` (runs on GitHub Actions backups too).

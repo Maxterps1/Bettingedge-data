@@ -291,10 +291,12 @@ def check_tracking(items):
         try:
             from betting_model import integrity
             repo_dir = Path(__import__("os").environ.get("BE_DATA_REPO", str(ROOT.parent / "bettingedge-data-repo")))
-            for ierr in integrity.check_all(repo_dir):
-                add(items, "CRITICAL", "integrity", ierr)
+            ierrs = integrity.check_all(repo_dir)
+            integrity.record_alerts(ierrs)   # durable list, also shown on the health page
+            for ierr in ierrs:
+                add(items, "CRITICAL", "integrity", "Record integrity: " + ierr)
         except Exception as ie:
-            add(items, "WARN", "integrity", f"integrity check failed to run: {ie}")
+            add(items, "CRITICAL", "integrity", f"Record integrity check failed to run: {ie}")
     except Exception as e:
         add(items, "CRITICAL", "settle", f"tracking path crashed: {e!r}")
     res = sorted(REPORTS.glob("results_*.md"), key=lambda p: p.stat().st_mtime)

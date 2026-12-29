@@ -60,6 +60,7 @@ def _persist_alerts(new_alerts: list[dict], today_d: dt.date, write_state: bool 
     return out
 MODEL_VERSION = "locksAI 2026-12-15 (trial: edge sizing, learned per-sport gates, 2-4 leg parlay rules, market-behavior rules)"
 SINCE = "2026-12-15"
+LIVE_NOW_SINCE = "2026-12-29"   # learned checks removed; forward test of the live model starts here
 FREEZE_UNTIL = "2026-12-29"   # owner-approved trial freeze (2026-12-15): no new model trials until this date, except prob_calibration
 SOURCES = ("daily_pick", "bet_alert", "locksai_flag")
 MIN_PLAYS = 50          # rollback is judged only after this many trial-era plays
@@ -205,7 +206,7 @@ def build(today: dt.date | None = None, write_state: bool = True) -> tuple[dict,
 
     def pair(rs, use_rules=False):
         return (_block("Old model (control): every play, flat 1 unit", rs, False),
-                _block("New model (trial): learned gates + bet size by edge", [(market_rules.trim_row(r) if use_rules else r) for r in rs if r["trial_keep"]], True))
+                _block("Original Dec 15 trial recipe, as recorded: learned checks + bet size by edge (both since rolled back)", [(market_rules.trim_row(r) if use_rules else r) for r in rs if r["trial_keep"]], True))
 
     c_new, t_new = pair(new, True)       # the live test includes the market rules; the replay (history) stays as first published
     c_old, t_old = pair(old)
@@ -337,10 +338,36 @@ def build(today: dt.date | None = None, write_state: bool = True) -> tuple[dict,
         trials["alerts"] = alerts
     if freeze:
         trials["freeze"] = freeze
+    # Forward-looking comparison of the model that is live now (added 2026-12-29). The headline trial above keeps
+    # scoring the Dec 15 recipe (learned checks + bet size by edge) exactly as each play was recorded, so its history
+    # stays honest after those two features were rolled back. This block instead scores plays from LIVE_NOW_SINCE on
+    # the way the live model treats them today: sport/market checks, flat 1 unit, caution rules halve the stake.
+    live_rows = [r for r in rows if str(r["date"]) >= LIVE_NOW_SINCE]
+
+    def _live_stake(r):
+        base = dict(r, stake=1.0)
+        try:
+            return market_rules.trim_row(base)
+        except Exception:
+            return base
+
+    live_kept = [_live_stake(r) for r in live_rows if r["smg_keep"]]
+    live_now = {
+        "since": LIVE_NOW_SINCE,
+        "note": ("Forward test of the model as it runs today, on plays recorded since " + LIVE_NOW_SINCE + ": "
+                 "the control takes every play at a flat 1 unit; the live model applies the sport and bet-type checks, "
+                 "a flat 1 unit, and halves the stake on caution rules. The learned checks and bet size by edge are "
+                 "rolled back and are not part of it. The headline comparison above keeps the original Dec 15 recipe "
+                 "as each play was recorded, so earlier history is unchanged."),
+        "control": _block("Every play, flat 1 unit", live_rows, False),
+        "live": _block("Live model today: sport and bet-type checks, flat 1 unit, caution rules halve the stake", live_kept, True),
+    }
     compare = {"model_version": MODEL_VERSION, "since": SINCE,
-               "note": ("Same graded plays, two ways: the old model (every play, flat 1 unit) vs the new model (learned "
-                        "gates, bet size by edge). 'since' is when the new model went live; 'history' replays both on "
-                        "earlier plays, but the learned gates were fit on those same plays, so 'history' flatters the new model; "
+               "note": ("Same graded plays, two ways: the old model (every play, flat 1 unit) vs the original Dec 15 trial recipe "
+                        "(learned checks, bet size by edge), scored as each play was recorded. Both parts of that recipe were "
+                        "later rolled back, so see the separate current-model comparison for the model running today. "
+                        "'since' is when the new model went live; 'history' replays both on "
+                        "earlier plays, but the learned checks were fit on those same plays, so 'history' flatters the new model; "
                         "only the live numbers since that date are a fair test. Small samples: expect noise for weeks."),
-               "control": c_new, "trial": t_new, "features": {k: {kk: vv for kk, vv in v.items() if kk in ("label", "control", "trial")} for k, v in feats.items()}, "history": {"control": c_old, "trial": t_old}}
+               "control": c_new, "trial": t_new, "live_now": live_now, "features": {k: {kk: vv for kk, vv in v.items() if kk in ("label", "control", "trial")} for k, v in feats.items()}, "history": {"control": c_old, "trial": t_old}}
     return trials, compare
