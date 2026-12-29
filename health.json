@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-29T20:52:05Z",
+  "updated_at": "2026-12-29T21:15:16Z",
   "sources": [
     {
       "name": "ESPN scoreboards and scores",
       "status": "ok",
-      "last_ok": "Dec 29, 12:51 PM PT",
+      "last_ok": "Dec 29, 1:15 PM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
@@ -28,7 +28,7 @@
     {
       "name": "Action Network odds, openers and public splits",
       "status": "ok",
-      "last_ok": "Dec 29, 12:51 PM PT",
+      "last_ok": "Dec 29, 1:15 PM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
@@ -107,7 +107,7 @@
       "name": "KenPom",
       "status": "ok",
       "last_ok": "Dec 29, 12:59 AM PT",
-      "note": "KenPom ratings cached: 365 D-I teams (logged in); used in the NCAAB rating blend trial (KenPom 35%, BartTorvik 35%, ESPN BPI 15%, Haslametrics 15%)"
+      "note": "KenPom ratings cached: 365 D-I teams (logged in); used in the NCAAB rating blend trial (KenPom 35%, BartTorvik 35%, ESPN BPI 15%, Haslametrics 15%); saved copy is 12 hours old"
     },
     {
       "name": "The Odds API (Pinnacle + US books)",
@@ -137,20 +137,20 @@
   "coverage": {
     "games_total": 129,
     "games_with_injury_data": 70,
-    "games_with_opening_line": 95,
-    "games_with_public_split": 71,
+    "games_with_opening_line": 67,
+    "games_with_public_split": 66,
     "games_with_goalie_or_lineup_info": 11,
     "note": "129 games on the board (today and tomorrow, Pacific). The other counts are how many of those games have each kind of data."
   },
   "history": {
     "backtest_games": 11559,
     "seasons": "2025-26 (tuning) and 2026-27 to date (out-of-sample test)",
-    "settled_picks": 278,
-    "settled_moves": 6364
+    "settled_picks": 281,
+    "settled_moves": 6369
   },
   "clv": {
     "avg": "+0.55",
-    "samples": 273,
+    "samples": 276,
     "note": "Average points (spreads/totals) or percent (moneylines) beaten vs the closing line. Needs a few hundred samples before it means much."
   },
   "changes": [

@@ -411,7 +411,7 @@ def validate(name: str, doc: dict) -> list[str]:
             _check("sharp_signal" not in p or (isinstance(p["sharp_signal"], str) and plain(p["sharp_signal"]) == p["sharp_signal"]),
                    f"picks[{i}]: sharp_signal plain text", e)
             _check(isinstance(p.get("price"), str) and re.fullmatch(r"[+-]\d+", str(p.get("price") or "")), f"picks[{i}]: price", e)
-            _check(isinstance(p.get("line"), str) and re.fullmatch(r"|[+-]?\d+(?:\.\d+)?", str(p.get("line") or "")), f"picks[{i}]: line", e)
+            _check(isinstance(p.get("line"), str) and re.fullmatch(r"|ML|[+-]?\d+(?:\.\d+)?", str(p.get("line") or "")), f"picks[{i}]: line", e)
             for k in ("sport", "game", "pick", "book", "checked_at", "confidence", "edge", "reasoning", "risk"):
                 _check(isinstance(p.get(k), str) and plain(p[k]) == p[k], f"picks[{i}]: {k} plain text", e)
             for k in ("edge", "reasoning", "risk"):

@@ -228,7 +228,9 @@ def test_house_rule_filters():
               dict(odds, consensus_spread="B Team -1.5", spread_range="0"), NOW) == "no -1.5 puck lines"
     assert hr(_cand(sport_up="NHL", line=1.5, line_value=1.5), dict(odds, consensus_spread="B Team -1.5", spread_range="0"), NOW) is None
     assert hr(_cand(price=-160.0), odds, NOW) == "price worse than -150"
-    assert hr(_cand(market="moneyline"), odds, NOW).startswith("not a spread")
+    assert hr(_cand(market="moneyline", price=-110.0), odds, NOW) is None
+    assert hr(_cand(market="moneyline", price=-600.0), odds, NOW) == "moneyline favorite heavier than -500"
+    assert hr(_cand(market="moneyline", price=350.0), odds, NOW) == "moneyline longshot worse than +300"
 
 
 def test_card_caps_at_four_totals_low_and_one_per_game(monkeypatch):

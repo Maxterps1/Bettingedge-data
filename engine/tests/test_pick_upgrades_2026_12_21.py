@@ -166,9 +166,14 @@ def test_early_picks_allows_underdog_ml_and_ranks_spread_ahead_of_total(monkeypa
     r_ml = {"sport_up": "NCAAB", "market": "moneyline", "side": "Away", "line": None, "line_value": None,
             "price": 180, "tip": TIP, "matchup": "Away at Home", "warnings": ""}
     assert early_picks.house_rule_reason(r_ml, odds, NOW) is None
-    # Favorite ML (-150) is still blocked by house rule
+    # Dec 29 daily_card_moneylines trial allows favorites down to -500, blocks heavier than -500
     r_fav = {**r_ml, "side": "Home", "price": -150}
-    assert early_picks.house_rule_reason(r_fav, odds, NOW) is not None
+    assert early_picks.house_rule_reason(r_fav, odds, NOW) is None
+    r_heavy = {**r_ml, "side": "Home", "price": -600}
+    assert early_picks.house_rule_reason(r_heavy, odds, NOW) is not None
+    # Rolled back -> moneylines blocked again (old spreads/totals control)
+    monkeypatch.setattr(trials, "is_live", lambda k: False if k == "daily_card_moneylines" else True)
+    assert early_picks.house_rule_reason(r_ml, odds, NOW) is not None
 
 
 # --------------------------------------------------------------------------- 2. NCAAB 3-source rating blend

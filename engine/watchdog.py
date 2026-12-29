@@ -444,6 +444,14 @@ def check_actions(items):
             add(items, "WARN", "actions", f"{name}: last {n} runs failed")
 
 
+def check_trial_alerts(docs, items):
+    res = docs.get("results.json") if isinstance(docs, dict) else None
+    alerts = ((res or {}).get("trials") or {}).get("alerts") or []
+    for a in alerts:
+        if isinstance(a, dict) and a.get("message"):
+            add(items, "WARN", "trials", str(a["message"]))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", default=__import__("os").environ.get("BE_DATA_REPO", "/workspace/bettingedge-data-repo"))
@@ -465,6 +473,7 @@ def main():
     check_calibration(items)
     check_monitor(items)
     check_learning(items)
+    check_trial_alerts(docs, items)
     check_pregame(repo, items)
     check_actions(items)
     order = {"CRITICAL": 0, "WARN": 1, "INFO": 2}

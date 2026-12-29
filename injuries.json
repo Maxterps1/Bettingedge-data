@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T20:45:47Z",
+  "updated_at": "2026-12-29T21:14:52Z",
   "games": [
     {
       "sport": "NBA",
@@ -399,17 +399,17 @@
           "impact": "-0.3 pts"
         },
         {
-          "team": "Portland Trail Blazers",
-          "player": "Damian Lillard",
-          "status": "Questionable (NBA official)",
-          "play_prob": "50%",
-          "impact": "-0.1 pts"
-        },
-        {
           "team": "Brooklyn Nets",
           "player": "Chaney Johnson",
           "status": "Out (NBA official)",
           "play_prob": "5%",
+          "impact": "-0.0 pts"
+        },
+        {
+          "team": "Portland Trail Blazers",
+          "player": "Branden Carlson",
+          "status": "Questionable (NBA official)",
+          "play_prob": "50%",
           "impact": "-0.0 pts"
         }
       ]
@@ -418,6 +418,13 @@
       "sport": "NBA",
       "game": "Philadelphia 76ers at Sacramento Kings",
       "notes": [
+        {
+          "team": "Philadelphia 76ers",
+          "player": "Jaylen Brown",
+          "status": "Out (NBA official)",
+          "play_prob": "5%",
+          "impact": "-1.1 pts"
+        },
         {
           "team": "Philadelphia 76ers",
           "player": "LeBron James",
@@ -431,13 +438,6 @@
           "status": "Questionable (NBA official)",
           "play_prob": "50%",
           "impact": "-0.5 pts"
-        },
-        {
-          "team": "Philadelphia 76ers",
-          "player": "Jaylen Brown",
-          "status": "Questionable (NBA official)",
-          "play_prob": "50%",
-          "impact": "-0.2 pts"
         },
         {
           "team": "Sacramento Kings",
@@ -1186,6 +1186,26 @@
     },
     {
       "sport": "NCAAB",
+      "game": "Houston Christian Huskies at Oklahoma State Cowboys",
+      "notes": [
+        {
+          "team": "Oklahoma State Cowboys",
+          "player": "Jordan Burks",
+          "status": "Not on report, missed last 2 games (estimate); BartTorvik 49% min, points over replacement per adjusted game +1.9, box plus/minus +1.5",
+          "play_prob": "30%",
+          "impact": "-0.4 pts"
+        },
+        {
+          "team": "Houston Christian Huskies",
+          "player": "Aiden Miller",
+          "status": "Not on report, missed last 3 games (estimate); BartTorvik 16% min, points over replacement per adjusted game +0.4, box plus/minus -0.7",
+          "play_prob": "24%",
+          "impact": "-0.1 pts"
+        }
+      ]
+    },
+    {
+      "sport": "NCAAB",
       "game": "Harvard Crimson at Bryant Bulldogs",
       "notes": [
         {
@@ -1228,26 +1248,6 @@
           "status": "Not on report, missed last 2 games (estimate); BartTorvik 31% min, points over replacement per adjusted game -1.1, box plus/minus -11.3",
           "play_prob": "30%",
           "impact": "-0.0 pts"
-        }
-      ]
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Houston Christian Huskies at Oklahoma State Cowboys",
-      "notes": [
-        {
-          "team": "Oklahoma State Cowboys",
-          "player": "Jordan Burks",
-          "status": "Not on report, missed last 2 games (estimate); BartTorvik 49% min, points over replacement per adjusted game +1.9, box plus/minus +1.5",
-          "play_prob": "30%",
-          "impact": "-0.4 pts"
-        },
-        {
-          "team": "Houston Christian Huskies",
-          "player": "Aiden Miller",
-          "status": "Not on report, missed last 3 games (estimate); BartTorvik 16% min, points over replacement per adjusted game +0.4, box plus/minus -0.7",
-          "play_prob": "24%",
-          "impact": "-0.1 pts"
         }
       ]
     },
@@ -2427,14 +2427,14 @@
         {
           "team": "Detroit Pistons",
           "player": "Cade Cunningham",
-          "status": "Out",
+          "status": "Out (NBA official)",
           "play_prob": "5%",
           "impact": "-1.0 pts"
         },
         {
           "team": "Detroit Pistons",
           "player": "John Collins",
-          "status": "Out",
+          "status": "Out (NBA official)",
           "play_prob": "5%",
           "impact": "-0.9 pts"
         },
@@ -2468,16 +2468,16 @@
         },
         {
           "team": "Detroit Pistons",
-          "player": "Tolu Smith",
-          "status": "GTD",
-          "play_prob": "39%",
-          "impact": "-0.1 pts"
-        },
-        {
-          "team": "Detroit Pistons",
           "player": "Elijah Harkless",
           "status": "Not on report, missed last 3 games (estimate)",
           "play_prob": "24%",
+          "impact": "-0.0 pts"
+        },
+        {
+          "team": "Detroit Pistons",
+          "player": "Tolu Smith",
+          "status": "Questionable (NBA official)",
+          "play_prob": "50%",
           "impact": "-0.0 pts"
         }
       ]

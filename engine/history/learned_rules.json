@@ -1,20 +1,5 @@
 {
-  "adopted": {
-    "flag_min_ev@ncaab": {
-      "params": {
-        "flag_min_ev": 0.04
-      },
-      "adopted_on": "2026-12-14",
-      "oos": {
-        "oos_plays": 111,
-        "kept": 83,
-        "gain_units": 12.48,
-        "base_roi": -14.5,
-        "kept_roi": -4.3,
-        "boot_p_gain": 0.985
-      }
-    }
-  },
+  "adopted": {},
   "probation": {
     "segment_blocks": {
       "params": {
@@ -33,43 +18,13 @@
         "kept_roi": -7.3,
         "boot_p_gain": 0.741
       }
-    },
-    "flag_min_ev": {
-      "params": {
-        "flag_min_ev": 0.05
-      },
-      "adopted_on": "2026-12-14",
-      "oos": {
-        "oos_plays": 157,
-        "kept": 109,
-        "gain_units": 7.67,
-        "base_roi": -10.7,
-        "kept_roi": -8.3,
-        "boot_p_gain": 0.685
-      }
-    },
-    "low_conf_flags@ncaab": {
-      "params": {
-        "block_low_conf_flags": true
-      },
-      "adopted_on": "2026-12-14",
-      "oos": {
-        "oos_plays": 111,
-        "kept": 85,
-        "gain_units": 8.99,
-        "base_roi": -14.5,
-        "kept_roi": -8.3,
-        "boot_p_gain": 0.733
-      }
     }
   },
-  "updated": "2026-12-14",
-  "n_plays": 224,
+  "updated": "2026-12-29",
+  "n_plays": 684,
   "lessons": [
-    "Our graded plays by sport: NCAAB 75-89 (-8.4%), NHL 9-20 (-26.1%), NBA 12-10 (+12.5%). Every sample is still too small to call.",
-    "On trial, skip bet types that keep losing (NBA spread underdogs, NCAAB spread favorites, NHL moneyline underdogs): on 157 later plays it never saw, kept plays went -7.3% vs -10.7% for all (+7.07u), but most of that came from one day, so it only lowers confidence and does not block plays.",
-    "On trial, require at least a 5% model edge: on 157 later plays it never saw, kept plays went -8.3% vs -10.7% for all (+7.67u), but most of that came from one day, so it only lowers confidence and does not block plays.",
-    "Rule adopted, require at least a 4% model edge in NCAAB: on 111 later plays it never saw, kept plays went -4.3% vs -14.5% for all (+12.48u)."
+    "Three Dec 14 edge and confidence rules (4% NCAAB minimum edge, 5% overall minimum edge, and low-confidence NCAAB penalty) were rolled back on Dec 29 because the plays they excluded returned +27% to +34% while kept plays stayed flat.",
+    "On trial, skip bet types that keep losing (NBA spread underdogs, NCAAB spread favorites, NHL moneyline underdogs): on 157 later plays it never saw, kept plays went -7.3% vs -10.7% for all (+7.07u), but most of that came from one day, so it only lowers confidence and does not block plays."
   ],
   "by_sport": {
     "nba": [
@@ -82,7 +37,7 @@
         "roi": -23.6,
         "win_ci95": "17-69%",
         "clv_avg": 0.25,
-        "beat_close_pct": 30.0
+        "beat_close_pct": 30
       },
       {
         "segment": "opening_value|nba|spread_fav",
@@ -93,7 +48,7 @@
         "roi": 27.4,
         "win_ci95": "30-90%",
         "clv_avg": 0.5,
-        "beat_close_pct": 33.0
+        "beat_close_pct": 33
       },
       {
         "segment": "locksai_flag|nba|ml_dog",
@@ -104,7 +59,7 @@
         "roi": 52.8,
         "win_ci95": "23-88%",
         "clv_avg": -2.09,
-        "beat_close_pct": 40.0
+        "beat_close_pct": 40
       },
       {
         "segment": "locksai_flag|nba|ml_fav",
@@ -115,7 +70,7 @@
         "roi": 83.3,
         "win_ci95": "21-100%",
         "clv_avg": 2.22,
-        "beat_close_pct": 100.0
+        "beat_close_pct": 100
       }
     ],
     "nhl": [
@@ -128,7 +83,7 @@
         "roi": -21.2,
         "win_ci95": "14-61%",
         "clv_avg": -4.96,
-        "beat_close_pct": 17.0
+        "beat_close_pct": 17
       },
       {
         "segment": "locksai_flag|nhl|ml_dog",
@@ -139,7 +94,7 @@
         "roi": -46.2,
         "win_ci95": "6-51%",
         "clv_avg": 1.15,
-        "beat_close_pct": 40.0
+        "beat_close_pct": 40
       },
       {
         "segment": "opening_value|nhl|ml_fav",
@@ -150,7 +105,7 @@
         "roi": -30.2,
         "win_ci95": "12-77%",
         "clv_avg": -1.39,
-        "beat_close_pct": 40.0
+        "beat_close_pct": 40
       },
       {
         "segment": "locksai_flag|nhl|spread_fav",
@@ -158,10 +113,10 @@
         "w": 1,
         "l": 1,
         "units": 1.1,
-        "roi": 55.0,
+        "roi": 55,
         "win_ci95": "9-91%",
-        "clv_avg": 0.0,
-        "beat_close_pct": 0.0
+        "clv_avg": 0,
+        "beat_close_pct": 0
       }
     ],
     "ncaab": [
@@ -170,11 +125,11 @@
         "n": 40,
         "w": 22,
         "l": 18,
-        "units": 2.0,
-        "roi": 5.0,
+        "units": 2,
+        "roi": 5,
         "win_ci95": "40-69%",
         "clv_avg": -0.38,
-        "beat_close_pct": 18.0
+        "beat_close_pct": 18
       },
       {
         "segment": "opening_value|ncaab|spread_dog",
@@ -182,10 +137,10 @@
         "w": 18,
         "l": 21,
         "units": -4.68,
-        "roi": -12.0,
+        "roi": -12,
         "win_ci95": "32-61%",
         "clv_avg": 0.46,
-        "beat_close_pct": 46.0
+        "beat_close_pct": 46
       },
       {
         "segment": "locksai_flag|ncaab|spread_dog",
@@ -196,7 +151,7 @@
         "roi": -3.3,
         "win_ci95": "33-67%",
         "clv_avg": 0.24,
-        "beat_close_pct": 20.0
+        "beat_close_pct": 20
       },
       {
         "segment": "locksai_flag|ncaab|ml_dog",
@@ -207,7 +162,7 @@
         "roi": 10.3,
         "win_ci95": "22-61%",
         "clv_avg": 2.94,
-        "beat_close_pct": 80.0
+        "beat_close_pct": 80
       },
       {
         "segment": "opening_value|ncaab|spread_fav",
@@ -218,7 +173,7 @@
         "roi": 7.9,
         "win_ci95": "25-84%",
         "clv_avg": 0.29,
-        "beat_close_pct": 29.0
+        "beat_close_pct": 29
       },
       {
         "segment": "daily_pick|ncaab|spread_dog",
@@ -229,7 +184,7 @@
         "roi": 27.3,
         "win_ci95": "30-90%",
         "clv_avg": 0.83,
-        "beat_close_pct": 67.0
+        "beat_close_pct": 67
       },
       {
         "segment": "locksai_flag|ncaab|spread_fav",
@@ -239,8 +194,8 @@
         "units": -4.11,
         "roi": -68.5,
         "win_ci95": "3-56%",
-        "clv_avg": 0.0,
-        "beat_close_pct": 0.0
+        "clv_avg": 0,
+        "beat_close_pct": 0
       },
       {
         "segment": "daily_pick|ncaab|spread_fav",
@@ -251,7 +206,7 @@
         "roi": -61.8,
         "win_ci95": "4-62%",
         "clv_avg": -0.6,
-        "beat_close_pct": 20.0
+        "beat_close_pct": 20
       },
       {
         "segment": "locksai_flag|ncaab|over",
@@ -262,18 +217,18 @@
         "roi": -51.6,
         "win_ci95": "5-70%",
         "clv_avg": -0.25,
-        "beat_close_pct": 25.0
+        "beat_close_pct": 25
       },
       {
         "segment": "locksai_flag|ncaab|under",
         "n": 4,
         "w": 0,
         "l": 4,
-        "units": -4.0,
-        "roi": -100.0,
+        "units": -4,
+        "roi": -100,
         "win_ci95": "0-49%",
         "clv_avg": -0.67,
-        "beat_close_pct": 0.0
+        "beat_close_pct": 0
       },
       {
         "segment": "bet_alert|ncaab|spread_fav",
@@ -284,18 +239,18 @@
         "roi": -3.2,
         "win_ci95": "9-91%",
         "clv_avg": 0.5,
-        "beat_close_pct": 50.0
+        "beat_close_pct": 50
       },
       {
         "segment": "locksai_flag|ncaab|ml_fav",
         "n": 1,
         "w": 0,
         "l": 1,
-        "units": -1.0,
-        "roi": -100.0,
+        "units": -1,
+        "roi": -100,
         "win_ci95": "0-79%",
         "clv_avg": -0.32,
-        "beat_close_pct": 0.0
+        "beat_close_pct": 0
       }
     ]
   },
@@ -441,11 +396,11 @@
         -4.43,
         -1.04
       ],
-      "boot_p_gain": 0.0,
+      "boot_p_gain": 0,
       "scope": "nba",
       "scope_plays": 22,
       "params": {
-        "flag_min_ev": 0.0
+        "flag_min_ev": 0
       }
     },
     {
@@ -465,14 +420,14 @@
       "kept": 19,
       "base_units": 5.76,
       "kept_units": 5.76,
-      "gain_units": 0.0,
+      "gain_units": 0,
       "base_roi": 30.3,
       "kept_roi": 30.3,
       "half_gains": [
-        0.0,
-        0.0
+        0,
+        0
       ],
-      "boot_p_gain": 0.0,
+      "boot_p_gain": 0,
       "scope": "nba",
       "scope_plays": 22,
       "params": {
@@ -496,14 +451,14 @@
       "kept": 19,
       "base_units": 5.76,
       "kept_units": 5.76,
-      "gain_units": 0.0,
+      "gain_units": 0,
       "base_roi": 30.3,
       "kept_roi": 30.3,
       "half_gains": [
-        0.0,
-        0.0
+        0,
+        0
       ],
-      "boot_p_gain": 0.0,
+      "boot_p_gain": 0,
       "scope": "nba",
       "scope_plays": 22,
       "params": {
@@ -529,7 +484,7 @@
       "base_units": -4.76,
       "kept_units": -5.34,
       "gain_units": -0.58,
-      "base_roi": -25.0,
+      "base_roi": -25,
       "kept_roi": -38.1,
       "half_gains": [
         -1.48,
@@ -559,14 +514,14 @@
       "kept": 19,
       "base_units": -4.76,
       "kept_units": -4.76,
-      "gain_units": 0.0,
-      "base_roi": -25.0,
-      "kept_roi": -25.0,
+      "gain_units": 0,
+      "base_roi": -25,
+      "kept_roi": -25,
       "half_gains": [
-        0.0,
-        0.0
+        0,
+        0
       ],
-      "boot_p_gain": 0.0,
+      "boot_p_gain": 0,
       "scope": "nhl",
       "scope_plays": 29,
       "params": {
@@ -590,14 +545,14 @@
       "kept": 19,
       "base_units": -4.76,
       "kept_units": -4.76,
-      "gain_units": 0.0,
-      "base_roi": -25.0,
-      "kept_roi": -25.0,
+      "gain_units": 0,
+      "base_roi": -25,
+      "kept_roi": -25,
       "half_gains": [
-        0.0,
-        0.0
+        0,
+        0
       ],
-      "boot_p_gain": 0.0,
+      "boot_p_gain": 0,
       "scope": "nhl",
       "scope_plays": 29,
       "params": {
@@ -650,10 +605,10 @@
       "base_roi": -14.5,
       "kept_roi": -16.3,
       "half_gains": [
-        0.0,
+        0,
         -1.73
       ],
-      "boot_p_gain": 0.0,
+      "boot_p_gain": 0,
       "scope": "ncaab",
       "scope_plays": 164,
       "params": {
@@ -728,13 +683,13 @@
       "oos_plays": 22,
       "kept": 19,
       "base_units": 0.91,
-      "kept_units": 2.0,
+      "kept_units": 2,
       "gain_units": 1.09,
       "base_roi": 4.1,
       "kept_roi": 10.5,
       "half_gains": [
         0.09,
-        1.0
+        1
       ],
       "boot_p_gain": 0.932,
       "scope": "ncaab",

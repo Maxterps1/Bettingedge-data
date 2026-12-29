@@ -474,6 +474,29 @@ def build_candidates(docs: dict, model_run: pd.DataFrame, now: dt.datetime, spor
             r["signal_notes"] = " | ".join(x for x in (r.get("signal_notes"), note) if x)
     if include_staking:
         add_staking(cands)
+    try:
+        from betting_model import trials as _tr
+        from ci import early_picks as _ep
+        _smg_live = _tr.is_live("sport_market_gates")
+        _ml_live = _tr.is_live("daily_card_moneylines")
+        for r in cands:
+            _odds = odds_by.get(norm(r.get("matchup", "")))
+            _why = _ep.house_rule_reason(r, _odds, now)
+            _use_trial = _smg_live or (_ml_live and r.get("market") == "moneyline")
+            _active_gates = (r.get("gates_trial") or r.get("gates")) if _use_trial else r.get("gates")
+            _active_ok = r.get("gates_trial_ok", r.get("gates_ok")) if _use_trial else r.get("gates_ok")
+            if _why:
+                r["daily_card_ok"] = False
+                r["daily_card_why"] = _why
+            elif _active_gates and not _active_ok:
+                r["daily_card_ok"] = False
+                r["daily_card_why"] = pick_gates.short_fail(_active_gates)
+            else:
+                r["daily_card_ok"] = True
+                r["daily_card_why"] = ""
+            r["daily_card_control_ok"] = bool(r.get("market") != "moneyline" and not _why and r.get("gates_ok"))
+    except Exception:
+        pass
     return cands, exclusions, warns
 
 
@@ -640,7 +663,12 @@ def main(argv=None) -> int:
             sc = staking.clv_scorecard()
         except Exception:
             sc = None
-        print(json.dumps({"as_of": now.isoformat(), "rows": rows, "clv_scorecard": sc}, indent=1, default=str))
+        try:
+            from betting_model import trials as _tr
+            _ml_live = _tr.is_live("daily_card_moneylines")
+        except Exception:
+            _ml_live = False
+        print(json.dumps({"as_of": now.isoformat(), "daily_card_moneylines_live": _ml_live, "rows": rows, "clv_scorecard": sc}, indent=1, default=str))
         return 0
     print(render(cands, excl, warns, args.top, now, where, docs))
     return 0

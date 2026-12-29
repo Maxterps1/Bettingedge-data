@@ -112,10 +112,22 @@ def to_pick(r: dict, now: dt.datetime, note: str = "", public_row: dict | None =
         out["sharp_signal"] = plain(sig)                          # information only (sharp.py VALIDATED = False)
     out["bet_timing"] = r.get("bet_timing") or ""                 # "now" | "wait" | "" (line-move predictor, pick_signals.py)
     # trial model tags for the site (Dec 16 prompt: "Trial model" tag + collapsed "Model notes"); omitted when the pick has none
-    feats = ",".join(x for x in str(r.get("trial_signals") or "").split(",") if re.fullmatch(r"[a-z0-9_]+", x))
+    feat_list = [x for x in str(r.get("trial_signals") or "").split(",") if re.fullmatch(r"[a-z0-9_]+", x)]
+    raw_notes = str(r.get("signal_notes") or "")
+    if ml:
+        try:
+            from betting_model import trials as _tr
+            if _tr.is_live("daily_card_moneylines"):
+                if "daily_card_moneylines" not in feat_list:
+                    feat_list.append("daily_card_moneylines")
+                if "moneyline daily card trial" not in raw_notes.lower():
+                    raw_notes = (raw_notes + " | " if raw_notes else "") + "Moneyline daily card trial (tracked against spreads/totals control)"
+        except Exception:
+            pass
+    feats = ",".join(feat_list)
     if feats:
         out["trial_features"] = feats
-    notes = cap_text(plain(str(r.get("signal_notes") or "")).replace("...", ""))
+    notes = cap_text(plain(raw_notes).replace("...", ""))
     if notes and feats:
         out["signal_notes"] = notes
     try:   # 2026-12-22 Part 3: conservative quarter-Kelly stake (additive optional keys)
@@ -160,21 +172,29 @@ def house_rule_reason(r: dict, odds_row: dict | None, now: dt.datetime) -> str |
     from bet_alerts import range_split_reason
     sport = str(r.get("sport_up", "")).upper()
     market = "spread" if r["market"] == "puck line" else r["market"]
+    price = _f(r.get("price"))
     allow_ml = False
     if market == "moneyline":
         try:
             from betting_model import trials as _tr
-            p_ml = _f(r.get("price"))
-            allow_ml = _tr.is_live("sport_market_gates") and sport in ("NBA", "NCAAB", "NHL") and p_ml is not None and p_ml >= 100
+            ml_trial = _tr.is_live("daily_card_moneylines")
         except Exception:
-            allow_ml = False
+            ml_trial = False
+        if not ml_trial:
+            return "not a spread or total (ATS card)"
+        if price is None:
+            return "no price"
+        if price < -500:
+            return "moneyline favorite heavier than -500"
+        if price > 300:
+            return "moneyline longshot worse than +300"
+        allow_ml = True
     if market not in ("spread", "total") and not allow_ml:
         return "not a spread or total (ATS card)"
     tip = r.get("tip")
     if tip is None or tip <= now:
         return "game started"
-    price = _f(r.get("price"))
-    if price is None or price < -150:
+    if market != "moneyline" and (price is None or price < -150):
         return "price worse than -150"
     warnings = [w.strip() for w in str(r.get("warnings", "") or "").split(";")]
     blocked_warning = False
@@ -229,25 +249,25 @@ def build(repo: Path, now: dt.datetime, max_n: int = 4, card: str = "midnight", 
     try:
         from betting_model import trials as _tr
         smg_live = _tr.is_live("sport_market_gates")
+        ml_live = _tr.is_live("daily_card_moneylines")
     except Exception:
-        smg_live = False
+        smg_live, ml_live = False, False
     passed, control_passed_n = [], 0
     for r in cands:
         why = house_rule_reason(r, odds_by.get(" ".join(str(r["matchup"]).lower().split())), now)
         if why:
             skipped.append((r["matchup"], why))
             continue
-        if not use_gates or not r.get("gates") or r.get("gates_ok"):
+        if r.get("market") != "moneyline" and (not use_gates or not r.get("gates") or r.get("gates_ok")):
             control_passed_n += 1
-        active_gates = (r.get("gates_trial") or r.get("gates")) if smg_live else r.get("gates")
-        active_ok = r.get("gates_trial_ok", r.get("gates_ok")) if smg_live else r.get("gates_ok")
+        use_trial = smg_live or (ml_live and r.get("market") == "moneyline")
+        active_gates = (r.get("gates_trial") or r.get("gates")) if use_trial else r.get("gates")
+        active_ok = r.get("gates_trial_ok", r.get("gates_ok")) if use_trial else r.get("gates_ok")
         if use_gates and active_gates and not active_ok:
             skipped.append((r["matchup"], pick_gates.short_fail(active_gates)))
             continue
         passed.append(r)
-    # Keep losing totals from crowding out stronger spread/moneyline plays on the daily card
-    if smg_live and any(r.get("gates_trial") for r in passed):
-        passed.sort(key=lambda r: (1 if r.get("market") == "total" else 0))
+    # Moneylines, spreads, and totals stay ranked together by payout-aware expected value (calibrated when live)
     kept, dropped = pick_gates.select_one_per_game(passed, max_n)      # one pick per game, no same-game correlated pair
     skipped.extend(dropped)
     note = ""

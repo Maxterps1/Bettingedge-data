@@ -314,10 +314,35 @@ def load_rules(path: Path | None = None) -> dict:
         return {}
 
 
+ROLLBACK_COOLDOWN_DAYS = 21
+
+
 def _log(e: dict, path: Path = LOG_FILE):
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a") as f:
         f.write(json.dumps(e, default=str) + "\n")
+
+
+def recently_rolled_back(log_path: Path, asof: dt.date, days: int = ROLLBACK_COOLDOWN_DAYS) -> set[str]:
+    """Rules rolled back within the last N days in learn_log.jsonl, so they are not immediately re-adopted."""
+    if not log_path or not Path(log_path).exists():
+        return set()
+    cutoff = (asof - dt.timedelta(days=days)).isoformat()
+    out: set[str] = set()
+    try:
+        for line in Path(log_path).read_text().splitlines():
+            if not line.strip():
+                continue
+            entry = json.loads(line)
+            edate = str(entry.get("asof") or entry.get("at") or "")[:10]
+            if edate and edate < cutoff:
+                continue
+            for ch in entry.get("changes") or []:
+                if isinstance(ch, dict) and ch.get("action") == "rollback" and ch.get("rule"):
+                    out.add(str(ch["rule"]))
+    except Exception:
+        return set()
+    return out
 
 
 def rollback_check(plays: pd.DataFrame, rules: dict) -> list[dict]:
@@ -383,8 +408,11 @@ def run(asof: dt.date, apply: bool = False, tracking: Path = TRACKING, bets: Pat
         for rb in rollback_check(every, {"adopted": rules["probation"]}):
             prev = rules["probation"].pop(rb["rule"], None)
             changes.append({"action": "rollback", "tier": "probation", **rb, "previous": prev})
+        cooldown = recently_rolled_back(log_path, asof) | {c["rule"] for c in changes if c.get("action") == "rollback"}
         for s in results:
             name = s["rule"]
+            if name in cooldown:
+                continue
             if s.get("probation"):
                 params = s["params"]
                 if base_name(name)[0] == "segment_blocks":

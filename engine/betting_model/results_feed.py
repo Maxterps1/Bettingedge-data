@@ -69,7 +69,7 @@ def lessons(summ: dict, pb: list[dict], recal: dict, inj: dict) -> list[str]:
 
 
 RECORD_LABELS = {
-    "daily_picks": "9 AM daily picks (against the spread)",
+    "daily_picks": "9 AM daily picks (spreads, totals, and trial moneylines)",
     "flagged_plays": "locksAI flagged plays (paper bets)",
     "move_signals": "Big-move signals (alerts, not bets)",
     "opening_value_signals": "Opening-line value signals (alerts, not bets)",
@@ -192,6 +192,9 @@ def daily_report(today: dt.date, doc: dict, extra: dict, settled_now: int, impor
         L.append(f"- {src}: {r['wins']}-{r['losses']}-{r['pushes']}, {r['units']} units")
     L += ["", "## Recent", ""] + [f"- {r['date']} {r['sport']} {r['game']}: {r['pick']}: {r['result']} (CLV {r['clv'] or 'n/a'})"
                                    for r in doc["recent"]] + ["", "## What we learned", ""] + [f"- {x}" for x in doc["lessons"]]
+    t_alerts = (doc.get("trials") or {}).get("alerts") or []
+    if t_alerts:
+        L += ["", "## Trial alerts", ""] + [f"- {a.get('message', '')}" for a in t_alerts if a.get("message")]
     L += ["", "## Self-calibration (walk-forward only)", "", f"- {extra['recal'].get('text', '')}", "",
           "## Move playbook (rows with 30+ samples)", "", "| Type | Sport | n | Follow | Fade | Note |", "|---|---|---|---|---|---|"]
     for r in doc["move_playbook"]:

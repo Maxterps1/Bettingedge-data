@@ -43,7 +43,7 @@ FOOTBALL = ("nfl", "ncaaf")
 
 COMMON = {"min_model_weight": 0.1,       # floor on the model's share even if the backtest says ~0
           "min_prob_gap": 0.03,          # raw model prob must beat market fair prob by 3 points
-          "ml_price_range": (-400, 300),  # skip big favourites / long shots on moneylines
+          "ml_price_range": (-500, 300),  # skip favorites heavier than -500 (-500 allowed) and longshots over +300
           "max_ev": 0.15}                # claimed EV above this = suspect data, never flagged
 
 SPORTS = {

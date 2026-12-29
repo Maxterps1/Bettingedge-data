@@ -32,6 +32,10 @@ FREEZE_UNTIL = "2026-12-29"   # owner-approved trial freeze (2026-12-15): no new
 SOURCES = ("daily_pick", "bet_alert", "locksai_flag")
 MIN_PLAYS = 50          # rollback is judged only after this many trial-era plays
 ROLLBACK_ROI_GAP = 2.0  # percentage points of ROI the trial may trail the control before it is rolled back
+ML_CARD_SINCE = "2026-12-29"
+ML_CARD_MIN_PLAYS = 30
+ML_CARD_ROI_GAP = 5.0
+ML_CARD_MIN_ROI = -5.0
 
 TRIALS = {
     "edge_sizing": {"label": "Bet size by edge (0.5u to 2u)", "control": "flat 1 unit on every play",
@@ -47,6 +51,13 @@ TRIALS = {
                            "control": "the same pick checks for every sport and bet type (4% NCAAB bar, no MLs on card)",
                            "rule": f"rolled back if, after {MIN_PLAYS}+ kept plays since {SINCE}, the return for the trial checks trails the previous checks by {ROLLBACK_ROI_GAP:g}+ points",
                            "evidence": "Dec 3-21 graded plays: NCAAB underdog MLs +19.5% ROI (68% CLV), NBA underdog MLs +52.2% ROI, NHL MLs 57% CLV, while NCAAB totals lost -44.4% ROI (15% CLV) and NFL went 0-5; owner-approved trial Dec 21, 2026"},
+    "daily_card_moneylines": {"label": "Moneylines on the daily card (any sport, when they pass every check)",
+                              "started": ML_CARD_SINCE,
+                              "control": "spreads and totals only on the daily card",
+                              "rule": (f"rolled back automatically if, after {ML_CARD_MIN_PLAYS}+ graded moneyline daily picks since {ML_CARD_SINCE}, "
+                                       f"their return is negative and trails the spreads/totals daily card by {ML_CARD_ROI_GAP:g}+ points "
+                                       f"(or is {ML_CARD_MIN_ROI:g}% or worse while beating the close under 50% of the time)"),
+                              "evidence": "Dec 3-29 graded flagged moneylines: +15.1u over 70 plays (+21.5% ROI), beating the closing line 54% of the time; owner-approved live trial Dec 29, 2026"},
     "sharp_signal": {"label": "Sharp vs public split shown on picks", "control": "not shown",
                      "rule": "information only; becomes a confidence input only if a walk-forward test shows it helps",
                      "evidence": "300 graded move signals: following sharp-money moves won 39% (clearly worse), so it is not used to pick"},
@@ -157,26 +168,58 @@ def build(today: dt.date | None = None, write_state: bool = True) -> tuple[dict,
         "sport_market_gates": {"label": TRIALS["sport_market_gates"]["label"],
                                "control": _rec_units([r for r in new if r["trial_keep"]], False),
                                "trial": _rec_units([r for r in new if r["smg_keep"]], False)},
+        "daily_card_moneylines": {
+            "label": TRIALS["daily_card_moneylines"]["label"],
+            "control": _rec_units([r for r in rows if r["source"] == "daily_pick" and str(r["date"]) >= ML_CARD_SINCE
+                                   and str(r.get("market") or "").lower() != "moneyline"], False),
+            "trial": _rec_units([r for r in rows if r["source"] == "daily_pick" and str(r["date"]) >= ML_CARD_SINCE
+                                 and str(r.get("market") or "").lower() == "moneyline"], False),
+        },
     }
     try:
         feats.update(market_rules.trial_features(new, _rec_units))
     except Exception as ex:
         print("market rules scoring skipped:", repr(ex)[:120])
+    today_d = today or dt.date.today()
     state = load_state()
     items = []
+    alerts: list[dict] = []
     for key, t in TRIALS.items():
         st = state.get(key, {}).get("status") or ("info only" if key == "sharp_signal" else "trial")
         f = feats.get(key)
         if key.startswith("mr_") and f and st == "trial" and f.get("rollback"):
             st = "rolled back"
-            state[key] = {"status": st, "at": dt.date.today().isoformat(), "why": f.get("why", "")}
-        elif f and st == "trial" and not key.startswith("mr_") and f["trial"]["plays"] >= MIN_PLAYS:
+            why = f.get("why", "")
+            state[key] = {"status": st, "at": today_d.isoformat(), "why": why}
+            alerts.append({"key": key, "kind": "rollback", "label": t["label"], "at": today_d.isoformat(),
+                           "message": f"Trial rolled back ({t['label']}): {why}"})
+        elif key == "daily_card_moneylines" and f and st == "trial" and f["trial"]["plays"] >= ML_CARD_MIN_PLAYS:
+            a, b = _roi(f["trial"]), _roi(f["control"])
+            clv_raw = str(f["trial"].get("clv_pct") or "").rstrip("%")
+            try:
+                clv_v = float(clv_raw) if clv_raw else None
+            except ValueError:
+                clv_v = None
+            trails_ctrl = (b is not None and f["control"]["plays"] >= 15 and a is not None and a < 0.0 and a < b - ML_CARD_ROI_GAP)
+            bad_standalone = (a is not None and a <= ML_CARD_MIN_ROI and (clv_v is None or clv_v < 50.0))
+            if trails_ctrl or bad_standalone:
+                st = "rolled back"
+                why = (f"moneyline daily picks ROI {a:+.1f}% vs spreads/totals control {b:+.1f}% over {f['trial']['plays']} plays"
+                       if trails_ctrl else
+                       f"moneyline daily picks ROI {a:+.1f}% over {f['trial']['plays']} plays"
+                       + (f" (beat close {clv_v:.0f}%)" if clv_v is not None else ""))
+                state[key] = {"status": st, "at": today_d.isoformat(), "why": why}
+                alerts.append({"key": key, "kind": "rollback", "label": t["label"], "at": today_d.isoformat(),
+                               "message": f"Trial rolled back ({t['label']}): {why}"})
+        elif f and st == "trial" and not key.startswith("mr_") and key != "daily_card_moneylines" and f["trial"]["plays"] >= MIN_PLAYS:
             a, b = _roi(f["trial"]), _roi(f["control"])
             if a is not None and b is not None and a < b - ROLLBACK_ROI_GAP:
                 st = "rolled back"
-                state[key] = {"status": st, "at": dt.date.today().isoformat(),
-                              "why": f"trial ROI {a:+.1f}% vs control {b:+.1f}% over {f['trial']['plays']} plays"}
-        items.append({"key": key, "label": t["label"], "status": st, "started": SINCE, "control": t["control"],
+                why = f"trial ROI {a:+.1f}% vs control {b:+.1f}% over {f['trial']['plays']} plays"
+                state[key] = {"status": st, "at": today_d.isoformat(), "why": why}
+                alerts.append({"key": key, "kind": "rollback", "label": t["label"], "at": today_d.isoformat(),
+                               "message": f"Trial rolled back ({t['label']}): {why}"})
+        items.append({"key": key, "label": t["label"], "status": st, "started": t.get("started", SINCE), "control": t["control"],
                       "rule": t["rule"], "evidence": t["evidence"],
                       "control_rec": f["control"] if f else None, "trial_rec": f["trial"] if f else None})
     if write_state:
@@ -209,8 +252,12 @@ def build(today: dt.date | None = None, write_state: bool = True) -> tuple[dict,
         items.append(model_trials.btv_injuries_item(write_state=write_state))
     except Exception as e:
         print("BartTorvik injury trial item skipped:", repr(e)[:120])
+    for it in items:
+        ra = it.get("review_alert")
+        if isinstance(ra, dict) and ra.get("is_new"):
+            alerts.append({"key": it["key"], "kind": ra.get("kind", "review"), "label": it["label"],
+                           "at": ra.get("flagged_at", today_d.isoformat()), "message": ra.get("message", "")})
     note = "Trial changes are live but unproven. Each is scored against the old behavior and rolled back automatically if it does worse."
-    today_d = today or dt.date.today()
     freeze = None
     if today_d.isoformat() < FREEZE_UNTIL:
         freeze = {"until": FREEZE_UNTIL, "note": ("Trial freeze: no new model trials are added until Dec 29, 2026 so the ~20 running trials can build a record. "
@@ -219,6 +266,8 @@ def build(today: dt.date | None = None, write_state: bool = True) -> tuple[dict,
     trials = {"model_version": MODEL_VERSION,
               "note": note,
               "items": [{k: v for k, v in i.items() if v is not None} for i in items]}
+    if alerts:
+        trials["alerts"] = alerts
     if freeze:
         trials["freeze"] = freeze
     compare = {"model_version": MODEL_VERSION, "since": SINCE,

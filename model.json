@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-29T20:45:47Z",
+  "updated_at": "2026-12-29T21:14:52Z",
   "model": "locksAI",
   "record": {
     "wins": 135,
-    "losses": 142,
+    "losses": 145,
     "pushes": 1,
     "last7": {
       "wins": 6,
-      "losses": 12,
+      "losses": 15,
       "pushes": 0
     }
   },
@@ -19,6 +19,14 @@
       "market_line": "-36.5",
       "gap": 7.6,
       "note": "spread (home view): model likes Prairie View A&M Panthers; flagged play"
+    },
+    {
+      "sport": "NCAAB",
+      "game": "New Hampshire Wildcats @ Iowa State Cyclones",
+      "model_line": "-29.5",
+      "market_line": "-36.5",
+      "gap": 7.0,
+      "note": "spread (home view): model likes New Hampshire Wildcats; flagged play"
     },
     {
       "sport": "NCAAB",
@@ -51,14 +59,6 @@
       "market_line": "-27.5",
       "gap": 5.7,
       "note": "spread (home view): model likes Fairleigh Dickinson Knights; flagged play"
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Bethune-Cookman Wildcats @ Cincinnati Bearcats",
-      "model_line": "-17.3",
-      "market_line": "-22.5",
-      "gap": 5.2,
-      "note": "spread (home view): model likes Bethune-Cookman Wildcats; flagged play"
     },
     {
       "sport": "NCAAB",
@@ -227,17 +227,23 @@
       "market_line": "-6.5",
       "gap": 7.3,
       "note": "spread (home view): model likes LSU Tigers; informational only, not a flagged play"
-    },
-    {
-      "sport": "NBA",
-      "game": "Philadelphia 76ers @ Sacramento Kings",
-      "model_line": 224.0,
-      "market_line": 231.5,
-      "gap": 7.5,
-      "note": "total: model likes the under; informational only, not a flagged play"
     }
   ],
   "totals_leans": [
+    {
+      "sport": "NCAAB",
+      "game": "Mississippi Valley State Delta Devils at Baylor Bears",
+      "tip_time": "2026-12-29T16:00-08:00",
+      "side": "Under",
+      "line": "145.5",
+      "price": "-110",
+      "book": "assumed -110 (under price not in feed)",
+      "model_total": "141.2",
+      "market_total": "145.5",
+      "gap": "4.3",
+      "confidence": "low",
+      "status": "unproven, tracking only"
+    },
     {
       "sport": "NCAAB",
       "game": "North Florida Ospreys at Georgia Bulldogs",
@@ -277,20 +283,6 @@
       "model_total": "149.3",
       "market_total": "155.5",
       "gap": "6.2",
-      "confidence": "low",
-      "status": "unproven, tracking only"
-    },
-    {
-      "sport": "NCAAF",
-      "game": "Houston Cougars at Oregon Ducks",
-      "tip_time": "2026-12-29T18:00-08:00",
-      "side": "Under",
-      "line": "60.5",
-      "price": "-110",
-      "book": "assumed -110 (under price not in feed)",
-      "model_total": "55.3",
-      "market_total": "60.5",
-      "gap": "5.2",
       "confidence": "low",
       "status": "unproven, tracking only"
     },
@@ -369,12 +361,12 @@
       "game": "Fairleigh Dickinson Knights at Villanova Wildcats",
       "tip_time": "2026-12-29T16:00-08:00",
       "side": "Under",
-      "line": "145.5",
+      "line": "146.5",
       "price": "-110",
       "book": "assumed -110 (under price not in feed)",
       "model_total": "141.5",
-      "market_total": "145.5",
-      "gap": "4.0",
+      "market_total": "146.5",
+      "gap": "5.0",
       "confidence": "low",
       "status": "trial: spotlight Under (public-overs game), low confidence, not proven; why: popular, national, primetime, public, moved_up"
     },

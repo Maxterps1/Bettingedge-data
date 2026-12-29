@@ -31,7 +31,9 @@ import re
 
 from .source_merge import CONFLICT
 
-WORST_PRICE = -120.0          # "near -110": no worse than -120
+WORST_PRICE = -120.0          # "near -110": no worse than -120 (spreads and totals)
+ML_WORST_PRICE = -500.0       # daily-card moneyline trial: exclude favorites heavier than -500 (-500 allowed)
+ML_MAX_PRICE = 300.0          # keep existing moneyline longshot safeguard (+300 max)
 MIN_BOOKS = 3                 # books quoting the game
 MIN_BOOKS_AT_NUMBER = 2       # books quoting the bet's exact number
 MAX_INJURY_AGE_H = 12.0
@@ -213,10 +215,16 @@ def gate_goalie(sport: str, inj_row: dict | None, away: str, home: str, warnings
     return _g("pass", "both goalies confirmed")
 
 
-def gate_price(price) -> dict:
+def gate_price(price, market: str = "spread") -> dict:
     p = _num(price)
     if p is None:
         return _g("fail", "no price")
+    if str(market or "").lower() == "moneyline":
+        if p < ML_WORST_PRICE:
+            return _g("fail", f"moneyline favorite {p:+.0f} is heavier than {ML_WORST_PRICE:+.0f}")
+        if p > ML_MAX_PRICE:
+            return _g("fail", f"moneyline longshot {p:+.0f} is longer than {ML_MAX_PRICE:+.0f}")
+        return _g("pass", f"{p:+.0f}")
     if p < WORST_PRICE:
         return _g("fail", f"price {p:+.0f} is worse than {WORST_PRICE:+.0f}")
     return _g("pass", f"{p:+.0f}")
@@ -340,6 +348,14 @@ def _smg_live() -> bool:
         return True
 
 
+def _ml_card_live() -> bool:
+    try:
+        from . import trials
+        return trials.is_live("daily_card_moneylines")
+    except Exception:
+        return True
+
+
 def _is_underdog_ml(sport: str, market: str, price) -> bool:
     p = _num(price)
     return (
@@ -399,11 +415,16 @@ def evaluate_trial(*, sport: str, market: str, side: str, line, price, tip, now,
                     market_real=market_real, p_blended=p_blended, external_check=external_check, warnings=warnings,
                     injuries_age_h=injuries_age_h, ev=ev)
     is_live = _smg_live() if trial_live is None else bool(trial_live)
-    if not is_live:
+    ml_live = _ml_card_live() if trial_live is None else bool(trial_live)
+    if not is_live and not ml_live:
         return base
     gates = {k: dict(v) for k, v in base.items()}
     sp = str(sport).lower()
     mk = "spread" if market == "puck line" else str(market).lower()
+    if mk == "moneyline" and ml_live:
+        gates["price"] = gate_price(price, market="moneyline")
+    if not is_live:
+        return gates
     ok_sm, why_sm = trial_gate_keep(sp, mk, price, ev, ev_vs_pinnacle)
     gates["sport_market"] = _g("pass" if ok_sm else "fail", why_sm)
     if not ok_sm:

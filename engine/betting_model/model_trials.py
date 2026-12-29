@@ -27,6 +27,8 @@ MIN_GAMES = {"nba": 150, "nhl": 200, "nfl": 60, "ncaab": 150}
 LL_TOL = 0.003
 MIN_PLAYS = 50
 ROI_GAP = 5.0
+EARLY_REVIEW_MIN_PLAYS = 30
+EARLY_REVIEW_KEYS = ("prob_calibration", "soft_book_lag")
 
 
 def _results(sport: str, dates: list[str]) -> pd.DataFrame:
@@ -224,13 +226,32 @@ def items(today: dt.date | None = None, write_state: bool = True) -> list[dict]:
                 a, b = _roi(trec), _roi(crec)
                 if key == "ncaab_low_major":
                     st = "tracking only"
+                today_iso = (today or dt.date.today()).isoformat()
                 if st == "trial" and trec["plays"] >= MIN_PLAYS and a is not None and b is not None and a < b - ROI_GAP:
                     st = "rolled back"
-                    state[key] = {"status": st, "at": dt.date.today().isoformat(),
-                                  "why": f"boosted plays ROI {a:+.1f}% vs others {b:+.1f}% over {trec['plays']} plays"}
+                    prev_entry = dict(state.get(key) or {})
+                    prev_entry.update({"status": st, "at": today_iso,
+                                       "why": f"boosted plays ROI {a:+.1f}% vs others {b:+.1f}% over {trec['plays']} plays"})
+                    state[key] = prev_entry
                     changed = True
+                elif st == "trial" and key in EARLY_REVIEW_KEYS and trec["plays"] >= EARLY_REVIEW_MIN_PLAYS and a is not None and a < 0:
+                    prev_entry = dict(state.get(key) or {})
+                    if not prev_entry.get("review_30"):
+                        msg = (f"30-play review ({label}): still negative at {trec['roi']} ({trec['units']}u over "
+                               f"{trec['plays']} plays vs {crec['roi'] or 'n/a'} control over {crec['plays']} plays). "
+                               f"Auto-rollback threshold stays at {MIN_PLAYS} plays.")
+                        prev_entry.setdefault("status", "trial")
+                        prev_entry["review_30"] = {"flagged_at": today_iso, "plays": trec["plays"], "roi": trec["roi"],
+                                                   "units": trec["units"], "control_roi": crec["roi"],
+                                                   "control_plays": crec["plays"], "message": msg}
+                        state[key] = prev_entry
+                        changed = True
+                        extra["_review_alert"] = {"kind": "review_30", "flagged_at": today_iso, "is_new": True, "message": msg}
             rule = f"rolled back automatically if, after {MIN_PLAYS}+ graded boosted plays, their ROI trails the other candidates by {ROI_GAP:g}+ points"
+        review_alert = extra.pop("_review_alert", None)
         it = {"key": key, "label": label, "status": st, "started": SINCE, "control": control, "rule": rule, "evidence": evidence}
+        if review_alert:
+            it["review_alert"] = review_alert
         if crec is not None:
             it["control_rec"], it["trial_rec"] = crec, trec
         if extra.get("games"):
