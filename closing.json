@@ -1,24 +1,7 @@
 {
-  "updated_at": "2026-12-29T21:48:15Z",
+  "updated_at": "2026-12-29T22:14:24Z",
   "note": "Last consensus line and price before the game started. snapshot_at is when we saw it and minutes_before_start how close that was to the start; a close taken more than 30 minutes early is only approximate. Missing numbers are null.",
   "games": [
-    {
-      "sport": "NBA",
-      "game": "Indiana Pacers at Utah Jazz",
-      "start_time": "2026-12-26T14:00-08:00",
-      "snapshot_at": "2026-12-26T21:53:54Z",
-      "minutes_before_start": 6,
-      "books_quoted": 10,
-      "close_spread_home": 2.5,
-      "close_spread_odds_home": -115.0,
-      "close_spread_odds_away": -105.0,
-      "close_total": 232.5,
-      "close_over_odds": -110.0,
-      "close_under_odds": -110.0,
-      "close_ml_home": 114.0,
-      "close_ml_away": -136.0,
-      "close_win_prob_home": 0.4493
-    },
     {
       "sport": "NCAAF",
       "game": "Marshall Thundering Herd at Central Michigan Chippewas",
@@ -1344,6 +1327,23 @@
       "close_ml_home": -650.0,
       "close_ml_away": 482.0,
       "close_win_prob_home": 0.8354
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Bethune-Cookman Wildcats at Cincinnati Bearcats",
+      "start_time": "2026-12-29T14:00-08:00",
+      "snapshot_at": "2026-12-29T21:48:09Z",
+      "minutes_before_start": 12,
+      "books_quoted": 9,
+      "close_spread_home": -22.5,
+      "close_spread_odds_home": -107.0,
+      "close_spread_odds_away": -115.0,
+      "close_total": 147.5,
+      "close_over_odds": -108,
+      "close_under_odds": -113,
+      "close_ml_home": -8890.0,
+      "close_ml_away": 2225.0,
+      "close_win_prob_home": 0.9582
     }
   ]
 }
