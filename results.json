@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T21:15:09Z",
+  "updated_at": "2026-12-29T21:45:49Z",
   "record": {
     "wins": 135,
     "losses": 145,
@@ -1196,7 +1196,7 @@
     {
       "date": "2026-12-23",
       "sport": "NBA",
-      "game": "New York Knicks at Utah Jazz",
+      "game": "Utah Jazz at New York Knicks",
       "pick": "Under 226.5 (totals lean, unproven)",
       "result": "Loss",
       "clv": "-0.0 pts",
@@ -2213,6 +2213,56 @@
       "units": "-10.46",
       "roi": "-7.2%",
       "last7": "Last 7 days: 6-10-0, -4.55 units"
+    }
+  },
+  "market_groups": {
+    "daily_picks": {
+      "spreads_totals": {
+        "label": "Daily picks — spreads & totals",
+        "plays": 15,
+        "wins": 8,
+        "losses": 7,
+        "pushes": 0,
+        "units": "+0.26",
+        "roi": "+1.7%",
+        "clv_pct": "40%",
+        "clv_plays": 15
+      },
+      "moneylines": {
+        "label": "Daily picks — moneylines (trial)",
+        "plays": 0,
+        "wins": 0,
+        "losses": 0,
+        "pushes": 0,
+        "units": "+0.00",
+        "roi": "+0.0%",
+        "clv_pct": "",
+        "clv_plays": 0
+      }
+    },
+    "flagged_plays": {
+      "spreads_totals": {
+        "label": "Flagged plays — spreads & totals",
+        "plays": 154,
+        "wins": 81,
+        "losses": 73,
+        "pushes": 0,
+        "units": "+6.47",
+        "roi": "+4.2%",
+        "clv_pct": "22%",
+        "clv_plays": 152
+      },
+      "moneylines": {
+        "label": "Flagged plays — moneylines",
+        "plays": 112,
+        "wins": 46,
+        "losses": 65,
+        "pushes": 1,
+        "units": "+12.44",
+        "roi": "+11.1%",
+        "clv_pct": "61%",
+        "clv_plays": 109
+      }
     }
   },
   "open_bet_alerts": [
@@ -3894,6 +3944,15 @@
         "total_mae_trial": 12.67,
         "games": 81
       }
+    ],
+    "alerts": [
+      {
+        "key": "edge_sizing",
+        "kind": "rollback",
+        "label": "Bet size by edge (0.5u to 2u)",
+        "at": "2026-12-29",
+        "message": "Trial rolled back (Bet size by edge (0.5u to 2u)): trial ROI -61.8% vs control -4.5% over 60 plays"
+      }
     ]
   },
   "model_compare": {
@@ -4538,7 +4597,7 @@
     }
   },
   "calibration": {
-    "updated_at": "2026-12-15T08:04:37Z",
+    "updated_at": "2026-12-29T21:37:22Z",
     "note": "Do the win chances we state come true? Each row compares predicted vs actual rates on past games (2025-26 fit season, 2026-27 test season, never used to fit the test). 'The model' is locksAI's own number, the win chance used for picks is the model blended with the no-vig market (what picks use), the market column is the no-vig sportsbook number. Brier and log loss: lower is better; ECE = average gap between predicted and actual, lower is better.",
     "summary": {
       "verdict": "The raw model is overconfident on spreads and totals: its stated edges over the market are mostly not real. The blended pick probability is close to calibrated but still slightly overstates the gap on the plays it likes most. A shrink-toward-market calibration is live as a trial for 5 sport and market groups.",
@@ -8177,7 +8236,7 @@
     ]
   },
   "clv_scorecard": {
-    "updated_at": "2026-12-29T21:15:15Z",
+    "updated_at": "2026-12-29T21:45:58Z",
     "note": "Closing line value of graded locksAI plays (daily picks, bet alerts, flagged plays) vs the Pinnacle close saved before the start; when no Pinnacle close was saved, the play is compared with the consensus closing line. Spread and total CLV in points, moneyline CLV in % at the close. Verdicts need at least 30 graded plays with a Pinnacle close; before that: building sample. Judge a model by CLV over 150-300+ plays, not one week's win rate. Saved data only, no Odds API calls.",
     "min_sample": 30,
     "overall": {
