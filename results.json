@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T21:45:49Z",
+  "updated_at": "2026-12-29T22:17:47Z",
   "record": {
     "wins": 135,
     "losses": 145,
@@ -2964,16 +2964,16 @@
           "staked_sized": "148.50"
         },
         "trial_rec": {
-          "plays": 183,
-          "wins": 97,
-          "losses": 85,
+          "plays": 100,
+          "wins": 46,
+          "losses": 53,
           "pushes": 1,
-          "units": "+32.32",
-          "roi": "+17.7%",
-          "clv_pct": "38%",
-          "clv_plays": 183,
-          "units_sized": "+17.83",
-          "staked_sized": "148.50"
+          "units": "+9.05",
+          "roi": "+9.0%",
+          "clv_pct": "42%",
+          "clv_plays": 100,
+          "units_sized": "-0.58",
+          "staked_sized": "84.50"
         }
       },
       {
@@ -2994,16 +2994,16 @@
         "rule": "rolled back if, after 50+ kept plays since 2026-12-15, the return for the trial checks trails the previous checks by 2+ points",
         "evidence": "Dec 3-21 graded plays: NCAAB underdog MLs +19.5% ROI (68% CLV), NBA underdog MLs +52.2% ROI, NHL MLs 57% CLV, while NCAAB totals lost -44.4% ROI (15% CLV) and NFL went 0-5; owner-approved trial Dec 21, 2026",
         "control_rec": {
-          "plays": 183,
-          "wins": 97,
-          "losses": 85,
+          "plays": 100,
+          "wins": 46,
+          "losses": 53,
           "pushes": 1,
-          "units": "+32.32",
-          "roi": "+17.7%",
-          "clv_pct": "38%",
-          "clv_plays": 183,
-          "units_sized": "+17.83",
-          "staked_sized": "148.50"
+          "units": "+9.05",
+          "roi": "+9.0%",
+          "clv_pct": "42%",
+          "clv_plays": 100,
+          "units_sized": "-0.58",
+          "staked_sized": "84.50"
         },
         "trial_rec": {
           "plays": 138,
@@ -3025,7 +3025,7 @@
         "started": "2026-12-29",
         "control": "spreads and totals only on the daily card",
         "rule": "rolled back automatically if, after 30+ graded moneyline daily picks since 2026-12-29, their return is negative and trails the spreads/totals daily card by 5+ points (or is -5% or worse while beating the close under 50% of the time)",
-        "evidence": "Dec 3-29 graded flagged moneylines: +15.1u over 70 plays (+21.5% ROI), beating the closing line 54% of the time; owner-approved live trial Dec 29, 2026",
+        "evidence": "Dec 15-29 graded flagged moneylines: +14.07u over 71 plays (+19.8% ROI, 58% CLV); all-time Dec 3-29: +12.44u over 112 plays (+11.1% ROI, 61% CLV); owner-approved live trial Dec 29, 2026",
         "control_rec": {
           "plays": 0,
           "wins": 0,
@@ -3049,6 +3049,72 @@
           "clv_plays": 0,
           "units_sized": "",
           "staked_sized": ""
+        }
+      },
+      {
+        "key": "ml_underdog_cap_200",
+        "label": "Cap daily-card moneyline underdogs at +200 (keep -500 favorite floor)",
+        "status": "trial",
+        "started": "2026-12-29",
+        "control": "allow moneyline underdogs up to +300",
+        "rule": "rolled back if, after 30+ graded +201..+300 moneyline plays since 2026-12-29, their ROI beats -500..+200 by 2+ points",
+        "evidence": "Live Dec 3-29: -500..+200 went 36-36-1 (+15.34u, +21.0% ROI, +1.80% CLV) vs +201..+300 10-29 (-2.90u, -7.4% ROI, -0.09% CLV); 2026-27 OOS backtest: +100..+200 +1.0% vs +201..+300 -22.2%",
+        "control_rec": {
+          "plays": 1,
+          "wins": 0,
+          "losses": 1,
+          "pushes": 0,
+          "units": "-1.00",
+          "roi": "-100.0%",
+          "clv_pct": "100%",
+          "clv_plays": 1,
+          "units_sized": "-0.75",
+          "staked_sized": "0.75"
+        },
+        "trial_rec": {
+          "plays": 1,
+          "wins": 0,
+          "losses": 1,
+          "pushes": 0,
+          "units": "-1.00",
+          "roi": "-100.0%",
+          "clv_pct": "100%",
+          "clv_plays": 1,
+          "units_sized": "-0.75",
+          "staked_sized": "0.75"
+        }
+      },
+      {
+        "key": "large_spread_split_relax",
+        "label": "Allow 1.5-pt book range on large spreads (20+ point spreads)",
+        "status": "trial",
+        "started": "2026-12-29",
+        "control": "strict 1.0-pt book-split limit on all spreads",
+        "rule": "rolled back if, after 50+ graded large-spread plays since 2026-12-29, their ROI trails normal spreads by 2+ points",
+        "evidence": "Dec 3-29 flagged spreads 20+ pt spreads with 1.0..1.5 book range went 10-5 (+4.44u, +29.6% ROI); 60.1% of NCAAB 20+ pt spreads snapshots have at least 1.0 range vs 11.9% at least 1.5",
+        "control_rec": {
+          "plays": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "units": "+0.00",
+          "roi": "",
+          "clv_pct": "",
+          "clv_plays": 0,
+          "units_sized": "",
+          "staked_sized": ""
+        },
+        "trial_rec": {
+          "plays": 2,
+          "wins": 0,
+          "losses": 2,
+          "pushes": 0,
+          "units": "-2.00",
+          "roi": "-100.0%",
+          "clv_pct": "100%",
+          "clv_plays": 2,
+          "units_sized": "-1.75",
+          "staked_sized": "1.75"
         }
       },
       {
@@ -4039,16 +4105,16 @@
     "trial": {
       "label": "New model (trial): learned gates + bet size by edge",
       "combined": {
-        "plays": 183,
-        "wins": 97,
-        "losses": 85,
+        "plays": 100,
+        "wins": 46,
+        "losses": 53,
         "pushes": 1,
-        "units": "+19.06",
-        "roi": "+13.4%",
-        "clv_pct": "38%",
-        "clv_plays": 183,
-        "units_sized": "+19.06",
-        "staked_sized": "141.75"
+        "units": "+1.27",
+        "roi": "+1.5%",
+        "clv_pct": "42%",
+        "clv_plays": 100,
+        "units_sized": "+1.27",
+        "staked_sized": "82.00"
       },
       "by_sport": {
         "NBA": {
@@ -4064,16 +4130,16 @@
           "staked_sized": "13.75"
         },
         "NCAAB": {
-          "plays": 130,
-          "wins": 70,
-          "losses": 60,
+          "plays": 47,
+          "wins": 19,
+          "losses": 28,
           "pushes": 0,
-          "units": "+12.61",
-          "roi": "+11.8%",
-          "clv_pct": "38%",
-          "clv_plays": 130,
-          "units_sized": "+12.61",
-          "staked_sized": "106.50"
+          "units": "-5.19",
+          "roi": "-11.1%",
+          "clv_pct": "45%",
+          "clv_plays": 47,
+          "units_sized": "-5.19",
+          "staked_sized": "46.75"
         },
         "NCAAF": {
           "plays": 6,
@@ -4156,31 +4222,31 @@
           "staked_sized": "148.50"
         },
         "trial": {
-          "plays": 183,
-          "wins": 97,
-          "losses": 85,
+          "plays": 100,
+          "wins": 46,
+          "losses": 53,
           "pushes": 1,
-          "units": "+32.32",
-          "roi": "+17.7%",
-          "clv_pct": "38%",
-          "clv_plays": 183,
-          "units_sized": "+17.83",
-          "staked_sized": "148.50"
+          "units": "+9.05",
+          "roi": "+9.0%",
+          "clv_pct": "42%",
+          "clv_plays": 100,
+          "units_sized": "-0.58",
+          "staked_sized": "84.50"
         }
       },
       "sport_market_gates": {
         "label": "Pick checks for each sport and bet type (tight totals/NFL, soft-market NCAAB/NHL/underdog MLs)",
         "control": {
-          "plays": 183,
-          "wins": 97,
-          "losses": 85,
+          "plays": 100,
+          "wins": 46,
+          "losses": 53,
           "pushes": 1,
-          "units": "+32.32",
-          "roi": "+17.7%",
-          "clv_pct": "38%",
-          "clv_plays": 183,
-          "units_sized": "+17.83",
-          "staked_sized": "148.50"
+          "units": "+9.05",
+          "roi": "+9.0%",
+          "clv_pct": "42%",
+          "clv_plays": 100,
+          "units_sized": "-0.58",
+          "staked_sized": "84.50"
         },
         "trial": {
           "plays": 138,
@@ -4220,6 +4286,60 @@
           "clv_plays": 0,
           "units_sized": "",
           "staked_sized": ""
+        }
+      },
+      "ml_underdog_cap_200": {
+        "label": "Cap daily-card moneyline underdogs at +200 (keep -500 favorite floor)",
+        "control": {
+          "plays": 1,
+          "wins": 0,
+          "losses": 1,
+          "pushes": 0,
+          "units": "-1.00",
+          "roi": "-100.0%",
+          "clv_pct": "100%",
+          "clv_plays": 1,
+          "units_sized": "-0.75",
+          "staked_sized": "0.75"
+        },
+        "trial": {
+          "plays": 1,
+          "wins": 0,
+          "losses": 1,
+          "pushes": 0,
+          "units": "-1.00",
+          "roi": "-100.0%",
+          "clv_pct": "100%",
+          "clv_plays": 1,
+          "units_sized": "-0.75",
+          "staked_sized": "0.75"
+        }
+      },
+      "large_spread_split_relax": {
+        "label": "Allow 1.5-pt book range on large spreads (20+ point spreads)",
+        "control": {
+          "plays": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "units": "+0.00",
+          "roi": "",
+          "clv_pct": "",
+          "clv_plays": 0,
+          "units_sized": "",
+          "staked_sized": ""
+        },
+        "trial": {
+          "plays": 2,
+          "wins": 0,
+          "losses": 2,
+          "pushes": 0,
+          "units": "-2.00",
+          "roi": "-100.0%",
+          "clv_pct": "100%",
+          "clv_plays": 2,
+          "units_sized": "-1.75",
+          "staked_sized": "1.75"
         }
       },
       "mr_ml_longshot": {
@@ -4520,16 +4640,16 @@
       "trial": {
         "label": "New model (trial): learned gates + bet size by edge",
         "combined": {
-          "plays": 102,
-          "wins": 40,
-          "losses": 62,
+          "plays": 61,
+          "wins": 27,
+          "losses": 34,
           "pushes": 0,
-          "units": "-9.78",
-          "roi": "-11.5%",
-          "clv_pct": "40%",
-          "clv_plays": 97,
-          "units_sized": "-9.78",
-          "staked_sized": "84.75"
+          "units": "+1.69",
+          "roi": "+3.2%",
+          "clv_pct": "51%",
+          "clv_plays": 59,
+          "units_sized": "+1.69",
+          "staked_sized": "53.00"
         },
         "by_sport": {
           "NBA": {
@@ -4545,16 +4665,16 @@
             "staked_sized": "3.50"
           },
           "NCAAB": {
-            "plays": 78,
-            "wins": 31,
-            "losses": 47,
+            "plays": 37,
+            "wins": 18,
+            "losses": 19,
             "pushes": 0,
-            "units": "-7.60",
-            "roi": "-10.9%",
-            "clv_pct": "39%",
-            "clv_plays": 74,
-            "units_sized": "-7.60",
-            "staked_sized": "70.00"
+            "units": "+3.87",
+            "roi": "+10.1%",
+            "clv_pct": "56%",
+            "clv_plays": 36,
+            "units_sized": "+3.87",
+            "staked_sized": "38.25"
           },
           "NCAAF": {
             "plays": 2,
@@ -8236,7 +8356,7 @@
     ]
   },
   "clv_scorecard": {
-    "updated_at": "2026-12-29T21:45:58Z",
+    "updated_at": "2026-12-29T22:17:59Z",
     "note": "Closing line value of graded locksAI plays (daily picks, bet alerts, flagged plays) vs the Pinnacle close saved before the start; when no Pinnacle close was saved, the play is compared with the consensus closing line. Spread and total CLV in points, moneyline CLV in % at the close. Verdicts need at least 30 graded plays with a Pinnacle close; before that: building sample. Judge a model by CLV over 150-300+ plays, not one week's win rate. Saved data only, no Odds API calls.",
     "min_sample": 30,
     "overall": {

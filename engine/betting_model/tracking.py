@@ -29,9 +29,11 @@ TZ = ZoneInfo("America/Los_Angeles")
 DB = ROOT / "history" / "tracking.sqlite"
 PICKS_LOG = Path(__import__("os").environ.get("BE_PICKS_LOG", "/workspace/betting-picks-log"))
 FEED_PICKS = Path(__import__("os").environ.get("BE_DATA_REPO", "/workspace/bettingedge-data-repo")) / "picks.json"
+FROZEN_TRIAL_COLS = ("ev_value", "trial_keep", "smg_keep", "trial_stake", "trial_frozen_at", "trial_rules_ver")
 COLS = ["key", "source", "date", "sport", "an_id", "game", "market", "toward", "side_text", "line", "price",
         "detected_at", "tags", "close_line", "close_price", "close_p", "clv", "clv_text", "result", "units",
-        "settled_at", "note", "origin"]
+        "settled_at", "note", "origin", "ev_value", "trial_keep", "smg_keep", "trial_stake", "trial_frozen_at",
+        "trial_rules_ver"]
 BACKUP_PICK_SOURCES = ("github-backup", "auto (github-actions)")   # picks.json "source" of the GitHub Actions backup cards
 
 
@@ -42,17 +44,152 @@ def connect() -> sqlite3.Connection:
         an_id INTEGER, game TEXT, market TEXT, toward TEXT, side_text TEXT, line REAL, price REAL, detected_at TEXT,
         tags TEXT, close_line REAL, close_price REAL, close_p REAL, clv REAL, clv_text TEXT, result TEXT, units REAL,
         settled_at TEXT, note TEXT, origin TEXT)""")
-    if "origin" not in {r[1] for r in con.execute("PRAGMA table_info(tracked)")}:
-        con.execute("ALTER TABLE tracked ADD COLUMN origin TEXT")   # who raised the play: locksai-box | github-backup
+    existing_cols = {r[1] for r in con.execute("PRAGMA table_info(tracked)")}
+    migrations = [
+        ("origin", "TEXT"),
+        ("ev_value", "REAL"),
+        ("trial_keep", "INTEGER"),
+        ("smg_keep", "INTEGER"),
+        ("trial_stake", "REAL"),
+        ("trial_frozen_at", "TEXT"),
+        ("trial_rules_ver", "TEXT"),
+    ]
+    for cname, ctype in migrations:
+        if cname not in existing_cols:
+            con.execute(f"ALTER TABLE tracked ADD COLUMN {cname} {ctype}")
     return con
 
 
+def _compute_frozen_trial_fields(row: dict, rules_override: dict | None = None, rules_ver: str | None = None) -> dict:
+    """Compute as-lived trial/control decisions and stake at recording time so later rule changes never rewrite history."""
+    if row.get("source") not in ("daily_pick", "bet_alert", "locksai_flag"):
+        return {}
+    ev = row.get("ev_value")
+    if ev is None:
+        try:
+            tags = json.loads(row["tags"]) if isinstance(row.get("tags"), str) and row["tags"].startswith("{") else (row.get("tags") if isinstance(row.get("tags"), dict) else {})
+            if isinstance(tags, dict) and tags.get("ev") is not None:
+                ev = float(tags["ev"])
+        except Exception:
+            ev = None
+    price = row.get("price")
+    stake = row.get("trial_stake")
+    if stake is None and ev is not None:
+        try:
+            from . import sizing
+            stake = float(sizing.units_for(float(ev), float(price) if price is not None else -110.0, force=True))
+        except Exception:
+            stake = None
+    keep = 1
+    if ev is not None:
+        try:
+            from . import learn
+            if rules_override is not None:
+                # Evaluate against historical rules snapshot
+                st = "pass"
+                sp = str(row.get("sport") or "").lower()
+                for rname, rcfg in (rules_override.get("adopted") or {}).items():
+                    bname, scope = learn.base_name(rname)
+                    if scope not in ("all", sp):
+                        continue
+                    params = rcfg.get("params") or {}
+                    if bname == "flag_min_ev" and float(ev) < float(params.get("flag_min_ev", 0.0)):
+                        st = "fail"
+                        break
+            else:
+                st, _ = learn.check(str(row.get("sport") or "").lower(), row.get("market"), row.get("toward"),
+                                    row.get("line"), price, float(ev))
+            keep = 0 if st == "fail" else 1
+        except Exception:
+            keep = 1
+    smg = 1
+    try:
+        from . import pick_gates
+        if ev is not None:
+            ok, _ = pick_gates.trial_gate_keep(row.get("sport"), row.get("market"), price, float(ev))
+            smg = 1 if ok else 0
+        else:
+            mk_l = str(row.get("market") or "").lower()
+            sp_l = str(row.get("sport") or "").lower()
+            smg = 0 if (mk_l == "total" or sp_l == "nfl") else 1
+    except Exception:
+        smg = keep
+    ver = rules_ver
+    if ver is None:
+        try:
+            from . import learn
+            ver = str((rules_override or learn.load_rules()).get("updated") or dt.date.today().isoformat())
+        except Exception:
+            ver = dt.date.today().isoformat()
+    return {
+        "ev_value": (round(float(ev), 5) if ev is not None else None),
+        "trial_keep": int(keep),
+        "smg_keep": int(smg),
+        "trial_stake": (round(float(stake), 4) if stake is not None else None),
+        "trial_frozen_at": dt.datetime.now(TZ).isoformat(timespec="seconds"),
+        "trial_rules_ver": str(ver),
+    }
+
+
+def backfill_frozen_trials(db_path: Path | None = None, pre_cutoff_rules: dict | None = None,
+                           cutoff_ts: str = "2026-12-29T13:17:43-08:00", force_before_cutoff: bool = False) -> dict:
+    """Freeze as-lived trial_keep, smg_keep, and trial_stake for existing tracked rows that lack them."""
+    from . import scorecard
+    p = Path(db_path or DB)
+    con = sqlite3.connect(p)
+    con.row_factory = sqlite3.Row
+    existing_cols = {r[1] for r in con.execute("PRAGMA table_info(tracked)")}
+    for cname, ctype in [("ev_value", "REAL"), ("trial_keep", "INTEGER"), ("smg_keep", "INTEGER"),
+                         ("trial_stake", "REAL"), ("trial_frozen_at", "TEXT"), ("trial_rules_ver", "TEXT")]:
+        if cname not in existing_cols:
+            con.execute(f"ALTER TABLE tracked ADD COLUMN {cname} {ctype}")
+    flags, picks = scorecard._flag_ev(), scorecard._pick_ev()
+    rows = con.execute("""SELECT key, source, date, sport, game, market, toward, line, price, detected_at, tags, note,
+                                 ev_value, trial_keep, smg_keep, trial_stake, trial_frozen_at
+                          FROM tracked WHERE source IN ('daily_pick', 'bet_alert', 'locksai_flag')""").fetchall()
+    updated = 0
+    for r in rows:
+        d = dict(r)
+        det = str(d.get("detected_at") or "")
+        is_pre = (str(d.get("date") or "") < cutoff_ts[:10]) or (det != "" and det < cutoff_ts)
+        if d.get("trial_frozen_at") and not (force_before_cutoff and is_pre):
+            continue
+        ev = d.get("ev_value")
+        stake = d.get("trial_stake")
+        if d["source"] == "locksai_flag" and ev is None:
+            m = re.search(r"id (\d+)", str(d.get("note") or ""))
+            if m and int(m.group(1)) in flags:
+                ev, pr = flags[int(m.group(1))]
+                from . import sizing
+                stake = sizing.units_for(ev, pr, force=True)
+        elif d["source"] == "daily_pick" and stake is None:
+            stake = picks.get((str(d["date"]), " ".join(str(d["game"]).lower().split())))
+        d["ev_value"] = ev
+        d["trial_stake"] = stake
+        rules_use = pre_cutoff_rules if (is_pre and pre_cutoff_rules is not None) else None
+        ver_use = str((rules_use or {}).get("updated") or "2026-12-14") if rules_use is not None else None
+        fr = _compute_frozen_trial_fields(d, rules_override=rules_use, rules_ver=ver_use)
+        con.execute("""UPDATE tracked
+                       SET ev_value=?, trial_keep=?, smg_keep=?, trial_stake=?, trial_frozen_at=?, trial_rules_ver=?
+                       WHERE key=?""",
+                    [fr["ev_value"], fr["trial_keep"], fr["smg_keep"], fr["trial_stake"],
+                     fr["trial_frozen_at"], fr["trial_rules_ver"], d["key"]])
+        updated += 1
+    con.commit()
+    con.close()
+    return {"checked": len(rows), "updated": updated}
+
+
 def add(row: dict) -> bool:
-    """Insert once (keyed); returns True when new."""
+    """Insert once (keyed); returns True when new. Freezes as-lived trial fields on insert."""
     con = connect()
     r = {c: row.get(c) for c in COLS}
-    cur = con.execute(f"INSERT OR IGNORE INTO tracked ({','.join(COLS)}) VALUES ({','.join('?' * len(COLS))})",
-                      [r[c] for c in COLS])
+    if r.get("source") in ("daily_pick", "bet_alert", "locksai_flag") and not r.get("trial_frozen_at"):
+        r.update(_compute_frozen_trial_fields(r))
+    existing = {c[1] for c in con.execute("PRAGMA table_info(tracked)")}
+    use_cols = [c for c in COLS if c in existing]
+    cur = con.execute(f"INSERT OR IGNORE INTO tracked ({','.join(use_cols)}) VALUES ({','.join('?' * len(use_cols))})",
+                      [r[c] for c in use_cols])
     con.commit()
     new = cur.rowcount > 0
     con.close()

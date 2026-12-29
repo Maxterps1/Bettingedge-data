@@ -220,6 +220,11 @@ def build_results(today: dt.date) -> tuple[dict, dict]:
         doc["clv_scorecard"] = staking.clv_scorecard()
     except Exception as ex:
         print("clv scorecard skipped:", repr(ex)[:120])
+    try:
+        from . import integrity
+        integrity.snapshot_ledger()
+    except Exception:
+        pass
     return doc, {"summary": summ, "recal": recal, "n_live_moves": n_live, "playbook": pb}
 
 

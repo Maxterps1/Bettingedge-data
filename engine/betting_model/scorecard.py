@@ -104,10 +104,21 @@ def _pick_ev() -> dict[tuple[str, str], float]:
 def load_rows(db: Path = DB) -> list[dict]:
     c = sqlite3.connect(db)
     c.row_factory = sqlite3.Row
-    rows = [dict(r) for r in c.execute("select source, date, sport, game, market, toward, line, price, clv, result, units, note from tracked "
-                                       "where result in ('W','L','P')")]
+    cols = {r[1] for r in c.execute("PRAGMA table_info(tracked)")}
+    has_frozen = {"ev_value", "trial_keep", "smg_keep", "trial_stake", "trial_frozen_at"}.issubset(cols)
+    extra = ", ev_value, trial_keep, smg_keep, trial_stake, trial_frozen_at" if has_frozen else ""
+    rows = [dict(r) for r in c.execute(
+        f"select source, date, sport, game, market, toward, line, price, clv, result, units, note{extra} from tracked "
+        "where result in ('W','L','P')"
+    )]
+    c.close()
     flags, picks = _flag_ev(), _pick_ev()
     for r in rows:
+        frozen = bool(has_frozen and r.get("trial_frozen_at"))
+        if frozen:
+            r["stake"] = r.get("trial_stake")
+            r["ev_value"] = r.get("ev_value")
+            continue
         r["stake"] = None
         r["ev_value"] = None
         if r["source"] == "locksai_flag":

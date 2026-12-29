@@ -1,3 +1,10 @@
+## 2026-12-29 (deep fine-tuning, frozen trial ledger & integrity checks)
+- Frozen as-lived trial fields in `tracking.sqlite` (`ev_value`, `trial_keep`, `smg_keep`, `trial_stake`, `trial_frozen_at`, `trial_rules_ver`), backfilled from exact pre-change `learned_rules.json` so removing stale rules never retroactively rewrites `model_compare` or trial history (restored trial `model_compare` to 100 plays, +1.27u, +1.5% ROI).
+- Added `betting_model/integrity.py` with append-only `history/results_ledger.json` and cross-feed consistency/plausibility checks, wired into `results_feed.py`, `watchdog.py`, and `ci/validate_feeds.py` (runs on GitHub Actions backups too).
+- Completed `picks.json` `moneylines` array support across `pregame_recheck.py`, `watchdog.py`, `ci/ntfy.py`, `ci/normalize_picks.py`, `betting_model/feed.py`, `betting_model/market_join.py`, and `ci/early_picks.py` (including moneylines-only days).
+- Registered `large_spread_split_relax` (20+ pt spreads 1.5-pt split tolerance) and `ml_underdog_cap_200` (cap daily-card moneyline underdogs at +200, keeping -500 favorite floor) as tracked trials with control and auto-rollback.
+- Hardened `learn.py` anti-overfit adoption bars (`MIN_BOOT=0.90`, `MIN_KEPT=25`, `MIN_BLOCKED=20`, `SEG_MIN_N=12`, `MIN_GAIN_U=3.0`) while keeping fast rollback (`ROLLBACK_MIN_N=15`).
+
 # locksAI changelog
 
 ## 2026-12-29 (full audit, Unibet removal, model fine-tuning, and moneyline separation)

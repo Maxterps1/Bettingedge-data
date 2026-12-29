@@ -33,7 +33,8 @@ from .source_merge import CONFLICT, market_split_limit
 
 WORST_PRICE = -120.0          # "near -110": no worse than -120 (spreads and totals)
 ML_WORST_PRICE = -500.0       # daily-card moneyline trial: exclude favorites heavier than -500 (-500 allowed)
-ML_MAX_PRICE = 300.0          # keep existing moneyline longshot safeguard (+300 max)
+ML_MAX_PRICE = 300.0          # control moneyline longshot safeguard (+300 max)
+ML_MAX_PRICE_TRIAL = 200.0    # ml_underdog_cap_200 trial: cap underdogs at +200 (OOS & live data)
 MIN_BOOKS = 3                 # books quoting the game
 MIN_BOOKS_AT_NUMBER = 2       # books quoting the bet's exact number
 MAX_INJURY_AGE_H = 12.0
@@ -225,8 +226,13 @@ def gate_price(price, market: str = "spread") -> dict:
     if str(market or "").lower() == "moneyline":
         if p < ML_WORST_PRICE:
             return _g("fail", f"moneyline favorite {p:+.0f} is heavier than {ML_WORST_PRICE:+.0f}")
-        if p > ML_MAX_PRICE:
-            return _g("fail", f"moneyline longshot {p:+.0f} is longer than {ML_MAX_PRICE:+.0f}")
+        try:
+            from . import trials
+            max_ml = ML_MAX_PRICE_TRIAL if trials.is_live("ml_underdog_cap_200") else ML_MAX_PRICE
+        except Exception:
+            max_ml = ML_MAX_PRICE_TRIAL
+        if p > max_ml:
+            return _g("fail", f"moneyline longshot {p:+.0f} is longer than {max_ml:+.0f}")
         return _g("pass", f"{p:+.0f}")
     if p < WORST_PRICE:
         return _g("fail", f"price {p:+.0f} is worse than {WORST_PRICE:+.0f}")

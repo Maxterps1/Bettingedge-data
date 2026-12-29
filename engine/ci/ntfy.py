@@ -156,13 +156,26 @@ def format_picks(doc: dict) -> tuple[str, str]:
     d = dt.date.fromisoformat(doc["date"])
     title = f"Betting Edge picks: {d:%a %b} {d.day}"
     picks = doc.get("picks") or []
-    if not picks:
+    mls = doc.get("moneylines") or []
+    total = len(picks) + len(mls)
+    if not total:
         return title, ("No play passed the rules today, so no picks. That is a normal result.\n" + FOOTER)
-    lines = [f"{len(picks)} automatic pick{'s' if len(picks) != 1 else ''} (no human review):"]
-    for i, p in enumerate(picks, 1):
-        lines.append(f"{i}) {p['sport']} {p['pick']} {p['price']} at {p['book']}, {_tip_text(p['tip_time'])}. "
-                     f"Confidence {p['confidence']}.")
-        lines.append(f"   {p['game']}. {p['edge']}")
+    lines = [f"{total} automatic pick{'s' if total != 1 else ''} (no human review):"]
+    idx = 1
+    if picks:
+        lines.append("Spreads & totals:")
+        for p in picks:
+            lines.append(f"{idx}) {p['sport']} {p['pick']} {p['price']} at {p['book']}, {_tip_text(p['tip_time'])}. "
+                         f"Confidence {p['confidence']}.")
+            lines.append(f"   {p['game']}. {p['edge']}")
+            idx += 1
+    if mls:
+        lines.append("Moneylines (trial):")
+        for p in mls:
+            lines.append(f"{idx}) {p['sport']} {p['pick']} {p['price']} at {p['book']}, {_tip_text(p['tip_time'])}. "
+                         f"Confidence {p['confidence']}.")
+            lines.append(f"   {p['game']}. {p['edge']}")
+            idx += 1
     lines.append(FOOTER)
     return title, "\n".join(lines)
 

@@ -363,8 +363,9 @@ def main() -> int:
         print("picks.json failed validation, not written:", errs)
         return 1
     txt = json.dumps(doc, indent=1, ensure_ascii=False) + "\n"
-    print(f"{len(doc['picks'])} auto picks for {doc['date']}")
-    for p in doc["picks"]:
+    mls = doc.get("moneylines") or []
+    print(f"{len(doc['picks'])} spreads/totals + {len(mls)} moneylines auto picks for {doc['date']}")
+    for p in list(doc["picks"]) + list(mls):
         print(f"  {p['sport']} {p['game']}: {p['pick']} {p['price']} {p['book']} [{p['confidence']}]")
     print(f"gates: {report.get('candidates', 0)} candidates, {len(report.get('skipped', []))} skipped. {report.get('note', '')}")
     for x in report.get("skipped", [])[:12]:

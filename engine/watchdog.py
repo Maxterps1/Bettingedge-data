@@ -265,7 +265,7 @@ def check_tracking(items):
             add(items, "INFO", "settle", f"non-picks JSON in the picks folder is skipped by import: {bad}")
         # dry smoke test of price parsing on the repo picks
         for n, d in files:
-            for p in (d.get("picks", []) if isinstance(d, dict) else []):
+            for p in (list(d.get("picks") or []) + list(d.get("moneylines") or []) if isinstance(d, dict) else []):
                 tracking._price(p.get("price"))
         df = tracking.load()
         plays = df[df.source.isin(["daily_pick", "locksai_flag"])]
@@ -286,8 +286,15 @@ def check_tracking(items):
         picks_repo = Path(__import__("os").environ.get("BE_DATA_REPO", str(ROOT.parent / "bettingedge-data-repo"))) / "picks.json"
         if picks_repo.exists():
             pj = json.loads(picks_repo.read_text())
-            if pj.get("date") == today and pj.get("picks") and not (df[(df.source == "daily_pick") & (df.date == today)].shape[0]):
+            if pj.get("date") == today and (pj.get("picks") or pj.get("moneylines")) and not (df[(df.source == "daily_pick") & (df.date == today)].shape[0]):
                 add(items, "INFO", "settle", "today's picks are not in the tracking table yet (imported at the next settle run)")
+        try:
+            from betting_model import integrity
+            repo_dir = Path(__import__("os").environ.get("BE_DATA_REPO", str(ROOT.parent / "bettingedge-data-repo")))
+            for ierr in integrity.check_all(repo_dir):
+                add(items, "CRITICAL", "integrity", ierr)
+        except Exception as ie:
+            add(items, "WARN", "integrity", f"integrity check failed to run: {ie}")
     except Exception as e:
         add(items, "CRITICAL", "settle", f"tracking path crashed: {e!r}")
     res = sorted(REPORTS.glob("results_*.md"), key=lambda p: p.stat().st_mtime)

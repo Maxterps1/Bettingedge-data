@@ -46,6 +46,12 @@ def market_split_limit(sport: str, market: str, line=None) -> float:
     if mk == "spread" and sp in ("nba", "ncaab", "nfl", "ncaaf") and line is not None:
         try:
             if abs(float(line)) >= LARGE_SPREAD_PTS:
+                try:
+                    from . import trials
+                    if not trials.is_live("large_spread_split_relax"):
+                        return base
+                except Exception:
+                    pass
                 return max(base, SPLIT_SPREAD.get(sp, 1.5))
         except (TypeError, ValueError):
             pass

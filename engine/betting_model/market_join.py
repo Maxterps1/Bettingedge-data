@@ -272,7 +272,7 @@ def orient_to_board(repo: Path) -> dict:
 
 OTHER_FEED_LISTS = {"moves.json": ["moves", "opening_value"], "model.json": ["flags", "totals_leans"],
                     "injuries.json": ["games"], "player_props.json": ["props"], "results.json": ["recent", "open_bet_alerts"],
-                    "picks.json": ["picks"]}
+                    "picks.json": ["picks", "moneylines"]}
 
 
 def _merge_duplicate_rows(doc: dict) -> int:

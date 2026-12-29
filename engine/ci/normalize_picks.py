@@ -24,7 +24,7 @@ from betting_model.feed import NO_BET_NOTE  # noqa: E402
 def normalize(repo: Path) -> bool:
     p = repo / "picks.json"
     doc = json.loads(p.read_text())
-    if isinstance(doc, dict) and doc.get("picks") == [] and not str(doc.get("no_bet_note") or "").strip():
+    if isinstance(doc, dict) and doc.get("picks") == [] and not (doc.get("moneylines") or []) and not str(doc.get("no_bet_note") or "").strip():
         doc["no_bet_note"] = NO_BET_NOTE
         _atomic_write(p, json.dumps(doc, indent=2, ensure_ascii=False) + "\n")
         return True

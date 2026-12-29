@@ -58,7 +58,7 @@ def _norm(s: str) -> str:
 
 def due_picks(picks_doc: dict, now: dt.datetime, window_min: int) -> list[dict]:
     out = []
-    for p in picks_doc.get("picks") or []:
+    for p in list(picks_doc.get("picks") or []) + list(picks_doc.get("moneylines") or []):
         tip = _ts(p.get("tip_time"))
         if str(p.get("sport", "")).upper() in SPORTS and tip and dt.timedelta(0) < tip - now <= dt.timedelta(minutes=window_min):
             out.append(p)

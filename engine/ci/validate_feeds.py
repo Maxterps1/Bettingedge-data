@@ -40,6 +40,13 @@ def check(repo: Path) -> dict:
             if "<" in blob:
                 errs.append(f"{name}: HTML")
         out[p.name] = errs
+    try:
+        from betting_model import integrity
+        ierrs = integrity.check_all(repo)
+        if ierrs:
+            out["results.json"] = list(out.get("results.json") or []) + ierrs
+    except Exception as e:
+        out["results.json"] = list(out.get("results.json") or []) + [f"integrity check error: {e}"]
     return out
 
 

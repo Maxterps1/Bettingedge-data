@@ -132,7 +132,7 @@ def clamp_checked_at(doc: dict) -> dict:
         written = dt.datetime.fromisoformat(str(doc.get("updated_at", "")).replace("Z", "+00:00")).astimezone(TZ)
     except ValueError:
         return doc
-    for p in doc.get("picks") or []:
+    for p in list(doc.get("picks") or []) + list(doc.get("moneylines") or []):
         if not isinstance(p, dict):
             continue
         raw = str(p.get("checked_at") or "")

@@ -89,7 +89,17 @@ TRIALS = {
                               "rule": (f"rolled back automatically if, after {ML_CARD_MIN_PLAYS}+ graded moneyline daily picks since {ML_CARD_SINCE}, "
                                        f"their return is negative and trails the spreads/totals daily card by {ML_CARD_ROI_GAP:g}+ points "
                                        f"(or is {ML_CARD_MIN_ROI:g}% or worse while beating the close under 50% of the time)"),
-                              "evidence": "Dec 3-29 graded flagged moneylines: +15.1u over 70 plays (+21.5% ROI), beating the closing line 54% of the time; owner-approved live trial Dec 29, 2026"},
+                              "evidence": "Dec 15-29 graded flagged moneylines: +14.07u over 71 plays (+19.8% ROI, 58% CLV); all-time Dec 3-29: +12.44u over 112 plays (+11.1% ROI, 61% CLV); owner-approved live trial Dec 29, 2026"},
+    "ml_underdog_cap_200": {"label": "Cap daily-card moneyline underdogs at +200 (keep -500 favorite floor)",
+                            "started": ML_CARD_SINCE,
+                            "control": "allow moneyline underdogs up to +300",
+                            "rule": f"rolled back if, after {ML_CARD_MIN_PLAYS}+ graded +201..+300 moneyline plays since {ML_CARD_SINCE}, their ROI beats -500..+200 by {ROLLBACK_ROI_GAP:g}+ points",
+                            "evidence": "Live Dec 3-29: -500..+200 went 36-36-1 (+15.34u, +21.0% ROI, +1.80% CLV) vs +201..+300 10-29 (-2.90u, -7.4% ROI, -0.09% CLV); 2026-27 OOS backtest: +100..+200 +1.0% vs +201..+300 -22.2%"},
+    "large_spread_split_relax": {"label": "Allow 1.5-pt book range on large spreads (20+ point spreads)",
+                                 "started": ML_CARD_SINCE,
+                                 "control": "strict 1.0-pt book-split limit on all spreads",
+                                 "rule": f"rolled back if, after {MIN_PLAYS}+ graded large-spread plays since {ML_CARD_SINCE}, their ROI trails normal spreads by {ROLLBACK_ROI_GAP:g}+ points",
+                                 "evidence": "Dec 3-29 flagged spreads 20+ pt spreads with 1.0..1.5 book range went 10-5 (+4.44u, +29.6% ROI); 60.1% of NCAAB 20+ pt spreads snapshots have at least 1.0 range vs 11.9% at least 1.5"},
     "sharp_signal": {"label": "Sharp vs public split shown on picks", "control": "not shown",
                      "rule": "information only; becomes a confidence input only if a walk-forward test shows it helps",
                      "evidence": "300 graded move signals: following sharp-money moves won 39% (clearly worse), so it is not used to pick"},
@@ -135,25 +145,31 @@ def _rows() -> list[dict]:
         r["ev"] = None
         if r.get("stake") is not None:
             r["ev"] = True
-        keep = True
-        if learn is not None and r.get("ev_value") is not None:
-            try:
-                st, _ = learn.check(str(r["sport"]).lower(), r.get("market"), r.get("toward"), r.get("line"), r.get("price"), r["ev_value"])
-                keep = st != "fail"
-            except Exception:
-                keep = True
+        if r.get("trial_frozen_at") and r.get("trial_keep") is not None:
+            keep = bool(int(r["trial_keep"]))
+        else:
+            keep = True
+            if learn is not None and r.get("ev_value") is not None:
+                try:
+                    st, _ = learn.check(str(r["sport"]).lower(), r.get("market"), r.get("toward"), r.get("line"), r.get("price"), r["ev_value"])
+                    keep = st != "fail"
+                except Exception:
+                    keep = True
         r["trial_keep"] = keep
-        smg_ok = True
-        try:
-            from . import pick_gates
-            if r.get("ev_value") is not None:
-                smg_ok, _ = pick_gates.trial_gate_keep(r.get("sport"), r.get("market"), r.get("price"), r.get("ev_value"))
-            else:
-                mk_l = str(r.get("market") or "").lower()
-                sp_l = str(r.get("sport") or "").lower()
-                smg_ok = (mk_l != "total") and (sp_l != "nfl")
-        except Exception:
-            smg_ok = keep
+        if r.get("trial_frozen_at") and r.get("smg_keep") is not None:
+            smg_ok = bool(int(r["smg_keep"]))
+        else:
+            smg_ok = True
+            try:
+                from . import pick_gates
+                if r.get("ev_value") is not None:
+                    smg_ok, _ = pick_gates.trial_gate_keep(r.get("sport"), r.get("market"), r.get("price"), r.get("ev_value"))
+                else:
+                    mk_l = str(r.get("market") or "").lower()
+                    sp_l = str(r.get("sport") or "").lower()
+                    smg_ok = (mk_l != "total") and (sp_l != "nfl")
+            except Exception:
+                smg_ok = keep
         r["smg_keep"] = smg_ok
     return rows
 
@@ -206,6 +222,24 @@ def build(today: dt.date | None = None, write_state: bool = True) -> tuple[dict,
                                    and str(r.get("market") or "").lower() != "moneyline"], False),
             "trial": _rec_units([r for r in rows if r["source"] == "daily_pick" and str(r["date"]) >= ML_CARD_SINCE
                                  and str(r.get("market") or "").lower() == "moneyline"], False),
+        },
+        "ml_underdog_cap_200": {
+            "label": TRIALS["ml_underdog_cap_200"]["label"],
+            "control": _rec_units([r for r in rows if str(r["date"]) >= ML_CARD_SINCE
+                                   and str(r.get("market") or "").lower() == "moneyline"
+                                   and r.get("price") is not None and -500.0 <= float(r["price"]) <= 300.0], False),
+            "trial": _rec_units([r for r in rows if str(r["date"]) >= ML_CARD_SINCE
+                                 and str(r.get("market") or "").lower() == "moneyline"
+                                 and r.get("price") is not None and -500.0 <= float(r["price"]) <= 200.0], False),
+        },
+        "large_spread_split_relax": {
+            "label": TRIALS["large_spread_split_relax"]["label"],
+            "control": _rec_units([r for r in rows if str(r["date"]) >= ML_CARD_SINCE
+                                   and str(r.get("market") or "").lower() in ("spread", "puck line")
+                                   and r.get("line") is not None and abs(float(r["line"])) < 20.0], False),
+            "trial": _rec_units([r for r in rows if str(r["date"]) >= ML_CARD_SINCE
+                                 and str(r.get("market") or "").lower() in ("spread", "puck line")
+                                 and r.get("line") is not None and abs(float(r["line"])) >= 20.0], False),
         },
     }
     try:
