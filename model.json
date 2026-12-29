@@ -1,23 +1,39 @@
 {
-  "updated_at": "2026-12-28T23:53:02Z",
+  "updated_at": "2026-12-29T06:04:02Z",
   "model": "locksAI",
   "record": {
-    "wins": 134,
-    "losses": 139,
+    "wins": 135,
+    "losses": 142,
     "pushes": 1,
     "last7": {
-      "wins": 25,
-      "losses": 25,
+      "wins": 26,
+      "losses": 28,
       "pushes": 0
     }
   },
   "flags": [
     {
       "sport": "NFL",
+      "game": "Kansas City Chiefs @ Los Angeles Chargers",
+      "model_line": 36.6,
+      "market_line": 43.5,
+      "gap": 6.9,
+      "note": "total: model likes the under; informational only, not a flagged play"
+    },
+    {
+      "sport": "NFL",
       "game": "Las Vegas Raiders @ Arizona Cardinals",
-      "model_line": 53.0,
+      "model_line": 53.1,
       "market_line": 46.5,
-      "gap": 6.5,
+      "gap": 6.6,
+      "note": "total: model likes the over; informational only, not a flagged play"
+    },
+    {
+      "sport": "NFL",
+      "game": "Denver Broncos @ New England Patriots",
+      "model_line": 44.8,
+      "market_line": 38.5,
+      "gap": 6.3,
       "note": "total: model likes the over; informational only, not a flagged play"
     },
     {
@@ -30,35 +46,19 @@
     },
     {
       "sport": "NFL",
-      "game": "New York Giants @ Dallas Cowboys",
-      "model_line": 58.7,
-      "market_line": 53.5,
-      "gap": 5.2,
-      "note": "total: model likes the over; informational only, not a flagged play"
-    },
-    {
-      "sport": "NFL",
-      "game": "Kansas City Chiefs @ Los Angeles Chargers",
-      "model_line": 38.9,
-      "market_line": 43.5,
-      "gap": 4.6,
-      "note": "total: model likes the under; informational only, not a flagged play"
-    },
-    {
-      "sport": "NFL",
-      "game": "Denver Broncos @ New England Patriots",
-      "model_line": 42.3,
-      "market_line": 38.5,
-      "gap": 3.8,
-      "note": "total: model likes the over; informational only, not a flagged play"
-    },
-    {
-      "sport": "NFL",
       "game": "Minnesota Vikings @ New York Jets",
       "model_line": "+0.8",
       "market_line": "+4.5",
       "gap": 3.7,
       "note": "spread (home view): model likes New York Jets; informational only, not a flagged play"
+    },
+    {
+      "sport": "NFL",
+      "game": "Buffalo Bills @ Miami Dolphins",
+      "model_line": 47.0,
+      "market_line": 43.5,
+      "gap": 3.5,
+      "note": "total: model likes the over; informational only, not a flagged play"
     },
     {
       "sport": "NFL",
@@ -70,11 +70,11 @@
     },
     {
       "sport": "NFL",
-      "game": "Washington Commanders @ Jacksonville Jaguars",
-      "model_line": 42.4,
-      "market_line": 45.5,
-      "gap": 3.1,
-      "note": "total: model likes the under; informational only, not a flagged play"
+      "game": "New York Giants @ Dallas Cowboys",
+      "model_line": 56.7,
+      "market_line": 53.5,
+      "gap": 3.2,
+      "note": "total: model likes the over; informational only, not a flagged play"
     },
     {
       "sport": "NCAAF",
@@ -128,15 +128,71 @@
   "totals_leans": [
     {
       "sport": "NCAAB",
+      "game": "Virginia Cavaliers at Clemson Tigers",
+      "tip_time": "2026-12-29T09:00-08:00",
+      "side": "Under",
+      "line": "140.5",
+      "price": "-110",
+      "book": "assumed -110 (under price not in feed)",
+      "model_total": "136.5",
+      "market_total": "140.5",
+      "gap": "4.0",
+      "confidence": "low",
+      "status": "unproven, tracking only"
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Coppin State Eagles at UMBC Retrievers",
+      "tip_time": "2026-12-29T15:00-08:00",
+      "side": "Under",
+      "line": "136.5",
+      "price": "-110",
+      "book": "assumed -110 (under price not in feed)",
+      "model_total": "130.0",
+      "market_total": "136.5",
+      "gap": "6.5",
+      "confidence": "low",
+      "status": "unproven, tracking only"
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Mississippi Valley State Delta Devils at Baylor Bears",
+      "tip_time": "2026-12-29T16:00-08:00",
+      "side": "Under",
+      "line": "145.5",
+      "price": "-110",
+      "book": "assumed -110 (under price not in feed)",
+      "model_total": "140.8",
+      "market_total": "145.5",
+      "gap": "4.7",
+      "confidence": "low",
+      "status": "unproven, tracking only"
+    },
+    {
+      "sport": "NCAAB",
       "game": "Omaha Mavericks at Kansas State Wildcats",
       "tip_time": "2026-12-29T17:00-08:00",
       "side": "Under",
-      "line": "149.5",
+      "line": "148.5",
       "price": "-110",
       "book": "assumed -110 (under price not in feed)",
-      "model_total": "144.6",
-      "market_total": "149.5",
-      "gap": "4.9",
+      "model_total": "144.4",
+      "market_total": "148.5",
+      "gap": "4.1",
+      "confidence": "low",
+      "status": "unproven, tracking only"
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Morgan State Bears at Auburn Tigers",
+      "tip_time": "2026-12-29T17:30-08:00",
+      "side": "Under",
+      "line": "155.5",
+      "price": "-110",
+      "book": "assumed -110 (under price not in feed)",
+      "model_total": "149.4",
+      "market_total": "155.5",
+      "gap": "6.1",
       "confidence": "low",
       "status": "unproven, tracking only"
     },
@@ -145,12 +201,12 @@
       "game": "Pacific Tigers at Utah State Aggies",
       "tip_time": "2026-12-29T18:00-08:00",
       "side": "Under",
-      "line": "152.5",
+      "line": "153.5",
       "price": "-110",
       "book": "assumed -110 (under price not in feed)",
       "model_total": "148.2",
-      "market_total": "152.5",
-      "gap": "4.3",
+      "market_total": "153.5",
+      "gap": "5.3",
       "confidence": "low",
       "status": "unproven, tracking only"
     },
@@ -173,12 +229,12 @@
       "game": "Yale Bulldogs at San Francisco Dons",
       "tip_time": "2026-12-29T19:00-08:00",
       "side": "Under",
-      "line": "133.5",
+      "line": "134.5",
       "price": "-110",
       "book": "assumed -110 (under price not in feed)",
-      "model_total": "127.7",
-      "market_total": "133.5",
-      "gap": "5.8",
+      "model_total": "127.6",
+      "market_total": "134.5",
+      "gap": "6.9",
       "confidence": "low",
       "status": "unproven, tracking only"
     },
@@ -190,9 +246,9 @@
       "line": "45.5",
       "price": "-110",
       "book": "assumed -110 (under price not in feed)",
-      "model_total": "42.4",
+      "model_total": "42.5",
       "market_total": "45.5",
-      "gap": "3.1",
+      "gap": "3.0",
       "confidence": "low",
       "status": "unproven, tracking only"
     },
@@ -204,11 +260,53 @@
       "line": "43.5",
       "price": "-110",
       "book": "assumed -110 (under price not in feed)",
-      "model_total": "38.9",
+      "model_total": "36.6",
       "market_total": "43.5",
-      "gap": "4.6",
+      "gap": "6.9",
       "confidence": "low",
       "status": "unproven, tracking only"
+    },
+    {
+      "sport": "NFL",
+      "game": "Detroit Lions at Chicago Bears",
+      "tip_time": "2027-01-03T13:25-08:00",
+      "side": "Under",
+      "line": "51.5",
+      "price": "-110",
+      "book": "assumed -110 (under price not in feed)",
+      "model_total": "48.5",
+      "market_total": "51.5",
+      "gap": "3.0",
+      "confidence": "low",
+      "status": "unproven, tracking only"
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Fairleigh Dickinson Knights at Villanova Wildcats",
+      "tip_time": "2026-12-29T16:00-08:00",
+      "side": "Under",
+      "line": "144.5",
+      "price": "-110",
+      "book": "assumed -110 (under price not in feed)",
+      "model_total": "141.8",
+      "market_total": "144.5",
+      "gap": "2.7",
+      "confidence": "low",
+      "status": "trial: spotlight Under (public-overs game), low confidence, not proven; why: popular, national, primetime, public, moved_up"
+    },
+    {
+      "sport": "NBA",
+      "game": "Chicago Bulls at Atlanta Hawks",
+      "tip_time": "2026-12-29T16:00-08:00",
+      "side": "Under",
+      "line": "231.5",
+      "price": "-110",
+      "book": "assumed -110 (under price not in feed)",
+      "model_total": "231.4",
+      "market_total": "231.5",
+      "gap": "0.1",
+      "confidence": "low",
+      "status": "trial: spotlight Under (public-overs game), low confidence, not proven; why: popular, public, moved_up"
     },
     {
       "sport": "NCAAB",

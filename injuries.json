@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T23:53:03Z",
+  "updated_at": "2026-12-29T06:04:02Z",
   "games": [
     {
       "sport": "NBA",
@@ -8,7 +8,7 @@
         {
           "team": "Toronto Raptors",
           "player": "Scottie Barnes",
-          "status": "Out (NBA official)",
+          "status": "Out",
           "play_prob": "15%",
           "impact": "-1.9 pts"
         },
@@ -63,16 +63,16 @@
         {
           "team": "Cleveland Cavaliers",
           "player": "Jaylon Tyson",
-          "status": "Out (NBA official)",
+          "status": "Out",
           "play_prob": "15%",
           "impact": "+0.1 pts"
         },
         {
           "team": "Cleveland Cavaliers",
           "player": "Norchad Omier",
-          "status": "Out (NBA official)",
-          "play_prob": "15%",
-          "impact": "-0.1 pts"
+          "status": "Not on report, missed last 2 games (estimate)",
+          "play_prob": "33%",
+          "impact": "-0.0 pts"
         }
       ]
     },
@@ -83,21 +83,21 @@
         {
           "team": "Golden State Warriors",
           "player": "Stephen Curry",
-          "status": "Out (NBA official)",
+          "status": "Out",
           "play_prob": "15%",
-          "impact": "-2.0 pts"
+          "impact": "-2.1 pts"
         },
         {
           "team": "Phoenix Suns",
           "player": "Dillon Brooks",
-          "status": "Out (NBA official)",
+          "status": "Out",
           "play_prob": "15%",
           "impact": "-1.0 pts"
         },
         {
           "team": "Golden State Warriors",
           "player": "De'Anthony Melton",
-          "status": "Out (NBA official)",
+          "status": "Out",
           "play_prob": "15%",
           "impact": "-0.4 pts"
         },
@@ -110,8 +110,15 @@
         },
         {
           "team": "Golden State Warriors",
+          "player": "Will Richard",
+          "status": "Out",
+          "play_prob": "15%",
+          "impact": "-0.2 pts"
+        },
+        {
+          "team": "Golden State Warriors",
           "player": "Al Horford",
-          "status": "Out (NBA official)",
+          "status": "Out",
           "play_prob": "15%",
           "impact": "-0.2 pts"
         },
@@ -125,16 +132,9 @@
         {
           "team": "Golden State Warriors",
           "player": "Draymond Green",
-          "status": "Out (NBA official)",
+          "status": "Out",
           "play_prob": "15%",
           "impact": "+0.1 pts"
-        },
-        {
-          "team": "Phoenix Suns",
-          "player": "Jamaree Bouyea",
-          "status": "Not on report, missed last 1 game (estimate)",
-          "play_prob": "47%",
-          "impact": "-0.0 pts"
         }
       ]
     },
@@ -145,36 +145,36 @@
         {
           "team": "Minnesota Timberwolves",
           "player": "Bones Hyland",
-          "status": "Out (NBA official)",
+          "status": "Out",
           "play_prob": "15%",
           "impact": "-1.2 pts"
         },
         {
           "team": "Minnesota Timberwolves",
           "player": "Jonathan Kuminga",
-          "status": "Out (NBA official)",
+          "status": "Out",
           "play_prob": "15%",
           "impact": "-0.7 pts"
         },
         {
           "team": "Minnesota Timberwolves",
           "player": "Terrence Shannon Jr.",
-          "status": "Out (NBA official)",
+          "status": "Out",
           "play_prob": "15%",
           "impact": "-0.6 pts"
         },
         {
-          "team": "Denver Nuggets",
-          "player": "DeMar DeRozan",
-          "status": "Out (NBA official)",
-          "play_prob": "15%",
-          "impact": "-0.5 pts"
-        },
-        {
           "team": "Minnesota Timberwolves",
           "player": "Joan Beringer",
-          "status": "Out (NBA official)",
+          "status": "Out",
           "play_prob": "15%",
+          "impact": "-0.4 pts"
+        },
+        {
+          "team": "Denver Nuggets",
+          "player": "DeMar DeRozan",
+          "status": "Not on report, missed last 2 games (estimate)",
+          "play_prob": "33%",
           "impact": "-0.4 pts"
         },
         {
@@ -187,16 +187,16 @@
         {
           "team": "Denver Nuggets",
           "player": "Trevon Brazile",
-          "status": "Out (NBA official)",
+          "status": "Out",
           "play_prob": "15%",
           "impact": "-0.3 pts"
         },
         {
-          "team": "Minnesota Timberwolves",
-          "player": "Jaylen Clark",
-          "status": "Out (NBA official)",
-          "play_prob": "15%",
-          "impact": "-0.1 pts"
+          "team": "Denver Nuggets",
+          "player": "Derrick Jones Jr.",
+          "status": "GTD",
+          "play_prob": "46%",
+          "impact": "+0.2 pts"
         }
       ]
     },
@@ -215,14 +215,14 @@
           "team": "Vegas Golden Knights",
           "player": "Rasmus Andersson",
           "status": "Out",
-          "play_prob": "13%",
+          "play_prob": "12%",
           "impact": "-0.04 goals"
         },
         {
           "team": "Vegas Golden Knights",
           "player": "Victor Olofsson",
           "status": "Out",
-          "play_prob": "13%",
+          "play_prob": "12%",
           "impact": "-0.04 goals"
         },
         {
@@ -268,10 +268,24 @@
       "notes": [
         {
           "team": "Tampa Bay Lightning",
+          "player": "Jake Guentzel",
+          "status": "Out",
+          "play_prob": "12%",
+          "impact": "-0.14 goals"
+        },
+        {
+          "team": "Tampa Bay Lightning",
           "player": "Brandon Hagel",
           "status": "Out",
-          "play_prob": "13%",
+          "play_prob": "12%",
           "impact": "-0.05 goals"
+        },
+        {
+          "team": "Tampa Bay Lightning",
+          "player": "Charle-Edouard D'Astous",
+          "status": "Out",
+          "play_prob": "12%",
+          "impact": "-0.04 goals"
         },
         {
           "team": "Carolina Hurricanes",
@@ -298,29 +312,15 @@
           "team": "Tampa Bay Lightning",
           "player": "Sam O'Reilly",
           "status": "Out",
-          "play_prob": "13%",
+          "play_prob": "12%",
           "impact": "-0.02 goals"
         },
         {
           "team": "Tampa Bay Lightning",
           "player": "Yanni Gourde",
           "status": "Out",
-          "play_prob": "13%",
+          "play_prob": "12%",
           "impact": "-0.01 goals"
-        },
-        {
-          "team": "Tampa Bay Lightning",
-          "player": "Conor Geekie",
-          "status": "Injured Reserve",
-          "play_prob": "8%",
-          "impact": "-0.01 goals"
-        },
-        {
-          "team": "Carolina Hurricanes",
-          "player": "Pyotr Kochetkov (G)",
-          "status": "Starter Confirmed",
-          "play_prob": "97%",
-          "impact": "-0.02 goals"
         }
       ]
     },
@@ -346,22 +346,15 @@
           "team": "Washington Capitals",
           "player": "Jordan Kyrou",
           "status": "Out",
-          "play_prob": "13%",
+          "play_prob": "12%",
           "impact": "-0.03 goals"
-        },
-        {
-          "team": "Washington Capitals",
-          "player": "Matt Roy",
-          "status": "Day-To-Day",
-          "play_prob": "46%",
-          "impact": "-0.02 goals"
         },
         {
           "team": "Edmonton Oilers",
           "player": "Zach Hyman",
           "status": "Injured Reserve",
           "play_prob": "8%",
-          "impact": "-0.01 goals"
+          "impact": "-0.02 goals"
         },
         {
           "team": "Washington Capitals",
@@ -383,6 +376,13 @@
           "status": "Starter Confirmed",
           "play_prob": "97%",
           "impact": "-0.01 goals"
+        },
+        {
+          "team": "Edmonton Oilers",
+          "player": "Trent Frederic",
+          "status": "Injured Reserve",
+          "play_prob": "8%",
+          "impact": "-0.00 goals"
         }
       ]
     },
@@ -396,6 +396,13 @@
           "status": "Starter Confirmed",
           "play_prob": "97%",
           "impact": "-0.24 goals"
+        },
+        {
+          "team": "Nashville Predators",
+          "player": "Ross Colton",
+          "status": "Out",
+          "play_prob": "12%",
+          "impact": "-0.05 goals"
         },
         {
           "team": "Florida Panthers",
@@ -449,7 +456,7 @@
           "team": "Detroit Red Wings",
           "player": "Viktor Arvidsson",
           "status": "Out",
-          "play_prob": "13%",
+          "play_prob": "12%",
           "impact": "-0.07 goals"
         },
         {
@@ -463,7 +470,7 @@
           "team": "Buffalo Sabres",
           "player": "Josh Norris",
           "status": "Out",
-          "play_prob": "13%",
+          "play_prob": "12%",
           "impact": "-0.05 goals"
         },
         {
@@ -481,18 +488,18 @@
           "impact": "-0.03 goals"
         },
         {
+          "team": "Detroit Red Wings",
+          "player": "Michael Brandsegg-Nygard",
+          "status": "Day-To-Day",
+          "play_prob": "43%",
+          "impact": "-0.03 goals"
+        },
+        {
           "team": "Buffalo Sabres",
           "player": "Noah Ostlund",
           "status": "Injured Reserve",
           "play_prob": "8%",
           "impact": "-0.03 goals"
-        },
-        {
-          "team": "Detroit Red Wings",
-          "player": "Dylan Larkin",
-          "status": "Injured Reserve",
-          "play_prob": "4%",
-          "impact": "-0.02 goals"
         }
       ]
     },
@@ -511,7 +518,7 @@
           "team": "San Jose Sharks",
           "player": "Michael Misa",
           "status": "Out",
-          "play_prob": "13%",
+          "play_prob": "12%",
           "impact": "-0.04 goals"
         },
         {
@@ -565,9 +572,9 @@
         {
           "team": "Los Angeles Kings",
           "player": "Anton Forsberg (G)",
-          "status": "Starter Likely",
-          "play_prob": "85%",
-          "impact": "+0.14 goals"
+          "status": "Starter Confirmed",
+          "play_prob": "97%",
+          "impact": "+0.16 goals"
         },
         {
           "team": "Vancouver Canucks",
@@ -582,13 +589,6 @@
           "status": "Injured Reserve",
           "play_prob": "8%",
           "impact": "-0.04 goals"
-        },
-        {
-          "team": "Los Angeles Kings",
-          "player": "Erik Haula",
-          "status": "Day-To-Day",
-          "play_prob": "46%",
-          "impact": "-0.03 goals"
         },
         {
           "team": "Vancouver Canucks",
@@ -617,6 +617,13 @@
           "status": "Injured Reserve",
           "play_prob": "8%",
           "impact": "-0.01 goals"
+        },
+        {
+          "team": "Los Angeles Kings",
+          "player": "Corey Perry",
+          "status": "Not on report, missed last 1 game (estimate)",
+          "play_prob": "30%",
+          "impact": "-0.01 goals"
         }
       ]
     },
@@ -636,19 +643,6 @@
           "player": "Mathok Majok",
           "status": "Not on report, missed last 2 games (estimate); BartTorvik 26% min, PORPAGATU -0.3, BPM +3.7, worth -0.0 pts",
           "play_prob": "30%",
-          "impact": "-0.0 pts"
-        }
-      ]
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Gardner-Webb Runnin' Bulldogs at Kentucky Wildcats",
-      "notes": [
-        {
-          "team": "Gardner-Webb Runnin' Bulldogs",
-          "player": "Jacob Hudson",
-          "status": "Not on report, missed last 7 games (estimate); BartTorvik 18% min, PORPAGATU -1.1, BPM -10.4, worth -0.0 pts",
-          "play_prob": "10%",
           "impact": "-0.0 pts"
         }
       ]
@@ -683,6 +677,19 @@
           "player": "DJ Davis",
           "status": "Not on report, missed last 4 games (estimate); BartTorvik 32% min, PORPAGATU -1.1, BPM -6.5, worth -0.0 pts",
           "play_prob": "20%",
+          "impact": "-0.0 pts"
+        }
+      ]
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Gardner-Webb Runnin' Bulldogs at Kentucky Wildcats",
+      "notes": [
+        {
+          "team": "Gardner-Webb Runnin' Bulldogs",
+          "player": "Jacob Hudson",
+          "status": "Not on report, missed last 7 games (estimate); BartTorvik 18% min, PORPAGATU -1.1, BPM -10.4, worth -0.0 pts",
+          "play_prob": "10%",
           "impact": "-0.0 pts"
         }
       ]
@@ -901,6 +908,13 @@
       "notes": [
         {
           "team": "New York Giants",
+          "player": "J.J. McCarthy",
+          "status": "Questionable",
+          "play_prob": "75% (default)",
+          "impact": "starting QB"
+        },
+        {
+          "team": "New York Giants",
           "player": "Darnell Mooney",
           "status": "Out",
           "play_prob": "0% (default)",
@@ -908,14 +922,28 @@
         },
         {
           "team": "New York Giants",
-          "player": "Deonte Banks",
+          "player": "J.C. Davis",
+          "status": "Out",
+          "play_prob": "0% (default)",
+          "impact": "OT, information only"
+        },
+        {
+          "team": "New York Giants",
+          "player": "Thomas Fidone II",
+          "status": "Out",
+          "play_prob": "0% (default)",
+          "impact": "TE, information only"
+        },
+        {
+          "team": "New York Giants",
+          "player": "Paulson Adebo",
           "status": "Out",
           "play_prob": "0% (default)",
           "impact": "CB, information only"
         },
         {
           "team": "New York Giants",
-          "player": "Paulson Adebo",
+          "player": "Deonte Banks",
           "status": "Out",
           "play_prob": "0% (default)",
           "impact": "CB, information only"
@@ -928,25 +956,46 @@
           "impact": "G, information only"
         },
         {
+          "team": "New York Giants",
+          "player": "Dominic Zvada",
+          "status": "Out",
+          "play_prob": "0% (default)",
+          "impact": "PK, information only"
+        },
+        {
           "team": "Detroit Lions",
-          "player": "Amon-Ra St. Brown",
-          "status": "Questionable",
-          "play_prob": "75% (default)",
+          "player": "Isaac TeSlaa",
+          "status": "Out",
+          "play_prob": "0% (default)",
           "impact": "WR, information only"
         },
         {
           "team": "Detroit Lions",
           "player": "Isiah Pacheco",
+          "status": "Out",
+          "play_prob": "0% (default)",
+          "impact": "RB, information only"
+        },
+        {
+          "team": "Detroit Lions",
+          "player": "Jahmyr Gibbs",
           "status": "Questionable",
           "play_prob": "75% (default)",
           "impact": "RB, information only"
         },
         {
           "team": "Detroit Lions",
-          "player": "Giovanni Manu",
+          "player": "Devin Cochran",
           "status": "Out",
           "play_prob": "0% (default)",
           "impact": "OT, information only"
+        },
+        {
+          "team": "Detroit Lions",
+          "player": "Ennis Rakestraw Jr.",
+          "status": "Out",
+          "play_prob": "0% (default)",
+          "impact": "CB, information only"
         },
         {
           "team": "Detroit Lions",
@@ -957,31 +1006,17 @@
         },
         {
           "team": "Detroit Lions",
-          "player": "Devin Cochran",
-          "status": "Questionable",
-          "play_prob": "75% (default)",
+          "player": "Keith Abney II",
+          "status": "Out",
+          "play_prob": "0% (default)",
+          "impact": "CB, information only"
+        },
+        {
+          "team": "Detroit Lions",
+          "player": "Giovanni Manu",
+          "status": "Out",
+          "play_prob": "0% (default)",
           "impact": "OT, information only"
-        },
-        {
-          "team": "Detroit Lions",
-          "player": "Trevor Nowaske",
-          "status": "Questionable",
-          "play_prob": "75% (default)",
-          "impact": "LB, information only"
-        },
-        {
-          "team": "Detroit Lions",
-          "player": "Tyler Lacy",
-          "status": "Questionable",
-          "play_prob": "75% (default)",
-          "impact": "DT, information only"
-        },
-        {
-          "team": "Detroit Lions",
-          "player": "Christian Izien",
-          "status": "Questionable",
-          "play_prob": "75% (default)",
-          "impact": "S, information only"
         }
       ]
     },
@@ -1118,17 +1153,10 @@
         },
         {
           "team": "LA Clippers",
-          "player": "Derrick Jones Jr.",
-          "status": "Not on report, missed last 6 games (estimate)",
-          "play_prob": "7%",
-          "impact": "-0.7 pts"
-        },
-        {
-          "team": "LA Clippers",
           "player": "Rui Hachimura",
-          "status": "Not on report, missed last 6 games (estimate)",
-          "play_prob": "7%",
-          "impact": "-0.6 pts"
+          "status": "Out",
+          "play_prob": "15%",
+          "impact": "-0.5 pts"
         },
         {
           "team": "Indiana Pacers",
@@ -1159,11 +1187,18 @@
           "impact": "-0.3 pts"
         },
         {
+          "team": "LA Clippers",
+          "player": "Derrick Jones Jr.",
+          "status": "GTD",
+          "play_prob": "46%",
+          "impact": "-0.2 pts"
+        },
+        {
           "team": "Indiana Pacers",
           "player": "Tyrese Haliburton",
           "status": "Out (NBA official)",
           "play_prob": "15%",
-          "impact": "-0.1 pts"
+          "impact": "-0.2 pts"
         }
       ]
     },
@@ -1337,13 +1372,6 @@
       "game": "Brooklyn Nets at Portland Trail Blazers",
       "notes": [
         {
-          "team": "Portland Trail Blazers",
-          "player": "Donovan Clingan",
-          "status": "GTD",
-          "play_prob": "46%",
-          "impact": "-1.1 pts"
-        },
-        {
           "team": "Brooklyn Nets",
           "player": "Michael Porter Jr.",
           "status": "Not on report, missed last 9 games (estimate)",
@@ -1352,16 +1380,23 @@
         },
         {
           "team": "Portland Trail Blazers",
+          "player": "Donovan Clingan",
+          "status": "Questionable (NBA official)",
+          "play_prob": "65%",
+          "impact": "-0.7 pts"
+        },
+        {
+          "team": "Portland Trail Blazers",
           "player": "Damian Lillard",
-          "status": "Out",
-          "play_prob": "15%",
-          "impact": "-0.5 pts"
+          "status": "Questionable (NBA official)",
+          "play_prob": "65%",
+          "impact": "+0.5 pts"
         },
         {
           "team": "Portland Trail Blazers",
           "player": "Robert Williams III",
-          "status": "GTD",
-          "play_prob": "46%",
+          "status": "Not on report, missed last 1 game (estimate)",
+          "play_prob": "47%",
           "impact": "-0.3 pts"
         },
         {
@@ -1394,9 +1429,9 @@
         {
           "team": "Philadelphia 76ers",
           "player": "LeBron James",
-          "status": "GTD",
-          "play_prob": "46%",
-          "impact": "-0.8 pts"
+          "status": "Questionable (NBA official)",
+          "play_prob": "65%",
+          "impact": "-0.2 pts"
         },
         {
           "team": "Philadelphia 76ers",
@@ -1407,16 +1442,16 @@
         },
         {
           "team": "Sacramento Kings",
-          "player": "Keegan Murray",
-          "status": "Out",
+          "player": "Leaky Black",
+          "status": "Out (NBA official)",
           "play_prob": "15%",
           "impact": "-0.1 pts"
         },
         {
           "team": "Sacramento Kings",
-          "player": "Leaky Black",
-          "status": "GTD",
-          "play_prob": "46%",
+          "player": "Keegan Murray",
+          "status": "Out (NBA official)",
+          "play_prob": "15%",
           "impact": "-0.1 pts"
         },
         {
@@ -1425,6 +1460,13 @@
           "status": "Not on report, missed last 1 game (estimate)",
           "play_prob": "47%",
           "impact": "-0.0 pts"
+        },
+        {
+          "team": "Philadelphia 76ers",
+          "player": "Joel Embiid",
+          "status": "Questionable (NBA official)",
+          "play_prob": "65%",
+          "impact": "+0.0 pts"
         },
         {
           "team": "Philadelphia 76ers",
@@ -1442,9 +1484,9 @@
         {
           "team": "Los Angeles Lakers",
           "player": "Luka Doncic",
-          "status": "GTD",
-          "play_prob": "46%",
-          "impact": "-1.4 pts"
+          "status": "Questionable (NBA official)",
+          "play_prob": "65%",
+          "impact": "-0.4 pts"
         },
         {
           "team": "Los Angeles Lakers",
@@ -1470,7 +1512,7 @@
           "team": "Montreal Canadiens",
           "player": "Juraj Slafkovsky",
           "status": "Out",
-          "play_prob": "13%",
+          "play_prob": "12%",
           "impact": "-0.09 goals"
         },
         {
@@ -1484,7 +1526,7 @@
           "team": "Columbus Blue Jackets",
           "player": "Adam Fantilli",
           "status": "Day-To-Day",
-          "play_prob": "46%",
+          "play_prob": "43%",
           "impact": "-0.04 goals"
         },
         {
@@ -1519,7 +1561,7 @@
           "team": "Columbus Blue Jackets",
           "player": "Dmitri Voronkov",
           "status": "Out",
-          "play_prob": "13%",
+          "play_prob": "12%",
           "impact": "-0.01 goals"
         }
       ]
@@ -1533,7 +1575,7 @@
           "player": "Jason Robertson",
           "status": "Injured Reserve",
           "play_prob": "8%",
-          "impact": "-0.19 goals"
+          "impact": "-0.20 goals"
         },
         {
           "team": "Dallas Stars",
@@ -1578,10 +1620,31 @@
       "notes": [
         {
           "team": "Tampa Bay Lightning",
+          "player": "Jake Guentzel",
+          "status": "Out",
+          "play_prob": "12%",
+          "impact": "-0.14 goals"
+        },
+        {
+          "team": "Tampa Bay Lightning",
           "player": "Brandon Hagel",
           "status": "Out",
-          "play_prob": "13%",
+          "play_prob": "12%",
           "impact": "-0.05 goals"
+        },
+        {
+          "team": "Nashville Predators",
+          "player": "Ross Colton",
+          "status": "Out",
+          "play_prob": "12%",
+          "impact": "-0.05 goals"
+        },
+        {
+          "team": "Tampa Bay Lightning",
+          "player": "Charle-Edouard D'Astous",
+          "status": "Out",
+          "play_prob": "12%",
+          "impact": "-0.04 goals"
         },
         {
           "team": "Tampa Bay Lightning",
@@ -1601,36 +1664,15 @@
           "team": "Tampa Bay Lightning",
           "player": "Sam O'Reilly",
           "status": "Out",
-          "play_prob": "13%",
+          "play_prob": "12%",
           "impact": "-0.02 goals"
         },
         {
           "team": "Tampa Bay Lightning",
           "player": "Yanni Gourde",
           "status": "Out",
-          "play_prob": "13%",
+          "play_prob": "12%",
           "impact": "-0.01 goals"
-        },
-        {
-          "team": "Tampa Bay Lightning",
-          "player": "Conor Geekie",
-          "status": "Injured Reserve",
-          "play_prob": "8%",
-          "impact": "-0.01 goals"
-        },
-        {
-          "team": "Nashville Predators",
-          "player": "Nick Perbix",
-          "status": "Not on report, missed last 4 games (estimate)",
-          "play_prob": "13%",
-          "impact": "-0.01 goals"
-        },
-        {
-          "team": "Tampa Bay Lightning",
-          "player": "Emil Lilleberg",
-          "status": "Injured Reserve",
-          "play_prob": "8%",
-          "impact": "-0.00 goals"
         }
       ]
     },
@@ -1642,8 +1684,15 @@
           "team": "Detroit Red Wings",
           "player": "Viktor Arvidsson",
           "status": "Out",
-          "play_prob": "13%",
+          "play_prob": "12%",
           "impact": "-0.07 goals"
+        },
+        {
+          "team": "Detroit Red Wings",
+          "player": "Michael Brandsegg-Nygard",
+          "status": "Day-To-Day",
+          "play_prob": "43%",
+          "impact": "-0.03 goals"
         },
         {
           "team": "Detroit Red Wings",
@@ -1686,13 +1735,6 @@
           "status": "Not on report, missed last 1 game (estimate)",
           "play_prob": "30%",
           "impact": "-0.00 goals"
-        },
-        {
-          "team": "Detroit Red Wings",
-          "player": "Ben Chiarot",
-          "status": "Not on report, missed last 3 games (estimate)",
-          "play_prob": "16%",
-          "impact": "+0.00 goals"
         }
       ]
     },
@@ -1759,14 +1801,14 @@
           "team": "Vegas Golden Knights",
           "player": "Rasmus Andersson",
           "status": "Out",
-          "play_prob": "13%",
+          "play_prob": "12%",
           "impact": "-0.04 goals"
         },
         {
           "team": "Vegas Golden Knights",
           "player": "Victor Olofsson",
           "status": "Out",
-          "play_prob": "13%",
+          "play_prob": "12%",
           "impact": "-0.04 goals"
         },
         {
@@ -1787,7 +1829,7 @@
           "team": "Chicago Blackhawks",
           "player": "Teuvo Teravainen",
           "status": "Day-To-Day",
-          "play_prob": "46%",
+          "play_prob": "43%",
           "impact": "-0.03 goals"
         },
         {
@@ -1801,8 +1843,8 @@
           "team": "Chicago Blackhawks",
           "player": "Patrick Kane",
           "status": "Day-To-Day",
-          "play_prob": "46%",
-          "impact": "-0.00 goals"
+          "play_prob": "43%",
+          "impact": "-0.01 goals"
         }
       ]
     },
@@ -1814,7 +1856,7 @@
           "team": "San Jose Sharks",
           "player": "Michael Misa",
           "status": "Out",
-          "play_prob": "13%",
+          "play_prob": "12%",
           "impact": "-0.04 goals"
         },
         {
@@ -1828,7 +1870,7 @@
           "team": "Calgary Flames",
           "player": "Zayne Parekh",
           "status": "Day-To-Day",
-          "play_prob": "46%",
+          "play_prob": "43%",
           "impact": "-0.01 goals"
         },
         {
@@ -1876,7 +1918,7 @@
           "team": "Colorado Avalanche",
           "player": "Logan O'Connor",
           "status": "Out",
-          "play_prob": "13%",
+          "play_prob": "12%",
           "impact": "-0.02 goals"
         },
         {
@@ -1914,17 +1956,17 @@
           "impact": "-0.02 goals"
         },
         {
+          "team": "New Jersey Devils",
+          "player": "Cody Glass",
+          "status": "Day-To-Day",
+          "play_prob": "43%",
+          "impact": "-0.01 goals"
+        },
+        {
           "team": "Utah Mammoth",
           "player": "Zac Jones",
           "status": "Not on report, missed last 4 games (estimate)",
           "play_prob": "13%",
-          "impact": "-0.01 goals"
-        },
-        {
-          "team": "New Jersey Devils",
-          "player": "Cody Glass",
-          "status": "Day-To-Day",
-          "play_prob": "46%",
           "impact": "-0.01 goals"
         },
         {
@@ -2088,26 +2130,6 @@
     },
     {
       "sport": "NCAAB",
-      "game": "Houston Christian Huskies at Oklahoma State Cowboys",
-      "notes": [
-        {
-          "team": "Oklahoma State Cowboys",
-          "player": "Jordan Burks",
-          "status": "Not on report, missed last 2 games (estimate); BartTorvik 49% min, PORPAGATU +1.9, BPM +1.5, worth -0.4 pts",
-          "play_prob": "30%",
-          "impact": "-0.4 pts"
-        },
-        {
-          "team": "Houston Christian Huskies",
-          "player": "Aiden Miller",
-          "status": "Not on report, missed last 3 games (estimate); BartTorvik 16% min, PORPAGATU +0.4, BPM -0.7, worth -0.1 pts",
-          "play_prob": "23%",
-          "impact": "-0.1 pts"
-        }
-      ]
-    },
-    {
-      "sport": "NCAAB",
       "game": "Stonehill Skyhawks at Dartmouth Big Green",
       "notes": [
         {
@@ -2137,6 +2159,26 @@
           "status": "Not on report, missed last 2 games (estimate); BartTorvik 31% min, PORPAGATU -1.1, BPM -11.3, worth -0.0 pts",
           "play_prob": "30%",
           "impact": "-0.0 pts"
+        }
+      ]
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Houston Christian Huskies at Oklahoma State Cowboys",
+      "notes": [
+        {
+          "team": "Oklahoma State Cowboys",
+          "player": "Jordan Burks",
+          "status": "Not on report, missed last 2 games (estimate); BartTorvik 49% min, PORPAGATU +1.9, BPM +1.5, worth -0.4 pts",
+          "play_prob": "30%",
+          "impact": "-0.4 pts"
+        },
+        {
+          "team": "Houston Christian Huskies",
+          "player": "Aiden Miller",
+          "status": "Not on report, missed last 3 games (estimate); BartTorvik 16% min, PORPAGATU +0.4, BPM -0.7, worth -0.1 pts",
+          "play_prob": "23%",
+          "impact": "-0.1 pts"
         }
       ]
     },
@@ -2551,8 +2593,30 @@
     },
     {
       "sport": "NCAAB",
-      "game": "North Florida Ospreys at Georgia Bulldogs",
-      "notes": []
+      "game": "Iona Gaels at Merrimack Warriors",
+      "notes": [
+        {
+          "team": "Iona Gaels",
+          "player": "Ore Odutayo",
+          "status": "Not on report, missed last 2 games (estimate); BartTorvik 53% min, PORPAGATU +1.4, BPM +0.7, worth -0.3 pts",
+          "play_prob": "30%",
+          "impact": "-0.3 pts"
+        },
+        {
+          "team": "Merrimack Warriors",
+          "player": "JP Skoric",
+          "status": "Not on report, missed last 1 game (estimate)",
+          "play_prob": "41%",
+          "impact": "+0.1 pts"
+        },
+        {
+          "team": "Iona Gaels",
+          "player": "Kosy Akametu",
+          "status": "Not on report, missed last 1 game (estimate); BartTorvik 23% min, PORPAGATU +0.9, BPM -1.3, worth +0.0 pts",
+          "play_prob": "41%",
+          "impact": "+0.0 pts"
+        }
+      ]
     },
     {
       "sport": "NCAAB",
@@ -2594,30 +2658,8 @@
     },
     {
       "sport": "NCAAB",
-      "game": "Iona Gaels at Merrimack Warriors",
-      "notes": [
-        {
-          "team": "Iona Gaels",
-          "player": "Ore Odutayo",
-          "status": "Not on report, missed last 2 games (estimate); BartTorvik 53% min, PORPAGATU +1.4, BPM +0.7, worth -0.3 pts",
-          "play_prob": "30%",
-          "impact": "-0.3 pts"
-        },
-        {
-          "team": "Merrimack Warriors",
-          "player": "JP Skoric",
-          "status": "Not on report, missed last 1 game (estimate)",
-          "play_prob": "41%",
-          "impact": "+0.1 pts"
-        },
-        {
-          "team": "Iona Gaels",
-          "player": "Kosy Akametu",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 23% min, PORPAGATU +0.9, BPM -1.3, worth +0.0 pts",
-          "play_prob": "41%",
-          "impact": "+0.0 pts"
-        }
-      ]
+      "game": "North Florida Ospreys at Georgia Bulldogs",
+      "notes": []
     },
     {
       "sport": "NCAAB",
