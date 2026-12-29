@@ -91,6 +91,7 @@ def update_status(extra_ok: list[str] = (), extra_fail: dict[str, str] | None = 
     return st
 
 
+USING_SAVED = "Using saved data"
 CACHED_FALLBACK_FRESH_H = 24   # a failed fetch with a saved copy this recent is not a site "Data issue"
 
 
@@ -122,7 +123,7 @@ def _status(s: dict, name: str = "") -> tuple[str, str]:
     if failed_last:
         short, why = _short_source(name), failure_phrase(s.get("last_error", ""))
         if age_h < CACHED_FALLBACK_FRESH_H:   # saved copy is fresh, but the source itself failed its latest fetch
-            return "degraded", f"{short} {why}; using the last saved copy"
+            return USING_SAVED, f"{short} {why}; using the last saved copy"
         return "down", f"{short} {why}; the last saved copy is more than a day old"
     if age_h > 36:
         return "degraded", "not refreshed in the last 36 hours"
@@ -301,7 +302,18 @@ def _paid_source_rows() -> list[dict]:
         st = kenpom.status()
         doc = kenpom.cached()
         a = kenpom.age_h(doc)
-        if doc.get("teams") and a is not None and a < 36:
+        if doc.get("teams") and kenpom.refresh_failed(st, doc):
+            why = failure_phrase(st.get("error") or "")
+            when = _pt(st.get("last_fail", ""))
+            saved = _pt(doc.get("updated_at", ""))
+            origin = "saved by the backup run" if doc.get("copied_from") == "shared backup" else "saved"
+            note = (f"KenPom {why}" + (f" on {when}" if when else "") +
+                    f"; using saved ratings for {len(doc['teams'])} D-I teams" +
+                    (f", {origin} {saved}" if saved else "") +
+                    ". KenPom is still used in the college basketball rating blend trial. "
+                    "The next run will try to refresh them automatically.")
+            rows.append({"name": "KenPom", "status": USING_SAVED, "last_ok": saved, "note": _clean(note)})
+        elif doc.get("teams") and a is not None and a < 36:
             login = "logged in" if doc.get("logged_in") else "public ratings table (login not confirmed)"
             note = (f"KenPom ratings cached: {len(doc['teams'])} D-I teams ({login}); used in the NCAAB rating blend "
                     "trial (KenPom 35%, BartTorvik 35%, ESPN BPI 15%, Haslametrics 15%)")
@@ -337,6 +349,12 @@ def _paid_source_rows() -> list[dict]:
                     f"of 500 monthly requests left; budget guard {daily_used}/{odds_api.DAILY_CREDIT_CAP} credits "
                     f"used today, reserve floor {odds_api.RESERVE_FLOOR}")
             status = "ok" if sps and fresh else ("degraded" if sps else "down")
+            failed_sports = [k.upper() for k, v in sps.items() if isinstance(v, dict)
+                             and str(v.get("note") or "").startswith("error")]
+            if failed_sports and games:
+                status = USING_SAVED
+                note = ("The latest odds refresh failed for " + ", ".join(failed_sports) +
+                        "; using saved data where available. " + note)
             if not odds_api.configured():
                 note += "; key not set on this runner, showing the last saved pull"
             rows.append({"name": ODDS_API_NAME, "status": status, "last_ok": _pt(st.get("last_fetch") or ""),
@@ -506,6 +524,55 @@ def backtest_games() -> tuple[int, str]:
     return n, "2025-26 (tuning) and 2026-27 to date (out-of-sample test)"
 
 
+def _mark_saved_sources(sources: list[dict], st: dict) -> None:
+    """Distinguish a failed refresh that still serves this source's saved data from normal cache reuse."""
+    alternatives = ("ESPN fallback active", "FanDuel direct is supplying player prop lines", "Backup college ratings")
+    for row in sources:
+        name = row.get("name")
+        if name in SOURCES:
+            s = st.get(name, {})
+            ok, fail = s.get("last_ok"), s.get("last_fail")
+            note = str(row.get("note") or "")
+            if ok and fail and fail >= ok and not any(x in note for x in alternatives):
+                original, _ = _status(s, name)
+                alt = False
+                try:
+                    if name == "BartTorvik T-Rank":
+                        from .ncaab_backup import backup_state
+                        bb = backup_state()
+                        alt = bool(bb.get("active") and time_fresh(bb.get("built_at"), 12))
+                except Exception:
+                    pass
+                if not alt and original in (USING_SAVED, "down"):
+                    row["status"], text = _status(s, name)
+                    row["note"] = _clean(text if original != "down" else
+                                         text + "; only older saved data is available")
+        elif name == BTV_PLAYERS_NAME:
+            try:
+                from . import barttorvik_players as BP
+                b = BP.status()
+                if b.get("last_error") and (not b.get("last_ok") or
+                        str(b.get("last_error_at") or "") >= str(b.get("last_ok") or "")):
+                    row["status"] = USING_SAVED
+                    row["note"] = _clean("BartTorvik player stats " + failure_phrase(b["last_error"]) +
+                                         "; using the last saved copy. " + row["note"])
+            except Exception:
+                pass
+        elif name == WX_NAME:
+            try:
+                from . import weather
+                w = weather.status()
+                err, ok = w.get("last_error"), w.get("last_ok")
+                if err and ok and str(w.get("last_error_at") or "") >= str(ok):
+                    row["status"] = USING_SAVED
+                    # Remove raw error text appended by the weather row.
+                    text = str(row.get("note") or "")
+                    text = text.replace(" Last error: " + _clean(str(err)) + ".", "")
+                    row["note"] = _clean("Open-Meteo " + failure_phrase(err) + "; using the last saved copy. " + text)
+            except Exception:
+                pass
+
+
 def build(coverage: dict, summary: dict, next_improvements: list[str]) -> dict:
     st = json.loads(STATE.read_text()) if STATE.exists() else {}
     sources = []
@@ -530,6 +597,7 @@ def build(coverage: dict, summary: dict, next_improvements: list[str]) -> dict:
     except Exception as e:
         sources.append({"name": "Record integrity check", "status": "degraded", "last_ok": "",
                         "note": f"Record integrity check could not run: {type(e).__name__}"})
+    _mark_saved_sources(sources, st)
     bt, seasons = backtest_games()
     clv_n = int(summary.get("clv_samples", 0))
     return {

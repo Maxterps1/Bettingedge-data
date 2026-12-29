@@ -15,7 +15,7 @@ import json
 import os
 from pathlib import Path
 
-# minutes between expected refreshes (see proposed routine design); a feed is "stale" after 2x this
+# minutes between expected refreshes; a feed is "stale" once it is older than this target
 CADENCE = {"games.json": 180, "football_week.json": 180, "lookahead.json": 360, "odds_check.json": 180, "injuries.json": 180,
            "player_props.json": 180, "model.json": 180, "ufc.json": 180, "results.json": 180,
            "moves.json": 60, "public.json": 60, "health.json": 60, "picks.json": 1440, "status.json": 1440, "pregame.json": 1440, "closing.json": 1440}
@@ -103,7 +103,7 @@ def build(repo: Path, now: dt.datetime | None = None) -> dict:
         if ua:
             try:
                 age = round((now - dt.datetime.fromisoformat(ua.replace("Z", "+00:00"))).total_seconds() / 60)
-                status = "fresh" if cad is None or age <= 2 * cad else "stale"
+                status = "fresh" if cad is None or age <= cad else "stale"
             except ValueError:
                 status = "bad updated_at"
         issues = []

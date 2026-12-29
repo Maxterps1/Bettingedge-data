@@ -133,6 +133,9 @@ def env(tmp_path, monkeypatch):
     monkeypatch.setattr(linehistory, "DB", tmp_path / "lines.sqlite")
     monkeypatch.setattr(monitor, "STATE", tmp_path / "sent_state.json")
     monkeypatch.setattr(monitor, "ALERTS", tmp_path)
+    from betting_model import first_half_leans
+    # Keep live first-half games out of these isolated monitor tests.
+    monkeypatch.setattr(first_half_leans, "_games", lambda d, today: [])
     tracked = []
     monkeypatch.setattr(monitor.tracking, "add", lambda row: tracked.append(row))
     monkeypatch.setattr(monitor, "load_projections", lambda dates: pd.DataFrame())

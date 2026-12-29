@@ -23,6 +23,11 @@ STATE="$STATE engine/history/learned_rules.json engine/history/learn_log.jsonl e
 case "$JOB" in nightly|midnight|weekly-retune) STATE="$STATE engine/history/odds_api_tracking.json";; esac
 FORCED="${LOCKSAI_FORCE:-false}"
 MODE=$(python3 -c "import json;print(json.load(open('control.json')).get('actions_mode','auto'))" 2>/dev/null || echo auto)
+STATE="$STATE engine/history/kenpom_shared.json"
+(cd engine && timeout 60 python -c "from betting_model import kenpom; import sys; kenpom.export_shared(sys.argv[1])" "$PWD") || echo "KenPom sharing failed (continuing)"
+if [ -e results.json ]; then
+  (cd engine && timeout 120 python -m betting_model.pinnacle_anchor --repo ..) || echo "Pinnacle test summary refresh failed (continuing)"
+fi
 START=$(git rev-parse HEAD)
 out() { [ -n "${GITHUB_OUTPUT:-}" ] && echo "$1" >> "$GITHUB_OUTPUT"; return 0; }   # pushed=true|false|nochange for the phone-alert step
 
@@ -62,8 +67,20 @@ for l in sys.stdin:
     BOXSTATE=$(git log --format='' --name-only --author='^(?!locksAI bot).*$' --perl-regexp "$START..origin/main" -- engine/ 2>/dev/null | sort -u | tr '\n' ' ' || true)
     KEEP=""; for f in $FILES; do case " $BOXSTATE " in *" $f "*) ;; *) KEEP="$KEEP $f";; esac; done
     [ -n "$BOXSTATE" ] && echo "box wrote engine state meanwhile; keeping the box's: $BOXSTATE"
+    KP=engine/history/kenpom_shared.json
+    KP_REMOTE_NEWER=$(python3 - "$OURS" "$KP" <<'PY'
+import json, subprocess, sys
+def stamp(ref):
+ try:
+  return float(json.loads(subprocess.check_output(["git","show",ref+":"+sys.argv[2]],stderr=subprocess.DEVNULL)).get("updated_at_epoch") or 0)
+ except Exception:
+  return 0
+print("1" if stamp("origin/main") > stamp(sys.argv[1]) else "0")
+PY
+)
     git reset --hard -q origin/main
     for f in $KEEP; do
+      if [ "$f" = "$KP" ] && [ "$KP_REMOTE_NEWER" = "1" ]; then continue; fi
       if git cat-file -e "$OURS:$f" 2>/dev/null; then
         git checkout "$OURS" -- "$f"
       fi

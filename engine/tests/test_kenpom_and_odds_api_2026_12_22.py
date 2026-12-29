@@ -203,7 +203,7 @@ def test_health_rows_for_new_sources():
     from betting_model import health
     rows = {r["name"]: r for r in health._paid_source_rows()}
     assert "KenPom" in rows and odds_api_name() in rows
-    assert rows["KenPom"]["status"] in {"ok", "degraded", "unavailable"}
+    assert rows["KenPom"]["status"] in {"ok", "degraded", "unavailable", "Using saved data"}
     assert rows[odds_api_name()]["status"] in {"ok", "degraded", "down", "not_configured"}
 
 

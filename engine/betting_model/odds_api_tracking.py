@@ -14,9 +14,11 @@ Missing table or database -> empty summary, never an error.
 from __future__ import annotations
 
 import datetime as dt
+from functools import lru_cache
 import json
 import sqlite3
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from .config import ROOT
 
@@ -108,6 +110,12 @@ def _imp(a):
     return 100 / (a + 100) if a > 0 else -a / (-a + 100)
 
 
+@lru_cache(maxsize=8192)
+def _pacific_day(start) -> str | None:
+    t = _ts(start)
+    return t.astimezone(ZoneInfo("America/Los_Angeles")).date().isoformat() if t else None
+
+
 def play_clv(row: dict, gs: list[dict]) -> float | None:
     """CLV of one graded play vs the Pinnacle close (points; moneyline in %)."""
     from .odds_api_lines import sim
@@ -116,9 +124,18 @@ def play_clv(row: dict, gs: list[dict]) -> float | None:
     if len(parts) != 2:
         return None
     away, home = parts[0].strip(), parts[1].strip()
+    # The same teams can meet several times in a season. Only the game on the play's Pacific date is its close.
+    day = str(row.get("date") or "")[:10]
+    if day:
+        try:
+            day = dt.date.fromisoformat(day).isoformat()
+        except ValueError:
+            return None
     best = None
     for g in gs:
         if g["sport"] != sport or "pinnacle_close" not in g:
+            continue
+        if day and _pacific_day(str(g.get("start") or "")) != day:
             continue
         s1 = sim(g["home"], home) + sim(g["away"], away)
         s2 = sim(g["home"], away) + sim(g["away"], home)

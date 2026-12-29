@@ -237,6 +237,15 @@ def export(repo: Path) -> list[str]:
                 pass
         if _copy(p, eng / "picks-log" / p.name):
             changed.append(f"picks-log/{p.name}")
+    try:
+        import sys as _sys
+        if str(BOX) not in _sys.path:
+            _sys.path.insert(0, str(BOX))
+        from betting_model import kenpom
+        if kenpom.export_shared(repo):
+            changed.append(str(kenpom.SHARED_REL))
+    except Exception as e:
+        print(f"engine export: KenPom sharing failed ({type(e).__name__}); continuing")
     gi = eng / ".gitignore"
     if not gi.exists() or gi.read_text() != GITIGNORE:
         gi.write_text(GITIGNORE)
@@ -251,6 +260,20 @@ def export(repo: Path) -> list[str]:
 
 
 def adopt(repo: Path, force: bool = False) -> list[str]:
+    taken_kp = []
+    try:
+        import sys as _sys
+        if str(BOX) not in _sys.path:
+            _sys.path.insert(0, str(BOX))
+        from betting_model import kenpom
+        if kenpom.import_shared(repo=repo):
+            taken_kp.append("KenPom ratings (newer saved backup copy)")
+    except Exception as e:
+        print(f"engine adopt: KenPom sharing failed ({type(e).__name__}); continuing")
+    return taken_kp + _adopt(repo, force)
+
+
+def _adopt(repo: Path, force: bool = False) -> list[str]:
     st = read_stamp(repo)
     if st.get("source") != "github-actions" and not force:
         return []

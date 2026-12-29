@@ -85,7 +85,8 @@ def test_scorecard_grouping_and_verdicts(monkeypatch):
     assert sc["by_sport"]["nhl"]["verdict"] == "watch/prune"
     assert sc["by_market"]["spread"]["graded"] == 40 and sc["by_market"]["moneyline"]["graded"] == 35
     assert sc["overall"]["graded"] == 85 and sc["overall"]["graded_with_pinnacle_close"] == 75
-    assert sc["overall"]["status"] == "flat"      # (40*0.5 + 35*-1.0) / 75 = -0.2 -> flat
+    assert sc["overall"]["status"] == "mixed"     # spreads were positive; moneylines were negative
+    assert sc["overall"]["avg_clv_vs_pinnacle_close"] is None
     assert sc["overall"]["record"] == "55-30-0"
     assert "ncaab spread" in sc["by_sport_market"]
 

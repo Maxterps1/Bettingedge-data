@@ -240,7 +240,7 @@ def run(today: dt.date | None = None, write: bool = True, sharp_db: Path = SHARP
         doc["eligible_on"] = (dt.date.fromisoformat(first) + dt.timedelta(days=MIN_DAYS)).isoformat()
     if n_days < MIN_DAYS:
         doc.update(status="pending", note=(f"Pending: Pinnacle closing lines have been logged for {n_days} of the {MIN_DAYS} game days needed "
-                                           "(logging started Dec 14, 2026). The weekly retune runs this test automatically once 14 days exist: "
+                                           "(logging started Dec 14, 2026). The test runs automatically once 14 days exist: "
                                            "Pinnacle's no-vig number vs our current market blend at predicting closing lines and results. No result yet."))
     else:
         d = load(sharp_db, lines_db)
@@ -250,7 +250,7 @@ def run(today: dt.date | None = None, write: bool = True, sharp_db: Path = SHARP
                 results_fn = lambda sports, dates: pd.concat([_results(s, dates) for s in sports], ignore_index=True)
             res = results_fn(sorted(set(d.sport)), sorted(d.start.dt.tz_convert("America/Los_Angeles").dt.strftime("%Y-%m-%d").unique()))
             doc["result"] = evaluate(d, res)
-            doc.update(status="tested", note="Tested on genuine pregame anchors (about 3 hours before the start). Small samples early on; the weekly retune re-runs it.")
+            doc.update(status="tested", note="Tested on genuine pregame anchors (about 3 hours before the start). Small samples early on; this test refreshes daily.")
         except Exception as e:
             doc.update(status="error", note=f"Test could not run this week: {type(e).__name__}")
     if write:
@@ -258,7 +258,57 @@ def run(today: dt.date | None = None, write: bool = True, sharp_db: Path = SHARP
     return doc
 
 
+REFRESH_HOURS = 3.0
+TESTED_REFRESH_HOURS = 24.0
+
+
+def _parse_time(s):
+    try:
+        t = dt.datetime.fromisoformat(str(s).replace("Z", "+00:00"))
+        return t if t.tzinfo else t.replace(tzinfo=dt.timezone.utc)
+    except (TypeError, ValueError):
+        return None
+
+
+def refresh_if_needed(force: bool = False, now: dt.datetime | None = None) -> dict | None:
+    """Refresh the saved report from stored lines. Keep the previous report if a runner has less data or the test fails."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    try:
+        old = json.loads(OUT.read_text())
+    except Exception:
+        old = None
+    if isinstance(old, dict) and not force:
+        updated = _parse_time(old.get("updated_at"))
+        hours = TESTED_REFRESH_HOURS if old.get("status") == "tested" else REFRESH_HOURS
+        if updated is not None and 0 <= (now - updated).total_seconds() < hours * 3600:
+            return old
+    try:
+        from zoneinfo import ZoneInfo
+        today = now.astimezone(ZoneInfo("America/Los_Angeles")).date()
+        doc = run(today=today, write=False)
+        if isinstance(old, dict):
+            lost_data = (int(doc.get("days_so_far") or 0) < int(old.get("days_so_far") or 0) or
+                         int(doc.get("games_with_close") or 0) < int(old.get("games_with_close") or 0))
+            if lost_data:
+                print("Pinnacle test summary: keeping the saved report; this runner has less closing-line history")
+                return old
+            if doc.get("status") == "error" and old.get("status") == "tested":
+                print("Pinnacle test summary: refresh failed; keeping the previous tested report")
+                return old
+        OUT.parent.mkdir(parents=True, exist_ok=True)
+        tmp = OUT.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps(doc, indent=1) + "\n")
+        tmp.replace(OUT)
+        return doc
+    except Exception as e:
+        print(f"Pinnacle test summary refresh failed ({type(e).__name__}); keeping the saved report")
+        return old
+
+
 def feed_block() -> dict | None:
+    import os
+    if "PYTEST_CURRENT_TEST" not in os.environ:
+        return refresh_if_needed()
     try:
         return json.loads(OUT.read_text())
     except Exception:
@@ -266,3 +316,54 @@ def feed_block() -> dict | None:
             return run(write=False)
         except Exception:
             return None
+
+
+def publish(repo: Path | str, force: bool = False) -> bool:
+    """Keep the published results feed current even when this run did not rebuild all results."""
+    path = Path(repo) / "results.json"
+    try:
+        raw = path.read_text()
+        results = json.loads(raw)
+    except Exception:
+        return False
+    # A newer published report must not be replaced by an older local state file.
+    published = results.get("pinnacle_anchor")
+    try:
+        local = json.loads(OUT.read_text())
+    except Exception:
+        local = None
+    if isinstance(published, dict):
+        pt = _parse_time(published.get("updated_at"))
+        lt = _parse_time(local.get("updated_at")) if isinstance(local, dict) else None
+        if pt and (lt is None or pt > lt):
+            OUT.parent.mkdir(parents=True, exist_ok=True)
+            OUT.write_text(json.dumps(published, indent=1) + "\n")
+    doc = refresh_if_needed(force=force)
+    if not isinstance(doc, dict) or results.get("pinnacle_anchor") == doc:
+        return False
+    results["pinnacle_anchor"] = doc
+    # Preserve the feed's formatting. This section has its own timestamp; leave the whole-feed time alone.
+    text = None
+    for indent in (2, 1, 4, None):
+        for ascii_only in (True, False):
+            if json.dumps(json.loads(raw), indent=indent, ensure_ascii=ascii_only) == raw.rstrip("\n"):
+                text = json.dumps(results, indent=indent, ensure_ascii=ascii_only) + ("\n" if raw.endswith("\n") else "")
+                break
+        if text is not None:
+            break
+    if text is None:
+        text = json.dumps(results, indent=2, ensure_ascii=False) + "\n"
+    tmp = path.with_suffix(".json.tmp")
+    tmp.write_text(text)
+    tmp.replace(path)
+    return True
+
+
+if __name__ == "__main__":
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--repo", required=True)
+    ap.add_argument("--force", action="store_true")
+    args = ap.parse_args()
+    changed = publish(args.repo, force=args.force)
+    print("Pinnacle test summary:", "published results updated" if changed else "published results unchanged")

@@ -42,6 +42,57 @@ def probe(url, headers=None, timeout=25):
         return None, round(time.time() - t, 2), repr(e)[:80]
 
 
+def _moneypuck_last(text: str, ignore_after: str | None = None) -> str:
+    lines = (text or "").splitlines()
+    if not lines:
+        return ""
+    header = lines[0].split(",")
+    if "gameDate" not in header:
+        return ""
+    i = header.index("gameDate")
+    days = set()
+    for line in lines[1:]:
+        cols = line.split(",", i + 1)
+        if len(cols) > i:
+            day = cols[i]
+            if len(day) == 8 and day.isdigit() and (ignore_after is None or day <= ignore_after):
+                days.add(day)
+    return max(days, default="")
+
+
+def moneypuck_detail(boston_text: str) -> str:
+    import gzip
+    from betting_model import moneypuck
+    from betting_model.fetch import _cache_path
+
+    today = dt.datetime.now(ZoneInfo("America/New_York")).strftime("%Y%m%d")
+    boston = _moneypuck_last(boston_text, today)
+    latest = boston
+    saved_latest = ""
+    count = 0
+    for team in moneypuck.TEAMS:
+        url = moneypuck.URL.format(kind="regular", team=team)
+        p = _cache_path(url, "moneypuck").with_suffix(".txt.gz")
+        try:
+            with gzip.open(p, "rt") as f:
+                day = _moneypuck_last(f.read(), today)
+        except (OSError, EOFError, UnicodeError):
+            continue
+        if day:
+            count += 1
+            saved_latest = max(saved_latest, day)
+    latest = max(latest, saved_latest)
+    if not latest:
+        return ""
+    if count:
+        text = f"latest game across teams {latest}; saved data for {count} teams through {saved_latest}"
+    else:
+        text = f"latest game in Boston file {latest}; no saved data for other teams"
+    if boston and boston != latest:
+        text += f"; Boston's latest game {boston}"
+    return text
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", default=dt.datetime.now(PT).date().isoformat())
@@ -126,9 +177,12 @@ def main():
         err or (f"{len(r.json())} games in schedule file" if ok else f"HTTP {r.status_code}, schedule file not served"))
     r, lat, err = probe("https://moneypuck.com/moneypuck/playerData/careers/gameByGame/regular/teams/BOS.csv", timeout=60)
     ok = r is not None and r.status_code == 200
-    last = max((ln.split(",")[7] for ln in r.text.splitlines()[1:] if ln.count(",") > 8), default="") if ok else ""
+    detail = err
+    if ok:
+        # Boston does not play every day; use the latest game across all teams the model has saved.
+        detail = moneypuck_detail(r.text)
     add("MoneyPuck", "MoneyPuck", "NHL expected goals", "NHL", "spread, total, moneyline", ok, lat,
-        err or f"latest game in file {last}")
+        detail or (err if not ok else "latest game date unavailable"))
     r, lat, err = probe(f"https://api-web.nhle.com/v1/score/{(d - dt.timedelta(days=1)).isoformat()}")
     ok = r is not None and r.status_code == 200
     add("NHL official API", "NHL official API", "official NHL scores, shootouts", "NHL", "results", ok, lat,

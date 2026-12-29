@@ -28,7 +28,7 @@ def _pt(hours_ago: float) -> str:
 def test_cached_fallback_fresh_is_ok_with_plain_note():
     s = {"last_ok": _iso(3), "last_fail": _iso(0.1), "last_error": TIMEOUT_ERR}
     status, note = health._status(s, "stats.nba.com (NBA pace and efficiency)")
-    assert status == "degraded"
+    assert status == "Using saved data"
     assert note == "stats.nba.com was slow; using the last saved copy"
     assert "ReadTimeout" not in note and "HTTPSConnectionPool" not in note
 
@@ -110,6 +110,6 @@ def test_guard_turns_cached_fallback_degraded_into_ok(tmp_path):
     (repo / "health.json").write_text(json.dumps(_health("2026-12-08T18:19:11Z", 10644, src), indent=2))
     _guard(repo)
     got = json.loads((repo / "health.json").read_text())["sources"]
-    assert got[0]["status"] == "degraded"
+    assert got[0]["status"] == "Using saved data"
     assert got[0]["note"] == "stats.nba.com was slow; using the last saved copy"
     assert got[1]["status"] == "unavailable" and got[1]["note"] == "paywalled; not used"   # site nav "Data issue" condition

@@ -1274,7 +1274,7 @@ def validate_extra(name: str, doc: dict) -> list[str]:
                f"health: top keys {list(doc)}", e)
         for i, s in enumerate(doc.get("sources", [])):
             _strs(s, SOURCE_KEYS, f"health.sources[{i}]", e)
-            _check(s.get("status") in ("ok", "degraded", "down", "unavailable"), f"health.sources[{i}].status", e)
+            _check(s.get("status") in ("ok", "degraded", "down", "unavailable", "Using saved data"), f"health.sources[{i}].status", e)
         _strs(doc.get("coverage", {}), COVERAGE_KEYS, "health.coverage", e, ints=COVERAGE_INTS)
         _strs(doc.get("history", {}), HISTORY_KEYS, "health.history", e,
               ints=("backtest_games", "settled_picks", "settled_moves"))

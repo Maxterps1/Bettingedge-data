@@ -20,6 +20,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import re
+import statistics
 from pathlib import Path
 
 from .config import ROOT
@@ -189,28 +190,130 @@ def _verdict(n_pin: int, avg: float | None, scope: str) -> tuple[str, str]:
     return "flat", "flat: keep watching" if scope != "overall" else "flat"
 
 
+MARKET_LABELS = {"spread": "spreads", "total": "totals", "moneyline": "moneylines"}
+
+
+def _unit(market: str) -> str:
+    return "%" if market == "moneyline" else "points"
+
+
+def _stats(values: list[float], unit: str | None) -> dict:
+    beat = sum(x > 0 for x in values)
+    worse = sum(x < 0 for x in values)
+    ties = sum(x == 0 for x in values)
+    mean = round(sum(values) / len(values), 2) if values and unit not in (None, "mixed") else None
+    med = round(float(statistics.median(values)), 2) if values and unit not in (None, "mixed") else None
+    return {"plays": len(values), "unit": unit, "average": mean, "median": med,
+            "beat": beat, "worse": worse, "unchanged": ties,
+            "beat_close_pct_excluding_ties": round(100 * beat / (beat + worse), 1) if beat + worse else None}
+
+
+def _series(r: dict):
+    pin = [x for x in r if x["pin"] is not None]
+    fb = [x for x in r if x["pin"] is None and x["cons"] is not None]
+    return ([x["pin"] for x in pin], [x["cons"] for x in fb])
+
+
+def _units(rows) -> str:
+    units = {_unit(r["market"]) for r in rows}
+    markets = {r["market"] for r in rows}
+    if len(units) > 1:
+        return "mixed"
+    if len(markets) > 1 and units:
+        return "points"
+    if units:
+        return next(iter(units))
+    return ""
+
+
+def _fmt(v, unit) -> str:
+    if v is None:
+        return "n/a"
+    return f"{v:+.2f}%" if unit == "%" else f"{v:+.2f} pts"
+
+
+def _market_detail(rows: list[dict], market: str, scope: str) -> dict:
+    pin, fb = _series(rows)
+    unit = _unit(market)
+    p, f, c = _stats(pin, unit), _stats(fb, unit), _stats(pin + fb, unit)
+    status, verdict = _verdict(len(pin), p["average"] if p["average"] is not None else c["average"], scope)
+    return {"unit": unit, "graded": len(rows), "pinnacle": p, "consensus_fallback": f, "including_fallback": c,
+            "status": status, "verdict": verdict}
+
+
+def _mixed_verdict(details: dict, n_pin: int) -> tuple[str, str]:
+    present = {m: d for m, d in details.items() if d["graded"]}
+    eligible = {m: d for m, d in present.items() if d["pinnacle"]["plays"] >= MIN_SAMPLE}
+    states = {d["status"] for d in eligible.values()}
+    if not eligible:
+        status = "building sample"
+    elif len(states) > 1:
+        status = "mixed"
+    elif len(eligible) < len(present):
+        status = "building sample"
+    else:
+        status = next(iter(states))
+    parts = []
+    for m, d in present.items():
+        p = d["pinnacle"]
+        if p["plays"]:
+            parts.append(f"{MARKET_LABELS.get(m, m)} {_fmt(p['average'], d['unit'])} "
+                         f"(median {_fmt(p['median'], d['unit'])}, {p['plays']} with a Pinnacle close: {d['status']})")
+        else:
+            parts.append(f"{MARKET_LABELS.get(m, m)}: no Pinnacle close yet")
+    head = {"mixed": "mixed results by bet type",
+            "building sample": "building sample by bet type",
+            "positive edge": "positive edge in each bet type",
+            "negative": "negative in each bet type: review",
+            "flat": "flat in each bet type: keep watching"}.get(status, status)
+    return status, head + ("; " + "; ".join(parts) if parts else f" (n={n_pin} of {MIN_SAMPLE} with a Pinnacle close)")
+
+
 def _block(rows: list[dict], scope: str) -> dict:
     w = sum(r["result"] == "W" for r in rows)
     l = sum(r["result"] == "L" for r in rows)
     p = sum(r["result"] == "P" for r in rows)
-    pin = [r["pin"] for r in rows if r["pin"] is not None]
-    fb = [r["cons"] for r in rows if r["pin"] is None and r["cons"] is not None]
+    pin, fb = _series(rows)
     used = pin + fb
-    avg_pin = round(sum(pin) / len(pin), 2) if pin else None
-    avg_used = round(sum(used) / len(used), 2) if used else None
-    status, verdict = _verdict(len(pin), avg_pin if avg_pin is not None else avg_used, scope)
-    return {
+    markets = [m for m in MARKETS if any(r["market"] == m for r in rows)]
+    mixed_scope = scope in ("overall", "sport") and len(markets) > 1
+    unit = (_unit(markets[0]) if len(markets) == 1 else ("mixed" if markets else ""))
+    # Different bet types are reported separately, even when both happen to be measured in points.
+    ps, fs, us = _stats(pin, unit), _stats(fb, unit), _stats(used, unit)
+    avg_pin, avg_used = ps["average"], us["average"]
+    details = {}
+    if mixed_scope:
+        details = {m: _market_detail([r for r in rows if r["market"] == m], m,
+                                     "market" if scope == "overall" else "sport_market") for m in markets}
+        status, verdict = _mixed_verdict(details, len(pin))
+    elif scope == "overall" and len(markets) == 0:
+        status, verdict = _verdict(0, None, scope)
+    else:
+        status, verdict = _verdict(len(pin), avg_pin if avg_pin is not None else avg_used, scope)
+    out = {
         "graded": len(rows), "wins": w, "losses": l, "pushes": p, "record": f"{w}-{l}-{p}",
         "graded_with_pinnacle_close": len(pin),
         "avg_clv_vs_pinnacle_close": avg_pin,
         "consensus_fallback_count": len(fb),
-        "avg_consensus_clv_fallback": round(sum(fb) / len(fb), 2) if fb else None,
+        "avg_consensus_clv_fallback": fs["average"],
         "clv_plays": len(used),
         "avg_clv_pts_or_prob": avg_used,
         "beat_pinnacle_close_pct": round(100 * sum(x > 0 for x in pin) / len(pin), 1) if pin else None,
         "beat_close_pct": round(100 * sum(x > 0 for x in used) / len(used), 1) if used else None,
         "status": status, "verdict": verdict,
+        "clv_unit": unit,
+        "median_clv_vs_pinnacle_close": ps["median"],
+        "median_consensus_clv_fallback": fs["median"],
+        "median_clv": us["median"],
+        "beat_pinnacle_close_pct_excluding_ties": ps["beat_close_pct_excluding_ties"],
+        "beat_close_pct_excluding_ties": us["beat_close_pct_excluding_ties"],
+        "pinnacle_clv": ps,
+        "consensus_fallback_clv": fs,
+        "including_fallback_clv": us,
     }
+    if mixed_scope:
+        out["by_market"] = details
+    return out
 
 
 def clv_rows(plays: list[dict] | None = None, gs: list[dict] | None = None) -> list[dict]:
@@ -255,6 +358,8 @@ def clv_scorecard(plays: list[dict] | None = None, gs: list[dict] | None = None)
         "note": ("Closing line value of graded locksAI plays (daily picks, bet alerts, flagged plays) vs the Pinnacle close "
                  "saved before the start; when no Pinnacle close was saved, the play is compared with the consensus closing "
                  "line. Spread and total CLV in points, moneyline CLV in % at the close. "
+                 "Different bet types are not averaged together; overall and by-sport verdicts use each bet type separately. "
+                 "The beat-close rate excluding ties leaves out unchanged lines. "
                  f"Verdicts need at least {MIN_SAMPLE} graded plays with a Pinnacle close; before that: building sample. "
                  "Judge a model by CLV over 150-300+ plays, not one week's win rate. Saved data only, no Odds API calls."),
         "min_sample": MIN_SAMPLE,
@@ -284,19 +389,49 @@ def sport_sample_verified(sport, scorecard: dict | None = None) -> bool:
         return False
 
 
+def _pct_text(st: dict) -> str:
+    v = st.get("beat_close_pct_excluding_ties")
+    rate = "n/a" if v is None else f"{v}%"
+    return f"beat close excluding unchanged {rate} ({st.get('beat', 0)} better, {st.get('worse', 0)} worse, {st.get('unchanged', 0)} unchanged)"
+
+
+def _summary_line(label: str, b: dict, indent: str = "  ") -> str:
+    unit = b.get("clv_unit", "")
+    base = f"{indent}{label}: {b['record']}, n={b['graded']}, Pinnacle n={b['graded_with_pinnacle_close']}"
+    if unit == "mixed":
+        return base + f", {_pct_text(b['pinnacle_clv'])} vs Pinnacle: {b['verdict']}"
+    p = b.get("pinnacle_clv")
+    if p is None:  # saved scorecard from before per-market reporting
+        return base + f", avg CLV {b['avg_clv_pts_or_prob']}, beat {b['beat_close_pct']}%: {b['verdict']}"
+    chosen = p if p["plays"] else b["consensus_fallback_clv"]
+    source = "Pinnacle" if p["plays"] else "consensus fallback"
+    return (base + f", {source} avg {_fmt(chosen['average'], unit)}, median {_fmt(chosen['median'], unit)}, "
+            f"{_pct_text(chosen)}: {b['verdict']}")
+
+
 def summary_text(sc: dict) -> str:
     o = sc["overall"]
-    L = [f"Pinnacle CLV scorecard: {o['graded']} graded plays, {o['graded_with_pinnacle_close']} with a Pinnacle close, "
-         f"avg CLV vs Pinnacle {o['avg_clv_vs_pinnacle_close'] if o['avg_clv_vs_pinnacle_close'] is not None else 'n/a'}, "
-         f"consensus fallback {o['consensus_fallback_count']} (avg incl. fallback {o['avg_clv_pts_or_prob']}), "
-         f"beat close {o['beat_close_pct']}%, status: {o['verdict']}"]
-    for s, b in sc["by_sport"].items():
+    if "pinnacle_clv" not in o:
+        L = [f"Pinnacle CLV scorecard: {o['graded']} graded plays, {o['graded_with_pinnacle_close']} with a Pinnacle close, "
+             f"avg CLV vs Pinnacle {o['avg_clv_vs_pinnacle_close'] if o['avg_clv_vs_pinnacle_close'] is not None else 'n/a'}, "
+             f"status: {o['verdict']}"]
+    else:
+        L = [f"Pinnacle CLV scorecard: {o['graded']} graded plays, {o['graded_with_pinnacle_close']} with a Pinnacle close, "
+             f"consensus fallback {o['consensus_fallback_count']}, {_pct_text(o['pinnacle_clv'])} vs Pinnacle, "
+             f"status: {o['verdict']}"]
+    for spt, b in sc["by_sport"].items():
         if b["graded"]:
-            L.append(f"  {s}: {b['record']}, n={b['graded']}, Pinnacle n={b['graded_with_pinnacle_close']}, "
-                     f"avg CLV {b['avg_clv_pts_or_prob']}, beat {b['beat_close_pct']}%: {b['verdict']}")
+            L.append(_summary_line(spt, b))
+            for m, d in (b.get("by_market") or {}).items():
+                p = d["pinnacle"] if d["pinnacle"]["plays"] else d["consensus_fallback"]
+                source = "Pinnacle" if d["pinnacle"]["plays"] else "consensus fallback"
+                L.append(f"    {spt} {MARKET_LABELS.get(m, m)}: {source} avg {_fmt(p['average'], d['unit'])}, "
+                         f"median {_fmt(p['median'], d['unit'])}, n={p['plays']}, {_pct_text(p)}: {d['verdict']}")
     for m, b in sc["by_market"].items():
         if b["graded"]:
-            L.append(f"  {m}: {b['record']}, n={b['graded']}, Pinnacle n={b['graded_with_pinnacle_close']}, "
-                     f"avg CLV {b['avg_clv_pts_or_prob']}, beat {b['beat_close_pct']}%: {b['verdict']}")
+            L.append(_summary_line(m, b))
     return "\n".join(L)
 
+
+if __name__ == "__main__":
+    print(summary_text(clv_scorecard()))

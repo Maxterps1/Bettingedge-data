@@ -1,73 +1,13 @@
 {
- "updated_at": "2026-12-29T22:10:08Z",
+ "updated_at": "2026-12-29T22:56:02Z",
  "note": "From saved Odds API rows only (no API calls). Pinnacle close = last Pinnacle quote saved before the start. Moves need 2+ saved snapshots.",
  "games": 282,
  "games_with_pinnacle_close": 253,
  "games_with_us_books": 282,
  "games_with_2plus_snapshots": 255,
- "graded_plays_with_pinnacle_close": 47,
- "avg_spread_total_clv_vs_pinnacle_close": 0.21,
+ "graded_plays_with_pinnacle_close": 42,
+ "avg_spread_total_clv_vs_pinnacle_close": 0.44,
  "plays": [
-  {
-   "date": "2026-12-03",
-   "sport": "nfl",
-   "game": "Kansas City Chiefs at Los Angeles Rams",
-   "market": "spread",
-   "toward": "home",
-   "line": 1.5,
-   "price": -111.0,
-   "result": "L",
-   "consensus_clv": 0.0,
-   "clv_vs_pinnacle_close": -5.5
-  },
-  {
-   "date": "2026-12-08",
-   "sport": "nba",
-   "game": "San Antonio Spurs at Memphis Grizzlies",
-   "market": "moneyline",
-   "toward": "home",
-   "line": null,
-   "price": 290.0,
-   "result": "L",
-   "consensus_clv": -10.55,
-   "clv_vs_pinnacle_close": 53.83
-  },
-  {
-   "date": "2026-12-12",
-   "sport": "nhl",
-   "game": "Winnipeg Jets at Minnesota Wild",
-   "market": "moneyline",
-   "toward": "away",
-   "line": null,
-   "price": 160.0,
-   "result": "L",
-   "consensus_clv": -1.18,
-   "clv_vs_pinnacle_close": -13.58
-  },
-  {
-   "date": "2026-12-13",
-   "sport": "nhl",
-   "game": "Tampa Bay Lightning at St. Louis Blues",
-   "market": "spread",
-   "toward": "away",
-   "line": -1.5,
-   "price": 210.0,
-   "result": "W",
-   "consensus_clv": 0.0,
-   "clv_vs_pinnacle_close": 0.0
-  },
-  {
-   "date": "2026-12-19",
-   "sport": "nba",
-   "game": "Los Angeles Lakers at Denver Nuggets",
-   "market": "moneyline",
-   "toward": "away",
-   "line": null,
-   "price": 160.0,
-   "result": "W",
-   "consensus_clv": -18.14,
-   "clv_vs_pinnacle_close": 54.83
-  },
   {
    "date": "2026-12-22",
    "sport": "nba",
@@ -38789,8 +38729,8 @@
   }
  ],
  "clv_scorecard": {
-  "updated_at": "2026-12-29T22:10:08Z",
-  "note": "Closing line value of graded locksAI plays (daily picks, bet alerts, flagged plays) vs the Pinnacle close saved before the start; when no Pinnacle close was saved, the play is compared with the consensus closing line. Spread and total CLV in points, moneyline CLV in % at the close. Verdicts need at least 30 graded plays with a Pinnacle close; before that: building sample. Judge a model by CLV over 150-300+ plays, not one week's win rate. Saved data only, no Odds API calls.",
+  "updated_at": "2026-12-29T22:56:02Z",
+  "note": "Closing line value of graded locksAI plays (daily picks, bet alerts, flagged plays) vs the Pinnacle close saved before the start; when no Pinnacle close was saved, the play is compared with the consensus closing line. Spread and total CLV in points, moneyline CLV in % at the close. Different bet types are not averaged together; overall and by-sport verdicts use each bet type separately. The beat-close rate excluding ties leaves out unchanged lines. Verdicts need at least 30 graded plays with a Pinnacle close; before that: building sample. Judge a model by CLV over 150-300+ plays, not one week's win rate. Saved data only, no Odds API calls.",
   "min_sample": 30,
   "overall": {
    "graded": 285,
@@ -38798,16 +38738,162 @@
    "losses": 147,
    "pushes": 1,
    "record": "137-147-1",
-   "graded_with_pinnacle_close": 47,
-   "avg_clv_vs_pinnacle_close": 2.71,
-   "consensus_fallback_count": 233,
-   "avg_consensus_clv_fallback": 0.46,
+   "graded_with_pinnacle_close": 42,
+   "avg_clv_vs_pinnacle_close": null,
+   "consensus_fallback_count": 238,
+   "avg_consensus_clv_fallback": null,
    "clv_plays": 280,
-   "avg_clv_pts_or_prob": 0.84,
-   "beat_pinnacle_close_pct": 42.6,
-   "beat_close_pct": 39.3,
-   "status": "positive edge",
-   "verdict": "positive edge"
+   "avg_clv_pts_or_prob": null,
+   "beat_pinnacle_close_pct": 42.9,
+   "beat_close_pct": 38.6,
+   "status": "building sample",
+   "verdict": "building sample by bet type; spreads +0.48 pts (median +0.00 pts, 22 with a Pinnacle close: building sample); totals +0.25 pts (median +0.00 pts, 4 with a Pinnacle close: building sample); moneylines +1.65% (median +0.51%, 16 with a Pinnacle close: building sample)",
+   "clv_unit": "mixed",
+   "median_clv_vs_pinnacle_close": null,
+   "median_consensus_clv_fallback": null,
+   "median_clv": null,
+   "beat_pinnacle_close_pct_excluding_ties": 62.1,
+   "beat_close_pct_excluding_ties": 60.7,
+   "pinnacle_clv": {
+    "plays": 42,
+    "unit": "mixed",
+    "average": null,
+    "median": null,
+    "beat": 18,
+    "worse": 11,
+    "unchanged": 13,
+    "beat_close_pct_excluding_ties": 62.1
+   },
+   "consensus_fallback_clv": {
+    "plays": 238,
+    "unit": "mixed",
+    "average": null,
+    "median": null,
+    "beat": 90,
+    "worse": 59,
+    "unchanged": 89,
+    "beat_close_pct_excluding_ties": 60.4
+   },
+   "including_fallback_clv": {
+    "plays": 280,
+    "unit": "mixed",
+    "average": null,
+    "median": null,
+    "beat": 108,
+    "worse": 70,
+    "unchanged": 102,
+    "beat_close_pct_excluding_ties": 60.7
+   },
+   "by_market": {
+    "spread": {
+     "unit": "points",
+     "graded": 150,
+     "pinnacle": {
+      "plays": 22,
+      "unit": "points",
+      "average": 0.48,
+      "median": 0.0,
+      "beat": 9,
+      "worse": 2,
+      "unchanged": 11,
+      "beat_close_pct_excluding_ties": 81.8
+     },
+     "consensus_fallback": {
+      "plays": 127,
+      "unit": "points",
+      "average": 0.27,
+      "median": 0.0,
+      "beat": 33,
+      "worse": 15,
+      "unchanged": 79,
+      "beat_close_pct_excluding_ties": 68.8
+     },
+     "including_fallback": {
+      "plays": 149,
+      "unit": "points",
+      "average": 0.3,
+      "median": 0.0,
+      "beat": 42,
+      "worse": 17,
+      "unchanged": 90,
+      "beat_close_pct_excluding_ties": 71.2
+     },
+     "status": "building sample",
+     "verdict": "building sample (n=22 of 30 with a Pinnacle close)"
+    },
+    "total": {
+     "unit": "points",
+     "graded": 23,
+     "pinnacle": {
+      "plays": 4,
+      "unit": "points",
+      "average": 0.25,
+      "median": 0.0,
+      "beat": 1,
+      "worse": 1,
+      "unchanged": 2,
+      "beat_close_pct_excluding_ties": 50.0
+     },
+     "consensus_fallback": {
+      "plays": 18,
+      "unit": "points",
+      "average": -0.5,
+      "median": 0.0,
+      "beat": 2,
+      "worse": 7,
+      "unchanged": 9,
+      "beat_close_pct_excluding_ties": 22.2
+     },
+     "including_fallback": {
+      "plays": 22,
+      "unit": "points",
+      "average": -0.36,
+      "median": 0.0,
+      "beat": 3,
+      "worse": 8,
+      "unchanged": 11,
+      "beat_close_pct_excluding_ties": 27.3
+     },
+     "status": "building sample",
+     "verdict": "building sample (n=4 of 30 with a Pinnacle close)"
+    },
+    "moneyline": {
+     "unit": "%",
+     "graded": 112,
+     "pinnacle": {
+      "plays": 16,
+      "unit": "%",
+      "average": 1.65,
+      "median": 0.51,
+      "beat": 8,
+      "worse": 8,
+      "unchanged": 0,
+      "beat_close_pct_excluding_ties": 50.0
+     },
+     "consensus_fallback": {
+      "plays": 93,
+      "unit": "%",
+      "average": 0.55,
+      "median": 1.3,
+      "beat": 55,
+      "worse": 37,
+      "unchanged": 1,
+      "beat_close_pct_excluding_ties": 59.8
+     },
+     "including_fallback": {
+      "plays": 109,
+      "unit": "%",
+      "average": 0.71,
+      "median": 1.22,
+      "beat": 63,
+      "worse": 45,
+      "unchanged": 1,
+      "beat_close_pct_excluding_ties": 58.3
+     },
+     "status": "building sample",
+     "verdict": "building sample (n=16 of 30 with a Pinnacle close)"
+    }
+   }
   },
   "by_sport": {
    "ncaab": {
@@ -38817,15 +38903,161 @@
     "pushes": 0,
     "record": "101-107-0",
     "graded_with_pinnacle_close": 26,
-    "avg_clv_vs_pinnacle_close": 0.81,
+    "avg_clv_vs_pinnacle_close": null,
     "consensus_fallback_count": 178,
-    "avg_consensus_clv_fallback": 0.5,
+    "avg_consensus_clv_fallback": null,
     "clv_plays": 204,
-    "avg_clv_pts_or_prob": 0.54,
+    "avg_clv_pts_or_prob": null,
     "beat_pinnacle_close_pct": 42.3,
     "beat_close_pct": 38.7,
     "status": "building sample",
-    "verdict": "building sample (n=26 of 30 with a Pinnacle close)"
+    "verdict": "building sample by bet type; spreads +0.56 pts (median +0.00 pts, 18 with a Pinnacle close: building sample); totals +0.25 pts (median +0.00 pts, 4 with a Pinnacle close: building sample); moneylines +2.49% (median +1.55%, 4 with a Pinnacle close: building sample)",
+    "clv_unit": "mixed",
+    "median_clv_vs_pinnacle_close": null,
+    "median_consensus_clv_fallback": null,
+    "median_clv": null,
+    "beat_pinnacle_close_pct_excluding_ties": 68.8,
+    "beat_close_pct_excluding_ties": 67.5,
+    "pinnacle_clv": {
+     "plays": 26,
+     "unit": "mixed",
+     "average": null,
+     "median": null,
+     "beat": 11,
+     "worse": 5,
+     "unchanged": 10,
+     "beat_close_pct_excluding_ties": 68.8
+    },
+    "consensus_fallback_clv": {
+     "plays": 178,
+     "unit": "mixed",
+     "average": null,
+     "median": null,
+     "beat": 68,
+     "worse": 33,
+     "unchanged": 77,
+     "beat_close_pct_excluding_ties": 67.3
+    },
+    "including_fallback_clv": {
+     "plays": 204,
+     "unit": "mixed",
+     "average": null,
+     "median": null,
+     "beat": 79,
+     "worse": 38,
+     "unchanged": 87,
+     "beat_close_pct_excluding_ties": 67.5
+    },
+    "by_market": {
+     "spread": {
+      "unit": "points",
+      "graded": 131,
+      "pinnacle": {
+       "plays": 18,
+       "unit": "points",
+       "average": 0.56,
+       "median": 0.0,
+       "beat": 8,
+       "worse": 2,
+       "unchanged": 8,
+       "beat_close_pct_excluding_ties": 80.0
+      },
+      "consensus_fallback": {
+       "plays": 112,
+       "unit": "points",
+       "average": 0.27,
+       "median": 0.0,
+       "beat": 31,
+       "worse": 12,
+       "unchanged": 69,
+       "beat_close_pct_excluding_ties": 72.1
+      },
+      "including_fallback": {
+       "plays": 130,
+       "unit": "points",
+       "average": 0.31,
+       "median": 0.0,
+       "beat": 39,
+       "worse": 14,
+       "unchanged": 77,
+       "beat_close_pct_excluding_ties": 73.6
+      },
+      "status": "building sample",
+      "verdict": "building sample (n=18 of 30 with a Pinnacle close)"
+     },
+     "total": {
+      "unit": "points",
+      "graded": 20,
+      "pinnacle": {
+       "plays": 4,
+       "unit": "points",
+       "average": 0.25,
+       "median": 0.0,
+       "beat": 1,
+       "worse": 1,
+       "unchanged": 2,
+       "beat_close_pct_excluding_ties": 50.0
+      },
+      "consensus_fallback": {
+       "plays": 15,
+       "unit": "points",
+       "average": -0.27,
+       "median": 0.0,
+       "beat": 2,
+       "worse": 5,
+       "unchanged": 8,
+       "beat_close_pct_excluding_ties": 28.6
+      },
+      "including_fallback": {
+       "plays": 19,
+       "unit": "points",
+       "average": -0.16,
+       "median": 0.0,
+       "beat": 3,
+       "worse": 6,
+       "unchanged": 10,
+       "beat_close_pct_excluding_ties": 33.3
+      },
+      "status": "building sample",
+      "verdict": "building sample (n=4 of 30 with a Pinnacle close)"
+     },
+     "moneyline": {
+      "unit": "%",
+      "graded": 57,
+      "pinnacle": {
+       "plays": 4,
+       "unit": "%",
+       "average": 2.49,
+       "median": 1.55,
+       "beat": 2,
+       "worse": 2,
+       "unchanged": 0,
+       "beat_close_pct_excluding_ties": 50.0
+      },
+      "consensus_fallback": {
+       "plays": 51,
+       "unit": "%",
+       "average": 1.23,
+       "median": 1.45,
+       "beat": 35,
+       "worse": 16,
+       "unchanged": 0,
+       "beat_close_pct_excluding_ties": 68.6
+      },
+      "including_fallback": {
+       "plays": 55,
+       "unit": "%",
+       "average": 1.32,
+       "median": 1.45,
+       "beat": 37,
+       "worse": 18,
+       "unchanged": 0,
+       "beat_close_pct_excluding_ties": 67.3
+      },
+      "status": "building sample",
+      "verdict": "building sample (n=4 of 30 with a Pinnacle close)"
+     }
+    }
    },
    "nba": {
     "graded": 27,
@@ -38833,16 +39065,162 @@
     "losses": 13,
     "pushes": 0,
     "record": "14-13-0",
-    "graded_with_pinnacle_close": 11,
-    "avg_clv_vs_pinnacle_close": 11.03,
-    "consensus_fallback_count": 15,
-    "avg_consensus_clv_fallback": 1.33,
+    "graded_with_pinnacle_close": 9,
+    "avg_clv_vs_pinnacle_close": null,
+    "consensus_fallback_count": 17,
+    "avg_consensus_clv_fallback": null,
     "clv_plays": 26,
-    "avg_clv_pts_or_prob": 5.43,
-    "beat_pinnacle_close_pct": 63.6,
-    "beat_close_pct": 61.5,
+    "avg_clv_pts_or_prob": null,
+    "beat_pinnacle_close_pct": 55.6,
+    "beat_close_pct": 53.8,
     "status": "building sample",
-    "verdict": "building sample (n=11 of 30 with a Pinnacle close)"
+    "verdict": "building sample by bet type; spreads +0.50 pts (median +0.50 pts, 1 with a Pinnacle close: building sample); totals: no Pinnacle close yet; moneylines +1.52% (median +0.34%, 8 with a Pinnacle close: building sample)",
+    "clv_unit": "mixed",
+    "median_clv_vs_pinnacle_close": null,
+    "median_consensus_clv_fallback": null,
+    "median_clv": null,
+    "beat_pinnacle_close_pct_excluding_ties": 55.6,
+    "beat_close_pct_excluding_ties": 58.3,
+    "pinnacle_clv": {
+     "plays": 9,
+     "unit": "mixed",
+     "average": null,
+     "median": null,
+     "beat": 5,
+     "worse": 4,
+     "unchanged": 0,
+     "beat_close_pct_excluding_ties": 55.6
+    },
+    "consensus_fallback_clv": {
+     "plays": 17,
+     "unit": "mixed",
+     "average": null,
+     "median": null,
+     "beat": 9,
+     "worse": 6,
+     "unchanged": 2,
+     "beat_close_pct_excluding_ties": 60.0
+    },
+    "including_fallback_clv": {
+     "plays": 26,
+     "unit": "mixed",
+     "average": null,
+     "median": null,
+     "beat": 14,
+     "worse": 10,
+     "unchanged": 2,
+     "beat_close_pct_excluding_ties": 58.3
+    },
+    "by_market": {
+     "spread": {
+      "unit": "points",
+      "graded": 4,
+      "pinnacle": {
+       "plays": 1,
+       "unit": "points",
+       "average": 0.5,
+       "median": 0.5,
+       "beat": 1,
+       "worse": 0,
+       "unchanged": 0,
+       "beat_close_pct_excluding_ties": 100.0
+      },
+      "consensus_fallback": {
+       "plays": 3,
+       "unit": "points",
+       "average": 2.33,
+       "median": 1.0,
+       "beat": 2,
+       "worse": 0,
+       "unchanged": 1,
+       "beat_close_pct_excluding_ties": 100.0
+      },
+      "including_fallback": {
+       "plays": 4,
+       "unit": "points",
+       "average": 1.88,
+       "median": 0.75,
+       "beat": 3,
+       "worse": 0,
+       "unchanged": 1,
+       "beat_close_pct_excluding_ties": 100.0
+      },
+      "status": "building sample",
+      "verdict": "building sample (n=1 of 30 with a Pinnacle close)"
+     },
+     "total": {
+      "unit": "points",
+      "graded": 1,
+      "pinnacle": {
+       "plays": 0,
+       "unit": "points",
+       "average": null,
+       "median": null,
+       "beat": 0,
+       "worse": 0,
+       "unchanged": 0,
+       "beat_close_pct_excluding_ties": null
+      },
+      "consensus_fallback": {
+       "plays": 1,
+       "unit": "points",
+       "average": 0.0,
+       "median": 0.0,
+       "beat": 0,
+       "worse": 0,
+       "unchanged": 1,
+       "beat_close_pct_excluding_ties": null
+      },
+      "including_fallback": {
+       "plays": 1,
+       "unit": "points",
+       "average": 0.0,
+       "median": 0.0,
+       "beat": 0,
+       "worse": 0,
+       "unchanged": 1,
+       "beat_close_pct_excluding_ties": null
+      },
+      "status": "building sample",
+      "verdict": "building sample (n=0 of 30 with a Pinnacle close)"
+     },
+     "moneyline": {
+      "unit": "%",
+      "graded": 22,
+      "pinnacle": {
+       "plays": 8,
+       "unit": "%",
+       "average": 1.52,
+       "median": 0.34,
+       "beat": 4,
+       "worse": 4,
+       "unchanged": 0,
+       "beat_close_pct_excluding_ties": 50.0
+      },
+      "consensus_fallback": {
+       "plays": 13,
+       "unit": "%",
+       "average": -1.21,
+       "median": 0.21,
+       "beat": 7,
+       "worse": 6,
+       "unchanged": 0,
+       "beat_close_pct_excluding_ties": 53.8
+      },
+      "including_fallback": {
+       "plays": 21,
+       "unit": "%",
+       "average": -0.17,
+       "median": 0.21,
+       "beat": 11,
+       "worse": 10,
+       "unchanged": 0,
+       "beat_close_pct_excluding_ties": 52.4
+      },
+      "status": "building sample",
+      "verdict": "building sample (n=8 of 30 with a Pinnacle close)"
+     }
+    }
    },
    "nhl": {
     "graded": 26,
@@ -38850,16 +39228,126 @@
     "losses": 14,
     "pushes": 0,
     "record": "12-14-0",
-    "graded_with_pinnacle_close": 6,
-    "avg_clv_vs_pinnacle_close": -1.52,
-    "consensus_fallback_count": 20,
-    "avg_consensus_clv_fallback": 0.59,
+    "graded_with_pinnacle_close": 4,
+    "avg_clv_vs_pinnacle_close": null,
+    "consensus_fallback_count": 22,
+    "avg_consensus_clv_fallback": null,
     "clv_plays": 26,
-    "avg_clv_pts_or_prob": 0.1,
-    "beat_pinnacle_close_pct": 33.3,
+    "avg_clv_pts_or_prob": null,
+    "beat_pinnacle_close_pct": 50.0,
     "beat_close_pct": 42.3,
     "status": "building sample",
-    "verdict": "building sample (n=6 of 30 with a Pinnacle close)"
+    "verdict": "building sample by bet type; spreads +0.00 pts (median +0.00 pts, 2 with a Pinnacle close: building sample); moneylines +2.23% (median +2.23%, 2 with a Pinnacle close: building sample)",
+    "clv_unit": "mixed",
+    "median_clv_vs_pinnacle_close": null,
+    "median_consensus_clv_fallback": null,
+    "median_clv": null,
+    "beat_pinnacle_close_pct_excluding_ties": 100.0,
+    "beat_close_pct_excluding_ties": 52.4,
+    "pinnacle_clv": {
+     "plays": 4,
+     "unit": "mixed",
+     "average": null,
+     "median": null,
+     "beat": 2,
+     "worse": 0,
+     "unchanged": 2,
+     "beat_close_pct_excluding_ties": 100.0
+    },
+    "consensus_fallback_clv": {
+     "plays": 22,
+     "unit": "mixed",
+     "average": null,
+     "median": null,
+     "beat": 9,
+     "worse": 10,
+     "unchanged": 3,
+     "beat_close_pct_excluding_ties": 47.4
+    },
+    "including_fallback_clv": {
+     "plays": 26,
+     "unit": "mixed",
+     "average": null,
+     "median": null,
+     "beat": 11,
+     "worse": 10,
+     "unchanged": 5,
+     "beat_close_pct_excluding_ties": 52.4
+    },
+    "by_market": {
+     "spread": {
+      "unit": "points",
+      "graded": 5,
+      "pinnacle": {
+       "plays": 2,
+       "unit": "points",
+       "average": 0.0,
+       "median": 0.0,
+       "beat": 0,
+       "worse": 0,
+       "unchanged": 2,
+       "beat_close_pct_excluding_ties": null
+      },
+      "consensus_fallback": {
+       "plays": 3,
+       "unit": "points",
+       "average": 0.0,
+       "median": 0.0,
+       "beat": 0,
+       "worse": 0,
+       "unchanged": 3,
+       "beat_close_pct_excluding_ties": null
+      },
+      "including_fallback": {
+       "plays": 5,
+       "unit": "points",
+       "average": 0.0,
+       "median": 0.0,
+       "beat": 0,
+       "worse": 0,
+       "unchanged": 5,
+       "beat_close_pct_excluding_ties": null
+      },
+      "status": "building sample",
+      "verdict": "building sample (n=2 of 30 with a Pinnacle close)"
+     },
+     "moneyline": {
+      "unit": "%",
+      "graded": 21,
+      "pinnacle": {
+       "plays": 2,
+       "unit": "%",
+       "average": 2.23,
+       "median": 2.23,
+       "beat": 2,
+       "worse": 0,
+       "unchanged": 0,
+       "beat_close_pct_excluding_ties": 100.0
+      },
+      "consensus_fallback": {
+       "plays": 19,
+       "unit": "%",
+       "average": 0.56,
+       "median": -0.17,
+       "beat": 9,
+       "worse": 10,
+       "unchanged": 0,
+       "beat_close_pct_excluding_ties": 47.4
+      },
+      "including_fallback": {
+       "plays": 21,
+       "unit": "%",
+       "average": 0.72,
+       "median": 0.2,
+       "beat": 11,
+       "worse": 10,
+       "unchanged": 0,
+       "beat_close_pct_excluding_ties": 52.4
+      },
+      "status": "building sample",
+      "verdict": "building sample (n=2 of 30 with a Pinnacle close)"
+     }
+    }
    },
    "nfl": {
     "graded": 16,
@@ -38867,16 +39355,162 @@
     "losses": 12,
     "pushes": 1,
     "record": "3-12-1",
-    "graded_with_pinnacle_close": 4,
-    "avg_clv_vs_pinnacle_close": -1.45,
-    "consensus_fallback_count": 12,
-    "avg_consensus_clv_fallback": 0.44,
+    "graded_with_pinnacle_close": 3,
+    "avg_clv_vs_pinnacle_close": null,
+    "consensus_fallback_count": 13,
+    "avg_consensus_clv_fallback": null,
     "clv_plays": 16,
-    "avg_clv_pts_or_prob": -0.03,
+    "avg_clv_pts_or_prob": null,
     "beat_pinnacle_close_pct": 0.0,
     "beat_close_pct": 18.8,
     "status": "building sample",
-    "verdict": "building sample (n=4 of 30 with a Pinnacle close)"
+    "verdict": "building sample by bet type; spreads +0.00 pts (median +0.00 pts, 1 with a Pinnacle close: building sample); totals: no Pinnacle close yet; moneylines -0.14% (median -0.14%, 2 with a Pinnacle close: building sample)",
+    "clv_unit": "mixed",
+    "median_clv_vs_pinnacle_close": null,
+    "median_consensus_clv_fallback": null,
+    "median_clv": null,
+    "beat_pinnacle_close_pct_excluding_ties": 0.0,
+    "beat_close_pct_excluding_ties": 33.3,
+    "pinnacle_clv": {
+     "plays": 3,
+     "unit": "mixed",
+     "average": null,
+     "median": null,
+     "beat": 0,
+     "worse": 2,
+     "unchanged": 1,
+     "beat_close_pct_excluding_ties": 0.0
+    },
+    "consensus_fallback_clv": {
+     "plays": 13,
+     "unit": "mixed",
+     "average": null,
+     "median": null,
+     "beat": 3,
+     "worse": 4,
+     "unchanged": 6,
+     "beat_close_pct_excluding_ties": 42.9
+    },
+    "including_fallback_clv": {
+     "plays": 16,
+     "unit": "mixed",
+     "average": null,
+     "median": null,
+     "beat": 3,
+     "worse": 6,
+     "unchanged": 7,
+     "beat_close_pct_excluding_ties": 33.3
+    },
+    "by_market": {
+     "spread": {
+      "unit": "points",
+      "graded": 7,
+      "pinnacle": {
+       "plays": 1,
+       "unit": "points",
+       "average": 0.0,
+       "median": 0.0,
+       "beat": 0,
+       "worse": 0,
+       "unchanged": 1,
+       "beat_close_pct_excluding_ties": null
+      },
+      "consensus_fallback": {
+       "plays": 6,
+       "unit": "points",
+       "average": -0.08,
+       "median": 0.0,
+       "beat": 0,
+       "worse": 1,
+       "unchanged": 5,
+       "beat_close_pct_excluding_ties": 0.0
+      },
+      "including_fallback": {
+       "plays": 7,
+       "unit": "points",
+       "average": -0.07,
+       "median": 0.0,
+       "beat": 0,
+       "worse": 1,
+       "unchanged": 6,
+       "beat_close_pct_excluding_ties": 0.0
+      },
+      "status": "building sample",
+      "verdict": "building sample (n=1 of 30 with a Pinnacle close)"
+     },
+     "total": {
+      "unit": "points",
+      "graded": 1,
+      "pinnacle": {
+       "plays": 0,
+       "unit": "points",
+       "average": null,
+       "median": null,
+       "beat": 0,
+       "worse": 0,
+       "unchanged": 0,
+       "beat_close_pct_excluding_ties": null
+      },
+      "consensus_fallback": {
+       "plays": 1,
+       "unit": "points",
+       "average": -2.0,
+       "median": -2.0,
+       "beat": 0,
+       "worse": 1,
+       "unchanged": 0,
+       "beat_close_pct_excluding_ties": 0.0
+      },
+      "including_fallback": {
+       "plays": 1,
+       "unit": "points",
+       "average": -2.0,
+       "median": -2.0,
+       "beat": 0,
+       "worse": 1,
+       "unchanged": 0,
+       "beat_close_pct_excluding_ties": 0.0
+      },
+      "status": "building sample",
+      "verdict": "building sample (n=0 of 30 with a Pinnacle close)"
+     },
+     "moneyline": {
+      "unit": "%",
+      "graded": 8,
+      "pinnacle": {
+       "plays": 2,
+       "unit": "%",
+       "average": -0.14,
+       "median": -0.14,
+       "beat": 0,
+       "worse": 2,
+       "unchanged": 0,
+       "beat_close_pct_excluding_ties": 0.0
+      },
+      "consensus_fallback": {
+       "plays": 6,
+       "unit": "%",
+       "average": 1.29,
+       "median": 0.61,
+       "beat": 3,
+       "worse": 2,
+       "unchanged": 1,
+       "beat_close_pct_excluding_ties": 60.0
+      },
+      "including_fallback": {
+       "plays": 8,
+       "unit": "%",
+       "average": 0.94,
+       "median": -0.05,
+       "beat": 3,
+       "worse": 4,
+       "unchanged": 1,
+       "beat_close_pct_excluding_ties": 42.9
+      },
+      "status": "building sample",
+      "verdict": "building sample (n=2 of 30 with a Pinnacle close)"
+     }
+    }
    },
    "ncaaf": {
     "graded": 8,
@@ -38887,13 +39521,159 @@
     "graded_with_pinnacle_close": 0,
     "avg_clv_vs_pinnacle_close": null,
     "consensus_fallback_count": 8,
-    "avg_consensus_clv_fallback": -2.36,
+    "avg_consensus_clv_fallback": null,
     "clv_plays": 8,
-    "avg_clv_pts_or_prob": -2.36,
+    "avg_clv_pts_or_prob": null,
     "beat_pinnacle_close_pct": null,
     "beat_close_pct": 12.5,
     "status": "building sample",
-    "verdict": "building sample (n=0 of 30 with a Pinnacle close)"
+    "verdict": "building sample by bet type; spreads: no Pinnacle close yet; totals: no Pinnacle close yet; moneylines: no Pinnacle close yet",
+    "clv_unit": "mixed",
+    "median_clv_vs_pinnacle_close": null,
+    "median_consensus_clv_fallback": null,
+    "median_clv": null,
+    "beat_pinnacle_close_pct_excluding_ties": null,
+    "beat_close_pct_excluding_ties": 14.3,
+    "pinnacle_clv": {
+     "plays": 0,
+     "unit": "mixed",
+     "average": null,
+     "median": null,
+     "beat": 0,
+     "worse": 0,
+     "unchanged": 0,
+     "beat_close_pct_excluding_ties": null
+    },
+    "consensus_fallback_clv": {
+     "plays": 8,
+     "unit": "mixed",
+     "average": null,
+     "median": null,
+     "beat": 1,
+     "worse": 6,
+     "unchanged": 1,
+     "beat_close_pct_excluding_ties": 14.3
+    },
+    "including_fallback_clv": {
+     "plays": 8,
+     "unit": "mixed",
+     "average": null,
+     "median": null,
+     "beat": 1,
+     "worse": 6,
+     "unchanged": 1,
+     "beat_close_pct_excluding_ties": 14.3
+    },
+    "by_market": {
+     "spread": {
+      "unit": "points",
+      "graded": 3,
+      "pinnacle": {
+       "plays": 0,
+       "unit": "points",
+       "average": null,
+       "median": null,
+       "beat": 0,
+       "worse": 0,
+       "unchanged": 0,
+       "beat_close_pct_excluding_ties": null
+      },
+      "consensus_fallback": {
+       "plays": 3,
+       "unit": "points",
+       "average": -0.67,
+       "median": -1.0,
+       "beat": 0,
+       "worse": 2,
+       "unchanged": 1,
+       "beat_close_pct_excluding_ties": 0.0
+      },
+      "including_fallback": {
+       "plays": 3,
+       "unit": "points",
+       "average": -0.67,
+       "median": -1.0,
+       "beat": 0,
+       "worse": 2,
+       "unchanged": 1,
+       "beat_close_pct_excluding_ties": 0.0
+      },
+      "status": "building sample",
+      "verdict": "building sample (n=0 of 30 with a Pinnacle close)"
+     },
+     "total": {
+      "unit": "points",
+      "graded": 1,
+      "pinnacle": {
+       "plays": 0,
+       "unit": "points",
+       "average": null,
+       "median": null,
+       "beat": 0,
+       "worse": 0,
+       "unchanged": 0,
+       "beat_close_pct_excluding_ties": null
+      },
+      "consensus_fallback": {
+       "plays": 1,
+       "unit": "points",
+       "average": -3.0,
+       "median": -3.0,
+       "beat": 0,
+       "worse": 1,
+       "unchanged": 0,
+       "beat_close_pct_excluding_ties": 0.0
+      },
+      "including_fallback": {
+       "plays": 1,
+       "unit": "points",
+       "average": -3.0,
+       "median": -3.0,
+       "beat": 0,
+       "worse": 1,
+       "unchanged": 0,
+       "beat_close_pct_excluding_ties": 0.0
+      },
+      "status": "building sample",
+      "verdict": "building sample (n=0 of 30 with a Pinnacle close)"
+     },
+     "moneyline": {
+      "unit": "%",
+      "graded": 4,
+      "pinnacle": {
+       "plays": 0,
+       "unit": "%",
+       "average": null,
+       "median": null,
+       "beat": 0,
+       "worse": 0,
+       "unchanged": 0,
+       "beat_close_pct_excluding_ties": null
+      },
+      "consensus_fallback": {
+       "plays": 4,
+       "unit": "%",
+       "average": -3.48,
+       "median": -8.48,
+       "beat": 1,
+       "worse": 3,
+       "unchanged": 0,
+       "beat_close_pct_excluding_ties": 25.0
+      },
+      "including_fallback": {
+       "plays": 4,
+       "unit": "%",
+       "average": -3.48,
+       "median": -8.48,
+       "beat": 1,
+       "worse": 3,
+       "unchanged": 0,
+       "beat_close_pct_excluding_ties": 25.0
+      },
+      "status": "building sample",
+      "verdict": "building sample (n=0 of 30 with a Pinnacle close)"
+     }
+    }
    },
    "ufc": {
     "graded": 0,
@@ -38910,7 +39690,43 @@
     "beat_pinnacle_close_pct": null,
     "beat_close_pct": null,
     "status": "building sample",
-    "verdict": "building sample (n=0 of 30 with a Pinnacle close)"
+    "verdict": "building sample (n=0 of 30 with a Pinnacle close)",
+    "clv_unit": "",
+    "median_clv_vs_pinnacle_close": null,
+    "median_consensus_clv_fallback": null,
+    "median_clv": null,
+    "beat_pinnacle_close_pct_excluding_ties": null,
+    "beat_close_pct_excluding_ties": null,
+    "pinnacle_clv": {
+     "plays": 0,
+     "unit": "",
+     "average": null,
+     "median": null,
+     "beat": 0,
+     "worse": 0,
+     "unchanged": 0,
+     "beat_close_pct_excluding_ties": null
+    },
+    "consensus_fallback_clv": {
+     "plays": 0,
+     "unit": "",
+     "average": null,
+     "median": null,
+     "beat": 0,
+     "worse": 0,
+     "unchanged": 0,
+     "beat_close_pct_excluding_ties": null
+    },
+    "including_fallback_clv": {
+     "plays": 0,
+     "unit": "",
+     "average": null,
+     "median": null,
+     "beat": 0,
+     "worse": 0,
+     "unchanged": 0,
+     "beat_close_pct_excluding_ties": null
+    }
    }
   },
   "by_market": {
@@ -38920,16 +39736,52 @@
     "losses": 67,
     "pushes": 0,
     "record": "83-67-0",
-    "graded_with_pinnacle_close": 24,
-    "avg_clv_vs_pinnacle_close": 0.21,
-    "consensus_fallback_count": 125,
-    "avg_consensus_clv_fallback": 0.28,
+    "graded_with_pinnacle_close": 22,
+    "avg_clv_vs_pinnacle_close": 0.48,
+    "consensus_fallback_count": 127,
+    "avg_consensus_clv_fallback": 0.27,
     "clv_plays": 149,
-    "avg_clv_pts_or_prob": 0.27,
-    "beat_pinnacle_close_pct": 37.5,
+    "avg_clv_pts_or_prob": 0.3,
+    "beat_pinnacle_close_pct": 40.9,
     "beat_close_pct": 28.2,
     "status": "building sample",
-    "verdict": "building sample (n=24 of 30 with a Pinnacle close)"
+    "verdict": "building sample (n=22 of 30 with a Pinnacle close)",
+    "clv_unit": "points",
+    "median_clv_vs_pinnacle_close": 0.0,
+    "median_consensus_clv_fallback": 0.0,
+    "median_clv": 0.0,
+    "beat_pinnacle_close_pct_excluding_ties": 81.8,
+    "beat_close_pct_excluding_ties": 71.2,
+    "pinnacle_clv": {
+     "plays": 22,
+     "unit": "points",
+     "average": 0.48,
+     "median": 0.0,
+     "beat": 9,
+     "worse": 2,
+     "unchanged": 11,
+     "beat_close_pct_excluding_ties": 81.8
+    },
+    "consensus_fallback_clv": {
+     "plays": 127,
+     "unit": "points",
+     "average": 0.27,
+     "median": 0.0,
+     "beat": 33,
+     "worse": 15,
+     "unchanged": 79,
+     "beat_close_pct_excluding_ties": 68.8
+    },
+    "including_fallback_clv": {
+     "plays": 149,
+     "unit": "points",
+     "average": 0.3,
+     "median": 0.0,
+     "beat": 42,
+     "worse": 17,
+     "unchanged": 90,
+     "beat_close_pct_excluding_ties": 71.2
+    }
    },
    "total": {
     "graded": 23,
@@ -38946,7 +39798,43 @@
     "beat_pinnacle_close_pct": 25.0,
     "beat_close_pct": 13.6,
     "status": "building sample",
-    "verdict": "building sample (n=4 of 30 with a Pinnacle close)"
+    "verdict": "building sample (n=4 of 30 with a Pinnacle close)",
+    "clv_unit": "points",
+    "median_clv_vs_pinnacle_close": 0.0,
+    "median_consensus_clv_fallback": 0.0,
+    "median_clv": 0.0,
+    "beat_pinnacle_close_pct_excluding_ties": 50.0,
+    "beat_close_pct_excluding_ties": 27.3,
+    "pinnacle_clv": {
+     "plays": 4,
+     "unit": "points",
+     "average": 0.25,
+     "median": 0.0,
+     "beat": 1,
+     "worse": 1,
+     "unchanged": 2,
+     "beat_close_pct_excluding_ties": 50.0
+    },
+    "consensus_fallback_clv": {
+     "plays": 18,
+     "unit": "points",
+     "average": -0.5,
+     "median": 0.0,
+     "beat": 2,
+     "worse": 7,
+     "unchanged": 9,
+     "beat_close_pct_excluding_ties": 22.2
+    },
+    "including_fallback_clv": {
+     "plays": 22,
+     "unit": "points",
+     "average": -0.36,
+     "median": 0.0,
+     "beat": 3,
+     "worse": 8,
+     "unchanged": 11,
+     "beat_close_pct_excluding_ties": 27.3
+    }
    },
    "moneyline": {
     "graded": 112,
@@ -38954,16 +39842,52 @@
     "losses": 65,
     "pushes": 1,
     "record": "46-65-1",
-    "graded_with_pinnacle_close": 19,
-    "avg_clv_vs_pinnacle_close": 6.39,
-    "consensus_fallback_count": 90,
-    "avg_consensus_clv_fallback": 0.9,
+    "graded_with_pinnacle_close": 16,
+    "avg_clv_vs_pinnacle_close": 1.65,
+    "consensus_fallback_count": 93,
+    "avg_consensus_clv_fallback": 0.55,
     "clv_plays": 109,
-    "avg_clv_pts_or_prob": 1.86,
-    "beat_pinnacle_close_pct": 52.6,
-    "beat_close_pct": 59.6,
+    "avg_clv_pts_or_prob": 0.71,
+    "beat_pinnacle_close_pct": 50.0,
+    "beat_close_pct": 57.8,
     "status": "building sample",
-    "verdict": "building sample (n=19 of 30 with a Pinnacle close)"
+    "verdict": "building sample (n=16 of 30 with a Pinnacle close)",
+    "clv_unit": "%",
+    "median_clv_vs_pinnacle_close": 0.51,
+    "median_consensus_clv_fallback": 1.3,
+    "median_clv": 1.22,
+    "beat_pinnacle_close_pct_excluding_ties": 50.0,
+    "beat_close_pct_excluding_ties": 58.3,
+    "pinnacle_clv": {
+     "plays": 16,
+     "unit": "%",
+     "average": 1.65,
+     "median": 0.51,
+     "beat": 8,
+     "worse": 8,
+     "unchanged": 0,
+     "beat_close_pct_excluding_ties": 50.0
+    },
+    "consensus_fallback_clv": {
+     "plays": 93,
+     "unit": "%",
+     "average": 0.55,
+     "median": 1.3,
+     "beat": 55,
+     "worse": 37,
+     "unchanged": 1,
+     "beat_close_pct_excluding_ties": 59.8
+    },
+    "including_fallback_clv": {
+     "plays": 109,
+     "unit": "%",
+     "average": 0.71,
+     "median": 1.22,
+     "beat": 63,
+     "worse": 45,
+     "unchanged": 1,
+     "beat_close_pct_excluding_ties": 58.3
+    }
    }
   },
   "by_sport_market": {
@@ -38982,7 +39906,43 @@
     "beat_pinnacle_close_pct": 44.4,
     "beat_close_pct": 30.0,
     "status": "building sample",
-    "verdict": "building sample (n=18 of 30 with a Pinnacle close)"
+    "verdict": "building sample (n=18 of 30 with a Pinnacle close)",
+    "clv_unit": "points",
+    "median_clv_vs_pinnacle_close": 0.0,
+    "median_consensus_clv_fallback": 0.0,
+    "median_clv": 0.0,
+    "beat_pinnacle_close_pct_excluding_ties": 80.0,
+    "beat_close_pct_excluding_ties": 73.6,
+    "pinnacle_clv": {
+     "plays": 18,
+     "unit": "points",
+     "average": 0.56,
+     "median": 0.0,
+     "beat": 8,
+     "worse": 2,
+     "unchanged": 8,
+     "beat_close_pct_excluding_ties": 80.0
+    },
+    "consensus_fallback_clv": {
+     "plays": 112,
+     "unit": "points",
+     "average": 0.27,
+     "median": 0.0,
+     "beat": 31,
+     "worse": 12,
+     "unchanged": 69,
+     "beat_close_pct_excluding_ties": 72.1
+    },
+    "including_fallback_clv": {
+     "plays": 130,
+     "unit": "points",
+     "average": 0.31,
+     "median": 0.0,
+     "beat": 39,
+     "worse": 14,
+     "unchanged": 77,
+     "beat_close_pct_excluding_ties": 73.6
+    }
    },
    "ncaab total": {
     "graded": 20,
@@ -38999,7 +39959,43 @@
     "beat_pinnacle_close_pct": 25.0,
     "beat_close_pct": 15.8,
     "status": "building sample",
-    "verdict": "building sample (n=4 of 30 with a Pinnacle close)"
+    "verdict": "building sample (n=4 of 30 with a Pinnacle close)",
+    "clv_unit": "points",
+    "median_clv_vs_pinnacle_close": 0.0,
+    "median_consensus_clv_fallback": 0.0,
+    "median_clv": 0.0,
+    "beat_pinnacle_close_pct_excluding_ties": 50.0,
+    "beat_close_pct_excluding_ties": 33.3,
+    "pinnacle_clv": {
+     "plays": 4,
+     "unit": "points",
+     "average": 0.25,
+     "median": 0.0,
+     "beat": 1,
+     "worse": 1,
+     "unchanged": 2,
+     "beat_close_pct_excluding_ties": 50.0
+    },
+    "consensus_fallback_clv": {
+     "plays": 15,
+     "unit": "points",
+     "average": -0.27,
+     "median": 0.0,
+     "beat": 2,
+     "worse": 5,
+     "unchanged": 8,
+     "beat_close_pct_excluding_ties": 28.6
+    },
+    "including_fallback_clv": {
+     "plays": 19,
+     "unit": "points",
+     "average": -0.16,
+     "median": 0.0,
+     "beat": 3,
+     "worse": 6,
+     "unchanged": 10,
+     "beat_close_pct_excluding_ties": 33.3
+    }
    },
    "ncaab moneyline": {
     "graded": 57,
@@ -39016,7 +40012,43 @@
     "beat_pinnacle_close_pct": 50.0,
     "beat_close_pct": 67.3,
     "status": "building sample",
-    "verdict": "building sample (n=4 of 30 with a Pinnacle close)"
+    "verdict": "building sample (n=4 of 30 with a Pinnacle close)",
+    "clv_unit": "%",
+    "median_clv_vs_pinnacle_close": 1.55,
+    "median_consensus_clv_fallback": 1.45,
+    "median_clv": 1.45,
+    "beat_pinnacle_close_pct_excluding_ties": 50.0,
+    "beat_close_pct_excluding_ties": 67.3,
+    "pinnacle_clv": {
+     "plays": 4,
+     "unit": "%",
+     "average": 2.49,
+     "median": 1.55,
+     "beat": 2,
+     "worse": 2,
+     "unchanged": 0,
+     "beat_close_pct_excluding_ties": 50.0
+    },
+    "consensus_fallback_clv": {
+     "plays": 51,
+     "unit": "%",
+     "average": 1.23,
+     "median": 1.45,
+     "beat": 35,
+     "worse": 16,
+     "unchanged": 0,
+     "beat_close_pct_excluding_ties": 68.6
+    },
+    "including_fallback_clv": {
+     "plays": 55,
+     "unit": "%",
+     "average": 1.32,
+     "median": 1.45,
+     "beat": 37,
+     "worse": 18,
+     "unchanged": 0,
+     "beat_close_pct_excluding_ties": 67.3
+    }
    },
    "nba spread": {
     "graded": 4,
@@ -39033,7 +40065,43 @@
     "beat_pinnacle_close_pct": 100.0,
     "beat_close_pct": 75.0,
     "status": "building sample",
-    "verdict": "building sample (n=1 of 30 with a Pinnacle close)"
+    "verdict": "building sample (n=1 of 30 with a Pinnacle close)",
+    "clv_unit": "points",
+    "median_clv_vs_pinnacle_close": 0.5,
+    "median_consensus_clv_fallback": 1.0,
+    "median_clv": 0.75,
+    "beat_pinnacle_close_pct_excluding_ties": 100.0,
+    "beat_close_pct_excluding_ties": 100.0,
+    "pinnacle_clv": {
+     "plays": 1,
+     "unit": "points",
+     "average": 0.5,
+     "median": 0.5,
+     "beat": 1,
+     "worse": 0,
+     "unchanged": 0,
+     "beat_close_pct_excluding_ties": 100.0
+    },
+    "consensus_fallback_clv": {
+     "plays": 3,
+     "unit": "points",
+     "average": 2.33,
+     "median": 1.0,
+     "beat": 2,
+     "worse": 0,
+     "unchanged": 1,
+     "beat_close_pct_excluding_ties": 100.0
+    },
+    "including_fallback_clv": {
+     "plays": 4,
+     "unit": "points",
+     "average": 1.88,
+     "median": 0.75,
+     "beat": 3,
+     "worse": 0,
+     "unchanged": 1,
+     "beat_close_pct_excluding_ties": 100.0
+    }
    },
    "nba total": {
     "graded": 1,
@@ -39050,7 +40118,43 @@
     "beat_pinnacle_close_pct": null,
     "beat_close_pct": 0.0,
     "status": "building sample",
-    "verdict": "building sample (n=0 of 30 with a Pinnacle close)"
+    "verdict": "building sample (n=0 of 30 with a Pinnacle close)",
+    "clv_unit": "points",
+    "median_clv_vs_pinnacle_close": null,
+    "median_consensus_clv_fallback": 0.0,
+    "median_clv": 0.0,
+    "beat_pinnacle_close_pct_excluding_ties": null,
+    "beat_close_pct_excluding_ties": null,
+    "pinnacle_clv": {
+     "plays": 0,
+     "unit": "points",
+     "average": null,
+     "median": null,
+     "beat": 0,
+     "worse": 0,
+     "unchanged": 0,
+     "beat_close_pct_excluding_ties": null
+    },
+    "consensus_fallback_clv": {
+     "plays": 1,
+     "unit": "points",
+     "average": 0.0,
+     "median": 0.0,
+     "beat": 0,
+     "worse": 0,
+     "unchanged": 1,
+     "beat_close_pct_excluding_ties": null
+    },
+    "including_fallback_clv": {
+     "plays": 1,
+     "unit": "points",
+     "average": 0.0,
+     "median": 0.0,
+     "beat": 0,
+     "worse": 0,
+     "unchanged": 1,
+     "beat_close_pct_excluding_ties": null
+    }
    },
    "nba moneyline": {
     "graded": 22,
@@ -39058,16 +40162,52 @@
     "losses": 10,
     "pushes": 0,
     "record": "12-10-0",
-    "graded_with_pinnacle_close": 10,
-    "avg_clv_vs_pinnacle_close": 12.08,
-    "consensus_fallback_count": 11,
-    "avg_consensus_clv_fallback": 1.17,
+    "graded_with_pinnacle_close": 8,
+    "avg_clv_vs_pinnacle_close": 1.52,
+    "consensus_fallback_count": 13,
+    "avg_consensus_clv_fallback": -1.21,
     "clv_plays": 21,
-    "avg_clv_pts_or_prob": 6.37,
-    "beat_pinnacle_close_pct": 60.0,
-    "beat_close_pct": 61.9,
+    "avg_clv_pts_or_prob": -0.17,
+    "beat_pinnacle_close_pct": 50.0,
+    "beat_close_pct": 52.4,
     "status": "building sample",
-    "verdict": "building sample (n=10 of 30 with a Pinnacle close)"
+    "verdict": "building sample (n=8 of 30 with a Pinnacle close)",
+    "clv_unit": "%",
+    "median_clv_vs_pinnacle_close": 0.34,
+    "median_consensus_clv_fallback": 0.21,
+    "median_clv": 0.21,
+    "beat_pinnacle_close_pct_excluding_ties": 50.0,
+    "beat_close_pct_excluding_ties": 52.4,
+    "pinnacle_clv": {
+     "plays": 8,
+     "unit": "%",
+     "average": 1.52,
+     "median": 0.34,
+     "beat": 4,
+     "worse": 4,
+     "unchanged": 0,
+     "beat_close_pct_excluding_ties": 50.0
+    },
+    "consensus_fallback_clv": {
+     "plays": 13,
+     "unit": "%",
+     "average": -1.21,
+     "median": 0.21,
+     "beat": 7,
+     "worse": 6,
+     "unchanged": 0,
+     "beat_close_pct_excluding_ties": 53.8
+    },
+    "including_fallback_clv": {
+     "plays": 21,
+     "unit": "%",
+     "average": -0.17,
+     "median": 0.21,
+     "beat": 11,
+     "worse": 10,
+     "unchanged": 0,
+     "beat_close_pct_excluding_ties": 52.4
+    }
    },
    "nhl spread": {
     "graded": 5,
@@ -39075,16 +40215,52 @@
     "losses": 2,
     "pushes": 0,
     "record": "3-2-0",
-    "graded_with_pinnacle_close": 3,
+    "graded_with_pinnacle_close": 2,
     "avg_clv_vs_pinnacle_close": 0.0,
-    "consensus_fallback_count": 2,
+    "consensus_fallback_count": 3,
     "avg_consensus_clv_fallback": 0.0,
     "clv_plays": 5,
     "avg_clv_pts_or_prob": 0.0,
     "beat_pinnacle_close_pct": 0.0,
     "beat_close_pct": 0.0,
     "status": "building sample",
-    "verdict": "building sample (n=3 of 30 with a Pinnacle close)"
+    "verdict": "building sample (n=2 of 30 with a Pinnacle close)",
+    "clv_unit": "points",
+    "median_clv_vs_pinnacle_close": 0.0,
+    "median_consensus_clv_fallback": 0.0,
+    "median_clv": 0.0,
+    "beat_pinnacle_close_pct_excluding_ties": null,
+    "beat_close_pct_excluding_ties": null,
+    "pinnacle_clv": {
+     "plays": 2,
+     "unit": "points",
+     "average": 0.0,
+     "median": 0.0,
+     "beat": 0,
+     "worse": 0,
+     "unchanged": 2,
+     "beat_close_pct_excluding_ties": null
+    },
+    "consensus_fallback_clv": {
+     "plays": 3,
+     "unit": "points",
+     "average": 0.0,
+     "median": 0.0,
+     "beat": 0,
+     "worse": 0,
+     "unchanged": 3,
+     "beat_close_pct_excluding_ties": null
+    },
+    "including_fallback_clv": {
+     "plays": 5,
+     "unit": "points",
+     "average": 0.0,
+     "median": 0.0,
+     "beat": 0,
+     "worse": 0,
+     "unchanged": 5,
+     "beat_close_pct_excluding_ties": null
+    }
    },
    "nhl moneyline": {
     "graded": 21,
@@ -39092,16 +40268,52 @@
     "losses": 12,
     "pushes": 0,
     "record": "9-12-0",
-    "graded_with_pinnacle_close": 3,
-    "avg_clv_vs_pinnacle_close": -3.04,
-    "consensus_fallback_count": 18,
-    "avg_consensus_clv_fallback": 0.65,
+    "graded_with_pinnacle_close": 2,
+    "avg_clv_vs_pinnacle_close": 2.23,
+    "consensus_fallback_count": 19,
+    "avg_consensus_clv_fallback": 0.56,
     "clv_plays": 21,
-    "avg_clv_pts_or_prob": 0.13,
-    "beat_pinnacle_close_pct": 66.7,
+    "avg_clv_pts_or_prob": 0.72,
+    "beat_pinnacle_close_pct": 100.0,
     "beat_close_pct": 52.4,
     "status": "building sample",
-    "verdict": "building sample (n=3 of 30 with a Pinnacle close)"
+    "verdict": "building sample (n=2 of 30 with a Pinnacle close)",
+    "clv_unit": "%",
+    "median_clv_vs_pinnacle_close": 2.23,
+    "median_consensus_clv_fallback": -0.17,
+    "median_clv": 0.2,
+    "beat_pinnacle_close_pct_excluding_ties": 100.0,
+    "beat_close_pct_excluding_ties": 52.4,
+    "pinnacle_clv": {
+     "plays": 2,
+     "unit": "%",
+     "average": 2.23,
+     "median": 2.23,
+     "beat": 2,
+     "worse": 0,
+     "unchanged": 0,
+     "beat_close_pct_excluding_ties": 100.0
+    },
+    "consensus_fallback_clv": {
+     "plays": 19,
+     "unit": "%",
+     "average": 0.56,
+     "median": -0.17,
+     "beat": 9,
+     "worse": 10,
+     "unchanged": 0,
+     "beat_close_pct_excluding_ties": 47.4
+    },
+    "including_fallback_clv": {
+     "plays": 21,
+     "unit": "%",
+     "average": 0.72,
+     "median": 0.2,
+     "beat": 11,
+     "worse": 10,
+     "unchanged": 0,
+     "beat_close_pct_excluding_ties": 52.4
+    }
    },
    "nfl spread": {
     "graded": 7,
@@ -39109,16 +40321,52 @@
     "losses": 5,
     "pushes": 0,
     "record": "2-5-0",
-    "graded_with_pinnacle_close": 2,
-    "avg_clv_vs_pinnacle_close": -2.75,
-    "consensus_fallback_count": 5,
-    "avg_consensus_clv_fallback": -0.1,
+    "graded_with_pinnacle_close": 1,
+    "avg_clv_vs_pinnacle_close": 0.0,
+    "consensus_fallback_count": 6,
+    "avg_consensus_clv_fallback": -0.08,
     "clv_plays": 7,
-    "avg_clv_pts_or_prob": -0.86,
+    "avg_clv_pts_or_prob": -0.07,
     "beat_pinnacle_close_pct": 0.0,
     "beat_close_pct": 0.0,
     "status": "building sample",
-    "verdict": "building sample (n=2 of 30 with a Pinnacle close)"
+    "verdict": "building sample (n=1 of 30 with a Pinnacle close)",
+    "clv_unit": "points",
+    "median_clv_vs_pinnacle_close": 0.0,
+    "median_consensus_clv_fallback": 0.0,
+    "median_clv": 0.0,
+    "beat_pinnacle_close_pct_excluding_ties": null,
+    "beat_close_pct_excluding_ties": 0.0,
+    "pinnacle_clv": {
+     "plays": 1,
+     "unit": "points",
+     "average": 0.0,
+     "median": 0.0,
+     "beat": 0,
+     "worse": 0,
+     "unchanged": 1,
+     "beat_close_pct_excluding_ties": null
+    },
+    "consensus_fallback_clv": {
+     "plays": 6,
+     "unit": "points",
+     "average": -0.08,
+     "median": 0.0,
+     "beat": 0,
+     "worse": 1,
+     "unchanged": 5,
+     "beat_close_pct_excluding_ties": 0.0
+    },
+    "including_fallback_clv": {
+     "plays": 7,
+     "unit": "points",
+     "average": -0.07,
+     "median": 0.0,
+     "beat": 0,
+     "worse": 1,
+     "unchanged": 6,
+     "beat_close_pct_excluding_ties": 0.0
+    }
    },
    "nfl total": {
     "graded": 1,
@@ -39135,7 +40383,43 @@
     "beat_pinnacle_close_pct": null,
     "beat_close_pct": 0.0,
     "status": "building sample",
-    "verdict": "building sample (n=0 of 30 with a Pinnacle close)"
+    "verdict": "building sample (n=0 of 30 with a Pinnacle close)",
+    "clv_unit": "points",
+    "median_clv_vs_pinnacle_close": null,
+    "median_consensus_clv_fallback": -2.0,
+    "median_clv": -2.0,
+    "beat_pinnacle_close_pct_excluding_ties": null,
+    "beat_close_pct_excluding_ties": 0.0,
+    "pinnacle_clv": {
+     "plays": 0,
+     "unit": "points",
+     "average": null,
+     "median": null,
+     "beat": 0,
+     "worse": 0,
+     "unchanged": 0,
+     "beat_close_pct_excluding_ties": null
+    },
+    "consensus_fallback_clv": {
+     "plays": 1,
+     "unit": "points",
+     "average": -2.0,
+     "median": -2.0,
+     "beat": 0,
+     "worse": 1,
+     "unchanged": 0,
+     "beat_close_pct_excluding_ties": 0.0
+    },
+    "including_fallback_clv": {
+     "plays": 1,
+     "unit": "points",
+     "average": -2.0,
+     "median": -2.0,
+     "beat": 0,
+     "worse": 1,
+     "unchanged": 0,
+     "beat_close_pct_excluding_ties": 0.0
+    }
    },
    "nfl moneyline": {
     "graded": 8,
@@ -39152,7 +40436,43 @@
     "beat_pinnacle_close_pct": 0.0,
     "beat_close_pct": 37.5,
     "status": "building sample",
-    "verdict": "building sample (n=2 of 30 with a Pinnacle close)"
+    "verdict": "building sample (n=2 of 30 with a Pinnacle close)",
+    "clv_unit": "%",
+    "median_clv_vs_pinnacle_close": -0.14,
+    "median_consensus_clv_fallback": 0.61,
+    "median_clv": -0.05,
+    "beat_pinnacle_close_pct_excluding_ties": 0.0,
+    "beat_close_pct_excluding_ties": 42.9,
+    "pinnacle_clv": {
+     "plays": 2,
+     "unit": "%",
+     "average": -0.14,
+     "median": -0.14,
+     "beat": 0,
+     "worse": 2,
+     "unchanged": 0,
+     "beat_close_pct_excluding_ties": 0.0
+    },
+    "consensus_fallback_clv": {
+     "plays": 6,
+     "unit": "%",
+     "average": 1.29,
+     "median": 0.61,
+     "beat": 3,
+     "worse": 2,
+     "unchanged": 1,
+     "beat_close_pct_excluding_ties": 60.0
+    },
+    "including_fallback_clv": {
+     "plays": 8,
+     "unit": "%",
+     "average": 0.94,
+     "median": -0.05,
+     "beat": 3,
+     "worse": 4,
+     "unchanged": 1,
+     "beat_close_pct_excluding_ties": 42.9
+    }
    },
    "ncaaf spread": {
     "graded": 3,
@@ -39169,7 +40489,43 @@
     "beat_pinnacle_close_pct": null,
     "beat_close_pct": 0.0,
     "status": "building sample",
-    "verdict": "building sample (n=0 of 30 with a Pinnacle close)"
+    "verdict": "building sample (n=0 of 30 with a Pinnacle close)",
+    "clv_unit": "points",
+    "median_clv_vs_pinnacle_close": null,
+    "median_consensus_clv_fallback": -1.0,
+    "median_clv": -1.0,
+    "beat_pinnacle_close_pct_excluding_ties": null,
+    "beat_close_pct_excluding_ties": 0.0,
+    "pinnacle_clv": {
+     "plays": 0,
+     "unit": "points",
+     "average": null,
+     "median": null,
+     "beat": 0,
+     "worse": 0,
+     "unchanged": 0,
+     "beat_close_pct_excluding_ties": null
+    },
+    "consensus_fallback_clv": {
+     "plays": 3,
+     "unit": "points",
+     "average": -0.67,
+     "median": -1.0,
+     "beat": 0,
+     "worse": 2,
+     "unchanged": 1,
+     "beat_close_pct_excluding_ties": 0.0
+    },
+    "including_fallback_clv": {
+     "plays": 3,
+     "unit": "points",
+     "average": -0.67,
+     "median": -1.0,
+     "beat": 0,
+     "worse": 2,
+     "unchanged": 1,
+     "beat_close_pct_excluding_ties": 0.0
+    }
    },
    "ncaaf total": {
     "graded": 1,
@@ -39186,7 +40542,43 @@
     "beat_pinnacle_close_pct": null,
     "beat_close_pct": 0.0,
     "status": "building sample",
-    "verdict": "building sample (n=0 of 30 with a Pinnacle close)"
+    "verdict": "building sample (n=0 of 30 with a Pinnacle close)",
+    "clv_unit": "points",
+    "median_clv_vs_pinnacle_close": null,
+    "median_consensus_clv_fallback": -3.0,
+    "median_clv": -3.0,
+    "beat_pinnacle_close_pct_excluding_ties": null,
+    "beat_close_pct_excluding_ties": 0.0,
+    "pinnacle_clv": {
+     "plays": 0,
+     "unit": "points",
+     "average": null,
+     "median": null,
+     "beat": 0,
+     "worse": 0,
+     "unchanged": 0,
+     "beat_close_pct_excluding_ties": null
+    },
+    "consensus_fallback_clv": {
+     "plays": 1,
+     "unit": "points",
+     "average": -3.0,
+     "median": -3.0,
+     "beat": 0,
+     "worse": 1,
+     "unchanged": 0,
+     "beat_close_pct_excluding_ties": 0.0
+    },
+    "including_fallback_clv": {
+     "plays": 1,
+     "unit": "points",
+     "average": -3.0,
+     "median": -3.0,
+     "beat": 0,
+     "worse": 1,
+     "unchanged": 0,
+     "beat_close_pct_excluding_ties": 0.0
+    }
    },
    "ncaaf moneyline": {
     "graded": 4,
@@ -39203,7 +40595,43 @@
     "beat_pinnacle_close_pct": null,
     "beat_close_pct": 25.0,
     "status": "building sample",
-    "verdict": "building sample (n=0 of 30 with a Pinnacle close)"
+    "verdict": "building sample (n=0 of 30 with a Pinnacle close)",
+    "clv_unit": "%",
+    "median_clv_vs_pinnacle_close": null,
+    "median_consensus_clv_fallback": -8.48,
+    "median_clv": -8.48,
+    "beat_pinnacle_close_pct_excluding_ties": null,
+    "beat_close_pct_excluding_ties": 25.0,
+    "pinnacle_clv": {
+     "plays": 0,
+     "unit": "%",
+     "average": null,
+     "median": null,
+     "beat": 0,
+     "worse": 0,
+     "unchanged": 0,
+     "beat_close_pct_excluding_ties": null
+    },
+    "consensus_fallback_clv": {
+     "plays": 4,
+     "unit": "%",
+     "average": -3.48,
+     "median": -8.48,
+     "beat": 1,
+     "worse": 3,
+     "unchanged": 0,
+     "beat_close_pct_excluding_ties": 25.0
+    },
+    "including_fallback_clv": {
+     "plays": 4,
+     "unit": "%",
+     "average": -3.48,
+     "median": -8.48,
+     "beat": 1,
+     "worse": 3,
+     "unchanged": 0,
+     "beat_close_pct_excluding_ties": 25.0
+    }
    }
   },
   "odds_api_tracking": {

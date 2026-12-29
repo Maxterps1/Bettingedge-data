@@ -119,6 +119,9 @@ def fetch_live() -> tuple:
         info["client"] = client
         r = s.get(BASE, timeout=30)
         info["http"] = r.status_code
+        if r.status_code in (401, 403, 429):
+            info["error"] = f"HTTP {r.status_code}"
+            return {}, info
         if email and pw:
             info["login_attempted"] = True
             try:
@@ -156,6 +159,7 @@ def _write(p: Path, obj: dict) -> None:
 
 
 def cached() -> dict:
+    import_shared()
     return _read(RATINGS)
 
 
@@ -189,6 +193,10 @@ def load_ratings(max_age_h: float = TTL_H, allow_fetch: bool = True, force: bool
     KENPOM_PUBLIC_OK=1, so Actions runs stay fast and do not hammer kenpom.com."""
     doc = cached()
     a = age_h(doc)
+    if a is None or a >= max_age_h or force or refresh_failed(status(), doc):
+        if allow_fetch and import_shared(remote=True):
+            doc = _read(RATINGS)
+            a = age_h(doc)
     if doc.get("teams") and a is not None and a < max_age_h and not force:
         return doc["teams"]
     if not allow_fetch:
@@ -228,6 +236,227 @@ def load_ratings(max_age_h: float = TTL_H, allow_fetch: bool = True, force: bool
         except OSError:
             pass
     return doc.get("teams", {})
+
+
+# ----------------------------------------------------------------------------- sharing between the box and backups
+# The data repository is public. Keep the subscribed ratings encrypted there, using credentials both runners already have.
+SHARED_REL = Path("history") / "kenpom_shared.json"
+_SHARED_CACHE: dict = {}
+
+
+def _shared_path(repo: Path | str | None = None) -> Path | None:
+    if repo is not None:
+        return Path(repo) / "engine" / SHARED_REL
+    # Tests that replace the cache must explicitly choose their repository.
+    if RATINGS != CACHE / "kenpom_ratings.json":
+        return None
+    env = os.environ.get("BE_DATA_REPO")
+    if env:
+        return Path(env) / "engine" / SHARED_REL
+    if ROOT.name == "engine" and (ROOT.parent / ".git").exists():
+        return ROOT / SHARED_REL
+    return ROOT.parent / "bettingedge-data-repo" / "engine" / SHARED_REL
+
+
+def _valid(doc) -> bool:
+    try:
+        if not isinstance(doc, dict) or not isinstance(doc.get("teams"), dict):
+            return False
+        ts = float(doc["updated_at_epoch"])
+        if not (0 < ts <= time.time() + 300) or len(doc["teams"]) < MIN_TEAMS:
+            return False
+        if doc.get("season") and doc["season"] != _season():
+            return False
+        return all(isinstance(v, dict) and all(v.get(k) is not None for k in ("adj_em", "adj_o", "adj_d"))
+                   for v in doc["teams"].values())
+    except Exception:
+        return False
+
+
+def _epoch(doc) -> float:
+    try:
+        return float(doc.get("updated_at_epoch") or 0) if isinstance(doc, dict) and doc.get("teams") else 0.0
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def _crypt_keys(salt: bytes):
+    import hashlib
+    email, pw = credentials()
+    if not email or not pw:
+        raise ValueError("KenPom credentials are not available")
+    key = hashlib.pbkdf2_hmac("sha256", (email + "\0" + pw).encode(), b"locksai-kenpom-v1" + salt, 100000, 32)
+    enc = hashlib.pbkdf2_hmac("sha256", key, b"encryption", 1, 32).hex().encode()
+    mac = hashlib.pbkdf2_hmac("sha256", key, b"authentication", 1, 32)
+    return enc, mac
+
+
+def _openssl(data: bytes, key: bytes, decrypt: bool = False) -> bytes:
+    import subprocess
+    env = dict(os.environ)
+    env["LOCKSAI_KENPOM_TRANSFER"] = key.decode()
+    cmd = ["openssl", "enc", "-aes-256-cbc", "-pbkdf2", "-iter", "10000", "-pass", "env:LOCKSAI_KENPOM_TRANSFER"]
+    if decrypt:
+        cmd.insert(2, "-d")
+    return subprocess.run(cmd, input=data, capture_output=True, env=env, timeout=15, check=True).stdout
+
+
+def _metadata(env: dict) -> bytes:
+    return json.dumps({k: env.get(k) for k in ("version", "updated_at", "updated_at_epoch", "season", "teams_n", "salt", "data")},
+                      sort_keys=True, separators=(",", ":")).encode()
+
+
+def _encode_shared(doc: dict) -> dict:
+    import base64
+    import gzip
+    import hashlib
+    import hmac
+    salt = os.urandom(16)
+    key, mac = _crypt_keys(salt)
+    clean = {k: doc[k] for k in ("updated_at", "updated_at_epoch", "season", "teams_n", "logged_in", "teams") if k in doc}
+    raw = gzip.compress(json.dumps(clean, separators=(",", ":")).encode(), mtime=0)
+    env = {"version": 1, "updated_at": doc.get("updated_at"), "updated_at_epoch": doc["updated_at_epoch"],
+           "season": doc.get("season"), "teams_n": len(doc["teams"]), "salt": base64.b64encode(salt).decode(),
+           "data": base64.b64encode(_openssl(raw, key)).decode()}
+    env["mac"] = hmac.new(mac, _metadata(env), hashlib.sha256).hexdigest()
+    return env
+
+
+def _decode_shared(env: dict) -> dict:
+    import base64
+    import gzip
+    import hashlib
+    import hmac
+    if not isinstance(env, dict) or env.get("version") != 1:
+        return {}
+    key, mac = _crypt_keys(base64.b64decode(env["salt"]))
+    expected = hmac.new(mac, _metadata(env), hashlib.sha256).hexdigest()
+    if not hmac.compare_digest(str(env.get("mac", "")), expected):
+        return {}
+    doc = json.loads(gzip.decompress(_openssl(base64.b64decode(env["data"]), key, decrypt=True)))
+    if not _valid(doc) or float(doc["updated_at_epoch"]) != float(env["updated_at_epoch"]):
+        return {}
+    return doc
+
+
+def _remote_shared() -> dict:
+    """Read the latest shared copy from the data repository once per run, without contacting KenPom."""
+    if os.environ.get("GITHUB_ACTIONS") == "true" or "PYTEST_CURRENT_TEST" in os.environ:
+        return {}
+    from .run_cache import active
+    rc = active()
+    marker = rc / "kenpom-shared-remote.json" if rc is not None else None
+    mem = _SHARED_CACHE.get("remote")
+    if mem and time.time() - mem[0] < 300:
+        return mem[1]
+    if marker is not None and marker.exists():
+        return _read(marker)
+    out = {}
+    try:
+        import urllib.request
+        url = "https://raw.githubusercontent.com/Maxterps1/Bettingedge-data/main/engine/history/kenpom_shared.json"
+        req = urllib.request.Request(url, headers={"User-Agent": "locksAI", "Cache-Control": "no-cache"})
+        with urllib.request.urlopen(req, timeout=5) as r:
+            out = json.loads(r.read(2_000_000))
+        if not isinstance(out, dict):
+            out = {}
+    except Exception:
+        out = {}
+    _SHARED_CACHE["remote"] = (time.time(), out)
+    if marker is not None:
+        try:
+            marker.write_text(json.dumps(out))
+        except OSError:
+            pass
+    return out
+
+
+def import_shared(repo: Path | str | None = None, remote: bool = False) -> bool:
+    """Adopt the newest valid saved ratings from the shared data repository. Never replaces newer local ratings."""
+    try:
+        local = _read(RATINGS)
+        candidates = []
+        p = _shared_path(repo)
+        if p is not None and p.exists():
+            candidates.append((p, None))
+        if remote and repo is None and RATINGS == CACHE / "kenpom_ratings.json":
+            candidates.append((None, _remote_shared()))
+        changed = False
+        for path, supplied in candidates:
+            try:
+                env = supplied if path is None else _read(path)
+                if not isinstance(env, dict) or not env:
+                    continue
+                if float(env.get("updated_at_epoch") or 0) <= _epoch(local):
+                    continue
+                doc = _decode_shared(env)
+                if not doc or _epoch(doc) <= _epoch(local):
+                    continue
+                doc["copied_from"] = "shared backup"
+                _write(RATINGS, doc)
+                stored = _read(RATINGS)
+                if _epoch(stored) != _epoch(doc):
+                    continue
+                local = stored
+                changed = True
+                st = status()
+                teams = doc["teams"]
+                try:
+                    top = sorted((t for t in teams.values() if t.get("rank") is not None), key=lambda t: t["rank"])[:3]
+                except Exception:
+                    top = []
+                st.update({"teams": len(teams), "last_ok": doc.get("updated_at"), "last_ok_epoch": doc["updated_at_epoch"],
+                           "top3": [[t.get("team"), t.get("adj_em")] for t in top]})
+                # Keep a failed local refresh visible until a local refresh succeeds.
+                failed = refresh_failed(st, local)
+                if failed:
+                    st["state"] = "cached"
+                elif st.get("state") in ("failed", "cached", "not_configured", None) or not st.get("state"):
+                    st["state"] = "ok"
+                    st["error"] = None
+                _write(STATUS, st)
+            except Exception:
+                continue
+        return changed
+    except Exception:
+        return False
+
+
+def export_shared(repo: Path | str) -> bool:
+    """Write the newest ratings to the shared repository. Never overwrite a newer shared copy."""
+    try:
+        p = _shared_path(repo)
+        import_shared(repo=repo)
+        doc = _read(RATINGS)
+        if p is None or not _valid(doc):
+            return False
+        old = _read(p)
+        if old:
+            try:
+                if float(old.get("updated_at_epoch") or 0) >= _epoch(doc):
+                    return False
+            except (TypeError, ValueError):
+                pass
+        _write(p, _encode_shared(doc))
+        return _read(p).get("updated_at_epoch") == doc["updated_at_epoch"]
+    except Exception:
+        return False
+
+
+def _iso_epoch(s) -> float | None:
+    try:
+        t = dt.datetime.fromisoformat(str(s).replace("Z", "+00:00"))
+        if t.tzinfo is None:
+            t = t.replace(tzinfo=dt.timezone.utc)
+        return t.timestamp()
+    except (TypeError, ValueError):
+        return None
+
+
+def refresh_failed(st: dict | None = None, doc: dict | None = None) -> bool:
+    """This runner's latest refresh failed; a newer saved copy does not turn that failed attempt into a success."""
+    st = status() if st is None else st
+    return isinstance(st, dict) and st.get("state") in ("cached", "failed")
 
 
 def league_averages(teams: dict) -> dict:

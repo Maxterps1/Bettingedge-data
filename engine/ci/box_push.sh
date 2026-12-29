@@ -14,6 +14,9 @@ if [ $# -gt 0 ]; then FEEDS="$*"; else
 cd "$REPO" || exit 1
 git pull --rebase --autostash -q || { git rebase --abort 2>/dev/null; echo "box_push: pull before commit failed, continuing"; }
 case " $FEEDS " in *" picks.json "*) python3 "$BM/ci/normalize_picks.py" --repo "$REPO" || true;; esac   # zero picks: always a no_bet_note
+case " $FEEDS " in *" results.json "*)
+  (cd "$BM" && timeout 120 python3 -m betting_model.pinnacle_anchor --repo "$REPO") || echo "box_push: Pinnacle test summary refresh failed (continuing)";;
+esac
 python3 "$BM/ci/engine_sync.py" export --repo "$REPO"
 python3 "$BM/ci/write_status.py" --source locksai-box --repo "$REPO" >/dev/null
 timeout 180 python3 "$BM/ci/reference_lines.py" --repo "$REPO" >/dev/null 2>&1 || echo "box_push: reference_lines failed (continuing)"   # 2026-12-15
