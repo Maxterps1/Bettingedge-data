@@ -343,6 +343,47 @@ def team_logs(g) -> dict[str, list[dict]]:
     return logs
 
 
+def _team_cached(fn):
+    from functools import lru_cache, wraps
+    cached = lru_cache(maxsize=32768)(fn)
+
+    @wraps(fn)
+    def wrapper(s):
+        if isinstance(s, str):
+            return cached(s)
+        return fn(s)
+    return wrapper
+
+
+_team = _team_cached(_team)
+
+
+_FIND_INDEX: dict = {}
+
+
+def _game_index(g):
+    """Index each schedule by Pacific date once, instead of scanning a whole season for every play."""
+    cols = ["date", "away_name", "home_name", "game_id"]
+    # Keep a reference and detect replacement/mutation of the matched columns.
+    signature = (len(g), g.shape[1], tuple(g["date"].tolist()), tuple(g["away_name"].tolist()),
+                 tuple(g["home_name"].tolist()), tuple(g["game_id"].tolist()))
+    key = id(g)
+    hit = _FIND_INDEX.get(key)
+    if hit is not None and hit[0] is g and hit[1] == signature:
+        return hit[2]
+    by_day = defaultdict(list)
+    for pos, r in enumerate(g.itertuples()):
+        try:
+            d = dt.date.fromisoformat(str(r.date))
+        except ValueError:
+            continue
+        by_day[d].append((pos, r, _team(r.away_name), _team(r.home_name)))
+    if len(_FIND_INDEX) >= 8:
+        _FIND_INDEX.clear()
+    _FIND_INDEX[key] = (g, signature, by_day)
+    return by_day
+
+
 def find_game(g, row: dict, an_id: int | None, lines: "Lines | None"):
     if g is None:
         return None
@@ -353,22 +394,26 @@ def find_game(g, row: dict, an_id: int | None, lines: "Lines | None"):
         d0 = dt.date.fromisoformat(str(row.get("date"))[:10])
     except ValueError:
         return None
+    index = _game_index(g)
+    candidates = []
+    for off in range(-2, 3):
+        try:
+            day = d0 + dt.timedelta(days=off)
+        except OverflowError:
+            continue
+        for pos, r, a, h in index.get(day, ()):
+            candidates.append((pos, r, a, h, abs(off)))
+    candidates.sort(key=lambda x: x[0])
     best = None
-    for r in g.itertuples():
-        a, h = _team(r.away_name), _team(r.home_name)
+    for _, r, a, h, dd in candidates:
         exact = a == away and h == home
         swapped = a == home and h == away
         loose = _same_team(a, away) and _same_team(h, home)
         if not (exact or swapped or loose):
             continue
-        try:
-            dd = abs((dt.date.fromisoformat(str(r.date)) - d0).days)
-        except ValueError:
-            continue
-        if dd <= 2:
-            score = (0 if exact else 1, dd)
-            if best is None or score < best[0]:
-                best = (score, r)
+        score = (0 if exact else 1, dd)
+        if best is None or score < best[0]:
+            best = (score, r)
     return best[1] if best else None
 
 

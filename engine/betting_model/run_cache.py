@@ -88,7 +88,7 @@ def _record(d: Path, status: str, name: str, seconds: float = 0.0) -> None:
         pass
 
 
-def shared(fn=None, *, extra=None):
+def shared(fn=None, *, extra=None, normalize=None):
     """Cache an expensive sport-wide function for the current daily run."""
     if fn is None:
         return functools.partial(shared, extra=extra)
@@ -103,7 +103,10 @@ def shared(fn=None, *, extra=None):
         try:
             bound = sig.bind(*args, **kwargs)
             bound.apply_defaults()
-            k = (name, _key(dict(bound.arguments)), _key(extra()) if extra else None)
+            arguments = dict(bound.arguments)
+            if normalize is not None:
+                arguments = normalize(arguments)
+            k = (name, _key(arguments), _key(extra()) if extra else None)
             digest = hashlib.sha1(repr(k).encode()).hexdigest()
             p = d / f"{digest}.pkl"
         except Exception:

@@ -106,10 +106,7 @@ json.dump({"source": "github-actions", "at": dt.datetime.now(dt.timezone.utc).st
            "note": "who last wrote engine/ tracking state"}, open("state_stamp.json", "w"), indent=1)
 PY
 fi
-if [ $PUSH -eq 1 ]; then
-  step box_push 10m bash "$BM/ci/box_push.sh" "Weekly retune check $D" results.json health.json
-fi
-
+write_status() {
 {
   echo "{"
   echo "  \"asof\": \"$D\","
@@ -126,6 +123,15 @@ fi
   fi
   echo "}"
 } > "$STATUS"
+}
+# Publish this run's status, including the test result, in the same commit.
+write_status
+if [ $PUSH -eq 1 ]; then
+  step box_push 10m bash "$BM/ci/box_push.sh" "Weekly retune check $D" results.json health.json
+  if ! grep -q '=== \[box_push\] exit=0 ' "$LOG"; then
+    write_status
+  fi
+fi
 $PY -c "import json,sys; json.load(open('$STATUS'))" 2>/dev/null || echo "weekly_retune_job: status file is not valid JSON"
 echo "weekly_retune_job: status -> $STATUS"
 [ -f "reports/retune_${D}.md" ] && cat "reports/retune_${D}.md"

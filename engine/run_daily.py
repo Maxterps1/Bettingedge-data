@@ -84,6 +84,13 @@ def override_lines(p, sport):
 all_markets, flagged_all, proj_all, sections, xsrc = [], [], [], [], []
 injury_entries, injury_tilts = [], []
 props_all, props_status = [], []
+if __name__ == "__main__":
+    try:
+        from betting_model.preload import preload
+        preload(args.sports.split(","), today, full=not args.no_feed)
+    except Exception as e:
+        print(f"parallel preload skipped: {e!r}")
+
 for sport in args.sports.split(","):
     cfg = SPORTS[sport]
     prm = load_params(sport)
@@ -217,7 +224,13 @@ for sport in args.sports.split(","):
     p = override_lines(p, sport)
     p["mkt_margin"] = -p["spread_home"]
     if sport != "nhl":
-        p["bpi_home_win"] = [espn_bpi_home_win(sport, gid) for gid in p.game_id]
+        from concurrent.futures import ThreadPoolExecutor as _BPIPool
+        ids = list(p.game_id)
+        if len(ids) > 1:
+            with _BPIPool(max_workers=6) as pool:
+                p["bpi_home_win"] = list(pool.map(lambda gid: espn_bpi_home_win(sport, gid), ids))
+        else:
+            p["bpi_home_win"] = [espn_bpi_home_win(sport, gid) for gid in ids]
     inj = injuries(sport)
 
     warn = {}

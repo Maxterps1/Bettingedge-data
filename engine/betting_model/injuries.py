@@ -329,11 +329,56 @@ def history_features(sport: str, games: pd.DataFrame, pg: pd.DataFrame, half_lif
     """Per completed game: availability deltas using only earlier games (actual availability = who played).
     Returns (features DataFrame, engine state after the last processed date)."""
     eng = Availability(sport, half_life, repl)
-    box = _box_by_game(pg)
-    have = set(pg.game_id.unique())
     g = games.sort_values("start_utc")
     rows = []
-    for d, day in g.groupby("date", sort=True):
+    from . import run_cache as _rc
+    rc = _rc.active() if stop_before is None else None
+    cp_path = proj = cp_base = None
+    done_dates = set()
+    checkpoints = []
+    restored_exact = False
+    if rc is not None:
+        try:
+            import hashlib as _hl
+            import pickle as _pk
+            needed = ["date", "start_utc", "game_id", "season", "completed", "home_id", "away_id"]
+            proj = g.loc[g["date"].notna(), needed].reset_index(drop=True)
+            cp_base = _hl.sha1(repr((sport, half_life, repl, _rc._key(pg))).encode()).hexdigest()
+            cp_path = rc / f"injury-state-{sport}.data"
+            if cp_path.exists():
+                with open(cp_path, "rb") as f:
+                    checkpoints = _pk.load(f)
+            best = None
+            for c in checkpoints:
+                prev = c["games"]
+                n = len(prev)
+                if c["base"] != cp_base or n == 0 or n > len(proj):
+                    continue
+                if not proj.iloc[:n].reset_index(drop=True).equals(prev):
+                    continue
+                prev_dates = set(prev["date"])
+                if prev_dates.intersection(proj["date"].iloc[n:]):
+                    continue
+                if best is None or n > len(best["games"]):
+                    best = c
+            if best is not None:
+                eng = best["eng"]
+                rows = list(best["rows"])
+                done_dates = set(best["games"]["date"])
+                restored_exact = len(best["games"]) == len(proj)
+        except Exception:
+            log.debug("injury history checkpoint unavailable", exc_info=True)
+            eng = Availability(sport, half_life, repl)
+            rows, done_dates, checkpoints = [], set(), []
+            restored_exact = False
+    if restored_exact:
+        return pd.DataFrame(rows), eng  # restored
+    box = _box_by_game(pg)
+    have = set(pg.game_id.unique())
+    groups = g.groupby("date", sort=True)
+    for d, day in groups:
+        if d in done_dates:
+            continue
         if stop_before and d >= stop_before:
             break
         eng._decay(dt.date.fromisoformat(d))
@@ -383,9 +428,22 @@ def history_features(sport: str, games: pd.DataFrame, pg: pd.DataFrame, half_lif
                 b = box.get((r.game_id, tid))
                 if b is not None:
                     eng.update(tid, b)
+    if rc is not None and cp_path is not None and proj is not None and len(proj):
+        try:
+            import pickle as _pk
+            import os as _os
+            # Save the state before the caller applies its date-specific decay.
+            kept = [c for c in checkpoints if c["base"] == cp_base]
+            # Retain the earliest snapshot (today) and the latest one, so a later process can extend either.
+            kept = kept[:1] + kept[-1:] if len(kept) > 1 else kept
+            kept.append({"base": cp_base, "games": proj, "rows": rows, "eng": eng})
+            tmp = cp_path.with_name(f"{cp_path.name}.{_os.getpid()}.tmp")
+            with open(tmp, "wb") as f:
+                _pk.dump(kept, f, protocol=_pk.HIGHEST_PROTOCOL)
+            _os.replace(tmp, cp_path)
+        except Exception:
+            log.debug("injury history checkpoint write failed", exc_info=True)
     return pd.DataFrame(rows), eng
-
-
 def return_probs(eng: Availability, min_cases: int = 30) -> dict[int, float]:
     """Empirical P(rotation player plays next game | missed the last n games), n = 1..5+."""
     out = {}
@@ -928,5 +986,22 @@ def _btv_game_columns(btv_side: dict, ctrl_home: float, adj_home: float, adopted
 
 # One load per daily run, shared by the daily run and its child processes.
 from .run_cache import shared as _shared_run
-history_features = _shared_run(history_features)
-calibrated_status_probs = _shared_run(calibrated_status_probs)
+def _injury_cache_args(a, index=1):
+    # Only these game columns affect the availability history; market-line columns do not.
+    g = a.get("games")
+    cols = ["date", "start_utc", "game_id", "season", "completed", "home_id", "away_id"]
+    if isinstance(g, pd.DataFrame) and all(c in g.columns for c in cols):
+        a["games"] = g[cols]
+    return a
+
+
+def _status_cache_args(a):
+    g = a.get("games")
+    cols = ["game_id", "date", "home_id", "away_id", "completed"]
+    if isinstance(g, pd.DataFrame) and all(c in g.columns for c in cols):
+        a["games"] = g.loc[g.completed, cols]
+    return a
+
+
+history_features = _shared_run(history_features, normalize=_injury_cache_args)
+calibrated_status_probs = _shared_run(calibrated_status_probs, normalize=_status_cache_args)

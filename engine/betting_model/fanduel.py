@@ -15,6 +15,7 @@ import json
 import time
 
 import requests
+import threading
 
 from .config import CACHE
 from .fetch import FAILURES, SUCCESSES, _cache_path
@@ -32,12 +33,14 @@ PROP_TABS = {"nba": {"pts": ("player-points", "TOTAL_POINTS"), "reb": ("player-r
 
 REQUEST_PAUSE_S = 0.25      # polite gap after each real request to FanDuel (cache hits need none)
 _NETWORK = [False]          # did the last _get call go to the network?
+_NETWORK_LOCAL = threading.local()
 
 
 def _get(path: str, max_age_s: float = 600):
     url = BASE + path + ("&" if "?" in path else "?") + f"_ak={AK}"
     p = _cache_path(url, "fanduel")
     _NETWORK[0] = False
+    _NETWORK_LOCAL.network = False
     if p.exists() and time.time() - p.stat().st_mtime < max_age_s:
         with gzip.open(p, "rt") as f:
             return json.load(f)
@@ -45,6 +48,7 @@ def _get(path: str, max_age_s: float = 600):
     if host_down(url):          # FanDuel's feed timed out repeatedly in this run: stop waiting on it
         return None
     _NETWORK[0] = True
+    _NETWORK_LOCAL.network = True
     try:
         r = requests.get(url, headers=UA, timeout=20)
         note_host(url, False)
@@ -117,7 +121,7 @@ def player_props(sport: str, event_id: int, stats=None) -> dict:
                         d = out.setdefault(nm[: -len(word)].strip().rstrip(" -").strip(), {}).setdefault(st, {})
                         d["line"] = r.get("handicap")
                         d[key] = _odds(r)
-        if _NETWORK[0]:
+        if getattr(_NETWORK_LOCAL, "network", _NETWORK[0]):
             time.sleep(REQUEST_PAUSE_S)
     return out
 
@@ -134,14 +138,30 @@ def prop_lines_for_date(sport: str, stat: str, date: str) -> dict:
         return {}
     out = {}
     LAST_QUOTES[(sport, stat)] = {}
+    selected = []
     for g in game_lines(sport):
         try:
             d = dt.datetime.fromisoformat(g["start_utc"].replace("Z", "+00:00")).astimezone(ZoneInfo("America/Los_Angeles"))
         except Exception:
             continue
-        if d.date().isoformat() != date:
-            continue
-        for name, v in player_props(sport, g["fd_event_id"], stats=[stat]).items():
+        if d.date().isoformat() == date:
+            selected.append(g)
+    from .run_cache import active as _active
+    prefetched = {}
+    if _active() is not None and len(selected) > 1:
+        # Fetch the same FanDuel events with limited concurrency; merge in the original game order.
+        from concurrent.futures import ThreadPoolExecutor
+
+        def load(g):
+            result = player_props(sport, g["fd_event_id"], stats=[stat])
+            return result
+
+        with ThreadPoolExecutor(max_workers=3) as pool:
+            values = list(pool.map(load, selected))
+        prefetched = {i: v for i, v in enumerate(values)}
+    for i, g in enumerate(selected):
+        values = prefetched[i] if i in prefetched else player_props(sport, g["fd_event_id"], stats=[stat])
+        for name, v in values.items():
             if v.get(stat, {}).get("line") is not None:
                 clean = clean_prop_name(name)
                 out[clean] = float(v[stat]["line"])

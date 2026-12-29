@@ -151,3 +151,21 @@ def load(sport: str) -> pd.DataFrame:
     df = pd.read_sql("SELECT * FROM pg WHERE sport=?", con, params=[sport])
     con.close()
     return df
+
+
+def _players_version():
+    # Reuse player history within one daily run while the underlying box-score database is unchanged.
+    out = []
+    for suffix in ("", "-wal"):
+        path = str(DB) + suffix
+        try:
+            import os
+            st = os.stat(path)
+            out.append((path, st.st_mtime_ns, st.st_size))
+        except OSError:
+            out.append((path, None, None))
+    return out
+
+
+from .run_cache import shared as _shared_run
+load = _shared_run(load, extra=_players_version)

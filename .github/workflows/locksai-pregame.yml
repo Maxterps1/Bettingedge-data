@@ -10,7 +10,16 @@ name: "locksAI: pregame recheck"
 on:
   schedule:
     - cron: "5,20,35,50 * * * *"
+  # GitHub usually starts the 15-minute schedule only about hourly. Get another chance whenever these backup
+  # workflows finish, including when they stood down because the box is active.
+  workflow_run:
+    workflows:
+      - "locksAI backup: hourly refresh"
+      - "locksAI backup: midnight early picks"
+      - "locksAI backup: 9 AM picks card"
+    types: [completed]
   workflow_dispatch:
+
 
 permissions:
   contents: write

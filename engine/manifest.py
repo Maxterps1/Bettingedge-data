@@ -18,8 +18,70 @@ from pathlib import Path
 # minutes between expected refreshes (see proposed routine design); a feed is "stale" after 2x this
 CADENCE = {"games.json": 180, "football_week.json": 180, "lookahead.json": 360, "odds_check.json": 180, "injuries.json": 180,
            "player_props.json": 180, "model.json": 180, "ufc.json": 180, "results.json": 180,
-           "moves.json": 60, "public.json": 60, "health.json": 60, "picks.json": 1440, "status.json": 1440, "pregame.json": 15, "closing.json": 1440}
+           "moves.json": 60, "public.json": 60, "health.json": 60, "picks.json": 1440, "status.json": 1440, "pregame.json": 1440, "closing.json": 1440}
 ROWS = ("games", "props", "moves", "picks", "events", "sources")
+
+
+def pregame_issues(repo: Path, now: dt.datetime) -> list[str]:
+    """Pregame resets daily and checks NBA/NHL picks within 45 minutes of tip. An empty feed is valid before then."""
+    from zoneinfo import ZoneInfo
+    sys_path = str(Path(__file__).resolve().parent)
+    import sys
+    if sys_path not in sys.path:
+        sys.path.insert(0, sys_path)
+    import pregame_recheck as pr
+
+    pt = ZoneInfo("America/Los_Angeles")
+    local = now.astimezone(pt)
+    today = local.date().isoformat()
+    issues = []
+    try:
+        d = json.loads((repo / "pregame.json").read_text())
+        updated = dt.datetime.fromisoformat(str(d["updated_at"]).replace("Z", "+00:00"))
+        if updated.tzinfo is None:
+            raise ValueError("timestamp has no timezone")
+        checks = d["checks"]
+        if not isinstance(checks, list) or any(not isinstance(c, dict) for c in checks):
+            raise ValueError("invalid checks")
+    except Exception as e:
+        return [f"missing or unreadable ({type(e).__name__})"]
+
+    day = updated.astimezone(pt).date().isoformat()
+    # GitHub often delays scheduled runs; allow three hours after midnight for the daily reset.
+    previous = (local.date() - dt.timedelta(days=1)).isoformat()
+    if day != today and not (day == previous and local.hour < 3):
+        issues.append(f"daily reset is overdue (last updated {day})")
+    if updated > now + dt.timedelta(minutes=5):
+        issues.append("updated_at is in the future")
+    if any(c.get("date") != today for c in checks) and not (day == previous and local.hour < 3):
+        issues.append("contains checks from another day")
+    elif any(c.get("date") not in (today, day) for c in checks):
+        issues.append("contains checks from another day")
+
+    try:
+        picks = json.loads((repo / "picks.json").read_text())
+        if not isinstance(picks, dict):
+            raise ValueError("invalid picks")
+    except Exception as e:
+        issues.append(f"cannot determine required checks: picks.json unreadable ({type(e).__name__})")
+        return issues
+    if str(picks.get("date")) == today:
+        for p in picks.get("picks") or []:
+            if not isinstance(p, dict) or str(p.get("sport", "")).upper() not in pr.SPORTS:
+                continue
+            tip = pr._ts(p.get("tip_time"))
+            if tip is None:
+                issues.append(f"{p.get('game')}: pick has no usable tip time")
+                continue
+            # The recheck window opens 45 minutes before tip; allow 15 minutes for a check.
+            if now < tip - dt.timedelta(minutes=30):
+                continue
+            ok, why = pr.valid_check(p, checks, today, now)
+            if not ok:
+                issues.append(f"{p.get('sport')} {p.get('game')} ({p.get('pick')}): required pregame check {why}"
+                              if why in ("missing", "invalid check time", "check is outside the pregame window")
+                              else f"{p.get('sport')} {p.get('game')} ({p.get('pick')}): {why}")
+    return issues
 
 
 def build(repo: Path, now: dt.datetime | None = None) -> dict:
@@ -44,9 +106,19 @@ def build(repo: Path, now: dt.datetime | None = None) -> dict:
                 status = "fresh" if cad is None or age <= 2 * cad else "stale"
             except ValueError:
                 status = "bad updated_at"
-        feeds.append({"file": p.name, "updated_at": ua or "", "version": hashlib.sha1(raw).hexdigest()[:12],
-                      "bytes": len(raw), "rows": rows, "expected_refresh_minutes": cad,
-                      "age_minutes_at_generation": age, "status": status})
+        issues = []
+        if p.name == "pregame.json":
+            issues = pregame_issues(repo, now)
+            if status not in ("unknown", "bad updated_at"):
+                status = "stale" if issues else "fresh"
+        row = next((len(d[k]) for k in ("checks",) if p.name == "pregame.json" and isinstance(d, dict)
+                    and isinstance(d.get(k), list)), rows)
+        entry = {"file": p.name, "updated_at": ua or "", "version": hashlib.sha1(raw).hexdigest()[:12],
+                      "bytes": len(raw), "rows": row, "expected_refresh_minutes": cad,
+                      "age_minutes_at_generation": age, "status": status}
+        if issues:
+            entry["note"] = "; ".join(issues)
+        feeds.append(entry)
     return {"feeds": feeds}
 
 
@@ -57,7 +129,8 @@ def main():
     repo = Path(a.repo)
     doc = build(repo)
     out = repo / "manifest.json"
-    key = lambda d: [(f["file"], f.get("version"), f.get("status")) for f in d.get("feeds", [])]
+    key = lambda d: [(f["file"], f.get("version"), f.get("status"), f.get("expected_refresh_minutes"),
+                      f.get("note"), f.get("rows") if f["file"] == "pregame.json" else None) for f in d.get("feeds", [])]
     if out.exists():
         try:
             _old = json.loads(out.read_text())

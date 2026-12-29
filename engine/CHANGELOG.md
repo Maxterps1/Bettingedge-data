@@ -122,3 +122,5 @@ Rollback:
   "odds_api_tracking". Official consensus CLV unchanged.
 - Shadow-only Lab trials (tracking only, no effect on picks): CBB KenPom luck regression fade, CBB pace-mismatch Unders,
   CBB conference-play home dogs vs ranked / name-brand visitors, mid/low-major CBB Pinnacle steam (1.5+ pts) vs slow US books.
+
+- 2026-12-29 nightly: sandbox backtest vs 2026-12-22 candidate, 120 Brier/log-loss/ECE/ROI/ATS metrics, none moved more than 5%; live calibration.json unchanged. run_daily took 382s of the 420s limit.

@@ -27,6 +27,7 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 
 def _atomic_write(path, text):
@@ -37,7 +38,7 @@ def _atomic_write(path, text):
     _os.replace(tmp, path)
 
 ROOT = Path(__file__).resolve().parent
-PT = dt.timezone(dt.timedelta(hours=-8))
+PT = ZoneInfo('America/Los_Angeles')
 SPORTS = ("NBA", "NHL")
 KEY_IMPACT_NBA = 1.0
 OUT_STATUSES = ("out", "doubtful")
@@ -188,16 +189,55 @@ def fetch_nba(today: dt.date):
     return rows if rows else None
 
 
-def run(repo: Path, now: dt.datetime, window: int, fetchers: dict | None = None) -> dict:
+def read_feed(repo: Path) -> dict:
+    try:
+        d = json.loads((repo / "pregame.json").read_text())
+        if (isinstance(d, dict) and isinstance(d.get("checks"), list)
+                and all(isinstance(c, dict) and "game" in c and "pick" in c for c in d["checks"])):
+            return d
+    except (OSError, ValueError):
+        pass
+    return {"checks": []}
+
+
+def valid_check(p: dict, checks: list, today: str, now: dt.datetime, window: int = 45) -> tuple[bool, str]:
+    """Whether a pick has a successful check made before tip, within the recheck window."""
+    tip = _ts(p.get("tip_time"))
+    if tip is None:
+        return False, "missing"
+    for c in reversed(checks):
+        if not isinstance(c, dict):
+            continue
+        if (c.get("date") != today or c.get("game") != p.get("game") or c.get("pick") != p.get("pick")
+                or str(c.get("sport", "")).upper() != str(p.get("sport", "")).upper()):
+            continue
+        if _ts(c.get("tip_time")) != tip:
+            continue
+        if str(c.get("reason", "")).lower().startswith("recheck could not reach"):
+            return False, str(c["reason"])
+        try:
+            clock = dt.datetime.strptime(str(c.get("checked_at", "")), "%I:%M %p PT").time()
+            checked = dt.datetime.combine(dt.date.fromisoformat(today), clock, tzinfo=PT)
+        except ValueError:
+            return False, "invalid check time"
+        # checked_at is stored to the minute.
+        if (checked > now.astimezone(PT) or checked > tip
+                or checked + dt.timedelta(minutes=1) < tip - dt.timedelta(minutes=window)):
+            return False, "check is outside the pregame window"
+        return True, ""
+    return False, "missing"
+
+
+def run(repo: Path, now: dt.datetime, window: int, fetchers: dict | None = None, only_needed: bool = False) -> dict:
     picks = json.loads((repo / "picks.json").read_text())
     out_path = repo / "pregame.json"
-    try:
-        old = json.loads(out_path.read_text())
-    except Exception:
-        old = {"checks": []}
+    old = read_feed(repo)
     today = now.astimezone(PT).date().isoformat()
     keep = {(c["game"], c["pick"]): c for c in old.get("checks", []) if c.get("date") == today}
     due = due_picks(picks, now, window)
+    if only_needed:
+        due = [p for p in due if str(picks.get("date")) == today
+               and not valid_check(p, old["checks"], today, now, window)[0]]
     fetchers = fetchers or {}
     if due:
         inj = {_norm(g.get("game", "")): g for g in baseline_injuries(repo).get("games", [])}
@@ -225,7 +265,7 @@ def run(repo: Path, now: dt.datetime, window: int, fetchers: dict | None = None)
     # Refresh the timestamp at least once per Pacific day even when there is nothing to check, so an empty
     # pregame.json does not look abandoned (it stayed at Dec 15 while checks were empty).
     new_day = _day(old.get("updated_at")) != today
-    if due or not out_path.exists() or old.get("checks") != doc["checks"] or new_day:
+    if due or not out_path.exists() or old.get("checks") != doc["checks"] or new_day or not old.get("updated_at"):
         _atomic_write(out_path, json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
     return doc
 
@@ -235,6 +275,7 @@ def main() -> int:
     ap.add_argument("--repo", default=os.environ.get("BE_DATA_REPO", "/workspace/bettingedge-data-repo"))
     ap.add_argument("--window", type=int, default=45)
     ap.add_argument("--due", action="store_true")
+    ap.add_argument("--if-needed", action="store_true", help="fallback: daily refresh and only missing or failed checks")
     a = ap.parse_args()
     repo, now = Path(a.repo), dt.datetime.now(dt.timezone.utc)
     if a.due:
@@ -244,24 +285,21 @@ def main() -> int:
             picks = {}
         today = now.astimezone(PT).date().isoformat()
         n = len(due_picks(picks, now, a.window)) if str(picks.get("date")) == today else 0
-        # also clear yesterday's checks once a day (cheap): run when pregame.json is from another day
-        try:
-            pg = json.loads((repo / "pregame.json").read_text())
-            stale = bool(pg.get("checks")) and any(c.get("date") != today for c in pg["checks"])
-            try:
-                pg_day = dt.datetime.fromisoformat(str(pg.get("updated_at", "")).replace("Z", "+00:00")).astimezone(PT).date().isoformat()
-            except ValueError:
-                pg_day = None
-            stale = stale or pg_day != today
-        except Exception:
-            stale = False
+        # also clear yesterday's checks once a day, or repair a missing/corrupt feed
+        pg = read_feed(repo)
+        stale = any(c.get("date") != today for c in pg["checks"])
+        updated = _ts(pg.get("updated_at"))
+        stale = stale or updated is None or updated.astimezone(PT).date().isoformat() != today
         flag = "true" if (n or stale) else "false"
         print(f"run={flag} ({n} NBA/NHL picks tip within {a.window} min)")
         if os.environ.get("GITHUB_OUTPUT"):
             with open(os.environ["GITHUB_OUTPUT"], "a") as f:
                 f.write(f"run={flag}\n")
         return 0
-    doc = run(repo, now, a.window)
+    doc = run(repo, now, a.window, only_needed=a.if_needed)
+    if a.if_needed:
+        print(f"pregame fallback: {len(doc['checks'])} check(s)")
+        return 0
     for c in doc["checks"]:
         print(f"{c['status']:10} {c['sport']} {c['game']}: {c['pick']} | {c['reason']}")
     if not doc["checks"]:

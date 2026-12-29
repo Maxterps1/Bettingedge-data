@@ -347,16 +347,63 @@ def check_learning(items):
     if not p.exists():
         add(items, "INFO", "learning", "no self-learning run yet (history/learned_rules.json is written by the weekly retune)")
         return
+    from zoneinfo import ZoneInfo
+    today = NOW.astimezone(ZoneInfo("America/Los_Angeles")).date()
     try:
         d = json.loads(p.read_text())
-        age = (NOW.date() - dt.date.fromisoformat(str(d.get("updated")))).days
+        updated = dt.date.fromisoformat(str(d.get("updated")))
+        age = (today - updated).days
     except Exception as e:
         add(items, "WARN", "learning", f"learned_rules.json unreadable: {e!r}")
         return
-    if age > LEARN_MAX_DAYS:
-        add(items, "WARN", "learning", f"self-learning last ran {age} days ago (weekly expected)")
+    detail = ""
+    weekly_problem = False
+    try:
+        weekly = json.loads((ROOT / "history" / "weekly_retune_status.json").read_text())
+    except Exception:
+        weekly = {}
+    if isinstance(weekly, dict) and weekly.get("mode") == "apply":
+        step = next((s for s in weekly.get("steps") or [] if isinstance(s, dict) and s.get("step") == "learn"), None)
+        asof = str(weekly.get("asof") or "")
+        if step and asof:
+            who = f"weekly retune on {asof} ({weekly.get('runner', 'unknown runner')})"
+            if step.get("exit") != 0:
+                detail = f"; the {who} failed its learning step (exit {step.get('exit')})"
+                weekly_problem = True
+            elif asof > updated.isoformat():
+                detail = f"; the {who} reported a successful learning step, but its result is not in the saved learned rules"
+                weekly_problem = True
+            else:
+                detail = f"; the {who} completed its learning step"
+    if age > LEARN_MAX_DAYS or weekly_problem:
+        add(items, "WARN", "learning", f"saved self-learning rules last updated {updated.isoformat()}, {age} days ago (weekly expected){detail}")
+    elif detail:
+        add(items, "INFO", "learning", f"saved self-learning rules updated {updated.isoformat()}{detail}")
+    fit = ROOT / "history" / "calibration_fit.json"
+    if fit.exists():
+        try:
+            fitted = dt.date.fromisoformat(str(json.loads(fit.read_text()).get("fitted_at"))[:10])
+            fit_age = (today - fitted).days
+            if fit_age > LEARN_MAX_DAYS:
+                add(items, "WARN", "calibration", f"saved probability calibration was last fitted {fitted.isoformat()}, {fit_age} days ago (weekly expected)")
+        except Exception as e:
+            add(items, "WARN", "calibration", f"history/calibration_fit.json unreadable: {e!r}")
     n_ad, n_pr = len(d.get("adopted") or {}), len(d.get("probation") or {})
     add(items, "INFO", "learning", f"self-learning: {n_ad} adopted rule(s), {n_pr} on probation, {d.get('n_plays')} graded plays")
+
+
+def check_pregame(repo: Path, items):
+    try:
+        sys.path.insert(0, str(ROOT))
+        import manifest
+        issues = manifest.pregame_issues(repo, NOW)
+        for issue in issues:
+            add(items, "WARN", "feed", f"pregame.json: {issue}")
+        if not issues:
+            d = json.loads((repo / "pregame.json").read_text())
+            add(items, "INFO", "feed", f"pregame.json: current ({len(d.get('checks') or [])} check(s); daily reset plus NBA/NHL checks before tip)")
+    except Exception as e:
+        add(items, "WARN", "feed", f"pregame.json check failed: {e!r}")
 
 
 def actions_streaks(runs: list[dict]) -> dict:
@@ -418,6 +465,7 @@ def main():
     check_calibration(items)
     check_monitor(items)
     check_learning(items)
+    check_pregame(repo, items)
     check_actions(items)
     order = {"CRITICAL": 0, "WARN": 1, "INFO": 2}
     items.sort(key=lambda i: order[i["level"]])

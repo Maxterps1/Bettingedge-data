@@ -19,6 +19,7 @@ from .teamnames import clean_team_name
 log = logging.getLogger("data")
 ESPN = "https://site.api.espn.com/apis/site/v2/sports"
 TZ = ZoneInfo(LOCAL_TZ)
+_PARSED_DAYS: dict = {}
 
 
 def _daterange(start: str, end: str):
@@ -108,16 +109,76 @@ def fetch_games(sport: str, start: str, end: str, today: dt.date | None = None, 
         age = None if d < today - dt.timedelta(days=1) else 600
         return get_json(url, f"espn_{sport}_sb", max_age_s=age, source=f"ESPN {sport} scoreboard")
 
-    with ThreadPoolExecutor(8) as ex:
-        payloads = list(ex.map(one, dates))
+    from . import run_cache
+    rc = run_cache.active()
     rows = []
-    for p in payloads:
-        if not p:
-            continue
-        for e in p.get("events", []):
-            r = parse_event(sport, e)
-            if r:
-                rows.append(r)
+    if rc is None:
+        with ThreadPoolExecutor(8) as ex:
+            payloads = list(ex.map(one, dates))
+        for p in payloads:
+            if not p:
+                continue
+            for e in p.get("events", []):
+                r = parse_event(sport, e)
+                if r:
+                    rows.append(r)
+    else:
+        # Parse each sport/day scoreboard once per run; other horizons reuse those parsed rows.
+        import pickle
+        import os as _os
+        import threading
+        store = rc / f"parsed-espn-{sport}.data"
+        local_key = (str(rc), sport)
+        saved = {"days": {}, "failures": []}
+        try:
+            if store.exists():
+                st = store.stat()
+                stamp = (st.st_mtime_ns, st.st_size)
+                local = _PARSED_DAYS.get(local_key)
+                if local is not None and local[0] == stamp:
+                    saved = local[1]
+                else:
+                    with open(store, "rb") as f:
+                        saved = pickle.load(f)
+                    _PARSED_DAYS[local_key] = (stamp, saved)
+        except Exception as e:
+            log.warning("parsed scoreboard cache read failed: %r", e)
+            saved = {"days": {}, "failures": []}
+        day_store = saved["days"]
+        missing = [d for d in dates if (today.isoformat(), d.isoformat()) not in day_store]
+        for failure in saved["failures"]:
+            if failure not in FAILURES:
+                FAILURES.append(failure)
+        if missing:
+            n0 = len(FAILURES)
+            with ThreadPoolExecutor(8) as ex:
+                payloads = list(ex.map(one, missing))
+            for d, p in zip(missing, payloads):
+                parsed = []
+                if p:
+                    for e in p.get("events", []):
+                        r = parse_event(sport, e)
+                        if r:
+                            parsed.append(r)
+                day_store[(today.isoformat(), d.isoformat())] = parsed
+            for failure in FAILURES[n0:]:
+                if failure not in saved["failures"]:
+                    saved["failures"].append(failure)
+            try:
+                tmp = store.with_name(f"{store.name}.{_os.getpid()}.{threading.get_ident()}.tmp")
+                with open(tmp, "wb") as f:
+                    pickle.dump(saved, f, protocol=pickle.HIGHEST_PROTOCOL)
+                _os.replace(tmp, store)
+                st = store.stat()
+                # Keep only the current run in memory.
+                for old_key in list(_PARSED_DAYS):
+                    if old_key[0] != str(rc):
+                        _PARSED_DAYS.pop(old_key, None)
+                _PARSED_DAYS[local_key] = ((st.st_mtime_ns, st.st_size), saved)
+            except Exception as e:
+                log.warning("parsed scoreboard cache write failed: %r", e)
+        for d in dates:
+            rows.extend(dict(r) for r in day_store[(today.isoformat(), d.isoformat())])
     df = pd.DataFrame(rows)
     if df.empty:
         return df
@@ -322,5 +383,12 @@ def espn_bpi_home_win(sport: str, game_id: str) -> float | None:
 
 # One load per daily run, shared by the daily run and its child processes.
 from .run_cache import shared as _shared_run
-fetch_games = _shared_run(fetch_games)
+def _games_cache_args(a):
+    today = a["today"] or dt.datetime.now(TZ).date()
+    a["today"] = today
+    a["end"] = min(a["end"], (today + dt.timedelta(days=a["ahead"])).isoformat())
+    a.pop("ahead", None)
+    return a
+
+fetch_games = _shared_run(fetch_games, normalize=_games_cache_args)
 fetch_historical_lines = _shared_run(fetch_historical_lines)

@@ -14,6 +14,11 @@ FEEDS="games.json football_week.json lookahead.json odds_check.json injuries.jso
 STATE="engine/state_stamp.json engine/history/tracking.sqlite engine/bets/bets.sqlite engine/bets/ufc_paper.json engine/alerts/bet_alerts_log.json engine/alerts/bet_alerts_state.json engine/alerts/sent_state.json engine/alerts/totals_leans_log.json engine/alerts/totals_spotlight_log.json engine/alerts/props_under_log.json engine/alerts/push_log.json engine/alerts/source_health_state.json engine/history/backup_lines.json.gz engine/history/source_status.json engine/history/last_coverage.json engine/history/playbook.json engine/history/pick_gates_last.json engine/history/trials_state.json engine/history/spotlight_trial_state.json engine/history/pinnacle_anchor.json engine/history/book_intel.json engine/history/player_value.json engine/history/weak_markets.json engine/picks-log engine/history/sharp_lines.sqlite engine/history/trial_model_log.sqlite engine/history/pick_signals.sqlite engine/history/trial_shadow.csv"
 # weekly retune backup only: its outputs (model parameters, changelog, decision log, last-run status)
 [ "$JOB" = "weekly-retune" ] && STATE="$STATE engine/calibration.json engine/CHANGELOG.md engine/history/retune_log.jsonl engine/history/weekly_retune_status.json engine/history/move_samples_backfill.jsonl"
+# 2026-12-29: persist the remaining shared state. Dec 20 and Dec 27 backup retunes computed learning results,
+# but those results were discarded because these files were not committed.
+STATE="$STATE engine/history/learned_rules.json engine/history/learn_log.jsonl engine/history/market_rules.json engine/history/trial_log.jsonl engine/history/calibration_fit.json engine/history/calibration_block.json engine/history/totals_lean_rules.json engine/history/spotlight_rules.json"
+# Derived from the committed sharp-lines database; save it on daily runs to limit repository growth.
+case "$JOB" in nightly|midnight|weekly-retune) STATE="$STATE engine/history/odds_api_tracking.json";; esac
 FORCED="${LOCKSAI_FORCE:-false}"
 MODE=$(python3 -c "import json;print(json.load(open('control.json')).get('actions_mode','auto'))" 2>/dev/null || echo auto)
 START=$(git rev-parse HEAD)
@@ -23,6 +28,10 @@ git fetch -q origin main || true
 python engine/ci/guard_feeds.py --ref origin/main --repo . || true
 (cd engine && timeout 120 python -m betting_model.top10 --repo ..) || echo "Top 10 refresh failed (continuing)"
 STATE="$STATE engine/history/top10_shared.json.gz"
+# Fallback for the separately scheduled pregame job: daily refresh or a missing pregame check.
+if [ "$MODE" != "off" ] && [ -e pregame.json ]; then
+  timeout 120 python engine/pregame_recheck.py --repo . --if-needed || echo "pregame fallback failed (manifest will report feed freshness)"
+fi
 python engine/manifest.py --repo . || exit 1
 python engine/ci/validate_feeds.py --repo . || { echo "feed validation failed: nothing committed"; exit 1; }
 git config user.name "locksAI bot"

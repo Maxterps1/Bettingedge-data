@@ -25,6 +25,10 @@ case " $FEEDS " in *" games.json "*)
   REPO_ABS="$(cd "$REPO" && pwd)"
   (cd "$BM" && timeout 120 python3 -m betting_model.top10 --repo "$REPO_ABS") || echo "box_push: Top 10 refresh failed (continuing)";;
 esac
+if [ -e pregame.json ]; then
+  timeout 120 python3 "$BM/pregame_recheck.py" --repo "$REPO" --if-needed || echo "box_push: pregame fallback failed (manifest will report feed freshness)"
+  case " $FEEDS " in *" pregame.json "*) ;; *) FEEDS="$FEEDS pregame.json";; esac
+fi
 python3 "$BM/manifest.py" --repo "$REPO"
 python3 "$BM/ci/validate_feeds.py" --repo "$REPO" >/dev/null || { echo "box_push: feed validation failed, nothing committed"; exit 1; }
 for f in $FEEDS status.json manifest.json; do [ -e "$f" ] && git add -- "$f"; done

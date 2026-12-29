@@ -48,7 +48,7 @@ PT = ZoneInfo("America/Los_Angeles")
 DAY_LISTS = {"games": ["games"], "football_week": ["games"]}
 
 FEEDS = ["games", "football_week", "lookahead", "odds_check", "injuries", "player_props", "model", "ufc", "moves", "public",
-         "results", "health", "picks"]
+         "results", "health", "picks", "pregame"]
 SPORT_LISTS = {"games": ["games"], "football_week": ["games"], "lookahead": ["games", "ufc"], "public": ["games"], "model": ["flags"],
                "moves": ["moves", "opening_value"]}
 
