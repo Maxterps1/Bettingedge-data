@@ -317,6 +317,10 @@ def build(repo: Path | str, now: dt.datetime | None = None, model_run: pd.DataFr
     inj_by = {bb.norm(g.get("game", "")): g for g in (docs.get("injuries") or {}).get("games", [])}
 
     # Load shared source data once for the whole slate. No network or paid API calls here.
+    previous_kenpom = {}
+    for old_play in ((docs.get("games") or {}).get("top10") or {}).get("plays", []) or []:
+        if isinstance(old_play, dict) and old_play.get("kenpom"):
+            previous_kenpom[(txt(old_play.get("sport")).upper(), txt(old_play.get("game")), txt(old_play.get("selection")))] = txt(old_play.get("kenpom"))
     kp_doc = kenpom.cached()
     kp_age = kenpom.age_h(kp_doc) if kp_doc else None
     kp_teams = kp_doc.get("teams") or {}
@@ -449,6 +453,10 @@ def build(repo: Path | str, now: dt.datetime | None = None, model_run: pd.DataFr
             if value and value not in signals:
                 signals.append(value)
 
+        if not kp_note and sp == "ncaab" and not kp_teams:
+            # GitHub Actions has no saved KenPom ratings file. Keep the comparison text already published for this
+            # same play instead of dropping it; no raw ratings are published.
+            kp_note = previous_kenpom.get((sp.upper(), txt(g.get("game")), clean(selection(r))), "")
         play = {
             "sport": sp.upper(), "game": txt(g.get("game")),
             "tip_time": tip.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") if tip else "",

@@ -122,6 +122,30 @@ def checked_at_text(when=None) -> str:
     return t.strftime("%-I:%M %p PT")
 
 
+def clamp_checked_at(doc: dict) -> dict:
+    """A pick cannot have been checked after the file that contains it was written.
+
+    The Dec 29 midnight card was saved at 12:21 AM PT with checked_at "12:30 AM PT" (the scheduled slot,
+    not the actual check). For newly written cards, replace a later checked_at with the file's updated_at.
+    """
+    try:
+        written = dt.datetime.fromisoformat(str(doc.get("updated_at", "")).replace("Z", "+00:00")).astimezone(TZ)
+    except ValueError:
+        return doc
+    for p in doc.get("picks") or []:
+        if not isinstance(p, dict):
+            continue
+        raw = str(p.get("checked_at") or "")
+        try:
+            checked = dt.datetime.strptime(raw.replace(" PT", "").strip(), "%I:%M %p").time()
+        except ValueError:
+            continue
+        checked_dt = written.replace(hour=checked.hour, minute=checked.minute, second=0, microsecond=0)
+        if checked_dt > written + dt.timedelta(minutes=1):
+            p["checked_at"] = checked_at_text(written)
+    return doc
+
+
 def tip_time(start_utc) -> str | None:
     """ISO 8601 in Pacific time with offset, e.g. 2026-12-03T19:00:00-08:00."""
     try:

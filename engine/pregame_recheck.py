@@ -217,7 +217,15 @@ def run(repo: Path, now: dt.datetime, window: int, fetchers: dict | None = None)
                                             "checked_at": now.astimezone(PT).strftime("%-I:%M %p PT")}
     doc = {"updated_at": now.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
            "checks": sorted(keep.values(), key=lambda c: c["tip_time"])[:60]}
-    if due or not out_path.exists() or old.get("checks") != doc["checks"]:
+    def _day(stamp):
+        try:
+            return dt.datetime.fromisoformat(str(stamp).replace("Z", "+00:00")).astimezone(PT).date().isoformat()
+        except ValueError:
+            return None
+    # Refresh the timestamp at least once per Pacific day even when there is nothing to check, so an empty
+    # pregame.json does not look abandoned (it stayed at Dec 15 while checks were empty).
+    new_day = _day(old.get("updated_at")) != today
+    if due or not out_path.exists() or old.get("checks") != doc["checks"] or new_day:
         _atomic_write(out_path, json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
     return doc
 
@@ -238,8 +246,13 @@ def main() -> int:
         n = len(due_picks(picks, now, a.window)) if str(picks.get("date")) == today else 0
         # also clear yesterday's checks once a day (cheap): run when pregame.json is from another day
         try:
-            stale = json.loads((repo / "pregame.json").read_text()).get("checks") and \
-                any(c.get("date") != today for c in json.loads((repo / "pregame.json").read_text())["checks"])
+            pg = json.loads((repo / "pregame.json").read_text())
+            stale = bool(pg.get("checks")) and any(c.get("date") != today for c in pg["checks"])
+            try:
+                pg_day = dt.datetime.fromisoformat(str(pg.get("updated_at", "")).replace("Z", "+00:00")).astimezone(PT).date().isoformat()
+            except ValueError:
+                pg_day = None
+            stale = stale or pg_day != today
         except Exception:
             stale = False
         flag = "true" if (n or stale) else "false"

@@ -121,8 +121,8 @@ def _status(s: dict, name: str = "") -> tuple[str, str]:
         return "down", "no successful fetch recorded yet"
     if failed_last:
         short, why = _short_source(name), failure_phrase(s.get("last_error", ""))
-        if age_h < CACHED_FALLBACK_FRESH_H:   # cached fallback worked and the saved copy is fresh: show ok
-            return "ok", f"{short} {why}; using the last saved copy"
+        if age_h < CACHED_FALLBACK_FRESH_H:   # saved copy is fresh, but the source itself failed its latest fetch
+            return "degraded", f"{short} {why}; using the last saved copy"
         return "down", f"{short} {why}; the last saved copy is more than a day old"
     if age_h > 36:
         return "degraded", "not refreshed in the last 36 hours"
@@ -155,7 +155,7 @@ def _apply_fallback_notes(sources: list[dict]) -> None:
                 latest = dt.date.fromisoformat(latest).strftime("%b %-d")
             except ValueError:
                 pass
-            row["status"] = "ok"
+            row["status"] = "degraded"
             row["note"] = _clean(f"ESPN fallback active: NBA pace and efficiency computed from ESPN box scores "
                                  f"({fb.get('teams', 0)} teams, {fb.get('games', 0)} games, latest {latest}; built {when}) "
                                  "while stats.nba.com is not responding")
@@ -166,7 +166,7 @@ def _apply_fallback_notes(sources: list[dict]) -> None:
         bb = backup_state()
         row = by.get("BartTorvik T-Rank")
         if row is not None and bb.get("active") and time_fresh(bb.get("built_at"), 12):
-            row["status"] = "ok"
+            row["status"] = "degraded"
             row["note"] = _clean(bb.get("note") or "Backup college ratings in use while BartTorvik is unavailable")
     except Exception:
         pass
@@ -176,7 +176,7 @@ def _apply_fallback_notes(sources: list[dict]) -> None:
         row = by.get("Action Network player props page")
         if row is not None and pf.get("fanduel_lines") and time_fresh(pf.get("built_at"), 12) \
                 and (row["status"] != "ok" or pf.get("an_problem")):
-            row["status"] = "ok"
+            row["status"] = "degraded"
             row["note"] = _clean(f"FanDuel direct is supplying player prop lines ({pf['fanduel_lines']} lines this run)"
                                  + ("; the Action Network props page " + pf["an_problem"] if pf.get("an_problem") else ""))
     except Exception:

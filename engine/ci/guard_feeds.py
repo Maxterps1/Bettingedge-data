@@ -308,7 +308,7 @@ def fix_source_notes(new: dict, now: dt.datetime) -> bool:
         short = _short_source(s.get("name", ""))
         age_h = saved_copy_age_h(s.get("last_ok", ""), now)
         if cached_fallback and age_h is not None and -24 <= age_h < CACHED_FALLBACK_FRESH_H:
-            s["status"] = "ok"
+            s["status"] = "degraded"   # the saved copy is usable, but the source itself failed: do not report ok
             s["note"] = f"{short} {failure_phrase(err)}; using the last saved copy"
         elif cached_fallback:
             s["status"] = "down"

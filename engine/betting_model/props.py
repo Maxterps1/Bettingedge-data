@@ -111,14 +111,14 @@ def an_lines(sport: str, stat: str, date: dt.date) -> tuple[dict, str]:
     url = f"https://www.actionnetwork.com/{page}"
     try:
         m = None
-        for attempt in range(2):   # one retry: a single refused or empty answer blanked a whole sport's lines (Dec 9)
+        for attempt in range(3):   # retries: a single refused or empty answer blanked a whole sport's lines (Dec 9)
             r = requests.get(url, headers=UA, timeout=25)
             m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', r.text, re.S) if r.status_code == 200 else None
             if m:
                 break
-            if attempt == 0:
+            if attempt < 2:
                 import time
-                time.sleep(3)
+                time.sleep(3 * (attempt + 1))
         if not m:
             FAILURES.append({"source": "Action Network props page", "url": url, "error": f"HTTP {r.status_code} or no data"})
             return {}, "prop page unavailable"

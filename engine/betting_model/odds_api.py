@@ -398,7 +398,8 @@ def parse_response(data) -> list:
 
 # ------------------------------------------------------------------------------------------- fetching
 def fetch_sport(sport: str, ttl_min: float = TTL_MIN, force: bool = False, budget_path: Path | None = None,
-                latest_path: Path | None = None, getter=None, cap: int | None = None) -> dict:
+                latest_path: Path | None = None, getter=None, cap: int | None = None,
+                now: dt.datetime | None = None, allow_probe: bool = True) -> dict:
     """{'sport', 'events': [...], 'source': 'cache'|'live'|'none', 'note'}. Never raises."""
     bp, lp = Path(budget_path or BUDGET), Path(latest_path or LATEST)
     b = budget(bp)
@@ -412,8 +413,8 @@ def fetch_sport(sport: str, ttl_min: float = TTL_MIN, force: bool = False, budge
                 "note": "not_configured"}
     eff_cap = daily_cap(b) if cap is None else cap
     ok, why = can_spend(b, cap=eff_cap)
-    if not ok and needs_recovery_probe(b):
-        pr = probe_quota(b, budget_path=bp, getter=getter)
+    if not ok and allow_probe and needs_recovery_probe(b, now):
+        pr = probe_quota(b, budget_path=bp, getter=getter, now=now)
         if pr.get("recovered"):
             eff_cap = daily_cap(b)
             ok, why = can_spend(b, cap=eff_cap)
@@ -562,7 +563,8 @@ def refresh(sports: list | None = None, ttl_min: float = TTL_MIN, store_rows: bo
                                     f"({bb.get('daily_used', 0)} used, morning limit {morning_limit} of {cap})")
         if res is None:
             try:
-                res = fetch_sport(sp, ttl_min=ttl_min, budget_path=bp, latest_path=lp, getter=getter, cap=cap)
+                res = fetch_sport(sp, ttl_min=ttl_min, budget_path=bp, latest_path=lp, getter=getter, cap=cap,
+                                  now=now_pt, allow_probe=probe_res is None)
             except Exception as e:
                 res = {"sport": sp, "events": [], "source": "none", "note": f"error ({type(e).__name__})"}
         results[sp] = res

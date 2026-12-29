@@ -102,7 +102,7 @@ def test_push_when_box_quiet_payload_format(tmp_path, alerts_dir):
     assert res["pushed"] == 1
     url, body, h = http.calls[0]
     assert url == "https://ntfy.sh/" + TOPIC
-    assert h["Title"].startswith("BET ALERT") and h["Priority"] == "high" and h["Click"] == "https://bettingedge.grok.me"
+    assert h["Title"].startswith("BET ALERT") and h["Priority"] == "high" and h["Click"] == "https://locksai.app"
     for part in ("Morgan State Bears at George Mason Patriots", "Tip: Tue Dec 8, 4:00 PM PT", "Morgan State Bears +28.5",
                  "-108", "FanDuel", "Why:", "Confidence: Low-medium", "no guarantee"):
         assert part in body

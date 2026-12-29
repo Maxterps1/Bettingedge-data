@@ -141,10 +141,23 @@ def fetch_players(season_year: int = SEASON_YEAR, getter=None, force: bool = Fal
         if getter is None:
             import requests
             getter = lambda url: requests.get(url, headers=UA, timeout=40)
-        resp = getter(URL.format(year=season_year))
-        code = getattr(resp, "status_code", 0)
-        body = getattr(resp, "text", "") or ""
-        rows = parse_csv(body, season_year) if code == 200 else []
+        rows = []
+        code = 0
+        for attempt in range(3):   # brief blocks are common from cloud runners; retry with a short backoff
+            try:
+                resp = getter(URL.format(year=season_year))
+                code = getattr(resp, "status_code", 0)
+                body = getattr(resp, "text", "") or ""
+                rows = parse_csv(body, season_year) if code == 200 else []
+            except Exception as e:
+                if attempt == 2:
+                    raise
+                rows = []
+            if rows and len(rows) >= 1000:
+                break
+            if attempt < 2:
+                import time
+                time.sleep(2.0 * (attempt + 1))
         if rows and len(rows) >= 1000:
             DIR.mkdir(parents=True, exist_ok=True)
             with gzip.open(_cache_file(season_year), "wt") as f:

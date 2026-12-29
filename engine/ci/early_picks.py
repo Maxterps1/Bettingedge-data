@@ -35,7 +35,7 @@ sys.path.insert(0, str(ROOT))
 
 import best_bets as bb  # noqa: E402
 from betting_model import market_rules, pick_gates, sharp, sizing  # noqa: E402
-from betting_model.feed import PICK_KEYS, cap_text, checked_at_text, plain, validate  # noqa: E402
+from betting_model.feed import PICK_KEYS, cap_text, checked_at_text, clamp_checked_at, plain, validate  # noqa: E402
 
 PT = ZoneInfo("America/Los_Angeles")
 SOURCE = "github-backup"
@@ -301,6 +301,7 @@ def main() -> int:
         return 0
     report: dict = {}
     doc = build(Path(a.repo), now, a.max, a.card, report=report)
+    doc = clamp_checked_at(doc)
     errs = validate("picks", doc)
     if errs:
         print("picks.json failed validation, not written:", errs)

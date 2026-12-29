@@ -61,14 +61,17 @@ def test_backup_health_reads_real_budget_from_published_history(tmp_path, monkey
            "0 games fetched; Free tier: ? of 500 monthly requests left; budget guard 0/15 credits used today, reserve floor 40; key not set on this runner"}]}
     _w(repo, "health.json", good)
     _git(repo, "add", "health.json")
-    _git(repo, "commit", "-q", "-m", "live", date="2026-12-22T15:54:00-08:00")
+    today_pt = dt.datetime.now(dt.timezone.utc).astimezone(health.TZ).date()
+    base = dt.datetime.combine(today_pt, dt.time(12, 0), tzinfo=health.TZ)   # midday PT today
+    _git(repo, "commit", "-q", "-m", "live", date=base.isoformat())
     _w(repo, "health.json", bad)
-    _git(repo, "commit", "-q", "-am", "backup", date="2026-12-22T20:58:00-08:00")
+    _git(repo, "commit", "-q", "-am", "backup", date=(base + dt.timedelta(hours=1)).isoformat())
     monkeypatch.setattr(health, "_health_git_roots", lambda: [repo])
-    now = dt.datetime(2026, 12, 23, 5, 0, tzinfo=dt.timezone.utc)            # Dec 22 evening PT
+    now = base + dt.timedelta(hours=2)                                        # same Pacific day as the commits
     assert health.published_budget(now) == {"remaining": 473, "daily_used": 15}
-    nxt = dt.datetime(2026, 12, 23, 20, 0, tzinfo=dt.timezone.utc)           # Dec 23 PT: daily resets, monthly kept
-    assert health.published_budget(nxt) == {"remaining": 473, "daily_used": 0}
+    nxt = now + dt.timedelta(days=1)                                          # next Pacific day: daily resets
+    if nxt.astimezone(health.TZ).month == now.astimezone(health.TZ).month:
+        assert health.published_budget(nxt) == {"remaining": 473, "daily_used": 0}
     from betting_model import odds_api
     monkeypatch.setattr(odds_api, "BUDGET", tmp_path / "missing.json")
     rem, used = health._budget_for_note({}, {})

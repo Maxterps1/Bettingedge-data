@@ -51,6 +51,18 @@ def export(repo: Path, db: Path | None = None, out: Path = FILE, now: dt.datetim
     with gzip.GzipFile(fileobj=buf, mode="wb", mtime=0) as g:      # mtime 0: same rows -> same bytes -> no commit
         g.write(json.dumps(doc, separators=(",", ":")).encode())
     out.parent.mkdir(parents=True, exist_ok=True)
+    # This gzip snapshot is rewritten on most backup commits and is most of the data repo's growth.
+    # Keep the previous export for up to 6 hours: it still holds the same rolling window, and the next
+    # export includes every row added meanwhile, so catch-up loses nothing.
+    if out.exists():
+        try:
+            prev = load(out)
+            prev_at = dt.datetime.fromisoformat(str(prev.get("exported_at", "")).replace("Z", "+00:00"))
+            if (now - prev_at).total_seconds() < 6 * 3600 and prev.get("since") == since_s:
+                return {"since": since_s, "cons": len(prev.get("cons") or []), "snaps": len(prev.get("snaps") or []),
+                        "skipped": "exported less than 6 hours ago"}
+        except Exception:
+            pass
     if not out.exists() or out.read_bytes() != buf.getvalue():
         out.write_bytes(buf.getvalue())
     return {"since": since_s, "cons": len(doc["cons"]), "snaps": len(doc["snaps"])}
