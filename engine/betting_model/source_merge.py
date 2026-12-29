@@ -253,6 +253,10 @@ def build(sport: str, d: dt.date, today: dt.date | None = None) -> list[dict]:
     today = today or d
     ang = _an_day(sport, d, today)
     es = espn_slate(sport, d)
+    # Use the board's names before matching, so all books join one game and one consensus is computed.
+    from .market_join import TEAM_ALIASES
+    ang = [{**a, "home": TEAM_ALIASES.get(a["home"], a["home"]),
+            "away": TEAM_ALIASES.get(a["away"], a["away"])} for a in ang]
     fd = fanduel.game_lines(sport) if sport in fanduel.PAGE else []
     sao = sao_splits(sport)
     # ESPN is the schedule of record (all D1 / league games, even without a line). Attach AN, then leftover AN games.
@@ -262,7 +266,7 @@ def build(sport: str, d: dt.date, today: dt.date | None = None) -> list[dict]:
         hit = next((i for i, a in enumerate(ang) if not used[i] and _sides_match(e, a)), None)
         if hit is not None:
             used[hit] = True
-            g = {**ang[hit], "start_utc": ang[hit].get("start_utc") or e["start_utc"],
+            g = {**ang[hit], "start_utc": e.get("start_utc") or ang[hit].get("start_utc", ""),
                  "home": e["home"], "away": e["away"],
                  "home_abbr": e.get("home_abbr") or ang[hit].get("home_abbr", ""),
                  "away_abbr": e.get("away_abbr") or ang[hit].get("away_abbr", ""),
@@ -429,12 +433,83 @@ def drop_swapped_duplicates(games: list[dict]) -> list[dict]:
     return [g for i, g in enumerate(games) if i not in drop]
 
 
+def _same_instant(a: str, b: str) -> bool:
+    try:
+        return dt.datetime.fromisoformat(a.replace("Z", "+00:00")) == dt.datetime.fromisoformat(b.replace("Z", "+00:00"))
+    except (ValueError, TypeError, AttributeError):
+        return a == b
+
+
+def reconcile_espn_schedule(games: list[dict], sport: str, espn: list[dict], d: dt.date, days: int = 2) -> list[dict]:
+    """Action Network can list a rescheduled game on a different day from ESPN (the schedule of record).
+    Move that Action Network-only row to ESPN's time, and merge copies of the same game."""
+    out = []
+    for original in games:
+        g = original
+        if original.get("sport") == sport.upper():
+            parts = _teams_of(original.get("game", ""))
+            if parts and "TBD" not in parts:
+                away, home = parts
+                matches = []
+                for e in espn:
+                    if _same_team(away, e["away"]) and _same_team(home, e["home"]):
+                        tip = _pt_iso(e.get("start_utc", ""))
+                        if tip and not any(_same_instant(tip, m) for m in matches):
+                            matches.append(tip)
+                if len(matches) == 1 and not _same_instant(original.get("tip_time", ""), matches[0]):
+                    a, b = tip_date(original.get("tip_time", "")), tip_date(matches[0])
+                    try:
+                        near = abs((dt.date.fromisoformat(a) - dt.date.fromisoformat(b)).days) <= 1
+                    except ValueError:
+                        near = False
+                    if near:
+                        if not in_slate_window(matches[0], d, days):
+                            continue
+                        g = {**original, "tip_time": matches[0]}
+        out.append(g)
+    return out
+
+
+def _teams_of(game: str):
+    parts = str(game).split(" at ")
+    return (parts[0].strip(), parts[1].strip()) if len(parts) == 2 else None
+
+
+def merge_same_game_rows(games: list[dict]) -> list[dict]:
+    """After correcting names and times, keep one row per sport, game and start, preserving every book's lines."""
+    out, index = [], {}
+    for original in games:
+        g = dict(original)
+        parts = _teams_of(g.get("game", ""))
+        key = (g.get("sport"), g.get("game"), g.get("tip_time"))
+        if not parts or "TBD" in parts or key not in index:
+            if parts and "TBD" not in parts:
+                index[key] = len(out)
+            out.append(g)
+            continue
+        i = index[key]
+        a = out[i]
+        base, other = (a, g) if _richness(a) >= _richness(g) else (g, a)
+        merged = dict(base)
+        lines = list(base.get("lines") or [])
+        have = {(l.get("book"), l.get("via")) for l in lines}
+        lines += [l for l in other.get("lines") or [] if (l.get("book"), l.get("via")) not in have]
+        merged["lines"] = lines
+        for f, v in other.items():
+            if not merged.get(f) and v:
+                merged[f] = v
+        merged["books_quoted"] = str(len({l.get("book") for l in lines})) if lines else str(
+            max(int(a.get("books_quoted") or 0), int(g.get("books_quoted") or 0)))
+        out[i] = merged
+    return out
+
+
 def document(sports=("nba", "nhl", "ncaab", "nfl", "ncaaf"), d: dt.date | None = None, days: int = 2) -> dict:
     """odds_check.json for the Pacific slate of `d` and the next day (default). Football payloads from Action
     Network cover the whole week; only games whose Pacific kickoff date is in the window are kept."""
     d = d or dt.datetime.now(PT).date()
     fetch_days = [d + dt.timedelta(days=i) for i in range(days)]
-    games, seen = [], set()
+    games, seen = [], {}
     for s in sports:
         for day in fetch_days:
             try:
@@ -447,9 +522,21 @@ def document(sports=("nba", "nhl", "ncaab", "nfl", "ncaaf"), d: dt.date | None =
                     continue
                 key = (g["sport"], g["game"], g["tip_time"])
                 if key in seen:
+                    i = seen[key]
+                    if not ("TBD" in g["game"].split(" at ")) and _richness(g) > _richness(games[i]):
+                        games[i] = g
                     continue
-                seen.add(key)
+                seen[key] = len(games)
                 games.append(g)
+    for s in sports:
+        schedule = []
+        for day in fetch_days:
+            try:
+                schedule.extend(espn_slate(s, day))   # cached by the fetch layer
+            except Exception as e:
+                FAILURES.append({"source": f"source_merge {s}", "url": "", "error": repr(e)[:80]})
+        games = reconcile_espn_schedule(games, s, schedule, d, days)
+    games = merge_same_game_rows(games)
     games = drop_swapped_duplicates(games)
     games.sort(key=lambda g: (g["tip_time"], g["sport"], g["game"]))
     return {"updated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "games": games}

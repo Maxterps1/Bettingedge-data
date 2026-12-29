@@ -423,6 +423,17 @@ def write_football_week(date: str, out_dir: Path, frame: pd.DataFrame | None = N
 
 
 def _finalize(out_dir):
+    _finalize_feeds(out_dir)
+    try:
+        from betting_model.results_feed import refresh_coverage
+        cov = refresh_coverage(Path(out_dir))
+        if cov is not None:
+            print("health coverage for final board:", cov["games_total"])
+    except Exception as e:
+        print(f"health coverage refresh skipped: {e!r}", file=sys.stderr)
+
+
+def _finalize_feeds(out_dir):
     try:
         from betting_model.feed import finalize_feeds
         print("finalized feeds:", finalize_feeds(Path(out_dir)))

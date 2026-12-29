@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+from pathlib import Path
 
 from .config import REPORTS, ROOT
 from .feed import now_utc_iso, plain
@@ -243,13 +244,78 @@ def coverage_from(snaps: list[dict], tilts: list[dict], games: list[dict] | None
         snaps_u, tilts_u = snaps, tilts
         note = (f"{n} games in the latest line snapshot (the games feed was not available). "
                 "The other counts use that same list.")
-    inj = sum(1 for t in tilts_u if t.get("n_notes", 0) > 0 or t.get("has_report"))
+    inj = sum(1 for t in tilts_u if (t.get("n_notes") or 0) > 0 or t.get("has_report"))
     return {"games_total": n,
             "games_with_injury_data": min(inj, n) if n else inj,
             "games_with_opening_line": sum(1 for s in snaps_u if s.get("open_spread_home") is not None or s.get("open_p_home")),
             "games_with_public_split": sum(1 for s in snaps_u if (s.get("spread_tickets_home") or s.get("ml_tickets_home"))),
             "games_with_goalie_or_lineup_info": sum(1 for t in tilts_u if t.get("goalie_info")),
             "note": note}
+
+
+def save_coverage_inputs(snaps: list[dict], tilts: list[dict], out_dir) -> None:
+    """Keep the minimal monitor inputs so coverage can be recomputed after the final today+tomorrow board is built."""
+    import json, time
+    from .config import CACHE
+
+    def value(v):
+        if v is None:
+            return None
+        if isinstance(v, (float,)) and v != v:
+            return None
+        if isinstance(v, (str, int, float, bool)):
+            return v
+        return str(v)
+
+    doc = {
+        "saved_at": time.time(),
+        "out_dir": str(Path(out_dir).resolve()),
+        "snaps": [{k: value(s.get(k)) for k in
+                   ("sport", "home", "away", "open_spread_home", "open_p_home", "spread_tickets_home", "ml_tickets_home")}
+                  for s in snaps],
+        "tilts": [{k: value(t.get(k)) for k in
+                   ("sport", "home", "home_name", "away", "away_name", "n_notes", "has_report", "goalie_info")}
+                  for t in tilts],
+    }
+    # Preserve which tilt fields were present: coverage_from uses home_name before home.
+    for raw, clean in zip(tilts, doc["tilts"]):
+        for k in ("home_name", "away_name"):
+            if k not in raw:
+                clean.pop(k, None)
+    Path(CACHE).mkdir(parents=True, exist_ok=True)
+    (Path(CACHE) / "coverage_inputs.json").write_text(json.dumps(doc))
+
+
+def refresh_coverage(out_dir) -> dict | None:
+    """Recompute health.json coverage for the final games.json board, without fetching any data."""
+    import json, os, time
+    from .config import CACHE, ROOT
+
+    out_dir = Path(out_dir)
+    cache = Path(CACHE) / "coverage_inputs.json"
+    hp, gp = out_dir / "health.json", out_dir / "games.json"
+    if not (cache.exists() and hp.exists() and gp.exists()):
+        return None
+    doc = json.loads(cache.read_text())
+    if doc.get("out_dir") != str(out_dir.resolve()) or time.time() - float(doc.get("saved_at") or 0) > 3600:
+        return None
+    board = json.loads(gp.read_text()).get("games", [])
+    if board:
+        cov = coverage_from(doc["snaps"], doc["tilts"], board)
+    else:
+        cov = {"games_total": 0, "games_with_injury_data": 0, "games_with_opening_line": 0,
+               "games_with_public_split": 0, "games_with_goalie_or_lineup_info": 0,
+               "note": "0 games on the board (today and tomorrow, Pacific). The other counts are how many of those games have each kind of data."}
+    h = json.loads(hp.read_text())
+    if h.get("coverage") != cov:
+        h["coverage"] = cov
+        tmp = hp.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps(h, indent=2, ensure_ascii=False) + "\n")
+        os.replace(tmp, hp)
+    from .feed import DEFAULT_DIR
+    if out_dir.resolve() == Path(DEFAULT_DIR).resolve():
+        (Path(ROOT) / "history" / "last_coverage.json").write_text(json.dumps(cov))
+    return cov
 
 
 def next_improvements() -> list[str]:

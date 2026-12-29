@@ -192,7 +192,9 @@ def _note_props(sport: str, stat: str, fd_n: int, an_n: int, an_note: str) -> No
         st = {"fanduel_lines": 0, "an_lines": 0, "an_problem": ""}
     st["fanduel_lines"] = int(st.get("fanduel_lines", 0)) + int(fd_n)
     st["an_lines"] = int(st.get("an_lines", 0)) + int(an_n)
-    if an_note and not st.get("an_problem"):
+    if an_note in ("prop page unavailable", "prop page error"):
+        st["an_problem"] = "did not respond"     # a real failure takes priority over a date that has not posted yet
+    elif an_note and not st.get("an_problem"):
         st["an_problem"] = {"prop page unavailable": "did not respond", "prop page error": "did not respond"}.get(
             an_note, "had not posted lines for this date yet" if "not posted" in an_note else "")
     st["built_at"] = time.time()

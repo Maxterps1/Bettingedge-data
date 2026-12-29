@@ -152,6 +152,8 @@ TEAM_ALIASES = {"Albany Great Danes": "UAlbany Great Danes",
                 # 2026-12-22: Action Network spellings that source_merge did not match to the ESPN game, so odds_check
                 # listed the same game twice (the board-name row kept only FanDuel/ESPN lines, the AN row had 8-9 books)
                 "North Carolina State Wolfpack": "NC State Wolfpack",
+                # 2026-12-29: keep Miami (FL) separate from Miami (OH) RedHawks
+                "Miami (FL) Hurricanes": "Miami Hurricanes",
                 "Delaware Fightin Blue Hens": "Delaware Blue Hens",
                 "West Virginia Tech": "WVU Tech Golden Bears",
                 # 2026-12-22 evening: Action Network spellings in public.json / moves.json that games.json spells
@@ -506,6 +508,83 @@ def fill_file(path: Path, odds_path: Path) -> dict | None:
     return stats
 
 
+def sync_current_markets(repo: Path, now=None) -> dict:
+    """Align displayed pregame market lines with a newer odds_check consensus.
+    Do not change started games, posted picks, or games matched only approximately."""
+    import datetime as dt
+    repo = Path(repo)
+    now = now or dt.datetime.now(dt.timezone.utc)
+    op = repo / "odds_check.json"
+    if not op.exists():
+        return {}
+
+    def parse(v):
+        try:
+            t = dt.datetime.fromisoformat(str(v).replace("Z", "+00:00"))
+            return t if t.tzinfo else None
+        except (ValueError, TypeError):
+            return None
+
+    odds = json.loads(op.read_text())
+    odds_at = parse(odds.get("updated_at"))
+    if odds_at is None:
+        return {}
+    index = {}
+    for o in odds.get("games", []):
+        t = _teams(o.get("game", ""))
+        if t and "TBD" not in t:
+            k = (str(o.get("sport", "")).upper(), frozenset(t))
+            index.setdefault(k, []).append(o)
+
+    stats = {}
+    for name in ("games.json", "football_week.json"):
+        p = repo / name
+        if not p.exists():
+            continue
+        doc = json.loads(p.read_text())
+        feed_at = parse(doc.get("updated_at"))
+        changed = 0
+        if feed_at is None or odds_at < feed_at:
+            stats[name] = 0
+            continue
+        for g in doc.get("games", []):
+            t = _teams(g.get("game", ""))
+            tip = parse(g.get("tip_time"))
+            if not t or "TBD" in t or tip is None or tip <= now:
+                continue
+            away, home = t
+            rows = [o for o in index.get((str(g.get("sport", "")).upper(), frozenset(t)), [])
+                    if parse(o.get("tip_time")) == tip]
+            if len(rows) != 1:
+                continue
+            o = rows[0]
+            try:
+                if int(o.get("books_quoted") or 0) <= 0:
+                    continue
+            except (ValueError, TypeError):
+                continue
+            sp = _spread_for_home(o.get("consensus_spread", ""), home, away)
+            tot = _num(o.get("consensus_total"))
+            row_changed = False
+            if sp is not None and _num(g.get("market_spread")) != sp:
+                g["market_spread"] = f"{sp:+.1f}"
+                g["agreement"] = _agreement(g)
+                row_changed = True
+            if tot is not None and _num(g.get("market_total")) != tot:
+                g["market_total"] = f"{tot:.1f}"
+                row_changed = True
+            if row_changed:
+                changed += 1
+        if changed:
+            _write(p, doc)
+        stats[name] = changed
+    if any(stats.values()):
+        from .feed import suppress_implausible_football_totals, refresh_extra_flags
+        suppress_implausible_football_totals(repo)
+        refresh_extra_flags(repo)
+    return stats
+
+
 def fill_repo(repo: Path) -> dict:
     repo = Path(repo)
     out = {}
@@ -518,6 +597,10 @@ def fill_repo(repo: Path) -> dict:
         out["orient"] = orient_to_board(repo)
     except Exception as e:
         out["orient"] = {"error": repr(e)[:160]}
+    try:
+        out["synced_current_markets"] = sync_current_markets(repo)
+    except Exception as e:
+        out["synced_current_markets"] = {"error": repr(e)[:160]}
     try:  # markets and names may have changed: recompute games.json edge_* and model.json totals_leans
         from .feed import refresh_edge_and_leans
         out["edge"] = refresh_edge_and_leans(repo)

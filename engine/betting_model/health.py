@@ -174,7 +174,11 @@ def _apply_fallback_notes(sources: list[dict]) -> None:
         from .fanduel import props_fallback_state
         pf = props_fallback_state()
         row = by.get("Action Network player props page")
-        if row is not None and pf.get("fanduel_lines") and time_fresh(pf.get("built_at"), 12) \
+        normal_partial = (row is not None and row["status"] == "ok" and pf.get("an_lines")
+                          and pf.get("an_problem") == "had not posted lines for this date yet")
+        if normal_partial:
+            row["note"] = _clean("Action Network is supplying player prop lines; some later dates have not posted lines yet")
+        elif row is not None and pf.get("fanduel_lines") and time_fresh(pf.get("built_at"), 12) \
                 and (row["status"] != "ok" or pf.get("an_problem")):
             row["status"] = "degraded"
             row["note"] = _clean(f"FanDuel direct is supplying player prop lines ({pf['fanduel_lines']} lines this run)"

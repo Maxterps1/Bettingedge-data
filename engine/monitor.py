@@ -631,6 +631,12 @@ def main():
         board = _load_board(Path(args.out))
         cov = coverage_from(snaps, tilts, board)
         (ROOT / "history" / "last_coverage.json").write_text(json.dumps(cov))
+        if not args.no_feed:
+            try:
+                from betting_model.results_feed import save_coverage_inputs
+                save_coverage_inputs(snaps, tilts, Path(args.out))
+            except Exception as e:
+                print(f"coverage inputs not saved: {type(e).__name__}")
         hdoc = health.build(cov, summ, next_improvements())
         if not args.no_feed:
             paths = write_extra(Path(args.out), {"moves": moves_doc, "public": public_doc, "health": hdoc})
