@@ -1,0 +1,67 @@
+# Lightweight daily KenPom fetch and encrypted sharing (0 Odds API credits).
+# Runs once a day even while the locksAI box is active, because kenpom.com refuses the box's login
+# while GitHub Actions runners can log in cleanly. Respects control.json actions_mode=off.
+name: "locksAI backup: daily KenPom refresh"
+
+on:
+  schedule:
+    - cron: "15 13 * * *"         # 05:15 PST / 06:15 PDT (before 8:30 AM PT checks and 9:00 AM PT picks)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: locksai-kenpom-daily
+  cancel-in-progress: false
+
+jobs:
+  kenpom-daily:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TZ: America/Los_Angeles
+      BE_DATA_REPO: ${{ github.workspace }}
+      KENPOM_EMAIL: ${{ secrets.KENPOM_EMAIL }}
+      KENPOM_PASSWORD: ${{ secrets.KENPOM_PASSWORD }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0 (pinned)
+        with:
+          fetch-depth: 5
+
+      - name: Check control.json (respect actions_mode=off)
+        id: ctrl
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          mode = "auto"
+          p = Path("control.json")
+          if p.exists():
+              try:
+                  mode = str(json.loads(p.read_text()).get("actions_mode", "auto")).lower()
+              except Exception:
+                  pass
+          out = os.environ.get("GITHUB_OUTPUT")
+          if out:
+              with open(out, "a") as f:
+                  f.write(f"run={'false' if mode == 'off' else 'true'}\n")
+          print(f"control.json actions_mode={mode}")
+          PY
+
+      - name: Set up Python
+        if: steps.ctrl.outputs.run == 'true'
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0 (pinned)
+        with:
+          python-version: "3.13"
+
+      - name: Install minimal dependencies
+        if: steps.ctrl.outputs.run == 'true'
+        run: pip install -q requests beautifulsoup4 lxml curl_cffi
+
+      - name: Fetch KenPom ratings and publish encrypted shared copy
+        if: steps.ctrl.outputs.run == 'true'
+        run: |
+          cd engine
+          python3 -c "from betting_model import kenpom; teams = kenpom.load_ratings(force=True); print('KenPom teams:', len(teams), 'status:', kenpom.status().get('state'))"
+          python3 ci/publish_kenpom.py ..
