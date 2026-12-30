@@ -121,7 +121,7 @@ def record_label(summ: dict) -> str:
     if summ.get("overlap_plays"):
         n_ov = int(summ["overlap_plays"])
         txt += f" {n_ov} flagged {'play bets' if n_ov == 1 else 'plays bet'} the same side as a daily pick, so {'it appears' if n_ov == 1 else 'they appear'} in both lists."
-    txt += " Move and opening-line signals are alerts, not bets, and bet alerts have their own record; neither is in this record. Totals leans are unproven and tracked on their own too."
+    txt += " Move and opening-line signals are alerts, not bets. Bet alerts have their own record, and neither is part of this one. Totals leans are unproven and tracked on their own too."
     return _clean(txt)
 
 
@@ -209,34 +209,69 @@ def build_market_groups() -> dict:
         return out
     try:
         con = sqlite3.connect(db)
-        rows = con.execute(
-            "SELECT source, market, result, units, clv FROM tracked "
+        con.row_factory = sqlite3.Row
+        rows = [dict(x) for x in con.execute(
+            "SELECT * FROM tracked "
             "WHERE source IN ('daily_pick', 'locksai_flag') AND result IN ('W', 'L', 'P')"
-        ).fetchall()
+        ).fetchall()]
         con.close()
     except Exception:
         return out
+    from .clv import row_clv_ev_pct
+    import statistics as _st
     buckets: dict[tuple[str, str], list] = {}
-    for src, mkt, res, u, clv in rows:
+    for row in rows:
+        src, mkt, res, u, clv = row.get("source"), row.get("market"), row.get("result"), row.get("units"), row.get("clv")
         cat = "daily_picks" if src == "daily_pick" else "flagged_plays"
         grp = "moneylines" if str(mkt or "").lower() == "moneyline" else "spreads_totals"
-        buckets.setdefault((cat, grp), []).append((res, float(u or 0.0), clv))
+        buckets.setdefault((cat, grp), []).append((res, float(u or 0.0), clv, row))
     for (cat, grp), items in buckets.items():
-        w = sum(1 for r, _, _ in items if r == "W")
-        l = sum(1 for r, _, _ in items if r == "L")
-        p = sum(1 for r, _, _ in items if r == "P")
+        w = sum(1 for r, _, _, _ in items if r == "W")
+        l = sum(1 for r, _, _, _ in items if r == "L")
+        p = sum(1 for r, _, _, _ in items if r == "P")
         n = w + l + p
-        units = sum(u for _, u, _ in items)
-        clvs = [c for _, _, c in items if c is not None]
+        units = sum(u for _, u, _, _ in items)
+        clvs = [c for _, _, c, _ in items if c is not None]
         clv_pos = sum(1 for c in clvs if c > 0)
+        beat = sum(1 for c in clvs if c > 0)
+        worse = sum(1 for c in clvs if c < 0)
+        ties = sum(1 for c in clvs if c == 0)
+        pcts = [v for v in (row_clv_ev_pct(row) for _, _, _, row in items) if v is not None]
         out[cat][grp].update({
             "plays": n, "wins": w, "losses": l, "pushes": p,
             "units": f"{units:+.2f}",
             "roi": f"{100.0 * units / n:+.1f}%" if n else "+0.0%",
             "clv_pct": f"{100.0 * clv_pos / len(clvs):.0f}%" if clvs else "",
             "clv_plays": len(clvs),
+            "clv_pct_excl_ties": f"{100.0 * beat / (beat + worse):.0f}%" if beat + worse else "",
+            "clv_unchanged": ties,
+            "avg_clv_ev_pct": round(sum(pcts) / len(pcts), 2) if pcts else None,
+            "median_clv_ev_pct": round(float(_st.median(pcts)), 2) if pcts else None,
+            "clv_ev_plays": len(pcts),
         })
     return out
+
+
+
+def unified_clv_disagreements(doc: dict) -> list[str]:
+    """Headline unified CLV must be the same number on Results and on the Lab scorecard."""
+    top = doc.get("clv_ev_pct") or {}
+    overall = (((doc.get("clv_scorecard") or {}).get("overall") or {}).get("unified_clv_pct") or {}).get("including_fallback") or {}
+    problems = []
+    for field in ("average", "median", "plays"):
+        if top.get(field) != overall.get(field):
+            problems.append(f"overall {field}: results.clv_ev_pct {top.get(field)} vs scorecard {overall.get(field)}")
+    score_markets = (doc.get("clv_scorecard") or {}).get("by_market") or {}
+    for market, row in (top.get("by_market") or {}).items():
+        other = ((score_markets.get(market) or {}).get("unified_clv_pct") or {}).get("including_fallback") or {}
+        for field in ("average", "median", "plays"):
+            if row.get(field) != other.get(field):
+                problems.append(f"{market} {field}: results.clv_ev_pct {row.get(field)} vs scorecard {other.get(field)}")
+    pin = (((doc.get("clv_scorecard") or {}).get("overall") or {}).get("unified_clv_pct") or {}).get("pinnacle") or {}
+    oa = (doc.get("clv_scorecard") or {}).get("odds_api_tracking") or {}
+    if "avg_clv_ev_pct_vs_pinnacle_close" in oa and oa.get("avg_clv_ev_pct_vs_pinnacle_close") != pin.get("average"):
+        problems.append("odds_api_tracking Pinnacle average does not match the Pinnacle-only unified breakdown")
+    return problems
 
 
 def build_results(today: dt.date) -> tuple[dict, dict]:
@@ -299,6 +334,11 @@ def build_results(today: dt.date) -> tuple[dict, dict]:
             doc["warnings"] = _uw
     except Exception:
         pass
+    _clv_mismatch = unified_clv_disagreements(doc)
+    if _clv_mismatch:
+        doc["warnings"] = list(doc.get("warnings") or []) + [
+            "Closing-line value figures disagree: " + "; ".join(_clv_mismatch)
+        ]
     return doc, {"summary": summ, "recal": recal, "n_live_moves": n_live, "playbook": pb}
 
 

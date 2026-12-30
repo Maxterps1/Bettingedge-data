@@ -238,10 +238,24 @@ def _series(r: dict):
     return ([x["pin"] for x in pin], [x["cons"] for x in fb])
 
 
+def _headline_rows(rows: list[dict]) -> list[dict]:
+    """Unified headline uses the overall record: daily picks + flagged plays. Bet alerts stay separate."""
+    if not any(r.get("source") for r in rows):
+        return rows
+    return [r for r in rows if r.get("source") in HEADLINE_SOURCES]
+
+
 def _series_pct(r: list[dict]):
-    pin = [x["pin_pct"] for x in r if x.get("pin_pct") is not None]
-    fb = [x["cons_pct"] for x in r if x.get("pin_pct") is None and x.get("cons_pct") is not None]
-    return pin, fb
+    """Pinnacle-only, consensus when Pinnacle is missing, and consensus for every scored headline play.
+
+    including_fallback is the consensus no-vig close for every play, the same method and play set as
+    results.clv_ev_pct. It does not swap in the Pinnacle percent when a Pinnacle close exists.
+    """
+    h = _headline_rows(r)
+    pin = [x["pin_pct"] for x in h if x.get("pin_pct") is not None]
+    fb = [x["cons_pct"] for x in h if x.get("pin_pct") is None and x.get("cons_pct") is not None]
+    allc = [x["cons_pct"] for x in h if x.get("cons_pct") is not None]
+    return pin, fb, allc
 
 
 def _units(rows) -> str:
@@ -310,8 +324,8 @@ def _block(rows: list[dict], scope: str) -> dict:
     unit = (_unit(markets[0]) if len(markets) == 1 else ("mixed" if markets else ""))
     # Different bet types are reported separately, even when both happen to be measured in points.
     ps, fs, us = _stats(pin, unit), _stats(fb, unit), _stats(used, unit)
-    pin_p, fb_p = _series_pct(rows)
-    ps_pct, fs_pct, us_pct = _stats(pin_p, "%"), _stats(fb_p, "%"), _stats(pin_p + fb_p, "%")
+    pin_p, fb_p, all_p = _series_pct(rows)
+    ps_pct, fs_pct, us_pct = _stats(pin_p, "%"), _stats(fb_p, "%"), _stats(all_p, "%")
     u_status, u_verdict = _verdict(len(pin_p), ps_pct["average"] if ps_pct["average"] is not None else us_pct["average"], scope, "%_unified")
     avg_pin, avg_used = ps["average"], us["average"]
     details = {}
@@ -350,6 +364,12 @@ def _block(rows: list[dict], scope: str) -> dict:
             "pinnacle": ps_pct,
             "consensus_fallback": fs_pct,
             "including_fallback": us_pct,
+            "headline": "including_fallback",
+            "headline_method": "consensus no-vig close for every daily pick and flagged play",
+            "including_fallback_label": "Consensus close, all plays",
+            "pinnacle_label": "Pinnacle close only",
+            "consensus_fallback_label": "Consensus close, plays with no Pinnacle close",
+            "play_set": "daily picks and flagged plays",
             "status": u_status,
             "verdict": u_verdict,
         },
@@ -359,8 +379,61 @@ def _block(rows: list[dict], scope: str) -> dict:
     return out
 
 
+HEADLINE_SOURCES = ("daily_pick", "locksai_flag")
+_CLOSE_FIELDS = ("close_line", "close_price", "close_p")
+
+
+def _attach_close_fields(plays: list[dict]) -> list[dict]:
+    """Copy the saved consensus close (close_line, close_price, close_p) onto graded rows.
+
+    scorecard.load_rows() does not select those columns, so without this the consensus percent
+    CLV is rebuilt from point CLV and assumes a 50% close, which disagrees with the Results headline.
+    """
+    need = [r for r in plays if r.get("game") and r.get("source") and all(r.get(k) is None for k in _CLOSE_FIELDS)]
+    if not need:
+        return plays
+    try:
+        from . import tracking
+        from .clv import normalize_market
+        df = tracking.load()
+    except Exception:
+        return plays
+
+    def num(x):
+        try:
+            if x is None or x != x:
+                return None
+            return round(float(x), 2)
+        except (TypeError, ValueError):
+            return None
+
+    def key(r):
+        return (str(r.get("source")), str(r.get("date"))[:10], str(r.get("game")).lower(),
+                normalize_market(r.get("market")), str(r.get("toward")).lower(), num(r.get("line")), num(r.get("price")))
+
+    idx: dict = {}
+    for t in df.to_dict("records"):
+        idx.setdefault(key(t), []).append(t)
+    used: dict = {}
+    out = []
+    for r in plays:
+        if r in need or (r.get("game") and r.get("source") and all(r.get(k) is None for k in _CLOSE_FIELDS)):
+            k = key(r)
+            matches = idx.get(k) or []
+            if matches:
+                t = matches[min(used.get(k, 0), len(matches) - 1)]
+                used[k] = used.get(k, 0) + 1
+                r = dict(r)
+                for f in _CLOSE_FIELDS:
+                    v = t.get(f)
+                    r[f] = None if v is None or v != v else v
+        out.append(r)
+    return out
+
+
 def clv_rows(plays: list[dict] | None = None, gs: list[dict] | None = None) -> list[dict]:
     plays = _graded_rows() if plays is None else plays
+    plays = _attach_close_fields(list(plays))
     gs = _pinnacle_games() if gs is None else gs
     out = []
     for r in plays:
@@ -374,6 +447,7 @@ def clv_rows(plays: list[dict] | None = None, gs: list[dict] | None = None) -> l
             cons = None
         from .clv import row_clv_ev_pct
         out.append({"date": r.get("date"), "sport": _sport(r.get("sport")), "market": mk, "result": r.get("result"),
+                    "source": r.get("source"),
                     "pin": _pin_clv(r, gs), "cons": cons,
                     "pin_pct": _pin_clv_pct(r, gs), "cons_pct": row_clv_ev_pct(r)})
     return out
@@ -398,11 +472,21 @@ def clv_scorecard(plays: list[dict] | None = None, gs: list[dict] | None = None)
         oa = {k: d.get(k) for k in ("games", "games_with_pinnacle_close", "graded_plays_with_pinnacle_close")}
     except Exception:
         oa = {}
+    pin_u = ((overall.get("unified_clv_pct") or {}).get("pinnacle") or {})
+    if isinstance(oa, dict):
+        oa = dict(oa)
+        oa["avg_clv_ev_pct_vs_pinnacle_close"] = pin_u.get("average")
+        oa["pinnacle_clv_plays"] = pin_u.get("plays")
+        oa["avg_clv_ev_pct_note"] = ("Same Pinnacle-only unified percent as overall.unified_clv_pct.pinnacle, "
+                                    "on daily picks and flagged plays. graded_plays_with_pinnacle_close also counts bet alerts.")
     return {
         "updated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "note": ("Closing line value of graded locksAI plays (daily picks, bet alerts, flagged plays) vs the Pinnacle close "
+        "note": ("Point closing-line value of graded locksAI plays (daily picks, bet alerts, flagged plays) vs the Pinnacle close "
                  "saved before the start; when no Pinnacle close was saved, the play is compared with the consensus closing "
-                 "line. Spread and total CLV in points, moneyline CLV in % at the close. "
+                 "line. The unified percent headline (unified_clv_pct.including_fallback) is the consensus no-vig close "
+                 "for every daily pick and flagged play, the same figure as results.clv_ev_pct. "
+                 "unified_clv_pct.pinnacle is the Pinnacle-only subset, and unified_clv_pct.consensus_fallback is the "
+                 "consensus subset with no Pinnacle close. Spread and total CLV in points, moneyline CLV in % at the close. "
                  "Different bet types are not averaged together; overall and by-sport verdicts use each bet type separately. "
                  "The beat-close rate excluding ties leaves out unchanged lines. "
                  f"Verdicts need at least {MIN_SAMPLE} graded plays with a Pinnacle close; before that: building sample. "
