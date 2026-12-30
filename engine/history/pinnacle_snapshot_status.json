@@ -1,19 +1,19 @@
 {
  "near_close_free_pinnacle": {
-  "at": "2026-12-30T17:21:38Z",
-  "failed": true,
-  "last_ok": "2026-12-30T16:55:10Z",
+  "at": "2026-12-30T17:23:38Z",
+  "failed": false,
+  "last_ok": "2026-12-30T17:23:38Z",
   "result": {
-   "merged_back": 0,
+   "merged_back": 1,
    "sports": {
-    "ncaab": "failed (RuntimeError: HTTP 401)"
+    "ncaab": "skipped: Pinnacle snapshot under 12 min old"
    }
   }
  },
  "odds_api_boost": {
-  "at": "2026-12-30T17:21:39Z",
+  "at": "2026-12-30T17:23:38Z",
   "failed": false,
-  "last_ok": "2026-12-30T17:21:39Z",
+  "last_ok": "2026-12-30T17:23:38Z",
   "result": {
    "note": "no boost slot due",
    "ran": false
