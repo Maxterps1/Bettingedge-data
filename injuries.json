@@ -1,10 +1,17 @@
 {
-  "updated_at": "2026-12-30T15:04:12Z",
+  "updated_at": "2026-12-30T17:51:05Z",
   "games": [
     {
       "sport": "NBA",
       "game": "New Orleans Pelicans at Detroit Pistons",
       "notes": [
+        {
+          "team": "New Orleans Pelicans",
+          "player": "Saddiq Bey",
+          "status": "Out (NBA official)",
+          "play_prob": "17%",
+          "impact": "-1.2 pts"
+        },
         {
           "team": "Detroit Pistons",
           "player": "John Collins",
@@ -20,18 +27,18 @@
           "impact": "-0.5 pts"
         },
         {
-          "team": "New Orleans Pelicans",
-          "player": "Saddiq Bey",
-          "status": "Questionable (NBA official)",
-          "play_prob": "65%",
-          "impact": "-0.5 pts"
-        },
-        {
           "team": "Detroit Pistons",
           "player": "Cade Cunningham",
           "status": "Out (NBA official)",
           "play_prob": "17%",
           "impact": "-0.5 pts"
+        },
+        {
+          "team": "New Orleans Pelicans",
+          "player": "Michael Porter Jr.",
+          "status": "Questionable (NBA official)",
+          "play_prob": "65%",
+          "impact": "+0.4 pts"
         },
         {
           "team": "New Orleans Pelicans",
@@ -53,13 +60,6 @@
           "status": "Questionable (NBA official)",
           "play_prob": "65%",
           "impact": "+0.0 pts"
-        },
-        {
-          "team": "Detroit Pistons",
-          "player": "Elijah Harkless",
-          "status": "Not on report, missed last 2 games (estimate)",
-          "play_prob": "33%",
-          "impact": "-0.0 pts"
         }
       ]
     },
@@ -82,6 +82,13 @@
           "impact": "-1.7 pts"
         },
         {
+          "team": "Washington Wizards",
+          "player": "Kyshawn George",
+          "status": "Out (NBA official)",
+          "play_prob": "17%",
+          "impact": "-1.1 pts"
+        },
+        {
           "team": "Toronto Raptors",
           "player": "Immanuel Quickley",
           "status": "Questionable (NBA official)",
@@ -90,17 +97,10 @@
         },
         {
           "team": "Washington Wizards",
-          "player": "Kyshawn George",
-          "status": "Questionable (NBA official)",
-          "play_prob": "65%",
-          "impact": "-0.4 pts"
-        },
-        {
-          "team": "Washington Wizards",
           "player": "Will Riley",
-          "status": "Questionable (NBA official)",
-          "play_prob": "65%",
-          "impact": "-0.1 pts"
+          "status": "Out (NBA official)",
+          "play_prob": "17%",
+          "impact": "-0.3 pts"
         },
         {
           "team": "Toronto Raptors",
@@ -245,13 +245,6 @@
           "status": "Out (NBA official)",
           "play_prob": "17%",
           "impact": "+0.0 pts"
-        },
-        {
-          "team": "New York Knicks",
-          "player": "Landry Shamet",
-          "status": "Probable (NBA official)",
-          "play_prob": "85%",
-          "impact": "+0.0 pts"
         }
       ]
     },
@@ -378,6 +371,13 @@
       "notes": [
         {
           "team": "Buffalo Sabres",
+          "player": "Jack Quinn",
+          "status": "Out",
+          "play_prob": "14%",
+          "impact": "-0.10 goals"
+        },
+        {
+          "team": "Buffalo Sabres",
           "player": "Mattias Samuelsson",
           "status": "Injured Reserve",
           "play_prob": "8%",
@@ -393,8 +393,8 @@
         {
           "team": "Buffalo Sabres",
           "player": "Jason Zucker",
-          "status": "Injured Reserve",
-          "play_prob": "8%",
+          "status": "Not on report, missed last 4 games (estimate)",
+          "play_prob": "13%",
           "impact": "-0.03 goals"
         },
         {
@@ -406,31 +406,24 @@
         },
         {
           "team": "Buffalo Sabres",
+          "player": "Ukko-Pekka Luukkonen (G)",
+          "status": "Starter Confirmed",
+          "play_prob": "97%",
+          "impact": "+0.07 goals"
+        },
+        {
+          "team": "Buffalo Sabres",
           "player": "Ryan McLeod",
           "status": "Not on report, missed last 8 games (estimate)",
           "play_prob": "4%",
           "impact": "-0.02 goals"
         },
         {
-          "team": "Buffalo Sabres",
-          "player": "Ukko-Pekka Luukkonen (G)",
-          "status": "Starter Unconfirmed",
-          "play_prob": "60%",
-          "impact": "+0.04 goals"
-        },
-        {
-          "team": "Buffalo Sabres",
-          "player": "Louis Crevier",
-          "status": "Not on report, missed last 5 games (estimate)",
-          "play_prob": "4%",
-          "impact": "-0.01 goals"
-        },
-        {
           "team": "Florida Panthers",
           "player": "Jacob Markstrom (G)",
-          "status": "Starter Unconfirmed",
-          "play_prob": "60%",
-          "impact": "+0.02 goals"
+          "status": "Starter Confirmed",
+          "play_prob": "97%",
+          "impact": "+0.04 goals"
         }
       ]
     },
@@ -474,6 +467,13 @@
           "impact": "-0.01 goals"
         },
         {
+          "team": "Edmonton Oilers",
+          "player": "Devon Levi (G)",
+          "status": "Starter Likely",
+          "play_prob": "85%",
+          "impact": "+0.03 goals"
+        },
+        {
           "team": "Boston Bruins",
           "player": "Nikita Zadorov",
           "status": "Injured Reserve",
@@ -486,13 +486,6 @@
           "status": "Injured Reserve",
           "play_prob": "8%",
           "impact": "-0.01 goals"
-        },
-        {
-          "team": "Edmonton Oilers",
-          "player": "Devon Levi (G)",
-          "status": "Starter Unconfirmed",
-          "play_prob": "60%",
-          "impact": "+0.02 goals"
         }
       ]
     },
@@ -1831,16 +1824,9 @@
         {
           "team": "Sacramento Kings",
           "player": "Leaky Black",
-          "status": "Out",
-          "play_prob": "17%",
-          "impact": "-0.1 pts"
-        },
-        {
-          "team": "Sacramento Kings",
-          "player": "Keegan Murray",
-          "status": "Out",
-          "play_prob": "17%",
-          "impact": "-0.1 pts"
+          "status": "GTD",
+          "play_prob": "48%",
+          "impact": "-0.0 pts"
         },
         {
           "team": "Brooklyn Nets",
@@ -1855,6 +1841,13 @@
           "status": "GTD",
           "play_prob": "48%",
           "impact": "+0.0 pts"
+        },
+        {
+          "team": "Sacramento Kings",
+          "player": "Keegan Murray",
+          "status": "GTD",
+          "play_prob": "48%",
+          "impact": "-0.0 pts"
         }
       ]
     },
