@@ -47,11 +47,14 @@ def test_staking_kelly_reference_only_and_unit_aware_verdicts():
     assert "reference only" in k["note"].lower()
     assert "minimum 0.5u" in k["note"].lower() or "min 0.5u" in k["note"].lower()
     assert staking.staking_rules()["reference_only"] is True
-    # Unit-aware verdicts: points use +/-0.25, % uses +/-0.5, unified % uses +0.5 / -4.5
+    # Unit-aware verdicts: points use +/-0.25, % uses +/-0.5, unified % uses +1.5 / -4.5 with 150-play min sample
     assert staking._verdict(35, 0.30, "market", "points")[0] == "positive edge"
     assert staking._verdict(35, 0.30, "market", "%")[0] == "flat"
-    assert staking._verdict(35, -3.0, "overall", "%_unified")[0] == "flat"
-    assert staking._verdict(35, -5.0, "overall", "%_unified")[0] == "negative"
+    assert staking._verdict(46, 2.0, "overall", "%_unified")[0] == "building sample"
+    assert staking._verdict(150, -3.0, "overall", "%_unified")[0] == "flat"
+    assert staking._verdict(150, 0.8, "overall", "%_unified")[0] == "flat"
+    assert staking._verdict(150, 1.6, "overall", "%_unified")[0] == "positive edge"
+    assert staking._verdict(150, -5.0, "overall", "%_unified")[0] == "negative"
 
 
 def test_pick_signals_does_not_reorder_live_picks_while_tracking_only(monkeypatch, tmp_path):
@@ -180,3 +183,48 @@ def test_nba_context_trials_referee_parse_and_shadow_log(monkeypatch, tmp_path):
     its = nct.items(db=db)
     assert {x["key"] for x in its} == {"nba_rest_shadow", "nba_altitude_shadow", "nba_referee_shadow"}
     assert all(x["status"] == "tracking only" for x in its)
+
+
+def test_clv_skewed_puckline_and_pinnacle_spread_odds_keys():
+    ev_with_cp = clv.clv_ev_pct("spread", sport="nhl", toward="away", line=-1.5, price=240, close_line=-1.5, close_price=200)
+    assert ev_with_cp is not None and 5.0 < ev_with_cp < 12.0
+    ev_no_cp = clv.clv_ev_pct("spread", sport="nhl", toward="away", line=-1.5, price=240, close_line=-1.5)
+    assert ev_no_cp is None
+    from betting_model import odds_api_tracking as oat
+    gs = [{
+        "sport": "nhl", "home": "Montreal Canadiens", "away": "Dallas Stars",
+        "start": "2026-12-28T00:10:00Z",
+        "pinnacle_close": {"spread_home": 1.5, "spread_odds": "-237", "spread_other_odds": "+204"},
+    }]
+    row = {"date": "2026-12-27", "sport": "nhl", "game": "Dallas Stars at Montreal Canadiens",
+           "market": "spread", "toward": "away", "line": -1.5, "price": 240}
+    pin_ev = oat.play_clv_pct(row, gs)
+    assert pin_ev is not None and 7.0 < pin_ev < 10.0
+
+
+def test_large_spread_split_relax_separates_relaxed_vs_strict():
+    relaxed_row = {"sport": "ncaab", "market": "spread", "line": 24.5, "tags": '{"book_range": 1.25, "large_spread_relaxed": true}', "note": ""}
+    strict_row = {"sport": "ncaab", "market": "spread", "line": 24.5, "tags": '{"book_range": 0.5, "large_spread_relaxed": false}', "note": ""}
+    assert trials._is_large_spread_relaxed(relaxed_row) is True
+    assert trials._is_large_spread_relaxed(strict_row) is False
+
+
+def test_nba_context_trials_altitude_fade_and_ref_signal(tmp_path):
+    from betting_model import nba_context_trials as nct
+    assert nct.ALT_PTS_HOME < 0
+    db = tmp_path / "nba_ctx.sqlite"
+    con = nct._connect(db)
+    con.execute(
+        "INSERT INTO nba_ctx (game_id,date,home,away,base_margin,base_total,spread_home,total_line,rest_diff,alt_flag,"
+        "crew_chief,referee,umpire,margin_rest,margin_alt,ref_total_adj,total_ref,home_score,away_score,logged_at,graded_at) "
+        "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+        ("g1", "2026-12-28", "Denver Nuggets", "Miami Heat", 5.0, 220.0, -5.0, 220.0, 1.0, 1.0,
+         "Scott Foster", "Tony Brothers", "Bill Kennedy", 5.45, 4.2, 0.0, 220.0, 120.0, 110.0, "2026-12-28T00:00:00Z", "2026-12-29T00:00:00Z"),
+    )
+    con.commit()
+    adj = nct._prior_ref_total_adj(con, ["Scott Foster", "Tony Brothers", "Bill Kennedy"], "2026-12-29")
+    con.close()
+    assert adj > 0
+    g = nct.grade(db)
+    assert g["referees"]["avg_total_vs_line"] == 10.0
+    assert g["referees"]["total_mae_control"] == 10.0

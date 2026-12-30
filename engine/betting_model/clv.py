@@ -62,6 +62,9 @@ def _flt(v) -> float | None:
         return None
 
 
+STANDARD_TWO_WAY_OVERROUND = 2.0 * implied_prob(-110.0)   # 220/210 ~= 1.047619
+
+
 def no_vig_prob(price_side, price_opp) -> float | None:
     a, b = _am(price_side), _am(price_opp)
     if a is None or b is None:
@@ -70,6 +73,23 @@ def no_vig_prob(price_side, price_opp) -> float | None:
     if pa + pb <= 0:
         return None
     return pa / (pa + pb)
+
+
+def single_side_no_vig_prob(price_side) -> float | None:
+    """Estimate no-vig win probability from one side's closing American price assuming standard ~4.76% two-way vig."""
+    a = _am(price_side)
+    if a is None:
+        return None
+    p = implied_prob(a) / STANDARD_TWO_WAY_OVERROUND
+    return min(max(p, 0.01), 0.99)
+
+
+def _is_skewed_spread(market_raw: str | None, sport: str, price: float) -> bool:
+    """Fixed-line skewed-price spreads (NHL puck line, MLB run line, or heavily juiced spreads) cannot assume p_close=0.5."""
+    mk_raw = str(market_raw or "").strip().lower()
+    if sport in ("nhl", "mlb") or mk_raw in ("puck line", "puckline", "run line"):
+        return True
+    return price >= 115.0 or price <= -135.0
 
 
 def clv_ev_pct(
@@ -120,7 +140,11 @@ def clv_ev_pct(
         p_close = _flt(close_p)
         if p_close is None:
             p_close = no_vig_prob(close_price, close_opp_price)
+        if p_close is None:
+            p_close = single_side_no_vig_prob(close_price)
         if p_close is None or not (0.0 < p_close < 1.0):
+            if _is_skewed_spread(market, sp, pr):
+                return None
             p_close = 0.5
         if abs(lv - cl) < 1e-9:
             return round(100.0 * (p_close * dec - 1.0), 2)
@@ -146,7 +170,11 @@ def clv_ev_pct(
         p_close_side = _flt(close_p)
         if p_close_side is None:
             p_close_side = no_vig_prob(close_price, close_opp_price)
+        if p_close_side is None:
+            p_close_side = single_side_no_vig_prob(close_price)
         if p_close_side is None or not (0.0 < p_close_side < 1.0):
+            if pr >= 115.0 or pr <= -135.0:
+                return None
             p_close_side = 0.5
         if abs(lv - cl) < 1e-9:
             return round(100.0 * (p_close_side * dec - 1.0), 2)

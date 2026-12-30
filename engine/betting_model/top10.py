@@ -497,11 +497,18 @@ def build(repo: Path | str, now: dt.datetime | None = None, model_run: pd.DataFr
         play["details"] = [d for d in dedupe(details) if re.sub(r"[^a-z0-9]", "", d.lower()) not in summary_parts]
         return play
 
+    try:
+        from . import trials as _tr_t10
+        totals_tracking = _tr_t10.is_live("totals_tracking_only")
+    except Exception:
+        totals_tracking = False
     plays = []
     ml_plays = []
     seen_games = set()
     seen_ml_games = set()
     for r in cands:
+        if totals_tracking and txt(r.get("market")).lower() == "total":
+            continue
         sp = txt(r.get("sport_up") or r.get("sport")).lower()
         key = (sp, bb.norm(r.get("matchup", "")))
         g = board.get(key)
@@ -548,8 +555,9 @@ def build(repo: Path | str, now: dt.datetime | None = None, model_run: pd.DataFr
             # Choose the highest expected-return side that still has a quoted price.
             best = None
             fallback = None
-            # Supplemental games show a spread or total, avoiding long-shot moneylines outside the model's price range.
-            rows = [r for r in rows if r.get("market") in ("spread", "puck line", "total")]
+            # Supplemental games show spreads (and totals only when totals_tracking_only is not active).
+            allowed_supp = ("spread", "puck line") if totals_tracking else ("spread", "puck line", "total")
+            rows = [r for r in rows if r.get("market") in allowed_supp]
             for r0 in sorted(rows, key=lambda r: -(num(r.get("ev_best")) if num(r.get("ev_best")) is not None else -999)):
                 ev = num(r0.get("ev_best"))
                 if ev is None:

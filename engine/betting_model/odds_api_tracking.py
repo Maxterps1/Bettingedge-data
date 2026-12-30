@@ -161,7 +161,8 @@ def play_clv_pct(row: dict, gs: list[dict]) -> float | None:
     if mk in ("spread", "puck line", "puckline", "run line") and line is not None and pc.get("spread_home") is not None:
         sh = float(pc["spread_home"]) * (-1 if sw else 1)
         close_side = sh if tw == "home" else -sh
-        sh_o, sa_o = pc.get("spread_odds_home"), pc.get("spread_odds_away")
+        sh_o = pc.get("spread_odds_home") if pc.get("spread_odds_home") is not None else pc.get("spread_odds")
+        sa_o = pc.get("spread_odds_away") if pc.get("spread_odds_away") is not None else pc.get("spread_other_odds")
         if sw:
             sh_o, sa_o = sa_o, sh_o
         p_side = no_vig_prob(sh_o, sa_o) if tw == "home" else no_vig_prob(sa_o, sh_o)

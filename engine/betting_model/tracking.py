@@ -389,6 +389,16 @@ def import_picks(today: dt.date) -> dict:
             if g and pr:
                 line = p.get("line") if isinstance(p.get("line"), (int, float)) else pr["line"]
                 row.update(an_id=g["an_id"], market=pr["market"], toward=pr["toward"], line=line)
+                if pr["market"] in ("spread", "puck line") and line is not None:
+                    rng = p.get("spread_range") if p.get("spread_range") is not None else g.get("spread_range")
+                    if rng is not None:
+                        try:
+                            from .source_merge import CONFLICT, LARGE_SPREAD_PTS, SPLIT_SPREAD
+                            rv = float(rng)
+                            relaxed = abs(float(line)) >= LARGE_SPREAD_PTS and CONFLICT.get(sport, 1.0) <= rv < SPLIT_SPREAD.get(sport, 1.5)
+                            row["tags"] = json.dumps({"book_range": round(rv, 2), "large_spread_relaxed": bool(relaxed)})
+                        except (TypeError, ValueError):
+                            pass
             else:
                 row.update(result="unparsed")
                 stats["unparsed"] += 1
@@ -487,7 +497,15 @@ def settle_row(r: pd.Series, g: dict) -> dict | None:
         v = sg * ((hs + as_) - line)
         cl = g.get("total")
         if cl is not None:
+            from .clv import no_vig_prob
             out["close_line"] = cl
+            oo, uo = g.get("over_odds"), g.get("under_odds")
+            _cp = _close_price(oo if tow == "over" else uo)
+            if _cp is not None:
+                out["close_price"] = _cp
+            _nv = no_vig_prob(oo, uo) if tow == "over" else no_vig_prob(uo, oo)
+            if _nv is not None:
+                out["close_p"] = round(_nv, 4)
             out["clv"] = round(sg * (cl - line), 2)
             out["clv_text"] = f"{out['clv']:+.1f} pts"
     elif m == "moneyline":
@@ -506,11 +524,16 @@ def settle_row(r: pd.Series, g: dict) -> dict | None:
         v = sg * (hs - as_) + line
         cl = g.get("spread_home")
         if cl is not None:
+            from .clv import no_vig_prob
             close_side = cl if tow == "home" else -cl
             out["close_line"] = close_side
-            _cp = _close_price(g.get("spread_odds_home") if tow == "home" else g.get("spread_odds_away"))
+            soh, soa = g.get("spread_odds_home"), g.get("spread_odds_away")
+            _cp = _close_price(soh if tow == "home" else soa)
             if _cp is not None:
                 out["close_price"] = _cp
+            _nv = no_vig_prob(soh, soa) if tow == "home" else no_vig_prob(soa, soh)
+            if _nv is not None:
+                out["close_p"] = round(_nv, 4)
             out["clv"] = round(line - close_side, 2)
             out["clv_text"] = f"{out['clv']:+.1f} pts"
     res = "P" if abs(v) < 1e-9 else ("W" if v > 0 else "L")

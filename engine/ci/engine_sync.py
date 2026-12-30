@@ -35,13 +35,13 @@ STATE = ["history/tracking.sqlite", "bets/bets.sqlite", "bets/ufc_paper.json", "
          "history/source_status.json",
          "history/last_coverage.json", "history/playbook.json",
          # weekly retune decision log (rollback guard reads it) and last-run status: kept across box resets
-         "history/retune_log.jsonl", "history/weekly_retune_status.json",
+         "history/retune_log.jsonl", "history/weekly_retune_status.json", "history/weekly_retune_summary.txt",
          # self-learning rules (pick_gates 'learned' gate) and their decision log (rollback reads it)
          "history/learned_rules.json", "history/learn_log.jsonl", "history/trials_state.json", "history/market_rules.json",
          # 2026-12-15 model upgrade trials: shadow-control logs, logged sharp lines, book report, player values
          # injury / weather trial shadow control (trial_guard.py, Dec 14 2026)
          "history/trial_shadow.csv", "history/trial_log.jsonl",
-         "history/trial_model_log.sqlite", "history/pick_signals.sqlite", "history/sharp_lines.sqlite",
+         "history/trial_model_log.sqlite", "history/nba_context_shadow.sqlite", "history/pick_signals.sqlite", "history/sharp_lines.sqlite",
          "history/book_intel.json", "history/player_value.json", "history/calibration_fit.json", "history/calibration_block.json",
          "history/pinnacle_anchor.json", "history/weak_markets.json",
          # 2026-12-22: Pinnacle closes / US book moves from saved Odds API rows + CLV vs Pinnacle close

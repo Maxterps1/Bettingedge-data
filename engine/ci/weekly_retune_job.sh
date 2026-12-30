@@ -124,17 +124,9 @@ write_status() {
   echo "}"
 } > "$STATUS"
 }
-# Publish this run's status, including the test result, in the same commit.
-write_status
-if [ $PUSH -eq 1 ]; then
-  step box_push 10m bash "$BM/ci/box_push.sh" "Weekly retune check $D" results.json health.json
-  if ! grep -q '=== \[box_push\] exit=0 ' "$LOG"; then
-    write_status
-  fi
-fi
-$PY -c "import json,sys; json.load(open('$STATUS'))" 2>/dev/null || echo "weekly_retune_job: status file is not valid JSON"
-SUMMARY="$BM/history/weekly_retune_summary.txt"
-$PY - "$STATUS" "$SUMMARY" "$BM" <<'PY'
+write_summary() {
+  SUMMARY="$BM/history/weekly_retune_summary.txt"
+  $PY - "$STATUS" "$SUMMARY" "$BM" <<'PY'
 import json, sys
 from pathlib import Path
 st_path, out_path, bm = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
@@ -155,13 +147,25 @@ try:
     cal = json.loads((bm / "calibration.json").read_text())
     nba_inj = (cal.get("nba") or {}).get("injury") or {}
     if nba_inj:
-        parts.append(f"NBA injury model: {'adopted' if nba_inj.get('adopted') else 'info-only'}.")
+        parts.append(f"NBA injury model: {'adopted' if nba_inj.get('adopted') else 'info-only'} (k={nba_inj.get('k')}).")
 except Exception:
     pass
 out_path.write_text(" ".join(parts) + "\n")
 print("weekly_retune_job: summary ->", out_path)
 print(out_path.read_text().strip())
 PY
+}
+# Publish this run's status and summary, including the test result, in the same commit.
+write_status
+write_summary
+if [ $PUSH -eq 1 ]; then
+  step box_push 10m bash "$BM/ci/box_push.sh" "Weekly retune check $D" results.json health.json
+  if ! grep -q '=== \[box_push\] exit=0 ' "$LOG"; then
+    write_status
+    write_summary
+  fi
+fi
+$PY -c "import json,sys; json.load(open('$STATUS'))" 2>/dev/null || echo "weekly_retune_job: status file is not valid JSON"
 echo "weekly_retune_job: status -> $STATUS"
 [ -f "reports/retune_${D}.md" ] && cat "reports/retune_${D}.md"
 exit $FAILED

@@ -190,13 +190,15 @@ CLV_POS_PTS = 0.25
 CLV_NEG_PTS = -0.25
 CLV_POS_PCT = 0.5
 CLV_NEG_PCT = -0.5
-CLV_UNIFIED_POS_PCT = 0.5
+UNIFIED_MIN_SAMPLE = 150     # unified CLV scorecard requires 150+ Pinnacle closes (matches 150-300+ play guidance)
+CLV_UNIFIED_POS_PCT = 1.5    # pro-tier positive EV target (+1.5% to +3.0% vs no-vig close; learn.py protects at >0.0%)
 CLV_UNIFIED_NEG_PCT = -4.5   # unchanged -110 line is -4.55% EV vs no-vig close
 
 
 def _verdict(n_pin: int, avg: float | None, scope: str, unit: str = "points") -> tuple[str, str]:
-    if n_pin < MIN_SAMPLE:
-        return "building sample", f"building sample (n={n_pin} of {MIN_SAMPLE} with a Pinnacle close)"
+    req = UNIFIED_MIN_SAMPLE if unit == "%_unified" else MIN_SAMPLE
+    if n_pin < req:
+        return "building sample", f"building sample (n={n_pin} of {req} with a Pinnacle close)"
     if avg is None:
         return "building sample", f"building sample (n={n_pin})"
     if unit == "%_unified":

@@ -382,6 +382,12 @@ def trial_gate_keep(sport: str, market: str, price, ev, ev_vs_pinnacle=None) -> 
     ev_v = _num(ev)
     ev_pin = _num(ev_vs_pinnacle)
     if mk == "total":
+        try:
+            from . import trials
+            if trials.is_live("totals_tracking_only"):
+                return False, "game totals are tracking only (totals_tracking_only trial)"
+        except Exception:
+            pass
         bar = SPORT_MARKET_GATE_RULES["total_min_ev"]
         if ev_v is None or ev_v < bar:
             return False, f"totals tightened: EV {100 * (ev_v or 0):+.1f}% is under the {100 * bar:.0f}% bar"

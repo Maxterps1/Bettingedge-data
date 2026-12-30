@@ -408,7 +408,8 @@ def watchdog_problems(repo: Path, now: dt.datetime) -> tuple[dict, bool]:
     checks = [lambda: watchdog.check_names(docs, items), lambda: watchdog.check_content(docs, items),
               lambda: watchdog.check_git(repo, items), lambda: watchdog.check_sources(items),
               lambda: watchdog.check_tracking(items), lambda: watchdog.check_calibration(items),
-              lambda: watchdog.check_monitor(items)]
+              lambda: watchdog.check_monitor(items), lambda: watchdog.check_learning(items),
+              lambda: watchdog.check_repo_size(repo, items)]
     for c in checks:
         try:
             c()

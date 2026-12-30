@@ -106,7 +106,7 @@ TRIALS = {
                               "started": ML_CARD_SINCE,
                               "control": "spreads only on the daily card (game totals are tracking only)",
                               "rule": (f"rolled back automatically if, after {ML_CARD_MIN_PLAYS}+ graded moneyline daily picks since {ML_CARD_SINCE}, "
-                                       f"their return is negative and trails the spreads/totals daily card by {ML_CARD_ROI_GAP:g}+ points "
+                                       f"their return is negative and trails the spreads daily card by {ML_CARD_ROI_GAP:g}+ points "
                                        f"(or is {ML_CARD_MIN_ROI:g}% or worse while beating the close under 50% of the time)"),
                               "evidence": "Dec 15-29 graded flagged moneylines: +14.07u over 71 plays (+19.8% ROI, 58% CLV); all-time Dec 3-29: +12.44u over 112 plays (+11.1% ROI, 61% CLV); owner-approved live trial Dec 29, 2026"},
     "ml_underdog_cap_200": {"label": "Cap daily-card moneyline underdogs at +200 (keep -500 favorite floor)",
@@ -116,8 +116,8 @@ TRIALS = {
                             "evidence": "Live Dec 3-29: -500..+200 went 36-36-1 (+15.34u, +21.0% ROI, +1.80% CLV) vs +201..+300 10-29 (-2.90u, -7.4% ROI, -0.09% CLV); 2026-27 OOS backtest: +100..+200 +1.0% vs +201..+300 -22.2%"},
     "large_spread_split_relax": {"label": "Allow 1.5-pt book range on large spreads (20+ point spreads)",
                                  "started": ML_CARD_SINCE,
-                                 "control": "strict 1.0-pt book-split limit on all spreads",
-                                 "rule": f"rolled back if, after {MIN_PLAYS}+ graded large-spread plays since {ML_CARD_SINCE}, their ROI trails normal spreads by {ROLLBACK_ROI_GAP:g}+ points",
+                                 "control": "strict-limit large spreads (20+ pt spreads within the 1.0-pt book-split limit)",
+                                 "rule": f"rolled back if, after {ML_CARD_MIN_PLAYS}+ graded relaxed large-spread plays since {ML_CARD_SINCE}, their ROI trails strict-limit large spreads by {ROLLBACK_ROI_GAP:g}+ points",
                                  "evidence": "Dec 3-29 flagged spreads 20+ pt spreads with 1.0..1.5 book range went 10-5 (+4.44u, +29.6% ROI); 60.1% of NCAAB 20+ pt spreads snapshots have at least 1.0 range vs 11.9% at least 1.5"},
     "sharp_signal": {"label": "Sharp vs public split shown on picks", "control": "not shown",
                      "rule": "information only; becomes a confidence input only if a walk-forward test shows it helps",
@@ -253,6 +253,27 @@ def _graduation_check(item: dict) -> tuple[bool, str]:
     return False, ""
 
 
+def _is_large_spread_relaxed(r: dict) -> bool:
+    """True when a 20+ pt spread was added by the large_spread_split_relax trial (book range in [CONFLICT, SPLIT_SPREAD))."""
+    if "large_spread_relaxed" in str(r.get("note") or ""):
+        return True
+    raw_tags = r.get("tags")
+    if raw_tags:
+        try:
+            td = json.loads(raw_tags) if isinstance(raw_tags, str) else (raw_tags if isinstance(raw_tags, dict) else {})
+            if isinstance(td, dict):
+                if td.get("large_spread_relaxed"):
+                    return True
+                br = td.get("book_range") if td.get("book_range") is not None else td.get("spread_range")
+                if br is not None:
+                    from .source_merge import CONFLICT, SPLIT_SPREAD
+                    sp = str(r.get("sport") or "").lower()
+                    return CONFLICT.get(sp, 1.0) <= float(br) < SPLIT_SPREAD.get(sp, 1.5)
+        except (ValueError, TypeError):
+            pass
+    return False
+
+
 def build(today: dt.date | None = None, write_state: bool = True) -> tuple[dict, dict]:
     rows = _rows()
     new = [r for r in rows if str(r["date"]) >= SINCE]
@@ -299,10 +320,11 @@ def build(today: dt.date | None = None, write_state: bool = True) -> tuple[dict,
             "control": _rec_units([r for r in rows if str(r["date"]) >= ML_CARD_SINCE
                                    and str(r.get("market") or "").lower() in ("spread", "puck line")
                                    and r.get("line") is not None and abs(float(r["line"])) >= 20.0
-                                   and "large_spread_relaxed" not in str(r.get("note") or "")], False),
+                                   and not _is_large_spread_relaxed(r)], False),
             "trial": _rec_units([r for r in rows if str(r["date"]) >= ML_CARD_SINCE
                                  and str(r.get("market") or "").lower() in ("spread", "puck line")
-                                 and r.get("line") is not None and abs(float(r["line"])) >= 20.0], False),
+                                 and r.get("line") is not None and abs(float(r["line"])) >= 20.0
+                                 and _is_large_spread_relaxed(r)], False),
         },
     }
     try:
@@ -333,7 +355,7 @@ def build(today: dt.date | None = None, write_state: bool = True) -> tuple[dict,
             bad_standalone = (a is not None and a <= ML_CARD_MIN_ROI and (clv_v is None or clv_v < 50.0))
             if trails_ctrl or bad_standalone:
                 st = "rolled back"
-                why = (f"moneyline daily picks ROI {a:+.1f}% vs spreads/totals control {b:+.1f}% over {f['trial']['plays']} plays"
+                why = (f"moneyline daily picks ROI {a:+.1f}% vs spreads control {b:+.1f}% over {f['trial']['plays']} plays"
                        if trails_ctrl else
                        f"moneyline daily picks ROI {a:+.1f}% over {f['trial']['plays']} plays"
                        + (f" (beat close {clv_v:.0f}%)" if clv_v is not None else ""))
@@ -356,7 +378,15 @@ def build(today: dt.date | None = None, write_state: bool = True) -> tuple[dict,
                 state[key] = {"status": st, "at": today_d.isoformat(), "why": why}
                 alerts.append({"key": key, "kind": "rollback", "label": t["label"], "at": today_d.isoformat(),
                                "message": f"Trial rolled back ({t['label']}): {why}"})
-        elif f and st == "trial" and not key.startswith("mr_") and key not in ("daily_card_moneylines", "ml_underdog_cap_200", "totals_tracking_only") and f["trial"]["plays"] >= MIN_PLAYS:
+        elif key == "large_spread_split_relax" and f and st == "trial" and f["trial"]["plays"] >= ML_CARD_MIN_PLAYS:
+            a, b = _roi(f["trial"]), _roi(f["control"])
+            if a is not None and b is not None and a < b - ROLLBACK_ROI_GAP:
+                st = "rolled back"
+                why = f"relaxed large spreads ROI {a:+.1f}% vs strict-limit large spreads {b:+.1f}% over {f['trial']['plays']} plays"
+                state[key] = {"status": st, "at": today_d.isoformat(), "why": why}
+                alerts.append({"key": key, "kind": "rollback", "label": t["label"], "at": today_d.isoformat(),
+                               "message": f"Trial rolled back ({t['label']}): {why}"})
+        elif f and st == "trial" and not key.startswith("mr_") and key not in ("daily_card_moneylines", "ml_underdog_cap_200", "totals_tracking_only", "large_spread_split_relax") and f["trial"]["plays"] >= MIN_PLAYS:
             a, b = _roi(f["trial"]), _roi(f["control"])
             if a is not None and b is not None and a < b - ROLLBACK_ROI_GAP:
                 st = "rolled back"

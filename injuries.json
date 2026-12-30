@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T00:56:32Z",
+  "updated_at": "2026-12-30T01:23:54Z",
   "games": [
     {
       "sport": "NBA",
@@ -337,13 +337,6 @@
         },
         {
           "team": "Portland Trail Blazers",
-          "player": "Donovan Clingan",
-          "status": "Questionable (NBA official)",
-          "play_prob": "50%",
-          "impact": "-1.0 pts"
-        },
-        {
-          "team": "Portland Trail Blazers",
           "player": "Damian Lillard",
           "status": "Not on report, missed last 9 games (estimate)",
           "play_prob": "6%",
@@ -383,6 +376,13 @@
           "status": "Out (NBA official)",
           "play_prob": "2%",
           "impact": "-0.1 pts"
+        },
+        {
+          "team": "Portland Trail Blazers",
+          "player": "Branden Carlson",
+          "status": "Questionable (NBA official)",
+          "play_prob": "50%",
+          "impact": "-0.0 pts"
         }
       ]
     },
@@ -902,9 +902,9 @@
         {
           "team": "St. Louis Blues",
           "player": "Joel Hofer (G)",
-          "status": "Starter Unconfirmed",
-          "play_prob": "60%",
-          "impact": "+0.14 goals"
+          "status": "Starter Likely",
+          "play_prob": "85%",
+          "impact": "+0.19 goals"
         },
         {
           "team": "Colorado Avalanche",
@@ -1095,9 +1095,9 @@
         {
           "team": "Toronto Maple Leafs",
           "player": "Anthony Stolarz (G)",
-          "status": "Starter Unconfirmed",
-          "play_prob": "60%",
-          "impact": "+0.09 goals"
+          "status": "Starter Confirmed",
+          "play_prob": "97%",
+          "impact": "+0.15 goals"
         },
         {
           "team": "Anaheim Ducks",
@@ -1158,6 +1158,11 @@
     },
     {
       "sport": "NCAAB",
+      "game": "Texas A&M-Corpus Christi Islanders at Houston Cougars",
+      "notes": []
+    },
+    {
+      "sport": "NCAAB",
       "game": "Harvard Crimson at Bryant Bulldogs",
       "notes": [
         {
@@ -1166,26 +1171,6 @@
           "status": "Not on report, missed last 1 game (estimate); BartTorvik 39% min, points over replacement per adjusted game +0.6, box plus/minus -7.0",
           "play_prob": "41%",
           "impact": "-0.0 pts"
-        }
-      ]
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Houston Christian Huskies at Oklahoma State Cowboys",
-      "notes": [
-        {
-          "team": "Oklahoma State Cowboys",
-          "player": "Jordan Burks",
-          "status": "Not on report, missed last 2 games (estimate); BartTorvik 49% min, points over replacement per adjusted game +1.9, box plus/minus +1.5",
-          "play_prob": "30%",
-          "impact": "-0.4 pts"
-        },
-        {
-          "team": "Houston Christian Huskies",
-          "player": "Aiden Miller",
-          "status": "Not on report, missed last 3 games (estimate); BartTorvik 16% min, points over replacement per adjusted game +0.4, box plus/minus -0.7",
-          "play_prob": "24%",
-          "impact": "-0.1 pts"
         }
       ]
     },
@@ -1225,8 +1210,23 @@
     },
     {
       "sport": "NCAAB",
-      "game": "Texas A&M-Corpus Christi Islanders at Houston Cougars",
-      "notes": []
+      "game": "Houston Christian Huskies at Oklahoma State Cowboys",
+      "notes": [
+        {
+          "team": "Oklahoma State Cowboys",
+          "player": "Jordan Burks",
+          "status": "Not on report, missed last 2 games (estimate); BartTorvik 49% min, points over replacement per adjusted game +1.9, box plus/minus +1.5",
+          "play_prob": "30%",
+          "impact": "-0.4 pts"
+        },
+        {
+          "team": "Houston Christian Huskies",
+          "player": "Aiden Miller",
+          "status": "Not on report, missed last 3 games (estimate); BartTorvik 16% min, points over replacement per adjusted game +0.4, box plus/minus -0.7",
+          "play_prob": "24%",
+          "impact": "-0.1 pts"
+        }
+      ]
     },
     {
       "sport": "NCAAB",
@@ -1259,6 +1259,61 @@
           "status": "Questionable (Covers, Knee); BartTorvik 18% min, points over replacement per adjusted game +0.3, box plus/minus +1.0",
           "play_prob": "50%",
           "impact": "+0.0 pts"
+        }
+      ]
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Long Island University Sharks at Florida Gators",
+      "notes": [
+        {
+          "team": "Long Island University Sharks",
+          "player": "Daquan Davis",
+          "status": "Not on report, missed last 2 games (estimate); BartTorvik 68% min, points over replacement per adjusted game +2.1, box plus/minus -0.8",
+          "play_prob": "30%",
+          "impact": "-0.4 pts"
+        },
+        {
+          "team": "Florida Gators",
+          "player": "Boogie Fland",
+          "status": "Out (Covers, Shoulder); BartTorvik 24% min, points over replacement per adjusted game +1.3, box plus/minus +2.3",
+          "play_prob": "0%",
+          "impact": "-0.2 pts"
+        },
+        {
+          "team": "Long Island University Sharks",
+          "player": "Jahki Howard",
+          "status": "Not on report, missed last 1 game (estimate); BartTorvik 53% min, points over replacement per adjusted game +0.7, box plus/minus -1.3",
+          "play_prob": "41%",
+          "impact": "-0.1 pts"
+        },
+        {
+          "team": "Long Island University Sharks",
+          "player": "Matt Bewley",
+          "status": "Not on report, missed last 1 game (estimate); BartTorvik 21% min, points over replacement per adjusted game +0.6, box plus/minus +2.5",
+          "play_prob": "41%",
+          "impact": "-0.1 pts"
+        },
+        {
+          "team": "Florida Gators",
+          "player": "Domen Petrovic",
+          "status": "Not on report, missed last 5 games (estimate); BartTorvik 14% min, points over replacement per adjusted game +0.3, box plus/minus +0.8",
+          "play_prob": "10%",
+          "impact": "-0.1 pts"
+        },
+        {
+          "team": "Long Island University Sharks",
+          "player": "Justin Johnson",
+          "status": "Not on report, missed last 1 game (estimate); BartTorvik 49% min, points over replacement per adjusted game +0.3, box plus/minus -3.8",
+          "play_prob": "41%",
+          "impact": "-0.0 pts"
+        },
+        {
+          "team": "Long Island University Sharks",
+          "player": "Vasean Allette",
+          "status": "Not on report, missed last 1 game (estimate); BartTorvik 42% min, points over replacement per adjusted game -0.4, box plus/minus -5.9",
+          "play_prob": "41%",
+          "impact": "-0.0 pts"
         }
       ]
     },
@@ -1339,81 +1394,6 @@
     },
     {
       "sport": "NCAAB",
-      "game": "Delaware State Hornets at Rutgers Scarlet Knights",
-      "notes": [
-        {
-          "team": "Rutgers Scarlet Knights",
-          "player": "Dorin Buca",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 13% min, points over replacement per adjusted game +0.3, box plus/minus +4.4",
-          "play_prob": "41%",
-          "impact": "-0.1 pts"
-        },
-        {
-          "team": "Delaware State Hornets",
-          "player": "Nehemiah Reedus",
-          "status": "Not on report, missed last 8 games (estimate); BartTorvik 24% min, points over replacement per adjusted game +1.7, box plus/minus -2.7",
-          "play_prob": "10%",
-          "impact": "-0.0 pts"
-        }
-      ]
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Long Island University Sharks at Florida Gators",
-      "notes": [
-        {
-          "team": "Long Island University Sharks",
-          "player": "Daquan Davis",
-          "status": "Not on report, missed last 2 games (estimate); BartTorvik 68% min, points over replacement per adjusted game +2.1, box plus/minus -0.8",
-          "play_prob": "30%",
-          "impact": "-0.4 pts"
-        },
-        {
-          "team": "Florida Gators",
-          "player": "Boogie Fland",
-          "status": "Out (Covers, Shoulder); BartTorvik 24% min, points over replacement per adjusted game +1.3, box plus/minus +2.3",
-          "play_prob": "0%",
-          "impact": "-0.2 pts"
-        },
-        {
-          "team": "Long Island University Sharks",
-          "player": "Jahki Howard",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 53% min, points over replacement per adjusted game +0.7, box plus/minus -1.3",
-          "play_prob": "41%",
-          "impact": "-0.1 pts"
-        },
-        {
-          "team": "Long Island University Sharks",
-          "player": "Matt Bewley",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 21% min, points over replacement per adjusted game +0.6, box plus/minus +2.5",
-          "play_prob": "41%",
-          "impact": "-0.1 pts"
-        },
-        {
-          "team": "Florida Gators",
-          "player": "Domen Petrovic",
-          "status": "Not on report, missed last 5 games (estimate); BartTorvik 14% min, points over replacement per adjusted game +0.3, box plus/minus +0.8",
-          "play_prob": "10%",
-          "impact": "-0.1 pts"
-        },
-        {
-          "team": "Long Island University Sharks",
-          "player": "Justin Johnson",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 49% min, points over replacement per adjusted game +0.3, box plus/minus -3.8",
-          "play_prob": "41%",
-          "impact": "-0.0 pts"
-        },
-        {
-          "team": "Long Island University Sharks",
-          "player": "Vasean Allette",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 42% min, points over replacement per adjusted game -0.4, box plus/minus -5.9",
-          "play_prob": "41%",
-          "impact": "-0.0 pts"
-        }
-      ]
-    },
-    {
-      "sport": "NCAAB",
       "game": "Coppin State Eagles at UMBC Retrievers",
       "notes": [
         {
@@ -1462,6 +1442,26 @@
           "player": "Jayden Pretty",
           "status": "Not on report, missed last 4 games (estimate); BartTorvik 20% min, points over replacement per adjusted game -0.4, box plus/minus -3.2",
           "play_prob": "21%",
+          "impact": "-0.0 pts"
+        }
+      ]
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Delaware State Hornets at Rutgers Scarlet Knights",
+      "notes": [
+        {
+          "team": "Rutgers Scarlet Knights",
+          "player": "Dorin Buca",
+          "status": "Not on report, missed last 1 game (estimate); BartTorvik 13% min, points over replacement per adjusted game +0.3, box plus/minus +4.4",
+          "play_prob": "41%",
+          "impact": "-0.1 pts"
+        },
+        {
+          "team": "Delaware State Hornets",
+          "player": "Nehemiah Reedus",
+          "status": "Not on report, missed last 8 games (estimate); BartTorvik 24% min, points over replacement per adjusted game +1.7, box plus/minus -2.7",
+          "play_prob": "10%",
           "impact": "-0.0 pts"
         }
       ]
@@ -1536,34 +1536,8 @@
     },
     {
       "sport": "NCAAB",
-      "game": "Siena Saints at Fairfield Stags",
-      "notes": [
-        {
-          "team": "Fairfield Stags",
-          "player": "Nasir Rodriguez",
-          "status": "Not on report, missed last 2 games (estimate); BartTorvik 12% min, points over replacement per adjusted game -0.7, box plus/minus -13.6",
-          "play_prob": "30%",
-          "impact": "-0.0 pts"
-        }
-      ]
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Northern Iowa Panthers at Belmont Bruins",
+      "game": "Mississippi Valley State Delta Devils at Baylor Bears",
       "notes": []
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Drake Bulldogs at Indiana State Sycamores",
-      "notes": [
-        {
-          "team": "Indiana State Sycamores",
-          "player": "Karmani Gregory",
-          "status": "Not on report, missed last 3 games (estimate); BartTorvik 64% min, points over replacement per adjusted game +2.0, box plus/minus -2.5",
-          "play_prob": "24%",
-          "impact": "-0.2 pts"
-        }
-      ]
     },
     {
       "sport": "NCAAB",
@@ -1587,6 +1561,50 @@
     },
     {
       "sport": "NCAAB",
+      "game": "Norfolk State Spartans at Tennessee Volunteers",
+      "notes": [
+        {
+          "team": "Norfolk State Spartans",
+          "player": "Ahmad Torrence",
+          "status": "Not on report, missed last 1 game (estimate); BartTorvik 25% min, points over replacement per adjusted game -1.5, box plus/minus -13.7",
+          "play_prob": "41%",
+          "impact": "-0.0 pts"
+        }
+      ]
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Northern Iowa Panthers at Belmont Bruins",
+      "notes": []
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Siena Saints at Fairfield Stags",
+      "notes": [
+        {
+          "team": "Fairfield Stags",
+          "player": "Nasir Rodriguez",
+          "status": "Not on report, missed last 2 games (estimate); BartTorvik 12% min, points over replacement per adjusted game -0.7, box plus/minus -13.6",
+          "play_prob": "30%",
+          "impact": "-0.0 pts"
+        }
+      ]
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Quinnipiac Bobcats at Rider Broncs",
+      "notes": [
+        {
+          "team": "Quinnipiac Bobcats",
+          "player": "Ali Diouf",
+          "status": "Not on report, missed last 1 game (estimate); BartTorvik 23% min, points over replacement per adjusted game -0.3, box plus/minus -4.9",
+          "play_prob": "41%",
+          "impact": "-0.0 pts"
+        }
+      ]
+    },
+    {
+      "sport": "NCAAB",
       "game": "Fairleigh Dickinson Knights at Villanova Wildcats",
       "notes": [
         {
@@ -1600,19 +1618,19 @@
     },
     {
       "sport": "NCAAB",
-      "game": "Mississippi Valley State Delta Devils at Baylor Bears",
+      "game": "North Florida Ospreys at Georgia Bulldogs",
       "notes": []
     },
     {
       "sport": "NCAAB",
-      "game": "Quinnipiac Bobcats at Rider Broncs",
+      "game": "Drake Bulldogs at Indiana State Sycamores",
       "notes": [
         {
-          "team": "Quinnipiac Bobcats",
-          "player": "Ali Diouf",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 23% min, points over replacement per adjusted game -0.3, box plus/minus -4.9",
-          "play_prob": "41%",
-          "impact": "-0.0 pts"
+          "team": "Indiana State Sycamores",
+          "player": "Karmani Gregory",
+          "status": "Not on report, missed last 3 games (estimate); BartTorvik 64% min, points over replacement per adjusted game +2.0, box plus/minus -2.5",
+          "play_prob": "24%",
+          "impact": "-0.2 pts"
         }
       ]
     },
@@ -1673,24 +1691,6 @@
     },
     {
       "sport": "NCAAB",
-      "game": "North Florida Ospreys at Georgia Bulldogs",
-      "notes": []
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Norfolk State Spartans at Tennessee Volunteers",
-      "notes": [
-        {
-          "team": "Norfolk State Spartans",
-          "player": "Ahmad Torrence",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 25% min, points over replacement per adjusted game -1.5, box plus/minus -13.7",
-          "play_prob": "41%",
-          "impact": "-0.0 pts"
-        }
-      ]
-    },
-    {
-      "sport": "NCAAB",
       "game": "Northwestern State Demons at Stephen F. Austin Lumberjacks",
       "notes": []
     },
@@ -1723,174 +1723,31 @@
     },
     {
       "sport": "NCAAB",
-      "game": "Illinois State Redbirds at Evansville Purple Aces",
-      "notes": [
-        {
-          "team": "Illinois State Redbirds",
-          "player": "Demarion Burch",
-          "status": "Not on report, missed last 9 games (estimate); BartTorvik 15% min, points over replacement per adjusted game +1.4, box plus/minus -3.9",
-          "play_prob": "10%",
-          "impact": "-0.0 pts"
-        }
-      ]
+      "game": "UIC Flames at Murray State Racers",
+      "notes": []
     },
     {
       "sport": "NCAAB",
-      "game": "East Texas A&M Lions at Texas Longhorns",
+      "game": "Omaha Mavericks at Kansas State Wildcats",
       "notes": [
         {
-          "team": "East Texas A&M Lions",
-          "player": "Chris Adlam",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 14% min, points over replacement per adjusted game +0.9, box plus/minus -3.7",
+          "team": "Omaha Mavericks",
+          "player": "Grant Stubblefield",
+          "status": "Not on report, missed last 1 game (estimate); BartTorvik 62% min, points over replacement per adjusted game +1.8, box plus/minus +1.3",
           "play_prob": "41%",
-          "impact": "-0.0 pts"
-        },
-        {
-          "team": "East Texas A&M Lions",
-          "player": "Gasper Skorjanc",
-          "status": "Not on report, missed last 3 games (estimate); BartTorvik 51% min, points over replacement per adjusted game +0.2, box plus/minus -2.3",
-          "play_prob": "24%",
-          "impact": "-0.0 pts"
-        },
-        {
-          "team": "East Texas A&M Lions",
-          "player": "Thomas Duchamp",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 50% min, points over replacement per adjusted game -0.1, box plus/minus -6.4",
-          "play_prob": "41%",
-          "impact": "-0.0 pts"
-        }
-      ]
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Pennsylvania Quakers at Michigan State Spartans",
-      "notes": [
-        {
-          "team": "Pennsylvania Quakers",
-          "player": "Jay Jones",
-          "status": "Not on report, missed last 2 games (estimate); BartTorvik 15% min, points over replacement per adjusted game +0.1, box plus/minus -2.2",
-          "play_prob": "30%",
-          "impact": "-0.0 pts"
-        }
-      ]
-    },
-    {
-      "sport": "NCAAB",
-      "game": "LSU New Orleans Privateers at Kansas Jayhawks",
-      "notes": [
-        {
-          "team": "Kansas Jayhawks",
-          "player": "Tyran Stokes",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 51% min, points over replacement per adjusted game +3.2, box plus/minus +6.8",
-          "play_prob": "41%",
-          "impact": "-0.7 pts"
-        },
-        {
-          "team": "Kansas Jayhawks",
-          "player": "Dennis Parker Jr.",
-          "status": "Out (Covers, Knee); BartTorvik 22% min, points over replacement per adjusted game +0.7, box plus/minus +5.8",
-          "play_prob": "0%",
           "impact": "-0.3 pts"
-        },
-        {
-          "team": "LSU New Orleans Privateers",
-          "player": "Sam Parson",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 10% min, points over replacement per adjusted game -0.6, box plus/minus -6.5",
-          "play_prob": "41%",
-          "impact": "-0.0 pts"
         }
       ]
     },
     {
       "sport": "NCAAB",
-      "game": "NC State Wolfpack at Miami Hurricanes",
+      "game": "Oral Roberts Golden Eagles at TCU Horned Frogs",
       "notes": [
         {
-          "team": "Miami Hurricanes",
-          "player": "Robert Miller III",
-          "status": "Not on report, missed last 2 games (estimate); BartTorvik 33% min, points over replacement per adjusted game +2.6, box plus/minus +11.8",
-          "play_prob": "30%",
-          "impact": "-0.7 pts"
-        }
-      ]
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Prairie View A&M Panthers at Texas A&M Aggies",
-      "notes": [
-        {
-          "team": "Texas A&M Aggies",
-          "player": "PJ Haggerty",
-          "status": "Out (Covers, Undisclosed); BartTorvik 54% min, points over replacement per adjusted game +3.8, box plus/minus +2.3",
-          "play_prob": "0%",
-          "impact": "-1.3 pts"
-        },
-        {
-          "team": "Texas A&M Aggies",
-          "player": "Jamie Vinson",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 13% min, points over replacement per adjusted game -0.0, box plus/minus +2.7",
+          "team": "Oral Roberts Golden Eagles",
+          "player": "Amire Robinson",
+          "status": "Not on report, missed last 1 game (estimate); BartTorvik 26% min, points over replacement per adjusted game -0.6, box plus/minus -3.9",
           "play_prob": "41%",
-          "impact": "-0.0 pts"
-        },
-        {
-          "team": "Prairie View A&M Panthers",
-          "player": "Jaylen Wharton",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 36% min, points over replacement per adjusted game -1.9, box plus/minus -5.8",
-          "play_prob": "41%",
-          "impact": "-0.0 pts"
-        }
-      ]
-    },
-    {
-      "sport": "NCAAB",
-      "game": "UT Rio Grande Valley Vaqueros at Arkansas Razorbacks",
-      "notes": [
-        {
-          "team": "Arkansas Razorbacks",
-          "player": "Jordan Smith Jr.",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 66% min, points over replacement per adjusted game +4.0, box plus/minus +6.0",
-          "play_prob": "41%",
-          "impact": "-1.1 pts"
-        },
-        {
-          "team": "UT Rio Grande Valley Vaqueros",
-          "player": "Always Wright",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 37% min, points over replacement per adjusted game +0.3, box plus/minus -3.3",
-          "play_prob": "41%",
-          "impact": "-0.0 pts"
-        }
-      ]
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Alcorn State Braves at Vanderbilt Commodores",
-      "notes": [
-        {
-          "team": "Alcorn State Braves",
-          "player": "Ethan Griffin",
-          "status": "Not on report, missed last 3 games (estimate); BartTorvik 20% min, points over replacement per adjusted game +0.1, box plus/minus -0.1",
-          "play_prob": "24%",
-          "impact": "-0.0 pts"
-        },
-        {
-          "team": "Alcorn State Braves",
-          "player": "Nigel Thomas",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 23% min, points over replacement per adjusted game -0.8, box plus/minus -7.1",
-          "play_prob": "41%",
-          "impact": "-0.0 pts"
-        },
-        {
-          "team": "Alcorn State Braves",
-          "player": "Braylhan Thomas",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 32% min, points over replacement per adjusted game -1.1, box plus/minus -10.6",
-          "play_prob": "41%",
-          "impact": "-0.0 pts"
-        },
-        {
-          "team": "Alcorn State Braves",
-          "player": "Jahseem Felton",
-          "status": "Not on report, missed last 6 games (estimate); BartTorvik 26% min, points over replacement per adjusted game -2.7, box plus/minus -13.1",
-          "play_prob": "10%",
           "impact": "-0.0 pts"
         }
       ]
@@ -1938,12 +1795,25 @@
     },
     {
       "sport": "NCAAB",
-      "game": "Oral Roberts Golden Eagles at TCU Horned Frogs",
+      "game": "Illinois State Redbirds at Evansville Purple Aces",
       "notes": [
         {
-          "team": "Oral Roberts Golden Eagles",
-          "player": "Amire Robinson",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 26% min, points over replacement per adjusted game -0.6, box plus/minus -3.9",
+          "team": "Illinois State Redbirds",
+          "player": "Demarion Burch",
+          "status": "Not on report, missed last 9 games (estimate); BartTorvik 15% min, points over replacement per adjusted game +1.4, box plus/minus -3.9",
+          "play_prob": "10%",
+          "impact": "-0.0 pts"
+        }
+      ]
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Denver Pioneers at Colorado Buffaloes",
+      "notes": [
+        {
+          "team": "Denver Pioneers",
+          "player": "Baba Mbengue",
+          "status": "Not on report, missed last 1 game (estimate); BartTorvik 11% min, points over replacement per adjusted game -0.5, box plus/minus -1.9",
           "play_prob": "41%",
           "impact": "-0.0 pts"
         }
@@ -1951,19 +1821,59 @@
     },
     {
       "sport": "NCAAB",
-      "game": "UTSA Roadrunners at Minnesota Golden Gophers",
+      "game": "UT Rio Grande Valley Vaqueros at Arkansas Razorbacks",
       "notes": [
         {
-          "team": "Minnesota Golden Gophers",
-          "player": "Grayson Grove",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 43% min, points over replacement per adjusted game +1.4, box plus/minus +1.9",
+          "team": "Arkansas Razorbacks",
+          "player": "Jordan Smith Jr.",
+          "status": "Not on report, missed last 1 game (estimate); BartTorvik 66% min, points over replacement per adjusted game +4.0, box plus/minus +6.0",
           "play_prob": "41%",
+          "impact": "-1.1 pts"
+        },
+        {
+          "team": "UT Rio Grande Valley Vaqueros",
+          "player": "Always Wright",
+          "status": "Not on report, missed last 1 game (estimate); BartTorvik 37% min, points over replacement per adjusted game +0.3, box plus/minus -3.3",
+          "play_prob": "41%",
+          "impact": "-0.0 pts"
+        }
+      ]
+    },
+    {
+      "sport": "NCAAB",
+      "game": "NC State Wolfpack at Miami Hurricanes",
+      "notes": [
+        {
+          "team": "Miami Hurricanes",
+          "player": "Robert Miller III",
+          "status": "Not on report, missed last 2 games (estimate); BartTorvik 33% min, points over replacement per adjusted game +2.6, box plus/minus +11.8",
+          "play_prob": "30%",
+          "impact": "-0.7 pts"
+        }
+      ]
+    },
+    {
+      "sport": "NCAAB",
+      "game": "LSU New Orleans Privateers at Kansas Jayhawks",
+      "notes": [
+        {
+          "team": "Kansas Jayhawks",
+          "player": "Tyran Stokes",
+          "status": "Not on report, missed last 1 game (estimate); BartTorvik 51% min, points over replacement per adjusted game +3.2, box plus/minus +6.8",
+          "play_prob": "41%",
+          "impact": "-0.7 pts"
+        },
+        {
+          "team": "Kansas Jayhawks",
+          "player": "Dennis Parker Jr.",
+          "status": "Out (Covers, Knee); BartTorvik 22% min, points over replacement per adjusted game +0.7, box plus/minus +5.8",
+          "play_prob": "0%",
           "impact": "-0.3 pts"
         },
         {
-          "team": "UTSA Roadrunners",
-          "player": "Preston Turner",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 32% min, points over replacement per adjusted game +0.2, box plus/minus -3.4",
+          "team": "LSU New Orleans Privateers",
+          "player": "Sam Parson",
+          "status": "Not on report, missed last 1 game (estimate); BartTorvik 10% min, points over replacement per adjusted game -0.6, box plus/minus -6.5",
           "play_prob": "41%",
           "impact": "-0.0 pts"
         }
@@ -1971,14 +1881,75 @@
     },
     {
       "sport": "NCAAB",
-      "game": "Omaha Mavericks at Kansas State Wildcats",
+      "game": "Alcorn State Braves at Vanderbilt Commodores",
       "notes": [
         {
-          "team": "Omaha Mavericks",
-          "player": "Grant Stubblefield",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 62% min, points over replacement per adjusted game +1.8, box plus/minus +1.3",
+          "team": "Alcorn State Braves",
+          "player": "Ethan Griffin",
+          "status": "Not on report, missed last 3 games (estimate); BartTorvik 20% min, points over replacement per adjusted game +0.1, box plus/minus -0.1",
+          "play_prob": "24%",
+          "impact": "-0.0 pts"
+        },
+        {
+          "team": "Alcorn State Braves",
+          "player": "Nigel Thomas",
+          "status": "Not on report, missed last 1 game (estimate); BartTorvik 23% min, points over replacement per adjusted game -0.8, box plus/minus -7.1",
           "play_prob": "41%",
-          "impact": "-0.3 pts"
+          "impact": "-0.0 pts"
+        },
+        {
+          "team": "Alcorn State Braves",
+          "player": "Braylhan Thomas",
+          "status": "Not on report, missed last 1 game (estimate); BartTorvik 32% min, points over replacement per adjusted game -1.1, box plus/minus -10.6",
+          "play_prob": "41%",
+          "impact": "-0.0 pts"
+        },
+        {
+          "team": "Alcorn State Braves",
+          "player": "Jahseem Felton",
+          "status": "Not on report, missed last 6 games (estimate); BartTorvik 26% min, points over replacement per adjusted game -2.7, box plus/minus -13.1",
+          "play_prob": "10%",
+          "impact": "-0.0 pts"
+        }
+      ]
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Pennsylvania Quakers at Michigan State Spartans",
+      "notes": [
+        {
+          "team": "Pennsylvania Quakers",
+          "player": "Jay Jones",
+          "status": "Not on report, missed last 2 games (estimate); BartTorvik 15% min, points over replacement per adjusted game +0.1, box plus/minus -2.2",
+          "play_prob": "30%",
+          "impact": "-0.0 pts"
+        }
+      ]
+    },
+    {
+      "sport": "NCAAB",
+      "game": "East Texas A&M Lions at Texas Longhorns",
+      "notes": [
+        {
+          "team": "East Texas A&M Lions",
+          "player": "Chris Adlam",
+          "status": "Not on report, missed last 1 game (estimate); BartTorvik 14% min, points over replacement per adjusted game +0.9, box plus/minus -3.7",
+          "play_prob": "41%",
+          "impact": "-0.0 pts"
+        },
+        {
+          "team": "East Texas A&M Lions",
+          "player": "Gasper Skorjanc",
+          "status": "Not on report, missed last 3 games (estimate); BartTorvik 51% min, points over replacement per adjusted game +0.2, box plus/minus -2.3",
+          "play_prob": "24%",
+          "impact": "-0.0 pts"
+        },
+        {
+          "team": "East Texas A&M Lions",
+          "player": "Thomas Duchamp",
+          "status": "Not on report, missed last 1 game (estimate); BartTorvik 50% min, points over replacement per adjusted game -0.1, box plus/minus -6.4",
+          "play_prob": "41%",
+          "impact": "-0.0 pts"
         }
       ]
     },
@@ -2011,12 +1982,19 @@
     },
     {
       "sport": "NCAAB",
-      "game": "Denver Pioneers at Colorado Buffaloes",
+      "game": "UTSA Roadrunners at Minnesota Golden Gophers",
       "notes": [
         {
-          "team": "Denver Pioneers",
-          "player": "Baba Mbengue",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 11% min, points over replacement per adjusted game -0.5, box plus/minus -1.9",
+          "team": "Minnesota Golden Gophers",
+          "player": "Grayson Grove",
+          "status": "Not on report, missed last 1 game (estimate); BartTorvik 43% min, points over replacement per adjusted game +1.4, box plus/minus +1.9",
+          "play_prob": "41%",
+          "impact": "-0.3 pts"
+        },
+        {
+          "team": "UTSA Roadrunners",
+          "player": "Preston Turner",
+          "status": "Not on report, missed last 1 game (estimate); BartTorvik 32% min, points over replacement per adjusted game +0.2, box plus/minus -3.4",
           "play_prob": "41%",
           "impact": "-0.0 pts"
         }
@@ -2024,8 +2002,30 @@
     },
     {
       "sport": "NCAAB",
-      "game": "UIC Flames at Murray State Racers",
-      "notes": []
+      "game": "Prairie View A&M Panthers at Texas A&M Aggies",
+      "notes": [
+        {
+          "team": "Texas A&M Aggies",
+          "player": "PJ Haggerty",
+          "status": "Out (Covers, Undisclosed); BartTorvik 54% min, points over replacement per adjusted game +3.8, box plus/minus +2.3",
+          "play_prob": "0%",
+          "impact": "-1.3 pts"
+        },
+        {
+          "team": "Texas A&M Aggies",
+          "player": "Jamie Vinson",
+          "status": "Not on report, missed last 1 game (estimate); BartTorvik 13% min, points over replacement per adjusted game -0.0, box plus/minus +2.7",
+          "play_prob": "41%",
+          "impact": "-0.0 pts"
+        },
+        {
+          "team": "Prairie View A&M Panthers",
+          "player": "Jaylen Wharton",
+          "status": "Not on report, missed last 1 game (estimate); BartTorvik 36% min, points over replacement per adjusted game -1.9, box plus/minus -5.8",
+          "play_prob": "41%",
+          "impact": "-0.0 pts"
+        }
+      ]
     },
     {
       "sport": "NCAAB",
@@ -2083,6 +2083,26 @@
           "team": "South Dakota Coyotes",
           "player": "Jake Brack",
           "status": "Not on report, missed last 1 game (estimate); BartTorvik 10% min, points over replacement per adjusted game -0.2, box plus/minus -5.8",
+          "play_prob": "41%",
+          "impact": "-0.0 pts"
+        }
+      ]
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Fresno State Bulldogs at UC Irvine Anteaters",
+      "notes": [
+        {
+          "team": "Fresno State Bulldogs",
+          "player": "Bradey Henige",
+          "status": "Not on report, missed last 1 game (estimate); BartTorvik 55% min, points over replacement per adjusted game +4.2, box plus/minus +4.1",
+          "play_prob": "41%",
+          "impact": "-1.0 pts"
+        },
+        {
+          "team": "Fresno State Bulldogs",
+          "player": "KJ Perry",
+          "status": "Not on report, missed last 1 game (estimate); BartTorvik 15% min, points over replacement per adjusted game +0.1, box plus/minus -3.1",
           "play_prob": "41%",
           "impact": "-0.0 pts"
         }
@@ -2157,26 +2177,6 @@
     },
     {
       "sport": "NCAAB",
-      "game": "Fresno State Bulldogs at UC Irvine Anteaters",
-      "notes": [
-        {
-          "team": "Fresno State Bulldogs",
-          "player": "Bradey Henige",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 55% min, points over replacement per adjusted game +4.2, box plus/minus +4.1",
-          "play_prob": "41%",
-          "impact": "-1.0 pts"
-        },
-        {
-          "team": "Fresno State Bulldogs",
-          "player": "KJ Perry",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 15% min, points over replacement per adjusted game +0.1, box plus/minus -3.1",
-          "play_prob": "41%",
-          "impact": "-0.0 pts"
-        }
-      ]
-    },
-    {
-      "sport": "NCAAB",
       "game": "Southern Illinois Salukis at Arizona State Sun Devils",
       "notes": [
         {
@@ -2198,6 +2198,47 @@
           "player": "Luke Walsh",
           "status": "Not on report, missed last 3 games (estimate); BartTorvik 14% min, points over replacement per adjusted game -0.8, box plus/minus -9.1",
           "play_prob": "24%",
+          "impact": "-0.0 pts"
+        }
+      ]
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Samford Bulldogs at Alabama Crimson Tide",
+      "notes": [
+        {
+          "team": "Alabama Crimson Tide",
+          "player": "Jamarion Davis-Fleming",
+          "status": "Questionable (Covers, Undisclosed); BartTorvik 18% min, points over replacement per adjusted game +2.8, box plus/minus +9.2",
+          "play_prob": "50%",
+          "impact": "+0.4 pts"
+        },
+        {
+          "team": "Alabama Crimson Tide",
+          "player": "Tarris Bouie",
+          "status": "Out (Covers, Lower Leg); BartTorvik 16% min, points over replacement per adjusted game +1.1, box plus/minus +3.7",
+          "play_prob": "0%",
+          "impact": "-0.2 pts"
+        },
+        {
+          "team": "Alabama Crimson Tide",
+          "player": "Jaxon Richardson",
+          "status": "Not on report, missed last 2 games (estimate); BartTorvik 27% min, points over replacement per adjusted game +0.6, box plus/minus +5.5",
+          "play_prob": "30%",
+          "impact": "-0.1 pts"
+        },
+        {
+          "team": "Alabama Crimson Tide",
+          "player": "Keitenn Bristow",
+          "status": "Questionable (Covers, Undisclosed); BartTorvik 26% min, points over replacement per adjusted game +1.2, box plus/minus +7.6",
+          "play_prob": "50%",
+          "impact": "+0.1 pts"
+        },
+        {
+          "team": "Samford Bulldogs",
+          "player": "Najimi George",
+          "status": "Not on report, missed last 1 game (estimate); BartTorvik 32% min, points over replacement per adjusted game -1.3, box plus/minus -6.7",
+          "play_prob": "41%",
           "impact": "-0.0 pts"
         }
       ]
@@ -2258,60 +2299,32 @@
     },
     {
       "sport": "NCAAB",
-      "game": "Princeton Tigers at Saint Mary's Gaels",
+      "game": "San Diego State Aztecs at UCLA Bruins",
       "notes": [
         {
-          "team": "Princeton Tigers",
-          "player": "Dalen Davis",
-          "status": "Not on report, missed last 2 games (estimate); BartTorvik 32% min, points over replacement per adjusted game -2.9, box plus/minus -12.4",
+          "team": "UCLA Bruins",
+          "player": "Trent Perry",
+          "status": "Not on report, missed last 2 games (estimate); BartTorvik 59% min, points over replacement per adjusted game +4.7, box plus/minus +6.5",
           "play_prob": "30%",
-          "impact": "-0.0 pts"
-        },
-        {
-          "team": "Princeton Tigers",
-          "player": "Ethan Sabec",
-          "status": "Not on report, missed last 2 games (estimate); BartTorvik 18% min, points over replacement per adjusted game -0.3, box plus/minus -6.1",
-          "play_prob": "30%",
-          "impact": "-0.0 pts"
+          "impact": "-1.5 pts"
         }
       ]
     },
     {
       "sport": "NCAAB",
-      "game": "Samford Bulldogs at Alabama Crimson Tide",
+      "game": "Pepperdine Waves at Loyola Marymount Lions",
       "notes": [
         {
-          "team": "Alabama Crimson Tide",
-          "player": "Jamarion Davis-Fleming",
-          "status": "Questionable (Covers, Undisclosed); BartTorvik 18% min, points over replacement per adjusted game +2.8, box plus/minus +9.2",
-          "play_prob": "50%",
-          "impact": "+0.4 pts"
+          "team": "Loyola Marymount Lions",
+          "player": "Donovan Rivers",
+          "status": "Not on report, missed last 1 game (estimate); BartTorvik 12% min, points over replacement per adjusted game +0.2, box plus/minus -3.7",
+          "play_prob": "41%",
+          "impact": "-0.0 pts"
         },
         {
-          "team": "Alabama Crimson Tide",
-          "player": "Tarris Bouie",
-          "status": "Out (Covers, Lower Leg); BartTorvik 16% min, points over replacement per adjusted game +1.1, box plus/minus +3.7",
-          "play_prob": "0%",
-          "impact": "-0.2 pts"
-        },
-        {
-          "team": "Alabama Crimson Tide",
-          "player": "Jaxon Richardson",
-          "status": "Not on report, missed last 2 games (estimate); BartTorvik 27% min, points over replacement per adjusted game +0.6, box plus/minus +5.5",
-          "play_prob": "30%",
-          "impact": "-0.1 pts"
-        },
-        {
-          "team": "Alabama Crimson Tide",
-          "player": "Keitenn Bristow",
-          "status": "Questionable (Covers, Undisclosed); BartTorvik 26% min, points over replacement per adjusted game +1.2, box plus/minus +7.6",
-          "play_prob": "50%",
-          "impact": "+0.1 pts"
-        },
-        {
-          "team": "Samford Bulldogs",
-          "player": "Najimi George",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 32% min, points over replacement per adjusted game -1.3, box plus/minus -6.7",
+          "team": "Loyola Marymount Lions",
+          "player": "Zamir Paschal",
+          "status": "Not on report, missed last 1 game (estimate); BartTorvik 16% min, points over replacement per adjusted game -0.6, box plus/minus -8.1",
           "play_prob": "41%",
           "impact": "-0.0 pts"
         }
@@ -2346,33 +2359,20 @@
     },
     {
       "sport": "NCAAB",
-      "game": "San Diego State Aztecs at UCLA Bruins",
+      "game": "Princeton Tigers at Saint Mary's Gaels",
       "notes": [
         {
-          "team": "UCLA Bruins",
-          "player": "Trent Perry",
-          "status": "Not on report, missed last 2 games (estimate); BartTorvik 59% min, points over replacement per adjusted game +4.7, box plus/minus +6.5",
+          "team": "Princeton Tigers",
+          "player": "Dalen Davis",
+          "status": "Not on report, missed last 2 games (estimate); BartTorvik 32% min, points over replacement per adjusted game -2.9, box plus/minus -12.4",
           "play_prob": "30%",
-          "impact": "-1.5 pts"
-        }
-      ]
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Pepperdine Waves at Loyola Marymount Lions",
-      "notes": [
-        {
-          "team": "Loyola Marymount Lions",
-          "player": "Donovan Rivers",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 12% min, points over replacement per adjusted game +0.2, box plus/minus -3.7",
-          "play_prob": "41%",
           "impact": "-0.0 pts"
         },
         {
-          "team": "Loyola Marymount Lions",
-          "player": "Zamir Paschal",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 16% min, points over replacement per adjusted game -0.6, box plus/minus -8.1",
-          "play_prob": "41%",
+          "team": "Princeton Tigers",
+          "player": "Ethan Sabec",
+          "status": "Not on report, missed last 2 games (estimate); BartTorvik 18% min, points over replacement per adjusted game -0.3, box plus/minus -6.1",
+          "play_prob": "30%",
           "impact": "-0.0 pts"
         }
       ]
@@ -3151,6 +3151,19 @@
     },
     {
       "sport": "NCAAB",
+      "game": "Lafayette Leopards at Navy Midshipmen",
+      "notes": [
+        {
+          "team": "Navy Midshipmen",
+          "player": "Justin Nordin",
+          "status": "Not on report, missed last 2 games (estimate); BartTorvik 28% min, points over replacement per adjusted game -0.6, box plus/minus -6.0",
+          "play_prob": "30%",
+          "impact": "-0.0 pts"
+        }
+      ]
+    },
+    {
+      "sport": "NCAAB",
       "game": "Oregon Ducks at Ohio State Buckeyes",
       "notes": [
         {
@@ -3186,19 +3199,6 @@
           "player": "Josh Ojianwuna",
           "status": "Not on report, missed last 1 game (estimate); BartTorvik 22% min, points over replacement per adjusted game +0.1, box plus/minus +3.3",
           "play_prob": "41%",
-          "impact": "-0.0 pts"
-        }
-      ]
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Lafayette Leopards at Navy Midshipmen",
-      "notes": [
-        {
-          "team": "Navy Midshipmen",
-          "player": "Justin Nordin",
-          "status": "Not on report, missed last 2 games (estimate); BartTorvik 28% min, points over replacement per adjusted game -0.6, box plus/minus -6.0",
-          "play_prob": "30%",
           "impact": "-0.0 pts"
         }
       ]
@@ -3459,20 +3459,34 @@
     },
     {
       "sport": "NCAAB",
-      "game": "Colgate Raiders at Bucknell Bison",
+      "game": "Wright State Raiders at Cleveland State Vikings",
       "notes": [
         {
-          "team": "Colgate Raiders",
-          "player": "Andrew Alekseyenko",
-          "status": "Questionable (Covers, Undisclosed); BartTorvik 51% min, points over replacement per adjusted game +2.7, box plus/minus +2.7",
-          "play_prob": "50%",
-          "impact": "+0.1 pts"
+          "team": "Cleveland State Vikings",
+          "player": "Derek Vorst",
+          "status": "Not on report, missed last 2 games (estimate); BartTorvik 9% min, points over replacement per adjusted game +2.2, box plus/minus +5.8",
+          "play_prob": "30%",
+          "impact": "+0.0 pts"
         },
         {
-          "team": "Bucknell Bison",
-          "player": "Kyle Marshall",
-          "status": "Not on report, missed last 2 games (estimate); BartTorvik 23% min, points over replacement per adjusted game -1.0, box plus/minus -3.1",
-          "play_prob": "30%",
+          "team": "Cleveland State Vikings",
+          "player": "Jordan Lowery",
+          "status": "Not on report, missed last 1 game (estimate); BartTorvik 48% min, points over replacement per adjusted game +0.1, box plus/minus -6.0",
+          "play_prob": "41%",
+          "impact": "-0.0 pts"
+        },
+        {
+          "team": "Cleveland State Vikings",
+          "player": "Alex Bruskotter",
+          "status": "Not on report, missed last 1 game (estimate); BartTorvik 40% min, points over replacement per adjusted game -0.7, box plus/minus -6.0",
+          "play_prob": "41%",
+          "impact": "-0.0 pts"
+        },
+        {
+          "team": "Wright State Raiders",
+          "player": "Nikola Djapa",
+          "status": "Not on report, missed last 3 games (estimate); BartTorvik 14% min, points over replacement per adjusted game -0.5, box plus/minus -6.3",
+          "play_prob": "24%",
           "impact": "-0.0 pts"
         }
       ]
@@ -3484,26 +3498,12 @@
     },
     {
       "sport": "NCAAB",
-      "game": "IU Indianapolis Jaguars at Northern Kentucky Norse",
+      "game": "Robert Morris Colonials at Purdue Fort Wayne Mastodons",
       "notes": [
         {
-          "team": "IU Indianapolis Jaguars",
-          "player": "Billy Smith",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 64% min, points over replacement per adjusted game +3.3, box plus/minus +0.8",
-          "play_prob": "41%",
-          "impact": "-0.7 pts"
-        },
-        {
-          "team": "IU Indianapolis Jaguars",
-          "player": "Peyton Heiss",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 48% min, points over replacement per adjusted game +1.2, box plus/minus +0.1",
-          "play_prob": "41%",
-          "impact": "-0.2 pts"
-        },
-        {
-          "team": "Northern Kentucky Norse",
-          "player": "JJ Apathjang",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 11% min, points over replacement per adjusted game -0.5, box plus/minus -7.0",
+          "team": "Robert Morris Colonials",
+          "player": "Will Occomy",
+          "status": "Not on report, missed last 1 game (estimate); BartTorvik 19% min, points over replacement per adjusted game -1.6, box plus/minus -10.5",
           "play_prob": "41%",
           "impact": "-0.0 pts"
         }
@@ -3556,12 +3556,26 @@
     },
     {
       "sport": "NCAAB",
-      "game": "Robert Morris Colonials at Purdue Fort Wayne Mastodons",
+      "game": "IU Indianapolis Jaguars at Northern Kentucky Norse",
       "notes": [
         {
-          "team": "Robert Morris Colonials",
-          "player": "Will Occomy",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 19% min, points over replacement per adjusted game -1.6, box plus/minus -10.5",
+          "team": "IU Indianapolis Jaguars",
+          "player": "Billy Smith",
+          "status": "Not on report, missed last 1 game (estimate); BartTorvik 64% min, points over replacement per adjusted game +3.3, box plus/minus +0.8",
+          "play_prob": "41%",
+          "impact": "-0.7 pts"
+        },
+        {
+          "team": "IU Indianapolis Jaguars",
+          "player": "Peyton Heiss",
+          "status": "Not on report, missed last 1 game (estimate); BartTorvik 48% min, points over replacement per adjusted game +1.2, box plus/minus +0.1",
+          "play_prob": "41%",
+          "impact": "-0.2 pts"
+        },
+        {
+          "team": "Northern Kentucky Norse",
+          "player": "JJ Apathjang",
+          "status": "Not on report, missed last 1 game (estimate); BartTorvik 11% min, points over replacement per adjusted game -0.5, box plus/minus -7.0",
           "play_prob": "41%",
           "impact": "-0.0 pts"
         }
@@ -3569,34 +3583,20 @@
     },
     {
       "sport": "NCAAB",
-      "game": "Wright State Raiders at Cleveland State Vikings",
+      "game": "Colgate Raiders at Bucknell Bison",
       "notes": [
         {
-          "team": "Cleveland State Vikings",
-          "player": "Derek Vorst",
-          "status": "Not on report, missed last 2 games (estimate); BartTorvik 9% min, points over replacement per adjusted game +2.2, box plus/minus +5.8",
+          "team": "Colgate Raiders",
+          "player": "Andrew Alekseyenko",
+          "status": "Questionable (Covers, Undisclosed); BartTorvik 51% min, points over replacement per adjusted game +2.7, box plus/minus +2.7",
+          "play_prob": "50%",
+          "impact": "+0.1 pts"
+        },
+        {
+          "team": "Bucknell Bison",
+          "player": "Kyle Marshall",
+          "status": "Not on report, missed last 2 games (estimate); BartTorvik 23% min, points over replacement per adjusted game -1.0, box plus/minus -3.1",
           "play_prob": "30%",
-          "impact": "+0.0 pts"
-        },
-        {
-          "team": "Cleveland State Vikings",
-          "player": "Jordan Lowery",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 48% min, points over replacement per adjusted game +0.1, box plus/minus -6.0",
-          "play_prob": "41%",
-          "impact": "-0.0 pts"
-        },
-        {
-          "team": "Cleveland State Vikings",
-          "player": "Alex Bruskotter",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 40% min, points over replacement per adjusted game -0.7, box plus/minus -6.0",
-          "play_prob": "41%",
-          "impact": "-0.0 pts"
-        },
-        {
-          "team": "Wright State Raiders",
-          "player": "Nikola Djapa",
-          "status": "Not on report, missed last 3 games (estimate); BartTorvik 14% min, points over replacement per adjusted game -0.5, box plus/minus -6.3",
-          "play_prob": "24%",
           "impact": "-0.0 pts"
         }
       ]
@@ -3657,21 +3657,21 @@
     },
     {
       "sport": "NCAAB",
-      "game": "VCU Rams at St. Bonaventure Bonnies",
+      "game": "George Washington Revolutionaries at Loyola Chicago Ramblers",
       "notes": [
         {
-          "team": "St. Bonaventure Bonnies",
-          "player": "Benjamin Bill",
-          "status": "Not on report, missed last 2 games (estimate); BartTorvik 59% min, points over replacement per adjusted game +3.7, box plus/minus +9.4",
-          "play_prob": "30%",
-          "impact": "-1.1 pts"
+          "team": "Loyola Chicago Ramblers",
+          "player": "Jason Schofield",
+          "status": "Not on report, missed last 1 game (estimate); BartTorvik 50% min, points over replacement per adjusted game +1.8, box plus/minus +4.6",
+          "play_prob": "41%",
+          "impact": "-0.5 pts"
         },
         {
-          "team": "VCU Rams",
-          "player": "Brandon Jennings",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 54% min, points over replacement per adjusted game +1.9, box plus/minus +4.8",
-          "play_prob": "41%",
-          "impact": "-0.6 pts"
+          "team": "George Washington Revolutionaries",
+          "player": "Andrija Vukovic",
+          "status": "Not on report, missed last 3 games (estimate); BartTorvik 15% min, points over replacement per adjusted game +0.1, box plus/minus -6.0",
+          "play_prob": "24%",
+          "impact": "-0.0 pts"
         }
       ]
     },
@@ -3771,28 +3771,28 @@
     },
     {
       "sport": "NCAAB",
-      "game": "George Washington Revolutionaries at Loyola Chicago Ramblers",
-      "notes": [
-        {
-          "team": "Loyola Chicago Ramblers",
-          "player": "Jason Schofield",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 50% min, points over replacement per adjusted game +1.8, box plus/minus +4.6",
-          "play_prob": "41%",
-          "impact": "-0.5 pts"
-        },
-        {
-          "team": "George Washington Revolutionaries",
-          "player": "Andrija Vukovic",
-          "status": "Not on report, missed last 3 games (estimate); BartTorvik 15% min, points over replacement per adjusted game +0.1, box plus/minus -6.0",
-          "play_prob": "24%",
-          "impact": "-0.0 pts"
-        }
-      ]
+      "game": "South Florida Bulls at Tulsa Golden Hurricane",
+      "notes": []
     },
     {
       "sport": "NCAAB",
-      "game": "South Florida Bulls at Tulsa Golden Hurricane",
-      "notes": []
+      "game": "VCU Rams at St. Bonaventure Bonnies",
+      "notes": [
+        {
+          "team": "St. Bonaventure Bonnies",
+          "player": "Benjamin Bill",
+          "status": "Not on report, missed last 2 games (estimate); BartTorvik 59% min, points over replacement per adjusted game +3.7, box plus/minus +9.4",
+          "play_prob": "30%",
+          "impact": "-1.1 pts"
+        },
+        {
+          "team": "VCU Rams",
+          "player": "Brandon Jennings",
+          "status": "Not on report, missed last 1 game (estimate); BartTorvik 54% min, points over replacement per adjusted game +1.9, box plus/minus +4.8",
+          "play_prob": "41%",
+          "impact": "-0.6 pts"
+        }
+      ]
     },
     {
       "sport": "NCAAB",

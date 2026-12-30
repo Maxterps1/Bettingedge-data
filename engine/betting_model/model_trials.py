@@ -666,14 +666,16 @@ def grade_light_blend(db: Path | None = None) -> dict:
         return {"games": 0}
     d = pd.read_sql("SELECT * FROM g WHERE sport='ncaab' AND margin_light_blend IS NOT NULL", con)
     con.close()
+    logged = int(len(d))
     if d.empty:
-        return {"games": 0}
+        return {"games": 0, "logged": 0}
     res = _results("ncaab", sorted(d.date.unique()))
     if res.empty:
-        return {"games": 0}
-    x = d.merge(res[["game_id", "home_score", "away_score"]], on="game_id")
+        return {"games": 0, "logged": logged}
+    res = res.assign(game_id=res.game_id.astype(str))
+    x = d.assign(game_id=d.game_id.astype(str)).merge(res[["game_id", "home_score", "away_score"]], on="game_id")
     if x.empty:
-        return {"games": 0}
+        return {"games": 0, "logged": logged}
     y = (x.home_score > x.away_score).to_numpy(float)
     act = (x.home_score - x.away_score).to_numpy(float)
     return {
@@ -694,7 +696,7 @@ def light_blend_item() -> dict:
         "started": LIGHT_BLEND_SINCE,
         "control": "old model (BartTorvik T-Rank primary) and full 0.75x blend",
         "rule": "tracking only: compare at 150+ graded games alongside the full blend; never changes live picks",
-        "evidence": "Dec 22-28 review: smaller secondary weights outperformed the 0.75x blend on the same days",
+        "evidence": f"Logged {g.get('logged', 0)} NCAAB games (0.35x vs live 0.75x trank_weight); Dec 22-28 review: smaller secondary weights outperformed 0.75x on the same days",
     }
     if g.get("games"):
         it["live_test"] = g
@@ -724,7 +726,8 @@ def grade_btv_injuries_light(db: Path | None = None) -> dict:
     res = _results("ncaab", sorted(d.date.unique()))
     if res.empty:
         return {"games": 0}
-    x = d.merge(res[["game_id", "home_score", "away_score"]], on="game_id")
+    res = res.assign(game_id=res.game_id.astype(str))
+    x = d.assign(game_id=d.game_id.astype(str)).merge(res[["game_id", "home_score", "away_score"]], on="game_id")
     if x.empty:
         return {"games": 0}
     from math import erf, sqrt
