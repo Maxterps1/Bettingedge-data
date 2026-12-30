@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T17:54:35Z",
+  "updated_at": "2026-12-30T20:55:02Z",
   "games": [
     {
       "sport": "NBA",
@@ -132,7 +132,7 @@
         {
           "team": "Chicago Bulls",
           "player": "Jalen Smith",
-          "status": "Out",
+          "status": "Out (NBA official)",
           "play_prob": "17%",
           "impact": "-0.7 pts"
         },
@@ -149,6 +149,20 @@
           "status": "Not on report, missed last 2 games (estimate)",
           "play_prob": "33%",
           "impact": "-0.1 pts"
+        },
+        {
+          "team": "Chicago Bulls",
+          "player": "Zach Collins",
+          "status": "Probable (NBA official)",
+          "play_prob": "85%",
+          "impact": "+0.1 pts"
+        },
+        {
+          "team": "Chicago Bulls",
+          "player": "Nic Claxton",
+          "status": "Probable (NBA official)",
+          "play_prob": "85%",
+          "impact": "+0.1 pts"
         },
         {
           "team": "Boston Celtics",
@@ -171,6 +185,20 @@
       "game": "Philadelphia 76ers at Phoenix Suns",
       "notes": [
         {
+          "team": "Philadelphia 76ers",
+          "player": "LeBron James",
+          "status": "Out (NBA official)",
+          "play_prob": "17%",
+          "impact": "-1.7 pts"
+        },
+        {
+          "team": "Philadelphia 76ers",
+          "player": "Joel Embiid",
+          "status": "Out (NBA official)",
+          "play_prob": "17%",
+          "impact": "-1.4 pts"
+        },
+        {
           "team": "Phoenix Suns",
           "player": "Dillon Brooks",
           "status": "Out (NBA official)",
@@ -187,8 +215,8 @@
         {
           "team": "Philadelphia 76ers",
           "player": "Jaylen Brown",
-          "status": "GTD",
-          "play_prob": "48%",
+          "status": "Not on report, missed last 1 game (estimate)",
+          "play_prob": "47%",
           "impact": "-0.2 pts"
         }
       ]
@@ -203,6 +231,13 @@
           "status": "Out (NBA official)",
           "play_prob": "17%",
           "impact": "-0.7 pts"
+        },
+        {
+          "team": "Utah Jazz",
+          "player": "Jaxson Hayes",
+          "status": "Questionable (NBA official)",
+          "play_prob": "65%",
+          "impact": "-0.4 pts"
         },
         {
           "team": "Utah Jazz",
@@ -275,6 +310,13 @@
         },
         {
           "team": "Golden State Warriors",
+          "player": "Gary Payton II",
+          "status": "Questionable (NBA official)",
+          "play_prob": "65%",
+          "impact": "-0.1 pts"
+        },
+        {
+          "team": "Golden State Warriors",
           "player": "Al Horford",
           "status": "Not on report, missed last 1 game (estimate)",
           "play_prob": "47%",
@@ -324,15 +366,22 @@
         {
           "team": "New York Islanders",
           "player": "Ilya Sorokin (G)",
-          "status": "Starter Likely",
-          "play_prob": "85%",
-          "impact": "+0.10 goals"
+          "status": "Starter Confirmed",
+          "play_prob": "97%",
+          "impact": "+0.11 goals"
         },
         {
           "team": "New York Islanders",
           "player": "Kyle Palmieri",
           "status": "Injured Reserve",
           "play_prob": "8%",
+          "impact": "-0.02 goals"
+        },
+        {
+          "team": "Washington Capitals",
+          "player": "Jordan Kyrou",
+          "status": "Not on report, missed last 2 games (estimate)",
+          "play_prob": "20%",
           "impact": "-0.02 goals"
         },
         {
@@ -354,13 +403,6 @@
           "player": "Jack St. Ivany",
           "status": "Not on report, missed last 3 games (estimate)",
           "play_prob": "16%",
-          "impact": "-0.01 goals"
-        },
-        {
-          "team": "New York Islanders",
-          "player": "Tony DeAngelo",
-          "status": "Not on report, missed last 1 game (estimate)",
-          "play_prob": "30%",
           "impact": "-0.01 goals"
         }
       ]
@@ -556,18 +598,18 @@
       "game": "Toronto Maple Leafs at Los Angeles Kings",
       "notes": [
         {
+          "team": "Los Angeles Kings",
+          "player": "Anton Forsberg (G)",
+          "status": "Starter Confirmed",
+          "play_prob": "97%",
+          "impact": "+0.14 goals"
+        },
+        {
           "team": "Toronto Maple Leafs",
           "player": "Sergei Bobrovsky (G)",
           "status": "Starter Unconfirmed",
           "play_prob": "60%",
           "impact": "-0.12 goals"
-        },
-        {
-          "team": "Los Angeles Kings",
-          "player": "Anton Forsberg (G)",
-          "status": "Starter Unconfirmed",
-          "play_prob": "60%",
-          "impact": "+0.09 goals"
         },
         {
           "team": "Los Angeles Kings",
@@ -641,19 +683,6 @@
     },
     {
       "sport": "NCAAB",
-      "game": "Stanford Cardinal at Notre Dame Fighting Irish",
-      "notes": [
-        {
-          "team": "Stanford Cardinal",
-          "player": "Austin Maurer",
-          "status": "Questionable (Covers, Lower Body); BartTorvik 46% min, points over replacement per adjusted game +1.7, box plus/minus +4.4",
-          "play_prob": "50%",
-          "impact": "-0.0 pts"
-        }
-      ]
-    },
-    {
-      "sport": "NCAAB",
       "game": "Army Black Knights at Holy Cross Crusaders",
       "notes": [
         {
@@ -701,6 +730,19 @@
           "player": "Faquir Mosley",
           "status": "Not on report, missed last 2 games (estimate); BartTorvik 15% min, points over replacement per adjusted game -1.5, box plus/minus -11.1",
           "play_prob": "31%",
+          "impact": "-0.0 pts"
+        }
+      ]
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Stanford Cardinal at Notre Dame Fighting Irish",
+      "notes": [
+        {
+          "team": "Stanford Cardinal",
+          "player": "Austin Maurer",
+          "status": "Questionable (Covers, Lower Body); BartTorvik 46% min, points over replacement per adjusted game +1.7, box plus/minus +4.4",
+          "play_prob": "50%",
           "impact": "-0.0 pts"
         }
       ]
@@ -1589,6 +1631,20 @@
         },
         {
           "team": "LA Clippers",
+          "player": "Derrick Jones Jr.",
+          "status": "Out",
+          "play_prob": "17%",
+          "impact": "-0.5 pts"
+        },
+        {
+          "team": "LA Clippers",
+          "player": "Rui Hachimura",
+          "status": "Out",
+          "play_prob": "17%",
+          "impact": "-0.5 pts"
+        },
+        {
+          "team": "LA Clippers",
           "player": "Kris Dunn",
           "status": "Not on report, missed last 7 games (estimate)",
           "play_prob": "7%",
@@ -1600,20 +1656,6 @@
           "status": "Not on report, missed last 6 games (estimate)",
           "play_prob": "7%",
           "impact": "-0.3 pts"
-        },
-        {
-          "team": "LA Clippers",
-          "player": "Derrick Jones Jr.",
-          "status": "GTD",
-          "play_prob": "48%",
-          "impact": "-0.2 pts"
-        },
-        {
-          "team": "LA Clippers",
-          "player": "Rui Hachimura",
-          "status": "GTD",
-          "play_prob": "48%",
-          "impact": "-0.1 pts"
         },
         {
           "team": "Cleveland Cavaliers",
@@ -1699,17 +1741,17 @@
       "notes": [
         {
           "team": "Orlando Magic",
+          "player": "Franz Wagner",
+          "status": "Out",
+          "play_prob": "17%",
+          "impact": "-1.4 pts"
+        },
+        {
+          "team": "Orlando Magic",
           "player": "Goga Bitadze",
           "status": "OFS",
           "play_prob": "0%",
           "impact": "-0.5 pts"
-        },
-        {
-          "team": "Orlando Magic",
-          "player": "Franz Wagner",
-          "status": "GTD",
-          "play_prob": "48%",
-          "impact": "-0.4 pts"
         },
         {
           "team": "Indiana Pacers",
@@ -1797,9 +1839,9 @@
         {
           "team": "Denver Nuggets",
           "player": "Derrick Jones Jr.",
-          "status": "GTD",
-          "play_prob": "48%",
-          "impact": "+0.2 pts"
+          "status": "Out",
+          "play_prob": "17%",
+          "impact": "-0.1 pts"
         }
       ]
     },
@@ -2130,6 +2172,13 @@
           "impact": "-0.08 goals"
         },
         {
+          "team": "Washington Capitals",
+          "player": "Jordan Kyrou",
+          "status": "Not on report, missed last 2 games (estimate)",
+          "play_prob": "20%",
+          "impact": "-0.02 goals"
+        },
+        {
           "team": "Columbus Blue Jackets",
           "player": "Jake Christiansen",
           "status": "Not on report, missed last 2 games (estimate)",
@@ -2163,13 +2212,6 @@
           "status": "Out",
           "play_prob": "14%",
           "impact": "-0.01 goals"
-        },
-        {
-          "team": "Washington Capitals",
-          "player": "Jordan Kyrou",
-          "status": "Day-To-Day",
-          "play_prob": "46%",
-          "impact": "-0.00 goals"
         }
       ]
     },
@@ -3357,93 +3399,65 @@
       "notes": [
         {
           "team": "Baltimore Ravens",
-          "player": "Ronnie Stanley",
-          "status": "Questionable",
-          "play_prob": "75% (default)",
-          "impact": "OT, information only"
-        },
-        {
-          "team": "Baltimore Ravens",
-          "player": "Nate Wiggins",
-          "status": "Questionable",
-          "play_prob": "75% (default)",
-          "impact": "CB, information only"
-        },
-        {
-          "team": "Baltimore Ravens",
-          "player": "Keyon Martin",
-          "status": "Questionable",
-          "play_prob": "75% (default)",
-          "impact": "CB, information only"
-        },
-        {
-          "team": "Baltimore Ravens",
           "player": "Marlon Humphrey",
-          "status": "Questionable",
-          "play_prob": "75% (default)",
+          "status": "Out",
+          "play_prob": "0% (default)",
           "impact": "CB, information only"
         },
         {
           "team": "Baltimore Ravens",
           "player": "Chidobe Awuzie",
-          "status": "Questionable",
-          "play_prob": "75% (default)",
+          "status": "Out",
+          "play_prob": "0% (default)",
           "impact": "CB, information only"
         },
         {
           "team": "Baltimore Ravens",
+          "player": "Ronnie Stanley",
+          "status": "Out",
+          "play_prob": "0% (default)",
+          "impact": "OT, information only"
+        },
+        {
+          "team": "Baltimore Ravens",
           "player": "Kyle Hamilton",
-          "status": "Questionable",
-          "play_prob": "75% (default)",
+          "status": "Out",
+          "play_prob": "0% (default)",
           "impact": "S, information only"
         },
         {
           "team": "Cincinnati Bengals",
-          "player": "Samaje Perine",
-          "status": "Questionable",
-          "play_prob": "75% (default)",
-          "impact": "RB, information only"
-        },
-        {
-          "team": "Cincinnati Bengals",
           "player": "Dax Hill",
-          "status": "Questionable",
-          "play_prob": "75% (default)",
+          "status": "Out",
+          "play_prob": "0% (default)",
           "impact": "CB, information only"
         },
         {
           "team": "Cincinnati Bengals",
-          "player": "Cedric Johnson",
-          "status": "Questionable",
-          "play_prob": "75% (default)",
-          "impact": "DE, information only"
-        },
-        {
-          "team": "Cincinnati Bengals",
           "player": "Shemar Stewart",
-          "status": "Doubtful",
-          "play_prob": "25% (default)",
+          "status": "Out",
+          "play_prob": "0% (default)",
           "impact": "DE, information only"
         },
         {
           "team": "Cincinnati Bengals",
-          "player": "Swayze Bozeman",
-          "status": "Questionable",
-          "play_prob": "75% (default)",
-          "impact": "LB, information only"
+          "player": "Cedric Johnson",
+          "status": "Out",
+          "play_prob": "0% (default)",
+          "impact": "DE, information only"
         },
         {
           "team": "Cincinnati Bengals",
           "player": "Dalton Risner",
-          "status": "Questionable",
-          "play_prob": "75% (default)",
+          "status": "Out",
+          "play_prob": "0% (default)",
           "impact": "G, information only"
         },
         {
           "team": "Cincinnati Bengals",
-          "player": "Joe Giles-Harris",
-          "status": "Questionable",
-          "play_prob": "75% (default)",
+          "player": "Swayze Bozeman",
+          "status": "Out",
+          "play_prob": "0% (default)",
           "impact": "LB, information only"
         }
       ]
