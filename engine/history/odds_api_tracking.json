@@ -1,10 +1,10 @@
 {
- "updated_at": "2026-12-30T08:35:59Z",
+ "updated_at": "2026-12-30T11:34:24Z",
  "note": "From saved Odds API rows only (no API calls). Pinnacle close = last Pinnacle quote saved before the start. Moves need 2+ saved snapshots.",
- "games": 425,
- "games_with_pinnacle_close": 404,
+ "games": 426,
+ "games_with_pinnacle_close": 405,
  "games_with_us_books": 284,
- "games_with_2plus_snapshots": 383,
+ "games_with_2plus_snapshots": 384,
  "graded_plays_with_pinnacle_close": 130,
  "avg_spread_total_clv_vs_pinnacle_close": 0.18,
  "avg_clv_ev_pct_vs_pinnacle_close": 0.4,
@@ -41725,6 +41725,27 @@
    }
   },
   {
+   "sport": "ncaaf",
+   "event_id": "free:Auburn Tigers|Louisville Cardinals|2026-12-30T16:30:00Z",
+   "home": "Auburn Tigers",
+   "away": "Louisville Cardinals",
+   "start": "2026-12-30T16:30:00Z",
+   "snapshots": 28,
+   "pinnacle_close": {
+    "spread_home": null,
+    "spread_odds": "",
+    "spread_other_odds": "",
+    "total": null,
+    "over_odds": "",
+    "under_odds": "",
+    "ml_home": "",
+    "ml_away": "",
+    "snapshot_at": "2026-12-30T10:52:35Z",
+    "source": "free_pinnacle_feed",
+    "minutes_before_start": 337
+   }
+  },
+  {
    "sport": "ncaab",
    "event_id": "08e77b553fb4b5de101f719cc9f75643",
    "home": "Holy Cross Crusaders",
@@ -43174,7 +43195,7 @@
   }
  ],
  "clv_scorecard": {
-  "updated_at": "2026-12-30T08:35:59Z",
+  "updated_at": "2026-12-30T11:34:24Z",
   "note": "Point closing-line value of graded locksAI plays (daily picks, bet alerts, flagged plays) vs the Pinnacle close saved before the start; when no Pinnacle close was saved, the play is compared with the consensus closing line. The unified percent headline (unified_clv_pct.including_fallback) is the consensus no-vig close for every daily pick and flagged play, the same figure as results.clv_ev_pct. unified_clv_pct.pinnacle is the Pinnacle-only subset, and unified_clv_pct.consensus_fallback is the consensus subset with no Pinnacle close. Spread and total CLV in points, moneyline CLV in % at the close. Different bet types are not averaged together; overall and by-sport verdicts use each bet type separately. The beat-close rate excluding ties leaves out unchanged lines. Verdicts need at least 30 graded plays with a Pinnacle close; before that: building sample. Judge a model by CLV over 150-300+ plays, not one week's win rate. Saved data only, no Odds API calls.",
   "min_sample": 30,
   "overall": {
@@ -46244,8 +46265,8 @@
    }
   },
   "odds_api_tracking": {
-   "games": 425,
-   "games_with_pinnacle_close": 404,
+   "games": 426,
+   "games_with_pinnacle_close": 405,
    "graded_plays_with_pinnacle_close": 130,
    "avg_clv_ev_pct_vs_pinnacle_close": 0.44,
    "pinnacle_clv_plays": 127,
