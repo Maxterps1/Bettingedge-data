@@ -196,16 +196,17 @@ def main() -> int:
         tmp.replace(path)
         return 0
     n = attach(doc, by)
-    _enrich_odds_api(doc)
-    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-    from betting_model.source_merge import reconcile_published_odds
-    reconcile_published_odds(doc)
-    try:   # 2026-12-15: keep every Pinnacle/Bovada snapshot (openers and closers) for book_intel.py
+    try:   # 2026-12-29: log the free public Pinnacle/Bovada snapshot BEFORE Odds API enrichment, so table ref keeps
+        # only free-feed quotes (the backup source) and Odds API rows stay identifiable by their odds_api timestamp.
         sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
         from betting_model.book_intel import log_reference
         log_reference(doc)
     except Exception as e:
         print("reference_lines: sharp line log skipped:", repr(e)[:120])
+    _enrich_odds_api(doc)
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from betting_model.source_merge import reconcile_published_odds
+    reconcile_published_odds(doc)
     tmp = path.with_suffix(".json.tmp")
     tmp.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
     os.replace(tmp, path)

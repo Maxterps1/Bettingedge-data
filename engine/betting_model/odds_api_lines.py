@@ -204,6 +204,23 @@ def _pin_ref_bad(sport: str, ref: dict, home: str, away: str, cs, ct) -> bool:
     return _bad(sport, {"spread_home": sh, "total": _num_tail(ref.get("total"))}, cs, ct)
 
 
+PRIMARY_MAX_LAG_MIN = 45   # Odds API snapshot older than the free quote by more than this = stale, keep the free quote
+
+
+def _odds_api_primary_ok(sport: str, latest: dict, doc_t, now) -> bool:
+    """True when the Odds API snapshot for this sport is not much older than the free Pinnacle quote in odds_check."""
+    snap_t = (latest.get(sport) or {}).get("t")
+    if snap_t is None:
+        return False
+    ref_t = doc_t or now or dt.datetime.now(dt.timezone.utc)
+    if snap_t < ref_t - dt.timedelta(minutes=PRIMARY_MAX_LAG_MIN):
+        return False
+    # Also require the Odds API snapshot itself to be recent (within about an hour of now), so an old Odds API
+    # quote can never override a fresh free-feed line just because odds_check carries an old updated_at.
+    now_t = now or dt.datetime.now(dt.timezone.utc)
+    return (now_t - snap_t) <= dt.timedelta(minutes=60)
+
+
 def pinnacle_reference(q: dict, home_name: str) -> dict:
     sh = _f(q.get("spread_home"))
     return {"book": "Pinnacle", "via": "The Odds API (Pinnacle, reference only)",
@@ -267,6 +284,16 @@ def enrich_odds_doc(doc: dict, db: Path | None = None, now: dt.datetime | None =
                         refs[refs.index(cur)] = new
                         g["reference_lines"] = refs
                         stats["pinnacle_replaced"] += 1
+                    elif _odds_api_primary_ok(sport, latest, doc_t, now):
+                        # 2026-12-29: The Odds API is the primary Pinnacle source, the free public feed the backup.
+                        # Use the Odds API quote unless it is much older than the free quote fetched in this run.
+                        if cur.get("via") != new["via"]:
+                            refs[refs.index(cur)] = new
+                            g["reference_lines"] = refs
+                            stats["pinnacle_primary_replaced"] = stats.get("pinnacle_primary_replaced", 0) + 1
+                            g["pinnacle_no_vig_home"] = ""
+                    else:
+                        stats["pinnacle_kept_fresher_free"] = stats.get("pinnacle_kept_fresher_free", 0) + 1
                     if not g.get("pinnacle_no_vig_home"):
                         from .pick_signals import _am, _nv
                         p = next((x for x in g.get("reference_lines") or [] if x.get("book") == "Pinnacle"), None)

@@ -46,6 +46,8 @@ STATE = ["history/tracking.sqlite", "bets/bets.sqlite", "bets/ufc_paper.json", "
          "history/pinnacle_anchor.json", "history/weak_markets.json",
          # 2026-12-22: Pinnacle closes / US book moves from saved Odds API rows + CLV vs Pinnacle close
          "history/odds_api_tracking.json",
+         # 2026-12-29: shared Odds API credit ledger, near-close free Pinnacle rows, boost rows
+         "history/odds_api_ledger.json",
          # 2026-12-29: append-only graded-results ledger and durable integrity alerts (unioned, never overwritten)
          "history/results_ledger.json", "history/integrity_alerts.json",
          # player-prop Under log (props_under.py) and the per-sport totals Under backtest rules (totals_under_backtest.py)

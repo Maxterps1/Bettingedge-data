@@ -66,6 +66,17 @@ def test_existing_pinnacle_reference_kept(tmp_path):
     old = {"book": "Pinnacle", "spread": "New Hampshire Wildcats -3.5", "spread_odds": "-110", "spread_other_odds": "-110"}
     d = doc(game(reference_lines=[old]))
     oal.enrich_odds_doc(d, db=db, now=NOW)
+    # 2026-12-29: The Odds API is the primary Pinnacle source; a fresh Odds API quote (30 min old) replaces the free one
+    refs = d["games"][0]["reference_lines"]
+    assert len(refs) == 1 and refs[0]["via"] == "The Odds API (Pinnacle, reference only)"
+    assert refs[0]["spread"] == "New Hampshire Wildcats -5.5"
+
+
+def test_stale_odds_api_does_not_replace_fresher_free_pinnacle(tmp_path):
+    db = make_db(tmp_path, [row("Pinnacle", sh=-5.5)])
+    old = {"book": "Pinnacle", "spread": "New Hampshire Wildcats -3.5", "spread_odds": "-110", "spread_other_odds": "-110"}
+    d = doc(game(reference_lines=[old]), updated="2026-12-22T11:00:00Z")   # free quote fetched at 11:00Z
+    oal.enrich_odds_doc(d, db=db, now=NOW + dt.timedelta(hours=3))   # Odds API snapshot is 3.5 h older than this run
     assert d["games"][0]["reference_lines"] == [old]
 
 

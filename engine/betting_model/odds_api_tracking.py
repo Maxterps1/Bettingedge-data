@@ -63,7 +63,172 @@ def _move(a, b):
         return None
 
 
+
+
+# ------------------------------------------------------------------------------------------- free-feed backup
+# 2026-12-29: The Odds API is the primary Pinnacle source; the free public Pinnacle feed (history/sharp_lines.sqlite
+# table ref, written about hourly by ci/reference_lines.py and near tip by the pregame job) is the backup.
+#   * Odds API close within CLOSE_FRESH_MIN (90) minutes of the start -> used (close enough to game time).
+#   * Odds API close missing, or more than 90 minutes before the start ("clearly stale") -> the free-feed close is used
+#     only if it is a valid pre-start quote and was captured later (closer to the start) than the Odds API close.
+#   * Otherwise the Odds API close stays, even if stale, and a game with only a free-feed close uses that.
+# A free-feed quote is valid only if its start time is known (stored, or filled from another snapshot of the same
+# matchup within 36 h) and it was captured at or before that start (no live / post-start quotes).
+# Each close records "source": "odds_api" or "free_pinnacle_feed".
+CLOSE_FRESH_MIN = 90
+FREE_START_FILL_H = 36
+
+
+def _ref_rows(db: Path) -> tuple[list[dict], set]:
+    if not Path(db).exists():
+        return [], set()
+    try:
+        con = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+        con.row_factory = sqlite3.Row
+        try:
+            ref = [dict(r) for r in con.execute("SELECT * FROM ref WHERE book='Pinnacle'")]
+        except sqlite3.Error:
+            ref = []
+        try:  # ref rows written by odds_api.store share the Odds API snapshot timestamp: not free-feed rows
+            oa_ts = {(str(r[0]).lower(), r[1]) for r in con.execute("SELECT sport, ts FROM odds_api WHERE book='Pinnacle'")}
+        except sqlite3.Error:
+            oa_ts = set()
+        con.close()
+        return ref, oa_ts
+    except sqlite3.Error:
+        return [], set()
+
+
+def _pacific(t: dt.datetime) -> str:
+    return t.astimezone(ZoneInfo("America/Los_Angeles")).date().isoformat()
+
+
+def free_feed_games(db: Path | None = None) -> list[dict]:
+    """Per free-feed game: latest valid pre-start Pinnacle quote from the free public feed."""
+    from .odds_api_lines import sim
+    ref, oa_ts = _ref_rows(Path(db or SHARP_DB))
+    ref = [r for r in ref if (str(r.get("sport")).lower(), r.get("ts")) not in oa_ts]
+    # known starts per matchup (either orientation), from free-feed rows and Odds API rows
+    known: dict = {}
+    for r in ref:
+        st = _ts(r.get("start"))
+        if st is not None:
+            known.setdefault(str(r["sport"]).lower(), []).append((r["home"], r["away"], st))
+    for r in _rows(Path(db or SHARP_DB)):
+        st = _ts(r.get("start"))
+        if st is not None and r.get("book") == "Pinnacle":
+            known.setdefault(str(r["sport"]).lower(), []).append((r["home"], r["away"], st))
+    # exact-name index (plus reversed orientation) so filling missing starts stays fast
+    known_idx: dict = {}
+    for sport_, lst in known.items():
+        for h, a, s in lst:
+            known_idx.setdefault((sport_, h, a), []).append((h, a, s))
+            known_idx.setdefault((sport_, a, h), []).append((h, a, s))
+    groups: dict = {}
+    for r in ref:
+        sport = str(r.get("sport") or "").lower()
+        t = _ts(r.get("ts"))
+        if t is None:
+            continue
+        st = _ts(r.get("start"))
+        if st is None:
+            cands = []
+            for h, a, s in known_idx.get((sport, r["home"], r["away"]), []):
+                if s < t - dt.timedelta(minutes=10) or s > t + dt.timedelta(hours=FREE_START_FILL_H):
+                    continue
+                cands.append(s)
+            if not cands:
+                continue
+            st = min(cands)
+        if t > st:
+            continue  # live or post-start quote
+        key = (sport, str(r["home"]), str(r["away"]), st.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
+        groups.setdefault(key, []).append((t, st, r))
+    out = []
+    for (sport, home, away, _), rs in groups.items():
+        rs.sort(key=lambda x: x[0])
+        t, st, last = rs[-1]
+        out.append({"sport": sport, "home": home, "away": away, "start": st.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    "snapshots": len({x[2]["ts"] for x in rs}),
+                    "pinnacle_close": dict(_q(last), snapshot_at=last["ts"], source="free_pinnacle_feed",
+                                           minutes_before_start=round((st - t).total_seconds() / 60))})
+    return out
+
+
+def _same_game(g: dict, f: dict) -> bool:
+    from .odds_api_lines import sim
+    if g["sport"] != f["sport"]:
+        return False
+    gs, fs = _ts(g.get("start")), _ts(f.get("start"))
+    if gs is not None and fs is not None and abs((gs - fs).total_seconds()) > 6 * 3600:
+        return False
+    s1 = sim(g["home"], f["home"]) + sim(g["away"], f["away"])
+    s2 = sim(g["home"], f["away"]) + sim(g["away"], f["home"])
+    return max(s1, s2) >= 1.7
+
+
+def _oriented_to(f: dict, g_home: str, g_away: str) -> dict:
+    """Free-feed close expressed in the Odds API game's home/away orientation (neutral sites can be reversed)."""
+    from .odds_api_lines import sim, oriented
+    pc = dict(f["pinnacle_close"])
+    sw = sim(f["home"], g_home) + sim(f["away"], g_away) < sim(f["home"], g_away) + sim(f["away"], g_home)
+    q = oriented(pc, sw)
+    q["snapshot_at"], q["source"] = pc.get("snapshot_at"), pc.get("source")
+    q["minutes_before_start"] = pc.get("minutes_before_start")
+    return q
+
+
+def _apply_free_backup(gs: list[dict], db: Path) -> list[dict]:
+    free = free_feed_games(db)
+    used = set()
+    for g in gs:
+        pc = g.get("pinnacle_close")
+        if pc is not None:
+            pc.setdefault("source", "odds_api")
+        best = None
+        for i, f in enumerate(free):
+            if i in used or not _same_game(g, f):
+                continue
+            best = i
+            break
+        f = free[best] if best is not None else None
+        if f is not None:
+            used.add(best)
+        if pc is None:
+            if f is not None:
+                g["pinnacle_close"] = dict(f["pinnacle_close"], snapshot_at=f["pinnacle_close"]["snapshot_at"])
+                if f["home"] != g["home"] or f["away"] != g["away"]:
+                    g["pinnacle_close"] = _oriented_to(f, g["home"], g["away"])
+                g["pinnacle_close_backup_used"] = True
+            continue
+        mins = pc.get("minutes_before_start")
+        stale = mins is None or mins > CLOSE_FRESH_MIN
+        if stale and f is not None:
+            ft, ot = _ts(f["pinnacle_close"]["snapshot_at"]), _ts(pc.get("snapshot_at"))
+            if ft is not None and (ot is None or ft > ot):
+                g["odds_api_close_replaced"] = {"snapshot_at": pc.get("snapshot_at"),
+                                                "minutes_before_start": mins}
+                g["pinnacle_close"] = _oriented_to(f, g["home"], g["away"])
+    for i, f in enumerate(free):
+        if i in used:
+            continue
+        gs.append({"sport": f["sport"], "event_id": f"free:{f['home']}|{f['away']}|{f['start']}", "home": f["home"],
+                   "away": f["away"], "start": f["start"], "snapshots": f["snapshots"],
+                   "pinnacle_close": dict(f["pinnacle_close"])})
+    return sorted(gs, key=lambda g: str(g["start"]))
+
 def games(db: Path | None = None) -> list[dict]:
+    """Games with a Pinnacle close. The Odds API is the primary Pinnacle source; the free public Pinnacle feed
+    (table ref, book 'Pinnacle', rows not written by The Odds API) is the backup. See _apply_free_backup."""
+    out = _odds_api_games(db)
+    try:
+        out = _apply_free_backup(out, Path(db or SHARP_DB))
+    except Exception:
+        pass
+    return out
+
+
+def _odds_api_games(db: Path | None = None) -> list[dict]:
     rows = _rows(Path(db or SHARP_DB))
     by: dict = {}
     for r in rows:
@@ -80,7 +245,7 @@ def games(db: Path | None = None) -> list[dict]:
         if pin:
             first, last = pin[0], pin[-1]
             lt = _ts(last["ts"])
-            g["pinnacle_close"] = dict(_q(last), snapshot_at=last["ts"],
+            g["pinnacle_close"] = dict(_q(last), snapshot_at=last["ts"], source="odds_api",
                                        minutes_before_start=round((start - lt).total_seconds() / 60) if start and lt else None)
             g["pinnacle_first"] = dict(_q(first), snapshot_at=first["ts"])
             g["pinnacle_spread_move"] = _move(first["spread_home"], last["spread_home"])

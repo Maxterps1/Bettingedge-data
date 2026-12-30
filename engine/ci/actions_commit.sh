@@ -21,6 +21,8 @@ STATE="$STATE engine/history/results_ledger.json engine/history/integrity_alerts
 STATE="$STATE engine/history/learned_rules.json engine/history/learn_log.jsonl engine/history/market_rules.json engine/history/trial_log.jsonl engine/history/calibration_fit.json engine/history/calibration_block.json engine/history/totals_lean_rules.json engine/history/spotlight_rules.json"
 # Derived from the committed sharp-lines database; save it on daily runs to limit repository growth.
 case "$JOB" in nightly|midnight|weekly-retune) STATE="$STATE engine/history/odds_api_tracking.json";; esac
+# 2026-12-29: shared Odds API credit ledger written by the Dec 30-31 boost
+STATE="$STATE engine/history/odds_api_ledger.json"
 FORCED="${LOCKSAI_FORCE:-false}"
 MODE=$(python3 -c "import json;print(json.load(open('control.json')).get('actions_mode','auto'))" 2>/dev/null || echo auto)
 STATE="$STATE engine/history/kenpom_shared.json"

@@ -1,3 +1,9 @@
+## 2026-12-29 (Pinnacle primary/backup closes, near-close free snapshots, Dec 30-31 Odds API boost)
+- Pinnacle closing-line value: The Odds API stays the primary Pinnacle source. The free public Pinnacle feed (sharp_lines.sqlite table ref, rows not written by The Odds API) is the backup. An Odds API close within 90 minutes of the start is kept; if it is missing or more than 90 minutes before the start, a later valid pre-start free-feed quote is used. Free-feed quotes after the start, or with no known start, are ignored. Reversed home/away (neutral sites) is flipped. Each close records source odds_api or free_pinnacle_feed.
+- Live reference lines: a fresh Odds API Pinnacle quote (within 45 minutes of the free quote and no more than 60 minutes old) is preferred; an older Odds API quote never replaces a fresher free-feed line. reference_lines.py now logs the free-feed snapshot before Odds API enrichment.
+- The 15-minute pregame workflow saves free public Pinnacle snapshots for games starting within 75 minutes (at most one per sport per 12 minutes, fail-soft) to sharp_lines.sqlite and history/pinnacle_near_close/.
+- Temporary Odds API boost on Dec 30-31, 2026 PT only, run by the pregame workflow: extra sweeps 10-35 minutes before start clusters, extra caps 72 (Dec 30) and 114 (Dec 31) credits, 40-credit reserve floor kept, normal 15/day allowance untouched, stops automatically after Dec 31 or if the monthly credits reset early. Shared ledger history/odds_api_ledger.json. No model weights changed.
+
 ## 2026-12-29 (record-check follow-up)
 - Record integrity problems no longer fail feed validation, so a false alarm cannot stop site updates. They are raised as watchdog CRITICAL items (forwarded to phone alerts), a health-page row, and a durable alert list kept for 3 days after clearing.
 - ROI and units tolerances now follow display rounding, including one-play records, pushes, and edge-sized stakes.

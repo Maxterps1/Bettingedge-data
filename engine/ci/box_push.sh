@@ -38,6 +38,9 @@ fi
 python3 "$BM/manifest.py" --repo "$REPO"
 python3 "$BM/ci/validate_feeds.py" --repo "$REPO" >/dev/null || { echo "box_push: feed validation failed, nothing committed"; exit 1; }
 for f in $FEEDS status.json manifest.json; do [ -e "$f" ] && git add -- "$f"; done
+# 2026-12-29: restore near-close free Pinnacle rows and Dec 30-31 Odds API boost rows if a sqlite copy lost them
+python3 /workspace/betting-model/ci/pinnacle_near_close.py --repo "$REPO" --merge-only || true
+python3 /workspace/betting-model/ci/odds_api_boost.py --repo "$REPO" --restore-only || true
 git add -- engine
 if git diff --cached --quiet; then
   echo "box_push: nothing to commit"

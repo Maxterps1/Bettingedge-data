@@ -68,6 +68,19 @@ jobs:
           SNAP_SPORTS: ${{ steps.due.outputs.snap_sports }}
         run: python engine/ci/near_close.py --repo . --sports "$SNAP_SPORTS"
 
+      - name: Near-close Pinnacle snapshots from the free public feed (games starting within 75 min)
+        if: steps.due.outputs.snap == 'true'
+        continue-on-error: true
+        run: |
+          python engine/ci/pinnacle_near_close.py --repo .
+          echo "PIN_BASE=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+
+      - name: Temporary extra Odds API sweeps, Dec 30-31 2026 PT only (0 credits otherwise)
+        continue-on-error: true
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: python engine/ci/odds_api_boost.py --repo .
+
       - name: Recheck goalies and late scratches
         if: steps.due.outputs.run == 'true'
         run: python engine/pregame_recheck.py --repo .
@@ -82,6 +95,10 @@ jobs:
           git add -- pregame.json manifest.json
           [ -e closing.json ] && git add -- closing.json
           [ -d engine/history/near_close ] && git add -- engine/history/near_close   # also records pruned old files
+          [ -e engine/history/sharp_lines.sqlite ] && git add -- engine/history/sharp_lines.sqlite
+          [ -d engine/history/pinnacle_near_close ] && git add -- engine/history/pinnacle_near_close
+          [ -e engine/history/odds_api_ledger.json ] && git add -- engine/history/odds_api_ledger.json
+          [ -e engine/history/odds_api_boost_rows.jsonl ] && git add -- engine/history/odds_api_boost_rows.jsonl
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -q -m "Pregame recheck / near-close snapshots $(date '+%-I:%M %p') PT (GitHub Actions)"
           OURS=$(git rev-parse HEAD)
@@ -96,6 +113,13 @@ jobs:
             for f in $FILES; do
               if git cat-file -e "$OURS:$f" 2>/dev/null; then git checkout "$OURS" -- "$f"; else git rm -qf --ignore-unmatch -- "$f"; fi
             done
+            # sharp_lines.sqlite is binary: keep origin's rows and add back the rows this run (and earlier near-close
+            # snapshots saved in engine/history/pinnacle_near_close) wrote, instead of overwriting the other writer.
+            if [ -n "${PIN_BASE:-}" ] && git cat-file -e "$OURS:engine/history/sharp_lines.sqlite" 2>/dev/null; then
+              git checkout "$OURS" -- engine/history/sharp_lines.sqlite
+              python engine/ci/merge_sharp_lines.py --base "$PIN_BASE" --ours "$OURS" --repo . || echo "sharp_lines merge failed"
+            fi
+            python engine/ci/pinnacle_near_close.py --repo . --merge-only || true
             python engine/manifest.py --repo . >/dev/null
             for f in $FILES manifest.json; do [ -e "$f" ] && git add -- "$f"; done
             git diff --cached --quiet || git commit -q -m "$MSG"
