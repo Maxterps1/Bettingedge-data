@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T11:41:04Z",
+  "updated_at": "2026-12-30T11:57:03Z",
   "moves": [
     {
       "sport": "NCAAF",
@@ -165,23 +165,9 @@
       "to": "140.5",
       "change": "+4 pts toward the over",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Total: 93% of tickets and 87% of money on the over",
+      "public_vs_sharp": "Total: 93% of tickets and 88% of money on the over",
       "model_view": "locksAI total 136.5; it is against the move (under side)",
       "play_note": "Playbook (total move, public side): following won 49.6% and fading 50.4% (n=847); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Xavier Musketeers at Georgetown Hoyas",
-      "detected_at": "Dec 29, 11:56 AM PT",
-      "tip_time": "2026-12-30T17:00-08:00",
-      "market": "total",
-      "from": "162.5",
-      "to": "158.5",
-      "change": "-4 pts toward the under",
-      "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 87% of tickets and 81% of money on the over",
-      "model_view": "locksAI total 161.6; it is against the move (over side)",
-      "play_note": "Playbook (total move, reverse line movement): following won 51.3% and fading 48.7% (n=1007); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
     {
       "sport": "NHL",
@@ -207,7 +193,7 @@
       "to": "Michigan Wolverines -24.5",
       "change": "-2 pts toward Michigan Wolverines",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Spread: 62% of tickets and 50% of money on Toledo Rockets (tickets heavier than money: bigger bettors lean Michigan Wolverines)",
+      "public_vs_sharp": "Spread: 60% of tickets and 50% of money on Toledo Rockets (tickets heavier than money: bigger bettors lean Michigan Wolverines)",
       "model_view": "locksAI has Michigan Wolverines -15.9 (market -24.5); locksAI is against the move",
       "play_note": "Playbook (spread move, sharp money): fading at the new number won 52.7% (n=533), a small historical lean to fade. Not a guarantee."
     },
@@ -221,9 +207,23 @@
       "to": "159.5",
       "change": "-3 pts toward the under",
       "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Total: 53% of tickets and 50% of money on the over",
+      "public_vs_sharp": "Total: 52% of tickets and 50% of money on the over",
       "model_view": "locksAI total 159.4; it agrees with the move (under side)",
       "play_note": "Playbook (total move, all): following won 49.2% and fading 50.8% (n=2459); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Xavier Musketeers at Georgetown Hoyas",
+      "detected_at": "Dec 29, 11:56 AM PT",
+      "tip_time": "2026-12-30T17:00-08:00",
+      "market": "total",
+      "from": "162.5",
+      "to": "159.5",
+      "change": "-3 pts toward the under",
+      "why": "reverse line movement (line moved against the side most tickets are on)",
+      "public_vs_sharp": "Total: 87% of tickets and 82% of money on the over",
+      "model_view": "locksAI total 161.6; it is against the move (over side)",
+      "play_note": "Playbook (total move, reverse line movement): following won 51.3% and fading 48.7% (n=1007); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
     {
       "sport": "NCAAF",
@@ -353,10 +353,10 @@
       "tip_time": "Wed Dec 30, 4:30 PM PT",
       "side": "Boston Bruins moneyline",
       "open_line": "Boston Bruins 46% (no-vig)",
-      "current_line": "Boston Bruins 45%",
+      "current_line": "Boston Bruins 46%",
       "locksai_line": "Boston Bruins 51%",
       "gap": "5.8 pct pts",
-      "price": "+110",
+      "price": "+111",
       "still_available": "yes",
       "note": "NHL opening-value signal is untested in the backtest. Estimate only."
     },
