@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T16:55:08Z",
+  "updated_at": "2026-12-30T17:20:54Z",
   "note": "Last consensus line and price before the game started. snapshot_at is when we saw it and minutes_before_start how close that was to the start; a close taken more than 30 minutes early is only approximate. Missing numbers are null.",
   "games": [
     {
@@ -2245,6 +2245,23 @@
       "close_ml_home": -627.0,
       "close_ml_away": 450.0,
       "close_win_prob_home": 0.8255
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Toledo Rockets at Michigan Wolverines",
+      "start_time": "2026-12-30T09:00-08:00",
+      "snapshot_at": "2026-12-30T16:55:04Z",
+      "minutes_before_start": 5,
+      "books_quoted": 9,
+      "close_spread_home": -24.5,
+      "close_spread_odds_home": -110.0,
+      "close_spread_odds_away": -110.0,
+      "close_total": 168.5,
+      "close_over_odds": -110,
+      "close_under_odds": -110,
+      "close_ml_home": -9000.0,
+      "close_ml_away": 2200.0,
+      "close_win_prob_home": 0.9579
     }
   ]
 }
