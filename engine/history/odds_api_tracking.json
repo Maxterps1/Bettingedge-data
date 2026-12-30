@@ -1,13 +1,13 @@
 {
- "updated_at": "2026-12-30T03:10:45Z",
+ "updated_at": "2026-12-30T04:00:43Z",
  "note": "From saved Odds API rows only (no API calls). Pinnacle close = last Pinnacle quote saved before the start. Moves need 2+ saved snapshots.",
  "games": 452,
  "games_with_pinnacle_close": 404,
  "games_with_us_books": 311,
- "games_with_2plus_snapshots": 384,
- "graded_plays_with_pinnacle_close": 114,
- "avg_spread_total_clv_vs_pinnacle_close": 0.24,
- "avg_clv_ev_pct_vs_pinnacle_close": 0.82,
+ "games_with_2plus_snapshots": 385,
+ "graded_plays_with_pinnacle_close": 120,
+ "avg_spread_total_clv_vs_pinnacle_close": 0.21,
+ "avg_clv_ev_pct_vs_pinnacle_close": 0.66,
  "plays": [
   {
    "date": "2026-12-20",
@@ -1116,6 +1116,19 @@
   },
   {
    "date": "2026-12-29",
+   "sport": "nhl",
+   "game": "San Jose Sharks at Calgary Flames",
+   "market": "spread",
+   "toward": "home",
+   "line": -1.5,
+   "price": 215.0,
+   "result": "W",
+   "consensus_clv": 0.0,
+   "clv_vs_pinnacle_close": 0.0,
+   "clv_ev_pct_vs_pinnacle_close": 4.21
+  },
+  {
+   "date": "2026-12-29",
    "sport": "ncaab",
    "game": "Long Island University Sharks at Florida Gators",
    "market": "spread",
@@ -1139,6 +1152,19 @@
    "consensus_clv": 0.0,
    "clv_vs_pinnacle_close": 0.0,
    "clv_ev_pct_vs_pinnacle_close": 3.0
+  },
+  {
+   "date": "2026-12-29",
+   "sport": "ncaab",
+   "game": "New Hampshire Wildcats at Iowa State Cyclones",
+   "market": "spread",
+   "toward": "away",
+   "line": 36.5,
+   "price": -105.0,
+   "result": "L",
+   "consensus_clv": 2.0,
+   "clv_vs_pinnacle_close": 0.0,
+   "clv_ev_pct_vs_pinnacle_close": -3.25
   },
   {
    "date": "2026-12-29",
@@ -1454,6 +1480,19 @@
   },
   {
    "date": "2026-12-29",
+   "sport": "nhl",
+   "game": "San Jose Sharks at Calgary Flames",
+   "market": "moneyline",
+   "toward": "home",
+   "line": null,
+   "price": -124.0,
+   "result": "W",
+   "consensus_clv": -1.96,
+   "clv_vs_pinnacle_close": -1.36,
+   "clv_ev_pct_vs_pinnacle_close": -1.36
+  },
+  {
+   "date": "2026-12-29",
    "sport": "ncaab",
    "game": "Coppin State Eagles at UMBC Retrievers",
    "market": "moneyline",
@@ -1490,6 +1529,45 @@
    "consensus_clv": 0.0,
    "clv_vs_pinnacle_close": 0.5,
    "clv_ev_pct_vs_pinnacle_close": 4.15
+  },
+  {
+   "date": "2026-12-29",
+   "sport": "ncaab",
+   "game": "Pennsylvania Quakers at Michigan State Spartans",
+   "market": "spread",
+   "toward": "away",
+   "line": 24.5,
+   "price": -101.0,
+   "result": "L",
+   "consensus_clv": -1.0,
+   "clv_vs_pinnacle_close": -0.5,
+   "clv_ev_pct_vs_pinnacle_close": -4.1
+  },
+  {
+   "date": "2026-12-29",
+   "sport": "ncaab",
+   "game": "North Florida Ospreys at Georgia Bulldogs",
+   "market": "total",
+   "toward": "under",
+   "line": 169.5,
+   "price": -105.0,
+   "result": "W",
+   "consensus_clv": 0.0,
+   "clv_vs_pinnacle_close": -0.5,
+   "clv_ev_pct_vs_pinnacle_close": -4.32
+  },
+  {
+   "date": "2026-12-29",
+   "sport": "ncaab",
+   "game": "UTSA Roadrunners at Minnesota Golden Gophers",
+   "market": "spread",
+   "toward": "home",
+   "line": -22.5,
+   "price": -111.0,
+   "result": "W",
+   "consensus_clv": 0.0,
+   "clv_vs_pinnacle_close": 0.0,
+   "clv_ev_pct_vs_pinnacle_close": -5.8
   }
  ],
  "game_rows": [
@@ -41501,19 +41579,19 @@
    "home": "Los Angeles Lakers",
    "away": "Houston Rockets",
    "start": "2026-12-30T03:40:00Z",
-   "snapshots": 1,
+   "snapshots": 2,
    "pinnacle_close": {
-    "spread_home": 1.0,
-    "spread_odds": "-106",
-    "spread_other_odds": "-104",
+    "spread_home": 2.0,
+    "spread_odds": "-107",
+    "spread_other_odds": "-103",
     "total": 225.5,
-    "over_odds": "-114",
-    "under_odds": "+102",
-    "ml_home": "-100",
-    "ml_away": "-108",
-    "snapshot_at": "2026-12-30T02:57:26Z",
+    "over_odds": "-103",
+    "under_odds": "-109",
+    "ml_home": "+111",
+    "ml_away": "-120",
+    "snapshot_at": "2026-12-30T03:29:45Z",
     "source": "free_pinnacle_feed",
-    "minutes_before_start": 43
+    "minutes_before_start": 10
    }
   },
   {
@@ -44718,40 +44796,40 @@
   }
  ],
  "clv_scorecard": {
-  "updated_at": "2026-12-30T03:10:45Z",
+  "updated_at": "2026-12-30T04:00:43Z",
   "note": "Point closing-line value of graded locksAI plays (daily picks, bet alerts, flagged plays) vs the Pinnacle close saved before the start; when no Pinnacle close was saved, the play is compared with the consensus closing line. The unified percent headline (unified_clv_pct.including_fallback) is the consensus no-vig close for every daily pick and flagged play, the same figure as results.clv_ev_pct. unified_clv_pct.pinnacle is the Pinnacle-only subset, and unified_clv_pct.consensus_fallback is the consensus subset with no Pinnacle close. Spread and total CLV in points, moneyline CLV in % at the close. Different bet types are not averaged together; overall and by-sport verdicts use each bet type separately. The beat-close rate excluding ties leaves out unchanged lines. Verdicts need at least 30 graded plays with a Pinnacle close; before that: building sample. Judge a model by CLV over 150-300+ plays, not one week's win rate. Saved data only, no Odds API calls.",
   "min_sample": 30,
   "overall": {
-   "graded": 311,
-   "wins": 150,
-   "losses": 160,
+   "graded": 317,
+   "wins": 154,
+   "losses": 162,
    "pushes": 1,
-   "record": "150-160-1",
-   "graded_with_pinnacle_close": 114,
+   "record": "154-162-1",
+   "graded_with_pinnacle_close": 120,
    "avg_clv_vs_pinnacle_close": null,
    "consensus_fallback_count": 192,
    "avg_consensus_clv_fallback": null,
-   "clv_plays": 306,
+   "clv_plays": 312,
    "avg_clv_pts_or_prob": null,
-   "beat_pinnacle_close_pct": 43.9,
-   "beat_close_pct": 40.5,
+   "beat_pinnacle_close_pct": 41.7,
+   "beat_close_pct": 39.7,
    "status": "building sample",
-   "verdict": "building sample by bet type; spreads +0.30 pts (median +0.00 pts, 71 with a Pinnacle close: positive edge); totals -0.25 pts (median +0.00 pts, 8 with a Pinnacle close: building sample); moneylines +2.57% (median +2.04%, 35 with a Pinnacle close: positive edge)",
+   "verdict": "building sample by bet type; spreads +0.27 pts (median +0.00 pts, 75 with a Pinnacle close: positive edge); totals -0.28 pts (median +0.00 pts, 9 with a Pinnacle close: building sample); moneylines +2.46% (median +1.49%, 36 with a Pinnacle close: positive edge)",
    "clv_unit": "mixed",
    "median_clv_vs_pinnacle_close": null,
    "median_consensus_clv_fallback": null,
    "median_clv": null,
-   "beat_pinnacle_close_pct_excluding_ties": 61.0,
-   "beat_close_pct_excluding_ties": 61.1,
+   "beat_pinnacle_close_pct_excluding_ties": 58.8,
+   "beat_close_pct_excluding_ties": 60.2,
    "pinnacle_clv": {
-    "plays": 114,
+    "plays": 120,
     "unit": "mixed",
     "average": null,
     "median": null,
     "beat": 50,
-    "worse": 32,
-    "unchanged": 32,
-    "beat_close_pct_excluding_ties": 61.0
+    "worse": 35,
+    "unchanged": 35,
+    "beat_close_pct_excluding_ties": 58.8
    },
    "consensus_fallback_clv": {
     "plays": 192,
@@ -44764,28 +44842,28 @@
     "beat_close_pct_excluding_ties": 61.2
    },
    "including_fallback_clv": {
-    "plays": 306,
+    "plays": 312,
     "unit": "mixed",
     "average": null,
     "median": null,
     "beat": 124,
-    "worse": 79,
-    "unchanged": 103,
-    "beat_close_pct_excluding_ties": 61.1
+    "worse": 82,
+    "unchanged": 106,
+    "beat_close_pct_excluding_ties": 60.2
    },
    "unified_clv_pct": {
     "unit": "%",
     "scale_note": "EV % vs no-vig close (unchanged -110 line is -4.55%, break-even 0.0%, pro target +1.5% to +3.0%)",
     "unchanged_minus110_baseline_pct": -4.55,
     "pinnacle": {
-     "plays": 111,
+     "plays": 117,
      "unit": "%",
-     "average": 0.88,
-     "median": -0.24,
-     "beat": 51,
-     "worse": 60,
+     "average": 0.71,
+     "median": -0.34,
+     "beat": 52,
+     "worse": 65,
      "unchanged": 0,
-     "beat_close_pct_excluding_ties": 45.9
+     "beat_close_pct_excluding_ties": 44.4
     },
     "consensus_fallback": {
      "plays": 188,
@@ -44798,14 +44876,14 @@
      "beat_close_pct_excluding_ties": 43.3
     },
     "including_fallback": {
-     "plays": 299,
+     "plays": 305,
      "unit": "%",
      "average": -0.13,
-     "median": -0.59,
-     "beat": 129,
-     "worse": 166,
+     "median": -0.67,
+     "beat": 131,
+     "worse": 170,
      "unchanged": 4,
-     "beat_close_pct_excluding_ties": 43.7
+     "beat_close_pct_excluding_ties": 43.5
     },
     "headline": "including_fallback",
     "headline_method": "consensus no-vig close for every daily pick and flagged play",
@@ -44814,21 +44892,21 @@
     "consensus_fallback_label": "Consensus close, plays with no Pinnacle close",
     "play_set": "daily picks and flagged plays",
     "status": "building sample",
-    "verdict": "building sample (n=111 of 150 with a Pinnacle close)"
+    "verdict": "building sample (n=117 of 150 with a Pinnacle close)"
    },
    "by_market": {
     "spread": {
      "unit": "points",
-     "graded": 170,
+     "graded": 174,
      "pinnacle": {
-      "plays": 71,
+      "plays": 75,
       "unit": "points",
-      "average": 0.3,
+      "average": 0.27,
       "median": 0.0,
       "beat": 29,
-      "worse": 13,
-      "unchanged": 29,
-      "beat_close_pct_excluding_ties": 69.0
+      "worse": 14,
+      "unchanged": 32,
+      "beat_close_pct_excluding_ties": 67.4
      },
      "consensus_fallback": {
       "plays": 98,
@@ -44841,30 +44919,30 @@
       "beat_close_pct_excluding_ties": 68.6
      },
      "including_fallback": {
-      "plays": 169,
+      "plays": 173,
       "unit": "points",
-      "average": 0.29,
+      "average": 0.28,
       "median": 0.0,
       "beat": 53,
-      "worse": 24,
-      "unchanged": 92,
-      "beat_close_pct_excluding_ties": 68.8
+      "worse": 25,
+      "unchanged": 95,
+      "beat_close_pct_excluding_ties": 67.9
      },
      "status": "positive edge",
      "verdict": "keep: positive CLV"
     },
     "total": {
      "unit": "points",
-     "graded": 25,
+     "graded": 26,
      "pinnacle": {
-      "plays": 8,
+      "plays": 9,
       "unit": "points",
-      "average": -0.25,
+      "average": -0.28,
       "median": 0.0,
       "beat": 2,
-      "worse": 3,
+      "worse": 4,
       "unchanged": 3,
-      "beat_close_pct_excluding_ties": 40.0
+      "beat_close_pct_excluding_ties": 33.3
      },
      "consensus_fallback": {
       "plays": 16,
@@ -44877,30 +44955,30 @@
       "beat_close_pct_excluding_ties": 25.0
      },
      "including_fallback": {
-      "plays": 24,
+      "plays": 25,
       "unit": "points",
       "average": -0.38,
       "median": 0.0,
       "beat": 4,
-      "worse": 9,
+      "worse": 10,
       "unchanged": 11,
-      "beat_close_pct_excluding_ties": 30.8
+      "beat_close_pct_excluding_ties": 28.6
      },
      "status": "building sample",
-     "verdict": "building sample (n=8 of 30 with a Pinnacle close)"
+     "verdict": "building sample (n=9 of 30 with a Pinnacle close)"
     },
     "moneyline": {
      "unit": "%",
-     "graded": 116,
+     "graded": 117,
      "pinnacle": {
-      "plays": 35,
+      "plays": 36,
       "unit": "%",
-      "average": 2.57,
-      "median": 2.04,
+      "average": 2.46,
+      "median": 1.49,
       "beat": 19,
-      "worse": 16,
+      "worse": 17,
       "unchanged": 0,
-      "beat_close_pct_excluding_ties": 54.3
+      "beat_close_pct_excluding_ties": 52.8
      },
      "consensus_fallback": {
       "plays": 78,
@@ -44913,14 +44991,14 @@
       "beat_close_pct_excluding_ties": 61.5
      },
      "including_fallback": {
-      "plays": 113,
+      "plays": 114,
       "unit": "%",
-      "average": 1.23,
-      "median": 1.44,
+      "average": 1.21,
+      "median": 1.39,
       "beat": 67,
-      "worse": 46,
+      "worse": 47,
       "unchanged": 0,
-      "beat_close_pct_excluding_ties": 59.3
+      "beat_close_pct_excluding_ties": 58.8
      },
      "status": "positive edge",
      "verdict": "keep: positive CLV"
@@ -44929,36 +45007,36 @@
   },
   "by_sport": {
    "ncaab": {
-    "graded": 229,
-    "wins": 110,
-    "losses": 119,
+    "graded": 233,
+    "wins": 112,
+    "losses": 121,
     "pushes": 0,
-    "record": "110-119-0",
-    "graded_with_pinnacle_close": 79,
+    "record": "112-121-0",
+    "graded_with_pinnacle_close": 83,
     "avg_clv_vs_pinnacle_close": null,
     "consensus_fallback_count": 146,
     "avg_consensus_clv_fallback": null,
-    "clv_plays": 225,
+    "clv_plays": 229,
     "avg_clv_pts_or_prob": null,
-    "beat_pinnacle_close_pct": 45.6,
-    "beat_close_pct": 40.0,
+    "beat_pinnacle_close_pct": 43.4,
+    "beat_close_pct": 39.3,
     "status": "building sample",
-    "verdict": "building sample by bet type; spreads +0.32 pts (median +0.00 pts, 61 with a Pinnacle close: positive edge); totals -0.25 pts (median +0.00 pts, 6 with a Pinnacle close: building sample); moneylines +5.30% (median +4.32%, 12 with a Pinnacle close: building sample)",
+    "verdict": "building sample by bet type; spreads +0.30 pts (median +0.00 pts, 64 with a Pinnacle close: positive edge); totals -0.29 pts (median +0.00 pts, 7 with a Pinnacle close: building sample); moneylines +5.30% (median +4.32%, 12 with a Pinnacle close: building sample)",
     "clv_unit": "mixed",
     "median_clv_vs_pinnacle_close": null,
     "median_consensus_clv_fallback": null,
     "median_clv": null,
-    "beat_pinnacle_close_pct_excluding_ties": 67.9,
-    "beat_close_pct_excluding_ties": 66.2,
+    "beat_pinnacle_close_pct_excluding_ties": 65.5,
+    "beat_close_pct_excluding_ties": 65.2,
     "pinnacle_clv": {
-     "plays": 79,
+     "plays": 83,
      "unit": "mixed",
      "average": null,
      "median": null,
      "beat": 36,
-     "worse": 17,
-     "unchanged": 26,
-     "beat_close_pct_excluding_ties": 67.9
+     "worse": 19,
+     "unchanged": 28,
+     "beat_close_pct_excluding_ties": 65.5
     },
     "consensus_fallback_clv": {
      "plays": 146,
@@ -44971,28 +45049,28 @@
      "beat_close_pct_excluding_ties": 65.1
     },
     "including_fallback_clv": {
-     "plays": 225,
+     "plays": 229,
      "unit": "mixed",
      "average": null,
      "median": null,
      "beat": 90,
-     "worse": 46,
-     "unchanged": 89,
-     "beat_close_pct_excluding_ties": 66.2
+     "worse": 48,
+     "unchanged": 91,
+     "beat_close_pct_excluding_ties": 65.2
     },
     "unified_clv_pct": {
      "unit": "%",
      "scale_note": "EV % vs no-vig close (unchanged -110 line is -4.55%, break-even 0.0%, pro target +1.5% to +3.0%)",
      "unchanged_minus110_baseline_pct": -4.55,
      "pinnacle": {
-      "plays": 76,
+      "plays": 80,
       "unit": "%",
-      "average": 1.01,
-      "median": -0.07,
+      "average": 0.74,
+      "median": -0.22,
       "beat": 37,
-      "worse": 39,
+      "worse": 43,
       "unchanged": 0,
-      "beat_close_pct_excluding_ties": 48.7
+      "beat_close_pct_excluding_ties": 46.2
      },
      "consensus_fallback": {
       "plays": 144,
@@ -45005,14 +45083,14 @@
       "beat_close_pct_excluding_ties": 41.3
      },
      "including_fallback": {
-      "plays": 220,
+      "plays": 224,
       "unit": "%",
-      "average": -0.25,
+      "average": -0.26,
       "median": -0.98,
-      "beat": 92,
-      "worse": 125,
+      "beat": 93,
+      "worse": 128,
       "unchanged": 3,
-      "beat_close_pct_excluding_ties": 42.4
+      "beat_close_pct_excluding_ties": 42.1
      },
      "headline": "including_fallback",
      "headline_method": "consensus no-vig close for every daily pick and flagged play",
@@ -45021,21 +45099,21 @@
      "consensus_fallback_label": "Consensus close, plays with no Pinnacle close",
      "play_set": "daily picks and flagged plays",
      "status": "building sample",
-     "verdict": "building sample (n=76 of 150 with a Pinnacle close)"
+     "verdict": "building sample (n=80 of 150 with a Pinnacle close)"
     },
     "by_market": {
      "spread": {
       "unit": "points",
-      "graded": 149,
+      "graded": 152,
       "pinnacle": {
-       "plays": 61,
+       "plays": 64,
        "unit": "points",
-       "average": 0.32,
+       "average": 0.3,
        "median": 0.0,
        "beat": 26,
-       "worse": 11,
-       "unchanged": 24,
-       "beat_close_pct_excluding_ties": 70.3
+       "worse": 12,
+       "unchanged": 26,
+       "beat_close_pct_excluding_ties": 68.4
       },
       "consensus_fallback": {
        "plays": 87,
@@ -45048,30 +45126,30 @@
        "beat_close_pct_excluding_ties": 71.0
       },
       "including_fallback": {
-       "plays": 148,
+       "plays": 151,
        "unit": "points",
-       "average": 0.29,
+       "average": 0.28,
        "median": 0.0,
        "beat": 48,
-       "worse": 20,
-       "unchanged": 80,
-       "beat_close_pct_excluding_ties": 70.6
+       "worse": 21,
+       "unchanged": 82,
+       "beat_close_pct_excluding_ties": 69.6
       },
       "status": "positive edge",
       "verdict": "keep: positive CLV"
      },
      "total": {
       "unit": "points",
-      "graded": 21,
+      "graded": 22,
       "pinnacle": {
-       "plays": 6,
+       "plays": 7,
        "unit": "points",
-       "average": -0.25,
+       "average": -0.29,
        "median": 0.0,
        "beat": 2,
-       "worse": 2,
+       "worse": 3,
        "unchanged": 2,
-       "beat_close_pct_excluding_ties": 50.0
+       "beat_close_pct_excluding_ties": 40.0
       },
       "consensus_fallback": {
        "plays": 14,
@@ -45084,17 +45162,17 @@
        "beat_close_pct_excluding_ties": 28.6
       },
       "including_fallback": {
-       "plays": 20,
+       "plays": 21,
        "unit": "points",
-       "average": -0.28,
+       "average": -0.29,
        "median": 0.0,
        "beat": 4,
-       "worse": 7,
+       "worse": 8,
        "unchanged": 9,
-       "beat_close_pct_excluding_ties": 36.4
+       "beat_close_pct_excluding_ties": 33.3
       },
       "status": "building sample",
-      "verdict": "building sample (n=6 of 30 with a Pinnacle close)"
+      "verdict": "building sample (n=7 of 30 with a Pinnacle close)"
      },
      "moneyline": {
       "unit": "%",
@@ -45341,36 +45419,36 @@
     }
    },
    "nhl": {
-    "graded": 27,
-    "wins": 12,
+    "graded": 29,
+    "wins": 14,
     "losses": 15,
     "pushes": 0,
-    "record": "12-15-0",
-    "graded_with_pinnacle_close": 9,
+    "record": "14-15-0",
+    "graded_with_pinnacle_close": 11,
     "avg_clv_vs_pinnacle_close": null,
     "consensus_fallback_count": 18,
     "avg_consensus_clv_fallback": null,
-    "clv_plays": 27,
+    "clv_plays": 29,
     "avg_clv_pts_or_prob": null,
-    "beat_pinnacle_close_pct": 22.2,
-    "beat_close_pct": 37.0,
+    "beat_pinnacle_close_pct": 18.2,
+    "beat_close_pct": 34.5,
     "status": "building sample",
-    "verdict": "building sample by bet type; spreads +0.00 pts (median +0.00 pts, 2 with a Pinnacle close: building sample); moneylines -1.96% (median -1.02%, 7 with a Pinnacle close: building sample)",
+    "verdict": "building sample by bet type; spreads +0.00 pts (median +0.00 pts, 3 with a Pinnacle close: building sample); moneylines -1.89% (median -1.19%, 8 with a Pinnacle close: building sample)",
     "clv_unit": "mixed",
     "median_clv_vs_pinnacle_close": null,
     "median_consensus_clv_fallback": null,
     "median_clv": null,
-    "beat_pinnacle_close_pct_excluding_ties": 28.6,
-    "beat_close_pct_excluding_ties": 45.5,
+    "beat_pinnacle_close_pct_excluding_ties": 25.0,
+    "beat_close_pct_excluding_ties": 43.5,
     "pinnacle_clv": {
-     "plays": 9,
+     "plays": 11,
      "unit": "mixed",
      "average": null,
      "median": null,
      "beat": 2,
-     "worse": 5,
-     "unchanged": 2,
-     "beat_close_pct_excluding_ties": 28.6
+     "worse": 6,
+     "unchanged": 3,
+     "beat_close_pct_excluding_ties": 25.0
     },
     "consensus_fallback_clv": {
      "plays": 18,
@@ -45383,28 +45461,28 @@
      "beat_close_pct_excluding_ties": 53.3
     },
     "including_fallback_clv": {
-     "plays": 27,
+     "plays": 29,
      "unit": "mixed",
      "average": null,
      "median": null,
      "beat": 10,
-     "worse": 12,
-     "unchanged": 5,
-     "beat_close_pct_excluding_ties": 45.5
+     "worse": 13,
+     "unchanged": 6,
+     "beat_close_pct_excluding_ties": 43.5
     },
     "unified_clv_pct": {
      "unit": "%",
      "scale_note": "EV % vs no-vig close (unchanged -110 line is -4.55%, break-even 0.0%, pro target +1.5% to +3.0%)",
      "unchanged_minus110_baseline_pct": -4.55,
      "pinnacle": {
-      "plays": 9,
+      "plays": 11,
       "unit": "%",
-      "average": -0.87,
+      "average": -0.45,
       "median": -1.02,
-      "beat": 3,
-      "worse": 6,
+      "beat": 4,
+      "worse": 7,
       "unchanged": 0,
-      "beat_close_pct_excluding_ties": 33.3
+      "beat_close_pct_excluding_ties": 36.4
      },
      "consensus_fallback": {
       "plays": 16,
@@ -45417,14 +45495,14 @@
       "beat_close_pct_excluding_ties": 56.2
      },
      "including_fallback": {
-      "plays": 25,
+      "plays": 27,
       "unit": "%",
-      "average": 1.05,
+      "average": 1.08,
       "median": 0.56,
-      "beat": 14,
-      "worse": 11,
+      "beat": 15,
+      "worse": 12,
       "unchanged": 0,
-      "beat_close_pct_excluding_ties": 56.0
+      "beat_close_pct_excluding_ties": 55.6
      },
      "headline": "including_fallback",
      "headline_method": "consensus no-vig close for every daily pick and flagged play",
@@ -45433,20 +45511,20 @@
      "consensus_fallback_label": "Consensus close, plays with no Pinnacle close",
      "play_set": "daily picks and flagged plays",
      "status": "building sample",
-     "verdict": "building sample (n=9 of 150 with a Pinnacle close)"
+     "verdict": "building sample (n=11 of 150 with a Pinnacle close)"
     },
     "by_market": {
      "spread": {
       "unit": "points",
-      "graded": 5,
+      "graded": 6,
       "pinnacle": {
-       "plays": 2,
+       "plays": 3,
        "unit": "points",
        "average": 0.0,
        "median": 0.0,
        "beat": 0,
        "worse": 0,
-       "unchanged": 2,
+       "unchanged": 3,
        "beat_close_pct_excluding_ties": null
       },
       "consensus_fallback": {
@@ -45460,30 +45538,30 @@
        "beat_close_pct_excluding_ties": null
       },
       "including_fallback": {
-       "plays": 5,
+       "plays": 6,
        "unit": "points",
        "average": 0.0,
        "median": 0.0,
        "beat": 0,
        "worse": 0,
-       "unchanged": 5,
+       "unchanged": 6,
        "beat_close_pct_excluding_ties": null
       },
       "status": "building sample",
-      "verdict": "building sample (n=2 of 30 with a Pinnacle close)"
+      "verdict": "building sample (n=3 of 30 with a Pinnacle close)"
      },
      "moneyline": {
       "unit": "%",
-      "graded": 22,
+      "graded": 23,
       "pinnacle": {
-       "plays": 7,
+       "plays": 8,
        "unit": "%",
-       "average": -1.96,
-       "median": -1.02,
+       "average": -1.89,
+       "median": -1.19,
        "beat": 2,
-       "worse": 5,
+       "worse": 6,
        "unchanged": 0,
-       "beat_close_pct_excluding_ties": 28.6
+       "beat_close_pct_excluding_ties": 25.0
       },
       "consensus_fallback": {
        "plays": 15,
@@ -45496,17 +45574,17 @@
        "beat_close_pct_excluding_ties": 53.3
       },
       "including_fallback": {
-       "plays": 22,
+       "plays": 23,
        "unit": "%",
-       "average": 0.36,
-       "median": -0.15,
+       "average": 0.29,
+       "median": -0.21,
        "beat": 10,
-       "worse": 12,
+       "worse": 13,
        "unchanged": 0,
-       "beat_close_pct_excluding_ties": 45.5
+       "beat_close_pct_excluding_ties": 43.5
       },
       "status": "building sample",
-      "verdict": "building sample (n=7 of 30 with a Pinnacle close)"
+      "verdict": "building sample (n=8 of 30 with a Pinnacle close)"
      }
     }
    },
@@ -46021,36 +46099,36 @@
   },
   "by_market": {
    "spread": {
-    "graded": 170,
-    "wins": 93,
-    "losses": 77,
+    "graded": 174,
+    "wins": 95,
+    "losses": 79,
     "pushes": 0,
-    "record": "93-77-0",
-    "graded_with_pinnacle_close": 71,
-    "avg_clv_vs_pinnacle_close": 0.3,
+    "record": "95-79-0",
+    "graded_with_pinnacle_close": 75,
+    "avg_clv_vs_pinnacle_close": 0.27,
     "consensus_fallback_count": 98,
     "avg_consensus_clv_fallback": 0.29,
-    "clv_plays": 169,
-    "avg_clv_pts_or_prob": 0.29,
-    "beat_pinnacle_close_pct": 40.8,
-    "beat_close_pct": 31.4,
+    "clv_plays": 173,
+    "avg_clv_pts_or_prob": 0.28,
+    "beat_pinnacle_close_pct": 38.7,
+    "beat_close_pct": 30.6,
     "status": "positive edge",
     "verdict": "keep: positive CLV",
     "clv_unit": "points",
     "median_clv_vs_pinnacle_close": 0.0,
     "median_consensus_clv_fallback": 0.0,
     "median_clv": 0.0,
-    "beat_pinnacle_close_pct_excluding_ties": 69.0,
-    "beat_close_pct_excluding_ties": 68.8,
+    "beat_pinnacle_close_pct_excluding_ties": 67.4,
+    "beat_close_pct_excluding_ties": 67.9,
     "pinnacle_clv": {
-     "plays": 71,
+     "plays": 75,
      "unit": "points",
-     "average": 0.3,
+     "average": 0.27,
      "median": 0.0,
      "beat": 29,
-     "worse": 13,
-     "unchanged": 29,
-     "beat_close_pct_excluding_ties": 69.0
+     "worse": 14,
+     "unchanged": 32,
+     "beat_close_pct_excluding_ties": 67.4
     },
     "consensus_fallback_clv": {
      "plays": 98,
@@ -46063,28 +46141,28 @@
      "beat_close_pct_excluding_ties": 68.6
     },
     "including_fallback_clv": {
-     "plays": 169,
+     "plays": 173,
      "unit": "points",
-     "average": 0.29,
+     "average": 0.28,
      "median": 0.0,
      "beat": 53,
-     "worse": 24,
-     "unchanged": 92,
-     "beat_close_pct_excluding_ties": 68.8
+     "worse": 25,
+     "unchanged": 95,
+     "beat_close_pct_excluding_ties": 67.9
     },
     "unified_clv_pct": {
      "unit": "%",
      "scale_note": "EV % vs no-vig close (unchanged -110 line is -4.55%, break-even 0.0%, pro target +1.5% to +3.0%)",
      "unchanged_minus110_baseline_pct": -4.55,
      "pinnacle": {
-      "plays": 68,
+      "plays": 72,
       "unit": "%",
-      "average": 0.49,
-      "median": -0.35,
-      "beat": 30,
-      "worse": 38,
+      "average": 0.33,
+      "median": -0.39,
+      "beat": 31,
+      "worse": 41,
       "unchanged": 0,
-      "beat_close_pct_excluding_ties": 44.1
+      "beat_close_pct_excluding_ties": 43.1
      },
      "consensus_fallback": {
       "plays": 94,
@@ -46097,14 +46175,14 @@
       "beat_close_pct_excluding_ties": 33.3
      },
      "including_fallback": {
-      "plays": 162,
+      "plays": 166,
       "unit": "%",
-      "average": -0.12,
+      "average": -0.09,
       "median": -1.42,
-      "beat": 58,
-      "worse": 102,
+      "beat": 60,
+      "worse": 104,
       "unchanged": 2,
-      "beat_close_pct_excluding_ties": 36.2
+      "beat_close_pct_excluding_ties": 36.6
      },
      "headline": "including_fallback",
      "headline_method": "consensus no-vig close for every daily pick and flagged play",
@@ -46113,40 +46191,40 @@
      "consensus_fallback_label": "Consensus close, plays with no Pinnacle close",
      "play_set": "daily picks and flagged plays",
      "status": "building sample",
-     "verdict": "building sample (n=68 of 150 with a Pinnacle close)"
+     "verdict": "building sample (n=72 of 150 with a Pinnacle close)"
     }
    },
    "total": {
-    "graded": 25,
-    "wins": 9,
+    "graded": 26,
+    "wins": 10,
     "losses": 16,
     "pushes": 0,
-    "record": "9-16-0",
-    "graded_with_pinnacle_close": 8,
-    "avg_clv_vs_pinnacle_close": -0.25,
+    "record": "10-16-0",
+    "graded_with_pinnacle_close": 9,
+    "avg_clv_vs_pinnacle_close": -0.28,
     "consensus_fallback_count": 16,
     "avg_consensus_clv_fallback": -0.44,
-    "clv_plays": 24,
+    "clv_plays": 25,
     "avg_clv_pts_or_prob": -0.38,
-    "beat_pinnacle_close_pct": 25.0,
-    "beat_close_pct": 16.7,
+    "beat_pinnacle_close_pct": 22.2,
+    "beat_close_pct": 16.0,
     "status": "building sample",
-    "verdict": "building sample (n=8 of 30 with a Pinnacle close)",
+    "verdict": "building sample (n=9 of 30 with a Pinnacle close)",
     "clv_unit": "points",
     "median_clv_vs_pinnacle_close": 0.0,
     "median_consensus_clv_fallback": 0.0,
     "median_clv": 0.0,
-    "beat_pinnacle_close_pct_excluding_ties": 40.0,
-    "beat_close_pct_excluding_ties": 30.8,
+    "beat_pinnacle_close_pct_excluding_ties": 33.3,
+    "beat_close_pct_excluding_ties": 28.6,
     "pinnacle_clv": {
-     "plays": 8,
+     "plays": 9,
      "unit": "points",
-     "average": -0.25,
+     "average": -0.28,
      "median": 0.0,
      "beat": 2,
-     "worse": 3,
+     "worse": 4,
      "unchanged": 3,
-     "beat_close_pct_excluding_ties": 40.0
+     "beat_close_pct_excluding_ties": 33.3
     },
     "consensus_fallback_clv": {
      "plays": 16,
@@ -46159,28 +46237,28 @@
      "beat_close_pct_excluding_ties": 25.0
     },
     "including_fallback_clv": {
-     "plays": 24,
+     "plays": 25,
      "unit": "points",
      "average": -0.38,
      "median": 0.0,
      "beat": 4,
-     "worse": 9,
+     "worse": 10,
      "unchanged": 11,
-     "beat_close_pct_excluding_ties": 30.8
+     "beat_close_pct_excluding_ties": 28.6
     },
     "unified_clv_pct": {
      "unit": "%",
      "scale_note": "EV % vs no-vig close (unchanged -110 line is -4.55%, break-even 0.0%, pro target +1.5% to +3.0%)",
      "unchanged_minus110_baseline_pct": -4.55,
      "pinnacle": {
-      "plays": 8,
+      "plays": 9,
       "unit": "%",
-      "average": -3.16,
-      "median": -2.52,
+      "average": -3.29,
+      "median": -4.12,
       "beat": 2,
-      "worse": 6,
+      "worse": 7,
       "unchanged": 0,
-      "beat_close_pct_excluding_ties": 25.0
+      "beat_close_pct_excluding_ties": 22.2
      },
      "consensus_fallback": {
       "plays": 16,
@@ -46193,14 +46271,14 @@
       "beat_close_pct_excluding_ties": 12.5
      },
      "including_fallback": {
-      "plays": 24,
+      "plays": 25,
       "unit": "%",
-      "average": -4.98,
-      "median": -2.83,
+      "average": -4.88,
+      "median": -2.38,
       "beat": 2,
-      "worse": 21,
+      "worse": 22,
       "unchanged": 1,
-      "beat_close_pct_excluding_ties": 8.7
+      "beat_close_pct_excluding_ties": 8.3
      },
      "headline": "including_fallback",
      "headline_method": "consensus no-vig close for every daily pick and flagged play",
@@ -46209,40 +46287,40 @@
      "consensus_fallback_label": "Consensus close, plays with no Pinnacle close",
      "play_set": "daily picks and flagged plays",
      "status": "building sample",
-     "verdict": "building sample (n=8 of 150 with a Pinnacle close)"
+     "verdict": "building sample (n=9 of 150 with a Pinnacle close)"
     }
    },
    "moneyline": {
-    "graded": 116,
-    "wins": 48,
+    "graded": 117,
+    "wins": 49,
     "losses": 67,
     "pushes": 1,
-    "record": "48-67-1",
-    "graded_with_pinnacle_close": 35,
-    "avg_clv_vs_pinnacle_close": 2.57,
+    "record": "49-67-1",
+    "graded_with_pinnacle_close": 36,
+    "avg_clv_vs_pinnacle_close": 2.46,
     "consensus_fallback_count": 78,
     "avg_consensus_clv_fallback": 0.62,
-    "clv_plays": 113,
-    "avg_clv_pts_or_prob": 1.23,
-    "beat_pinnacle_close_pct": 54.3,
-    "beat_close_pct": 59.3,
+    "clv_plays": 114,
+    "avg_clv_pts_or_prob": 1.21,
+    "beat_pinnacle_close_pct": 52.8,
+    "beat_close_pct": 58.8,
     "status": "positive edge",
     "verdict": "keep: positive CLV",
     "clv_unit": "%",
-    "median_clv_vs_pinnacle_close": 2.04,
+    "median_clv_vs_pinnacle_close": 1.49,
     "median_consensus_clv_fallback": 1.39,
-    "median_clv": 1.44,
-    "beat_pinnacle_close_pct_excluding_ties": 54.3,
-    "beat_close_pct_excluding_ties": 59.3,
+    "median_clv": 1.39,
+    "beat_pinnacle_close_pct_excluding_ties": 52.8,
+    "beat_close_pct_excluding_ties": 58.8,
     "pinnacle_clv": {
-     "plays": 35,
+     "plays": 36,
      "unit": "%",
-     "average": 2.57,
-     "median": 2.04,
+     "average": 2.46,
+     "median": 1.49,
      "beat": 19,
-     "worse": 16,
+     "worse": 17,
      "unchanged": 0,
-     "beat_close_pct_excluding_ties": 54.3
+     "beat_close_pct_excluding_ties": 52.8
     },
     "consensus_fallback_clv": {
      "plays": 78,
@@ -46255,28 +46333,28 @@
      "beat_close_pct_excluding_ties": 61.5
     },
     "including_fallback_clv": {
-     "plays": 113,
+     "plays": 114,
      "unit": "%",
-     "average": 1.23,
-     "median": 1.44,
+     "average": 1.21,
+     "median": 1.39,
      "beat": 67,
-     "worse": 46,
+     "worse": 47,
      "unchanged": 0,
-     "beat_close_pct_excluding_ties": 59.3
+     "beat_close_pct_excluding_ties": 58.8
     },
     "unified_clv_pct": {
      "unit": "%",
      "scale_note": "EV % vs no-vig close (unchanged -110 line is -4.55%, break-even 0.0%, pro target +1.5% to +3.0%)",
      "unchanged_minus110_baseline_pct": -4.55,
      "pinnacle": {
-      "plays": 35,
+      "plays": 36,
       "unit": "%",
-      "average": 2.57,
-      "median": 2.04,
+      "average": 2.46,
+      "median": 1.49,
       "beat": 19,
-      "worse": 16,
+      "worse": 17,
       "unchanged": 0,
-      "beat_close_pct_excluding_ties": 54.3
+      "beat_close_pct_excluding_ties": 52.8
      },
      "consensus_fallback": {
       "plays": 78,
@@ -46289,14 +46367,14 @@
       "beat_close_pct_excluding_ties": 61.5
      },
      "including_fallback": {
-      "plays": 113,
+      "plays": 114,
       "unit": "%",
-      "average": 0.88,
-      "median": 1.22,
+      "average": 0.85,
+      "median": 1.19,
       "beat": 69,
-      "worse": 43,
+      "worse": 44,
       "unchanged": 1,
-      "beat_close_pct_excluding_ties": 61.6
+      "beat_close_pct_excluding_ties": 61.1
      },
      "headline": "including_fallback",
      "headline_method": "consensus no-vig close for every daily pick and flagged play",
@@ -46305,42 +46383,42 @@
      "consensus_fallback_label": "Consensus close, plays with no Pinnacle close",
      "play_set": "daily picks and flagged plays",
      "status": "building sample",
-     "verdict": "building sample (n=35 of 150 with a Pinnacle close)"
+     "verdict": "building sample (n=36 of 150 with a Pinnacle close)"
     }
    }
   },
   "by_sport_market": {
    "ncaab spread": {
-    "graded": 149,
-    "wins": 81,
-    "losses": 68,
+    "graded": 152,
+    "wins": 82,
+    "losses": 70,
     "pushes": 0,
-    "record": "81-68-0",
-    "graded_with_pinnacle_close": 61,
-    "avg_clv_vs_pinnacle_close": 0.32,
+    "record": "82-70-0",
+    "graded_with_pinnacle_close": 64,
+    "avg_clv_vs_pinnacle_close": 0.3,
     "consensus_fallback_count": 87,
     "avg_consensus_clv_fallback": 0.26,
-    "clv_plays": 148,
-    "avg_clv_pts_or_prob": 0.29,
-    "beat_pinnacle_close_pct": 42.6,
-    "beat_close_pct": 32.4,
+    "clv_plays": 151,
+    "avg_clv_pts_or_prob": 0.28,
+    "beat_pinnacle_close_pct": 40.6,
+    "beat_close_pct": 31.8,
     "status": "positive edge",
     "verdict": "keep: positive CLV",
     "clv_unit": "points",
     "median_clv_vs_pinnacle_close": 0.0,
     "median_consensus_clv_fallback": 0.0,
     "median_clv": 0.0,
-    "beat_pinnacle_close_pct_excluding_ties": 70.3,
-    "beat_close_pct_excluding_ties": 70.6,
+    "beat_pinnacle_close_pct_excluding_ties": 68.4,
+    "beat_close_pct_excluding_ties": 69.6,
     "pinnacle_clv": {
-     "plays": 61,
+     "plays": 64,
      "unit": "points",
-     "average": 0.32,
+     "average": 0.3,
      "median": 0.0,
      "beat": 26,
-     "worse": 11,
-     "unchanged": 24,
-     "beat_close_pct_excluding_ties": 70.3
+     "worse": 12,
+     "unchanged": 26,
+     "beat_close_pct_excluding_ties": 68.4
     },
     "consensus_fallback_clv": {
      "plays": 87,
@@ -46353,28 +46431,28 @@
      "beat_close_pct_excluding_ties": 71.0
     },
     "including_fallback_clv": {
-     "plays": 148,
+     "plays": 151,
      "unit": "points",
-     "average": 0.29,
+     "average": 0.28,
      "median": 0.0,
      "beat": 48,
-     "worse": 20,
-     "unchanged": 80,
-     "beat_close_pct_excluding_ties": 70.6
+     "worse": 21,
+     "unchanged": 82,
+     "beat_close_pct_excluding_ties": 69.6
     },
     "unified_clv_pct": {
      "unit": "%",
      "scale_note": "EV % vs no-vig close (unchanged -110 line is -4.55%, break-even 0.0%, pro target +1.5% to +3.0%)",
      "unchanged_minus110_baseline_pct": -4.55,
      "pinnacle": {
-      "plays": 58,
+      "plays": 61,
       "unit": "%",
-      "average": 0.47,
-      "median": -0.17,
+      "average": 0.23,
+      "median": -0.48,
       "beat": 27,
-      "worse": 31,
+      "worse": 34,
       "unchanged": 0,
-      "beat_close_pct_excluding_ties": 46.6
+      "beat_close_pct_excluding_ties": 44.3
      },
      "consensus_fallback": {
       "plays": 85,
@@ -46387,14 +46465,14 @@
       "beat_close_pct_excluding_ties": 32.1
      },
      "including_fallback": {
-      "plays": 143,
+      "plays": 146,
       "unit": "%",
       "average": -0.29,
-      "median": -1.54,
-      "beat": 50,
-      "worse": 91,
+      "median": -1.56,
+      "beat": 51,
+      "worse": 93,
       "unchanged": 2,
-      "beat_close_pct_excluding_ties": 35.5
+      "beat_close_pct_excluding_ties": 35.4
      },
      "headline": "including_fallback",
      "headline_method": "consensus no-vig close for every daily pick and flagged play",
@@ -46403,40 +46481,40 @@
      "consensus_fallback_label": "Consensus close, plays with no Pinnacle close",
      "play_set": "daily picks and flagged plays",
      "status": "building sample",
-     "verdict": "building sample (n=58 of 150 with a Pinnacle close)"
+     "verdict": "building sample (n=61 of 150 with a Pinnacle close)"
     }
    },
    "ncaab total": {
-    "graded": 21,
-    "wins": 7,
+    "graded": 22,
+    "wins": 8,
     "losses": 14,
     "pushes": 0,
-    "record": "7-14-0",
-    "graded_with_pinnacle_close": 6,
-    "avg_clv_vs_pinnacle_close": -0.25,
+    "record": "8-14-0",
+    "graded_with_pinnacle_close": 7,
+    "avg_clv_vs_pinnacle_close": -0.29,
     "consensus_fallback_count": 14,
     "avg_consensus_clv_fallback": -0.29,
-    "clv_plays": 20,
-    "avg_clv_pts_or_prob": -0.28,
-    "beat_pinnacle_close_pct": 33.3,
-    "beat_close_pct": 20.0,
+    "clv_plays": 21,
+    "avg_clv_pts_or_prob": -0.29,
+    "beat_pinnacle_close_pct": 28.6,
+    "beat_close_pct": 19.0,
     "status": "building sample",
-    "verdict": "building sample (n=6 of 30 with a Pinnacle close)",
+    "verdict": "building sample (n=7 of 30 with a Pinnacle close)",
     "clv_unit": "points",
     "median_clv_vs_pinnacle_close": 0.0,
     "median_consensus_clv_fallback": 0.0,
     "median_clv": 0.0,
-    "beat_pinnacle_close_pct_excluding_ties": 50.0,
-    "beat_close_pct_excluding_ties": 36.4,
+    "beat_pinnacle_close_pct_excluding_ties": 40.0,
+    "beat_close_pct_excluding_ties": 33.3,
     "pinnacle_clv": {
-     "plays": 6,
+     "plays": 7,
      "unit": "points",
-     "average": -0.25,
+     "average": -0.29,
      "median": 0.0,
      "beat": 2,
-     "worse": 2,
+     "worse": 3,
      "unchanged": 2,
-     "beat_close_pct_excluding_ties": 50.0
+     "beat_close_pct_excluding_ties": 40.0
     },
     "consensus_fallback_clv": {
      "plays": 14,
@@ -46449,28 +46527,28 @@
      "beat_close_pct_excluding_ties": 28.6
     },
     "including_fallback_clv": {
-     "plays": 20,
+     "plays": 21,
      "unit": "points",
-     "average": -0.28,
+     "average": -0.29,
      "median": 0.0,
      "beat": 4,
-     "worse": 7,
+     "worse": 8,
      "unchanged": 9,
-     "beat_close_pct_excluding_ties": 36.4
+     "beat_close_pct_excluding_ties": 33.3
     },
     "unified_clv_pct": {
      "unit": "%",
      "scale_note": "EV % vs no-vig close (unchanged -110 line is -4.55%, break-even 0.0%, pro target +1.5% to +3.0%)",
      "unchanged_minus110_baseline_pct": -4.55,
      "pinnacle": {
-      "plays": 6,
+      "plays": 7,
       "unit": "%",
-      "average": -2.39,
-      "median": -0.6,
+      "average": -2.66,
+      "median": -0.93,
       "beat": 2,
-      "worse": 4,
+      "worse": 5,
       "unchanged": 0,
-      "beat_close_pct_excluding_ties": 33.3
+      "beat_close_pct_excluding_ties": 28.6
      },
      "consensus_fallback": {
       "plays": 14,
@@ -46483,14 +46561,14 @@
       "beat_close_pct_excluding_ties": 14.3
      },
      "including_fallback": {
-      "plays": 20,
+      "plays": 21,
       "unit": "%",
-      "average": -4.05,
+      "average": -3.97,
       "median": -2.38,
       "beat": 2,
-      "worse": 17,
+      "worse": 18,
       "unchanged": 1,
-      "beat_close_pct_excluding_ties": 10.5
+      "beat_close_pct_excluding_ties": 10.0
      },
      "headline": "including_fallback",
      "headline_method": "consensus no-vig close for every daily pick and flagged play",
@@ -46499,7 +46577,7 @@
      "consensus_fallback_label": "Consensus close, plays with no Pinnacle close",
      "play_set": "daily picks and flagged plays",
      "status": "building sample",
-     "verdict": "building sample (n=6 of 150 with a Pinnacle close)"
+     "verdict": "building sample (n=7 of 150 with a Pinnacle close)"
     }
    },
    "ncaab moneyline": {
@@ -46887,21 +46965,21 @@
     }
    },
    "nhl spread": {
-    "graded": 5,
-    "wins": 3,
+    "graded": 6,
+    "wins": 4,
     "losses": 2,
     "pushes": 0,
-    "record": "3-2-0",
-    "graded_with_pinnacle_close": 2,
+    "record": "4-2-0",
+    "graded_with_pinnacle_close": 3,
     "avg_clv_vs_pinnacle_close": 0.0,
     "consensus_fallback_count": 3,
     "avg_consensus_clv_fallback": 0.0,
-    "clv_plays": 5,
+    "clv_plays": 6,
     "avg_clv_pts_or_prob": 0.0,
     "beat_pinnacle_close_pct": 0.0,
     "beat_close_pct": 0.0,
     "status": "building sample",
-    "verdict": "building sample (n=2 of 30 with a Pinnacle close)",
+    "verdict": "building sample (n=3 of 30 with a Pinnacle close)",
     "clv_unit": "points",
     "median_clv_vs_pinnacle_close": 0.0,
     "median_consensus_clv_fallback": 0.0,
@@ -46909,13 +46987,13 @@
     "beat_pinnacle_close_pct_excluding_ties": null,
     "beat_close_pct_excluding_ties": null,
     "pinnacle_clv": {
-     "plays": 2,
+     "plays": 3,
      "unit": "points",
      "average": 0.0,
      "median": 0.0,
      "beat": 0,
      "worse": 0,
-     "unchanged": 2,
+     "unchanged": 3,
      "beat_close_pct_excluding_ties": null
     },
     "consensus_fallback_clv": {
@@ -46929,13 +47007,13 @@
      "beat_close_pct_excluding_ties": null
     },
     "including_fallback_clv": {
-     "plays": 5,
+     "plays": 6,
      "unit": "points",
      "average": 0.0,
      "median": 0.0,
      "beat": 0,
      "worse": 0,
-     "unchanged": 5,
+     "unchanged": 6,
      "beat_close_pct_excluding_ties": null
     },
     "unified_clv_pct": {
@@ -46943,14 +47021,14 @@
      "scale_note": "EV % vs no-vig close (unchanged -110 line is -4.55%, break-even 0.0%, pro target +1.5% to +3.0%)",
      "unchanged_minus110_baseline_pct": -4.55,
      "pinnacle": {
-      "plays": 2,
+      "plays": 3,
       "unit": "%",
-      "average": 2.95,
-      "median": 2.95,
-      "beat": 1,
+      "average": 3.37,
+      "median": 4.21,
+      "beat": 2,
       "worse": 1,
       "unchanged": 0,
-      "beat_close_pct_excluding_ties": 50.0
+      "beat_close_pct_excluding_ties": 66.7
      },
      "consensus_fallback": {
       "plays": 1,
@@ -46963,14 +47041,14 @@
       "beat_close_pct_excluding_ties": 100.0
      },
      "including_fallback": {
-      "plays": 3,
+      "plays": 4,
       "unit": "%",
-      "average": 3.15,
-      "median": 1.45,
-      "beat": 2,
+      "average": 3.55,
+      "median": 3.11,
+      "beat": 3,
       "worse": 1,
       "unchanged": 0,
-      "beat_close_pct_excluding_ties": 66.7
+      "beat_close_pct_excluding_ties": 75.0
      },
      "headline": "including_fallback",
      "headline_method": "consensus no-vig close for every daily pick and flagged play",
@@ -46979,40 +47057,40 @@
      "consensus_fallback_label": "Consensus close, plays with no Pinnacle close",
      "play_set": "daily picks and flagged plays",
      "status": "building sample",
-     "verdict": "building sample (n=2 of 150 with a Pinnacle close)"
+     "verdict": "building sample (n=3 of 150 with a Pinnacle close)"
     }
    },
    "nhl moneyline": {
-    "graded": 22,
-    "wins": 9,
+    "graded": 23,
+    "wins": 10,
     "losses": 13,
     "pushes": 0,
-    "record": "9-13-0",
-    "graded_with_pinnacle_close": 7,
-    "avg_clv_vs_pinnacle_close": -1.96,
+    "record": "10-13-0",
+    "graded_with_pinnacle_close": 8,
+    "avg_clv_vs_pinnacle_close": -1.89,
     "consensus_fallback_count": 15,
     "avg_consensus_clv_fallback": 1.45,
-    "clv_plays": 22,
-    "avg_clv_pts_or_prob": 0.36,
-    "beat_pinnacle_close_pct": 28.6,
-    "beat_close_pct": 45.5,
+    "clv_plays": 23,
+    "avg_clv_pts_or_prob": 0.29,
+    "beat_pinnacle_close_pct": 25.0,
+    "beat_close_pct": 43.5,
     "status": "building sample",
-    "verdict": "building sample (n=7 of 30 with a Pinnacle close)",
+    "verdict": "building sample (n=8 of 30 with a Pinnacle close)",
     "clv_unit": "%",
-    "median_clv_vs_pinnacle_close": -1.02,
+    "median_clv_vs_pinnacle_close": -1.19,
     "median_consensus_clv_fallback": 0.2,
-    "median_clv": -0.15,
-    "beat_pinnacle_close_pct_excluding_ties": 28.6,
-    "beat_close_pct_excluding_ties": 45.5,
+    "median_clv": -0.21,
+    "beat_pinnacle_close_pct_excluding_ties": 25.0,
+    "beat_close_pct_excluding_ties": 43.5,
     "pinnacle_clv": {
-     "plays": 7,
+     "plays": 8,
      "unit": "%",
-     "average": -1.96,
-     "median": -1.02,
+     "average": -1.89,
+     "median": -1.19,
      "beat": 2,
-     "worse": 5,
+     "worse": 6,
      "unchanged": 0,
-     "beat_close_pct_excluding_ties": 28.6
+     "beat_close_pct_excluding_ties": 25.0
     },
     "consensus_fallback_clv": {
      "plays": 15,
@@ -47025,28 +47103,28 @@
      "beat_close_pct_excluding_ties": 53.3
     },
     "including_fallback_clv": {
-     "plays": 22,
+     "plays": 23,
      "unit": "%",
-     "average": 0.36,
-     "median": -0.15,
+     "average": 0.29,
+     "median": -0.21,
      "beat": 10,
-     "worse": 12,
+     "worse": 13,
      "unchanged": 0,
-     "beat_close_pct_excluding_ties": 45.5
+     "beat_close_pct_excluding_ties": 43.5
     },
     "unified_clv_pct": {
      "unit": "%",
      "scale_note": "EV % vs no-vig close (unchanged -110 line is -4.55%, break-even 0.0%, pro target +1.5% to +3.0%)",
      "unchanged_minus110_baseline_pct": -4.55,
      "pinnacle": {
-      "plays": 7,
+      "plays": 8,
       "unit": "%",
-      "average": -1.96,
-      "median": -1.02,
+      "average": -1.89,
+      "median": -1.19,
       "beat": 2,
-      "worse": 5,
+      "worse": 6,
       "unchanged": 0,
-      "beat_close_pct_excluding_ties": 28.6
+      "beat_close_pct_excluding_ties": 25.0
      },
      "consensus_fallback": {
       "plays": 15,
@@ -47059,14 +47137,14 @@
       "beat_close_pct_excluding_ties": 53.3
      },
      "including_fallback": {
-      "plays": 22,
+      "plays": 23,
       "unit": "%",
-      "average": 0.77,
-      "median": 0.38,
+      "average": 0.65,
+      "median": 0.19,
       "beat": 12,
-      "worse": 10,
+      "worse": 11,
       "unchanged": 0,
-      "beat_close_pct_excluding_ties": 54.5
+      "beat_close_pct_excluding_ties": 52.2
      },
      "headline": "including_fallback",
      "headline_method": "consensus no-vig close for every daily pick and flagged play",
@@ -47075,7 +47153,7 @@
      "consensus_fallback_label": "Consensus close, plays with no Pinnacle close",
      "play_set": "daily picks and flagged plays",
      "status": "building sample",
-     "verdict": "building sample (n=7 of 150 with a Pinnacle close)"
+     "verdict": "building sample (n=8 of 150 with a Pinnacle close)"
     }
    },
    "nfl spread": {
@@ -47658,9 +47736,9 @@
   "odds_api_tracking": {
    "games": 452,
    "games_with_pinnacle_close": 404,
-   "graded_plays_with_pinnacle_close": 114,
-   "avg_clv_ev_pct_vs_pinnacle_close": 0.88,
-   "pinnacle_clv_plays": 111,
+   "graded_plays_with_pinnacle_close": 120,
+   "avg_clv_ev_pct_vs_pinnacle_close": 0.71,
+   "pinnacle_clv_plays": 117,
    "avg_clv_ev_pct_note": "Same Pinnacle-only unified percent as overall.unified_clv_pct.pinnacle, on daily picks and flagged plays. graded_plays_with_pinnacle_close also counts bet alerts."
   },
   "staking": {

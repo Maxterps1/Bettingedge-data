@@ -1056,6 +1056,41 @@ def refresh_edge_and_leans(out_dir: Path = DEFAULT_DIR, now: dt.datetime | None 
     return stats
 
 
+
+def align_injury_coverage(out_dir: Path) -> int:
+    """health.json injury coverage used monitor tilt files named by the run date. After today's games start, the board
+    can be tomorrow-only while those tilt files still list today, so coverage showed 0 even when injuries.json had notes
+    for the board. Count board games whose injuries.json row has notes, and raise the published count to that."""
+    out_dir = Path(out_dir)
+    hp, gp, ip = out_dir / "health.json", out_dir / "games.json", out_dir / "injuries.json"
+    if not (hp.exists() and gp.exists() and ip.exists()):
+        return 0
+    try:
+        health = json.loads(hp.read_text())
+        board = json.loads(gp.read_text()).get("games", [])
+        injuries = json.loads(ip.read_text()).get("games", [])
+    except (OSError, ValueError):
+        return 0
+    cov = health.get("coverage")
+    if not isinstance(cov, dict) or not board:
+        return 0
+    keys = {_game_key(g.get("sport"), g.get("game")) for g in board}
+    noted = set()
+    for row in injuries:
+        if not isinstance(row, dict) or not row.get("notes"):
+            continue
+        key = _game_key(row.get("sport"), row.get("game"))
+        if key in keys:
+            noted.add(key)
+    current = int(cov.get("games_with_injury_data") or 0)
+    fixed = min(len(noted), len(board))
+    if fixed <= current:
+        return 0
+    cov["games_with_injury_data"] = fixed
+    _write_json(hp, health)
+    return fixed - current
+
+
 def finalize_feeds(out_dir: Path = DEFAULT_DIR, now: dt.datetime | None = None) -> dict:
     """What every pipeline run does last: drop started games, started UFC picks, re-derive the NFL / NCAAF / UFC model
     flags. Returns the prune counts plus 'extra_flags' counts."""
@@ -1074,6 +1109,7 @@ def finalize_feeds(out_dir: Path = DEFAULT_DIR, now: dt.datetime | None = None) 
                     doc["picks_note"] = "No UFC pick: every earlier pick has started and nothing else passes the edge checks."
                 _write_json(up, doc)
                 stats["ufc_picks_dropped"] = len(picks) - len(keep)
+    stats["injury_coverage_fixed"] = align_injury_coverage(out_dir)
     stats["moves_public_text_fixed"] = fix_moves_public_text(out_dir)
     stats["health_text_cleaned"] = clean_health_text(out_dir)
     stats["hidden_football_totals"] = suppress_implausible_football_totals(out_dir)

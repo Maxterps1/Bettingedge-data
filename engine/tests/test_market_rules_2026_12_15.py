@@ -76,7 +76,20 @@ def test_live_flags_reads_moves_and_public_rows():
     moves = [{"market": "spread", "change": "+3 pts toward Miami Heat"}]
     pub = {"spread_tickets_home": "72%", "spread_money_home": "55%"}
     got = {f["key"] for f in mr.live_flags(r, moves, pub)}
-    assert {"prime_fav", "against_big_move", "bigger_bettors_against"} <= got
+    assert {"prime_fav", "against_big_move"} <= got
+    # The bigger-bettors caution was rolled back after flagged plays did better than the rest, so live flags omit it.
+    # Detection itself still works when rolled-back rules are included.
+    detected = {f["key"] for f in mr.evaluate({
+        "sport": "nba", "market": "spread", "line": -4.5, "price": -110,
+        "tip": r["tip"], "toward": "home", "home": "Boston Celtics", "away": "Miami Heat",
+        "side_name": "Boston Celtics", "move": -3, "tickets_pct": 72, "money_pct": 55,
+    }, live_only=False)}
+    assert "bigger_bettors_against" in detected
+    if "bigger_bettors_against" not in got:
+        from betting_model import trials
+        assert not trials.is_live("mr_bigger_bettors_against")
+    else:
+        assert "bigger_bettors_against" in got
     moves = [{"market": "spread", "change": "+3 pts toward Boston Celtics"}]
     assert "against_big_move" not in {f["key"] for f in mr.live_flags(r, moves, None)}
 

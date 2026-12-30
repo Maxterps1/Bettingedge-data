@@ -159,7 +159,13 @@ TEAM_ALIASES = {"Albany Great Danes": "UAlbany Great Danes",
                 # 2026-12-22 evening: Action Network spellings in public.json / moves.json that games.json spells
                 # differently, so the site could not join those rows (watchdog join warnings)
                 "Los Angeles Clippers": "LA Clippers", "Connecticut Huskies": "UConn Huskies",
-                "N.J.I.T. Highlanders": "NJIT Highlanders", "Southeastern Louisiana Lions": "SE Louisiana Lions"}
+                "N.J.I.T. Highlanders": "NJIT Highlanders", "Southeastern Louisiana Lions": "SE Louisiana Lions",
+                # 2026-12-29 evening: public.json / moves.json spellings the site could not join to games.json
+                "American Eagles": "American University Eagles",
+                "Loyola (MD) Greyhounds": "Loyola Maryland Greyhounds",
+                "California Bears": "California Golden Bears",
+                "SIU-Edwardsville Cougars": "SIU Edwardsville Cougars",
+                "Lincoln Tigers": "Lincoln (MO) Blue Tigers"}
 
 
 def _flip_pct(v):
