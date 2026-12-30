@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T11:51:51Z",
+  "updated_at": "2026-12-30T14:07:57Z",
   "model": "locksAI",
   "record": {
     "wins": 156,
@@ -24,16 +24,8 @@
       "sport": "NCAAB",
       "game": "Seton Hall Pirates @ DePaul Blue Demons",
       "model_line": 119.6,
-      "market_line": 129.5,
-      "gap": 9.9,
-      "note": "total: model likes the under; informational only, not a flagged play"
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Akron Zips @ Massachusetts Minutemen",
-      "model_line": 142.4,
-      "market_line": 151.5,
-      "gap": 9.1,
+      "market_line": 130.5,
+      "gap": 10.9,
       "note": "total: model likes the under; informational only, not a flagged play"
     },
     {
@@ -43,6 +35,14 @@
       "market_line": 174.5,
       "gap": 9.0,
       "note": "total: model likes the over; informational only, not a flagged play"
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Akron Zips @ Massachusetts Minutemen",
+      "model_line": 142.4,
+      "market_line": 150.5,
+      "gap": 8.1,
+      "note": "total: model likes the under; informational only, not a flagged play"
     },
     {
       "sport": "NCAAB",
@@ -86,11 +86,11 @@
     },
     {
       "sport": "NCAAB",
-      "game": "Rhode Island Rams @ Saint Joseph's Hawks",
-      "model_line": 137.1,
-      "market_line": 142.5,
+      "game": "Tulane Green Wave @ UAB Blazers",
+      "model_line": 154.9,
+      "market_line": 149.5,
       "gap": 5.4,
-      "note": "total: model likes the under; informational only, not a flagged play"
+      "note": "total: model likes the over; informational only, not a flagged play"
     },
     {
       "sport": "NBA",
@@ -216,20 +216,6 @@
   "totals_leans": [
     {
       "sport": "NCAAB",
-      "game": "California Golden Bears at North Carolina Tar Heels",
-      "tip_time": "2026-12-30T13:00-08:00",
-      "side": "Under",
-      "line": "154.5",
-      "price": "-110",
-      "book": "assumed -110 (under price not in feed)",
-      "model_total": "150.3",
-      "market_total": "154.5",
-      "gap": "4.2",
-      "confidence": "low",
-      "status": "unproven, tracking only"
-    },
-    {
-      "sport": "NCAAB",
       "game": "Duke Blue Devils at Georgia Tech Yellow Jackets",
       "tip_time": "2026-12-30T16:30-08:00",
       "side": "Under",
@@ -269,6 +255,20 @@
       "gap": "5.7",
       "confidence": "low",
       "status": "unproven, tracking only"
+    },
+    {
+      "sport": "NCAAB",
+      "game": "California Golden Bears at North Carolina Tar Heels",
+      "tip_time": "2026-12-30T13:00-08:00",
+      "side": "Under",
+      "line": "155.5",
+      "price": "-110",
+      "book": "assumed -110 (under price not in feed)",
+      "model_total": "150.3",
+      "market_total": "155.5",
+      "gap": "5.2",
+      "confidence": "low",
+      "status": "trial: spotlight Under (public-overs game), low confidence, not proven; why: popular, public, moved_up"
     },
     {
       "sport": "NBA",
