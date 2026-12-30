@@ -28,6 +28,10 @@ LOGIN = "https://kenpom.com/handlers/login_handler.php"
 RATINGS = CACHE / "kenpom_ratings.json"
 STATUS = CACHE / "kenpom_status.json"
 TTL_H = 12.0
+FALLBACK_AGE_H = 26.0     # non-primary runners refresh only when saved ratings are older than this
+MIN_ATTEMPT_GAP_H = 20.0  # at most about one KenPom visit a day per runner
+REFUSAL_COOLDOWN_H = 12.0  # pause after KenPom refuses the page itself
+DAILY_GAP_H = 6.0         # the daily backup job: guards against repeated manual reruns the same morning
 MIN_TEAMS = 300
 SEED_SUFFIX = re.compile(r"\s+\d+$")
 
@@ -103,38 +107,124 @@ def parse_ratings(html: str) -> dict:
 
 def _session():
     try:
-        from curl_cffi import requests as cr
+        try:
+            from curl_cffi import requests as cr
+        except ImportError:
+            # The box keeps curl_cffi in .vendor (not installed globally). Without it the plain requests client
+            # gets HTTP 403 from kenpom.com, which caused the Dec 29 refusals.
+            import sys
+            vend = ROOT / ".vendor"
+            if vend.is_dir() and str(vend) not in sys.path:
+                sys.path.append(str(vend))
+            from curl_cffi import requests as cr
         return cr.Session(impersonate="chrome"), "curl_cffi"
     except Exception:
         import requests
         return requests.Session(), "requests"
 
 
+SESSION = CACHE / "kenpom_session.json"   # private login cookies (data_cache is never committed)
+LOGIN_RETRY_H = 24.0                       # after a refused login, do not log in again for a day
+
+
+def _cookie_dict(s) -> dict:
+    try:
+        jar = s.cookies
+        if hasattr(jar, "get_dict"):
+            return {str(k): str(v) for k, v in jar.get_dict().items()}
+        return {str(c.name): str(c.value) for c in jar}
+    except Exception:
+        return {}
+
+
+def _restore_session(s) -> bool:
+    """Reuse the saved login cookies so a refresh does not need a new login. Cookies stay in the private cache."""
+    saved = _read(SESSION)
+    cookies = saved.get("cookies") if isinstance(saved, dict) else None
+    if not isinstance(cookies, dict) or not cookies:
+        return False
+    try:
+        for k, v in cookies.items():
+            s.cookies.set(k, v, domain="kenpom.com")
+        return True
+    except Exception:
+        return False
+
+
+def _save_session(s) -> None:
+    cookies = _cookie_dict(s)
+    if cookies:
+        _write(SESSION, {"saved_at": _now(), "cookies": cookies})
+
+
+def _forget_session() -> None:
+    try:
+        SESSION.unlink()
+    except OSError:
+        pass
+
+
+def _login_paused(st: dict | None = None) -> bool:
+    st = status() if st is None else st
+    ts = st.get("login_refused_epoch") if isinstance(st, dict) else None
+    return isinstance(ts, (int, float)) and (time.time() - float(ts)) < LOGIN_RETRY_H * 3600
+
+
 def fetch_live() -> tuple:
-    """(teams, info). info has logged_in, http status and a short error phrase; never contains credentials."""
-    info = {"logged_in": False, "client": None, "http": None, "error": None, "login_attempted": False}
+    """(teams, info). info has logged_in, http status and a short error phrase; never contains credentials.
+
+    Dec 29 2026: the ratings table on the KenPom home page is readable without logging in, while the login step
+    started answering HTTP 403 from the box. So the home page is read first and used when it has the full table.
+    A login is only attempted when the table is missing, at most once a day, and a saved login session is reused."""
+    info = {"logged_in": False, "client": None, "http": None, "error": None, "login_attempted": False,
+            "source": None, "login_refused": False}
     email, pw = credentials()
     try:
         s, client = _session()
         info["client"] = client
+        reused = _restore_session(s)
         r = s.get(BASE, timeout=30)
         info["http"] = r.status_code
         if r.status_code in (401, 403, 429):
             info["error"] = f"HTTP {r.status_code}"
             return {}, info
+        home_ok = r.status_code == 200
+        logged_in = "logged in as" in (r.text or "").lower()
+        teams = parse_ratings(r.text if home_ok else "")
+        if len(teams) >= MIN_TEAMS:
+            info["logged_in"] = logged_in
+            info["source"] = "saved session" if logged_in else "public ratings table"
+            if logged_in:
+                _save_session(s)
+            elif reused:
+                _forget_session()
+            return teams, info
+        if reused and not logged_in:
+            _forget_session()
+        if email and pw and _login_paused():
+            info["error"] = "ratings table missing and login paused for a day after a refusal"
+            return {}, info
         if email and pw:
             info["login_attempted"] = True
             try:
-                s.post(LOGIN, data={"email": email, "password": pw, "submit": "Login!"},
-                       headers={"Referer": BASE}, timeout=30, allow_redirects=True)
+                lp = s.post(LOGIN, data={"email": email, "password": pw, "submit": "Login!"},
+                            headers={"Referer": BASE}, timeout=30, allow_redirects=True)
+                if getattr(lp, "status_code", 200) in (401, 403, 429):
+                    info["login_refused"] = True
             except Exception as e:
                 info["error"] = f"login request failed ({type(e).__name__})"
             r = s.get(BASE + "index.php", timeout=30)
             info["http"] = r.status_code
             info["logged_in"] = "logged in as" in (r.text or "").lower()
+            if r.status_code in (401, 403, 429):
+                info["login_refused"] = True
+            elif info["logged_in"]:
+                _save_session(s)
         teams = parse_ratings(r.text if r.status_code == 200 else "")
-        if len(teams) < MIN_TEAMS:
-            info["error"] = f"HTTP {r.status_code}" if r.status_code != 200 else f"only {len(teams)} teams parsed"
+        if len(teams) >= MIN_TEAMS:
+            info["source"] = "login"
+        else:
+            info["error"] = info["error"] or (f"HTTP {r.status_code}" if r.status_code != 200 else f"only {len(teams)} teams parsed")
         return teams, info
     except Exception as e:
         info["error"] = f"request failed ({type(e).__name__})"
@@ -199,6 +289,16 @@ def load_ratings(max_age_h: float = TTL_H, allow_fetch: bool = True, force: bool
             a = age_h(doc)
     if doc.get("teams") and a is not None and a < max_age_h and not force:
         return doc["teams"]
+    # Dec 29 2026: ratings are refreshed about once a day. The daily 5:15 AM PT GitHub backup is the primary
+    # refresh; every other runner waits until the saved ratings are FALLBACK_AGE_H old, and no runner contacts
+    # KenPom more than once per MIN_ATTEMPT_GAP_H (the daily backup itself may refresh after DAILY_GAP_H).
+    daily_job = os.environ.get("KENPOM_DAILY_JOB") == "1"
+    if doc.get("teams") and a is not None and not daily_job and a < FALLBACK_AGE_H:
+        return doc["teams"]
+    last_attempt = status().get("last_attempt_epoch")
+    gap_h = DAILY_GAP_H if daily_job else MIN_ATTEMPT_GAP_H
+    if isinstance(last_attempt, (int, float)) and (time.time() - float(last_attempt)) < gap_h * 3600:
+        return doc.get("teams", {})
     if not allow_fetch:
         return doc.get("teams", {})
     public_ok = os.environ.get("KENPOM_PUBLIC_OK") == "1" or (
@@ -214,11 +314,16 @@ def load_ratings(max_age_h: float = TTL_H, allow_fetch: bool = True, force: bool
     _failed = _rc / "kenpom-failed" if _rc is not None else None
     if _failed is not None and _failed.exists() and not force:
         return doc.get("teams", {})
-    # On the box, avoid hammering kenpom.com after an HTTP 401/403/429 refusal; rely on daily GitHub backup shared copy.
-    if os.environ.get("GITHUB_ACTIONS") != "true" and not force:
-        _ref_ts = status().get("last_refused_epoch")
-        if isinstance(_ref_ts, (int, float)) and (time.time() - float(_ref_ts)) < 12 * 3600:
-            return doc.get("teams", {})
+    # A refusal of the KenPom page itself pauses contact for 12 h. A refusal that happened after the login step
+    # (the home page itself answered) does not block reading the public ratings table.
+    _st0 = status()
+    _ref_ts = _st0.get("last_refused_epoch")
+    if (isinstance(_ref_ts, (int, float)) and (time.time() - float(_ref_ts)) < REFUSAL_COOLDOWN_H * 3600
+            and not _st0.get("login_attempted")):
+        return doc.get("teams", {})
+    _att = status()
+    _att["last_attempt_epoch"] = time.time()
+    _write(STATUS, _att)
     teams, info = fetch_live()
     now = time.time()
     if len(teams) >= MIN_TEAMS:
@@ -228,7 +333,9 @@ def load_ratings(max_age_h: float = TTL_H, allow_fetch: bool = True, force: bool
         _write(STATUS, {"state": "ok", "configured": configured(), "logged_in": info["logged_in"],
                         "login_attempted": info["login_attempted"], "teams": len(teams), "last_ok": _now(),
                         "last_ok_epoch": now, "client": info["client"], "http": info["http"],
-                        "top3": [[t["team"], t["adj_em"]] for t in top], "error": None})
+                        "top3": [[t["team"], t["adj_em"]] for t in top], "error": None,
+                        "source": info.get("source"), "last_attempt_epoch": now,
+                        "login_refused_epoch": now if info.get("login_refused") else status().get("login_refused_epoch")})
         return teams
     st = status()
     st.update({"configured": configured(), "last_fail": _now(), "error": info.get("error"),
@@ -236,6 +343,8 @@ def load_ratings(max_age_h: float = TTL_H, allow_fetch: bool = True, force: bool
                "state": "cached" if doc.get("teams") else ("not_configured" if not configured() else "failed")})
     if info.get("http") in (401, 403, 429):
         st["last_refused_epoch"] = now
+    if info.get("login_refused"):
+        st["login_refused_epoch"] = now
     _write(STATUS, st)
     if _failed is not None:
         try:   # try again automatically on the next run; don't repeat a failed request within this run
@@ -458,6 +567,25 @@ def _iso_epoch(s) -> float | None:
         return t.timestamp()
     except (TypeError, ValueError):
         return None
+
+
+def next_attempt_epoch() -> float | None:
+    """Earliest time this runner may contact kenpom.com again, from the saved status (None = not limited)."""
+    st = status()
+    limits = []
+    ref = st.get("last_refused_epoch")
+    if isinstance(ref, (int, float)) and not st.get("login_attempted"):
+        limits.append(float(ref) + REFUSAL_COOLDOWN_H * 3600)
+    att = st.get("last_attempt_epoch")
+    if isinstance(att, (int, float)):
+        limits.append(float(att) + MIN_ATTEMPT_GAP_H * 3600)
+    doc = _read(RATINGS)
+    try:
+        limits.append(float(doc["updated_at_epoch"]) + FALLBACK_AGE_H * 3600)
+    except Exception:
+        pass
+    future = [t for t in limits if t > time.time()]
+    return max(future) if future else None
 
 
 def refresh_failed(st: dict | None = None, doc: dict | None = None) -> bool:

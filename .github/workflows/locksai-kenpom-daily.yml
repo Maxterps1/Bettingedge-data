@@ -63,5 +63,5 @@ jobs:
         if: steps.ctrl.outputs.run == 'true'
         run: |
           cd engine
-          python3 -c "from betting_model import kenpom; teams = kenpom.load_ratings(force=True); print('KenPom teams:', len(teams), 'status:', kenpom.status().get('state'))"
+          KENPOM_DAILY_JOB=1 python3 -c "from betting_model import kenpom; teams = kenpom.load_ratings(force=True); print('KenPom teams:', len(teams), 'status:', kenpom.status().get('state'))"
           python3 ci/publish_kenpom.py ..

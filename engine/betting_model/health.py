@@ -294,6 +294,26 @@ def _status_is_today(st: dict) -> bool:
     return False
 
 
+def _kenpom_next_try(kenpom) -> str:
+    """Say honestly when KenPom will be contacted again (the 12 h refusal pause and the once-a-day limit)."""
+    try:
+        nxt = kenpom.next_attempt_epoch()
+    except Exception:
+        nxt = None
+    if nxt:
+        return (f"KenPom is contacted at most about once a day; the next refresh attempt is no earlier than {_pt_epoch(nxt)}. "
+                "Newer ratings saved by the daily 5:15 AM PT GitHub backup are picked up automatically.")
+    return ("KenPom is contacted at most about once a day; the next scheduled refresh will try again, and newer ratings "
+            "saved by the daily 5:15 AM PT GitHub backup are picked up automatically.")
+
+
+def _pt_epoch(ts: float) -> str:
+    try:
+        return dt.datetime.fromtimestamp(float(ts), dt.timezone.utc).astimezone(TZ).strftime("%b %-d, %-I:%M %p PT")
+    except Exception:
+        return "later"
+
+
 def _paid_source_rows() -> list[dict]:
     """KenPom and The Odds API rows (Dec 22 2026), from their saved status files in data_cache. Never raises."""
     rows = []
@@ -311,10 +331,10 @@ def _paid_source_rows() -> list[dict]:
                     f"; using saved ratings for {len(doc['teams'])} D-I teams" +
                     (f", {origin} {saved}" if saved else "") +
                     ". KenPom is still used in the college basketball rating blend trial. "
-                    "The next run will try to refresh them automatically.")
+                    + _kenpom_next_try(kenpom))
             rows.append({"name": "KenPom", "status": USING_SAVED, "last_ok": saved, "note": _clean(note)})
         elif doc.get("teams") and a is not None and a < 36:
-            login = "logged in" if doc.get("logged_in") else "public ratings table (login not confirmed)"
+            login = "logged in" if doc.get("logged_in") else "public ratings table, no login needed"
             note = (f"KenPom ratings cached: {len(doc['teams'])} D-I teams ({login}); used in the NCAAB rating blend "
                     "trial (KenPom 35%, BartTorvik 35%, ESPN BPI 15%, Haslametrics 15%)")
             if a >= kenpom.TTL_H:
