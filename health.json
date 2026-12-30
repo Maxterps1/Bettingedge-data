@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-30T01:24:32Z",
+  "updated_at": "2026-12-30T02:59:29Z",
   "sources": [
     {
       "name": "ESPN scoreboards and scores",
       "status": "ok",
-      "last_ok": "Dec 29, 5:24 PM PT",
+      "last_ok": "Dec 29, 6:59 PM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
@@ -28,14 +28,14 @@
     {
       "name": "Action Network odds, openers and public splits",
       "status": "ok",
-      "last_ok": "Dec 29, 5:24 PM PT",
+      "last_ok": "Dec 29, 6:59 PM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "Action Network player props page",
       "status": "ok",
       "last_ok": "Dec 29, 3:46 PM PT",
-      "note": "Action Network is supplying player prop lines; some later dates have not posted lines yet"
+      "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "Daily Faceoff starting goalies",
@@ -100,15 +100,14 @@
     {
       "name": "ESPN UFC fight cards and results",
       "status": "ok",
-      "last_ok": "Dec 29, 3:46 PM PT",
+      "last_ok": "Dec 29, 6:59 PM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "KenPom",
-      "status": "degraded",
-      "last_ok": "Dec 29, 12:59 AM PT",
-      "note": "Using saved data: KenPom refused the request on Dec 29, 4:47 PM PT; using saved ratings for 365 D-I teams, saved Dec 29, 12:59 AM PT. KenPom is still used in the college basketball rating blend trial. The next run will try to refresh them automatically.",
-      "status_label": "Using saved data"
+      "status": "ok",
+      "last_ok": "Dec 29, 6:43 PM PT",
+      "note": "KenPom ratings cached: 365 D-I teams (public ratings table, no login needed); used in the NCAAB rating blend trial (KenPom 35%, BartTorvik 35%, ESPN BPI 15%, Haslametrics 15%)"
     },
     {
       "name": "The Odds API (Pinnacle + US books)",
@@ -119,20 +118,20 @@
     {
       "name": "Covers NCAAB injury report",
       "status": "ok",
-      "last_ok": "Dec 29, 5:23 PM PT",
+      "last_ok": "Dec 29, 6:58 PM PT",
       "note": "175 NCAAB injury listings across 95 teams; used as the NCAAB injury report in the player injury adjustment, the injuries feed and the injury check (stale notes dropped when the player has played since); missed-game estimates fill in otherwise"
     },
     {
       "name": "Open-Meteo outdoor weather",
       "status": "ok",
       "last_ok": "Dec 29, 4:49 PM PT",
-      "note": "Hourly kickoff forecast (wind, gusts, rain, snow, temperature) for outdoor NFL/NCAAF stadiums, 3 h cache; NFL 16 games: 13 outdoor (13 with a kickoff forecast), 3 indoor, 5 with a weather total adjustment; NCAAF 5 games: 3 outdoor (2 with a kickoff forecast), 2 indoor, 0 with a weather total adjustment. Used by the outdoor weather totals trial (live totals, pre-weather control tracked)."
+      "note": "Hourly kickoff forecast (wind, gusts, rain, snow, temperature) for outdoor NFL/NCAAF stadiums, 3 h cache; NFL 16 games: 13 outdoor (13 with a kickoff forecast), 3 indoor, 5 with a weather total adjustment; NCAAF 4 games: 2 outdoor (2 with a kickoff forecast), 2 indoor, 0 with a weather total adjustment. Used by the outdoor weather totals trial (live totals, pre-weather control tracked)."
     },
     {
       "name": "BartTorvik NCAAB player stats",
       "status": "ok",
-      "last_ok": "Dec 29, 12:10 AM PT",
-      "note": "5216 D-I players across 365 teams, 2026-27 season (year 2027), 18 h cache: minutes %, usage and player performance ratings. Used by the college basketball player injuries trial to price injured NCAAB players by replacement value (previous injury adjustment kept as control)."
+      "last_ok": "Dec 29, 6:58 PM PT",
+      "note": "5220 D-I players across 365 teams, 2026-27 season (year 2027), 18 h cache: minutes %, usage and player performance ratings. Used by the college basketball player injuries trial to price injured NCAAB players by replacement value (previous injury adjustment kept as control)."
     },
     {
       "name": "Record integrity check",
@@ -142,23 +141,23 @@
     }
   ],
   "coverage": {
-    "games_total": 79,
-    "games_with_injury_data": 21,
-    "games_with_opening_line": 22,
-    "games_with_public_split": 22,
-    "games_with_goalie_or_lineup_info": 4,
-    "note": "79 games on the board (today and tomorrow, Pacific). The other counts are how many of those games have each kind of data."
+    "games_total": 69,
+    "games_with_injury_data": 12,
+    "games_with_opening_line": 12,
+    "games_with_public_split": 12,
+    "games_with_goalie_or_lineup_info": 2,
+    "note": "69 games on the board (today and tomorrow, Pacific). The other counts are how many of those games have each kind of data."
   },
   "history": {
     "backtest_games": 11559,
     "seasons": "2025-26 (tuning) and 2026-27 to date (out-of-sample test)",
-    "settled_picks": 288,
-    "settled_moves": 6389
+    "settled_picks": 301,
+    "settled_moves": 6429
   },
   "clv": {
-    "avg": "spreads +0.31 pts (150); totals -0.57 pts (23); moneylines +1.13% (110)",
-    "samples": 283,
-    "note": "Average closing line value by bet type: spreads and totals in points, moneylines in percent. Got a better number than the close on 62% of 177 plays whose line changed; 106 unchanged. Needs a few hundred samples before it means much."
+    "avg": "spreads +0.30 pts (159); totals -0.58 pts (24); moneylines +0.88% (113)",
+    "samples": 296,
+    "note": "Average closing line value by bet type: spreads and totals in points, moneylines in percent. Got a better number than the close on 61% of 185 plays whose line changed; 111 unchanged. Needs a few hundred samples before it means much."
   },
   "changes": [
     {

@@ -37,15 +37,21 @@ LEDGER = ROOT / "history" / "odds_api_ledger.json"
 SLOTS = {
     "2026-12-30": [8 * 60 + 10, 10 * 60 + 40, 11 * 60 + 40, 12 * 60 + 40, 15 * 60 + 40, 16 * 60 + 15,
                    17 * 60 + 40, 18 * 60 + 40],
-    "2026-12-31": [8 * 60 + 40, 9 * 60 + 40, 10 * 60 + 40, 11 * 60 + 40, 12 * 60 + 30, 14 * 60 + 40,
-                   15 * 60 + 40, 16 * 60 + 15, 16 * 60 + 55, 17 * 60 + 40],
+    # 2026-12-29 audit: the monthly credits reset at 00:00 UTC Jan 1 = 4:00 PM PT Dec 31, so the three evening slots
+    # (4:15, 4:55, 5:40 PM PT) were moved before 4 PM PT. Evening games are still covered for free by
+    # ci/pinnacle_near_close.py.
+    "2026-12-31": [8 * 60 + 40, 9 * 60 + 40, 10 * 60 + 40, 11 * 60 + 40, 12 * 60 + 30, 13 * 60 + 30,
+                   14 * 60 + 40, 15 * 60 + 10, 15 * 60 + 40],
 }
 EXTRA_CAP = {"2026-12-30": 72, "2026-12-31": 114}
-SLOT_LATE_MIN = 40          # a slot can run up to this many minutes after its time
+SLOT_LATE_MIN = 40          # kept for reference only (2026-12-29 audit: a slot now stays due until the next slot)
 LOOKAHEAD_MIN = 80          # sweep a sport if one of its games starts within this many minutes
 SPORTS = ["ncaab", "nba", "nhl", "nfl", "ncaaf"]
 COST = 3
 FLOOR = 40
+# Monthly credits reset at 00:00 UTC on the 1st (4:00 PM PT Dec 31). The boost only spends leftover December credits.
+RESET_UTC = dt.datetime(2027, 1, 1, 0, 0, tzinfo=dt.timezone.utc)
+LAST_SLOT_WINDOW_MIN = 60   # the last slot of a day stays due this long
 
 
 def _read(p: Path) -> dict:
@@ -131,8 +137,18 @@ def due_slot(now: dt.datetime, led: dict) -> int | None:
     t = now.astimezone(PT)
     m = t.hour * 60 + t.minute
     done = set((led.get("boost", {}).get(day) or {}).get("slots_done", []))
-    cands = [s for s in SLOTS[day] if s <= m <= s + SLOT_LATE_MIN and s not in done]
-    return max(cands) if cands else None
+    # 2026-12-29 audit: GitHub often starts scheduled runs 30-60 min apart, so a fixed 40-minute window dropped slots.
+    # A slot stays due from its time until the next slot (the last slot: LAST_SLOT_WINDOW_MIN), and runs once.
+    # sports_starting_soon still limits spending to sports with a game starting within LOOKAHEAD_MIN.
+    passed = [s for s in SLOTS[day] if s <= m]
+    if not passed:
+        return None
+    slot = max(passed)
+    later = [s for s in SLOTS[day] if s > slot]
+    end = min(later) if later else slot + LAST_SLOT_WINDOW_MIN
+    if m >= end or slot in done:
+        return None
+    return slot
 
 
 def sports_starting_soon(now: dt.datetime) -> list[str]:
@@ -178,21 +194,36 @@ def run(repo: Path, now: dt.datetime | None = None, dry_run: bool = False, gette
         return {"ran": False, "note": "Odds API key not configured on this runner"}
     if led.get("reset_detected_at"):
         return {"ran": False, "note": "monthly credits already reset: boost stopped"}
-    try:  # free quota check (cost 0) so the floor and an early reset are seen before spending
+    if now.astimezone(dt.timezone.utc) >= RESET_UTC:
+        led["reset_detected_at"] = RESET_UTC.strftime("%Y-%m-%dT%H:%M:%SZ")
+        _write(LEDGER, led)
+        return {"ran": False, "note": "after the Jan 1 00:00 UTC monthly reset: boost stopped"}
+    # Free quota check (cost 0) BEFORE any paid call, so the floor and a reset are seen before spending.
+    # If the check fails or has no remaining header, spend nothing this run (the slot stays open for the next run).
+    try:
         if getter is None:
             import requests
             getter = requests.get
         rr = getter(f"{odds_api.API}/sports/", params={"apiKey": odds_api.api_key()}, timeout=15)
         qh = odds_api._extract_quota_headers(rr)
-        if "remaining" in qh:
-            prev = led.get("remaining")
-            if prev is not None and int(qh["remaining"]) > int(prev) + 100:
-                led["reset_detected_at"] = now.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-                _write(LEDGER, led)
-                return {"ran": False, "note": "monthly credits reset early: boost stopped"}
-            led["remaining"] = int(qh["remaining"])
-    except Exception:
-        pass
+    except Exception as e:
+        return {"ran": False, "note": f"free credit check failed ({type(e).__name__}): nothing spent"}
+    if "remaining" not in qh:
+        return {"ran": False, "note": "free credit check gave no remaining count: nothing spent"}
+    rem_now = int(qh["remaining"])
+    prev = led.get("remaining")
+    if prev is None:
+        prev = odds_api.budget().get("remaining")
+    # A reset shows up as remaining jumping up. Any rise beyond what normal spending cannot explain counts.
+    if prev is not None and rem_now > int(prev):
+        led["reset_detected_at"] = now.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        led["remaining"] = rem_now
+        _write(LEDGER, led)
+        return {"ran": False, "note": "monthly credits reset: boost stopped"}
+    led["remaining"] = rem_now
+    if rem_now - COST < FLOOR:
+        _write(LEDGER, led)
+        return {"ran": False, "note": f"reserve floor ({rem_now} left): nothing spent"}
     b["slots_done"] = sorted(set(b.get("slots_done", [])) | {slot})
     results = {}
     for sp in sports:
@@ -261,9 +292,20 @@ def main() -> int:
         if a.restore_only:
             print("odds_api_boost restore:", restore_boost_rows(Path(a.repo).resolve()))
             return 0
-        print("odds_api_boost:", json.dumps(run(Path(a.repo).resolve(), dry_run=a.dry_run)))
+        repo = Path(a.repo).resolve()
+        res = run(repo, dry_run=a.dry_run)
+        print("odds_api_boost:", json.dumps(res))
+        if not a.dry_run:
+            import pinnacle_near_close as pnc
+            bad = isinstance(res.get("sports"), dict) and any("failed" in str(v) for v in res["sports"].values())
+            pnc.write_status(repo, "odds_api_boost", dict(res, error="sport store failed") if bad else res)
     except Exception as e:
         print(f"odds_api_boost skipped ({type(e).__name__}: {str(e)[:80]})")
+        try:
+            import pinnacle_near_close as pnc
+            pnc.write_status(Path(a.repo).resolve(), "odds_api_boost", {"error": f"{type(e).__name__}: {str(e)[:80]}"})
+        except Exception:
+            pass
     return 0
 
 

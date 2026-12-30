@@ -208,6 +208,43 @@ def run(repo: Path, sports: list[str] | None = None, now: dt.datetime | None = N
     return summary
 
 
+STATUS_FILE = "history/pinnacle_snapshot_status.json"
+
+
+def write_status(repo: Path, key: str, result) -> None:
+    """Record the latest result of the near-close Pinnacle step / Odds API boost for health tracking. Never raises."""
+    try:
+        p = _engine_root(repo) / STATUS_FILE
+        try:
+            doc = json.loads(p.read_text())
+        except Exception:
+            doc = {}
+        now = dt.datetime.now(dt.timezone.utc)
+        entry = {"at": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "result": result}
+        failed = False
+        if isinstance(result, dict):
+            sports = result.get("sports")
+            if isinstance(sports, dict):
+                failed = any(str(v).startswith("failed") or "failed" in str(v) for v in sports.values())
+            elif isinstance(sports, list):
+                failed = False
+            if result.get("error"):
+                failed = True
+        elif isinstance(result, str) and ("skipped (" in result or "failed" in result):
+            failed = True
+        entry["failed"] = failed
+        if not failed:
+            entry_ok = doc.get(key, {}).get("last_ok")
+            entry["last_ok"] = entry["at"]
+        else:
+            entry["last_ok"] = doc.get(key, {}).get("last_ok")
+        doc[key] = entry
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps(doc, indent=1, sort_keys=True) + chr(10))
+    except Exception:
+        pass
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", default=os.environ.get("BE_DATA_REPO", "."))
@@ -223,11 +260,16 @@ def main() -> int:
         if sports is None:
             sports = due_sports(dt.datetime.now(dt.timezone.utc))
         if not sports:
-            print("pinnacle_near_close: no game near start; merge:", merge_side_files(repo))
+            res = {"note": "no game near start", "merged_back": merge_side_files(repo)}
+            print("pinnacle_near_close:", res)
+            write_status(repo, "near_close_free_pinnacle", res)
             return 0
-        print("pinnacle_near_close:", run(repo, sports))
+        res = run(repo, sports)
+        print("pinnacle_near_close:", res)
+        write_status(repo, "near_close_free_pinnacle", res)
     except Exception as e:
         print(f"pinnacle_near_close skipped ({type(e).__name__})")
+        write_status(repo, "near_close_free_pinnacle", {"error": f"{type(e).__name__}: {str(e)[:80]}"})
     return 0
 
 

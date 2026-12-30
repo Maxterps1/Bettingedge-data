@@ -103,6 +103,73 @@ def _pacific(t: dt.datetime) -> str:
     return t.astimezone(ZoneInfo("America/Los_Angeles")).date().isoformat()
 
 
+@lru_cache(maxsize=1)
+def _schedule_starts() -> tuple:
+    """Scheduled start times from the committed consensus snapshots (history/near_close/*.json.gz and
+    history/backup_lines.json.gz, in the engine history or the data repo) plus history/lines.sqlite when present.
+
+    2026-12-29 audit: free-feed Pinnacle rows saved Dec 15 and Dec 20-22 (early) have no start time, and no later
+    snapshot of those games carried one, so every one of them was dropped as "start unknown". The consensus
+    snapshots carry each game's scheduled start, so those rows can be checked as pre-start and used.
+    Returns ((sport, home, away, start_datetime), ...). Never raises."""
+    import gzip
+    import os
+    out = set()
+
+    def add(sport, home, away, start):
+        st = _ts(start)
+        if st is not None and home and away:
+            out.add((str(sport or "").lower(), str(home), str(away), st))
+
+    hist = ROOT / "history"
+    dirs = [hist]
+    repo_hist = Path(os.environ.get("BE_DATA_REPO", "/workspace/bettingedge-data-repo")) / "engine" / "history"
+    try:
+        if repo_hist.exists() and repo_hist.resolve() != hist.resolve():
+            dirs.append(repo_hist)
+    except OSError:
+        pass
+    ldb = hist / "lines.sqlite"
+    if ldb.exists():
+        try:
+            con = sqlite3.connect(f"file:{ldb}?mode=ro", uri=True)
+            for sp, h, a, st in con.execute("SELECT DISTINCT sport, home, away, start_utc FROM cons"):
+                add(sp, h, a, st)
+            con.close()
+        except sqlite3.Error:
+            pass
+    files = []
+    for d in dirs:
+        files.append(d / "backup_lines.json.gz")
+        files += sorted((d / "near_close").glob("*.json.gz"))
+    for f in files:
+        if not f.exists():
+            continue
+        try:
+            d = json.loads(gzip.decompress(f.read_bytes()))
+            cols = list(d.get("cons_cols") or [])
+            ix = [cols.index(c) for c in ("sport", "home", "away", "start_utc")]
+            for row in d.get("cons") or []:
+                add(row[ix[0]], row[ix[1]], row[ix[2]], row[ix[3]])
+        except Exception:
+            continue
+    return tuple(sorted(out, key=lambda x: (x[0], x[1], x[2], x[3])))
+
+
+def _schedule_candidates(sport: str, home: str, away: str, t: dt.datetime) -> list:
+    """Scheduled starts for this matchup that are at or after the snapshot (minus 10 min) and within 36 h."""
+    from .odds_api_lines import sim
+    cands = []
+    for sp, h, a, s in _schedule_starts():
+        if sp != sport:
+            continue
+        if s < t or s > t + dt.timedelta(hours=FREE_START_FILL_H):
+            continue
+        if max(sim(h, home) + sim(a, away), sim(h, away) + sim(a, home)) >= 1.7:
+            cands.append(s)
+    return cands
+
+
 def free_feed_games(db: Path | None = None) -> list[dict]:
     """Per free-feed game: latest valid pre-start Pinnacle quote from the free public feed."""
     from .odds_api_lines import sim
@@ -137,6 +204,9 @@ def free_feed_games(db: Path | None = None) -> list[dict]:
                 if s < t - dt.timedelta(minutes=10) or s > t + dt.timedelta(hours=FREE_START_FILL_H):
                     continue
                 cands.append(s)
+            if not cands:
+                # 2026-12-29 audit: fall back to the scheduled start from the committed consensus snapshots
+                cands = _schedule_candidates(sport, r["home"], r["away"], t)
             if not cands:
                 continue
             st = min(cands)

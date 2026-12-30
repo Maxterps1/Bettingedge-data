@@ -118,8 +118,8 @@ def test_boost_respects_floor_and_does_not_use_normal_allowance(tmp_path, monkey
         return R()
 
     r = b.run(tmp_path, now=dt.datetime(2026, 12, 30, 16, 20, tzinfo=PT), getter=getter)
-    assert r["ran"] is True
-    assert "reserve floor" in r["sports"]["nba"]
+    assert r["ran"] is False  # 2026-12-29 audit: floor is checked on the free credit check before any paid call
+    assert "reserve floor" in r["note"]
     assert len(calls) == 1  # only the free quota check
     assert odds_api.DAILY_CREDIT_CAP == 15
     assert odds_api.RESERVE_FLOOR == 40
@@ -130,3 +130,41 @@ def test_normal_budget_unchanged_outside_boost():
     assert odds_api.DAILY_CREDIT_CAP == 15
     assert odds_api.WINDOWS == {"morning": (8 * 60, 11 * 60 + 30), "pre_tip": (15 * 60, 17 * 60 + 30)}
     assert "ncaaf" not in odds_api.SPORTS
+
+
+def test_slot_stays_due_until_next_slot(monkeypatch):
+    import odds_api_boost as b
+    # 9:30 PT is 80 min after the 8:10 slot: still due under the until-next-slot rule
+    assert b.due_slot(dt.datetime(2026, 12, 30, 9, 30, tzinfo=PT), {}) == 8 * 60 + 10
+    assert b.due_slot(dt.datetime(2026, 12, 30, 8, 0, tzinfo=PT), {}) is None
+    # Dec 31 evening slots were moved before the 4 PM PT monthly reset
+    assert max(b.SLOTS["2026-12-31"]) < 16 * 60
+
+
+def test_boost_stops_without_free_credit_check_and_after_reset(tmp_path, monkeypatch):
+    import odds_api_boost as b
+    from betting_model import odds_api
+    monkeypatch.setattr(b, "LEDGER", tmp_path / "ledger.json")
+    monkeypatch.setattr(b, "sports_starting_soon", lambda now: ["nba"])
+    monkeypatch.setattr(odds_api, "configured", lambda: True)
+    monkeypatch.setattr(odds_api, "api_key", lambda: "x")
+    paid = []
+    monkeypatch.setattr(odds_api, "fetch_sport", lambda *a, **k: paid.append(a) or {"source": "live"})
+
+    def boom(*a, **k):
+        raise OSError("offline")
+
+    r = b.run(tmp_path, now=dt.datetime(2026, 12, 30, 16, 20, tzinfo=PT), getter=boom)
+    assert r["ran"] is False and "nothing spent" in r["note"]
+    assert paid == []
+
+    class R:
+        status_code = 200
+        headers = {"x-requests-remaining": "500"}
+
+    (tmp_path / "ledger.json").write_text(json.dumps({"remaining": 300}))
+    r = b.run(tmp_path, now=dt.datetime(2026, 12, 31, 15, 45, tzinfo=PT), getter=lambda *a, **k: R())
+    assert r["ran"] is False and "reset" in r["note"]
+    assert paid == []
+    r = b.run(tmp_path, now=dt.datetime(2026, 12, 31, 15, 50, tzinfo=PT), getter=lambda *a, **k: R())
+    assert r["ran"] is False and paid == []

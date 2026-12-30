@@ -40,6 +40,9 @@ jobs:
         with:
           fetch-depth: 100
 
+      - name: Remember the checked-out commit (base for the sharp-lines union on a push conflict)
+        run: echo "PIN_BASE=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+
       - name: Anything due?
         id: due
         run: |
@@ -73,9 +76,9 @@ jobs:
         continue-on-error: true
         run: |
           python engine/ci/pinnacle_near_close.py --repo .
-          echo "PIN_BASE=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
 
       - name: Temporary extra Odds API sweeps, Dec 30-31 2026 PT only (0 credits otherwise)
+        id: boost
         continue-on-error: true
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
@@ -86,7 +89,7 @@ jobs:
         run: python engine/pregame_recheck.py --repo .
 
       - name: Commit pregame.json, closing.json and near-close snapshots (explicit paths, rebase, never force)
-        if: steps.due.outputs.run == 'true' || steps.due.outputs.snap == 'true'
+        if: steps.due.outputs.run == 'true' || steps.due.outputs.snap == 'true' || steps.boost.outcome == 'success'
         run: |
           python engine/manifest.py --repo . || exit 1
           python engine/ci/validate_feeds.py --repo . || { echo "feed validation failed: nothing committed"; exit 1; }
@@ -99,6 +102,7 @@ jobs:
           [ -d engine/history/pinnacle_near_close ] && git add -- engine/history/pinnacle_near_close
           [ -e engine/history/odds_api_ledger.json ] && git add -- engine/history/odds_api_ledger.json
           [ -e engine/history/odds_api_boost_rows.jsonl ] && git add -- engine/history/odds_api_boost_rows.jsonl
+          [ -e engine/history/pinnacle_snapshot_status.json ] && git add -- engine/history/pinnacle_snapshot_status.json
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -q -m "Pregame recheck / near-close snapshots $(date '+%-I:%M %p') PT (GitHub Actions)"
           OURS=$(git rev-parse HEAD)
@@ -120,6 +124,8 @@ jobs:
               python engine/ci/merge_sharp_lines.py --base "$PIN_BASE" --ours "$OURS" --repo . || echo "sharp_lines merge failed"
             fi
             python engine/ci/pinnacle_near_close.py --repo . --merge-only || true
+            python engine/ci/odds_api_boost.py --repo . --restore-only || true
+            python engine/ci/merge_odds_ledger.py --repo . || echo "ledger merge failed"
             python engine/manifest.py --repo . >/dev/null
             for f in $FILES manifest.json; do [ -e "$f" ] && git add -- "$f"; done
             git diff --cached --quiet || git commit -q -m "$MSG"

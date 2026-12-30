@@ -1,3 +1,9 @@
+## 2026-12-29 (audit of Pinnacle primary/backup closes and Dec 30-31 boost)
+- Free-feed Pinnacle rows from Dec 15 and Dec 20-22 with no stored start time now take the scheduled start from the committed consensus snapshots (near_close / backup_lines) or lines.sqlite, so they are checked as pre-start and used. Pinnacle-close sample grows from 66 to 113 headline plays.
+- Dec 30-31 Odds API boost: free /v4/sports credit check must succeed before any paid call; any rise in remaining, or any time at/after 00:00 UTC Jan 1 (4 PM PT Dec 31), stops the boost. Dec 31 evening slots moved before 4 PM PT. A slot stays due until the next slot, so hourly GitHub runs do not drop it.
+- Pregame workflow: commit also runs when the boost step ran; sharp-lines union base recorded at checkout; boost rows and the shared ledger are merged on push conflicts. Box export unions sharp_lines and the ledger instead of overwriting.
+- Health: near-close free Pinnacle snapshots and the boost report their last result in health.json.
+
 ## 2026-12-29 (Pinnacle primary/backup closes, near-close free snapshots, Dec 30-31 Odds API boost)
 - Pinnacle closing-line value: The Odds API stays the primary Pinnacle source. The free public Pinnacle feed (sharp_lines.sqlite table ref, rows not written by The Odds API) is the backup. An Odds API close within 90 minutes of the start is kept; if it is missing or more than 90 minutes before the start, a later valid pre-start free-feed quote is used. Free-feed quotes after the start, or with no known start, are ignored. Reversed home/away (neutral sites) is flipped. Each close records source odds_api or free_pinnacle_feed.
 - Live reference lines: a fresh Odds API Pinnacle quote (within 45 minutes of the free quote and no more than 60 minutes old) is preferred; an older Odds API quote never replaces a fresher free-feed line. reference_lines.py now logs the free-feed snapshot before Odds API enrichment.

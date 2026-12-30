@@ -204,6 +204,53 @@ def read_stamp(repo: Path) -> dict:
         return {}
 
 
+def _union_sharp(box_db: Path, repo_db: Path) -> bool:
+    """Make repo_db = union of repo_db and box_db (rows keyed by primary key). Returns True if repo_db changed."""
+    import hashlib
+    before = hashlib.sha1(repo_db.read_bytes()).hexdigest()
+    tmp = repo_db.with_name(repo_db.name + ".union.tmp")
+    src, d = sqlite3.connect(box_db), sqlite3.connect(tmp)
+    try:
+        sqlite3.connect(repo_db).backup(d)
+        d.close()
+        s2 = sqlite3.connect(tmp)
+        s2.execute("ATTACH DATABASE ? AS b", (str(box_db),))
+        for (t,) in s2.execute("SELECT name FROM b.sqlite_master WHERE type='table'").fetchall():
+            try:
+                ddl = s2.execute("SELECT sql FROM b.sqlite_master WHERE type='table' AND name=?", (t,)).fetchone()
+                if ddl and ddl[0]:
+                    s2.execute(ddl[0].replace("CREATE TABLE ", "CREATE TABLE IF NOT EXISTS ", 1))
+                s2.execute(f"INSERT OR IGNORE INTO main.{t} SELECT * FROM b.{t}")
+            except sqlite3.Error:
+                pass
+        s2.commit()
+        s2.close()
+    finally:
+        src.close()
+    if hashlib.sha1(tmp.read_bytes()).hexdigest() == before:
+        tmp.unlink()
+        return False
+    os.replace(tmp, repo_db)
+    return True
+
+
+def _union_ledger_file(box_p: Path, repo_p: Path) -> bool:
+    try:
+        sys.path.insert(0, str(BOX / "ci"))
+        import merge_odds_ledger as mol
+        repo = json.loads(repo_p.read_text())
+        box = json.loads(box_p.read_text()) if box_p.exists() else {}
+        merged = mol.merge(repo, box)
+        text = json.dumps(merged, indent=1, sort_keys=True) + "\n"
+        if repo_p.read_text() == text:
+            return False
+        repo_p.write_text(text)
+        return True
+    except Exception as e:
+        print(f"engine export: ledger union failed ({type(e).__name__}); keeping repo ledger")
+        return False
+
+
 def export(repo: Path) -> list[str]:
     eng = repo / "engine"
     changed = []
@@ -216,6 +263,17 @@ def export(repo: Path) -> list[str]:
             before = (eng / rel).read_text() if (eng / rel).exists() else None
             _merge_ledger_state(rel, eng / rel, BOX / rel, eng / rel)
             if (eng / rel).read_text() != before:
+                changed.append(rel)
+            continue
+        if rel == "history/sharp_lines.sqlite" and (BOX / rel).exists() and (eng / rel).exists():
+            # 2026-12-29 audit: union instead of overwrite, so snapshots the pregame job committed (near-close free
+            # Pinnacle rows, Dec 30-31 Odds API boost rows) are never dropped by a box copy that has not adopted them.
+            if _union_sharp(BOX / rel, eng / rel):
+                changed.append(rel)
+            continue
+        if rel == "history/odds_api_ledger.json" and (eng / rel).exists():
+            # 2026-12-29 audit: the boost ledger is written by GitHub Actions; keep the union of both copies.
+            if _union_ledger_file(BOX / rel, eng / rel):
                 changed.append(rel)
             continue
         if (BOX / rel).exists() and _copy(BOX / rel, eng / rel):

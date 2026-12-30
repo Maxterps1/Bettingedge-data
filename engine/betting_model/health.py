@@ -604,6 +604,35 @@ def public_status(rows: list[dict]) -> None:
                 row["note"] = _clean(f"{USING_SAVED}: {note}")
 
 
+def _pinnacle_snapshot_rows() -> list[dict]:
+    """Health rows for the pregame near-close free Pinnacle snapshots and the Dec 30-31 Odds API boost."""
+    import os
+    rows = []
+    cands = [ROOT / "history" / "pinnacle_snapshot_status.json",
+             Path(os.environ.get("BE_DATA_REPO", "/workspace/bettingedge-data-repo")) / "engine" / "history" / "pinnacle_snapshot_status.json"]
+    doc = {}
+    for c in cands:
+        try:
+            if c.exists():
+                d = json.loads(c.read_text())
+                for k, v in d.items():
+                    if k not in doc or str(v.get("at", "")) > str(doc[k].get("at", "")):
+                        doc[k] = v
+        except Exception:
+            continue
+    labels = {"near_close_free_pinnacle": "Near-close Pinnacle snapshots (free public feed)",
+              "odds_api_boost": "Extra Odds API Pinnacle sweeps (Dec 30-31 trial)"}
+    for key, name in labels.items():
+        v = doc.get(key)
+        if not v:
+            continue
+        res = v.get("result")
+        note = json.dumps(res, sort_keys=True)[:300] if not isinstance(res, str) else res[:300]
+        rows.append({"name": name, "status": "degraded" if v.get("failed") else "ok",
+                     "last_ok": _pt(v.get("last_ok") or ""), "note": _clean(f"Last pregame run {_pt(v.get('at') or '')}: {note}")})
+    return rows
+
+
 def build(coverage: dict, summary: dict, next_improvements: list[str]) -> dict:
     st = json.loads(STATE.read_text()) if STATE.exists() else {}
     sources = []
@@ -628,6 +657,10 @@ def build(coverage: dict, summary: dict, next_improvements: list[str]) -> dict:
     except Exception as e:
         sources.append({"name": "Record integrity check", "status": "degraded", "last_ok": "",
                         "note": f"Record integrity check could not run: {type(e).__name__}"})
+    try:  # 2026-12-29 audit: near-close free Pinnacle snapshots and the temporary Dec 30-31 Odds API boost
+        sources.extend(_pinnacle_snapshot_rows())
+    except Exception:
+        pass
     _mark_saved_sources(sources, st)
     public_status(sources)
     bt, seasons = backtest_games()
