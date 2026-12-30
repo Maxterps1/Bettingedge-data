@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T14:07:57Z",
+  "updated_at": "2026-12-30T15:04:12Z",
   "model": "locksAI",
   "record": {
     "wins": 156,
@@ -15,9 +15,9 @@
     {
       "sport": "NCAAB",
       "game": "Toledo Rockets @ Michigan Wolverines",
-      "model_line": "-15.9",
+      "model_line": "-16.0",
       "market_line": "-24.5",
-      "gap": 8.6,
+      "gap": 8.5,
       "note": "spread (home view): model likes Toledo Rockets; flagged play"
     },
     {
@@ -32,16 +32,16 @@
       "sport": "NCAAB",
       "game": "Tennessee Tech Golden Eagles @ Wofford Terriers",
       "model_line": 183.5,
-      "market_line": 174.5,
-      "gap": 9.0,
+      "market_line": 173.5,
+      "gap": 10.0,
       "note": "total: model likes the over; informational only, not a flagged play"
     },
     {
       "sport": "NCAAB",
       "game": "Akron Zips @ Massachusetts Minutemen",
       "model_line": 142.4,
-      "market_line": 150.5,
-      "gap": 8.1,
+      "market_line": 151.5,
+      "gap": 9.1,
       "note": "total: model likes the under; informational only, not a flagged play"
     },
     {
@@ -69,6 +69,22 @@
       "note": "total: model likes the over; informational only, not a flagged play"
     },
     {
+      "sport": "NCAAB",
+      "game": "Robert Morris Colonials @ Purdue Fort Wayne Mastodons",
+      "model_line": 130.8,
+      "market_line": 137.5,
+      "gap": 6.7,
+      "note": "total: model likes the under; informational only, not a flagged play"
+    },
+    {
+      "sport": "NCAAB",
+      "game": "California Golden Bears @ North Carolina Tar Heels",
+      "model_line": 150.3,
+      "market_line": 156.5,
+      "gap": 6.2,
+      "note": "total: model likes the under; informational only, not a flagged play"
+    },
+    {
       "sport": "NBA",
       "game": "New York Knicks @ Utah Jazz",
       "model_line": 220.7,
@@ -78,27 +94,11 @@
     },
     {
       "sport": "NCAAB",
-      "game": "Robert Morris Colonials @ Purdue Fort Wayne Mastodons",
-      "model_line": 130.8,
-      "market_line": 136.5,
-      "gap": 5.7,
-      "note": "total: model likes the under; informational only, not a flagged play"
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Tulane Green Wave @ UAB Blazers",
-      "model_line": 154.9,
-      "market_line": 149.5,
+      "game": "Lindenwood Lions @ SIU Edwardsville Cougars",
+      "model_line": 133.1,
+      "market_line": 138.5,
       "gap": 5.4,
-      "note": "total: model likes the over; informational only, not a flagged play"
-    },
-    {
-      "sport": "NBA",
-      "game": "Washington Wizards @ Toronto Raptors",
-      "model_line": "-3.2",
-      "market_line": "-8.5",
-      "gap": 5.3,
-      "note": "spread (home view): model likes Washington Wizards; informational only, not a flagged play"
+      "note": "total: model likes the under; informational only, not a flagged play"
     },
     {
       "sport": "NFL",
@@ -143,9 +143,9 @@
     {
       "sport": "NFL",
       "game": "Denver Broncos @ New England Patriots",
-      "model_line": 43.1,
+      "model_line": 43.0,
       "market_line": 38.5,
-      "gap": 4.6,
+      "gap": 4.5,
       "note": "total: model likes the over; informational only, not a flagged play"
     },
     {
@@ -174,19 +174,19 @@
     },
     {
       "sport": "NCAAF",
+      "game": "Texas Longhorns @ Wake Forest Demon Deacons",
+      "model_line": 53.4,
+      "market_line": 43.5,
+      "gap": 9.9,
+      "note": "total: model likes the over; informational only, not a flagged play"
+    },
+    {
+      "sport": "NCAAF",
       "game": "Memphis Tigers @ Louisiana Tech Bulldogs",
       "model_line": "+1.4",
       "market_line": "+10.5",
       "gap": 9.1,
       "note": "spread (home view): model likes Louisiana Tech Bulldogs; informational only, not a flagged play"
-    },
-    {
-      "sport": "NCAAF",
-      "game": "Texas Longhorns @ Wake Forest Demon Deacons",
-      "model_line": 52.0,
-      "market_line": 43.5,
-      "gap": 8.5,
-      "note": "total: model likes the over; informational only, not a flagged play"
     },
     {
       "sport": "NCAAF",
@@ -206,10 +206,10 @@
     },
     {
       "sport": "NCAAF",
-      "game": "Ohio Bobcats @ North Dakota State Bison",
-      "model_line": 50.9,
-      "market_line": 44.5,
-      "gap": 6.4,
+      "game": "Penn State Nittany Lions @ Kentucky Wildcats",
+      "model_line": 49.3,
+      "market_line": 42.5,
+      "gap": 6.8,
       "note": "total: model likes the over; informational only, not a flagged play"
     }
   ],
@@ -261,12 +261,26 @@
       "game": "California Golden Bears at North Carolina Tar Heels",
       "tip_time": "2026-12-30T13:00-08:00",
       "side": "Under",
-      "line": "155.5",
+      "line": "156.5",
       "price": "-110",
       "book": "assumed -110 (under price not in feed)",
       "model_total": "150.3",
-      "market_total": "155.5",
-      "gap": "5.2",
+      "market_total": "156.5",
+      "gap": "6.2",
+      "confidence": "low",
+      "status": "trial: spotlight Under (public-overs game), low confidence, not proven; why: popular, public, moved_up"
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Robert Morris Colonials at Purdue Fort Wayne Mastodons",
+      "tip_time": "2026-12-30T16:00-08:00",
+      "side": "Under",
+      "line": "137.5",
+      "price": "-110",
+      "book": "assumed -110 (under price not in feed)",
+      "model_total": "130.8",
+      "market_total": "137.5",
+      "gap": "6.7",
       "confidence": "low",
       "status": "trial: spotlight Under (public-overs game), low confidence, not proven; why: popular, public, moved_up"
     },
@@ -275,12 +289,12 @@
       "game": "Boston Celtics at Chicago Bulls",
       "tip_time": "2026-12-30T17:00-08:00",
       "side": "Under",
-      "line": "225.5",
+      "line": "226.5",
       "price": "-110",
       "book": "assumed -110 (under price not in feed)",
       "model_total": "225.0",
-      "market_total": "225.5",
-      "gap": "0.5",
+      "market_total": "226.5",
+      "gap": "1.5",
       "confidence": "low",
       "status": "trial: spotlight Under (public-overs game), low confidence, not proven; why: popular, public"
     }
