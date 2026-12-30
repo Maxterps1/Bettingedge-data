@@ -1702,11 +1702,57 @@
   ],
   "top10": {
     "version": 1,
-    "updated_at": "2026-12-30T11:57:10Z",
+    "updated_at": "2026-12-30T13:00:37Z",
     "status": "ok",
     "stale": false,
     "notice": "",
     "plays": [
+      {
+        "sport": "NHL",
+        "game": "Seattle Kraken at Vancouver Canucks",
+        "tip_time": "2026-12-31T02:30:00Z",
+        "selection": "Vancouver Canucks -1.5",
+        "market": "Puck line",
+        "price": "+225",
+        "book": "DraftKings",
+        "qualified": false,
+        "label": "Skip",
+        "control_qualified": false,
+        "primary": false,
+        "negative_value": false,
+        "score": null,
+        "confidence": "",
+        "model_probability": 0.3254,
+        "market_probability": 0.3124,
+        "blended_probability": 0.3137,
+        "calibrated_probability": 0.3137,
+        "ev": 0.0194,
+        "calibrated_ev": 0.0195,
+        "model_rank": null,
+        "control_rank": null,
+        "full_model": true,
+        "reasons": [
+          "Expected return is +1.9%, below the model's 2.5% minimum."
+        ],
+        "warnings": [],
+        "risks": [],
+        "signals": [],
+        "other_models": "",
+        "kenpom": "",
+        "sources": [
+          "locksAI projections",
+          "sportsbook lines",
+          "injury reports",
+          "starting goalie reports"
+        ],
+        "value": 0.0195,
+        "value_label": "+1.9% value",
+        "thin": false,
+        "summary": "Expected return is +1.9%, below the model's 2.5% minimum.",
+        "details": [],
+        "model_order": 1,
+        "control_order": 1
+      },
       {
         "sport": "NCAAB",
         "game": "VCU Rams at St. Bonaventure Bonnies",
@@ -1757,8 +1803,61 @@
           "Other rating systems: T-Rank sides with the market; ESPN BPI agrees.",
           "KenPom favors VCU Rams by 6.1 points and projects 147.2 total points. KenPom does not support this spread. KenPom ratings are from 1 days ago."
         ],
-        "model_order": 1,
-        "control_order": 1
+        "model_order": 2,
+        "control_order": 2
+      },
+      {
+        "sport": "NCAAB",
+        "game": "Xavier Musketeers at Georgetown Hoyas",
+        "tip_time": "2026-12-31T01:00:00Z",
+        "selection": "Georgetown Hoyas +1.5",
+        "market": "Spread",
+        "price": "+105",
+        "book": "Hard Rock",
+        "qualified": false,
+        "label": "Skip",
+        "control_qualified": false,
+        "primary": false,
+        "negative_value": false,
+        "score": null,
+        "confidence": "",
+        "model_probability": 0.5077,
+        "market_probability": 0.4957,
+        "blended_probability": 0.4975,
+        "calibrated_probability": 0.4959,
+        "ev": 0.0198,
+        "calibrated_ev": 0.0166,
+        "model_rank": null,
+        "control_rank": null,
+        "full_model": true,
+        "reasons": [
+          "Expected return is +2.0%, below the model's 2.5% minimum."
+        ],
+        "warnings": [],
+        "risks": [],
+        "signals": [],
+        "other_models": "T-Rank agrees; ESPN BPI sides with market",
+        "kenpom": "KenPom favors Xavier Musketeers by 1.1 points and projects 158.5 total points. KenPom supports this spread. This comparison uses saved KenPom ratings from 1.0 days ago.",
+        "sources": [
+          "locksAI projections",
+          "sportsbook lines",
+          "BartTorvik T-Rank",
+          "ESPN",
+          "BartTorvik player stats",
+          "player data",
+          "injury reports",
+          "KenPom saved ratings"
+        ],
+        "value": 0.0166,
+        "value_label": "+1.7% value",
+        "thin": false,
+        "summary": "Expected return is +2.0%, below the model's 2.5% minimum.",
+        "details": [
+          "Other rating systems: T-Rank agrees; ESPN BPI sides with the market.",
+          "KenPom favors Xavier Musketeers by 1.1 points and projects 158.5 total points. KenPom supports this spread. KenPom ratings are from 1 days ago."
+        ],
+        "model_order": 3,
+        "control_order": 3
       },
       {
         "sport": "NCAAB",
@@ -1810,8 +1909,8 @@
           "Other rating systems: T-Rank sides with the market; ESPN BPI sides with the market.",
           "KenPom favors North Carolina Tar Heels by 3.9 points and projects 151.1 total points. KenPom supports this spread. KenPom ratings are from 1 days ago."
         ],
-        "model_order": 2,
-        "control_order": 2
+        "model_order": 4,
+        "control_order": 4
       },
       {
         "sport": "NCAAF",
@@ -1859,8 +1958,8 @@
         "details": [
           "After adjusting for past results, the value is -0.9%."
         ],
-        "model_order": 3,
-        "control_order": 3
+        "model_order": 5,
+        "control_order": 5
       },
       {
         "sport": "NCAAB",
@@ -1913,60 +2012,8 @@
           "Other rating systems: T-Rank agrees; ESPN BPI agrees.",
           "KenPom favors Tulsa Golden Hurricane by 4.4 points and projects 153.7 total points. KenPom supports this spread. KenPom ratings are from 1 days ago."
         ],
-        "model_order": 4,
-        "control_order": 4
-      },
-      {
-        "sport": "NBA",
-        "game": "Washington Wizards at Toronto Raptors",
-        "tip_time": "2026-12-31T00:30:00Z",
-        "selection": "Washington Wizards +8.5",
-        "market": "Spread",
-        "price": "-111",
-        "book": "bet365",
-        "qualified": false,
-        "label": "Skip",
-        "control_qualified": false,
-        "primary": false,
-        "negative_value": true,
-        "score": null,
-        "confidence": "",
-        "model_probability": 0.6618,
-        "market_probability": 0.514,
-        "blended_probability": 0.5288,
-        "calibrated_probability": 0.5184,
-        "ev": 0.0051,
-        "calibrated_ev": -0.0145,
-        "model_rank": null,
-        "control_rank": null,
-        "full_model": true,
-        "reasons": [
-          "Expected return is +0.5%, below the model's 2.5% minimum."
-        ],
-        "warnings": [],
-        "risks": [
-          "After calibration, the expected return is -1.5%. The apparent edge may be gone."
-        ],
-        "signals": [],
-        "other_models": "ESPN BPI agrees",
-        "kenpom": "",
-        "sources": [
-          "locksAI projections",
-          "sportsbook lines",
-          "ESPN",
-          "player data",
-          "injury reports"
-        ],
-        "value": -0.0145,
-        "value_label": "-1.5% value",
-        "thin": false,
-        "summary": "Expected return is +0.5%, below the model's 2.5% minimum.",
-        "details": [
-          "After adjusting for past results, the value is -1.5%.",
-          "Other rating systems: ESPN BPI agrees."
-        ],
-        "model_order": 5,
-        "control_order": 5
+        "model_order": 6,
+        "control_order": 6
       },
       {
         "sport": "NCAAB",
@@ -2021,8 +2068,58 @@
           "Other rating systems: T-Rank agrees; ESPN BPI agrees.",
           "KenPom favors Oakland Golden Grizzlies by 1.4 points and projects 155.6 total points. KenPom supports this spread. KenPom ratings are from 1 days ago."
         ],
-        "model_order": 6,
-        "control_order": 6
+        "model_order": 7,
+        "control_order": 7
+      },
+      {
+        "sport": "NHL",
+        "game": "Buffalo Sabres at Florida Panthers",
+        "tip_time": "2026-12-31T00:00:00Z",
+        "selection": "Buffalo Sabres +1.5",
+        "market": "Puck line",
+        "price": "-165",
+        "book": "BetMGM",
+        "qualified": false,
+        "label": "Skip",
+        "control_qualified": false,
+        "primary": false,
+        "negative_value": true,
+        "score": null,
+        "confidence": "",
+        "model_probability": 0.6662,
+        "market_probability": 0.6065,
+        "blended_probability": 0.6124,
+        "calibrated_probability": 0.6124,
+        "ev": -0.0164,
+        "calibrated_ev": -0.0164,
+        "model_rank": null,
+        "control_rank": null,
+        "full_model": true,
+        "reasons": [
+          "Expected return is -1.6%, below the model's 2.5% minimum."
+        ],
+        "warnings": [],
+        "risks": [
+          "After calibration, the expected return is -1.6%. The apparent edge may be gone."
+        ],
+        "signals": [],
+        "other_models": "",
+        "kenpom": "",
+        "sources": [
+          "locksAI projections",
+          "sportsbook lines",
+          "injury reports",
+          "starting goalie reports"
+        ],
+        "value": -0.0164,
+        "value_label": "-1.6% value",
+        "thin": false,
+        "summary": "Expected return is -1.6%, below the model's 2.5% minimum.",
+        "details": [
+          "After adjusting for past results, the value is -1.6%."
+        ],
+        "model_order": 8,
+        "control_order": 8
       },
       {
         "sport": "NHL",
@@ -2071,8 +2168,60 @@
         "details": [
           "After adjusting for past results, the value is -1.7%."
         ],
-        "model_order": 7,
-        "control_order": 7
+        "model_order": 9,
+        "control_order": 9
+      },
+      {
+        "sport": "NBA",
+        "game": "New Orleans Pelicans at Detroit Pistons",
+        "tip_time": "2026-12-31T00:00:00Z",
+        "selection": "Detroit Pistons -9.5",
+        "market": "Spread",
+        "price": "+100",
+        "book": "bet365",
+        "qualified": false,
+        "label": "Skip",
+        "control_qualified": false,
+        "primary": false,
+        "negative_value": true,
+        "score": null,
+        "confidence": "",
+        "model_probability": 0.5369,
+        "market_probability": 0.4892,
+        "blended_probability": 0.4939,
+        "calibrated_probability": 0.4906,
+        "ev": -0.0121,
+        "calibrated_ev": -0.0188,
+        "model_rank": null,
+        "control_rank": null,
+        "full_model": true,
+        "reasons": [
+          "books are split on the line"
+        ],
+        "warnings": [],
+        "risks": [
+          "After calibration, the expected return is -1.9%. The apparent edge may be gone."
+        ],
+        "signals": [],
+        "other_models": "ESPN BPI agrees",
+        "kenpom": "",
+        "sources": [
+          "locksAI projections",
+          "sportsbook lines",
+          "ESPN",
+          "player data",
+          "injury reports"
+        ],
+        "value": -0.0188,
+        "value_label": "-1.9% value",
+        "thin": false,
+        "summary": "Sportsbooks are split on the line.",
+        "details": [
+          "After adjusting for past results, the value is -1.9%.",
+          "Other rating systems: ESPN BPI agrees."
+        ],
+        "model_order": 10,
+        "control_order": 10
       },
       {
         "sport": "NHL",
@@ -2121,114 +2270,8 @@
         "details": [
           "After adjusting for past results, the value is -1.9%."
         ],
-        "model_order": 8,
-        "control_order": 8
-      },
-      {
-        "sport": "NHL",
-        "game": "Seattle Kraken at Vancouver Canucks",
-        "tip_time": "2026-12-31T02:30:00Z",
-        "selection": "Seattle Kraken -1.5",
-        "market": "Puck line",
-        "price": "+220",
-        "book": "DraftKings",
-        "qualified": false,
-        "label": "Skip",
-        "control_qualified": false,
-        "primary": false,
-        "negative_value": true,
-        "score": null,
-        "confidence": "",
-        "model_probability": 0.3047,
-        "market_probability": 0.3065,
-        "blended_probability": 0.3064,
-        "calibrated_probability": 0.3064,
-        "ev": -0.0197,
-        "calibrated_ev": -0.0195,
-        "model_rank": null,
-        "control_rank": null,
-        "full_model": true,
-        "reasons": [
-          "Expected return is -2.0%, below the model's 2.5% minimum."
-        ],
-        "warnings": [],
-        "risks": [
-          "After calibration, the expected return is -1.9%. The apparent edge may be gone."
-        ],
-        "signals": [],
-        "other_models": "",
-        "kenpom": "",
-        "sources": [
-          "locksAI projections",
-          "sportsbook lines",
-          "injury reports",
-          "starting goalie reports"
-        ],
-        "value": -0.0195,
-        "value_label": "-1.9% value",
-        "thin": false,
-        "summary": "Expected return is -2.0%, below the model's 2.5% minimum.",
-        "details": [
-          "After adjusting for past results, the value is -1.9%."
-        ],
-        "model_order": 9,
-        "control_order": 9
-      },
-      {
-        "sport": "NCAAB",
-        "game": "Xavier Musketeers at Georgetown Hoyas",
-        "tip_time": "2026-12-31T01:00:00Z",
-        "selection": "Georgetown Hoyas +2.5",
-        "market": "Spread",
-        "price": "-110",
-        "book": "Caesars",
-        "qualified": false,
-        "label": "Skip",
-        "control_qualified": false,
-        "primary": false,
-        "negative_value": true,
-        "score": null,
-        "confidence": "",
-        "model_probability": 0.5432,
-        "market_probability": 0.5124,
-        "blended_probability": 0.517,
-        "calibrated_probability": 0.5129,
-        "ev": -0.0129,
-        "calibrated_ev": -0.0209,
-        "model_rank": null,
-        "control_rank": null,
-        "full_model": true,
-        "reasons": [
-          "Expected return is -1.3%, below the model's 2.5% minimum."
-        ],
-        "warnings": [],
-        "risks": [
-          "After calibration, the expected return is -2.1%. The apparent edge may be gone."
-        ],
-        "signals": [],
-        "other_models": "T-Rank agrees; ESPN BPI sides with market",
-        "kenpom": "KenPom favors Xavier Musketeers by 1.1 points and projects 158.5 total points. KenPom supports this spread. This comparison uses saved KenPom ratings from 1.0 days ago.",
-        "sources": [
-          "locksAI projections",
-          "sportsbook lines",
-          "BartTorvik T-Rank",
-          "ESPN",
-          "BartTorvik player stats",
-          "player data",
-          "injury reports",
-          "KenPom saved ratings"
-        ],
-        "value": -0.0209,
-        "value_label": "-2.1% value",
-        "thin": false,
-        "summary": "Expected return is -1.3%, below the model's 2.5% minimum.",
-        "details": [
-          "After adjusting for past results, the value is -2.1%.",
-          "Other rating systems: T-Rank agrees; ESPN BPI sides with the market.",
-          "KenPom favors Xavier Musketeers by 1.1 points and projects 158.5 total points. KenPom supports this spread. KenPom ratings are from 1 days ago."
-        ],
-        "model_order": 10,
-        "control_order": 10
+        "model_order": 11,
+        "control_order": 11
       },
       {
         "sport": "NCAAB",
@@ -2282,56 +2325,6 @@
           "After adjusting for past results, the value is -2.2%.",
           "Other rating systems: T-Rank agrees; ESPN BPI agrees.",
           "KenPom favors Colgate Raiders by 4.4 points and projects 136.8 total points. KenPom supports this spread. KenPom ratings are from 1 days ago."
-        ],
-        "model_order": 11,
-        "control_order": 11
-      },
-      {
-        "sport": "NHL",
-        "game": "Buffalo Sabres at Florida Panthers",
-        "tip_time": "2026-12-31T00:00:00Z",
-        "selection": "Buffalo Sabres +1.5",
-        "market": "Puck line",
-        "price": "-165",
-        "book": "BetMGM",
-        "qualified": false,
-        "label": "Skip",
-        "control_qualified": false,
-        "primary": false,
-        "negative_value": true,
-        "score": null,
-        "confidence": "",
-        "model_probability": 0.6662,
-        "market_probability": 0.6027,
-        "blended_probability": 0.6091,
-        "calibrated_probability": 0.6091,
-        "ev": -0.0218,
-        "calibrated_ev": -0.0217,
-        "model_rank": null,
-        "control_rank": null,
-        "full_model": true,
-        "reasons": [
-          "Expected return is -2.2%, below the model's 2.5% minimum."
-        ],
-        "warnings": [],
-        "risks": [
-          "After calibration, the expected return is -2.2%. The apparent edge may be gone."
-        ],
-        "signals": [],
-        "other_models": "",
-        "kenpom": "",
-        "sources": [
-          "locksAI projections",
-          "sportsbook lines",
-          "injury reports",
-          "starting goalie reports"
-        ],
-        "value": -0.0217,
-        "value_label": "-2.2% value",
-        "thin": false,
-        "summary": "Expected return is -2.2%, below the model's 2.5% minimum.",
-        "details": [
-          "After adjusting for past results, the value is -2.2%."
         ],
         "model_order": 12,
         "control_order": 12
@@ -2392,12 +2385,12 @@
       },
       {
         "sport": "NBA",
-        "game": "New Orleans Pelicans at Detroit Pistons",
-        "tip_time": "2026-12-31T00:00:00Z",
-        "selection": "Detroit Pistons -9.5",
+        "game": "Boston Celtics at Chicago Bulls",
+        "tip_time": "2026-12-31T01:00:00Z",
+        "selection": "Chicago Bulls +11.5",
         "market": "Spread",
-        "price": "-101",
-        "book": "bet365",
+        "price": "-105",
+        "book": "BetMGM",
         "qualified": false,
         "label": "Skip",
         "control_qualified": false,
@@ -2405,21 +2398,21 @@
         "negative_value": true,
         "score": null,
         "confidence": "",
-        "model_probability": 0.5369,
-        "market_probability": 0.4892,
-        "blended_probability": 0.4939,
-        "calibrated_probability": 0.4906,
-        "ev": -0.017,
-        "calibrated_ev": -0.0236,
+        "model_probability": 0.557,
+        "market_probability": 0.4989,
+        "blended_probability": 0.5047,
+        "calibrated_probability": 0.5006,
+        "ev": -0.0146,
+        "calibrated_ev": -0.0226,
         "model_rank": null,
         "control_rank": null,
         "full_model": true,
         "reasons": [
-          "books are split on the line"
+          "Expected return is -1.5%, below the model's 2.5% minimum."
         ],
         "warnings": [],
         "risks": [
-          "After calibration, the expected return is -2.4%. The apparent edge may be gone."
+          "After calibration, the expected return is -2.3%. The apparent edge may be gone."
         ],
         "signals": [],
         "other_models": "ESPN BPI agrees",
@@ -2431,12 +2424,12 @@
           "player data",
           "injury reports"
         ],
-        "value": -0.0236,
-        "value_label": "-2.4% value",
+        "value": -0.0226,
+        "value_label": "-2.3% value",
         "thin": false,
-        "summary": "Sportsbooks are split on the line.",
+        "summary": "Expected return is -1.5%, below the model's 2.5% minimum.",
         "details": [
-          "After adjusting for past results, the value is -2.4%.",
+          "After adjusting for past results, the value is -2.3%.",
           "Other rating systems: ESPN BPI agrees."
         ],
         "model_order": 14,
@@ -2446,10 +2439,10 @@
         "sport": "NCAAB",
         "game": "Stanford Cardinal at Notre Dame Fighting Irish",
         "tip_time": "2026-12-30T19:00:00Z",
-        "selection": "Stanford Cardinal +5.5",
+        "selection": "Notre Dame Fighting Irish -5.5",
         "market": "Spread",
         "price": "-105",
-        "book": "Fanatics",
+        "book": "Hard Rock",
         "qualified": false,
         "label": "Skip",
         "control_qualified": false,
@@ -2457,25 +2450,25 @@
         "negative_value": true,
         "score": null,
         "confidence": "",
-        "model_probability": 0.4727,
+        "model_probability": 0.5273,
         "market_probability": 0.5,
-        "blended_probability": 0.4959,
-        "calibrated_probability": 0.4996,
-        "ev": -0.0318,
-        "calibrated_ev": -0.0246,
+        "blended_probability": 0.5041,
+        "calibrated_probability": 0.5004,
+        "ev": -0.0158,
+        "calibrated_ev": -0.023,
         "model_rank": null,
         "control_rank": null,
         "full_model": true,
         "reasons": [
-          "Expected return is -3.2%, below the model's 2.5% minimum."
+          "Expected return is -1.6%, below the model's 2.5% minimum."
         ],
         "warnings": [],
         "risks": [
-          "After calibration, the expected return is -2.5%. The apparent edge may be gone."
+          "After calibration, the expected return is -2.3%. The apparent edge may be gone."
         ],
         "signals": [],
-        "other_models": "T-Rank sides with market; ESPN BPI sides with market",
-        "kenpom": "KenPom favors Notre Dame Fighting Irish by 6.6 points and projects 143.4 total points. KenPom does not support this spread. This comparison uses saved KenPom ratings from 1.0 days ago.",
+        "other_models": "T-Rank agrees; ESPN BPI agrees",
+        "kenpom": "KenPom favors Notre Dame Fighting Irish by 6.6 points and projects 143.4 total points. KenPom supports this spread. This comparison uses saved KenPom ratings from 1.0 days ago.",
         "sources": [
           "locksAI projections",
           "sportsbook lines",
@@ -2486,26 +2479,26 @@
           "injury reports",
           "KenPom saved ratings"
         ],
-        "value": -0.0246,
-        "value_label": "-2.5% value",
+        "value": -0.023,
+        "value_label": "-2.3% value",
         "thin": false,
-        "summary": "Expected return is -3.2%, below the model's 2.5% minimum.",
+        "summary": "Expected return is -1.6%, below the model's 2.5% minimum.",
         "details": [
-          "After adjusting for past results, the value is -2.5%.",
-          "Other rating systems: T-Rank sides with the market; ESPN BPI sides with the market.",
-          "KenPom favors Notre Dame Fighting Irish by 6.6 points and projects 143.4 total points. KenPom does not support this spread. KenPom ratings are from 1 days ago."
+          "After adjusting for past results, the value is -2.3%.",
+          "Other rating systems: T-Rank agrees; ESPN BPI agrees.",
+          "KenPom favors Notre Dame Fighting Irish by 6.6 points and projects 143.4 total points. KenPom supports this spread. KenPom ratings are from 1 days ago."
         ],
         "model_order": 15,
         "control_order": 15
       },
       {
         "sport": "NBA",
-        "game": "Boston Celtics at Chicago Bulls",
-        "tip_time": "2026-12-31T01:00:00Z",
-        "selection": "Chicago Bulls +11.5",
+        "game": "Washington Wizards at Toronto Raptors",
+        "tip_time": "2026-12-31T00:30:00Z",
+        "selection": "Washington Wizards +8.5",
         "market": "Spread",
-        "price": "-105",
-        "book": "Fanatics",
+        "price": "-111",
+        "book": "bet365",
         "qualified": false,
         "label": "Skip",
         "control_qualified": false,
@@ -2513,21 +2506,21 @@
         "negative_value": true,
         "score": null,
         "confidence": "",
-        "model_probability": 0.557,
-        "market_probability": 0.4978,
-        "blended_probability": 0.5037,
-        "calibrated_probability": 0.4996,
-        "ev": -0.0165,
-        "calibrated_ev": -0.0246,
+        "model_probability": 0.6618,
+        "market_probability": 0.5092,
+        "blended_probability": 0.5244,
+        "calibrated_probability": 0.5138,
+        "ev": -0.0031,
+        "calibrated_ev": -0.0234,
         "model_rank": null,
         "control_rank": null,
         "full_model": true,
         "reasons": [
-          "Expected return is -1.7%, below the model's 2.5% minimum."
+          "Expected return is -0.3%, below the model's 2.5% minimum."
         ],
         "warnings": [],
         "risks": [
-          "After calibration, the expected return is -2.5%. The apparent edge may be gone."
+          "After calibration, the expected return is -2.3%. The apparent edge may be gone."
         ],
         "signals": [],
         "other_models": "ESPN BPI agrees",
@@ -2539,12 +2532,12 @@
           "player data",
           "injury reports"
         ],
-        "value": -0.0246,
-        "value_label": "-2.5% value",
+        "value": -0.0234,
+        "value_label": "-2.3% value",
         "thin": false,
-        "summary": "Expected return is -1.7%, below the model's 2.5% minimum.",
+        "summary": "Expected return is -0.3%, below the model's 2.5% minimum.",
         "details": [
-          "After adjusting for past results, the value is -2.5%.",
+          "After adjusting for past results, the value is -2.3%.",
           "Other rating systems: ESPN BPI agrees."
         ],
         "model_order": 16,
@@ -2962,7 +2955,7 @@
         "risks": [
           "After calibration, the expected return is -2.9%. The apparent edge may be gone.",
           "injury model -2.00 pts (home view); situational factors -0.97 (home view)",
-          "line moved: spread Michigan Wolverines -22.5 to Michigan Wolverines -24.5"
+          "line moved: spread Michigan Wolverines -22.5 to Michigan Wolverines -24.5; total 164.5 to 167.5"
         ],
         "signals": [
           "Sharp market disagrees",
@@ -2990,7 +2983,7 @@
           "After adjusting for past results, the value is -2.9%.",
           "Injuries move the projection by 2.0 points toward the away team.",
           "Schedule and travel factors move the projection by 1.0 points toward the away team.",
-          "Line moved since opening: spread Michigan Wolverines -22.5 to Michigan Wolverines -24.5.",
+          "Line moved since opening: spread Michigan Wolverines -22.5 to Michigan Wolverines -24.5; total 164.5 to 167.5.",
           "Sharp market disagrees.",
           "Better price at this sportsbook.",
           "Line expected to move toward this side.",
@@ -3004,10 +2997,10 @@
         "sport": "NBA",
         "game": "Philadelphia 76ers at Phoenix Suns",
         "tip_time": "2026-12-31T02:00:00Z",
-        "selection": "Philadelphia 76ers +3.5",
+        "selection": "Philadelphia 76ers +4.5",
         "market": "Spread",
-        "price": "-105",
-        "book": "DraftKings",
+        "price": "-113",
+        "book": "bet365",
         "qualified": false,
         "label": "Skip",
         "control_qualified": false,
@@ -3015,12 +3008,12 @@
         "negative_value": true,
         "score": null,
         "confidence": "",
-        "model_probability": 0.5473,
-        "market_probability": 0.4923,
-        "blended_probability": 0.4978,
-        "calibrated_probability": 0.494,
-        "ev": -0.0282,
-        "calibrated_ev": -0.0356,
+        "model_probability": 0.5783,
+        "market_probability": 0.5114,
+        "blended_probability": 0.5181,
+        "calibrated_probability": 0.5134,
+        "ev": -0.0234,
+        "calibrated_ev": -0.0322,
         "model_rank": null,
         "control_rank": null,
         "full_model": true,
@@ -3029,7 +3022,7 @@
         ],
         "warnings": [],
         "risks": [
-          "After calibration, the expected return is -3.6%. The apparent edge may be gone."
+          "After calibration, the expected return is -3.2%. The apparent edge may be gone."
         ],
         "signals": [],
         "other_models": "ESPN BPI agrees",
@@ -3041,12 +3034,12 @@
           "player data",
           "injury reports"
         ],
-        "value": -0.0356,
-        "value_label": "-3.6% value",
+        "value": -0.0322,
+        "value_label": "-3.2% value",
         "thin": false,
         "summary": "Sportsbooks are split on the line.",
         "details": [
-          "After adjusting for past results, the value is -3.6%.",
+          "After adjusting for past results, the value is -3.2%.",
           "Other rating systems: ESPN BPI agrees."
         ],
         "model_order": 25,
@@ -3519,14 +3512,14 @@
         "control_qualified": true,
         "primary": true,
         "negative_value": false,
-        "score": 63,
+        "score": 43,
         "confidence": "Low confidence",
         "model_probability": 0.437,
-        "market_probability": 0.342,
-        "blended_probability": 0.3515,
-        "calibrated_probability": 0.3496,
-        "ev": 0.0368,
-        "calibrated_ev": 0.0313,
+        "market_probability": 0.3384,
+        "blended_probability": 0.3482,
+        "calibrated_probability": 0.3462,
+        "ev": 0.0273,
+        "calibrated_ev": 0.0214,
         "model_rank": 1,
         "control_rank": 2,
         "full_model": true,
@@ -3546,8 +3539,8 @@
           "injury reports",
           "Pinnacle reference line"
         ],
-        "value": 0.0313,
-        "value_label": "+3.1% value",
+        "value": 0.0214,
+        "value_label": "+2.1% value",
         "thin": false,
         "summary": "Passed every model check.",
         "details": [
