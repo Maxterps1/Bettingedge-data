@@ -431,3 +431,12 @@ def test_catch_up_merges_grades_and_writes_summary(tmp_path, monkeypatch, tdb):
 def test_catch_up_nothing_when_box_committed_last(tmp_path):
     repo = _git_repo(tmp_path, [("locksAI bot", NOW - dt.timedelta(hours=3), "backup"), ("Grok Bot", NOW, "box")])
     assert catch_up.offline_window(repo) is None
+
+import pytest as _pytest_tot
+from betting_model import trials as _trials_tot
+
+
+@_pytest_tot.fixture(autouse=True)
+def _allow_totals_legacy(monkeypatch):
+    _orig = _trials_tot.is_live
+    monkeypatch.setattr(_trials_tot, "is_live", lambda k: False if k == "totals_tracking_only" else _orig(k))

@@ -99,11 +99,27 @@ def load_plays(tracking: Path = TRACKING, bets: Path = BETS, sources: tuple = PL
         t["conf"] = bid.map(bm.note.astype(str).str.split(";").str[0].str.strip()).fillna("")
     t["seg"] = [segment(*a) for a in zip(t.sport, t.market, t.toward, t.line, t.price)]
     t["units"] = pd.to_numeric(t.units, errors="coerce").fillna(0.0)
+    from .clv import row_clv_ev_pct
+    t["clv_ev_pct"] = [row_clv_ev_pct(r) for r in t.to_dict("records")]
     return t.sort_values(["date", "key"]).reset_index(drop=True)
 
 
 # ----------------------------------------------------------------------------------------------- rules
 # each rule: fit(train) -> params ; keep(test, params) -> bool mask (True = play allowed)
+CLV_PCT_PROTECT = 0.0   # unified EV % vs no-vig close (>0% beats both the close and the vig; unchanged -110 is -4.55%)
+
+
+def _mean_clv_pct(df: pd.DataFrame) -> float:
+    if "clv_ev_pct" in df.columns:
+        s = pd.to_numeric(df["clv_ev_pct"], errors="coerce")
+        if s.notna().any():
+            return float(s.mean())
+    from .clv import row_clv_ev_pct
+    vals = [row_clv_ev_pct(r) for r in df.to_dict("records")]
+    vals = [v for v in vals if v is not None]
+    return float(sum(vals) / len(vals)) if vals else float("nan")
+
+
 def _fit_segments(train: pd.DataFrame) -> dict:
     bad = []
     for seg, x in train.groupby("seg"):
@@ -111,8 +127,8 @@ def _fit_segments(train: pd.DataFrame) -> dict:
         if n < SEG_MIN_N:
             continue
         roi = x.units.sum() / n
-        clv = pd.to_numeric(x.clv, errors="coerce").mean()
-        if roi <= SEG_MAX_ROI and not (clv == clv and clv > 0.5):     # losing and NOT beating the close
+        clv_p = _mean_clv_pct(x)
+        if roi <= SEG_MAX_ROI and not (clv_p == clv_p and clv_p > CLV_PCT_PROTECT):  # losing and NOT +EV vs no-vig close
             bad.append(seg)
     return {"blocked_segments": sorted(bad)}
 
@@ -139,8 +155,8 @@ def _keep_ev(test: pd.DataFrame, p: dict) -> pd.Series:
 def _fit_sources(train: pd.DataFrame) -> dict:
     bad = []
     for src, x in train.groupby("source"):
-        clv = pd.to_numeric(x.clv, errors="coerce").mean()
-        if len(x) >= 20 and x.units.sum() / len(x) <= -0.08 and not (clv == clv and clv > 0.5):
+        clv_p = _mean_clv_pct(x)
+        if len(x) >= 20 and x.units.sum() / len(x) <= -0.08 and not (clv_p == clv_p and clv_p > CLV_PCT_PROTECT):
             bad.append(src)
     return {"blocked_sources": sorted(bad)}
 
@@ -305,6 +321,8 @@ def segment_table(plays: pd.DataFrame, by: list[str]) -> list[dict]:
                     "roi": round(100 * float(x.units.sum()) / n, 1), "win_ci95": f"{100 * lo:.0f}-{100 * hi:.0f}%",
                     "clv_avg": round(float(clv.mean()), 2) if clv.notna().any() and not mixed else None,
                     "beat_close_pct": round(100 * float((clv > 0).mean()), 0) if clv.notna().any() else None}
+        clv_p = _mean_clv_pct(x)
+        row["clv_ev_pct_avg"] = round(clv_p, 2) if clv_p == clv_p else None
         if split is not None:
             row["clv_by_market"] = split
         out.append(row)
@@ -445,6 +463,15 @@ def run(asof: dt.date, apply: bool = False, tracking: Path = TRACKING, bets: Pat
             elif name in rules["adopted"]:
                 # refresh params of an adopted rule only when it still passes; otherwise keep it until rollback says no
                 pass
+        # Record weekly re-evaluation metadata on every active probation rule so Sunday runs confirm recheck.
+        eval_by_name = {s["rule"]: s for s in results}
+        for pname, pentry in list((rules.get("probation") or {}).items()):
+            ev = eval_by_name.get(pname)
+            if isinstance(pentry, dict):
+                pentry["last_checked"] = asof.isoformat()
+                if ev:
+                    pentry["last_eval"] = {"adopt": bool(ev.get("adopt")), "probation": bool(ev.get("probation")),
+                                           "oos_plays": ev.get("oos_plays"), "why": ev.get("why")}
         rules["updated"] = asof.isoformat()
         rules["n_plays"] = int(len(plays))
         rules["n_lean_rows"] = int((every.source.isin(LEAN_SOURCES)).sum())

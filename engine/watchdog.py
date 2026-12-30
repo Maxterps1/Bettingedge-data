@@ -80,7 +80,7 @@ def check_feeds(repo: Path, items):
     return docs
 
 
-REPO_SIZE_WARN_MB, REPO_SIZE_CRIT_MB = 350, 900   # GitHub asks repos to stay well under 1 GB
+REPO_SIZE_WARN_MB, REPO_SIZE_CRIT_MB = 750, 900   # GitHub asks repos to stay well under 1 GB; warn at 750 MB
 
 
 def check_repo_size(repo: Path, items):
@@ -385,7 +385,7 @@ def check_learning(items):
             else:
                 detail = f"; the {who} completed its learning step"
     if age > LEARN_MAX_DAYS or weekly_problem:
-        add(items, "WARN", "learning", f"saved self-learning rules last updated {updated.isoformat()}, {age} days ago (weekly expected){detail}")
+        add(items, "CRITICAL", "learning", f"saved self-learning rules last updated {updated.isoformat()}, {age} days ago (weekly expected){detail}")
     elif detail:
         add(items, "INFO", "learning", f"saved self-learning rules updated {updated.isoformat()}{detail}")
     fit = ROOT / "history" / "calibration_fit.json"
@@ -490,9 +490,23 @@ def check_books(docs, items):
 def check_trial_alerts(docs, items):
     res = docs.get("results.json") if isinstance(docs, dict) else None
     alerts = ((res or {}).get("trials") or {}).get("alerts") or []
+    try:
+        tstate = json.loads((ROOT / "history" / "trials_state.json").read_text())
+    except Exception:
+        tstate = {}
+    today = NOW.date()
     for a in alerts:
-        if isinstance(a, dict) and a.get("message"):
-            add(items, "WARN", "trials", str(a["message"]))
+        if not (isinstance(a, dict) and a.get("message")):
+            continue
+        if a.get("kind") == "rollback":
+            rec_at = str((tstate.get(str(a.get("key", ""))) or {}).get("at") or "")[:10]
+            if rec_at:
+                try:
+                    if (today - dt.date.fromisoformat(rec_at)).days > 3:
+                        continue
+                except ValueError:
+                    pass
+        add(items, "WARN", "trials", str(a["message"]))
 
 
 def main():

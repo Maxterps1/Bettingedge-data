@@ -36,9 +36,15 @@ def _amer(dec: float) -> str:
 
 def build(cands: list[dict], now: dt.datetime, house_rule=None, odds_by: dict | None = None, max_legs: int = MAX_LEGS) -> dict:
     max_legs = max(MIN_LEGS, min(MAX_LEGS, max_legs))
+    try:
+        from betting_model import trials as _tr
+        totals_off = _tr.is_live("totals_tracking_only")
+    except Exception:
+        totals_off = False
+    allowed_markets = ("spread",) if totals_off else ("spread", "total")
     ok = []
     for r in cands:
-        if r.get("market") not in ("spread", "total") or not r.get("gates_ok"):
+        if r.get("market") not in allowed_markets or not r.get("gates_ok"):
             continue
         if house_rule and house_rule(r, (odds_by or {}).get(" ".join(str(r["matchup"]).lower().split())), now):
             continue
@@ -51,11 +57,13 @@ def build(cands: list[dict], now: dt.datetime, house_rule=None, odds_by: dict | 
         legs, mixed = [r for r in ok if str(r["book"]) == book][:max_legs], False
     else:
         legs, mixed = ok[:max_legs], True
+    mkt_label = "spreads only (game totals are tracking only)" if totals_off else "spreads/totals"
     doc = {"book": None, "stake_example": 10, "combined_price": None, "model_hit_prob": None, "ev": None, "legs": [],
-           "rules": "2-4 legs, spreads/totals that pass every check, one per game, one book when possible",
+           "rules": f"2-4 legs, {mkt_label} that pass every check, one per game, one book when possible",
            "note": ""}
     if len(legs) < MIN_LEGS:
-        doc["note"] = (f"No parlay tonight: only {len(legs)} spread or total pick passed every check. "
+        pick_word = "spread pick" if totals_off else "spread or total pick"
+        doc["note"] = (f"No parlay tonight: only {len(legs)} {pick_word} passed every check. "
                        f"A parlay needs at least {MIN_LEGS} qualifying picks from different games.")
         return doc
     dec, hit = 1.0, 1.0

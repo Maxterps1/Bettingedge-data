@@ -706,6 +706,33 @@ def clv_display(df: pd.DataFrame) -> str:
         for m, v in d.items())
 
 
+def clv_ev_pct_summary(df: pd.DataFrame) -> dict:
+    """Unified percent CLV (EV % vs no-vig closing line) across spreads, totals, and moneylines."""
+    if df is None or len(df) == 0:
+        return {"average": None, "median": None, "plays": 0, "by_market": {},
+                "note": "Expected value % vs the no-vig close (unchanged -110 is -4.55%, break-even 0.0%)."}
+    from .clv import row_clv_ev_pct, normalize_market
+    vals, by_m = [], {}
+    for r in df.to_dict("records"):
+        v = row_clv_ev_pct(r)
+        if v is None:
+            continue
+        vals.append(v)
+        m = normalize_market(r.get("market"))
+        by_m.setdefault(m, []).append(v)
+    import statistics as _st
+    return {
+        "average": round(sum(vals) / len(vals), 2) if vals else None,
+        "median": round(float(_st.median(vals)), 2) if vals else None,
+        "plays": len(vals),
+        "by_market": {m: {"average": round(sum(xs) / len(xs), 2), "median": round(float(_st.median(xs)), 2), "plays": len(xs)}
+                      for m, xs in by_m.items()},
+        "unchanged_minus110_baseline_pct": -4.55,
+        "note": ("Expected value % at the bet price vs the no-vig closing line. "
+                 "An unchanged -110 line scores -4.55% because the sportsbook cut is included; 0% is break-even and +1.5% to +3.0% is the pro target."),
+    }
+
+
 def clv_rate_note(df: pd.DataFrame) -> str:
     if df is None or len(df) == 0:
         return ""
@@ -713,7 +740,7 @@ def clv_rate_note(df: pd.DataFrame) -> str:
     beat, worse = int((v > 0).sum()), int((v < 0).sum())
     if not beat + worse:
         return "No closing line changed." if len(v) else ""
-    return (f"Beat the close on {round(100 * beat / (beat + worse))}% of {beat + worse} plays whose line changed; "
+    return (f"Got a better number than the close on {round(100 * beat / (beat + worse))}% of {beat + worse} plays whose line changed; "
             f"{int(len(v)) - beat - worse} unchanged.")
 
 
@@ -741,7 +768,7 @@ def summary(today: dt.date) -> dict:
             "by_category": by_category, "recent_all": category_rows(df, today),
             "overlap_plays": int(len(_overlaps(df) & set(plays.key))),
             "clv_avg": clv_display(plays), "clv_samples": int(len(clv)),
-            "clv_breakdown": clv_breakdown(plays), "clv_rate_note": clv_rate_note(plays),
+            "clv_breakdown": clv_breakdown(plays), "clv_ev_pct": clv_ev_pct_summary(plays), "clv_rate_note": clv_rate_note(plays),
             "recent": recent, "n_settled_plays": int(len(plays)), "n_settled_signals": int(len(settled) - len(plays)),
             "n_open": int(df.result.isna().sum()), "n_unparsed": int((df.result == "unparsed").sum())}
 

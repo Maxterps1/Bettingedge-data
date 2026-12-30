@@ -189,6 +189,13 @@ def house_rule_reason(r: dict, odds_row: dict | None, now: dt.datetime) -> str |
         if price > 300:
             return "moneyline longshot worse than +300"
         allow_ml = True
+    if market == "total":
+        try:
+            from betting_model import trials as _tr
+            if _tr.is_live("totals_tracking_only"):
+                return "game totals are tracking only (live trial)"
+        except Exception:
+            pass
     if market not in ("spread", "total") and not allow_ml:
         return "not a spread or total (ATS card)"
     tip = r.get("tip")

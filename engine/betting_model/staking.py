@@ -97,7 +97,7 @@ def kelly_units(prob, american_odds, confidence=None, risk_flag: bool = False, s
     caps = []
     if u < MIN_UNITS:
         u = MIN_UNITS
-        caps.append(f"floor {MIN_UNITS:.1f}u")
+        caps.append(f"minimum {MIN_UNITS:.1f}u floor")
     if u > MAX_UNITS:
         u = MAX_UNITS
         caps.append(f"capped at {MAX_UNITS:.1f}u")
@@ -114,7 +114,7 @@ def kelly_units(prob, american_odds, confidence=None, risk_flag: bool = False, s
     if reasons:
         caps.append(f"capped at {RISK_CAP_UNITS:.1f}u: " + ", ".join(reasons))
     u = round(u, 2)
-    note = f"Quarter-Kelly: {u:.2f}u ({100 * ev:+.1f}% EV at {price_txt}; raw quarter-Kelly {q:.2f}u; max {MAX_UNITS:.1f}u"
+    note = f"Quarter-Kelly (reference only; tracked record uses flat 1u): {u:.2f}u ({100 * ev:+.1f}% EV at {price_txt}; raw quarter-Kelly {q:.2f}u; min {MIN_UNITS:.1f}u, max {MAX_UNITS:.1f}u"
     if caps:
         note += "; " + "; ".join(caps)
     note += ")"
@@ -170,6 +170,14 @@ def _pinnacle_games() -> list[dict]:
         return []
 
 
+def _pin_clv_pct(row, gs):
+    try:
+        from . import odds_api_tracking
+        return odds_api_tracking.play_clv_pct(row, gs)
+    except Exception:
+        return None
+
+
 def _pin_clv(row, gs):
     try:
         from . import odds_api_tracking
@@ -178,14 +186,28 @@ def _pin_clv(row, gs):
         return None
 
 
-def _verdict(n_pin: int, avg: float | None, scope: str) -> tuple[str, str]:
+CLV_POS_PTS = 0.25
+CLV_NEG_PTS = -0.25
+CLV_POS_PCT = 0.5
+CLV_NEG_PCT = -0.5
+CLV_UNIFIED_POS_PCT = 0.5
+CLV_UNIFIED_NEG_PCT = -4.5   # unchanged -110 line is -4.55% EV vs no-vig close
+
+
+def _verdict(n_pin: int, avg: float | None, scope: str, unit: str = "points") -> tuple[str, str]:
     if n_pin < MIN_SAMPLE:
         return "building sample", f"building sample (n={n_pin} of {MIN_SAMPLE} with a Pinnacle close)"
     if avg is None:
         return "building sample", f"building sample (n={n_pin})"
-    if avg >= 0.25:
+    if unit == "%_unified":
+        pos, neg = CLV_UNIFIED_POS_PCT, CLV_UNIFIED_NEG_PCT
+    elif unit == "%":
+        pos, neg = CLV_POS_PCT, CLV_NEG_PCT
+    else:
+        pos, neg = CLV_POS_PTS, CLV_NEG_PTS
+    if avg >= pos:
         return "positive edge", "keep: positive CLV" if scope != "overall" else "positive edge"
-    if avg <= -0.25:
+    if avg <= neg:
         return "negative", ("watch/prune" if scope != "overall" else "negative: review for pruning")
     return "flat", "flat: keep watching" if scope != "overall" else "flat"
 
@@ -214,6 +236,12 @@ def _series(r: dict):
     return ([x["pin"] for x in pin], [x["cons"] for x in fb])
 
 
+def _series_pct(r: list[dict]):
+    pin = [x["pin_pct"] for x in r if x.get("pin_pct") is not None]
+    fb = [x["cons_pct"] for x in r if x.get("pin_pct") is None and x.get("cons_pct") is not None]
+    return pin, fb
+
+
 def _units(rows) -> str:
     units = {_unit(r["market"]) for r in rows}
     markets = {r["market"] for r in rows}
@@ -236,7 +264,7 @@ def _market_detail(rows: list[dict], market: str, scope: str) -> dict:
     pin, fb = _series(rows)
     unit = _unit(market)
     p, f, c = _stats(pin, unit), _stats(fb, unit), _stats(pin + fb, unit)
-    status, verdict = _verdict(len(pin), p["average"] if p["average"] is not None else c["average"], scope)
+    status, verdict = _verdict(len(pin), p["average"] if p["average"] is not None else c["average"], scope, unit)
     return {"unit": unit, "graded": len(rows), "pinnacle": p, "consensus_fallback": f, "including_fallback": c,
             "status": status, "verdict": verdict}
 
@@ -280,6 +308,9 @@ def _block(rows: list[dict], scope: str) -> dict:
     unit = (_unit(markets[0]) if len(markets) == 1 else ("mixed" if markets else ""))
     # Different bet types are reported separately, even when both happen to be measured in points.
     ps, fs, us = _stats(pin, unit), _stats(fb, unit), _stats(used, unit)
+    pin_p, fb_p = _series_pct(rows)
+    ps_pct, fs_pct, us_pct = _stats(pin_p, "%"), _stats(fb_p, "%"), _stats(pin_p + fb_p, "%")
+    u_status, u_verdict = _verdict(len(pin_p), ps_pct["average"] if ps_pct["average"] is not None else us_pct["average"], scope, "%_unified")
     avg_pin, avg_used = ps["average"], us["average"]
     details = {}
     if mixed_scope:
@@ -289,7 +320,7 @@ def _block(rows: list[dict], scope: str) -> dict:
     elif scope == "overall" and len(markets) == 0:
         status, verdict = _verdict(0, None, scope)
     else:
-        status, verdict = _verdict(len(pin), avg_pin if avg_pin is not None else avg_used, scope)
+        status, verdict = _verdict(len(pin), avg_pin if avg_pin is not None else avg_used, scope, unit)
     out = {
         "graded": len(rows), "wins": w, "losses": l, "pushes": p, "record": f"{w}-{l}-{p}",
         "graded_with_pinnacle_close": len(pin),
@@ -310,6 +341,16 @@ def _block(rows: list[dict], scope: str) -> dict:
         "pinnacle_clv": ps,
         "consensus_fallback_clv": fs,
         "including_fallback_clv": us,
+        "unified_clv_pct": {
+            "unit": "%",
+            "scale_note": "EV % vs no-vig close (unchanged -110 line is -4.55%, break-even 0.0%, pro target +1.5% to +3.0%)",
+            "unchanged_minus110_baseline_pct": -4.55,
+            "pinnacle": ps_pct,
+            "consensus_fallback": fs_pct,
+            "including_fallback": us_pct,
+            "status": u_status,
+            "verdict": u_verdict,
+        },
     }
     if mixed_scope:
         out["by_market"] = details
@@ -329,8 +370,10 @@ def clv_rows(plays: list[dict] | None = None, gs: list[dict] | None = None) -> l
             cons = float(cons) if cons is not None else None
         except (TypeError, ValueError):
             cons = None
+        from .clv import row_clv_ev_pct
         out.append({"date": r.get("date"), "sport": _sport(r.get("sport")), "market": mk, "result": r.get("result"),
-                    "pin": _pin_clv(r, gs), "cons": cons})
+                    "pin": _pin_clv(r, gs), "cons": cons,
+                    "pin_pct": _pin_clv_pct(r, gs), "cons_pct": row_clv_ev_pct(r)})
     return out
 
 
@@ -374,7 +417,9 @@ def clv_scorecard(plays: list[dict] | None = None, gs: list[dict] | None = None)
 
 def staking_rules() -> dict:
     return {
-        "method": "quarter Kelly (0.25 x full Kelly), 1 unit = 1% of bankroll",
+        "reference_only": True,
+        "tracked_record_stake": "flat 1 unit (suggested Kelly sizes are for reference only)",
+        "method": "quarter Kelly (0.25 x full Kelly), 1 unit = 1% of bankroll; reference only (minimum 0.5u on qualifying plays)",
         "formula": "b = odds/100 for plus odds, else 100/|odds|; f* = (b*p - (1-p)) / b; units = round(25 * f*, 2) when EV is positive, else 0",
         "floor_units": MIN_UNITS, "max_units": MAX_UNITS, "risk_cap_units": RISK_CAP_UNITS,
         "risk_cap_when": "confidence low/lean, injury or goalie risk flagged, or sport Pinnacle CLV sample under 30",

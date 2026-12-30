@@ -177,3 +177,11 @@ def test_total_alert_ignores_spread_only_split():
     assert len(alerts) == 1, skipped
     o = dict(o, spread_range="0", total_range="1")
     assert ba.playbook_alerts([move], PB, {"a team at b team": o}, qfn(qgame()), ALERT_NOW, []) == []
+
+import pytest as _pytest_tot
+from betting_model import trials as _trials_tot
+
+@_pytest_tot.fixture(autouse=True)
+def _allow_totals_legacy(monkeypatch):
+    _orig = _trials_tot.is_live
+    monkeypatch.setattr(_trials_tot, "is_live", lambda k: False if k == "totals_tracking_only" else _orig(k))

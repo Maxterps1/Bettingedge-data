@@ -9,7 +9,15 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-import bet_alerts as ba  # noqa: E402
+import pytest
+import bet_alerts as ba
+from betting_model import trials as _trials
+
+
+@pytest.fixture(autouse=True)
+def _allow_totals_legacy(monkeypatch):
+    _orig = _trials.is_live
+    monkeypatch.setattr(_trials, "is_live", lambda k: False if k == "totals_tracking_only" else _orig(k))  # noqa: E402
 from betting_model import feed, tracking  # noqa: E402
 
 PT = ZoneInfo("America/Los_Angeles")

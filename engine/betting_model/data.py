@@ -105,9 +105,21 @@ def fetch_games(sport: str, start: str, end: str, today: dt.date | None = None, 
 
     def one(d):
         url = f"{ESPN}/{cfg.espn_path}/scoreboard?dates={d:%Y%m%d}{cfg.scoreboard_extra}"
-        # completed dates (2+ days ago) are cached forever; recent ones refresh after 10 min
+        # completed dates (2+ days ago) are cached forever; recent ones refresh after 10 min.
+        # If a past date's cached scoreboard still has unfinished games (pre-game cache from a quiet day), refresh once.
         age = None if d < today - dt.timedelta(days=1) else 600
-        return get_json(url, f"espn_{sport}_sb", max_age_s=age, source=f"ESPN {sport} scoreboard")
+        payload = get_json(url, f"espn_{sport}_sb", max_age_s=age, source=f"ESPN {sport} scoreboard")
+        if age is None and isinstance(payload, dict):
+            evs = payload.get("events") or []
+            stale_past = any(
+                not ((e.get("competitions") or [{}])[0].get("status", {}).get("type", {}).get("completed"))
+                and str((e.get("competitions") or [{}])[0].get("status", {}).get("type", {}).get("name", "")).upper()
+                not in ("STATUS_POSTPONED", "STATUS_CANCELED")
+                for e in evs
+            )
+            if stale_past:
+                payload = get_json(url, f"espn_{sport}_sb", max_age_s=600, source=f"ESPN {sport} scoreboard")
+        return payload
 
     from . import run_cache
     rc = run_cache.active()

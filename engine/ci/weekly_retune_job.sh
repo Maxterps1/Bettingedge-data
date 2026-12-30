@@ -133,6 +133,35 @@ if [ $PUSH -eq 1 ]; then
   fi
 fi
 $PY -c "import json,sys; json.load(open('$STATUS'))" 2>/dev/null || echo "weekly_retune_job: status file is not valid JSON"
+SUMMARY="$BM/history/weekly_retune_summary.txt"
+$PY - "$STATUS" "$SUMMARY" "$BM" <<'PY'
+import json, sys
+from pathlib import Path
+st_path, out_path, bm = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
+d = json.loads(st_path.read_text()) if st_path.exists() else {}
+steps = d.get("steps") or []
+passed = sum(1 for s in steps if s.get("exit") == 0)
+failed = [s.get("step") for s in steps if s.get("exit") != 0]
+status_word = "SUCCEEDED" if d.get("ok") else "FAILED"
+parts = [f"locksAI weekly update ({d.get('asof', '?')}, {d.get('runner', '?')}): {status_word} ({passed}/{len(steps)} steps passed)."]
+if failed:
+    parts.append("Failed steps: " + ", ".join(failed) + ".")
+try:
+    lr = json.loads((bm / "history" / "learned_rules.json").read_text())
+    parts.append(f"Self-learning saved {lr.get('updated')} ({len(lr.get('adopted') or {})} adopted, {len(lr.get('probation') or {})} on probation, {lr.get('n_plays', 0)} plays).")
+except Exception:
+    pass
+try:
+    cal = json.loads((bm / "calibration.json").read_text())
+    nba_inj = (cal.get("nba") or {}).get("injury") or {}
+    if nba_inj:
+        parts.append(f"NBA injury model: {'adopted' if nba_inj.get('adopted') else 'info-only'}.")
+except Exception:
+    pass
+out_path.write_text(" ".join(parts) + "\n")
+print("weekly_retune_job: summary ->", out_path)
+print(out_path.read_text().strip())
+PY
 echo "weekly_retune_job: status -> $STATUS"
 [ -f "reports/retune_${D}.md" ] && cat "reports/retune_${D}.md"
 exit $FAILED

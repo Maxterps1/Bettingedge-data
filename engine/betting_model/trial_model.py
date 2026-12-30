@@ -206,6 +206,8 @@ def apply_margin_trials(sport: str, t: pd.DataFrame, prm: dict) -> pd.DataFrame:
             m = np.where(ok, new, m)
         else:
             b_coef = float(prm.get("trank_weight", c["B"])) if c.get("use_trank_weight") else float(c["B"])
+            if k == "ncaab_three_source_blend":
+                t["proj_margin_light_blend"] = np.where(ok, t["proj_margin_control"].to_numpy(float) + 0.35 * x, t["proj_margin_control"].to_numpy(float))
             m = np.where(ok, m + b_coef * x, m)
         used.append(k)
     t["proj_margin"] = m
@@ -260,7 +262,7 @@ def log_rows(sport: str, t: pd.DataFrame, db: Path | None = None) -> int:
         except Exception:
             pass
         try:  # 2026-12-22 NCAAB totals blend trial: old total (proj_total_control) vs live total, plus the market total
-            for col in ("total_control", "total_trial", "total_line"):
+            for col in ("total_control", "total_trial", "total_line", "margin_light_blend", "p_light_blend"):
                 if col not in {c[1] for c in con.execute("PRAGMA table_info(g)")}:
                     con.execute(f"ALTER TABLE g ADD COLUMN {col} REAL")
         except sqlite3.Error:
@@ -272,6 +274,13 @@ def log_rows(sport: str, t: pd.DataFrame, db: Path | None = None) -> int:
                      float(r.proj_margin_control), _trial_margin(sport, r),
                      float(getattr(r, "p_home_win_control", np.nan)), _trial_prob(sport, r, prm_en),
                      _fl(getattr(r, "spread_home", None)), _fl(getattr(r, "p_ml_home_mkt", None)), now))
+        if sport == "ncaab" and hasattr(r, "proj_margin_light_blend"):
+            mlb = _fl(getattr(r, "proj_margin_light_blend", None))
+            if mlb is not None:
+                from .probability import normal_win_prob
+                from .config import SPORTS as _SP
+                plb = normal_win_prob(mlb, _SP["ncaab"].margin_sigma)
+                con.execute("UPDATE g SET margin_light_blend=?, p_light_blend=? WHERE sport=? AND game_id=?", (mlb, plb, sport, str(r.game_id)))
         if sport in WEATHER_SPORTS and hasattr(r, "proj_total_weather_control"):
             try:  # 2026-12-22 outdoor weather totals trial: control = total without the weather adjustment
                 tc = _fl(getattr(r, "proj_total_weather_control", None))
@@ -316,6 +325,18 @@ def log_rows(sport: str, t: pd.DataFrame, db: Path | None = None) -> int:
         n += 1
     con.commit()
     con.close()
+    if sport == "ncaab":
+        try:
+            from . import ratings_h2h
+            ratings_h2h.log_ncaab_slate(t)
+        except Exception:
+            pass
+    elif sport == "nba":
+        try:
+            from . import nba_context_trials
+            nba_context_trials.log_nba_slate(t)
+        except Exception:
+            pass
     return n
 
 

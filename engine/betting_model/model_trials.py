@@ -109,6 +109,92 @@ def _grade_play(r, g) -> tuple[str | None, float]:
     return ("W", round(win, 3)) if m > 0 else ("L", -1.0)
 
 
+def _tracked_closes() -> dict:
+    """Lookup (sport, game_lower, date, market, toward) -> close fields from tracking.sqlite (loaded once)."""
+    db = ROOT / "history" / "tracking.sqlite"
+    if not db.exists():
+        return {}
+    try:
+        con = sqlite3.connect(db)
+        rows = con.execute(
+            "SELECT sport, game, date, market, toward, close_line, close_price, close_p, clv "
+            "FROM tracked WHERE close_line IS NOT NULL OR close_p IS NOT NULL OR clv IS NOT NULL"
+        ).fetchall()
+        con.close()
+    except Exception:
+        return {}
+    out = {}
+    for sp, gm, d, mk, tw, cl, cp, cpr, clv in rows:
+        key = (str(sp or "").lower(), str(gm or "").lower(), str(d or "")[:10], str(mk or "").lower(), str(tw or "").lower())
+        out[key] = {"close_line": cl, "close_price": cp, "close_p": cpr, "clv": clv}
+    return out
+
+
+def _signal_clv(r, g, tracked_closes: dict) -> tuple[float | None, int | None]:
+    """Return (clv_ev_pct, clv_dir) where clv_dir is +1 better than close, -1 worse, 0 unchanged, None unknown."""
+    from .clv import clv_ev_pct, no_vig_prob, normalize_market
+    mk = normalize_market(r.market)
+    sp = str(r.sport or "").lower()
+    side = str(r.side or "")
+    is_home = side == str(g.home_name)
+    toward = ("over" if side.lower().startswith("o") else "under") if mk == "total" else ("home" if is_home else "away")
+    lv = None if (r.line_value is None or pd.isna(r.line_value)) else float(r.line_value)
+    price = None if (r.price is None or pd.isna(r.price)) else float(r.price)
+
+    # 1. Try closing market fields on the game row g
+    close_line = close_p = close_price = close_opp = None
+    clv_raw = None
+    if mk == "spread":
+        sh = getattr(g, "spread_home", None)
+        if sh is not None and not pd.isna(sh):
+            close_line = float(sh) if is_home else -float(sh)
+            soh, soa = getattr(g, "spread_odds_home", None), getattr(g, "spread_odds_away", None)
+            close_price, close_opp = (soh, soa) if is_home else (soa, soh)
+            p_mkt = getattr(g, "p_spread_home_mkt", None)
+            if p_mkt is not None and not pd.isna(p_mkt):
+                close_p = float(p_mkt) if is_home else (1.0 - float(p_mkt))
+    elif mk == "total":
+        tot = getattr(g, "total", None)
+        if tot is not None and not pd.isna(tot):
+            close_line = float(tot)
+            oo, uo = getattr(g, "over_odds", None), getattr(g, "under_odds", None)
+            close_price, close_opp = (oo, uo) if toward == "over" else (uo, oo)
+            po = getattr(g, "p_over_mkt", None)
+            if po is not None and not pd.isna(po):
+                close_p = float(po) if toward == "over" else (1.0 - float(po))
+    elif mk == "moneyline":
+        ph = getattr(g, "p_ml_home_mkt", None)
+        if ph is None or pd.isna(ph):
+            ph = getattr(g, "p_home", None)
+        if ph is not None and not pd.isna(ph):
+            close_p = float(ph) if is_home else (1.0 - float(ph))
+        else:
+            mh, ma = getattr(g, "ml_home", None), getattr(g, "ml_away", None)
+            p_nv = no_vig_prob(mh, ma) if is_home else no_vig_prob(ma, mh)
+            if p_nv is not None:
+                close_p = p_nv
+
+    # 2. Fallback to tracking.sqlite close if game row had no close
+    if close_line is None and close_p is None:
+        tc = tracked_closes.get((sp, str(r.matchup).lower(), str(r.date)[:10], mk, toward))
+        if tc:
+            close_line, close_price, close_p, clv_raw = tc["close_line"], tc["close_price"], tc["close_p"], tc["clv"]
+
+    ev_pct = clv_ev_pct(mk, sport=sp, toward=toward, line=lv, price=price,
+                        close_line=close_line, close_p=close_p, close_price=close_price,
+                        close_opp_price=close_opp, clv_raw=clv_raw)
+    clv_dir = None
+    if mk == "spread" and lv is not None and close_line is not None:
+        diff = lv - close_line
+        clv_dir = 1 if diff > 1e-9 else (-1 if diff < -1e-9 else 0)
+    elif mk == "total" and lv is not None and close_line is not None:
+        diff = (close_line - lv) if toward == "over" else (lv - close_line)
+        clv_dir = 1 if diff > 1e-9 else (-1 if diff < -1e-9 else 0)
+    elif mk == "moneyline" and ev_pct is not None:
+        clv_dir = 1 if ev_pct > 1e-9 else (-1 if ev_pct < -1e-9 else 0)
+    return ev_pct, clv_dir
+
+
 def grade_signals(db: Path | None = None, today: dt.date | None = None) -> pd.DataFrame:
     from .pick_signals import LOG_DB
     db = db or LOG_DB
@@ -119,6 +205,7 @@ def grade_signals(db: Path | None = None, today: dt.date | None = None) -> pd.Da
     con.close()
     today = today or dt.date.today()
     d = d[d.date < today.isoformat()]
+    tracked_closes = _tracked_closes()
     rows = []
     for sp, x in d.groupby("sport"):
         res = _results(sp, sorted(x.date.unique()))
@@ -132,19 +219,29 @@ def grade_signals(db: Path | None = None, today: dt.date | None = None) -> pd.Da
                 continue
             result, units = _grade_play(r, g)
             if result:
-                rows.append({**r._asdict(), "result": result, "units": units})
+                clv_ev, clv_dir = _signal_clv(r, g, tracked_closes)
+                rows.append({**r._asdict(), "result": result, "units": units, "clv_ev_pct": clv_ev, "clv_dir": clv_dir})
     return pd.DataFrame(rows)
 
 
 def _rec(x: pd.DataFrame) -> dict:
     if x is None or x.empty:
-        return {"plays": 0, "wins": 0, "losses": 0, "pushes": 0, "units": "+0.00", "roi": "", "clv_pct": "", "clv_plays": 0,
-                "units_sized": "", "staked_sized": ""}
+        return {"plays": 0, "wins": 0, "losses": 0, "pushes": 0, "units": "+0.00", "roi": "", "clv_pct": "",
+                "clv_pct_excl_ties": "", "clv_plays": 0, "avg_clv_ev_pct": None, "units_sized": "", "staked_sized": ""}
     w, l, p = int((x.result == "W").sum()), int((x.result == "L").sum()), int((x.result == "P").sum())
     u = float(x.units.sum())
     n = w + l + p
+    clv_ev = pd.to_numeric(x["clv_ev_pct"], errors="coerce").dropna() if "clv_ev_pct" in x.columns else pd.Series(dtype=float)
+    clv_dir = pd.to_numeric(x["clv_dir"], errors="coerce").dropna() if "clv_dir" in x.columns else pd.Series(dtype=float)
+    n_clv = int(len(clv_dir)) if len(clv_dir) else int(len(clv_ev))
+    beat = int((clv_dir > 0).sum()) if len(clv_dir) else int((clv_ev > 0).sum())
+    worse = int((clv_dir < 0).sum()) if len(clv_dir) else int((clv_ev < 0).sum())
     return {"plays": n, "wins": w, "losses": l, "pushes": p, "units": f"{u:+.2f}", "roi": f"{100 * u / n:+.1f}%" if n else "",
-            "clv_pct": "", "clv_plays": 0, "units_sized": "", "staked_sized": ""}
+            "clv_pct": f"{round(100 * beat / n_clv)}%" if n_clv else "",
+            "clv_pct_excl_ties": f"{round(100 * beat / (beat + worse))}%" if (beat + worse) else "",
+            "clv_plays": n_clv,
+            "avg_clv_ev_pct": round(float(clv_ev.mean()), 2) if len(clv_ev) else None,
+            "units_sized": "", "staked_sized": ""}
 
 
 def _roi(rec):
@@ -237,13 +334,17 @@ def items(today: dt.date | None = None, write_state: bool = True) -> list[dict]:
                 elif st == "trial" and key in EARLY_REVIEW_KEYS and trec["plays"] >= EARLY_REVIEW_MIN_PLAYS and a is not None and a < 0:
                     prev_entry = dict(state.get(key) or {})
                     if not prev_entry.get("review_30"):
+                        clv_part = (f", avg CLV {trec['avg_clv_ev_pct']:+.2f}% EV (better than close {trec['clv_pct_excl_ties'] or trec['clv_pct'] or 'n/a'}, n={trec['clv_plays']})"
+                                    if trec.get("avg_clv_ev_pct") is not None else "")
                         msg = (f"30-play review ({label}): still negative at {trec['roi']} ({trec['units']}u over "
-                               f"{trec['plays']} plays vs {crec['roi'] or 'n/a'} control over {crec['plays']} plays). "
+                               f"{trec['plays']} plays vs {crec['roi'] or 'n/a'} control over {crec['plays']} plays{clv_part}). "
                                f"Auto-rollback threshold stays at {MIN_PLAYS} plays.")
                         prev_entry.setdefault("status", "trial")
                         prev_entry["review_30"] = {"flagged_at": today_iso, "plays": trec["plays"], "roi": trec["roi"],
                                                    "units": trec["units"], "control_roi": crec["roi"],
-                                                   "control_plays": crec["plays"], "message": msg}
+                                                   "control_plays": crec["plays"], "avg_clv_ev_pct": trec.get("avg_clv_ev_pct"),
+                                                   "clv_pct_excl_ties": trec.get("clv_pct_excl_ties"), "clv_plays": trec.get("clv_plays"),
+                                                   "message": msg}
                         state[key] = prev_entry
                         changed = True
                         extra["_review_alert"] = {"kind": "review_30", "flagged_at": today_iso, "is_new": True, "message": msg}
@@ -261,8 +362,9 @@ def items(today: dt.date | None = None, write_state: bool = True) -> list[dict]:
         # daily top 4: old ranking vs trial ranking
         top_c = gs[gs.rank_control <= 4]
         top_t = gs[gs.rank_trial <= 4]
-        out.append({"key": "trial_ranking_top4", "label": "Daily top 4 by the trial ranking vs the old ranking", "status": "trial",
-                    "started": SINCE, "control": "top 4 by EV (old ranking)", "rule": "tracking only",
+        out.append({"key": "trial_ranking_top4", "label": "Daily top 4 by the trial ranking vs the old ranking", "status": "tracking only",
+                    "started": SINCE, "control": "top 4 by EV (old ranking)",
+                    "rule": "tracking only (does not reorder live picks until it beats the old ranking)",
                     "evidence": "every candidate both rankings saw, graded at its logged line and price",
                     "control_rec": _rec(top_c), "trial_rec": _rec(top_t)})
     if write_state and changed:
@@ -544,3 +646,114 @@ def btv_injuries_item(write_state: bool = True) -> dict:
                     f"injury-affected games, its margin error is worse by {BTV_MAE_TOL:g}+ points or its log loss is worse "
                     f"by {BTV_LL_TOL:g}+",
             "evidence": ev, **{k: v for k, v in r.items() if k not in ("games", "logged")}, "games": r.get("games", 0)}
+
+
+# ------------------------------------------------------------------ NCAAB lighter rating blend (tracking only, 2026-12-29)
+LIGHT_BLEND_KEY = "ncaab_light_blend"
+LIGHT_BLEND_SINCE = "2026-12-29"
+
+
+def grade_light_blend(db: Path | None = None) -> dict:
+    """Grade tracking-only lighter NCAAB rating blend (0.35x weight) vs old BartTorvik control."""
+    from .trial_model import LOG_DB
+    db = db or LOG_DB
+    if not Path(db).exists():
+        return {"games": 0}
+    con = sqlite3.connect(db)
+    cols = {c[1] for c in con.execute("PRAGMA table_info(g)")}
+    if "margin_light_blend" not in cols:
+        con.close()
+        return {"games": 0}
+    d = pd.read_sql("SELECT * FROM g WHERE sport='ncaab' AND margin_light_blend IS NOT NULL", con)
+    con.close()
+    if d.empty:
+        return {"games": 0}
+    res = _results("ncaab", sorted(d.date.unique()))
+    if res.empty:
+        return {"games": 0}
+    x = d.merge(res[["game_id", "home_score", "away_score"]], on="game_id")
+    if x.empty:
+        return {"games": 0}
+    y = (x.home_score > x.away_score).to_numpy(float)
+    act = (x.home_score - x.away_score).to_numpy(float)
+    return {
+        "games": int(len(x)),
+        "logloss_control": round(_ll(x.p_control, y), 4),
+        "logloss_trial": round(_ll(x.p_light_blend, y), 4),
+        "margin_mae_control": round(float(np.mean(np.abs(act - x.margin_control))), 2),
+        "margin_mae_trial": round(float(np.mean(np.abs(act - x.margin_light_blend))), 2),
+    }
+
+
+def light_blend_item() -> dict:
+    g = grade_light_blend()
+    it = {
+        "key": LIGHT_BLEND_KEY,
+        "label": "NCAAB lighter multi-source rating blend (0.35x weight; tracking only)",
+        "status": "tracking only",
+        "started": LIGHT_BLEND_SINCE,
+        "control": "old model (BartTorvik T-Rank primary) and full 0.75x blend",
+        "rule": "tracking only: compare at 150+ graded games alongside the full blend; never changes live picks",
+        "evidence": "Dec 22-28 review: smaller secondary weights outperformed the 0.75x blend on the same days",
+    }
+    if g.get("games"):
+        it["live_test"] = g
+    return it
+
+
+# ------------------------------------------------------------------ NCAAB BartTorvik player injuries 0.5x light weight (tracking only, 2026-12-29)
+BTV_LIGHT_KEY = "ncaab_btv_injuries_light"
+BTV_LIGHT_SINCE = "2026-12-29"
+
+
+def grade_btv_injuries_light(db: Path | None = None) -> dict:
+    """Grade 0.50x weight on BartTorvik NCAAB player injuries vs 0.0x control (tracking only)."""
+    from .trial_model import LOG_DB
+    db = db or LOG_DB
+    if not Path(db).exists():
+        return {"games": 0}
+    con = sqlite3.connect(db)
+    cols = {c[1] for c in con.execute("PRAGMA table_info(g)")}
+    if not {"btv_margin_control", "btv_margin_trial"}.issubset(cols):
+        con.close()
+        return {"games": 0}
+    d = pd.read_sql("SELECT * FROM g WHERE sport='ncaab' AND btv_margin_control IS NOT NULL AND btv_margin_trial IS NOT NULL", con)
+    con.close()
+    if d.empty:
+        return {"games": 0}
+    res = _results("ncaab", sorted(d.date.unique()))
+    if res.empty:
+        return {"games": 0}
+    x = d.merge(res[["game_id", "home_score", "away_score"]], on="game_id")
+    if x.empty:
+        return {"games": 0}
+    from math import erf, sqrt
+    sig = 11.0
+    p_fn = lambda arr: np.array([0.5 * (1 + erf(float(v) / (sig * sqrt(2)))) for v in arr])
+    y = (x.home_score > x.away_score).to_numpy(float)
+    act = (x.home_score - x.away_score).to_numpy(float)
+    mc = x.btv_margin_control.to_numpy(float)
+    ml = mc + 0.50 * (x.btv_margin_trial.to_numpy(float) - mc)
+    return {
+        "games": int(len(x)),
+        "logloss_control": round(_ll(p_fn(mc), y), 4),
+        "logloss_trial": round(_ll(p_fn(ml), y), 4),
+        "margin_mae_control": round(float(np.mean(np.abs(act - mc))), 2),
+        "margin_mae_trial": round(float(np.mean(np.abs(act - ml))), 2),
+    }
+
+
+def btv_injuries_light_item() -> dict:
+    g = grade_btv_injuries_light()
+    it = {
+        "key": BTV_LIGHT_KEY,
+        "label": "NCAAB BartTorvik player injuries at 0.50x weight (tracking only)",
+        "status": "tracking only",
+        "started": BTV_LIGHT_SINCE,
+        "control": "previous injury adjustment (0x) and full 1.0x BartTorvik player injury trial",
+        "rule": "tracking only: compare at 150+ graded games alongside full 1.0x weight; never changes live picks",
+        "evidence": "Dec 29 retest (102 games): 0.50x cut log-loss drag in half (0.2849 vs 0.2854 at 1.0x, ctrl 0.2844) while keeping MAE gain (8.57 vs 8.58)",
+    }
+    if g.get("games"):
+        it["live_test"] = g
+    return it

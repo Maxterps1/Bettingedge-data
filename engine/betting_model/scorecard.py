@@ -53,9 +53,16 @@ def _rec(rows: list[dict]) -> dict:
     n = w + l + p
     clv_rows = [r for r in rows if r.get("clv") is not None]
     beat = sum(float(r["clv"]) > 0 for r in clv_rows)
+    worse = sum(float(r["clv"]) < 0 for r in clv_rows)
+    ties = sum(float(r["clv"]) == 0 for r in clv_rows)
+    from .clv import row_clv_ev_pct
+    ev_pcts = [v for v in (row_clv_ev_pct(r) for r in rows) if v is not None]
     sized = [r for r in rows if r.get("stake") is not None]
     out = {"plays": n, "wins": w, "losses": l, "pushes": p, "units": _sign(u), "roi": _sign(100 * u / n, True) if n else "",
            "clv_pct": f"{round(100 * beat / len(clv_rows))}%" if clv_rows else "", "clv_plays": len(clv_rows),
+           "clv_pct_excl_ties": f"{round(100 * beat / (beat + worse))}%" if (beat + worse) else "",
+           "clv_unchanged": ties,
+           "avg_clv_ev_pct": round(sum(ev_pcts) / len(ev_pcts), 2) if ev_pcts else None,
            "units_sized": "", "staked_sized": ""}
     if sized:
         out["units_sized"] = _sign(sum(float(r["units"] or 0) * r["stake"] for r in sized))

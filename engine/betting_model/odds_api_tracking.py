@@ -116,6 +116,73 @@ def _pacific_day(start) -> str | None:
     return t.astimezone(ZoneInfo("America/Los_Angeles")).date().isoformat() if t else None
 
 
+def _match_pinnacle_game(row: dict, gs: list[dict]):
+    from .odds_api_lines import sim
+    sport = str(row.get("sport") or "").lower()
+    parts = str(row.get("game") or "").replace(" @ ", " at ").split(" at ")
+    if len(parts) != 2:
+        return None
+    away, home = parts[0].strip(), parts[1].strip()
+    day = str(row.get("date") or "")[:10]
+    if day:
+        try:
+            day = dt.date.fromisoformat(day).isoformat()
+        except ValueError:
+            return None
+    best = None
+    for g in gs:
+        if g["sport"] != sport or "pinnacle_close" not in g:
+            continue
+        if day and _pacific_day(str(g.get("start") or "")) != day:
+            continue
+        s1 = sim(g["home"], home) + sim(g["away"], away)
+        s2 = sim(g["home"], away) + sim(g["away"], home)
+        s, sw = (s1, False) if s1 >= s2 else (s2, True)
+        if s >= 1.7 and (best is None or s > best[0]):
+            best = (s, g, sw)
+    return best
+
+
+def play_clv_pct(row: dict, gs: list[dict]) -> float | None:
+    """Unified percent CLV (EV % vs Pinnacle no-vig closing line) for spreads, totals, and moneylines."""
+    from .clv import clv_ev_pct, no_vig_prob
+    best = _match_pinnacle_game(row, gs)
+    if best is None:
+        return None
+    _, g, sw = best
+    pc = g["pinnacle_close"]
+    mk, tw = str(row.get("market") or "").lower(), str(row.get("toward") or "").lower()
+    sp = str(row.get("sport") or "").lower()
+    price = _am(row.get("price"))
+    try:
+        line = float(row.get("line")) if row.get("line") is not None else None
+    except (TypeError, ValueError):
+        line = None
+    if mk in ("spread", "puck line", "puckline", "run line") and line is not None and pc.get("spread_home") is not None:
+        sh = float(pc["spread_home"]) * (-1 if sw else 1)
+        close_side = sh if tw == "home" else -sh
+        sh_o, sa_o = pc.get("spread_odds_home"), pc.get("spread_odds_away")
+        if sw:
+            sh_o, sa_o = sa_o, sh_o
+        p_side = no_vig_prob(sh_o, sa_o) if tw == "home" else no_vig_prob(sa_o, sh_o)
+        return clv_ev_pct("spread", sport=sp, toward=tw, line=line, price=price, close_line=close_side, close_p=p_side)
+    if mk == "total" and line is not None and pc.get("total") is not None:
+        t = float(pc["total"])
+        over = tw.startswith("o")
+        p_side = no_vig_prob(pc.get("over_odds"), pc.get("under_odds")) if over else no_vig_prob(pc.get("under_odds"), pc.get("over_odds"))
+        return clv_ev_pct("total", sport=sp, toward=tw, line=line, price=price, close_line=t, close_p=p_side)
+    if mk == "moneyline":
+        mh, ma = _am(pc.get("ml_home")), _am(pc.get("ml_away"))
+        if mh is None or ma is None or price is None:
+            return None
+        ph = _imp(mh) / (_imp(mh) + _imp(ma))
+        if sw:
+            ph = 1.0 - ph
+        p = ph if tw == "home" else 1.0 - ph
+        return clv_ev_pct("moneyline", sport=sp, toward=tw, price=price, close_p=p)
+    return None
+
+
 def play_clv(row: dict, gs: list[dict]) -> float | None:
     """CLV of one graded play vs the Pinnacle close (points; moneyline in %)."""
     from .odds_api_lines import sim
@@ -190,7 +257,7 @@ def record(db: Path | None = None, out: Path | None = None, plays: list[dict] | 
             clv_rows.append({"date": r.get("date"), "sport": r.get("sport"), "game": r.get("game"),
                              "market": r.get("market"), "toward": r.get("toward"), "line": r.get("line"),
                              "price": r.get("price"), "result": r.get("result"), "consensus_clv": r.get("clv"),
-                             "clv_vs_pinnacle_close": c})
+                             "clv_vs_pinnacle_close": c, "clv_ev_pct_vs_pinnacle_close": play_clv_pct(r, gs)})
     pts = [x["clv_vs_pinnacle_close"] for x in clv_rows if str(x["market"]).lower() != "moneyline"]
     doc = {
         "updated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -202,6 +269,7 @@ def record(db: Path | None = None, out: Path | None = None, plays: list[dict] | 
         "games_with_2plus_snapshots": sum(1 for g in gs if g.get("snapshots", 0) >= 2),
         "graded_plays_with_pinnacle_close": len(clv_rows),
         "avg_spread_total_clv_vs_pinnacle_close": round(sum(pts) / len(pts), 2) if pts else None,
+        "avg_clv_ev_pct_vs_pinnacle_close": (round(sum(x["clv_ev_pct_vs_pinnacle_close"] for x in clv_rows if x.get("clv_ev_pct_vs_pinnacle_close") is not None) / max(1, sum(1 for x in clv_rows if x.get("clv_ev_pct_vs_pinnacle_close") is not None)), 2) if any(x.get("clv_ev_pct_vs_pinnacle_close") is not None for x in clv_rows) else None),
         "plays": clv_rows,
         "game_rows": gs,
     }

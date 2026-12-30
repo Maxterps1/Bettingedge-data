@@ -251,6 +251,9 @@ def test_early_picks_empty_card_when_nothing_passes(monkeypatch):
 
 
 def test_early_picks_one_pick_per_game(monkeypatch):
+    from betting_model import trials as _trials
+    _orig = _trials.is_live
+    monkeypatch.setattr(_trials, "is_live", lambda k: False if k == "totals_tracking_only" else _orig(k))
     a = _gated("Away U at Home U", BENCH, sport="NCAAB")
     b = _gated("Away U at Home U", BENCH, sport="NCAAB", market="total", side="Over", line_value=143.5, line="143.5")
     monkeypatch.setattr(bb, "build_candidates", lambda *a_, **k: ([a, b], [], []))
@@ -301,7 +304,10 @@ def test_value_alert_gates():
     assert ba.value_alerts([base], qf, NOW, s, ob2, ok_gd) == [] and "books" in s[0][1]
 
 
-def test_playbook_alert_gates():
+def test_playbook_alert_gates(monkeypatch):
+    from betting_model import trials as _trials
+    _orig = _trials.is_live
+    monkeypatch.setattr(_trials, "is_live", lambda k: False if k == "totals_tracking_only" else _orig(k))
     mv = {"sport": "NBA", "game": "Away U at Home U", "market": "total", "from": "143.5", "to": "143", "change": "-0.5 points toward the under",
           "why": "sharp money", "tip_time": "2026-12-08T16:00-08:00", "detected_at": ""}
     rows = [{"sport": "NBA", "type": "total move, all", "samples": 400, "follow_win_pct": "40%"},]

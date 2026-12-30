@@ -58,7 +58,9 @@ def lessons(summ: dict, pb: list[dict], recal: dict, inj: dict) -> list[str]:
     else:
         L.append(f"Settled daily picks + flagged plays {r['wins']}-{r['losses']}-{r['pushes']}, {r['units']} units. Under 300 plays this is mostly noise.")
     if summ.get("clv_avg"):
-        L.append(f"Average closing line value by bet type: {summ['clv_avg']}, over {summ['clv_samples']} daily picks and flagged plays. " + (summ.get("clv_rate_note", "") + " " if summ.get("clv_rate_note") else "") + "Beating the close is the best early sign of an edge.")
+        _ev = summ.get("clv_ev_pct") or {}
+        _ev_txt = f" Unified EV vs no-vig close: {_ev['average']:+.2f}% ({_ev['plays']} plays; unchanged -110 is -4.55%)." if _ev.get("average") is not None else ""
+        L.append(f"Average closing line value by bet type: {summ['clv_avg']}, over {summ['clv_samples']} daily picks and flagged plays.{_ev_txt} " + (summ.get("clv_rate_note", "") + " " if summ.get("clv_rate_note") else "") + "Getting a better number than the close is the best early sign of an edge.")
     if "over 0 months" not in str(recal.get("text", "")):
         L.append(recal.get("text", ""))
     try:  # weekly walk-forward self-learning (betting_model/learn.py): adopted / probation / rejected rules
@@ -117,7 +119,8 @@ def record_label(summ: dict) -> str:
     n = r["wins"] + r["losses"] + r["pushes"]
     txt = f"Daily picks + flagged plays only: {n} settled plays since tracking began Dec 3, 2026."
     if summ.get("overlap_plays"):
-        txt += f" {summ['overlap_plays']} flagged play bets the same side as a daily pick, so it appears in both lists."
+        n_ov = int(summ["overlap_plays"])
+        txt += f" {n_ov} flagged {'play bets' if n_ov == 1 else 'plays bet'} the same side as a daily pick, so {'it appears' if n_ov == 1 else 'they appear'} in both lists."
     txt += " Move and opening-line signals are alerts, not bets, and bet alerts have their own record; neither is in this record. Totals leans are unproven and tracked on their own too."
     return _clean(txt)
 
@@ -153,6 +156,41 @@ def _select_recent(rows: list[dict], cap: int = RECENT_CAP) -> list[dict]:
             break
     chosen.sort(key=lambda r: r.get("date", ""), reverse=True)
     return chosen
+
+
+def build_props_under_split() -> dict:
+    """Split settled props_under_lean results by real posted price vs assumed -110 price."""
+    import sqlite3
+    db = ROOT / "history" / "tracking.sqlite"
+    empty = {"plays": 0, "wins": 0, "losses": 0, "pushes": 0, "units": "+0.00", "roi": "+0.0%"}
+    out = {"real_price": dict(empty), "assumed_minus110": dict(empty),
+           "note": "Player props Unders split by real posted Under price vs assumed -110 price (tracking only)."}
+    if not db.exists():
+        return out
+    try:
+        con = sqlite3.connect(db)
+        rows = con.execute(
+            "SELECT result, units, tags FROM tracked WHERE source='props_under_lean' AND result IN ('W', 'L', 'P')"
+        ).fetchall()
+        con.close()
+    except Exception:
+        return out
+    buckets = {"real_price": [], "assumed_minus110": []}
+    for res, u, tg in rows:
+        try:
+            pa = bool(json.loads(tg or "{}").get("price_assumed"))
+        except Exception:
+            pa = False
+        buckets["assumed_minus110" if pa else "real_price"].append((res, float(u or 0.0)))
+    for k, items in buckets.items():
+        w = sum(1 for r, _ in items if r == "W")
+        l = sum(1 for r, _ in items if r == "L")
+        p = sum(1 for r, _ in items if r == "P")
+        n = w + l + p
+        u = sum(val for _, val in items)
+        out[k] = {"plays": n, "wins": w, "losses": l, "pushes": p,
+                  "units": f"{u:+.2f}", "roi": f"{100.0 * u / n:+.1f}%" if n else "+0.0%"}
+    return out
 
 
 def build_market_groups() -> dict:
@@ -247,6 +285,20 @@ def build_results(today: dt.date) -> tuple[dict, dict]:
     except Exception:
         pass
     doc["clv_breakdown"] = summ.get("clv_breakdown", {})
+    doc["clv_ev_pct"] = summ.get("clv_ev_pct", {})
+    doc["props_under_split"] = build_props_under_split()
+    doc["overlap"] = {
+        "daily_and_flagged_same_side": int(summ.get("overlap_plays") or 0),
+        "note": (f"{int(summ.get('overlap_plays') or 0)} flagged plays bet the same side as a daily pick and appear in both lists; "
+                 "overall record combines both lists."),
+    }
+    try:
+        from . import integrity as _integ
+        _uw = _integ.check_warnings()
+        if _uw:
+            doc["warnings"] = _uw
+    except Exception:
+        pass
     return doc, {"summary": summ, "recal": recal, "n_live_moves": n_live, "playbook": pb}
 
 
@@ -406,7 +458,7 @@ def next_improvements() -> list[str]:
 
 PROPS_FEED_CAP = 1500         # player_props.json row cap (300 before Dec 22 2026: today + tomorrow + started games)
 PROPS_CARRY_MAX_AGE_H = 8      # a posted line from the last published update this recent may be carried over
-PROPS_NOLINE_PER_GAME = 2      # games with no posted prop line at all: keep this many projection-only rows
+PROPS_NOLINE_PER_GAME = 0      # hide props with no line posted (owner prefers empty/line-less rows hidden)
 
 
 def carry_prop_lines(entries: list[dict], old_doc: dict | None, now: dt.datetime | None = None,

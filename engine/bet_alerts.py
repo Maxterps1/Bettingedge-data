@@ -307,6 +307,14 @@ def playbook_alerts(moves: list[dict], rows: list[dict], odds_by: dict, quote_fn
         if mv["market"] == "moneyline":
             skipped.append((label, "moneyline moves are not alert-eligible under rule (a)"))
             continue
+        if mv["market"] == "total":
+            try:
+                from betting_model import trials as _tr
+                if _tr.is_live("totals_tracking_only"):
+                    skipped.append((label, "game totals are tracking only (live trial)"))
+                    continue
+            except Exception:
+                pass
         tip = _tip(mv["tip_time"])
         if tip is None or tip <= now:
             skipped.append((label, "game started or no tip time"))
@@ -382,15 +390,24 @@ def playbook_alerts(moves: list[dict], rows: list[dict], odds_by: dict, quote_fn
 
 
 def agreeing_only(alerts: list[dict], skipped: list) -> list[dict]:
-    """Owner rule (2026-12-08): only alert on moves locksAI agrees with. A playbook alert needs a locksAI model
-    probability for that exact side and number that beats the no-vig market probability; no model view = no alert."""
+    """Owner rule (2026-12-08, tightened 2026-12-29): only alert on moves locksAI agrees with AND that have
+    positive expected value at the offered price (model win prob beats both the no-vig market and the price break-even)."""
+    from betting_model.odds import expected_value
     out = []
     for a in alerts:
         mp, mk = a.get("model_prob"), a.get("market_prob")
+        price = None
+        try:
+            price = float(str(a.get("price", "")).replace("+", ""))
+        except (TypeError, ValueError):
+            price = None
         if mp is None:
             skipped.append((a["game"], "no locksAI projection for that side and number (model agreement required)"))
         elif mk is not None and mp <= mk:
             skipped.append((a["game"], f"locksAI disagrees with the move ({100 * mp:.1f}% vs {100 * mk:.1f}% no-vig market)"))
+        elif price is not None and abs(price) >= 100 and expected_value(float(mp), price) <= 0:
+            be = _breakeven_pct(price)
+            skipped.append((a["game"], f"model {100 * mp:.1f}% does not beat the break-even of {price:+.0f} ({be:.1f}%)"))
         else:
             out.append(a)
     return out
@@ -414,6 +431,14 @@ def value_alerts(cands: list[dict], quote_fn, now: dt.datetime, skipped: list, o
         t = _teams(label)
         away, home = t
         mk = r["market"] if r["market"] != "puck line" else "spread"
+        if mk == "total":
+            try:
+                from betting_model import trials as _tr
+                if _tr.is_live("totals_tracking_only"):
+                    skipped.append((label, "game totals are tracking only (live trial)"))
+                    continue
+            except Exception:
+                pass
         why_rng = range_split_reason(odds_by.get(_norm(label)), r.get("sport_up", ""), mk)
         if why_rng:
             skipped.append((label, why_rng))
@@ -548,79 +573,3 @@ def run(repo: Path = REPO, now: dt.datetime | None = None, dry: bool = False, of
 
     def default_quotes(sport, d, home, away):
         k = (sport.lower(), d)
-        if k not in cache:
-            try:
-                cache[k] = an_quotes(sport, d, now.date()) if not offline else []
-            except Exception as e:
-                print(f"quotes failed {k}: {e!r}")
-                cache[k] = []
-        return find_quote_game(cache[k], home, away)
-
-    qf = quote_fn or default_quotes
-
-    def model_fn(mv, toward, line):
-        g = games_by.get(_norm(mv["game"]))
-        odds = odds_by.get(_norm(mv["game"]))
-        if not g or not odds or mv["market"] == "moneyline":
-            return None
-        try:
-            from betting_model.model import load_params
-            rows, _ = best_bets.feed_rows(mv["sport"].lower(), g, odds, load_params(mv["sport"].lower()))
-        except Exception:
-            return None
-        side = mv["home"] if toward == "home" else mv["away"] if toward in ("home", "away") else toward.capitalize()
-        r = next((x for x in rows if x["market"] in (mv["market"], "puck line") and str(x["side"]) == side
-                  and abs(float(x["line_value"]) - line) < 1e-9), None)
-        return float(r["p_model_raw"]) if r is not None else None
-
-    skipped: list = []
-    moves = (docs.get("moves") or {}).get("moves", [])
-    gate_data = {"injuries_by": {_norm(g["game"]): g for g in (docs.get("injuries") or {}).get("games", [])},
-                 "inj_age_h": pick_gates.injuries_age_hours(docs, now.astimezone(dt.timezone.utc))}
-    alerts = agreeing_only(playbook_alerts(moves, pb, odds_by, qf, now, skipped, model_fn, gate_data), skipped)
-    if model_run is None:
-        model_run = best_bets.load_model_run(now)
-    cands, _, _ = best_bets.build_candidates(docs, model_run, now, min_ev=MIN_EV)
-    alerts += value_alerts(cands, qf, now, skipped, odds_by, gate_data)
-    # one bet per game and market: keep the first (playbook rows come first), then dedupe against state
-    seen, uniq = set(), []
-    for a in alerts:
-        if a["id"] not in seen:
-            seen.add(a["id"])
-            uniq.append(a)
-    state, log = _load(STATE_FILE, {}), _load(LOG_FILE, {})
-    state = {k: v for k, v in state.items() if k[:10] >= (now.date() - dt.timedelta(days=3)).isoformat()}
-    new = dedupe(uniq, state, log)
-    rows = open_alerts(log, now)
-    doc = {"generated_at": now.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-           "alerts": [public_view(a) for a in new]}
-    if not dry:
-        ALERTS.mkdir(exist_ok=True)
-        NEW_FILE.write_text(json.dumps(doc, indent=2) + "\n")
-        STATE_FILE.write_text(json.dumps(state, indent=2) + "\n")
-        LOG_FILE.write_text(json.dumps(log, indent=2) + "\n")
-        if results:
-            write_open_to_results(repo, rows)
-    return {"new": new, "open": rows, "skipped": skipped, "doc": doc}
-
-
-def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--repo", default=str(REPO))
-    ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--offline", action="store_true")
-    ap.add_argument("--no-results", action="store_true")
-    ap.add_argument("-v", "--verbose", action="store_true")
-    a = ap.parse_args(argv)
-    res = run(Path(a.repo), dry=a.dry_run, offline=a.offline, results=not a.no_results)
-    print(f"bet alerts: {len(res['new'])} new, {len(res['open'])} open, {len(res['skipped'])} candidates skipped")
-    for x in res["new"]:
-        print(f"  NEW {x['sport']} {x['game']}: {x['bet']} {_price_txt(x['price'])} {x['book']} [{x['confidence']}] {x['reason']}")
-    if a.verbose:
-        for g, why in res["skipped"]:
-            print(f"  skip {g}: {why}")
-    return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())

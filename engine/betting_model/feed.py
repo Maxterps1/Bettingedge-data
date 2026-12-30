@@ -23,7 +23,7 @@ SPORT_LABEL = {"nba": "NBA", "nhl": "NHL", "ncaab": "NCAAB", "nfl": "NFL", "ncaa
 
 PICK_KEYS = ["sport", "game", "tip_time", "pick", "line", "price", "book", "checked_at", "confidence", "edge", "reasoning", "risk"]
 PICK_OPTIONAL = ["units", "sharp_signal", "bet_timing", "trial_features", "signal_notes", "recommended_units", "staking_note"]   # 2026-12-15/16: optional, after PICK_KEYS, in this order (PICKS_FORMAT.md)
-RESULTS_OPTIONAL = ("scorecard", "trials", "model_compare", "timing_guide", "market_study", "calibration", "pinnacle_anchor", "clv_scorecard", "market_groups", "clv_breakdown")            # 2026-12-15: optional trailing results.json keys (PICKS_FORMAT.md)
+RESULTS_OPTIONAL = ("scorecard", "trials", "model_compare", "timing_guide", "market_study", "calibration", "pinnacle_anchor", "clv_scorecard", "market_groups", "clv_breakdown", "clv_ev_pct", "overlap", "warnings", "props_under_split")            # 2026-12-15: optional trailing results.json keys (PICKS_FORMAT.md)
 PREGAME_KEYS = ["date", "sport", "game", "pick", "tip_time", "status", "reason", "checked_at"]
 FLAG_KEYS = ["sport", "game", "model_line", "market_line", "gap", "note"]
 GAME_KEYS = ["sport", "game", "tip_time", "locksai_margin", "locksai_total", "locksai_win_prob_home",
@@ -1127,6 +1127,7 @@ RESULTS_BASE_KEYS = ["updated_at", "record", "last7", "by_sport", "clv_avg", "re
 RESULTS_NEW_KEYS = ["record_label", "records"]
 RESULTS_ALERT_KEY = ["open_bet_alerts"]
 SCORE_KEYS = ["plays", "wins", "losses", "pushes", "units", "roi", "clv_pct", "clv_plays", "units_sized", "staked_sized"]
+SCORE_OPTIONAL = ("clv_pct_excl_ties", "clv_unchanged", "avg_clv_ev_pct")
 OPEN_ALERT_KEYS = ["sport", "game", "tip_time", "bet", "line", "price", "book", "reason", "confidence", "alerted_at"]
 RECORD_CATEGORIES = ("daily_picks", "flagged_plays", "move_signals", "opening_value_signals", "bet_alerts", "totals_leans")
 CAT_KEYS = ["label", "plays", "wins", "losses", "pushes", "units", "roi", "last7"]
@@ -1217,7 +1218,8 @@ def validate_extra(name: str, doc: dict) -> list[str]:
                 _check(list(v) == ["label", "status", "status_note", "combined", "by_sport"], f"results.scorecard.{c} keys", e)
                 _check(v.get("status") in ("picks", "tracking only", "trial"), f"results.scorecard.{c}.status", e)
                 for s, rr in [("combined", v.get("combined") or {})] + list((v.get("by_sport") or {}).items()):
-                    _strs(rr, SCORE_KEYS, f"results.scorecard.{c}.{s}", e, ints=("plays", "wins", "losses", "pushes", "clv_plays"))
+                    base_rr = {k: val for k, val in (rr or {}).items() if k not in SCORE_OPTIONAL}
+                    _strs(base_rr, SCORE_KEYS, f"results.scorecard.{c}.{s}", e, ints=("plays", "wins", "losses", "pushes", "clv_plays"))
         if "calibration" in doc:
             _cal = doc["calibration"]
             _check(isinstance(_cal, dict) and isinstance(_cal.get("sports"), dict) and _is_plain(_cal.get("note"))

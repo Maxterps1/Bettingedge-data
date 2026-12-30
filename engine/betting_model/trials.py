@@ -32,6 +32,10 @@ ALERT_KEEP_DAYS = 2
 
 def _persist_alerts(new_alerts: list[dict], today_d: dt.date, write_state: bool = True) -> list[dict]:
     """Keep trial alerts durable for ALERT_KEEP_DAYS days so hourly runs cannot consume an alert before nightly sees it."""
+    import os as _os
+    if _os.environ.get("PYTEST_CURRENT_TEST") and ALERTS_FILE == ROOT / "history" / "trial_alerts.json":
+        write_state = False
+    st_now = load_state()
     saved: list[dict] = []
     try:
         if ALERTS_FILE.exists():
@@ -47,6 +51,15 @@ def _persist_alerts(new_alerts: list[dict], today_d: dt.date, write_state: bool 
             age = (today_d - dt.date.fromisoformat(at[:10])).days
         except ValueError:
             age = 0
+        # Drop stale rollback alerts when trials_state already recorded that rollback more than ALERT_KEEP_DAYS ago
+        if a.get("kind") == "rollback":
+            rec_at = str((st_now.get(str(a.get("key", ""))) or {}).get("at") or "")[:10]
+            if rec_at:
+                try:
+                    if (today_d - dt.date.fromisoformat(rec_at)).days > ALERT_KEEP_DAYS:
+                        continue
+                except ValueError:
+                    pass
         if 0 <= age <= ALERT_KEEP_DAYS:
             k = (str(a.get("key", "")), str(a.get("kind", "")), at[:10])
             merged[k] = dict(a, at=at[:10])
@@ -81,20 +94,25 @@ TRIALS = {
                      "rule": "rolled back to no parlay (singles only) if after 30 graded parlays it is down 25%+",
                      "evidence": "no graded history yet; fewer legs cut the house edge the bettor pays"},
     "sport_market_gates": {"label": "Pick checks for each sport and bet type (tight totals/NFL, soft-market NCAAB/NHL/underdog MLs)",
-                           "control": "the same pick checks for every sport and bet type (4% NCAAB bar, no MLs on card)",
+                           "control": "saved decisions of the old learned checks (4% NCAAB edge bar; includes moneylines)",
                            "rule": f"rolled back if, after {MIN_PLAYS}+ kept plays since {SINCE}, the return for the trial checks trails the previous checks by {ROLLBACK_ROI_GAP:g}+ points",
                            "evidence": "Dec 3-21 graded plays: NCAAB underdog MLs +19.5% ROI (68% CLV), NBA underdog MLs +52.2% ROI, NHL MLs 57% CLV, while NCAAB totals lost -44.4% ROI (15% CLV) and NFL went 0-5; owner-approved trial Dec 21, 2026"},
+    "totals_tracking_only": {"label": "Game totals set to tracking only (excluded from daily card, parlay, and bet alerts)",
+                             "started": ML_CARD_SINCE,
+                             "control": "allow game totals on the daily card, parlay, and bet alerts",
+                             "rule": f"rolled back if, after {ML_CARD_MIN_PLAYS}+ graded tracked game totals since {ML_CARD_SINCE}, their ROI is positive and beats non-total plays by {ROLLBACK_ROI_GAP:g}+ points",
+                             "evidence": "Dec 3-29 flagged totals: 8-15 (-7.36u, -32.0% ROI, -0.59 pts CLV); tracked total unders -7.2% over 146; background tracking and NCAAB totals blend stay on"},
     "daily_card_moneylines": {"label": "Moneylines on the daily card (any sport, when they pass every check)",
                               "started": ML_CARD_SINCE,
-                              "control": "spreads and totals only on the daily card",
+                              "control": "spreads only on the daily card (game totals are tracking only)",
                               "rule": (f"rolled back automatically if, after {ML_CARD_MIN_PLAYS}+ graded moneyline daily picks since {ML_CARD_SINCE}, "
                                        f"their return is negative and trails the spreads/totals daily card by {ML_CARD_ROI_GAP:g}+ points "
                                        f"(or is {ML_CARD_MIN_ROI:g}% or worse while beating the close under 50% of the time)"),
                               "evidence": "Dec 15-29 graded flagged moneylines: +14.07u over 71 plays (+19.8% ROI, 58% CLV); all-time Dec 3-29: +12.44u over 112 plays (+11.1% ROI, 61% CLV); owner-approved live trial Dec 29, 2026"},
     "ml_underdog_cap_200": {"label": "Cap daily-card moneyline underdogs at +200 (keep -500 favorite floor)",
                             "started": ML_CARD_SINCE,
-                            "control": "allow moneyline underdogs up to +300",
-                            "rule": f"rolled back if, after {ML_CARD_MIN_PLAYS}+ graded +201..+300 moneyline plays since {ML_CARD_SINCE}, their ROI beats -500..+200 by {ROLLBACK_ROI_GAP:g}+ points",
+                            "control": "graded tracked +201..+300 moneyline plays (the excluded underdog band)",
+                            "rule": f"rolled back if, after {ML_CARD_MIN_PLAYS}+ graded +201..+300 moneyline plays since {ML_CARD_SINCE}, their ROI beats -500..+200 plays by {ROLLBACK_ROI_GAP:g}+ points",
                             "evidence": "Live Dec 3-29: -500..+200 went 36-36-1 (+15.34u, +21.0% ROI, +1.80% CLV) vs +201..+300 10-29 (-2.90u, -7.4% ROI, -0.09% CLV); 2026-27 OOS backtest: +100..+200 +1.0% vs +201..+300 -22.2%"},
     "large_spread_split_relax": {"label": "Allow 1.5-pt book range on large spreads (20+ point spreads)",
                                  "started": ML_CARD_SINCE,
@@ -199,6 +217,42 @@ def _roi(rec: dict) -> float | None:
         return None
 
 
+def _graduation_check(item: dict) -> tuple[bool, str]:
+    """Non-automatic graduation check for live trials. Never promotes automatically."""
+    if item.get("status") != "trial":
+        return False, ""
+    lt = item.get("live_test")
+    if isinstance(lt, dict) and lt.get("games"):
+        games = int(lt.get("games") or 0)
+        key = str(item.get("key") or "")
+        min_g = 200 if key.startswith("nhl") else (60 if key.startswith("nfl") else 150)
+        if games < min_g:
+            return False, f"building sample ({games}/{min_g} games)"
+        ll_t, ll_c = lt.get("logloss_trial"), lt.get("logloss_control")
+        if ll_t is not None and ll_c is not None:
+            if float(ll_t) < float(ll_c):
+                return True, f"ready for manual review: log loss {ll_t} below control {ll_c} over {games} games"
+            return False, f"not ahead of control (log loss {ll_t} vs {ll_c})"
+        mae_t, mae_c = lt.get("mae_trial"), lt.get("mae_control")
+        if mae_t is not None and mae_c is not None:
+            if float(mae_t) < float(mae_c):
+                return True, f"ready for manual review: MAE {mae_t} below control {mae_c} over {games} games"
+            return False, f"not ahead of control (MAE {mae_t} vs {mae_c})"
+    trec = item.get("trial_rec")
+    crec = item.get("control_rec")
+    if isinstance(trec, dict):
+        plays = int(trec.get("plays") or 0)
+        if plays < 100:
+            return False, f"building sample ({plays}/100 plays)"
+        t_roi = _roi(trec)
+        c_roi = _roi(crec) if isinstance(crec, dict) else None
+        ev_pct = trec.get("avg_clv_ev_pct")
+        if t_roi is not None and t_roi > 0 and (c_roi is None or t_roi >= c_roi) and (ev_pct is None or float(ev_pct) > -2.0):
+            return True, f"ready for manual review: {trec.get('roi')} ROI over {plays} plays"
+        return False, "has not cleared graduation bar (100+ plays, positive ROI at least control, healthy CLV)"
+    return False, ""
+
+
 def build(today: dt.date | None = None, write_state: bool = True) -> tuple[dict, dict]:
     rows = _rows()
     new = [r for r in rows if str(r["date"]) >= SINCE]
@@ -217,10 +271,17 @@ def build(today: dt.date | None = None, write_state: bool = True) -> tuple[dict,
         "sport_market_gates": {"label": TRIALS["sport_market_gates"]["label"],
                                "control": _rec_units([r for r in new if r["trial_keep"]], False),
                                "trial": _rec_units([r for r in new if r["smg_keep"]], False)},
+        "totals_tracking_only": {
+            "label": TRIALS["totals_tracking_only"]["label"],
+            "control": _rec_units([r for r in rows if str(r["date"]) >= ML_CARD_SINCE
+                                   and str(r.get("market") or "").lower() == "total"], False),
+            "trial": _rec_units([r for r in rows if str(r["date"]) >= ML_CARD_SINCE
+                                 and str(r.get("market") or "").lower() != "total"], False),
+        },
         "daily_card_moneylines": {
             "label": TRIALS["daily_card_moneylines"]["label"],
             "control": _rec_units([r for r in rows if r["source"] == "daily_pick" and str(r["date"]) >= ML_CARD_SINCE
-                                   and str(r.get("market") or "").lower() != "moneyline"], False),
+                                   and str(r.get("market") or "").lower() in ("spread", "puck line", "puckline", "run line")], False),
             "trial": _rec_units([r for r in rows if r["source"] == "daily_pick" and str(r["date"]) >= ML_CARD_SINCE
                                  and str(r.get("market") or "").lower() == "moneyline"], False),
         },
@@ -228,7 +289,7 @@ def build(today: dt.date | None = None, write_state: bool = True) -> tuple[dict,
             "label": TRIALS["ml_underdog_cap_200"]["label"],
             "control": _rec_units([r for r in rows if str(r["date"]) >= ML_CARD_SINCE
                                    and str(r.get("market") or "").lower() == "moneyline"
-                                   and r.get("price") is not None and -500.0 <= float(r["price"]) <= 300.0], False),
+                                   and r.get("price") is not None and 200.0 < float(r["price"]) <= 300.0], False),
             "trial": _rec_units([r for r in rows if str(r["date"]) >= ML_CARD_SINCE
                                  and str(r.get("market") or "").lower() == "moneyline"
                                  and r.get("price") is not None and -500.0 <= float(r["price"]) <= 200.0], False),
@@ -237,7 +298,8 @@ def build(today: dt.date | None = None, write_state: bool = True) -> tuple[dict,
             "label": TRIALS["large_spread_split_relax"]["label"],
             "control": _rec_units([r for r in rows if str(r["date"]) >= ML_CARD_SINCE
                                    and str(r.get("market") or "").lower() in ("spread", "puck line")
-                                   and r.get("line") is not None and abs(float(r["line"])) < 20.0], False),
+                                   and r.get("line") is not None and abs(float(r["line"])) >= 20.0
+                                   and "large_spread_relaxed" not in str(r.get("note") or "")], False),
             "trial": _rec_units([r for r in rows if str(r["date"]) >= ML_CARD_SINCE
                                  and str(r.get("market") or "").lower() in ("spread", "puck line")
                                  and r.get("line") is not None and abs(float(r["line"])) >= 20.0], False),
@@ -278,7 +340,23 @@ def build(today: dt.date | None = None, write_state: bool = True) -> tuple[dict,
                 state[key] = {"status": st, "at": today_d.isoformat(), "why": why}
                 alerts.append({"key": key, "kind": "rollback", "label": t["label"], "at": today_d.isoformat(),
                                "message": f"Trial rolled back ({t['label']}): {why}"})
-        elif f and st == "trial" and not key.startswith("mr_") and key != "daily_card_moneylines" and f["trial"]["plays"] >= MIN_PLAYS:
+        elif key == "ml_underdog_cap_200" and f and st == "trial" and f["control"]["plays"] >= ML_CARD_MIN_PLAYS:
+            a, b = _roi(f["trial"]), _roi(f["control"])
+            if a is not None and b is not None and b >= a + ROLLBACK_ROI_GAP:
+                st = "rolled back"
+                why = f"+201..+300 moneylines ROI {b:+.1f}% beat -500..+200 ROI {a:+.1f}% over {f['control']['plays']} +201..+300 plays"
+                state[key] = {"status": st, "at": today_d.isoformat(), "why": why}
+                alerts.append({"key": key, "kind": "rollback", "label": t["label"], "at": today_d.isoformat(),
+                               "message": f"Trial rolled back ({t['label']}): {why}"})
+        elif key == "totals_tracking_only" and f and st == "trial" and f["control"]["plays"] >= ML_CARD_MIN_PLAYS:
+            a, b = _roi(f["trial"]), _roi(f["control"])
+            if a is not None and b is not None and b > 0 and b >= a + ROLLBACK_ROI_GAP:
+                st = "rolled back"
+                why = f"tracked game totals ROI {b:+.1f}% beat non-totals {a:+.1f}% over {f['control']['plays']} totals plays"
+                state[key] = {"status": st, "at": today_d.isoformat(), "why": why}
+                alerts.append({"key": key, "kind": "rollback", "label": t["label"], "at": today_d.isoformat(),
+                               "message": f"Trial rolled back ({t['label']}): {why}"})
+        elif f and st == "trial" and not key.startswith("mr_") and key not in ("daily_card_moneylines", "ml_underdog_cap_200", "totals_tracking_only") and f["trial"]["plays"] >= MIN_PLAYS:
             a, b = _roi(f["trial"]), _roi(f["control"])
             if a is not None and b is not None and a < b - ROLLBACK_ROI_GAP:
                 st = "rolled back"
@@ -303,6 +381,10 @@ def build(today: dt.date | None = None, write_state: bool = True) -> tuple[dict,
     try:   # 2026-12-15 model upgrade trials (player ratings, book signals, line-move timing, NCAAB tiers): model_trials.py
         from . import model_trials
         items.extend(model_trials.items(today, write_state=write_state))
+        try:   # 2026-12-29 NCAAB lighter blend (tracking only)
+            items.append(model_trials.light_blend_item())
+        except Exception as e:
+            print("light blend trial item skipped:", repr(e)[:120])
         try:   # 2026-12-22 NCAAB totals blend trial (KenPom AdjO/AdjD/AdjT + BartTorvik + Haslametrics) vs old total
             items.append(model_trials.totals_item(write_state=write_state))
         except Exception as e:
@@ -317,9 +399,19 @@ def build(today: dt.date | None = None, write_state: bool = True) -> tuple[dict,
     try:   # 2026-12-22 BartTorvik player-level NCAAB injuries trial vs previous injury adjustment
         from . import model_trials
         items.append(model_trials.btv_injuries_item(write_state=write_state))
+        items.append(model_trials.btv_injuries_light_item())
     except Exception as e:
         print("BartTorvik injury trial item skipped:", repr(e)[:120])
+    try:   # 2026-12-29 NBA rest, altitude, and official referee assignments (tracking-only shadow trials)
+        from . import nba_context_trials
+        items.extend(nba_context_trials.items())
+    except Exception as e:
+        print("NBA context shadow trials skipped:", repr(e)[:120])
     for it in items:
+        ready, gnote = _graduation_check(it)
+        it["ready_to_graduate"] = ready
+        if gnote:
+            it["graduation_note"] = gnote
         ra = it.get("review_alert")
         if isinstance(ra, dict) and ra.get("is_new"):
             alerts.append({"key": it["key"], "kind": ra.get("kind", "review"), "label": it["label"],
@@ -362,10 +454,11 @@ def build(today: dt.date | None = None, write_state: bool = True) -> tuple[dict,
         "control": _block("Every play, flat 1 unit", live_rows, False),
         "live": _block("Live model today: sport and bet-type checks, flat 1 unit, caution rules halve the stake", live_kept, True),
     }
-    compare = {"model_version": MODEL_VERSION, "since": SINCE,
+    compare = {"model_version": MODEL_VERSION, "since": SINCE, "primary": "live_now", "primary_since": LIVE_NOW_SINCE,
+               "history_dec15": {"since": SINCE, "note": "Original Dec 15 trial recipe (learned checks + bet size by edge, both since rolled back); kept as history.", "control": c_new, "trial": t_new},
                "note": ("Same graded plays, two ways: the old model (every play, flat 1 unit) vs the original Dec 15 trial recipe "
                         "(learned checks, bet size by edge), scored as each play was recorded. Both parts of that recipe were "
-                        "later rolled back, so see the separate current-model comparison for the model running today. "
+                        "later rolled back, so see the separate current-model comparison (live_now, primary) for the model running today. "
                         "'since' is when the new model went live; 'history' replays both on "
                         "earlier plays, but the learned checks were fit on those same plays, so 'history' flatters the new model; "
                         "only the live numbers since that date are a fair test. Small samples: expect noise for weeks."),

@@ -28,7 +28,7 @@ def plays():
 def test_overall_clv_separates_units():
     d = plays()
     assert tracking.clv_display(d) == "spreads +0.50 pts (2); totals -0.50 pts (1); moneylines +2.00% (1)"
-    assert tracking.clv_rate_note(d) == "Beat the close on 67% of 3 plays whose line changed; 1 unchanged."
+    assert tracking.clv_rate_note(d) == "Got a better number than the close on 67% of 3 plays whose line changed; 1 unchanged."
     assert tracking.clv_display(d.iloc[0:0]) == ""
     import market_theory_live
     assert market_theory_live._split_clv_average(d) is None

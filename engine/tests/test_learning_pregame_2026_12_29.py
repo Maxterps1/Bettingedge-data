@@ -97,7 +97,7 @@ def test_watchdog_reports_unsaved_learning_without_clearing_warning(tmp_path, mo
     monkeypatch.setattr(watchdog, "NOW", at(2, 40))
     items = []
     watchdog.check_learning(items)
-    assert items[0]["level"] == "WARN"
+    assert items[0]["level"] == "CRITICAL"
     assert "2026-12-14" in items[0]["msg"] and "15 days ago" in items[0]["msg"]
     assert "not in the saved learned rules" in items[0]["msg"]
 

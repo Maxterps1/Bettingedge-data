@@ -14,14 +14,16 @@ from .probability import normal_cover, normal_over
 from statistics import NormalDist
 
 DB = ROOT / "bets" / "bets.sqlite"
+REAL_DB = ROOT / "user_bets" / "real_bets.sqlite"   # private user bets: never synced to the public data repo
 COLS = ["id", "placed_at", "date", "sport", "game_id", "matchup", "market", "side", "line", "price", "stake",
         "kind", "model_p", "model_ev", "close_line", "close_price", "close_opp_price", "close_fair_p",
         "clv_pct", "result", "profit", "note"]
 
 
-def connect():
-    DB.parent.mkdir(exist_ok=True)
-    con = sqlite3.connect(DB)
+def connect(kind: str = "paper"):
+    path = REAL_DB if kind == "real" else DB
+    path.parent.mkdir(parents=True, exist_ok=True)
+    con = sqlite3.connect(path)
     con.execute("""CREATE TABLE IF NOT EXISTS bets (id INTEGER PRIMARY KEY AUTOINCREMENT, placed_at TEXT,
         date TEXT, sport TEXT, game_id TEXT, matchup TEXT, market TEXT, side TEXT, line REAL, price REAL,
         stake REAL, kind TEXT, model_p REAL, model_ev REAL, close_line REAL, close_price REAL,
@@ -31,7 +33,7 @@ def connect():
 
 def add_bet(date, sport, game_id, matchup, market, side, line, price, stake=1.0, kind="real",
             model_p=None, model_ev=None, note="") -> int:
-    con = connect()
+    con = connect(kind)
     # avoid duplicate paper entries for the same pick
     if kind == "paper":
         dup = con.execute("SELECT id FROM bets WHERE kind='paper' AND game_id=? AND market=? AND side=? AND line IS ?",
@@ -119,9 +121,17 @@ def settle_bet(b: pd.Series, g: pd.Series) -> tuple[str, float] | None:
     return ("win", b["stake"] * (dec - 1)) if v > 0 else ("loss", -b["stake"])
 
 
-def update(games_by_sport: dict[str, pd.DataFrame]) -> int:
-    """Fill closing lines (for started/finished games) and results."""
-    con = connect()
+def update(games_by_sport: dict[str, pd.DataFrame], kind: str | None = None) -> int:
+    """Fill closing lines (for started/finished games) and results across paper and private real bets."""
+    kinds = (kind,) if kind else ("paper", "real")
+    total_n = 0
+    for _k in kinds:
+        total_n += _update_one(games_by_sport, _k)
+    return total_n
+
+
+def _update_one(games_by_sport: dict[str, pd.DataFrame], kind: str) -> int:
+    con = connect(kind)
     bets = pd.read_sql("SELECT * FROM bets", con)
     n = 0
     for _, b in bets.iterrows():
@@ -152,10 +162,17 @@ def update(games_by_sport: dict[str, pd.DataFrame]) -> int:
 
 
 def report(kind: str | None = None) -> str:
-    con = connect()
-    df = pd.read_sql("SELECT * FROM bets", con)
-    if kind:
-        df = df[df.kind == kind]
+    frames = []
+    for k in ((kind,) if kind else ("real", "paper")):
+        try:
+            con = connect(k)
+            d = pd.read_sql("SELECT * FROM bets", con)
+            con.close()
+            if not d.empty:
+                frames.append(d[d.kind == k] if "kind" in d.columns else d)
+        except Exception:
+            pass
+    df = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
     if df.empty:
         return "No bets logged yet."
     lines = ["# Bet log report", ""]
@@ -170,7 +187,7 @@ def report(kind: str | None = None) -> str:
                          f"| ROI {100 * settled.profit.sum() / staked:+.1f}%")
         if len(clv):
             beat = (clv.clv_pct > 0).mean()
-            lines.append(f"- CLV: average {clv.clv_pct.mean():+.2f}% | beat the close on {100 * beat:.0f}% of {len(clv)} bets")
+            lines.append(f"- CLV: average {clv.clv_pct.mean():+.2f}% | got a better number than the close on {100 * beat:.0f}% of {len(clv)} bets")
             lines.append("  (Positive average CLV over a few hundred bets is the best early evidence of a real edge; ROI over "
                          "small samples is mostly noise.)")
         g2 = grp.assign(month=grp.date.str[:7]).groupby(["month", "sport"]).agg(
@@ -183,7 +200,7 @@ def report(kind: str | None = None) -> str:
 
 def record(kind: str = "paper", asof: str | None = None) -> dict:
     """Settled win-loss-push record, overall and for the 7 days ending `asof` (YYYY-MM-DD, inclusive)."""
-    con = connect()
+    con = connect(kind)
     df = pd.read_sql("SELECT date, result, kind FROM bets", con)
     df = df[(df.kind == kind) & df.result.notna()]
     asof_d = dt.date.fromisoformat(asof) if asof else dt.datetime.now(ZoneInfo("America/Los_Angeles")).date()

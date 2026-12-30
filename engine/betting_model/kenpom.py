@@ -214,6 +214,11 @@ def load_ratings(max_age_h: float = TTL_H, allow_fetch: bool = True, force: bool
     _failed = _rc / "kenpom-failed" if _rc is not None else None
     if _failed is not None and _failed.exists() and not force:
         return doc.get("teams", {})
+    # On the box, avoid hammering kenpom.com after an HTTP 401/403/429 refusal; rely on daily GitHub backup shared copy.
+    if os.environ.get("GITHUB_ACTIONS") != "true" and not force:
+        _ref_ts = status().get("last_refused_epoch")
+        if isinstance(_ref_ts, (int, float)) and (time.time() - float(_ref_ts)) < 12 * 3600:
+            return doc.get("teams", {})
     teams, info = fetch_live()
     now = time.time()
     if len(teams) >= MIN_TEAMS:
@@ -229,6 +234,8 @@ def load_ratings(max_age_h: float = TTL_H, allow_fetch: bool = True, force: bool
     st.update({"configured": configured(), "last_fail": _now(), "error": info.get("error"),
                "http": info.get("http"), "logged_in": info.get("logged_in"),
                "state": "cached" if doc.get("teams") else ("not_configured" if not configured() else "failed")})
+    if info.get("http") in (401, 403, 429):
+        st["last_refused_epoch"] = now
     _write(STATUS, st)
     if _failed is not None:
         try:   # try again automatically on the next run; don't repeat a failed request within this run

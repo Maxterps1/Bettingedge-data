@@ -249,6 +249,8 @@ def retain_same_day(out_dir: Path, now=None, tips: dict | None = None) -> dict:
                     rid = _row_id(name, r)
                     if rid in have:
                         continue
+                    if name == "player_props.json" and r.get("line") is None:
+                        continue   # hide line-less props (PROPS_NOLINE_PER_GAME = 0)
                     if name == "player_props.json" and _key(r.get("sport"), r.get("game")) in games_have:
                         continue   # the game still has current prop rows: do not mix in older lines for it
                     t = _row_tip(r, tips_all, now)

@@ -192,6 +192,22 @@ def _check_rec(label: str, rec: dict, errs: list[str]) -> None:
             errs.append(f"{label}: bad closing-line sample {cp}")
 
 
+def unknown_markets(db_path: Path | None = None) -> list[str]:
+    """Return sorted list of unfamiliar bet types in tracking.sqlite (not spread, total, or moneyline)."""
+    from .clv import is_known_market
+    db = Path(db_path) if db_path is not None else DB
+    return sorted(m for m in _markets_in_db(db) if m and not is_known_market(m))
+
+
+def check_warnings(db_path: Path | None = None) -> list[str]:
+    """Non-blocking integrity warnings (e.g. unfamiliar bet types quietly grouped with spreads & totals)."""
+    warns: list[str] = []
+    unk = unknown_markets(db_path)
+    if unk:
+        warns.append(f"Unfamiliar bet type(s) in tracked results: {', '.join(unk)} (grouped with spreads & totals until explicitly supported)")
+    return warns
+
+
 def _markets_in_db(db_path: Path) -> set[str]:
     if not db_path.exists():
         return set()

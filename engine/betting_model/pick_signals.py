@@ -233,12 +233,17 @@ def calibrate_candidate(r: dict, state: dict) -> dict:
     return out
 
 
+CONF_ORDER = {"high": 4, "medium-high": 3, "medium": 2, "low-medium": 1, "low": 0, "lean": 0}
+
+
 def apply(cands: list[dict], odds_by: dict, norm, now: dt.datetime, record: bool = True) -> list[dict]:
-    """Annotate, log, and re-rank candidates (trial). Control order = EV, then confidence (the old ranking)."""
+    """Annotate and log trial ranking signals. Returns control order (EV, then confidence) while
+    trial_ranking_top4 is tracking only; only reorders live picks if explicitly promoted."""
     if not cands:
         return cands
     state = _state()
-    for i, r in enumerate(cands):
+    control_order = sorted(cands, key=lambda r: (-float(r.get("ev_best") or 0), -CONF_ORDER.get(str(r.get("confidence") or "").lower(), 0)))
+    for i, r in enumerate(control_order):
         r["rank_control"] = i + 1
         try:
             s = score(r, odds_by.get(norm(r.get("matchup", ""))), state)
@@ -256,7 +261,7 @@ def apply(cands: list[dict], odds_by: dict, norm, now: dt.datetime, record: bool
         r["ev_vs_pinnacle"] = s["ev_vs_pinnacle"]
         base_ev = _cal["ev"] if _cal["ev"] is not None else float(r.get("ev_best") or 0)
         r["trial_score"] = round(base_ev * s["mult"], 5)
-    order = sorted(cands, key=lambda r: (-r["trial_score"], -r["rank_control"] * 0))
+    order = sorted(control_order, key=lambda r: (-r["trial_score"], r["rank_control"]))
     for i, r in enumerate(order):
         r["rank_trial"] = i + 1
     if record:
@@ -264,7 +269,8 @@ def apply(cands: list[dict], odds_by: dict, norm, now: dt.datetime, record: bool
             log(order, now)
         except Exception:
             pass
-    return order
+    live_reorder = state.get("trial_ranking_top4", {}).get("status") == "promoted"
+    return order if live_reorder else control_order
 
 
 def log(cands: list[dict], now: dt.datetime, db: Path | None = None) -> int:
@@ -278,23 +284,3 @@ def log(cands: list[dict], now: dt.datetime, db: Path | None = None) -> int:
     n = 0
     for r in cands:
         tip = r.get("tip")
-        tip_s = tip.isoformat() if hasattr(tip, "isoformat") else str(tip or "")
-        date = str(r.get("date") or tip_s[:10])
-        key = f"{date}|{r.get('matchup')}|{r.get('market')}|{r.get('side')}"
-        old = con.execute("SELECT first_seen FROM c WHERE key=?", (key,)).fetchone()
-        con.execute("INSERT OR REPLACE INTO c VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                    (key, date, str(r.get("sport", "")).lower(), r.get("matchup"), r.get("market"), r.get("side"),
-                     _f(r.get("line_value")), _f(r.get("price")), r.get("book"), _f(r.get("ev_best")), _f(r.get("ev_vs_pinnacle")),
-                     r.get("trial_signals", ""), _f(r.get("trial_mult")), r.get("rank_control"), r.get("rank_trial"),
-                     old[0] if old else ts, ts, tip_s, r.get("ncaab_tier"), _f(r.get("move_pred_toward"))))
-        n += 1
-    con.commit()
-    con.close()
-    return n
-
-
-def _f(v):
-    try:
-        return float(v)
-    except (TypeError, ValueError):
-        return None
