@@ -1,13 +1,13 @@
 {
- "updated_at": "2026-12-30T04:00:43Z",
+ "updated_at": "2026-12-30T08:35:59Z",
  "note": "From saved Odds API rows only (no API calls). Pinnacle close = last Pinnacle quote saved before the start. Moves need 2+ saved snapshots.",
- "games": 452,
+ "games": 425,
  "games_with_pinnacle_close": 404,
- "games_with_us_books": 311,
- "games_with_2plus_snapshots": 385,
- "graded_plays_with_pinnacle_close": 120,
- "avg_spread_total_clv_vs_pinnacle_close": 0.21,
- "avg_clv_ev_pct_vs_pinnacle_close": 0.66,
+ "games_with_us_books": 284,
+ "games_with_2plus_snapshots": 383,
+ "graded_plays_with_pinnacle_close": 130,
+ "avg_spread_total_clv_vs_pinnacle_close": 0.18,
+ "avg_clv_ev_pct_vs_pinnacle_close": 0.4,
  "plays": [
   {
    "date": "2026-12-20",
@@ -1117,6 +1117,19 @@
   {
    "date": "2026-12-29",
    "sport": "nhl",
+   "game": "Philadelphia Flyers at Seattle Kraken",
+   "market": "total",
+   "toward": "under",
+   "line": 6.5,
+   "price": 102.0,
+   "result": "W",
+   "consensus_clv": 0.0,
+   "clv_vs_pinnacle_close": 0.0,
+   "clv_ev_pct_vs_pinnacle_close": 2.85
+  },
+  {
+   "date": "2026-12-29",
+   "sport": "nhl",
    "game": "San Jose Sharks at Calgary Flames",
    "market": "spread",
    "toward": "home",
@@ -1260,6 +1273,32 @@
   {
    "date": "2026-12-29",
    "sport": "ncaab",
+   "game": "Southern Illinois Salukis at Arizona State Sun Devils",
+   "market": "spread",
+   "toward": "away",
+   "line": 17.5,
+   "price": -110.0,
+   "result": "L",
+   "consensus_clv": -1.0,
+   "clv_vs_pinnacle_close": -1.0,
+   "clv_ev_pct_vs_pinnacle_close": -10.61
+  },
+  {
+   "date": "2026-12-29",
+   "sport": "nba",
+   "game": "Brooklyn Nets at Portland Trail Blazers",
+   "market": "moneyline",
+   "toward": "away",
+   "line": null,
+   "price": 275.0,
+   "result": "L",
+   "consensus_clv": -13.99,
+   "clv_vs_pinnacle_close": -7.27,
+   "clv_ev_pct_vs_pinnacle_close": -7.27
+  },
+  {
+   "date": "2026-12-29",
+   "sport": "ncaab",
    "game": "Bethune-Cookman Wildcats at Cincinnati Bearcats",
    "market": "spread",
    "toward": "away",
@@ -1351,6 +1390,32 @@
   {
    "date": "2026-12-29",
    "sport": "ncaab",
+   "game": "Lamar Cardinals at Boise State Broncos",
+   "market": "spread",
+   "toward": "away",
+   "line": 18.5,
+   "price": 108.0,
+   "result": "W",
+   "consensus_clv": -1.0,
+   "clv_vs_pinnacle_close": -1.0,
+   "clv_ev_pct_vs_pinnacle_close": -1.22
+  },
+  {
+   "date": "2026-12-29",
+   "sport": "ncaab",
+   "game": "Air Force Falcons at Utah Utes",
+   "market": "spread",
+   "toward": "away",
+   "line": 11.5,
+   "price": 101.0,
+   "result": "W",
+   "consensus_clv": 0.0,
+   "clv_vs_pinnacle_close": 0.0,
+   "clv_ev_pct_vs_pinnacle_close": -2.84
+  },
+  {
+   "date": "2026-12-29",
+   "sport": "ncaab",
    "game": "Mississippi Valley State Delta Devils at Baylor Bears",
    "market": "spread",
    "toward": "away",
@@ -1386,6 +1451,19 @@
    "consensus_clv": -5.4,
    "clv_vs_pinnacle_close": -1.47,
    "clv_ev_pct_vs_pinnacle_close": -1.47
+  },
+  {
+   "date": "2026-12-29",
+   "sport": "ncaab",
+   "game": "Southern Illinois Salukis at Arizona State Sun Devils",
+   "market": "spread",
+   "toward": "away",
+   "line": 18.5,
+   "price": -110.0,
+   "result": "L",
+   "consensus_clv": 0.0,
+   "clv_vs_pinnacle_close": 0.0,
+   "clv_ev_pct_vs_pinnacle_close": -3.7
   },
   {
    "date": "2026-12-29",
@@ -1493,6 +1571,19 @@
   },
   {
    "date": "2026-12-29",
+   "sport": "nhl",
+   "game": "Toronto Maple Leafs at Anaheim Ducks",
+   "market": "spread",
+   "toward": "home",
+   "line": -1.5,
+   "price": 230.0,
+   "result": "L",
+   "consensus_clv": -3.0,
+   "clv_vs_pinnacle_close": 0.0,
+   "clv_ev_pct_vs_pinnacle_close": 0.78
+  },
+  {
+   "date": "2026-12-29",
    "sport": "ncaab",
    "game": "Coppin State Eagles at UMBC Retrievers",
    "market": "moneyline",
@@ -1546,6 +1637,19 @@
   {
    "date": "2026-12-29",
    "sport": "ncaab",
+   "game": "Yale Bulldogs at San Francisco Dons",
+   "market": "moneyline",
+   "toward": "away",
+   "line": null,
+   "price": 235.0,
+   "result": "L",
+   "consensus_clv": 1.9,
+   "clv_vs_pinnacle_close": -0.71,
+   "clv_ev_pct_vs_pinnacle_close": -0.71
+  },
+  {
+   "date": "2026-12-29",
+   "sport": "ncaab",
    "game": "North Florida Ospreys at Georgia Bulldogs",
    "market": "total",
    "toward": "under",
@@ -1568,6 +1672,32 @@
    "consensus_clv": 0.0,
    "clv_vs_pinnacle_close": 0.0,
    "clv_ev_pct_vs_pinnacle_close": -5.8
+  },
+  {
+   "date": "2026-12-29",
+   "sport": "nba",
+   "game": "Miami Heat at Dallas Mavericks",
+   "market": "moneyline",
+   "toward": "home",
+   "line": null,
+   "price": 115.0,
+   "result": "W",
+   "consensus_clv": -1.69,
+   "clv_vs_pinnacle_close": -3.75,
+   "clv_ev_pct_vs_pinnacle_close": -3.75
+  },
+  {
+   "date": "2026-12-29",
+   "sport": "ncaab",
+   "game": "Lamar Cardinals at Boise State Broncos",
+   "market": "spread",
+   "toward": "away",
+   "line": 19.5,
+   "price": -106.0,
+   "result": "W",
+   "consensus_clv": 0.0,
+   "clv_vs_pinnacle_close": 0.0,
+   "clv_ev_pct_vs_pinnacle_close": -0.66
   }
  ],
  "game_rows": [
@@ -41579,7 +41709,7 @@
    "home": "Los Angeles Lakers",
    "away": "Houston Rockets",
    "start": "2026-12-30T03:40:00Z",
-   "snapshots": 2,
+   "snapshots": 3,
    "pinnacle_close": {
     "spread_home": 2.0,
     "spread_odds": "-107",
@@ -41592,244 +41722,6 @@
     "snapshot_at": "2026-12-30T03:29:45Z",
     "source": "free_pinnacle_feed",
     "minutes_before_start": 10
-   }
-  },
-  {
-   "sport": "ncaab",
-   "event_id": "b0732a47646e91d377edad67fded109c",
-   "home": "Michigan Wolverines",
-   "away": "Toledo Rockets",
-   "start": "2026-12-30T17:00:00Z",
-   "snapshots": 1,
-   "us_books": {
-    "DraftKings": {
-     "first": {
-      "spread_home": -23.5,
-      "spread_odds": "-116",
-      "spread_other_odds": "-105",
-      "total": 166.5,
-      "over_odds": "-115",
-      "under_odds": "-105",
-      "ml_home": "-5200",
-      "ml_away": "+2200",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": -23.5,
-      "spread_odds": "-116",
-      "spread_other_odds": "-105",
-      "total": 166.5,
-      "over_odds": "-115",
-      "under_odds": "-105",
-      "ml_home": "-5200",
-      "ml_away": "+2200",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    },
-    "FanDuel": {
-     "first": {
-      "spread_home": -23.5,
-      "spread_odds": "-110",
-      "spread_other_odds": "-110",
-      "total": 165.5,
-      "over_odds": "-115",
-      "under_odds": "-105",
-      "ml_home": "-10000",
-      "ml_away": "+2200",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": -23.5,
-      "spread_odds": "-110",
-      "spread_other_odds": "-110",
-      "total": 165.5,
-      "over_odds": "-115",
-      "under_odds": "-105",
-      "ml_home": "-10000",
-      "ml_away": "+2200",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    },
-    "BetMGM": {
-     "first": {
-      "spread_home": -23.5,
-      "spread_odds": "-115",
-      "spread_other_odds": "-105",
-      "total": 166.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "-10000",
-      "ml_away": "+2200",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": -23.5,
-      "spread_odds": "-115",
-      "spread_other_odds": "-105",
-      "total": 166.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "-10000",
-      "ml_away": "+2200",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    }
-   }
-  },
-  {
-   "sport": "ncaab",
-   "event_id": "b5684e4149607193eb33e9e7e5197796",
-   "home": "Western Carolina Catamounts",
-   "away": "Chattanooga Mocs",
-   "start": "2026-12-30T18:00:00Z",
-   "snapshots": 1,
-   "us_books": {
-    "DraftKings": {
-     "first": {
-      "spread_home": -3.5,
-      "spread_odds": "-103",
-      "spread_other_odds": "-118",
-      "total": 147.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "-156",
-      "ml_away": "+129",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": -3.5,
-      "spread_odds": "-103",
-      "spread_other_odds": "-118",
-      "total": 147.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "-156",
-      "ml_away": "+129",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    },
-    "FanDuel": {
-     "first": {
-      "spread_home": -2.5,
-      "spread_odds": "-120",
-      "spread_other_odds": "-102",
-      "total": 147.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "-150",
-      "ml_away": "+126",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": -2.5,
-      "spread_odds": "-120",
-      "spread_other_odds": "-102",
-      "total": 147.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "-150",
-      "ml_away": "+126",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    },
-    "BetMGM": {
-     "first": {
-      "spread_home": -3.5,
-      "spread_odds": "-102",
-      "spread_other_odds": "-118",
-      "total": 147.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "-155",
-      "ml_away": "+125",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": -3.5,
-      "spread_odds": "-102",
-      "spread_other_odds": "-118",
-      "total": 147.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "-155",
-      "ml_away": "+125",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    }
-   }
-  },
-  {
-   "sport": "ncaab",
-   "event_id": "3bf5567076eaaa5d77a8cb018669847b",
-   "home": "Notre Dame Fighting Irish",
-   "away": "Stanford Cardinal",
-   "start": "2026-12-30T19:00:00Z",
-   "snapshots": 2,
-   "us_books": {
-    "DraftKings": {
-     "first": {
-      "spread_home": -5.5,
-      "spread_odds": "-110",
-      "spread_other_odds": "-110",
-      "total": 140.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "-227",
-      "ml_away": "+186",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": -5.5,
-      "spread_odds": "-110",
-      "spread_other_odds": "-110",
-      "total": 140.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "-227",
-      "ml_away": "+186",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    },
-    "FanDuel": {
-     "first": {
-      "spread_home": -5.5,
-      "spread_odds": "-110",
-      "spread_other_odds": "-110",
-      "total": 141.5,
-      "over_odds": "-115",
-      "under_odds": "-105",
-      "ml_home": "-220",
-      "ml_away": "+184",
-      "snapshot_at": "2026-12-29T18:58:30Z"
-     },
-     "last": {
-      "spread_home": -5.5,
-      "spread_odds": "-110",
-      "spread_other_odds": "-110",
-      "total": 140.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "-220",
-      "ml_away": "+184",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": -1.0
-    }
    }
   },
   {
@@ -42046,218 +41938,6 @@
   },
   {
    "sport": "ncaab",
-   "event_id": "6e6b797aac4d4e0fee358396a090cf80",
-   "home": "Rice Owls",
-   "away": "Temple Owls",
-   "start": "2026-12-30T19:00:00Z",
-   "snapshots": 1,
-   "us_books": {
-    "DraftKings": {
-     "first": {
-      "spread_home": 1.5,
-      "spread_odds": "-107",
-      "spread_other_odds": "-112",
-      "total": 152.5,
-      "over_odds": "-105",
-      "under_odds": "-115",
-      "ml_home": "+105",
-      "ml_away": "-126",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": 1.5,
-      "spread_odds": "-107",
-      "spread_other_odds": "-112",
-      "total": 152.5,
-      "over_odds": "-105",
-      "under_odds": "-115",
-      "ml_home": "+105",
-      "ml_away": "-126",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    },
-    "FanDuel": {
-     "first": {
-      "spread_home": 1.5,
-      "spread_odds": "-110",
-      "spread_other_odds": "-110",
-      "total": 151.5,
-      "over_odds": "-115",
-      "under_odds": "-105",
-      "ml_home": "+102",
-      "ml_away": "-122",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": 1.5,
-      "spread_odds": "-110",
-      "spread_other_odds": "-110",
-      "total": 151.5,
-      "over_odds": "-115",
-      "under_odds": "-105",
-      "ml_home": "+102",
-      "ml_away": "-122",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    }
-   }
-  },
-  {
-   "sport": "ncaab",
-   "event_id": "86b43b2b0e29d05060cbbaba86e76dea",
-   "home": "DePaul Blue Demons",
-   "away": "Seton Hall Pirates",
-   "start": "2026-12-30T21:00:00Z",
-   "snapshots": 2,
-   "us_books": {
-    "DraftKings": {
-     "first": {
-      "spread_home": -5.5,
-      "spread_odds": "-107",
-      "spread_other_odds": "-114",
-      "total": 130.5,
-      "over_odds": "-106",
-      "under_odds": "-114",
-      "ml_home": "-189",
-      "ml_away": "+156",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": -5.5,
-      "spread_odds": "-107",
-      "spread_other_odds": "-114",
-      "total": 130.5,
-      "over_odds": "-106",
-      "under_odds": "-114",
-      "ml_home": "-189",
-      "ml_away": "+156",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    },
-    "FanDuel": {
-     "first": {
-      "spread_home": -3.5,
-      "spread_odds": "-120",
-      "spread_other_odds": "-102",
-      "total": 129.5,
-      "over_odds": "-115",
-      "under_odds": "-105",
-      "ml_home": "-172",
-      "ml_away": "+142",
-      "snapshot_at": "2026-12-29T18:58:30Z"
-     },
-     "last": {
-      "spread_home": -4.5,
-      "spread_odds": "-110",
-      "spread_other_odds": "-110",
-      "total": 130.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "-188",
-      "ml_away": "+155",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": -1.0,
-     "total_move": 1.0
-    }
-   }
-  },
-  {
-   "sport": "ncaab",
-   "event_id": "0cff87c57d74df82fc0789de3999da67",
-   "home": "North Carolina Tar Heels",
-   "away": "California Golden Bears",
-   "start": "2026-12-30T21:00:00Z",
-   "snapshots": 1,
-   "us_books": {
-    "DraftKings": {
-     "first": {
-      "spread_home": -5.5,
-      "spread_odds": "-111",
-      "spread_other_odds": "-109",
-      "total": 153.5,
-      "over_odds": "-114",
-      "under_odds": "-106",
-      "ml_home": "-226",
-      "ml_away": "+185",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": -5.5,
-      "spread_odds": "-111",
-      "spread_other_odds": "-109",
-      "total": 153.5,
-      "over_odds": "-114",
-      "under_odds": "-106",
-      "ml_home": "-226",
-      "ml_away": "+185",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    },
-    "FanDuel": {
-     "first": {
-      "spread_home": -5.5,
-      "spread_odds": "-105",
-      "spread_other_odds": "-115",
-      "total": 153.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "-215",
-      "ml_away": "+176",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": -5.5,
-      "spread_odds": "-105",
-      "spread_other_odds": "-115",
-      "total": 153.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "-215",
-      "ml_away": "+176",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    },
-    "BetRivers": {
-     "first": {
-      "spread_home": -5.5,
-      "spread_odds": "-121",
-      "spread_other_odds": "-104",
-      "total": 154.5,
-      "over_odds": "-108",
-      "under_odds": "-115",
-      "ml_home": "-278",
-      "ml_away": "+215",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": -5.5,
-      "spread_odds": "-121",
-      "spread_other_odds": "-104",
-      "total": 154.5,
-      "over_odds": "-108",
-      "under_odds": "-115",
-      "ml_home": "-278",
-      "ml_away": "+215",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    }
-   }
-  },
-  {
-   "sport": "ncaab",
    "event_id": "750558bd4fb2b6fa722fcf86d413fd64",
    "home": "Navy Midshipmen",
    "away": "Lafayette Leopards",
@@ -42311,68 +41991,6 @@
       "under_odds": "-110",
       "ml_home": "-110",
       "ml_away": "-108",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    }
-   }
-  },
-  {
-   "sport": "ncaab",
-   "event_id": "4b988155bd3c386c683efb2ccea42783",
-   "home": "Ohio State Buckeyes",
-   "away": "Oregon Ducks",
-   "start": "2026-12-30T21:00:00Z",
-   "snapshots": 1,
-   "us_books": {
-    "DraftKings": {
-     "first": {
-      "spread_home": -9.5,
-      "spread_odds": "-113",
-      "spread_other_odds": "-107",
-      "total": 158.5,
-      "over_odds": "-114",
-      "under_odds": "-106",
-      "ml_home": null,
-      "ml_away": null,
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": -9.5,
-      "spread_odds": "-113",
-      "spread_other_odds": "-107",
-      "total": 158.5,
-      "over_odds": "-114",
-      "under_odds": "-106",
-      "ml_home": null,
-      "ml_away": null,
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    },
-    "FanDuel": {
-     "first": {
-      "spread_home": -9.5,
-      "spread_odds": "-110",
-      "spread_other_odds": "-110",
-      "total": 158.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "-490",
-      "ml_away": "+375",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": -9.5,
-      "spread_odds": "-110",
-      "spread_other_odds": "-110",
-      "total": 158.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "-490",
-      "ml_away": "+375",
       "snapshot_at": "2026-12-29T23:40:41Z"
      },
      "spread_move": 0.0,
@@ -42542,316 +42160,6 @@
   },
   {
    "sport": "ncaab",
-   "event_id": "deccfbce2c7a184ec3803890ef7b91da",
-   "home": "VMI Keydets",
-   "away": "Furman Paladins",
-   "start": "2026-12-30T23:00:00Z",
-   "snapshots": 1,
-   "us_books": {
-    "DraftKings": {
-     "first": {
-      "spread_home": 6.5,
-      "spread_odds": "-105",
-      "spread_other_odds": "-116",
-      "total": 153.5,
-      "over_odds": "-107",
-      "under_odds": "-113",
-      "ml_home": "+262",
-      "ml_away": "-327",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": 6.5,
-      "spread_odds": "-105",
-      "spread_other_odds": "-116",
-      "total": 153.5,
-      "over_odds": "-107",
-      "under_odds": "-113",
-      "ml_home": "+262",
-      "ml_away": "-327",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    },
-    "FanDuel": {
-     "first": {
-      "spread_home": 7.5,
-      "spread_odds": "-110",
-      "spread_other_odds": "-110",
-      "total": 152.5,
-      "over_odds": "-115",
-      "under_odds": "-105",
-      "ml_home": "+260",
-      "ml_away": "-320",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": 7.5,
-      "spread_odds": "-110",
-      "spread_other_odds": "-110",
-      "total": 152.5,
-      "over_odds": "-115",
-      "under_odds": "-105",
-      "ml_home": "+260",
-      "ml_away": "-320",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    }
-   }
-  },
-  {
-   "sport": "ncaab",
-   "event_id": "db76d2746786b92418b27ebb1d7d988c",
-   "home": "Youngstown St Penguins",
-   "away": "Northern Illinois Huskies",
-   "start": "2026-12-30T23:00:00Z",
-   "snapshots": 1,
-   "us_books": {
-    "DraftKings": {
-     "first": {
-      "spread_home": 1.5,
-      "spread_odds": "-110",
-      "spread_other_odds": "-110",
-      "total": 143.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "+102",
-      "ml_away": "-124",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": 1.5,
-      "spread_odds": "-110",
-      "spread_other_odds": "-110",
-      "total": 143.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "+102",
-      "ml_away": "-124",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    },
-    "FanDuel": {
-     "first": {
-      "spread_home": 1.5,
-      "spread_odds": "-115",
-      "spread_other_odds": "-105",
-      "total": 143.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "-106",
-      "ml_away": "-113",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": 1.5,
-      "spread_odds": "-115",
-      "spread_other_odds": "-105",
-      "total": 143.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "-106",
-      "ml_away": "-113",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    }
-   }
-  },
-  {
-   "sport": "ncaab",
-   "event_id": "2764240820c0c005cef65215754e7a2a",
-   "home": "Providence Friars",
-   "away": "St. John's Red Storm",
-   "start": "2026-12-30T23:00:00Z",
-   "snapshots": 1,
-   "us_books": {
-    "DraftKings": {
-     "first": {
-      "spread_home": 3.5,
-      "spread_odds": "-109",
-      "spread_other_odds": "-111",
-      "total": 152.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "+144",
-      "ml_away": "-175",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": 3.5,
-      "spread_odds": "-109",
-      "spread_other_odds": "-111",
-      "total": 152.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "+144",
-      "ml_away": "-175",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    },
-    "FanDuel": {
-     "first": {
-      "spread_home": 4.5,
-      "spread_odds": "-120",
-      "spread_other_odds": "-102",
-      "total": 152.5,
-      "over_odds": "-115",
-      "under_odds": "-105",
-      "ml_home": "+146",
-      "ml_away": "-176",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": 4.5,
-      "spread_odds": "-120",
-      "spread_other_odds": "-102",
-      "total": 152.5,
-      "over_odds": "-115",
-      "under_odds": "-105",
-      "ml_home": "+146",
-      "ml_away": "-176",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    }
-   }
-  },
-  {
-   "sport": "ncaab",
-   "event_id": "780d50eeefb940e559a74ad29d46f04c",
-   "home": "Purdue Boilermakers",
-   "away": "USC Trojans",
-   "start": "2026-12-30T23:00:00Z",
-   "snapshots": 1,
-   "us_books": {
-    "DraftKings": {
-     "first": {
-      "spread_home": -2.5,
-      "spread_odds": "-109",
-      "spread_other_odds": "-111",
-      "total": 144.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "-133",
-      "ml_away": "+110",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": -2.5,
-      "spread_odds": "-109",
-      "spread_other_odds": "-111",
-      "total": 144.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "-133",
-      "ml_away": "+110",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    },
-    "FanDuel": {
-     "first": {
-      "spread_home": -1.5,
-      "spread_odds": "-120",
-      "spread_other_odds": "-102",
-      "total": 144.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "-132",
-      "ml_away": "+110",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": -1.5,
-      "spread_odds": "-120",
-      "spread_other_odds": "-102",
-      "total": 144.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "-132",
-      "ml_away": "+110",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    }
-   }
-  },
-  {
-   "sport": "ncaab",
-   "event_id": "836f799712f830b9b358c7b5be9b69ef",
-   "home": "Wofford Terriers",
-   "away": "Tennessee Tech Golden Eagles",
-   "start": "2026-12-30T23:00:00Z",
-   "snapshots": 1,
-   "us_books": {
-    "DraftKings": {
-     "first": {
-      "spread_home": 9.5,
-      "spread_odds": "-108",
-      "spread_other_odds": "-112",
-      "total": 174.5,
-      "over_odds": "-109",
-      "under_odds": "-111",
-      "ml_home": "+331",
-      "ml_away": "-421",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": 9.5,
-      "spread_odds": "-108",
-      "spread_other_odds": "-112",
-      "total": 174.5,
-      "over_odds": "-109",
-      "under_odds": "-111",
-      "ml_home": "+331",
-      "ml_away": "-421",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    },
-    "FanDuel": {
-     "first": {
-      "spread_home": 9.5,
-      "spread_odds": "-120",
-      "spread_other_odds": "-102",
-      "total": 173.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "+340",
-      "ml_away": "-450",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": 9.5,
-      "spread_odds": "-120",
-      "spread_other_odds": "-102",
-      "total": 173.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "+340",
-      "ml_away": "-450",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    }
-   }
-  },
-  {
-   "sport": "ncaab",
    "event_id": "3e00f8daf5646955b7505f170fcb7e1a",
    "home": "Bucknell Bison",
    "away": "Colgate Raiders",
@@ -42905,192 +42213,6 @@
       "under_odds": "-105",
       "ml_home": "+126",
       "ml_away": "-150",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    }
-   }
-  },
-  {
-   "sport": "ncaab",
-   "event_id": "ae9b64d0b616bb0978ab3a2382e9d788",
-   "home": "Cleveland St Vikings",
-   "away": "Wright St Raiders",
-   "start": "2026-12-31T00:00:00Z",
-   "snapshots": 1,
-   "us_books": {
-    "DraftKings": {
-     "first": {
-      "spread_home": 10.5,
-      "spread_odds": "-112",
-      "spread_other_odds": "-108",
-      "total": 148.5,
-      "over_odds": "-114",
-      "under_odds": "-107",
-      "ml_home": null,
-      "ml_away": null,
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": 10.5,
-      "spread_odds": "-112",
-      "spread_other_odds": "-108",
-      "total": 148.5,
-      "over_odds": "-114",
-      "under_odds": "-107",
-      "ml_home": null,
-      "ml_away": null,
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    },
-    "FanDuel": {
-     "first": {
-      "spread_home": 10.5,
-      "spread_odds": "-110",
-      "spread_other_odds": "-110",
-      "total": 148.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "+430",
-      "ml_away": "-580",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": 10.5,
-      "spread_odds": "-110",
-      "spread_other_odds": "-110",
-      "total": 148.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "+430",
-      "ml_away": "-580",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    }
-   }
-  },
-  {
-   "sport": "ncaab",
-   "event_id": "ce7908bac7412801597cebd56c3202ef",
-   "home": "Duquesne Dukes",
-   "away": "Davidson Wildcats",
-   "start": "2026-12-31T00:00:00Z",
-   "snapshots": 1,
-   "us_books": {
-    "DraftKings": {
-     "first": {
-      "spread_home": 3.5,
-      "spread_odds": "-116",
-      "spread_other_odds": "-105",
-      "total": 135.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "+128",
-      "ml_away": "-154",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": 3.5,
-      "spread_odds": "-116",
-      "spread_other_odds": "-105",
-      "total": 135.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "+128",
-      "ml_away": "-154",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    },
-    "FanDuel": {
-     "first": {
-      "spread_home": 3.5,
-      "spread_odds": "-120",
-      "spread_other_odds": "-102",
-      "total": 134.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "+125",
-      "ml_away": "-150",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": 3.5,
-      "spread_odds": "-120",
-      "spread_other_odds": "-102",
-      "total": 134.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "+125",
-      "ml_away": "-150",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    }
-   }
-  },
-  {
-   "sport": "ncaab",
-   "event_id": "c530b1b65a99ac9c576bb470de3571bd",
-   "home": "Dayton Flyers",
-   "away": "La Salle Explorers",
-   "start": "2026-12-31T00:00:00Z",
-   "snapshots": 1,
-   "us_books": {
-    "DraftKings": {
-     "first": {
-      "spread_home": -10.5,
-      "spread_odds": "-114",
-      "spread_other_odds": "-106",
-      "total": 142.5,
-      "over_odds": "-114",
-      "under_odds": "-106",
-      "ml_home": null,
-      "ml_away": null,
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": -10.5,
-      "spread_odds": "-114",
-      "spread_other_odds": "-106",
-      "total": 142.5,
-      "over_odds": "-114",
-      "under_odds": "-106",
-      "ml_home": null,
-      "ml_away": null,
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    },
-    "FanDuel": {
-     "first": {
-      "spread_home": -10.5,
-      "spread_odds": "-120",
-      "spread_other_odds": "-102",
-      "total": 141.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "-650",
-      "ml_away": "+470",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": -10.5,
-      "spread_odds": "-120",
-      "spread_other_odds": "-102",
-      "total": 141.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "-650",
-      "ml_away": "+470",
       "snapshot_at": "2026-12-29T23:40:41Z"
      },
      "spread_move": 0.0,
@@ -43162,68 +42284,6 @@
   },
   {
    "sport": "ncaab",
-   "event_id": "b3c8f58056fd5598d4112165c6e6546b",
-   "home": "Fordham Rams",
-   "away": "Saint Louis Billikens",
-   "start": "2026-12-31T00:00:00Z",
-   "snapshots": 1,
-   "us_books": {
-    "DraftKings": {
-     "first": {
-      "spread_home": 5.5,
-      "spread_odds": "-119",
-      "spread_other_odds": "-101",
-      "total": 154.5,
-      "over_odds": "-114",
-      "under_odds": "-106",
-      "ml_home": "+199",
-      "ml_away": "-244",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": 5.5,
-      "spread_odds": "-119",
-      "spread_other_odds": "-101",
-      "total": 154.5,
-      "over_odds": "-114",
-      "under_odds": "-106",
-      "ml_home": "+199",
-      "ml_away": "-244",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    },
-    "FanDuel": {
-     "first": {
-      "spread_home": 6.5,
-      "spread_odds": "-120",
-      "spread_other_odds": "-102",
-      "total": 154.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "+205",
-      "ml_away": "-250",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": 6.5,
-      "spread_odds": "-120",
-      "spread_other_odds": "-102",
-      "total": 154.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "+205",
-      "ml_away": "-250",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    }
-   }
-  },
-  {
-   "sport": "ncaab",
    "event_id": "b6665af14fcd25831e00dfcdaa318476",
    "home": "Fort Wayne Mastodons",
    "away": "Robert Morris Colonials",
@@ -43286,68 +42346,6 @@
   },
   {
    "sport": "ncaab",
-   "event_id": "84b6cccc3ed513496d9f898f63022dbd",
-   "home": "George Mason Patriots",
-   "away": "Richmond Spiders",
-   "start": "2026-12-31T00:00:00Z",
-   "snapshots": 1,
-   "us_books": {
-    "DraftKings": {
-     "first": {
-      "spread_home": -8.5,
-      "spread_odds": "-116",
-      "spread_other_odds": "-104",
-      "total": 144.5,
-      "over_odds": "-108",
-      "under_odds": "-112",
-      "ml_home": "-384",
-      "ml_away": "+304",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": -8.5,
-      "spread_odds": "-116",
-      "spread_other_odds": "-104",
-      "total": 144.5,
-      "over_odds": "-108",
-      "under_odds": "-112",
-      "ml_home": "-384",
-      "ml_away": "+304",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    },
-    "FanDuel": {
-     "first": {
-      "spread_home": -8.5,
-      "spread_odds": "-110",
-      "spread_other_odds": "-110",
-      "total": 144.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "-385",
-      "ml_away": "+290",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": -8.5,
-      "spread_odds": "-110",
-      "spread_other_odds": "-110",
-      "total": 144.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "-385",
-      "ml_away": "+290",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    }
-   }
-  },
-  {
-   "sport": "ncaab",
    "event_id": "0edf66e5f69462706f2305a040983eba",
    "home": "Oakland Golden Grizzlies",
    "away": "Green Bay Phoenix",
@@ -43401,68 +42399,6 @@
       "under_odds": "-110",
       "ml_home": "-142",
       "ml_away": "+120",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    }
-   }
-  },
-  {
-   "sport": "ncaab",
-   "event_id": "0678f1aa2dd861b3b69bf765dbbe6d00",
-   "home": "Northern Kentucky Norse",
-   "away": "IUPUI Jaguars",
-   "start": "2026-12-31T00:00:00Z",
-   "snapshots": 1,
-   "us_books": {
-    "DraftKings": {
-     "first": {
-      "spread_home": -2.5,
-      "spread_odds": "-109",
-      "spread_other_odds": "-111",
-      "total": 160.5,
-      "over_odds": "-115",
-      "under_odds": "-105",
-      "ml_home": "-132",
-      "ml_away": "+109",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": -2.5,
-      "spread_odds": "-109",
-      "spread_other_odds": "-111",
-      "total": 160.5,
-      "over_odds": "-115",
-      "under_odds": "-105",
-      "ml_home": "-132",
-      "ml_away": "+109",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    },
-    "FanDuel": {
-     "first": {
-      "spread_home": -1.5,
-      "spread_odds": "-120",
-      "spread_other_odds": "-102",
-      "total": 160.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "-130",
-      "ml_away": "+108",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": -1.5,
-      "spread_odds": "-120",
-      "spread_other_odds": "-102",
-      "total": 160.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "-130",
-      "ml_away": "+108",
       "snapshot_at": "2026-12-29T23:40:41Z"
      },
      "spread_move": 0.0,
@@ -43596,130 +42532,6 @@
   },
   {
    "sport": "ncaab",
-   "event_id": "b03bb31a8f8c5b7a9caa90957425dc63",
-   "home": "Georgia Tech Yellow Jackets",
-   "away": "Duke Blue Devils",
-   "start": "2026-12-31T00:30:00Z",
-   "snapshots": 1,
-   "us_books": {
-    "DraftKings": {
-     "first": {
-      "spread_home": 19.5,
-      "spread_odds": "-107",
-      "spread_other_odds": "-113",
-      "total": 155.5,
-      "over_odds": "-106",
-      "under_odds": "-114",
-      "ml_home": null,
-      "ml_away": null,
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": 19.5,
-      "spread_odds": "-107",
-      "spread_other_odds": "-113",
-      "total": 155.5,
-      "over_odds": "-106",
-      "under_odds": "-114",
-      "ml_home": null,
-      "ml_away": null,
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    },
-    "FanDuel": {
-     "first": {
-      "spread_home": 20.5,
-      "spread_odds": "-120",
-      "spread_other_odds": "-102",
-      "total": 155.5,
-      "over_odds": "-115",
-      "under_odds": "-105",
-      "ml_home": "+1400",
-      "ml_away": "-4000",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": 20.5,
-      "spread_odds": "-120",
-      "spread_other_odds": "-102",
-      "total": 155.5,
-      "over_odds": "-115",
-      "under_odds": "-105",
-      "ml_home": "+1400",
-      "ml_away": "-4000",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    }
-   }
-  },
-  {
-   "sport": "ncaab",
-   "event_id": "ee61d6b96d1d5e521c6beed90d57b651",
-   "home": "UAB Blazers",
-   "away": "Tulane Green Wave",
-   "start": "2026-12-31T00:30:00Z",
-   "snapshots": 1,
-   "us_books": {
-    "DraftKings": {
-     "first": {
-      "spread_home": -4.5,
-      "spread_odds": "-115",
-      "spread_other_odds": "-105",
-      "total": 150.5,
-      "over_odds": "-115",
-      "under_odds": "-105",
-      "ml_home": "-224",
-      "ml_away": "+183",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": -4.5,
-      "spread_odds": "-115",
-      "spread_other_odds": "-105",
-      "total": 150.5,
-      "over_odds": "-115",
-      "under_odds": "-105",
-      "ml_home": "-224",
-      "ml_away": "+183",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    },
-    "FanDuel": {
-     "first": {
-      "spread_home": -4.5,
-      "spread_odds": "-120",
-      "spread_other_odds": "-102",
-      "total": 150.5,
-      "over_odds": "-115",
-      "under_odds": "-105",
-      "ml_home": "-210",
-      "ml_away": "+172",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": -4.5,
-      "spread_odds": "-120",
-      "spread_other_odds": "-102",
-      "total": 150.5,
-      "over_odds": "-115",
-      "under_odds": "-105",
-      "ml_home": "-210",
-      "ml_away": "+172",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    }
-   }
-  },
-  {
-   "sport": "ncaab",
    "event_id": "24bb824262934fb60ea4fce713f4be38",
    "home": "Arkansas-Little Rock Trojans",
    "away": "Stetson Hatters",
@@ -43773,68 +42585,6 @@
       "under_odds": "-110",
       "ml_home": "-300",
       "ml_away": "+245",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    }
-   }
-  },
-  {
-   "sport": "ncaab",
-   "event_id": "b6f65630e4960c711e5b181abe56a337",
-   "home": "Wisconsin Badgers",
-   "away": "Colorado St Rams",
-   "start": "2026-12-31T01:00:00Z",
-   "snapshots": 1,
-   "us_books": {
-    "DraftKings": {
-     "first": {
-      "spread_home": -9.5,
-      "spread_odds": "-117",
-      "spread_other_odds": "-103",
-      "total": 148.5,
-      "over_odds": "-115",
-      "under_odds": "-105",
-      "ml_home": "-448",
-      "ml_away": "+350",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": -9.5,
-      "spread_odds": "-117",
-      "spread_other_odds": "-103",
-      "total": 148.5,
-      "over_odds": "-115",
-      "under_odds": "-105",
-      "ml_home": "-448",
-      "ml_away": "+350",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    },
-    "FanDuel": {
-     "first": {
-      "spread_home": -9.5,
-      "spread_odds": "-110",
-      "spread_other_odds": "-110",
-      "total": 148.5,
-      "over_odds": "-115",
-      "under_odds": "-105",
-      "ml_home": "-465",
-      "ml_away": "+360",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": -9.5,
-      "spread_odds": "-110",
-      "spread_other_odds": "-110",
-      "total": 148.5,
-      "over_odds": "-115",
-      "under_odds": "-105",
-      "ml_home": "-465",
-      "ml_away": "+360",
       "snapshot_at": "2026-12-29T23:40:41Z"
      },
      "spread_move": 0.0,
@@ -43906,316 +42656,6 @@
   },
   {
    "sport": "ncaab",
-   "event_id": "7597e7ce31ae87b2bdb91812e87cfaf6",
-   "home": "Georgetown Hoyas",
-   "away": "Xavier Musketeers",
-   "start": "2026-12-31T01:00:00Z",
-   "snapshots": 1,
-   "us_books": {
-    "DraftKings": {
-     "first": {
-      "spread_home": 2.5,
-      "spread_odds": "-106",
-      "spread_other_odds": "-114",
-      "total": 158.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "+122",
-      "ml_away": "-148",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": 2.5,
-      "spread_odds": "-106",
-      "spread_other_odds": "-114",
-      "total": 158.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "+122",
-      "ml_away": "-148",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    },
-    "FanDuel": {
-     "first": {
-      "spread_home": 2.5,
-      "spread_odds": "-110",
-      "spread_other_odds": "-110",
-      "total": 158.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "+116",
-      "ml_away": "-138",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": 2.5,
-      "spread_odds": "-110",
-      "spread_other_odds": "-110",
-      "total": 158.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "+116",
-      "ml_away": "-138",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    }
-   }
-  },
-  {
-   "sport": "ncaab",
-   "event_id": "d97bd6e3adb2652a3e83ae69b18e92bb",
-   "home": "Virginia Tech Hokies",
-   "away": "Louisville Cardinals",
-   "start": "2026-12-31T01:00:00Z",
-   "snapshots": 1,
-   "us_books": {
-    "DraftKings": {
-     "first": {
-      "spread_home": 1.5,
-      "spread_odds": "-110",
-      "spread_other_odds": "-110",
-      "total": 147.5,
-      "over_odds": "-107",
-      "under_odds": "-113",
-      "ml_home": "+102",
-      "ml_away": "-123",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": 1.5,
-      "spread_odds": "-110",
-      "spread_other_odds": "-110",
-      "total": 147.5,
-      "over_odds": "-107",
-      "under_odds": "-113",
-      "ml_home": "+102",
-      "ml_away": "-123",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    },
-    "FanDuel": {
-     "first": {
-      "spread_home": 1.5,
-      "spread_odds": "-112",
-      "spread_other_odds": "-108",
-      "total": 147.5,
-      "over_odds": "-115",
-      "under_odds": "-105",
-      "ml_home": "-102",
-      "ml_away": "-118",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": 1.5,
-      "spread_odds": "-112",
-      "spread_other_odds": "-108",
-      "total": 147.5,
-      "over_odds": "-115",
-      "under_odds": "-105",
-      "ml_home": "-102",
-      "ml_away": "-118",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    }
-   }
-  },
-  {
-   "sport": "ncaab",
-   "event_id": "a84c7be9c69125bf8407245768bb0ea5",
-   "home": "Tulsa Golden Hurricane",
-   "away": "South Florida Bulls",
-   "start": "2026-12-31T01:00:00Z",
-   "snapshots": 1,
-   "us_books": {
-    "DraftKings": {
-     "first": {
-      "spread_home": -4.5,
-      "spread_odds": "-102",
-      "spread_other_odds": "-119",
-      "total": 156.5,
-      "over_odds": "-115",
-      "under_odds": "-105",
-      "ml_home": "-174",
-      "ml_away": "+143",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": -4.5,
-      "spread_odds": "-102",
-      "spread_other_odds": "-119",
-      "total": 156.5,
-      "over_odds": "-115",
-      "under_odds": "-105",
-      "ml_home": "-174",
-      "ml_away": "+143",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    },
-    "FanDuel": {
-     "first": {
-      "spread_home": -3.5,
-      "spread_odds": "-120",
-      "spread_other_odds": "-102",
-      "total": 156.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "-176",
-      "ml_away": "+146",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": -3.5,
-      "spread_odds": "-120",
-      "spread_other_odds": "-102",
-      "total": 156.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "-176",
-      "ml_away": "+146",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    }
-   }
-  },
-  {
-   "sport": "ncaab",
-   "event_id": "21e3ee7b8471f99224a410b92d4d22c8",
-   "home": "St. Bonaventure Bonnies",
-   "away": "VCU Rams",
-   "start": "2026-12-31T01:00:00Z",
-   "snapshots": 1,
-   "us_books": {
-    "DraftKings": {
-     "first": {
-      "spread_home": 6.5,
-      "spread_odds": "-108",
-      "spread_other_odds": "-112",
-      "total": 145.5,
-      "over_odds": "-111",
-      "under_odds": "-109",
-      "ml_home": "+228",
-      "ml_away": "-283",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": 6.5,
-      "spread_odds": "-108",
-      "spread_other_odds": "-112",
-      "total": 145.5,
-      "over_odds": "-111",
-      "under_odds": "-109",
-      "ml_home": "+228",
-      "ml_away": "-283",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    },
-    "FanDuel": {
-     "first": {
-      "spread_home": 6.5,
-      "spread_odds": "-105",
-      "spread_other_odds": "-115",
-      "total": 145.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "+240",
-      "ml_away": "-295",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": 6.5,
-      "spread_odds": "-105",
-      "spread_other_odds": "-115",
-      "total": 145.5,
-      "over_odds": "-110",
-      "under_odds": "-110",
-      "ml_home": "+240",
-      "ml_away": "-295",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    }
-   }
-  },
-  {
-   "sport": "ncaab",
-   "event_id": "05fba81f657a7476a1c21368034063a0",
-   "home": "SIU-Edwardsville Cougars",
-   "away": "Lindenwood Lions",
-   "start": "2026-12-31T02:00:00Z",
-   "snapshots": 1,
-   "us_books": {
-    "DraftKings": {
-     "first": {
-      "spread_home": -6.5,
-      "spread_odds": "-109",
-      "spread_other_odds": "-110",
-      "total": 139.5,
-      "over_odds": "-115",
-      "under_odds": "-105",
-      "ml_home": "-262",
-      "ml_away": "+213",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": -6.5,
-      "spread_odds": "-109",
-      "spread_other_odds": "-110",
-      "total": 139.5,
-      "over_odds": "-115",
-      "under_odds": "-105",
-      "ml_home": "-262",
-      "ml_away": "+213",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    },
-    "FanDuel": {
-     "first": {
-      "spread_home": -5.5,
-      "spread_odds": "-120",
-      "spread_other_odds": "-102",
-      "total": 138.5,
-      "over_odds": "-115",
-      "under_odds": "-105",
-      "ml_home": "-240",
-      "ml_away": "+198",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": -5.5,
-      "spread_odds": "-120",
-      "spread_other_odds": "-102",
-      "total": 138.5,
-      "over_odds": "-115",
-      "under_odds": "-105",
-      "ml_home": "-240",
-      "ml_away": "+198",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    }
-   }
-  },
-  {
-   "sport": "ncaab",
    "event_id": "fdb88538dbdb99b3b20d4597662d98dc",
    "home": "Tenn-Martin Skyhawks",
    "away": "Morehead St Eagles",
@@ -44269,68 +42709,6 @@
       "under_odds": "-105",
       "ml_home": "-650",
       "ml_away": "+470",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    }
-   }
-  },
-  {
-   "sport": "ncaab",
-   "event_id": "4ef7ef261aba132dfaba7102a485ae99",
-   "home": "Memphis Tigers",
-   "away": "East Carolina Pirates",
-   "start": "2026-12-31T02:30:00Z",
-   "snapshots": 1,
-   "us_books": {
-    "DraftKings": {
-     "first": {
-      "spread_home": -19.5,
-      "spread_odds": "-107",
-      "spread_other_odds": "-113",
-      "total": 158.5,
-      "over_odds": "-109",
-      "under_odds": "-111",
-      "ml_home": null,
-      "ml_away": null,
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": -19.5,
-      "spread_odds": "-107",
-      "spread_other_odds": "-113",
-      "total": 158.5,
-      "over_odds": "-109",
-      "under_odds": "-111",
-      "ml_home": null,
-      "ml_away": null,
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "spread_move": 0.0,
-     "total_move": 0.0
-    },
-    "FanDuel": {
-     "first": {
-      "spread_home": -18.5,
-      "spread_odds": "-120",
-      "spread_other_odds": "-102",
-      "total": 158.5,
-      "over_odds": "-115",
-      "under_odds": "-105",
-      "ml_home": "-3500",
-      "ml_away": "+1280",
-      "snapshot_at": "2026-12-29T23:40:41Z"
-     },
-     "last": {
-      "spread_home": -18.5,
-      "spread_odds": "-120",
-      "spread_other_odds": "-102",
-      "total": 158.5,
-      "over_odds": "-115",
-      "under_odds": "-105",
-      "ml_home": "-3500",
-      "ml_away": "+1280",
       "snapshot_at": "2026-12-29T23:40:41Z"
      },
      "spread_move": 0.0,
@@ -44796,40 +43174,40 @@
   }
  ],
  "clv_scorecard": {
-  "updated_at": "2026-12-30T04:00:43Z",
+  "updated_at": "2026-12-30T08:35:59Z",
   "note": "Point closing-line value of graded locksAI plays (daily picks, bet alerts, flagged plays) vs the Pinnacle close saved before the start; when no Pinnacle close was saved, the play is compared with the consensus closing line. The unified percent headline (unified_clv_pct.including_fallback) is the consensus no-vig close for every daily pick and flagged play, the same figure as results.clv_ev_pct. unified_clv_pct.pinnacle is the Pinnacle-only subset, and unified_clv_pct.consensus_fallback is the consensus subset with no Pinnacle close. Spread and total CLV in points, moneyline CLV in % at the close. Different bet types are not averaged together; overall and by-sport verdicts use each bet type separately. The beat-close rate excluding ties leaves out unchanged lines. Verdicts need at least 30 graded plays with a Pinnacle close; before that: building sample. Judge a model by CLV over 150-300+ plays, not one week's win rate. Saved data only, no Odds API calls.",
   "min_sample": 30,
   "overall": {
-   "graded": 317,
-   "wins": 154,
-   "losses": 162,
+   "graded": 327,
+   "wins": 159,
+   "losses": 167,
    "pushes": 1,
-   "record": "154-162-1",
-   "graded_with_pinnacle_close": 120,
+   "record": "159-167-1",
+   "graded_with_pinnacle_close": 130,
    "avg_clv_vs_pinnacle_close": null,
    "consensus_fallback_count": 192,
    "avg_consensus_clv_fallback": null,
-   "clv_plays": 312,
+   "clv_plays": 322,
    "avg_clv_pts_or_prob": null,
-   "beat_pinnacle_close_pct": 41.7,
-   "beat_close_pct": 39.7,
-   "status": "building sample",
-   "verdict": "building sample by bet type; spreads +0.27 pts (median +0.00 pts, 75 with a Pinnacle close: positive edge); totals -0.28 pts (median +0.00 pts, 9 with a Pinnacle close: building sample); moneylines +2.46% (median +1.49%, 36 with a Pinnacle close: positive edge)",
+   "beat_pinnacle_close_pct": 38.5,
+   "beat_close_pct": 38.5,
+   "status": "mixed",
+   "verdict": "mixed results by bet type; spreads +0.23 pts (median +0.00 pts, 81 with a Pinnacle close: flat); totals -0.25 pts (median +0.00 pts, 10 with a Pinnacle close: building sample); moneylines +1.97% (median -0.10%, 39 with a Pinnacle close: positive edge)",
    "clv_unit": "mixed",
    "median_clv_vs_pinnacle_close": null,
    "median_consensus_clv_fallback": null,
    "median_clv": null,
-   "beat_pinnacle_close_pct_excluding_ties": 58.8,
-   "beat_close_pct_excluding_ties": 60.2,
+   "beat_pinnacle_close_pct_excluding_ties": 55.6,
+   "beat_close_pct_excluding_ties": 58.8,
    "pinnacle_clv": {
-    "plays": 120,
+    "plays": 130,
     "unit": "mixed",
     "average": null,
     "median": null,
     "beat": 50,
-    "worse": 35,
-    "unchanged": 35,
-    "beat_close_pct_excluding_ties": 58.8
+    "worse": 40,
+    "unchanged": 40,
+    "beat_close_pct_excluding_ties": 55.6
    },
    "consensus_fallback_clv": {
     "plays": 192,
@@ -44842,28 +43220,28 @@
     "beat_close_pct_excluding_ties": 61.2
    },
    "including_fallback_clv": {
-    "plays": 312,
+    "plays": 322,
     "unit": "mixed",
     "average": null,
     "median": null,
     "beat": 124,
-    "worse": 82,
-    "unchanged": 106,
-    "beat_close_pct_excluding_ties": 60.2
+    "worse": 87,
+    "unchanged": 111,
+    "beat_close_pct_excluding_ties": 58.8
    },
    "unified_clv_pct": {
     "unit": "%",
     "scale_note": "EV % vs no-vig close (unchanged -110 line is -4.55%, break-even 0.0%, pro target +1.5% to +3.0%)",
     "unchanged_minus110_baseline_pct": -4.55,
     "pinnacle": {
-     "plays": 117,
+     "plays": 127,
      "unit": "%",
-     "average": 0.71,
-     "median": -0.34,
-     "beat": 52,
-     "worse": 65,
+     "average": 0.44,
+     "median": -0.45,
+     "beat": 54,
+     "worse": 73,
      "unchanged": 0,
-     "beat_close_pct_excluding_ties": 44.4
+     "beat_close_pct_excluding_ties": 42.5
     },
     "consensus_fallback": {
      "plays": 188,
@@ -44876,14 +43254,14 @@
      "beat_close_pct_excluding_ties": 43.3
     },
     "including_fallback": {
-     "plays": 305,
+     "plays": 315,
      "unit": "%",
-     "average": -0.13,
-     "median": -0.67,
-     "beat": 131,
-     "worse": 170,
+     "average": -0.33,
+     "median": -0.81,
+     "beat": 134,
+     "worse": 177,
      "unchanged": 4,
-     "beat_close_pct_excluding_ties": 43.5
+     "beat_close_pct_excluding_ties": 43.1
     },
     "headline": "including_fallback",
     "headline_method": "consensus no-vig close for every daily pick and flagged play",
@@ -44892,21 +43270,21 @@
     "consensus_fallback_label": "Consensus close, plays with no Pinnacle close",
     "play_set": "daily picks and flagged plays",
     "status": "building sample",
-    "verdict": "building sample (n=117 of 150 with a Pinnacle close)"
+    "verdict": "building sample (n=127 of 150 with a Pinnacle close)"
    },
    "by_market": {
     "spread": {
      "unit": "points",
-     "graded": 174,
+     "graded": 180,
      "pinnacle": {
-      "plays": 75,
+      "plays": 81,
       "unit": "points",
-      "average": 0.27,
+      "average": 0.23,
       "median": 0.0,
       "beat": 29,
-      "worse": 14,
-      "unchanged": 32,
-      "beat_close_pct_excluding_ties": 67.4
+      "worse": 16,
+      "unchanged": 36,
+      "beat_close_pct_excluding_ties": 64.4
      },
      "consensus_fallback": {
       "plays": 98,
@@ -44919,29 +43297,29 @@
       "beat_close_pct_excluding_ties": 68.6
      },
      "including_fallback": {
-      "plays": 173,
+      "plays": 179,
       "unit": "points",
-      "average": 0.28,
+      "average": 0.26,
       "median": 0.0,
       "beat": 53,
-      "worse": 25,
-      "unchanged": 95,
-      "beat_close_pct_excluding_ties": 67.9
+      "worse": 27,
+      "unchanged": 99,
+      "beat_close_pct_excluding_ties": 66.2
      },
-     "status": "positive edge",
-     "verdict": "keep: positive CLV"
+     "status": "flat",
+     "verdict": "flat: keep watching"
     },
     "total": {
      "unit": "points",
-     "graded": 26,
+     "graded": 27,
      "pinnacle": {
-      "plays": 9,
+      "plays": 10,
       "unit": "points",
-      "average": -0.28,
+      "average": -0.25,
       "median": 0.0,
       "beat": 2,
       "worse": 4,
-      "unchanged": 3,
+      "unchanged": 4,
       "beat_close_pct_excluding_ties": 33.3
      },
      "consensus_fallback": {
@@ -44955,30 +43333,30 @@
       "beat_close_pct_excluding_ties": 25.0
      },
      "including_fallback": {
-      "plays": 25,
+      "plays": 26,
       "unit": "points",
-      "average": -0.38,
+      "average": -0.37,
       "median": 0.0,
       "beat": 4,
       "worse": 10,
-      "unchanged": 11,
+      "unchanged": 12,
       "beat_close_pct_excluding_ties": 28.6
      },
      "status": "building sample",
-     "verdict": "building sample (n=9 of 30 with a Pinnacle close)"
+     "verdict": "building sample (n=10 of 30 with a Pinnacle close)"
     },
     "moneyline": {
      "unit": "%",
-     "graded": 117,
+     "graded": 120,
      "pinnacle": {
-      "plays": 36,
+      "plays": 39,
       "unit": "%",
-      "average": 2.46,
-      "median": 1.49,
+      "average": 1.97,
+      "median": -0.1,
       "beat": 19,
-      "worse": 17,
+      "worse": 20,
       "unchanged": 0,
-      "beat_close_pct_excluding_ties": 52.8
+      "beat_close_pct_excluding_ties": 48.7
      },
      "consensus_fallback": {
       "plays": 78,
@@ -44991,14 +43369,14 @@
       "beat_close_pct_excluding_ties": 61.5
      },
      "including_fallback": {
-      "plays": 114,
+      "plays": 117,
       "unit": "%",
-      "average": 1.21,
-      "median": 1.39,
+      "average": 1.07,
+      "median": 1.3,
       "beat": 67,
-      "worse": 47,
+      "worse": 50,
       "unchanged": 0,
-      "beat_close_pct_excluding_ties": 58.8
+      "beat_close_pct_excluding_ties": 57.3
      },
      "status": "positive edge",
      "verdict": "keep: positive CLV"
@@ -45007,36 +43385,36 @@
   },
   "by_sport": {
    "ncaab": {
-    "graded": 233,
-    "wins": 112,
-    "losses": 121,
+    "graded": 239,
+    "wins": 115,
+    "losses": 124,
     "pushes": 0,
-    "record": "112-121-0",
-    "graded_with_pinnacle_close": 83,
+    "record": "115-124-0",
+    "graded_with_pinnacle_close": 89,
     "avg_clv_vs_pinnacle_close": null,
     "consensus_fallback_count": 146,
     "avg_consensus_clv_fallback": null,
-    "clv_plays": 229,
+    "clv_plays": 235,
     "avg_clv_pts_or_prob": null,
-    "beat_pinnacle_close_pct": 43.4,
-    "beat_close_pct": 39.3,
+    "beat_pinnacle_close_pct": 40.4,
+    "beat_close_pct": 38.3,
     "status": "building sample",
-    "verdict": "building sample by bet type; spreads +0.30 pts (median +0.00 pts, 64 with a Pinnacle close: positive edge); totals -0.29 pts (median +0.00 pts, 7 with a Pinnacle close: building sample); moneylines +5.30% (median +4.32%, 12 with a Pinnacle close: building sample)",
+    "verdict": "building sample by bet type; spreads +0.25 pts (median +0.00 pts, 69 with a Pinnacle close: positive edge); totals -0.29 pts (median +0.00 pts, 7 with a Pinnacle close: building sample); moneylines +4.84% (median +3.30%, 13 with a Pinnacle close: building sample)",
     "clv_unit": "mixed",
     "median_clv_vs_pinnacle_close": null,
     "median_consensus_clv_fallback": null,
     "median_clv": null,
-    "beat_pinnacle_close_pct_excluding_ties": 65.5,
-    "beat_close_pct_excluding_ties": 65.2,
+    "beat_pinnacle_close_pct_excluding_ties": 62.1,
+    "beat_close_pct_excluding_ties": 63.8,
     "pinnacle_clv": {
-     "plays": 83,
+     "plays": 89,
      "unit": "mixed",
      "average": null,
      "median": null,
      "beat": 36,
-     "worse": 19,
-     "unchanged": 28,
-     "beat_close_pct_excluding_ties": 65.5
+     "worse": 22,
+     "unchanged": 31,
+     "beat_close_pct_excluding_ties": 62.1
     },
     "consensus_fallback_clv": {
      "plays": 146,
@@ -45049,28 +43427,28 @@
      "beat_close_pct_excluding_ties": 65.1
     },
     "including_fallback_clv": {
-     "plays": 229,
+     "plays": 235,
      "unit": "mixed",
      "average": null,
      "median": null,
      "beat": 90,
-     "worse": 48,
-     "unchanged": 91,
-     "beat_close_pct_excluding_ties": 65.2
+     "worse": 51,
+     "unchanged": 94,
+     "beat_close_pct_excluding_ties": 63.8
     },
     "unified_clv_pct": {
      "unit": "%",
      "scale_note": "EV % vs no-vig close (unchanged -110 line is -4.55%, break-even 0.0%, pro target +1.5% to +3.0%)",
      "unchanged_minus110_baseline_pct": -4.55,
      "pinnacle": {
-      "plays": 80,
+      "plays": 86,
       "unit": "%",
-      "average": 0.74,
-      "median": -0.22,
+      "average": 0.46,
+      "median": -0.5,
       "beat": 37,
-      "worse": 43,
+      "worse": 49,
       "unchanged": 0,
-      "beat_close_pct_excluding_ties": 46.2
+      "beat_close_pct_excluding_ties": 43.0
      },
      "consensus_fallback": {
       "plays": 144,
@@ -45083,14 +43461,14 @@
       "beat_close_pct_excluding_ties": 41.3
      },
      "including_fallback": {
-      "plays": 224,
+      "plays": 230,
       "unit": "%",
-      "average": -0.26,
-      "median": -0.98,
-      "beat": 93,
-      "worse": 128,
+      "average": -0.32,
+      "median": -1.0,
+      "beat": 95,
+      "worse": 132,
       "unchanged": 3,
-      "beat_close_pct_excluding_ties": 42.1
+      "beat_close_pct_excluding_ties": 41.9
      },
      "headline": "including_fallback",
      "headline_method": "consensus no-vig close for every daily pick and flagged play",
@@ -45099,21 +43477,21 @@
      "consensus_fallback_label": "Consensus close, plays with no Pinnacle close",
      "play_set": "daily picks and flagged plays",
      "status": "building sample",
-     "verdict": "building sample (n=80 of 150 with a Pinnacle close)"
+     "verdict": "building sample (n=86 of 150 with a Pinnacle close)"
     },
     "by_market": {
      "spread": {
       "unit": "points",
-      "graded": 152,
+      "graded": 157,
       "pinnacle": {
-       "plays": 64,
+       "plays": 69,
        "unit": "points",
-       "average": 0.3,
+       "average": 0.25,
        "median": 0.0,
        "beat": 26,
-       "worse": 12,
-       "unchanged": 26,
-       "beat_close_pct_excluding_ties": 68.4
+       "worse": 14,
+       "unchanged": 29,
+       "beat_close_pct_excluding_ties": 65.0
       },
       "consensus_fallback": {
        "plays": 87,
@@ -45126,14 +43504,14 @@
        "beat_close_pct_excluding_ties": 71.0
       },
       "including_fallback": {
-       "plays": 151,
+       "plays": 156,
        "unit": "points",
-       "average": 0.28,
+       "average": 0.26,
        "median": 0.0,
        "beat": 48,
-       "worse": 21,
-       "unchanged": 82,
-       "beat_close_pct_excluding_ties": 69.6
+       "worse": 23,
+       "unchanged": 85,
+       "beat_close_pct_excluding_ties": 67.6
       },
       "status": "positive edge",
       "verdict": "keep: positive CLV"
@@ -45176,16 +43554,16 @@
      },
      "moneyline": {
       "unit": "%",
-      "graded": 59,
+      "graded": 60,
       "pinnacle": {
-       "plays": 12,
+       "plays": 13,
        "unit": "%",
-       "average": 5.3,
-       "median": 4.32,
+       "average": 4.84,
+       "median": 3.3,
        "beat": 8,
-       "worse": 4,
+       "worse": 5,
        "unchanged": 0,
-       "beat_close_pct_excluding_ties": 66.7
+       "beat_close_pct_excluding_ties": 61.5
       },
       "consensus_fallback": {
        "plays": 45,
@@ -45198,51 +43576,51 @@
        "beat_close_pct_excluding_ties": 66.7
       },
       "including_fallback": {
-       "plays": 57,
+       "plays": 58,
        "unit": "%",
-       "average": 1.71,
-       "median": 1.48,
+       "average": 1.67,
+       "median": 1.46,
        "beat": 38,
-       "worse": 19,
+       "worse": 20,
        "unchanged": 0,
-       "beat_close_pct_excluding_ties": 66.7
+       "beat_close_pct_excluding_ties": 65.5
       },
       "status": "building sample",
-      "verdict": "building sample (n=12 of 30 with a Pinnacle close)"
+      "verdict": "building sample (n=13 of 30 with a Pinnacle close)"
      }
     }
    },
    "nba": {
-    "graded": 27,
-    "wins": 14,
-    "losses": 13,
+    "graded": 29,
+    "wins": 15,
+    "losses": 14,
     "pushes": 0,
-    "record": "14-13-0",
-    "graded_with_pinnacle_close": 10,
+    "record": "15-14-0",
+    "graded_with_pinnacle_close": 12,
     "avg_clv_vs_pinnacle_close": null,
     "consensus_fallback_count": 16,
     "avg_consensus_clv_fallback": null,
-    "clv_plays": 26,
+    "clv_plays": 28,
     "avg_clv_pts_or_prob": null,
-    "beat_pinnacle_close_pct": 70.0,
-    "beat_close_pct": 61.5,
+    "beat_pinnacle_close_pct": 58.3,
+    "beat_close_pct": 57.1,
     "status": "building sample",
-    "verdict": "building sample by bet type; spreads +3.00 pts (median +3.00 pts, 1 with a Pinnacle close: building sample); totals: no Pinnacle close yet; moneylines +7.61% (median +2.52%, 9 with a Pinnacle close: building sample)",
+    "verdict": "building sample by bet type; spreads +3.00 pts (median +3.00 pts, 1 with a Pinnacle close: building sample); totals: no Pinnacle close yet; moneylines +5.23% (median +2.04%, 11 with a Pinnacle close: building sample)",
     "clv_unit": "mixed",
     "median_clv_vs_pinnacle_close": null,
     "median_consensus_clv_fallback": null,
     "median_clv": null,
-    "beat_pinnacle_close_pct_excluding_ties": 70.0,
-    "beat_close_pct_excluding_ties": 66.7,
+    "beat_pinnacle_close_pct_excluding_ties": 58.3,
+    "beat_close_pct_excluding_ties": 61.5,
     "pinnacle_clv": {
-     "plays": 10,
+     "plays": 12,
      "unit": "mixed",
      "average": null,
      "median": null,
      "beat": 7,
-     "worse": 3,
+     "worse": 5,
      "unchanged": 0,
-     "beat_close_pct_excluding_ties": 70.0
+     "beat_close_pct_excluding_ties": 58.3
     },
     "consensus_fallback_clv": {
      "plays": 16,
@@ -45255,28 +43633,28 @@
      "beat_close_pct_excluding_ties": 64.3
     },
     "including_fallback_clv": {
-     "plays": 26,
+     "plays": 28,
      "unit": "mixed",
      "average": null,
      "median": null,
      "beat": 16,
-     "worse": 8,
+     "worse": 10,
      "unchanged": 2,
-     "beat_close_pct_excluding_ties": 66.7
+     "beat_close_pct_excluding_ties": 61.5
     },
     "unified_clv_pct": {
      "unit": "%",
      "scale_note": "EV % vs no-vig close (unchanged -110 line is -4.55%, break-even 0.0%, pro target +1.5% to +3.0%)",
      "unchanged_minus110_baseline_pct": -4.55,
      "pinnacle": {
-      "plays": 10,
+      "plays": 12,
       "unit": "%",
-      "average": 8.51,
-      "median": 4.5,
+      "average": 6.17,
+      "median": 2.28,
       "beat": 7,
-      "worse": 3,
+      "worse": 5,
       "unchanged": 0,
-      "beat_close_pct_excluding_ties": 70.0
+      "beat_close_pct_excluding_ties": 58.3
      },
      "consensus_fallback": {
       "plays": 16,
@@ -45289,14 +43667,14 @@
       "beat_close_pct_excluding_ties": 62.5
      },
      "including_fallback": {
-      "plays": 26,
+      "plays": 28,
       "unit": "%",
-      "average": 3.35,
-      "median": 1.67,
+      "average": 2.55,
+      "median": 0.93,
       "beat": 15,
-      "worse": 11,
+      "worse": 13,
       "unchanged": 0,
-      "beat_close_pct_excluding_ties": 57.7
+      "beat_close_pct_excluding_ties": 53.6
      },
      "headline": "including_fallback",
      "headline_method": "consensus no-vig close for every daily pick and flagged play",
@@ -45305,7 +43683,7 @@
      "consensus_fallback_label": "Consensus close, plays with no Pinnacle close",
      "play_set": "daily picks and flagged plays",
      "status": "building sample",
-     "verdict": "building sample (n=10 of 150 with a Pinnacle close)"
+     "verdict": "building sample (n=12 of 150 with a Pinnacle close)"
     },
     "by_market": {
      "spread": {
@@ -45382,16 +43760,16 @@
      },
      "moneyline": {
       "unit": "%",
-      "graded": 22,
+      "graded": 24,
       "pinnacle": {
-       "plays": 9,
+       "plays": 11,
        "unit": "%",
-       "average": 7.61,
-       "median": 2.52,
+       "average": 5.23,
+       "median": 2.04,
        "beat": 6,
-       "worse": 3,
+       "worse": 5,
        "unchanged": 0,
-       "beat_close_pct_excluding_ties": 66.7
+       "beat_close_pct_excluding_ties": 54.5
       },
       "consensus_fallback": {
        "plays": 12,
@@ -45404,36 +43782,36 @@
        "beat_close_pct_excluding_ties": 58.3
       },
       "including_fallback": {
-       "plays": 21,
+       "plays": 23,
        "unit": "%",
-       "average": 2.73,
-       "median": 1.96,
+       "average": 2.01,
+       "median": 1.85,
        "beat": 13,
-       "worse": 8,
+       "worse": 10,
        "unchanged": 0,
-       "beat_close_pct_excluding_ties": 61.9
+       "beat_close_pct_excluding_ties": 56.5
       },
       "status": "building sample",
-      "verdict": "building sample (n=9 of 30 with a Pinnacle close)"
+      "verdict": "building sample (n=11 of 30 with a Pinnacle close)"
      }
     }
    },
    "nhl": {
-    "graded": 29,
-    "wins": 14,
-    "losses": 15,
+    "graded": 31,
+    "wins": 15,
+    "losses": 16,
     "pushes": 0,
-    "record": "14-15-0",
-    "graded_with_pinnacle_close": 11,
+    "record": "15-16-0",
+    "graded_with_pinnacle_close": 13,
     "avg_clv_vs_pinnacle_close": null,
     "consensus_fallback_count": 18,
     "avg_consensus_clv_fallback": null,
-    "clv_plays": 29,
+    "clv_plays": 31,
     "avg_clv_pts_or_prob": null,
-    "beat_pinnacle_close_pct": 18.2,
-    "beat_close_pct": 34.5,
+    "beat_pinnacle_close_pct": 15.4,
+    "beat_close_pct": 32.3,
     "status": "building sample",
-    "verdict": "building sample by bet type; spreads +0.00 pts (median +0.00 pts, 3 with a Pinnacle close: building sample); moneylines -1.89% (median -1.19%, 8 with a Pinnacle close: building sample)",
+    "verdict": "building sample by bet type; spreads +0.00 pts (median +0.00 pts, 4 with a Pinnacle close: building sample); totals +0.00 pts (median +0.00 pts, 1 with a Pinnacle close: building sample); moneylines -1.89% (median -1.19%, 8 with a Pinnacle close: building sample)",
     "clv_unit": "mixed",
     "median_clv_vs_pinnacle_close": null,
     "median_consensus_clv_fallback": null,
@@ -45441,13 +43819,13 @@
     "beat_pinnacle_close_pct_excluding_ties": 25.0,
     "beat_close_pct_excluding_ties": 43.5,
     "pinnacle_clv": {
-     "plays": 11,
+     "plays": 13,
      "unit": "mixed",
      "average": null,
      "median": null,
      "beat": 2,
      "worse": 6,
-     "unchanged": 3,
+     "unchanged": 5,
      "beat_close_pct_excluding_ties": 25.0
     },
     "consensus_fallback_clv": {
@@ -45461,13 +43839,13 @@
      "beat_close_pct_excluding_ties": 53.3
     },
     "including_fallback_clv": {
-     "plays": 29,
+     "plays": 31,
      "unit": "mixed",
      "average": null,
      "median": null,
      "beat": 10,
      "worse": 13,
-     "unchanged": 6,
+     "unchanged": 8,
      "beat_close_pct_excluding_ties": 43.5
     },
     "unified_clv_pct": {
@@ -45475,14 +43853,14 @@
      "scale_note": "EV % vs no-vig close (unchanged -110 line is -4.55%, break-even 0.0%, pro target +1.5% to +3.0%)",
      "unchanged_minus110_baseline_pct": -4.55,
      "pinnacle": {
-      "plays": 11,
+      "plays": 13,
       "unit": "%",
-      "average": -0.45,
-      "median": -1.02,
-      "beat": 4,
+      "average": -0.1,
+      "median": -0.1,
+      "beat": 6,
       "worse": 7,
       "unchanged": 0,
-      "beat_close_pct_excluding_ties": 36.4
+      "beat_close_pct_excluding_ties": 46.2
      },
      "consensus_fallback": {
       "plays": 16,
@@ -45495,14 +43873,14 @@
       "beat_close_pct_excluding_ties": 56.2
      },
      "including_fallback": {
-      "plays": 27,
+      "plays": 29,
       "unit": "%",
-      "average": 1.08,
+      "average": -0.1,
       "median": 0.56,
-      "beat": 15,
-      "worse": 12,
+      "beat": 16,
+      "worse": 13,
       "unchanged": 0,
-      "beat_close_pct_excluding_ties": 55.6
+      "beat_close_pct_excluding_ties": 55.2
      },
      "headline": "including_fallback",
      "headline_method": "consensus no-vig close for every daily pick and flagged play",
@@ -45511,20 +43889,20 @@
      "consensus_fallback_label": "Consensus close, plays with no Pinnacle close",
      "play_set": "daily picks and flagged plays",
      "status": "building sample",
-     "verdict": "building sample (n=11 of 150 with a Pinnacle close)"
+     "verdict": "building sample (n=13 of 150 with a Pinnacle close)"
     },
     "by_market": {
      "spread": {
       "unit": "points",
-      "graded": 6,
+      "graded": 7,
       "pinnacle": {
-       "plays": 3,
+       "plays": 4,
        "unit": "points",
        "average": 0.0,
        "median": 0.0,
        "beat": 0,
        "worse": 0,
-       "unchanged": 3,
+       "unchanged": 4,
        "beat_close_pct_excluding_ties": null
       },
       "consensus_fallback": {
@@ -45538,17 +43916,53 @@
        "beat_close_pct_excluding_ties": null
       },
       "including_fallback": {
-       "plays": 6,
+       "plays": 7,
        "unit": "points",
        "average": 0.0,
        "median": 0.0,
        "beat": 0,
        "worse": 0,
-       "unchanged": 6,
+       "unchanged": 7,
        "beat_close_pct_excluding_ties": null
       },
       "status": "building sample",
-      "verdict": "building sample (n=3 of 30 with a Pinnacle close)"
+      "verdict": "building sample (n=4 of 30 with a Pinnacle close)"
+     },
+     "total": {
+      "unit": "points",
+      "graded": 1,
+      "pinnacle": {
+       "plays": 1,
+       "unit": "points",
+       "average": 0.0,
+       "median": 0.0,
+       "beat": 0,
+       "worse": 0,
+       "unchanged": 1,
+       "beat_close_pct_excluding_ties": null
+      },
+      "consensus_fallback": {
+       "plays": 0,
+       "unit": "points",
+       "average": null,
+       "median": null,
+       "beat": 0,
+       "worse": 0,
+       "unchanged": 0,
+       "beat_close_pct_excluding_ties": null
+      },
+      "including_fallback": {
+       "plays": 1,
+       "unit": "points",
+       "average": 0.0,
+       "median": 0.0,
+       "beat": 0,
+       "worse": 0,
+       "unchanged": 1,
+       "beat_close_pct_excluding_ties": null
+      },
+      "status": "building sample",
+      "verdict": "building sample (n=1 of 30 with a Pinnacle close)"
      },
      "moneyline": {
       "unit": "%",
@@ -46099,36 +44513,36 @@
   },
   "by_market": {
    "spread": {
-    "graded": 174,
-    "wins": 95,
-    "losses": 79,
+    "graded": 180,
+    "wins": 98,
+    "losses": 82,
     "pushes": 0,
-    "record": "95-79-0",
-    "graded_with_pinnacle_close": 75,
-    "avg_clv_vs_pinnacle_close": 0.27,
+    "record": "98-82-0",
+    "graded_with_pinnacle_close": 81,
+    "avg_clv_vs_pinnacle_close": 0.23,
     "consensus_fallback_count": 98,
     "avg_consensus_clv_fallback": 0.29,
-    "clv_plays": 173,
-    "avg_clv_pts_or_prob": 0.28,
-    "beat_pinnacle_close_pct": 38.7,
-    "beat_close_pct": 30.6,
-    "status": "positive edge",
-    "verdict": "keep: positive CLV",
+    "clv_plays": 179,
+    "avg_clv_pts_or_prob": 0.26,
+    "beat_pinnacle_close_pct": 35.8,
+    "beat_close_pct": 29.6,
+    "status": "flat",
+    "verdict": "flat: keep watching",
     "clv_unit": "points",
     "median_clv_vs_pinnacle_close": 0.0,
     "median_consensus_clv_fallback": 0.0,
     "median_clv": 0.0,
-    "beat_pinnacle_close_pct_excluding_ties": 67.4,
-    "beat_close_pct_excluding_ties": 67.9,
+    "beat_pinnacle_close_pct_excluding_ties": 64.4,
+    "beat_close_pct_excluding_ties": 66.2,
     "pinnacle_clv": {
-     "plays": 75,
+     "plays": 81,
      "unit": "points",
-     "average": 0.27,
+     "average": 0.23,
      "median": 0.0,
      "beat": 29,
-     "worse": 14,
-     "unchanged": 32,
-     "beat_close_pct_excluding_ties": 67.4
+     "worse": 16,
+     "unchanged": 36,
+     "beat_close_pct_excluding_ties": 64.4
     },
     "consensus_fallback_clv": {
      "plays": 98,
@@ -46141,28 +44555,28 @@
      "beat_close_pct_excluding_ties": 68.6
     },
     "including_fallback_clv": {
-     "plays": 173,
+     "plays": 179,
      "unit": "points",
-     "average": 0.28,
+     "average": 0.26,
      "median": 0.0,
      "beat": 53,
-     "worse": 25,
-     "unchanged": 95,
-     "beat_close_pct_excluding_ties": 67.9
+     "worse": 27,
+     "unchanged": 99,
+     "beat_close_pct_excluding_ties": 66.2
     },
     "unified_clv_pct": {
      "unit": "%",
      "scale_note": "EV % vs no-vig close (unchanged -110 line is -4.55%, break-even 0.0%, pro target +1.5% to +3.0%)",
      "unchanged_minus110_baseline_pct": -4.55,
      "pinnacle": {
-      "plays": 72,
+      "plays": 78,
       "unit": "%",
-      "average": 0.33,
-      "median": -0.39,
-      "beat": 31,
-      "worse": 41,
+      "average": 0.08,
+      "median": -0.57,
+      "beat": 32,
+      "worse": 46,
       "unchanged": 0,
-      "beat_close_pct_excluding_ties": 43.1
+      "beat_close_pct_excluding_ties": 41.0
      },
      "consensus_fallback": {
       "plays": 94,
@@ -46175,14 +44589,14 @@
       "beat_close_pct_excluding_ties": 33.3
      },
      "including_fallback": {
-      "plays": 166,
+      "plays": 172,
       "unit": "%",
-      "average": -0.09,
-      "median": -1.42,
-      "beat": 60,
-      "worse": 104,
+      "average": -0.38,
+      "median": -1.56,
+      "beat": 61,
+      "worse": 109,
       "unchanged": 2,
-      "beat_close_pct_excluding_ties": 36.6
+      "beat_close_pct_excluding_ties": 35.9
      },
      "headline": "including_fallback",
      "headline_method": "consensus no-vig close for every daily pick and flagged play",
@@ -46191,25 +44605,25 @@
      "consensus_fallback_label": "Consensus close, plays with no Pinnacle close",
      "play_set": "daily picks and flagged plays",
      "status": "building sample",
-     "verdict": "building sample (n=72 of 150 with a Pinnacle close)"
+     "verdict": "building sample (n=78 of 150 with a Pinnacle close)"
     }
    },
    "total": {
-    "graded": 26,
-    "wins": 10,
+    "graded": 27,
+    "wins": 11,
     "losses": 16,
     "pushes": 0,
-    "record": "10-16-0",
-    "graded_with_pinnacle_close": 9,
-    "avg_clv_vs_pinnacle_close": -0.28,
+    "record": "11-16-0",
+    "graded_with_pinnacle_close": 10,
+    "avg_clv_vs_pinnacle_close": -0.25,
     "consensus_fallback_count": 16,
     "avg_consensus_clv_fallback": -0.44,
-    "clv_plays": 25,
-    "avg_clv_pts_or_prob": -0.38,
-    "beat_pinnacle_close_pct": 22.2,
-    "beat_close_pct": 16.0,
+    "clv_plays": 26,
+    "avg_clv_pts_or_prob": -0.37,
+    "beat_pinnacle_close_pct": 20.0,
+    "beat_close_pct": 15.4,
     "status": "building sample",
-    "verdict": "building sample (n=9 of 30 with a Pinnacle close)",
+    "verdict": "building sample (n=10 of 30 with a Pinnacle close)",
     "clv_unit": "points",
     "median_clv_vs_pinnacle_close": 0.0,
     "median_consensus_clv_fallback": 0.0,
@@ -46217,13 +44631,13 @@
     "beat_pinnacle_close_pct_excluding_ties": 33.3,
     "beat_close_pct_excluding_ties": 28.6,
     "pinnacle_clv": {
-     "plays": 9,
+     "plays": 10,
      "unit": "points",
-     "average": -0.28,
+     "average": -0.25,
      "median": 0.0,
      "beat": 2,
      "worse": 4,
-     "unchanged": 3,
+     "unchanged": 4,
      "beat_close_pct_excluding_ties": 33.3
     },
     "consensus_fallback_clv": {
@@ -46237,13 +44651,13 @@
      "beat_close_pct_excluding_ties": 25.0
     },
     "including_fallback_clv": {
-     "plays": 25,
+     "plays": 26,
      "unit": "points",
-     "average": -0.38,
+     "average": -0.37,
      "median": 0.0,
      "beat": 4,
      "worse": 10,
-     "unchanged": 11,
+     "unchanged": 12,
      "beat_close_pct_excluding_ties": 28.6
     },
     "unified_clv_pct": {
@@ -46251,14 +44665,14 @@
      "scale_note": "EV % vs no-vig close (unchanged -110 line is -4.55%, break-even 0.0%, pro target +1.5% to +3.0%)",
      "unchanged_minus110_baseline_pct": -4.55,
      "pinnacle": {
-      "plays": 9,
+      "plays": 10,
       "unit": "%",
-      "average": -3.29,
-      "median": -4.12,
-      "beat": 2,
+      "average": -2.67,
+      "median": -2.52,
+      "beat": 3,
       "worse": 7,
       "unchanged": 0,
-      "beat_close_pct_excluding_ties": 22.2
+      "beat_close_pct_excluding_ties": 30.0
      },
      "consensus_fallback": {
       "plays": 16,
@@ -46271,14 +44685,14 @@
       "beat_close_pct_excluding_ties": 12.5
      },
      "including_fallback": {
-      "plays": 25,
+      "plays": 26,
       "unit": "%",
-      "average": -4.88,
+      "average": -4.65,
       "median": -2.38,
-      "beat": 2,
+      "beat": 3,
       "worse": 22,
       "unchanged": 1,
-      "beat_close_pct_excluding_ties": 8.3
+      "beat_close_pct_excluding_ties": 12.0
      },
      "headline": "including_fallback",
      "headline_method": "consensus no-vig close for every daily pick and flagged play",
@@ -46287,40 +44701,40 @@
      "consensus_fallback_label": "Consensus close, plays with no Pinnacle close",
      "play_set": "daily picks and flagged plays",
      "status": "building sample",
-     "verdict": "building sample (n=9 of 150 with a Pinnacle close)"
+     "verdict": "building sample (n=10 of 150 with a Pinnacle close)"
     }
    },
    "moneyline": {
-    "graded": 117,
-    "wins": 49,
-    "losses": 67,
+    "graded": 120,
+    "wins": 50,
+    "losses": 69,
     "pushes": 1,
-    "record": "49-67-1",
-    "graded_with_pinnacle_close": 36,
-    "avg_clv_vs_pinnacle_close": 2.46,
+    "record": "50-69-1",
+    "graded_with_pinnacle_close": 39,
+    "avg_clv_vs_pinnacle_close": 1.97,
     "consensus_fallback_count": 78,
     "avg_consensus_clv_fallback": 0.62,
-    "clv_plays": 114,
-    "avg_clv_pts_or_prob": 1.21,
-    "beat_pinnacle_close_pct": 52.8,
-    "beat_close_pct": 58.8,
+    "clv_plays": 117,
+    "avg_clv_pts_or_prob": 1.07,
+    "beat_pinnacle_close_pct": 48.7,
+    "beat_close_pct": 57.3,
     "status": "positive edge",
     "verdict": "keep: positive CLV",
     "clv_unit": "%",
-    "median_clv_vs_pinnacle_close": 1.49,
+    "median_clv_vs_pinnacle_close": -0.1,
     "median_consensus_clv_fallback": 1.39,
-    "median_clv": 1.39,
-    "beat_pinnacle_close_pct_excluding_ties": 52.8,
-    "beat_close_pct_excluding_ties": 58.8,
+    "median_clv": 1.3,
+    "beat_pinnacle_close_pct_excluding_ties": 48.7,
+    "beat_close_pct_excluding_ties": 57.3,
     "pinnacle_clv": {
-     "plays": 36,
+     "plays": 39,
      "unit": "%",
-     "average": 2.46,
-     "median": 1.49,
+     "average": 1.97,
+     "median": -0.1,
      "beat": 19,
-     "worse": 17,
+     "worse": 20,
      "unchanged": 0,
-     "beat_close_pct_excluding_ties": 52.8
+     "beat_close_pct_excluding_ties": 48.7
     },
     "consensus_fallback_clv": {
      "plays": 78,
@@ -46333,28 +44747,28 @@
      "beat_close_pct_excluding_ties": 61.5
     },
     "including_fallback_clv": {
-     "plays": 114,
+     "plays": 117,
      "unit": "%",
-     "average": 1.21,
-     "median": 1.39,
+     "average": 1.07,
+     "median": 1.3,
      "beat": 67,
-     "worse": 47,
+     "worse": 50,
      "unchanged": 0,
-     "beat_close_pct_excluding_ties": 58.8
+     "beat_close_pct_excluding_ties": 57.3
     },
     "unified_clv_pct": {
      "unit": "%",
      "scale_note": "EV % vs no-vig close (unchanged -110 line is -4.55%, break-even 0.0%, pro target +1.5% to +3.0%)",
      "unchanged_minus110_baseline_pct": -4.55,
      "pinnacle": {
-      "plays": 36,
+      "plays": 39,
       "unit": "%",
-      "average": 2.46,
-      "median": 1.49,
+      "average": 1.97,
+      "median": -0.1,
       "beat": 19,
-      "worse": 17,
+      "worse": 20,
       "unchanged": 0,
-      "beat_close_pct_excluding_ties": 52.8
+      "beat_close_pct_excluding_ties": 48.7
      },
      "consensus_fallback": {
       "plays": 78,
@@ -46367,14 +44781,14 @@
       "beat_close_pct_excluding_ties": 61.5
      },
      "including_fallback": {
-      "plays": 114,
+      "plays": 117,
       "unit": "%",
-      "average": 0.85,
-      "median": 1.19,
-      "beat": 69,
-      "worse": 44,
+      "average": 0.71,
+      "median": 1.15,
+      "beat": 70,
+      "worse": 46,
       "unchanged": 1,
-      "beat_close_pct_excluding_ties": 61.1
+      "beat_close_pct_excluding_ties": 60.3
      },
      "headline": "including_fallback",
      "headline_method": "consensus no-vig close for every daily pick and flagged play",
@@ -46383,42 +44797,42 @@
      "consensus_fallback_label": "Consensus close, plays with no Pinnacle close",
      "play_set": "daily picks and flagged plays",
      "status": "building sample",
-     "verdict": "building sample (n=36 of 150 with a Pinnacle close)"
+     "verdict": "building sample (n=39 of 150 with a Pinnacle close)"
     }
    }
   },
   "by_sport_market": {
    "ncaab spread": {
-    "graded": 152,
-    "wins": 82,
-    "losses": 70,
+    "graded": 157,
+    "wins": 85,
+    "losses": 72,
     "pushes": 0,
-    "record": "82-70-0",
-    "graded_with_pinnacle_close": 64,
-    "avg_clv_vs_pinnacle_close": 0.3,
+    "record": "85-72-0",
+    "graded_with_pinnacle_close": 69,
+    "avg_clv_vs_pinnacle_close": 0.25,
     "consensus_fallback_count": 87,
     "avg_consensus_clv_fallback": 0.26,
-    "clv_plays": 151,
-    "avg_clv_pts_or_prob": 0.28,
-    "beat_pinnacle_close_pct": 40.6,
-    "beat_close_pct": 31.8,
+    "clv_plays": 156,
+    "avg_clv_pts_or_prob": 0.26,
+    "beat_pinnacle_close_pct": 37.7,
+    "beat_close_pct": 30.8,
     "status": "positive edge",
     "verdict": "keep: positive CLV",
     "clv_unit": "points",
     "median_clv_vs_pinnacle_close": 0.0,
     "median_consensus_clv_fallback": 0.0,
     "median_clv": 0.0,
-    "beat_pinnacle_close_pct_excluding_ties": 68.4,
-    "beat_close_pct_excluding_ties": 69.6,
+    "beat_pinnacle_close_pct_excluding_ties": 65.0,
+    "beat_close_pct_excluding_ties": 67.6,
     "pinnacle_clv": {
-     "plays": 64,
+     "plays": 69,
      "unit": "points",
-     "average": 0.3,
+     "average": 0.25,
      "median": 0.0,
      "beat": 26,
-     "worse": 12,
-     "unchanged": 26,
-     "beat_close_pct_excluding_ties": 68.4
+     "worse": 14,
+     "unchanged": 29,
+     "beat_close_pct_excluding_ties": 65.0
     },
     "consensus_fallback_clv": {
      "plays": 87,
@@ -46431,28 +44845,28 @@
      "beat_close_pct_excluding_ties": 71.0
     },
     "including_fallback_clv": {
-     "plays": 151,
+     "plays": 156,
      "unit": "points",
-     "average": 0.28,
+     "average": 0.26,
      "median": 0.0,
      "beat": 48,
-     "worse": 21,
-     "unchanged": 82,
-     "beat_close_pct_excluding_ties": 69.6
+     "worse": 23,
+     "unchanged": 85,
+     "beat_close_pct_excluding_ties": 67.6
     },
     "unified_clv_pct": {
      "unit": "%",
      "scale_note": "EV % vs no-vig close (unchanged -110 line is -4.55%, break-even 0.0%, pro target +1.5% to +3.0%)",
      "unchanged_minus110_baseline_pct": -4.55,
      "pinnacle": {
-      "plays": 61,
+      "plays": 66,
       "unit": "%",
-      "average": 0.23,
-      "median": -0.48,
+      "average": -0.07,
+      "median": -0.92,
       "beat": 27,
-      "worse": 34,
+      "worse": 39,
       "unchanged": 0,
-      "beat_close_pct_excluding_ties": 44.3
+      "beat_close_pct_excluding_ties": 40.9
      },
      "consensus_fallback": {
       "plays": 85,
@@ -46465,14 +44879,14 @@
       "beat_close_pct_excluding_ties": 32.1
      },
      "including_fallback": {
-      "plays": 146,
+      "plays": 151,
       "unit": "%",
-      "average": -0.29,
-      "median": -1.56,
-      "beat": 51,
-      "worse": 93,
+      "average": -0.4,
+      "median": -1.67,
+      "beat": 52,
+      "worse": 97,
       "unchanged": 2,
-      "beat_close_pct_excluding_ties": 35.4
+      "beat_close_pct_excluding_ties": 34.9
      },
      "headline": "including_fallback",
      "headline_method": "consensus no-vig close for every daily pick and flagged play",
@@ -46481,7 +44895,7 @@
      "consensus_fallback_label": "Consensus close, plays with no Pinnacle close",
      "play_set": "daily picks and flagged plays",
      "status": "building sample",
-     "verdict": "building sample (n=61 of 150 with a Pinnacle close)"
+     "verdict": "building sample (n=66 of 150 with a Pinnacle close)"
     }
    },
    "ncaab total": {
@@ -46581,36 +44995,36 @@
     }
    },
    "ncaab moneyline": {
-    "graded": 59,
+    "graded": 60,
     "wins": 22,
-    "losses": 37,
+    "losses": 38,
     "pushes": 0,
-    "record": "22-37-0",
-    "graded_with_pinnacle_close": 12,
-    "avg_clv_vs_pinnacle_close": 5.3,
+    "record": "22-38-0",
+    "graded_with_pinnacle_close": 13,
+    "avg_clv_vs_pinnacle_close": 4.84,
     "consensus_fallback_count": 45,
     "avg_consensus_clv_fallback": 0.75,
-    "clv_plays": 57,
-    "avg_clv_pts_or_prob": 1.71,
-    "beat_pinnacle_close_pct": 66.7,
-    "beat_close_pct": 66.7,
+    "clv_plays": 58,
+    "avg_clv_pts_or_prob": 1.67,
+    "beat_pinnacle_close_pct": 61.5,
+    "beat_close_pct": 65.5,
     "status": "building sample",
-    "verdict": "building sample (n=12 of 30 with a Pinnacle close)",
+    "verdict": "building sample (n=13 of 30 with a Pinnacle close)",
     "clv_unit": "%",
-    "median_clv_vs_pinnacle_close": 4.32,
+    "median_clv_vs_pinnacle_close": 3.3,
     "median_consensus_clv_fallback": 1.44,
-    "median_clv": 1.48,
-    "beat_pinnacle_close_pct_excluding_ties": 66.7,
-    "beat_close_pct_excluding_ties": 66.7,
+    "median_clv": 1.46,
+    "beat_pinnacle_close_pct_excluding_ties": 61.5,
+    "beat_close_pct_excluding_ties": 65.5,
     "pinnacle_clv": {
-     "plays": 12,
+     "plays": 13,
      "unit": "%",
-     "average": 5.3,
-     "median": 4.32,
+     "average": 4.84,
+     "median": 3.3,
      "beat": 8,
-     "worse": 4,
+     "worse": 5,
      "unchanged": 0,
-     "beat_close_pct_excluding_ties": 66.7
+     "beat_close_pct_excluding_ties": 61.5
     },
     "consensus_fallback_clv": {
      "plays": 45,
@@ -46623,28 +45037,28 @@
      "beat_close_pct_excluding_ties": 66.7
     },
     "including_fallback_clv": {
-     "plays": 57,
+     "plays": 58,
      "unit": "%",
-     "average": 1.71,
-     "median": 1.48,
+     "average": 1.67,
+     "median": 1.46,
      "beat": 38,
-     "worse": 19,
+     "worse": 20,
      "unchanged": 0,
-     "beat_close_pct_excluding_ties": 66.7
+     "beat_close_pct_excluding_ties": 65.5
     },
     "unified_clv_pct": {
      "unit": "%",
      "scale_note": "EV % vs no-vig close (unchanged -110 line is -4.55%, break-even 0.0%, pro target +1.5% to +3.0%)",
      "unchanged_minus110_baseline_pct": -4.55,
      "pinnacle": {
-      "plays": 12,
+      "plays": 13,
       "unit": "%",
-      "average": 5.3,
-      "median": 4.32,
+      "average": 4.84,
+      "median": 3.3,
       "beat": 8,
-      "worse": 4,
+      "worse": 5,
       "unchanged": 0,
-      "beat_close_pct_excluding_ties": 66.7
+      "beat_close_pct_excluding_ties": 61.5
      },
      "consensus_fallback": {
       "plays": 45,
@@ -46657,14 +45071,14 @@
       "beat_close_pct_excluding_ties": 66.7
      },
      "including_fallback": {
-      "plays": 57,
+      "plays": 58,
       "unit": "%",
-      "average": 1.2,
-      "median": 1.45,
-      "beat": 40,
+      "average": 1.22,
+      "median": 1.46,
+      "beat": 41,
       "worse": 17,
       "unchanged": 0,
-      "beat_close_pct_excluding_ties": 70.2
+      "beat_close_pct_excluding_ties": 70.7
      },
      "headline": "including_fallback",
      "headline_method": "consensus no-vig close for every daily pick and flagged play",
@@ -46673,7 +45087,7 @@
      "consensus_fallback_label": "Consensus close, plays with no Pinnacle close",
      "play_set": "daily picks and flagged plays",
      "status": "building sample",
-     "verdict": "building sample (n=12 of 150 with a Pinnacle close)"
+     "verdict": "building sample (n=13 of 150 with a Pinnacle close)"
     }
    },
    "nba spread": {
@@ -46869,36 +45283,36 @@
     }
    },
    "nba moneyline": {
-    "graded": 22,
-    "wins": 12,
-    "losses": 10,
+    "graded": 24,
+    "wins": 13,
+    "losses": 11,
     "pushes": 0,
-    "record": "12-10-0",
-    "graded_with_pinnacle_close": 9,
-    "avg_clv_vs_pinnacle_close": 7.61,
+    "record": "13-11-0",
+    "graded_with_pinnacle_close": 11,
+    "avg_clv_vs_pinnacle_close": 5.23,
     "consensus_fallback_count": 12,
     "avg_consensus_clv_fallback": -0.94,
-    "clv_plays": 21,
-    "avg_clv_pts_or_prob": 2.73,
-    "beat_pinnacle_close_pct": 66.7,
-    "beat_close_pct": 61.9,
+    "clv_plays": 23,
+    "avg_clv_pts_or_prob": 2.01,
+    "beat_pinnacle_close_pct": 54.5,
+    "beat_close_pct": 56.5,
     "status": "building sample",
-    "verdict": "building sample (n=9 of 30 with a Pinnacle close)",
+    "verdict": "building sample (n=11 of 30 with a Pinnacle close)",
     "clv_unit": "%",
-    "median_clv_vs_pinnacle_close": 2.52,
+    "median_clv_vs_pinnacle_close": 2.04,
     "median_consensus_clv_fallback": 1.03,
-    "median_clv": 1.96,
-    "beat_pinnacle_close_pct_excluding_ties": 66.7,
-    "beat_close_pct_excluding_ties": 61.9,
+    "median_clv": 1.85,
+    "beat_pinnacle_close_pct_excluding_ties": 54.5,
+    "beat_close_pct_excluding_ties": 56.5,
     "pinnacle_clv": {
-     "plays": 9,
+     "plays": 11,
      "unit": "%",
-     "average": 7.61,
-     "median": 2.52,
+     "average": 5.23,
+     "median": 2.04,
      "beat": 6,
-     "worse": 3,
+     "worse": 5,
      "unchanged": 0,
-     "beat_close_pct_excluding_ties": 66.7
+     "beat_close_pct_excluding_ties": 54.5
     },
     "consensus_fallback_clv": {
      "plays": 12,
@@ -46911,28 +45325,28 @@
      "beat_close_pct_excluding_ties": 58.3
     },
     "including_fallback_clv": {
-     "plays": 21,
+     "plays": 23,
      "unit": "%",
-     "average": 2.73,
-     "median": 1.96,
+     "average": 2.01,
+     "median": 1.85,
      "beat": 13,
-     "worse": 8,
+     "worse": 10,
      "unchanged": 0,
-     "beat_close_pct_excluding_ties": 61.9
+     "beat_close_pct_excluding_ties": 56.5
     },
     "unified_clv_pct": {
      "unit": "%",
      "scale_note": "EV % vs no-vig close (unchanged -110 line is -4.55%, break-even 0.0%, pro target +1.5% to +3.0%)",
      "unchanged_minus110_baseline_pct": -4.55,
      "pinnacle": {
-      "plays": 9,
+      "plays": 11,
       "unit": "%",
-      "average": 7.61,
-      "median": 2.52,
+      "average": 5.23,
+      "median": 2.04,
       "beat": 6,
-      "worse": 3,
+      "worse": 5,
       "unchanged": 0,
-      "beat_close_pct_excluding_ties": 66.7
+      "beat_close_pct_excluding_ties": 54.5
      },
      "consensus_fallback": {
       "plays": 12,
@@ -46945,14 +45359,14 @@
       "beat_close_pct_excluding_ties": 58.3
      },
      "including_fallback": {
-      "plays": 21,
+      "plays": 23,
       "unit": "%",
-      "average": 1.62,
-      "median": 0.2,
+      "average": 0.79,
+      "median": -0.03,
       "beat": 11,
-      "worse": 10,
+      "worse": 12,
       "unchanged": 0,
-      "beat_close_pct_excluding_ties": 52.4
+      "beat_close_pct_excluding_ties": 47.8
      },
      "headline": "including_fallback",
      "headline_method": "consensus no-vig close for every daily pick and flagged play",
@@ -46961,25 +45375,25 @@
      "consensus_fallback_label": "Consensus close, plays with no Pinnacle close",
      "play_set": "daily picks and flagged plays",
      "status": "building sample",
-     "verdict": "building sample (n=9 of 150 with a Pinnacle close)"
+     "verdict": "building sample (n=11 of 150 with a Pinnacle close)"
     }
    },
    "nhl spread": {
-    "graded": 6,
+    "graded": 7,
     "wins": 4,
-    "losses": 2,
+    "losses": 3,
     "pushes": 0,
-    "record": "4-2-0",
-    "graded_with_pinnacle_close": 3,
+    "record": "4-3-0",
+    "graded_with_pinnacle_close": 4,
     "avg_clv_vs_pinnacle_close": 0.0,
     "consensus_fallback_count": 3,
     "avg_consensus_clv_fallback": 0.0,
-    "clv_plays": 6,
+    "clv_plays": 7,
     "avg_clv_pts_or_prob": 0.0,
     "beat_pinnacle_close_pct": 0.0,
     "beat_close_pct": 0.0,
     "status": "building sample",
-    "verdict": "building sample (n=3 of 30 with a Pinnacle close)",
+    "verdict": "building sample (n=4 of 30 with a Pinnacle close)",
     "clv_unit": "points",
     "median_clv_vs_pinnacle_close": 0.0,
     "median_consensus_clv_fallback": 0.0,
@@ -46987,13 +45401,13 @@
     "beat_pinnacle_close_pct_excluding_ties": null,
     "beat_close_pct_excluding_ties": null,
     "pinnacle_clv": {
-     "plays": 3,
+     "plays": 4,
      "unit": "points",
      "average": 0.0,
      "median": 0.0,
      "beat": 0,
      "worse": 0,
-     "unchanged": 3,
+     "unchanged": 4,
      "beat_close_pct_excluding_ties": null
     },
     "consensus_fallback_clv": {
@@ -47007,13 +45421,13 @@
      "beat_close_pct_excluding_ties": null
     },
     "including_fallback_clv": {
-     "plays": 6,
+     "plays": 7,
      "unit": "points",
      "average": 0.0,
      "median": 0.0,
      "beat": 0,
      "worse": 0,
-     "unchanged": 6,
+     "unchanged": 7,
      "beat_close_pct_excluding_ties": null
     },
     "unified_clv_pct": {
@@ -47021,14 +45435,14 @@
      "scale_note": "EV % vs no-vig close (unchanged -110 line is -4.55%, break-even 0.0%, pro target +1.5% to +3.0%)",
      "unchanged_minus110_baseline_pct": -4.55,
      "pinnacle": {
-      "plays": 3,
+      "plays": 4,
       "unit": "%",
-      "average": 3.37,
-      "median": 4.21,
-      "beat": 2,
+      "average": 2.72,
+      "median": 2.5,
+      "beat": 3,
       "worse": 1,
       "unchanged": 0,
-      "beat_close_pct_excluding_ties": 66.7
+      "beat_close_pct_excluding_ties": 75.0
      },
      "consensus_fallback": {
       "plays": 1,
@@ -47041,14 +45455,14 @@
       "beat_close_pct_excluding_ties": 100.0
      },
      "including_fallback": {
-      "plays": 4,
+      "plays": 5,
       "unit": "%",
-      "average": 3.55,
-      "median": 3.11,
+      "average": -3.77,
+      "median": 1.45,
       "beat": 3,
-      "worse": 1,
+      "worse": 2,
       "unchanged": 0,
-      "beat_close_pct_excluding_ties": 75.0
+      "beat_close_pct_excluding_ties": 60.0
      },
      "headline": "including_fallback",
      "headline_method": "consensus no-vig close for every daily pick and flagged play",
@@ -47057,7 +45471,103 @@
      "consensus_fallback_label": "Consensus close, plays with no Pinnacle close",
      "play_set": "daily picks and flagged plays",
      "status": "building sample",
-     "verdict": "building sample (n=3 of 150 with a Pinnacle close)"
+     "verdict": "building sample (n=4 of 150 with a Pinnacle close)"
+    }
+   },
+   "nhl total": {
+    "graded": 1,
+    "wins": 1,
+    "losses": 0,
+    "pushes": 0,
+    "record": "1-0-0",
+    "graded_with_pinnacle_close": 1,
+    "avg_clv_vs_pinnacle_close": 0.0,
+    "consensus_fallback_count": 0,
+    "avg_consensus_clv_fallback": null,
+    "clv_plays": 1,
+    "avg_clv_pts_or_prob": 0.0,
+    "beat_pinnacle_close_pct": 0.0,
+    "beat_close_pct": 0.0,
+    "status": "building sample",
+    "verdict": "building sample (n=1 of 30 with a Pinnacle close)",
+    "clv_unit": "points",
+    "median_clv_vs_pinnacle_close": 0.0,
+    "median_consensus_clv_fallback": null,
+    "median_clv": 0.0,
+    "beat_pinnacle_close_pct_excluding_ties": null,
+    "beat_close_pct_excluding_ties": null,
+    "pinnacle_clv": {
+     "plays": 1,
+     "unit": "points",
+     "average": 0.0,
+     "median": 0.0,
+     "beat": 0,
+     "worse": 0,
+     "unchanged": 1,
+     "beat_close_pct_excluding_ties": null
+    },
+    "consensus_fallback_clv": {
+     "plays": 0,
+     "unit": "points",
+     "average": null,
+     "median": null,
+     "beat": 0,
+     "worse": 0,
+     "unchanged": 0,
+     "beat_close_pct_excluding_ties": null
+    },
+    "including_fallback_clv": {
+     "plays": 1,
+     "unit": "points",
+     "average": 0.0,
+     "median": 0.0,
+     "beat": 0,
+     "worse": 0,
+     "unchanged": 1,
+     "beat_close_pct_excluding_ties": null
+    },
+    "unified_clv_pct": {
+     "unit": "%",
+     "scale_note": "EV % vs no-vig close (unchanged -110 line is -4.55%, break-even 0.0%, pro target +1.5% to +3.0%)",
+     "unchanged_minus110_baseline_pct": -4.55,
+     "pinnacle": {
+      "plays": 1,
+      "unit": "%",
+      "average": 2.85,
+      "median": 2.85,
+      "beat": 1,
+      "worse": 0,
+      "unchanged": 0,
+      "beat_close_pct_excluding_ties": 100.0
+     },
+     "consensus_fallback": {
+      "plays": 0,
+      "unit": "%",
+      "average": null,
+      "median": null,
+      "beat": 0,
+      "worse": 0,
+      "unchanged": 0,
+      "beat_close_pct_excluding_ties": null
+     },
+     "including_fallback": {
+      "plays": 1,
+      "unit": "%",
+      "average": 1.0,
+      "median": 1.0,
+      "beat": 1,
+      "worse": 0,
+      "unchanged": 0,
+      "beat_close_pct_excluding_ties": 100.0
+     },
+     "headline": "including_fallback",
+     "headline_method": "consensus no-vig close for every daily pick and flagged play",
+     "including_fallback_label": "Consensus close, all plays",
+     "pinnacle_label": "Pinnacle close only",
+     "consensus_fallback_label": "Consensus close, plays with no Pinnacle close",
+     "play_set": "daily picks and flagged plays",
+     "status": "building sample",
+     "verdict": "building sample (n=1 of 150 with a Pinnacle close)"
     }
    },
    "nhl moneyline": {
@@ -47734,11 +46244,11 @@
    }
   },
   "odds_api_tracking": {
-   "games": 452,
+   "games": 425,
    "games_with_pinnacle_close": 404,
-   "graded_plays_with_pinnacle_close": 120,
-   "avg_clv_ev_pct_vs_pinnacle_close": 0.71,
-   "pinnacle_clv_plays": 117,
+   "graded_plays_with_pinnacle_close": 130,
+   "avg_clv_ev_pct_vs_pinnacle_close": 0.44,
+   "pinnacle_clv_plays": 127,
    "avg_clv_ev_pct_note": "Same Pinnacle-only unified percent as overall.unified_clv_pct.pinnacle, on daily picks and flagged plays. graded_plays_with_pinnacle_close also counts bet alerts."
   },
   "staking": {

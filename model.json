@@ -1,17 +1,97 @@
 {
-  "updated_at": "2026-12-30T06:06:34Z",
+  "updated_at": "2026-12-30T08:34:33Z",
   "model": "locksAI",
   "record": {
     "wins": 156,
     "losses": 165,
     "pushes": 1,
     "last7": {
-      "wins": 27,
-      "losses": 35,
+      "wins": 24,
+      "losses": 33,
       "pushes": 0
     }
   },
   "flags": [
+    {
+      "sport": "NCAAB",
+      "game": "Toledo Rockets @ Michigan Wolverines",
+      "model_line": "-15.9",
+      "market_line": "-24.5",
+      "gap": 8.6,
+      "note": "spread (home view): model likes Toledo Rockets; flagged play"
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Seton Hall Pirates @ DePaul Blue Demons",
+      "model_line": 119.6,
+      "market_line": 129.5,
+      "gap": 9.9,
+      "note": "total: model likes the under; informational only, not a flagged play"
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Tennessee Tech Golden Eagles @ Wofford Terriers",
+      "model_line": 183.5,
+      "market_line": 174.5,
+      "gap": 9.0,
+      "note": "total: model likes the over; informational only, not a flagged play"
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Stetson Hatters @ Little Rock Trojans",
+      "model_line": 164.4,
+      "market_line": 156.5,
+      "gap": 7.9,
+      "note": "total: model likes the over; informational only, not a flagged play"
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Temple Owls @ Rice Owls",
+      "model_line": 160.3,
+      "market_line": 152.5,
+      "gap": 7.8,
+      "note": "total: model likes the over; informational only, not a flagged play"
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Green Bay Phoenix @ Oakland Golden Grizzlies",
+      "model_line": 157.3,
+      "market_line": 149.5,
+      "gap": 7.8,
+      "note": "total: model likes the over; informational only, not a flagged play"
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Akron Zips @ Massachusetts Minutemen",
+      "model_line": 142.4,
+      "market_line": 149.5,
+      "gap": 7.1,
+      "note": "total: model likes the under; informational only, not a flagged play"
+    },
+    {
+      "sport": "NBA",
+      "game": "New York Knicks @ Utah Jazz",
+      "model_line": 220.7,
+      "market_line": 226.5,
+      "gap": 5.8,
+      "note": "total: model likes the under; informational only, not a flagged play"
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Rhode Island Rams @ Saint Joseph's Hawks",
+      "model_line": 137.1,
+      "market_line": 142.5,
+      "gap": 5.4,
+      "note": "total: model likes the under; informational only, not a flagged play"
+    },
+    {
+      "sport": "NBA",
+      "game": "Washington Wizards @ Toronto Raptors",
+      "model_line": "-3.2",
+      "market_line": "-8.5",
+      "gap": 5.3,
+      "note": "spread (home view): model likes Washington Wizards; informational only, not a flagged play"
+    },
     {
       "sport": "NFL",
       "game": "Las Vegas Raiders @ Arizona Cardinals",
@@ -70,18 +150,18 @@
     },
     {
       "sport": "NFL",
-      "game": "Minnesota Vikings @ New York Jets",
-      "model_line": "+1.3",
-      "market_line": "+4.5",
+      "game": "New York Giants @ Dallas Cowboys",
+      "model_line": 56.7,
+      "market_line": 53.5,
       "gap": 3.2,
-      "note": "spread (home view): model likes New York Jets; informational only, not a flagged play"
+      "note": "total: model likes the over; informational only, not a flagged play"
     },
     {
       "sport": "NCAAF",
       "game": "Louisville Cardinals @ Auburn Tigers",
       "model_line": "+1.5",
-      "market_line": "-14.0",
-      "gap": 15.5,
+      "market_line": "-14.5",
+      "gap": 16.0,
       "note": "spread (home view): model likes Louisville Cardinals; informational only, not a flagged play"
     },
     {
@@ -102,14 +182,6 @@
     },
     {
       "sport": "NCAAF",
-      "game": "Miami Hurricanes @ Utah Utes",
-      "model_line": 69.2,
-      "market_line": 62.5,
-      "gap": 6.7,
-      "note": "total: model likes the over; informational only, not a flagged play"
-    },
-    {
-      "sport": "NCAAF",
       "game": "Iowa State Cyclones @ LSU Tigers",
       "model_line": "-12.8",
       "market_line": "-6.5",
@@ -123,9 +195,31 @@
       "market_line": 50.5,
       "gap": 6.1,
       "note": "total: model likes the over; informational only, not a flagged play"
+    },
+    {
+      "sport": "NCAAF",
+      "game": "USC Trojans @ Ole Miss Rebels",
+      "model_line": 61.4,
+      "market_line": 67.5,
+      "gap": 6.1,
+      "note": "total: model likes the under; informational only, not a flagged play"
     }
   ],
   "totals_leans": [
+    {
+      "sport": "NCAAB",
+      "game": "New Haven Chargers at Nebraska Cornhuskers",
+      "tip_time": "2026-12-30T11:00-08:00",
+      "side": "Under",
+      "line": "140.5",
+      "price": "-110",
+      "book": "assumed -110 (under price not in feed)",
+      "model_total": "136.5",
+      "market_total": "140.5",
+      "gap": "4.0",
+      "confidence": "low",
+      "status": "unproven, tracking only"
+    },
     {
       "sport": "NCAAB",
       "game": "California Golden Bears at North Carolina Tar Heels",
