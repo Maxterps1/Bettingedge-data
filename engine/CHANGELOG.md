@@ -1,3 +1,6 @@
+## 2026-12-29 (Pinnacle close age limit)
+- Pinnacle closing-line value now counts a Pinnacle close only when the last pre-start quote, from The Odds API or the free public feed, was captured within 6 hours of the start (same rule as pinnacle_anchor.CLOSE_MAX_HOURS). Seven recovered Dec 15 free-feed closes were morning quotes 11-14 hours before tip and are no longer counted; those plays fall back to the consensus close. On the same settled plays, Pinnacle-only CLV moves from 118 plays, +0.72% average, -0.26% median to 111 plays, +0.88% average, -0.24% median.
+
 ## 2026-12-29 (audit of Pinnacle primary/backup closes and Dec 30-31 boost)
 - Free-feed Pinnacle rows from Dec 15 and Dec 20-22 with no stored start time now take the scheduled start from the committed consensus snapshots (near_close / backup_lines) or lines.sqlite, so they are checked as pre-start and used. Pinnacle-close sample grows from 66 to 113 headline plays.
 - Dec 30-31 Odds API boost: free /v4/sports credit check must succeed before any paid call; any rise in remaining, or any time at/after 00:00 UTC Jan 1 (4 PM PT Dec 31), stops the boost. Dec 31 evening slots moved before 4 PM PT. A slot stays due until the next slot, so hourly GitHub runs do not drop it.

@@ -287,15 +287,40 @@ def _apply_free_backup(gs: list[dict], db: Path) -> list[dict]:
                    "pinnacle_close": dict(f["pinnacle_close"])})
     return sorted(gs, key=lambda g: str(g["start"]))
 
+# 2026-12-29: one maximum age for every Pinnacle close used in closing-line value, from either source.
+# Same rule as pinnacle_anchor.CLOSE_MAX_HOURS: the last pre-start quote must be within 6 hours of the start.
+# Recovered Dec 15 free-feed quotes were morning prices 11-14 hours before tip, which are not closing lines.
+PINNACLE_CLOSE_MAX_HOURS = 6.0
+
+
+def _within_close_window(g: dict) -> bool:
+    pc = g.get("pinnacle_close")
+    if pc is None:
+        return True
+    mins = pc.get("minutes_before_start")
+    if mins is None:
+        start, snap = _ts(g.get("start")), _ts(pc.get("snapshot_at"))
+        if start is None or snap is None:
+            return False
+        mins = (start - snap).total_seconds() / 60
+    try:
+        mins = float(mins)
+    except (TypeError, ValueError):
+        return False
+    return -10 <= mins <= PINNACLE_CLOSE_MAX_HOURS * 60
+
+
 def games(db: Path | None = None) -> list[dict]:
     """Games with a Pinnacle close. The Odds API is the primary Pinnacle source; the free public Pinnacle feed
-    (table ref, book 'Pinnacle', rows not written by The Odds API) is the backup. See _apply_free_backup."""
+    (table ref, book 'Pinnacle', rows not written by The Odds API) is the backup. See _apply_free_backup.
+    A close captured more than PINNACLE_CLOSE_MAX_HOURS (6) before the start, or with no known age, is not a
+    closing line and is dropped, so the play is scored against the consensus close instead."""
     out = _odds_api_games(db)
     try:
         out = _apply_free_backup(out, Path(db or SHARP_DB))
     except Exception:
         pass
-    return out
+    return [g for g in out if _within_close_window(g)]
 
 
 def _odds_api_games(db: Path | None = None) -> list[dict]:
