@@ -1,36 +1,22 @@
 {
  "near_close_free_pinnacle": {
-  "at": "2026-12-30T16:26:07Z",
+  "at": "2026-12-30T16:31:08Z",
   "failed": false,
-  "last_ok": "2026-12-30T16:26:07Z",
+  "last_ok": "2026-12-30T16:31:08Z",
   "result": {
    "merged_back": 0,
    "sports": {
-    "ncaab": {
-     "games": 1,
-     "inserted": 1
-    },
-    "ncaaf": {
-     "games": 1,
-     "inserted": 1
-    }
+    "ncaab": "skipped: Pinnacle snapshot under 12 min old"
    }
   }
  },
  "odds_api_boost": {
-  "at": "2026-12-30T16:26:09Z",
+  "at": "2026-12-30T16:31:08Z",
   "failed": false,
-  "last_ok": "2026-12-30T16:26:09Z",
+  "last_ok": "2026-12-30T16:31:08Z",
   "result": {
-   "boost_credits_today": 6,
-   "day": "2026-12-30",
-   "ran": true,
-   "remaining": 350,
-   "slot": 490,
-   "sports": {
-    "ncaab": "44 events, cost 3",
-    "ncaaf": "22 events, cost 3"
-   }
+   "note": "no boost slot due",
+   "ran": false
   }
  }
 }
