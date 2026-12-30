@@ -37,8 +37,13 @@ if args.cmd == "add":
                        args.price, args.stake, args.kind, note=args.note)
     print("logged bet id", i)
 elif args.cmd == "update":
-    con = betlog.connect()
-    sports = [s for (s,) in con.execute("SELECT DISTINCT sport FROM bets")]
+    # Include sports that only have private real bets.
+    sport_set = set()
+    for kind in ("paper", "real"):
+        con = betlog.connect(kind)
+        sport_set.update(s for (s,) in con.execute("SELECT DISTINCT sport FROM bets"))
+        con.close()
+    sports = sorted(sport_set)
     today = dt.date.today()
     gs = {s: load_sport(s, today) for s in sports}
     print("updated", betlog.update(gs), "bets")

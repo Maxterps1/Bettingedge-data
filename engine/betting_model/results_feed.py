@@ -44,7 +44,7 @@ def pinnacle_lesson(sc: dict) -> str:
             parts.append(f"{label} {p['average']:+.2f}{unit} ({p['plays']})")
     if not parts:
         return ""
-    return _clean(f"Closing line value against Pinnacle by bet type: {'; '.join(parts)}. "
+    return _clean(f"Closing line value against Pinnacle by bet type, including bet alerts: {'; '.join(parts)}. "
                   f"{o.get('graded_with_pinnacle_close', 0)} graded plays have a Pinnacle close; "
                   "differing bet types are not averaged together.")
 
