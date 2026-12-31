@@ -1,37 +1,34 @@
 {
  "near_close_free_pinnacle": {
-  "at": "2026-12-31T00:09:47Z",
+  "at": "2026-12-31T00:21:30Z",
   "failed": false,
-  "last_ok": "2026-12-31T00:09:47Z",
+  "last_ok": "2026-12-31T00:21:30Z",
   "result": {
    "merged_back": 0,
    "sports": {
-    "nba": {
-     "games": 3,
-     "inserted": 3
-    },
-    "ncaab": {
-     "games": 9,
-     "inserted": 9
-    },
-    "ncaaf": {
-     "games": 1,
-     "inserted": 1
-    },
-    "nhl": {
-     "games": 1,
-     "inserted": 1
-    }
+    "nba": "skipped: Pinnacle snapshot under 12 min old",
+    "ncaab": "skipped: Pinnacle snapshot under 12 min old",
+    "ncaaf": "skipped: Pinnacle snapshot under 12 min old",
+    "nhl": "skipped: Pinnacle snapshot under 12 min old"
    }
   }
  },
  "odds_api_boost": {
-  "at": "2026-12-31T00:09:47Z",
+  "at": "2026-12-31T00:21:32Z",
   "failed": false,
-  "last_ok": "2026-12-31T00:09:47Z",
+  "last_ok": "2026-12-31T00:21:32Z",
   "result": {
-   "note": "no boost slot due",
-   "ran": false
+   "boost_credits_today": 48,
+   "day": "2026-12-30",
+   "ran": true,
+   "remaining": 293,
+   "slot": 975,
+   "sports": {
+    "nba": "11 events, cost 3",
+    "ncaab": "66 events, cost 3",
+    "ncaaf": "20 events, cost 3",
+    "nhl": "12 events, cost 3"
+   }
   }
  }
 }
