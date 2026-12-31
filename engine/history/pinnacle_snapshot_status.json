@@ -1,8 +1,8 @@
 {
  "near_close_free_pinnacle": {
-  "at": "2026-12-31T21:23:37Z",
+  "at": "2026-12-31T21:44:28Z",
   "failed": false,
-  "last_ok": "2026-12-31T21:23:37Z",
+  "last_ok": "2026-12-31T21:44:28Z",
   "result": {
    "merged_back": 0,
    "sports": {
@@ -11,12 +11,20 @@
   }
  },
  "odds_api_boost": {
-  "at": "2026-12-31T21:23:37Z",
+  "at": "2026-12-31T21:44:29Z",
   "failed": false,
-  "last_ok": "2026-12-31T21:23:37Z",
+  "last_ok": "2026-12-31T21:44:29Z",
   "result": {
-   "note": "no boost slot due",
-   "ran": false
+   "boost_credits_today": 60,
+   "day": "2026-12-31",
+   "ran": true,
+   "remaining": 221,
+   "slot": 810,
+   "sports": {
+    "nba": "8 events, cost 3",
+    "ncaab": "39 events, cost 3",
+    "nhl": "12 events, cost 3"
+   }
   }
  }
 }
