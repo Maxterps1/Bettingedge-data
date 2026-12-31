@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T12:01:40Z",
+  "updated_at": "2026-12-31T12:59:16Z",
   "note": "Week-ahead tracking, separate from games.json: games after tomorrow (UFC cards up to four weeks out) with the line when first seen, the opener where Action Network has one, the current line and locksAI's number where the model can make one. Books post NBA, NHL and NCAAB lines only a day or so ahead, so those sports mostly appear only once their lines are up. Information only, not picks. locksAI numbers for games more than a day out leave out injury and goalie news, and the football model has no injury model.",
   "horizon_days": {
     "NFL": "7",
@@ -25,12 +25,12 @@
       "open_spread": "+5.5",
       "market_total": "38.5",
       "open_total": "36.5",
-      "market_win_prob_home": "43%",
+      "market_win_prob_home": "44%",
       "open_win_prob_home": "31%",
       "books_quoted": "8",
       "opener_source": "Action Network opener",
       "first_seen": "Dec 13, 1:11 AM PT",
-      "moved": "spread Wisconsin Badgers +5.5 to Wisconsin Badgers +2.5; moneyline Wisconsin Badgers 31% win chance (no-vig) to Wisconsin Badgers 43% win chance (no-vig)",
+      "moved": "spread Wisconsin Badgers +5.5 to Wisconsin Badgers +2.5; moneyline Wisconsin Badgers 31% win chance (no-vig) to Wisconsin Badgers 44% win chance (no-vig)",
       "locksai_margin": "Wisconsin Badgers +0.9",
       "locksai_total": "34.9",
       "locksai_win_prob_home": "47%",
@@ -642,7 +642,7 @@
       "to": "Louisiana Tech Bulldogs +10.5",
       "change": "+14 pts toward Memphis Tigers",
       "why": "sharp-money signal (money % well above tickets % on that side)",
-      "public_vs_sharp": "Spread: 57% of tickets and 85% of money on Memphis Tigers (money heavier than tickets: bigger bettors agree)",
+      "public_vs_sharp": "Spread: 55% of tickets and 86% of money on Memphis Tigers (money heavier than tickets: bigger bettors agree)",
       "model_view": "locksAI has Louisiana Tech Bulldogs +2.3 (market +10.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -687,7 +687,7 @@
       "to": "Los Angeles Chargers +7.5",
       "change": "+9 pts toward Kansas City Chiefs",
       "why": "crossed key numbers 3 and 7; public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 82% of tickets and 75% of money on Kansas City Chiefs",
+      "public_vs_sharp": "Spread: 81% of tickets and 75% of money on Kansas City Chiefs",
       "model_view": "locksAI has Los Angeles Chargers +12.3 (market +7.5); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -762,7 +762,7 @@
       "to": "40.5",
       "change": "-8 pts toward the under",
       "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Total: 53% of tickets and 72% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "public_vs_sharp": "Total: 54% of tickets and 73% of money on the over (money heavier than tickets: bigger bettors lean the over)",
       "model_view": "locksAI total 41.1; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
@@ -774,11 +774,11 @@
       "tip_time": "2027-01-02T09:00-08:00",
       "market": "moneyline",
       "from": "Wisconsin Badgers 31% win chance (no-vig)",
-      "to": "Wisconsin Badgers 43% win chance (no-vig)",
-      "change": "Win chance for Wisconsin Badgers rose from 31% to 43%",
+      "to": "Wisconsin Badgers 44% win chance (no-vig)",
+      "change": "Win chance for Wisconsin Badgers rose from 31% to 44%",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
       "public_vs_sharp": "Moneyline: 91% of tickets and 54% of money on Oklahoma Sooners (tickets heavier than money: bigger bettors lean Wisconsin Badgers)",
-      "model_view": "locksAI Wisconsin Badgers 47% vs market 43%; locksAI agrees with the move",
+      "model_view": "locksAI Wisconsin Badgers 47% vs market 44%; locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
     },
@@ -792,7 +792,7 @@
       "to": "Atlanta Falcons +2.5",
       "change": "+4 pts toward New Orleans Saints",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 65% of tickets and 60% of money on New Orleans Saints",
+      "public_vs_sharp": "Spread: 64% of tickets and 60% of money on New Orleans Saints",
       "model_view": "locksAI has Atlanta Falcons +3.0 (market +2.5); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
@@ -882,7 +882,7 @@
       "to": "43.5",
       "change": "-5 pts toward the under",
       "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Total: 53% of tickets and 61% of money on the over",
+      "public_vs_sharp": "Total: 54% of tickets and 62% of money on the over",
       "model_view": "locksAI total 42.5; it agrees with the move (under side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -897,7 +897,7 @@
       "to": "Jacksonville Jaguars -6.5",
       "change": "-3 pts toward Jacksonville Jaguars",
       "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Spread: 54% of tickets and 46% of money on Jacksonville Jaguars",
+      "public_vs_sharp": "Spread: 55% of tickets and 47% of money on Jacksonville Jaguars",
       "model_view": "locksAI has Jacksonville Jaguars -12.1 (market -6.5); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -912,7 +912,7 @@
       "to": "38",
       "change": "-4.5 pts toward the under",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 75% of tickets and 65% of money on the over (tickets heavier than money: bigger bettors lean the under)",
+      "public_vs_sharp": "Total: 76% of tickets and 66% of money on the over (tickets heavier than money: bigger bettors lean the under)",
       "model_view": "locksAI total 37.9; it agrees with the move (under side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
@@ -927,7 +927,7 @@
       "to": "Wisconsin Badgers +2.5",
       "change": "-3 pts toward Wisconsin Badgers",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Spread: 76% of tickets and 63% of money on Oklahoma Sooners (tickets heavier than money: bigger bettors lean Wisconsin Badgers)",
+      "public_vs_sharp": "Spread: 74% of tickets and 63% of money on Oklahoma Sooners (tickets heavier than money: bigger bettors lean Wisconsin Badgers)",
       "model_view": "locksAI has Wisconsin Badgers +0.9 (market +2.5); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -957,7 +957,7 @@
       "to": "53.5",
       "change": "+4 pts toward the over",
       "why": "sharp-money signal (money % well above tickets % on that side)",
-      "public_vs_sharp": "Total: 53% of tickets and 65% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "public_vs_sharp": "Total: 55% of tickets and 66% of money on the over (money heavier than tickets: bigger bettors lean the over)",
       "model_view": "locksAI total 56.7; it agrees with the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
@@ -972,7 +972,7 @@
       "to": "43.5",
       "change": "-4 pts toward the under",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 67% of tickets and 61% of money on the over",
+      "public_vs_sharp": "Total: 68% of tickets and 62% of money on the over",
       "model_view": "locksAI total 47.0; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
@@ -987,7 +987,7 @@
       "to": "46.5",
       "change": "+4 pts toward the over",
       "why": "sharp-money signal (money % well above tickets % on that side)",
-      "public_vs_sharp": "Total: 46% of tickets and 59% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "public_vs_sharp": "Total: 47% of tickets and 59% of money on the over (money heavier than tickets: bigger bettors lean the over)",
       "model_view": "locksAI total 53.1; it agrees with the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
@@ -1002,7 +1002,7 @@
       "to": "41.5",
       "change": "-4 pts toward the under",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 68% of tickets and 65% of money on the over",
+      "public_vs_sharp": "Total: 69% of tickets and 66% of money on the over",
       "model_view": "locksAI total 46.5; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
@@ -1017,7 +1017,7 @@
       "to": "38.5",
       "change": "-4 pts toward the under",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Total: 40% of tickets and 34% of money on the over",
+      "public_vs_sharp": "Total: 40% of tickets and 35% of money on the over",
       "model_view": "locksAI total 43.6; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
@@ -1047,7 +1047,7 @@
       "to": "Atlanta Falcons 44% win chance (no-vig)",
       "change": "Win chance for New Orleans Saints rose from 47% to 56%",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 81% of tickets and 83% of money on New Orleans Saints",
+      "public_vs_sharp": "Moneyline: 80% of tickets and 83% of money on New Orleans Saints",
       "model_view": "locksAI Atlanta Falcons 39% vs market 44%; locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
@@ -1107,7 +1107,7 @@
       "to": "45.5",
       "change": "+3 pts toward the over",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Total: 74% of tickets and 74% of money on the over",
+      "public_vs_sharp": "Total: 75% of tickets and 74% of money on the over",
       "model_view": "locksAI total 45.9; it agrees with the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
@@ -1218,7 +1218,7 @@
       "current_line": "Atlanta Falcons +2.5",
       "locksai_line": "Atlanta Falcons +3.0",
       "gap": "4.5 pts at the open",
-      "price": "-114",
+      "price": "-110",
       "still_available": "no, the line has moved toward locksAI",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
@@ -1283,7 +1283,7 @@
       "current_line": "Wisconsin Badgers +2.5",
       "locksai_line": "Wisconsin Badgers +0.9",
       "gap": "4.6 pts at the open",
-      "price": "-105",
+      "price": "-108",
       "still_available": "no, the line has moved toward locksAI",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
