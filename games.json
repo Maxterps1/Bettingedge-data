@@ -1324,7 +1324,7 @@
   ],
   "top10": {
     "version": 1,
-    "updated_at": "2026-12-31T18:06:33Z",
+    "updated_at": "2026-12-31T18:53:06Z",
     "status": "ok",
     "stale": false,
     "notice": "",
@@ -1443,6 +1443,52 @@
         "control_order": 2
       },
       {
+        "sport": "NHL",
+        "game": "Minnesota Wild at Pittsburgh Penguins",
+        "tip_time": "2027-01-01T23:00:00Z",
+        "selection": "Minnesota Wild -1.5",
+        "market": "Puck line",
+        "price": "+132",
+        "book": "BetRivers",
+        "qualified": false,
+        "label": "Skip",
+        "control_qualified": false,
+        "primary": false,
+        "negative_value": false,
+        "score": null,
+        "confidence": "",
+        "model_probability": 0.4209,
+        "market_probability": 0.5,
+        "blended_probability": 0.4921,
+        "calibrated_probability": 0.4921,
+        "ev": 0.1417,
+        "calibrated_ev": 0.1417,
+        "model_rank": null,
+        "control_rank": null,
+        "full_model": false,
+        "reasons": [
+          "The model and market do not differ enough for this play to qualify."
+        ],
+        "warnings": [],
+        "risks": [],
+        "signals": [],
+        "other_models": "",
+        "kenpom": "",
+        "sources": [
+          "locksAI projections",
+          "sportsbook lines",
+          "injury reports",
+          "starting goalie reports"
+        ],
+        "value": 0.1417,
+        "value_label": "+14.2% value",
+        "thin": false,
+        "summary": "The model and market do not differ enough for this play to qualify.",
+        "details": [],
+        "model_order": 3,
+        "control_order": 3
+      },
+      {
         "sport": "NCAAB",
         "game": "Florida International Panthers at New Mexico State Aggies",
         "tip_time": "2026-12-31T21:00:00Z",
@@ -1495,17 +1541,17 @@
           "Other rating systems: T-Rank agrees; ESPN BPI sides with the market.",
           "KenPom favors New Mexico State Aggies by 3.6 points and projects 145.4 total points. KenPom does not support this spread."
         ],
-        "model_order": 3,
-        "control_order": 3
+        "model_order": 4,
+        "control_order": 4
       },
       {
-        "sport": "NHL",
-        "game": "Philadelphia Flyers at San Jose Sharks",
-        "tip_time": "2027-01-01T21:00:00Z",
-        "selection": "Philadelphia Flyers +1.5",
-        "market": "Puck line",
-        "price": "",
-        "book": "",
+        "sport": "NCAAB",
+        "game": "UIC Flames at Belmont Bruins",
+        "tip_time": "2027-01-01T22:00:00Z",
+        "selection": "UIC Flames -1.5",
+        "market": "Spread",
+        "price": "+100",
+        "book": "FanDuel",
         "qualified": false,
         "label": "Skip",
         "control_qualified": false,
@@ -1513,40 +1559,42 @@
         "negative_value": true,
         "score": null,
         "confidence": "",
-        "model_probability": 0.7008,
+        "model_probability": 0.4117,
         "market_probability": 0.5,
-        "blended_probability": 0.5201,
-        "calibrated_probability": 0.5201,
-        "ev": -0.0071,
-        "calibrated_ev": -0.0071,
+        "blended_probability": 0.4868,
+        "calibrated_probability": 0.4987,
+        "ev": -0.0265,
+        "calibrated_ev": -0.0026,
         "model_rank": null,
         "control_rank": null,
         "full_model": false,
         "reasons": [
-          "Expected return is -0.7%, below the model's 2.5% minimum."
+          "Expected return is -2.6%, below the model's 2.5% minimum."
         ],
         "warnings": [],
         "risks": [
-          "After calibration, the expected return is -0.7%. The apparent edge may be gone."
+          "After calibration, the expected return is -0.3%. The apparent edge may be gone."
         ],
         "signals": [],
         "other_models": "",
-        "kenpom": "",
+        "kenpom": "KenPom favors Belmont Bruins by 0.7 points and projects 137.9 total points. KenPom does not support this spread.",
         "sources": [
           "locksAI projections",
           "sportsbook lines",
           "injury reports",
-          "starting goalie reports"
+          "The Odds API",
+          "KenPom"
         ],
-        "value": -0.0071,
-        "value_label": "-0.7% value",
+        "value": -0.0026,
+        "value_label": "-0.3% value",
         "thin": false,
-        "summary": "Expected return is -0.7%, below the model's 2.5% minimum.",
+        "summary": "Expected return is -2.6%, below the model's 2.5% minimum.",
         "details": [
-          "After adjusting for past results, the value is -0.7%."
+          "After adjusting for past results, the value is -0.3%.",
+          "KenPom favors Belmont Bruins by 0.7 points and projects 137.9 total points. KenPom does not support this spread."
         ],
-        "model_order": 4,
-        "control_order": 4
+        "model_order": 5,
+        "control_order": 5
       },
       {
         "sport": "NCAAB",
@@ -1601,8 +1649,60 @@
           "Other rating systems: T-Rank agrees; ESPN BPI sides with the market.",
           "KenPom favors Charleston Cougars by 6.8 points and projects 161.7 total points. KenPom supports this spread."
         ],
-        "model_order": 5,
-        "control_order": 5
+        "model_order": 6,
+        "control_order": 6
+      },
+      {
+        "sport": "NCAAB",
+        "game": "Saint Peter's Peacocks at Quinnipiac Bobcats",
+        "tip_time": "2027-01-01T19:00:00Z",
+        "selection": "Saint Peter's Peacocks +3.5",
+        "market": "Spread",
+        "price": "-102",
+        "book": "FanDuel",
+        "qualified": false,
+        "label": "Skip",
+        "control_qualified": false,
+        "primary": false,
+        "negative_value": true,
+        "score": null,
+        "confidence": "",
+        "model_probability": 0.532,
+        "market_probability": 0.5,
+        "blended_probability": 0.5048,
+        "calibrated_probability": 0.5005,
+        "ev": -0.0003,
+        "calibrated_ev": -0.0089,
+        "model_rank": null,
+        "control_rank": null,
+        "full_model": false,
+        "reasons": [
+          "Expected return is -0.0%, below the model's 2.5% minimum."
+        ],
+        "warnings": [],
+        "risks": [
+          "After calibration, the expected return is -0.9%. The apparent edge may be gone."
+        ],
+        "signals": [],
+        "other_models": "",
+        "kenpom": "KenPom favors Quinnipiac Bobcats by 5.6 points and projects 132.9 total points. KenPom does not support this spread.",
+        "sources": [
+          "locksAI projections",
+          "sportsbook lines",
+          "injury reports",
+          "The Odds API",
+          "KenPom"
+        ],
+        "value": -0.0089,
+        "value_label": "-0.9% value",
+        "thin": false,
+        "summary": "Expected return is -0.0%, below the model's 2.5% minimum.",
+        "details": [
+          "After adjusting for past results, the value is -0.9%.",
+          "KenPom favors Quinnipiac Bobcats by 5.6 points and projects 132.9 total points. KenPom does not support this spread."
+        ],
+        "model_order": 7,
+        "control_order": 7
       },
       {
         "sport": "NCAAB",
@@ -1657,8 +1757,112 @@
           "Other rating systems: T-Rank agrees; ESPN BPI agrees.",
           "KenPom favors Bellarmine Knights by 7.3 points and projects 150.1 total points. KenPom supports this spread."
         ],
-        "model_order": 6,
-        "control_order": 6
+        "model_order": 8,
+        "control_order": 8
+      },
+      {
+        "sport": "NCAAB",
+        "game": "Iona Gaels at Siena Saints",
+        "tip_time": "2027-01-01T20:00:00Z",
+        "selection": "Iona Gaels +7.5",
+        "market": "Spread",
+        "price": "-102",
+        "book": "FanDuel",
+        "qualified": false,
+        "label": "Skip",
+        "control_qualified": false,
+        "primary": false,
+        "negative_value": true,
+        "score": null,
+        "confidence": "",
+        "model_probability": 0.4858,
+        "market_probability": 0.5,
+        "blended_probability": 0.4979,
+        "calibrated_probability": 0.4998,
+        "ev": -0.014,
+        "calibrated_ev": -0.0102,
+        "model_rank": null,
+        "control_rank": null,
+        "full_model": false,
+        "reasons": [
+          "Expected return is -1.4%, below the model's 2.5% minimum."
+        ],
+        "warnings": [],
+        "risks": [
+          "After calibration, the expected return is -1.0%. The apparent edge may be gone."
+        ],
+        "signals": [],
+        "other_models": "",
+        "kenpom": "KenPom favors Siena Saints by 7.8 points and projects 153.8 total points. KenPom does not support this spread.",
+        "sources": [
+          "locksAI projections",
+          "sportsbook lines",
+          "injury reports",
+          "The Odds API",
+          "KenPom"
+        ],
+        "value": -0.0102,
+        "value_label": "-1.0% value",
+        "thin": false,
+        "summary": "Expected return is -1.4%, below the model's 2.5% minimum.",
+        "details": [
+          "After adjusting for past results, the value is -1.0%.",
+          "KenPom favors Siena Saints by 7.8 points and projects 153.8 total points. KenPom does not support this spread."
+        ],
+        "model_order": 9,
+        "control_order": 9
+      },
+      {
+        "sport": "NCAAB",
+        "game": "Canisius Golden Griffins at Marist Red Foxes",
+        "tip_time": "2027-01-01T19:00:00Z",
+        "selection": "Canisius Golden Griffins +10.5",
+        "market": "Spread",
+        "price": "-102",
+        "book": "FanDuel",
+        "qualified": false,
+        "label": "Skip",
+        "control_qualified": false,
+        "primary": false,
+        "negative_value": true,
+        "score": null,
+        "confidence": "",
+        "model_probability": 0.4751,
+        "market_probability": 0.5,
+        "blended_probability": 0.4963,
+        "calibrated_probability": 0.4996,
+        "ev": -0.0172,
+        "calibrated_ev": -0.0105,
+        "model_rank": null,
+        "control_rank": null,
+        "full_model": false,
+        "reasons": [
+          "Expected return is -1.7%, below the model's 2.5% minimum."
+        ],
+        "warnings": [],
+        "risks": [
+          "After calibration, the expected return is -1.1%. The apparent edge may be gone."
+        ],
+        "signals": [],
+        "other_models": "",
+        "kenpom": "KenPom favors Marist Red Foxes by 9.7 points and projects 133.8 total points. KenPom supports this spread.",
+        "sources": [
+          "locksAI projections",
+          "sportsbook lines",
+          "injury reports",
+          "The Odds API",
+          "KenPom"
+        ],
+        "value": -0.0105,
+        "value_label": "-1.1% value",
+        "thin": false,
+        "summary": "Expected return is -1.7%, below the model's 2.5% minimum.",
+        "details": [
+          "After adjusting for past results, the value is -1.1%.",
+          "KenPom favors Marist Red Foxes by 9.7 points and projects 133.8 total points. KenPom supports this spread."
+        ],
+        "model_order": 10,
+        "control_order": 10
       },
       {
         "sport": "NHL",
@@ -1707,8 +1911,60 @@
         "details": [
           "After adjusting for past results, the value is -1.1%."
         ],
-        "model_order": 7,
-        "control_order": 7
+        "model_order": 11,
+        "control_order": 11
+      },
+      {
+        "sport": "NCAAB",
+        "game": "Niagara Purple Eagles at Sacred Heart Pioneers",
+        "tip_time": "2027-01-01T19:00:00Z",
+        "selection": "Niagara Purple Eagles +3.5",
+        "market": "Spread",
+        "price": "-102",
+        "book": "FanDuel",
+        "qualified": false,
+        "label": "Skip",
+        "control_qualified": false,
+        "primary": false,
+        "negative_value": true,
+        "score": null,
+        "confidence": "",
+        "model_probability": 0.4609,
+        "market_probability": 0.5,
+        "blended_probability": 0.4941,
+        "calibrated_probability": 0.4994,
+        "ev": -0.0214,
+        "calibrated_ev": -0.011,
+        "model_rank": null,
+        "control_rank": null,
+        "full_model": false,
+        "reasons": [
+          "Expected return is -2.1%, below the model's 2.5% minimum."
+        ],
+        "warnings": [],
+        "risks": [
+          "After calibration, the expected return is -1.1%. The apparent edge may be gone."
+        ],
+        "signals": [],
+        "other_models": "",
+        "kenpom": "KenPom favors Sacred Heart Pioneers by 3.6 points and projects 159.0 total points. KenPom does not support this spread.",
+        "sources": [
+          "locksAI projections",
+          "sportsbook lines",
+          "injury reports",
+          "The Odds API",
+          "KenPom"
+        ],
+        "value": -0.011,
+        "value_label": "-1.1% value",
+        "thin": false,
+        "summary": "Expected return is -2.1%, below the model's 2.5% minimum.",
+        "details": [
+          "After adjusting for past results, the value is -1.1%.",
+          "KenPom favors Sacred Heart Pioneers by 3.6 points and projects 159.0 total points. KenPom does not support this spread."
+        ],
+        "model_order": 12,
+        "control_order": 12
       },
       {
         "sport": "NCAAB",
@@ -1763,8 +2019,8 @@
           "Other rating systems: T-Rank sides with the market; ESPN BPI sides with the market.",
           "KenPom favors Lipscomb Bisons by 6.1 points and projects 158.8 total points. KenPom does not support this spread."
         ],
-        "model_order": 8,
-        "control_order": 8
+        "model_order": 13,
+        "control_order": 13
       },
       {
         "sport": "NHL",
@@ -1813,8 +2069,8 @@
         "details": [
           "After adjusting for past results, the value is -1.2%."
         ],
-        "model_order": 9,
-        "control_order": 9
+        "model_order": 14,
+        "control_order": 14
       },
       {
         "sport": "NHL",
@@ -1863,8 +2119,8 @@
         "details": [
           "After adjusting for past results, the value is -1.4%."
         ],
-        "model_order": 10,
-        "control_order": 10
+        "model_order": 15,
+        "control_order": 15
       },
       {
         "sport": "NHL",
@@ -1913,8 +2169,8 @@
         "details": [
           "After adjusting for past results, the value is -1.4%."
         ],
-        "model_order": 11,
-        "control_order": 11
+        "model_order": 16,
+        "control_order": 16
       },
       {
         "sport": "NCAAB",
@@ -1969,8 +2225,8 @@
           "Other rating systems: T-Rank agrees; ESPN BPI agrees.",
           "KenPom favors Old Dominion Monarchs by 13.9 points and projects 142.5 total points. KenPom supports this spread."
         ],
-        "model_order": 12,
-        "control_order": 12
+        "model_order": 17,
+        "control_order": 17
       },
       {
         "sport": "NCAAB",
@@ -2025,8 +2281,8 @@
           "Other rating systems: T-Rank agrees; ESPN BPI sides with the market.",
           "KenPom favors UC Riverside Highlanders by 0.6 points and projects 154.4 total points. KenPom supports this spread."
         ],
-        "model_order": 13,
-        "control_order": 13
+        "model_order": 18,
+        "control_order": 18
       },
       {
         "sport": "NCAAB",
@@ -2081,8 +2337,8 @@
           "Other rating systems: T-Rank agrees; ESPN BPI sides with the market.",
           "KenPom favors Abilene Christian Wildcats by 4.2 points and projects 156.6 total points. KenPom supports this spread."
         ],
-        "model_order": 14,
-        "control_order": 14
+        "model_order": 19,
+        "control_order": 19
       },
       {
         "sport": "NBA",
@@ -2133,8 +2389,8 @@
           "After adjusting for past results, the value is -1.8%.",
           "Other rating systems: ESPN BPI agrees."
         ],
-        "model_order": 15,
-        "control_order": 15
+        "model_order": 20,
+        "control_order": 20
       },
       {
         "sport": "NCAAB",
@@ -2189,8 +2445,8 @@
           "Other rating systems: T-Rank sides with the market; ESPN BPI sides with the market.",
           "KenPom favors Cal State Northridge Matadors by 0.1 points and projects 153.3 total points. KenPom does not support this spread."
         ],
-        "model_order": 16,
-        "control_order": 16
+        "model_order": 21,
+        "control_order": 21
       },
       {
         "sport": "NHL",
@@ -2239,8 +2495,8 @@
         "details": [
           "After adjusting for past results, the value is -2.1%."
         ],
-        "model_order": 17,
-        "control_order": 17
+        "model_order": 22,
+        "control_order": 22
       },
       {
         "sport": "NBA",
@@ -2291,8 +2547,8 @@
           "After adjusting for past results, the value is -2.2%.",
           "Other rating systems: ESPN BPI agrees."
         ],
-        "model_order": 18,
-        "control_order": 18
+        "model_order": 23,
+        "control_order": 23
       },
       {
         "sport": "NCAAB",
@@ -2347,8 +2603,8 @@
           "Other rating systems: T-Rank agrees; ESPN BPI agrees.",
           "KenPom favors William & Mary Tribe by 8.7 points and projects 151.7 total points. KenPom supports this spread."
         ],
-        "model_order": 19,
-        "control_order": 19
+        "model_order": 24,
+        "control_order": 24
       },
       {
         "sport": "NHL",
@@ -2397,8 +2653,8 @@
         "details": [
           "After adjusting for past results, the value is -2.3%."
         ],
-        "model_order": 20,
-        "control_order": 20
+        "model_order": 25,
+        "control_order": 25
       },
       {
         "sport": "NCAAB",
@@ -2451,8 +2707,8 @@
           "Other rating systems: T-Rank agrees; ESPN BPI sides with the market.",
           "KenPom favors Utah Valley Wolverines by 3.5 points and projects 145.8 total points. KenPom supports this spread."
         ],
-        "model_order": 21,
-        "control_order": 21
+        "model_order": 26,
+        "control_order": 26
       },
       {
         "sport": "NCAAB",
@@ -2507,8 +2763,8 @@
           "Other rating systems: T-Rank agrees; ESPN BPI sides with the market.",
           "KenPom favors Georgia Southern Eagles by 0.4 points and projects 139.1 total points. KenPom supports this spread."
         ],
-        "model_order": 22,
-        "control_order": 22
+        "model_order": 27,
+        "control_order": 27
       },
       {
         "sport": "NFL",
@@ -2558,8 +2814,8 @@
           "After adjusting for past results, the value is -2.4%.",
           "Other rating systems: ESPN FPI agrees."
         ],
-        "model_order": 23,
-        "control_order": 23
+        "model_order": 28,
+        "control_order": 28
       },
       {
         "sport": "NCAAF",
@@ -2607,8 +2863,60 @@
         "details": [
           "After adjusting for past results, the value is -2.4%."
         ],
-        "model_order": 24,
-        "control_order": 24
+        "model_order": 29,
+        "control_order": 29
+      },
+      {
+        "sport": "NCAAB",
+        "game": "Drake Bulldogs at Murray State Racers",
+        "tip_time": "2027-01-01T21:00:00Z",
+        "selection": "Drake Bulldogs +15.5",
+        "market": "Spread",
+        "price": "-105",
+        "book": "FanDuel",
+        "qualified": false,
+        "label": "Skip",
+        "control_qualified": false,
+        "primary": false,
+        "negative_value": true,
+        "score": null,
+        "confidence": "",
+        "model_probability": 0.4786,
+        "market_probability": 0.5,
+        "blended_probability": 0.4968,
+        "calibrated_probability": 0.4997,
+        "ev": -0.0301,
+        "calibrated_ev": -0.0244,
+        "model_rank": null,
+        "control_rank": null,
+        "full_model": false,
+        "reasons": [
+          "Expected return is -3.0%, below the model's 2.5% minimum."
+        ],
+        "warnings": [],
+        "risks": [
+          "After calibration, the expected return is -2.4%. The apparent edge may be gone."
+        ],
+        "signals": [],
+        "other_models": "",
+        "kenpom": "KenPom favors Murray State Racers by 18.7 points and projects 150.0 total points. KenPom does not support this spread.",
+        "sources": [
+          "locksAI projections",
+          "sportsbook lines",
+          "injury reports",
+          "The Odds API",
+          "KenPom"
+        ],
+        "value": -0.0244,
+        "value_label": "-2.4% value",
+        "thin": false,
+        "summary": "Expected return is -3.0%, below the model's 2.5% minimum.",
+        "details": [
+          "After adjusting for past results, the value is -2.4%.",
+          "KenPom favors Murray State Racers by 18.7 points and projects 150.0 total points. KenPom does not support this spread."
+        ],
+        "model_order": 30,
+        "control_order": 30
       },
       {
         "sport": "NCAAF",
@@ -2658,8 +2966,8 @@
           "After adjusting for past results, the value is -2.6%.",
           "Other rating systems: ESPN FPI agrees."
         ],
-        "model_order": 25,
-        "control_order": 25
+        "model_order": 31,
+        "control_order": 31
       },
       {
         "sport": "NBA",
@@ -2710,8 +3018,8 @@
           "After adjusting for past results, the value is -2.6%.",
           "Other rating systems: ESPN BPI sides with the market."
         ],
-        "model_order": 26,
-        "control_order": 26
+        "model_order": 32,
+        "control_order": 32
       },
       {
         "sport": "NCAAF",
@@ -2761,8 +3069,8 @@
           "After adjusting for past results, the value is -2.8%.",
           "Other rating systems: ESPN FPI agrees."
         ],
-        "model_order": 27,
-        "control_order": 27
+        "model_order": 33,
+        "control_order": 33
       },
       {
         "sport": "NBA",
@@ -2813,8 +3121,8 @@
           "After adjusting for past results, the value is -3.0%.",
           "Other rating systems: ESPN BPI sides with the market."
         ],
-        "model_order": 28,
-        "control_order": 28
+        "model_order": 34,
+        "control_order": 34
       },
       {
         "sport": "NHL",
@@ -2863,8 +3171,8 @@
         "details": [
           "After adjusting for past results, the value is -3.2%."
         ],
-        "model_order": 29,
-        "control_order": 29
+        "model_order": 35,
+        "control_order": 35
       },
       {
         "sport": "NBA",
@@ -2915,8 +3223,8 @@
           "After adjusting for past results, the value is -3.4%.",
           "Other rating systems: ESPN BPI sides with the market."
         ],
-        "model_order": 30,
-        "control_order": 30
+        "model_order": 36,
+        "control_order": 36
       },
       {
         "sport": "NHL",
@@ -2965,8 +3273,8 @@
         "details": [
           "After adjusting for past results, the value is -3.5%."
         ],
-        "model_order": 31,
-        "control_order": 31
+        "model_order": 37,
+        "control_order": 37
       },
       {
         "sport": "NBA",
@@ -3017,8 +3325,8 @@
           "After adjusting for past results, the value is -3.8%.",
           "Other rating systems: ESPN BPI sides with the market."
         ],
-        "model_order": 32,
-        "control_order": 32
+        "model_order": 38,
+        "control_order": 38
       },
       {
         "sport": "NBA",
@@ -3069,8 +3377,8 @@
           "After adjusting for past results, the value is -3.9%.",
           "Other rating systems: ESPN BPI agrees."
         ],
-        "model_order": 33,
-        "control_order": 33
+        "model_order": 39,
+        "control_order": 39
       },
       {
         "sport": "NBA",
@@ -3121,8 +3429,60 @@
           "After adjusting for past results, the value is -4.2%.",
           "Other rating systems: ESPN BPI agrees."
         ],
-        "model_order": 34,
-        "control_order": 34
+        "model_order": 40,
+        "control_order": 40
+      },
+      {
+        "sport": "NCAAB",
+        "game": "Merrimack Warriors at Manhattan Jaspers",
+        "tip_time": "2027-01-01T19:00:00Z",
+        "selection": "Merrimack Warriors -3.5",
+        "market": "Spread",
+        "price": "-110",
+        "book": "FanDuel",
+        "qualified": false,
+        "label": "Skip",
+        "control_qualified": false,
+        "primary": false,
+        "negative_value": true,
+        "score": null,
+        "confidence": "",
+        "model_probability": 0.5142,
+        "market_probability": 0.5,
+        "blended_probability": 0.5021,
+        "calibrated_probability": 0.5002,
+        "ev": -0.0414,
+        "calibrated_ev": -0.0451,
+        "model_rank": null,
+        "control_rank": null,
+        "full_model": false,
+        "reasons": [
+          "Expected return is -4.1%, below the model's 2.5% minimum."
+        ],
+        "warnings": [],
+        "risks": [
+          "After calibration, the expected return is -4.5%. The apparent edge may be gone."
+        ],
+        "signals": [],
+        "other_models": "",
+        "kenpom": "KenPom favors Merrimack Warriors by 1.9 points and projects 139.3 total points. KenPom does not support this spread.",
+        "sources": [
+          "locksAI projections",
+          "sportsbook lines",
+          "injury reports",
+          "The Odds API",
+          "KenPom"
+        ],
+        "value": -0.0451,
+        "value_label": "-4.5% value",
+        "thin": false,
+        "summary": "Expected return is -4.1%, below the model's 2.5% minimum.",
+        "details": [
+          "After adjusting for past results, the value is -4.5%.",
+          "KenPom favors Merrimack Warriors by 1.9 points and projects 139.3 total points. KenPom does not support this spread."
+        ],
+        "model_order": 41,
+        "control_order": 41
       },
       {
         "sport": "NCAAF",
@@ -3130,8 +3490,8 @@
         "tip_time": "2027-01-01T17:00:00Z",
         "selection": "Iowa Hawkeyes +10.5",
         "market": "Spread",
-        "price": "",
-        "book": "",
+        "price": "-112",
+        "book": "BetMGM",
         "qualified": false,
         "label": "Skip",
         "control_qualified": false,
@@ -3143,17 +3503,17 @@
         "market_probability": 0.5,
         "blended_probability": 0.5202,
         "calibrated_probability": 0.5,
-        "ev": -0.0069,
-        "calibrated_ev": -0.0455,
+        "ev": -0.0154,
+        "calibrated_ev": -0.0536,
         "model_rank": null,
         "control_rank": null,
         "full_model": false,
         "reasons": [
-          "Expected return is -0.7%, below the model's 2.5% minimum."
+          "Expected return is -1.5%, below the model's 2.5% minimum."
         ],
         "warnings": [],
         "risks": [
-          "After calibration, the expected return is -4.5%. The apparent edge may be gone."
+          "After calibration, the expected return is -5.4%. The apparent edge may be gone."
         ],
         "signals": [],
         "other_models": "",
@@ -3163,15 +3523,15 @@
           "sportsbook lines",
           "injury reports"
         ],
-        "value": -0.0455,
-        "value_label": "-4.5% value",
+        "value": -0.0536,
+        "value_label": "-5.4% value",
         "thin": false,
-        "summary": "Expected return is -0.7%, below the model's 2.5% minimum.",
+        "summary": "Expected return is -1.5%, below the model's 2.5% minimum.",
         "details": [
-          "After adjusting for past results, the value is -4.5%."
+          "After adjusting for past results, the value is -5.4%."
         ],
-        "model_order": 35,
-        "control_order": 35
+        "model_order": 42,
+        "control_order": 42
       },
       {
         "sport": "NCAAF",
@@ -3219,117 +3579,17 @@
         "details": [
           "After adjusting for past results, the value is -5.4%."
         ],
-        "model_order": 36,
-        "control_order": 36
-      },
-      {
-        "sport": "NHL",
-        "game": "Minnesota Wild at Pittsburgh Penguins",
-        "tip_time": "2027-01-01T23:00:00Z",
-        "selection": "Minnesota Wild -1.5",
-        "market": "Puck line",
-        "price": "",
-        "book": "",
-        "qualified": false,
-        "label": "Skip",
-        "control_qualified": false,
-        "primary": false,
-        "negative_value": true,
-        "score": null,
-        "confidence": "",
-        "model_probability": 0.4209,
-        "market_probability": 0.5,
-        "blended_probability": 0.4921,
-        "calibrated_probability": 0.4921,
-        "ev": -0.0606,
-        "calibrated_ev": -0.0605,
-        "model_rank": null,
-        "control_rank": null,
-        "full_model": false,
-        "reasons": [
-          "Expected return is -6.1%, below the model's 2.5% minimum."
-        ],
-        "warnings": [],
-        "risks": [
-          "After calibration, the expected return is -6.0%. The apparent edge may be gone."
-        ],
-        "signals": [],
-        "other_models": "",
-        "kenpom": "",
-        "sources": [
-          "locksAI projections",
-          "sportsbook lines",
-          "injury reports",
-          "starting goalie reports"
-        ],
-        "value": -0.0605,
-        "value_label": "-6.0% value",
-        "thin": false,
-        "summary": "Expected return is -6.1%, below the model's 2.5% minimum.",
-        "details": [
-          "After adjusting for past results, the value is -6.0%."
-        ],
-        "model_order": 37,
-        "control_order": 37
-      },
-      {
-        "sport": "NHL",
-        "game": "New Jersey Devils at Anaheim Ducks",
-        "tip_time": "2027-01-01T21:00:00Z",
-        "selection": "New Jersey Devils -1.5",
-        "market": "Puck line",
-        "price": "",
-        "book": "",
-        "qualified": false,
-        "label": "Skip",
-        "control_qualified": false,
-        "primary": false,
-        "negative_value": true,
-        "score": null,
-        "confidence": "",
-        "model_probability": 0.3771,
-        "market_probability": 0.5,
-        "blended_probability": 0.4877,
-        "calibrated_probability": 0.4877,
-        "ev": -0.0689,
-        "calibrated_ev": -0.0689,
-        "model_rank": null,
-        "control_rank": null,
-        "full_model": false,
-        "reasons": [
-          "Expected return is -6.9%, below the model's 2.5% minimum."
-        ],
-        "warnings": [],
-        "risks": [
-          "After calibration, the expected return is -6.9%. The apparent edge may be gone."
-        ],
-        "signals": [],
-        "other_models": "",
-        "kenpom": "",
-        "sources": [
-          "locksAI projections",
-          "sportsbook lines",
-          "injury reports",
-          "starting goalie reports"
-        ],
-        "value": -0.0689,
-        "value_label": "-6.9% value",
-        "thin": false,
-        "summary": "Expected return is -6.9%, below the model's 2.5% minimum.",
-        "details": [
-          "After adjusting for past results, the value is -6.9%."
-        ],
-        "model_order": 38,
-        "control_order": 38
+        "model_order": 43,
+        "control_order": 43
       },
       {
         "sport": "NHL",
         "game": "Boston Bruins at Chicago Blackhawks",
         "tip_time": "2027-01-01T20:00:00Z",
-        "selection": "Boston Bruins -1.5",
+        "selection": "Chicago Blackhawks +1.5",
         "market": "Puck line",
-        "price": "",
-        "book": "",
+        "price": "-180",
+        "book": "DraftKings",
         "qualified": false,
         "label": "Skip",
         "control_qualified": false,
@@ -3337,21 +3597,21 @@
         "negative_value": true,
         "score": null,
         "confidence": "",
-        "model_probability": 0.3459,
+        "model_probability": 0.6541,
         "market_probability": 0.5,
-        "blended_probability": 0.4846,
-        "calibrated_probability": 0.4846,
-        "ev": -0.0749,
-        "calibrated_ev": -0.0749,
+        "blended_probability": 0.5154,
+        "calibrated_probability": 0.5154,
+        "ev": -0.1983,
+        "calibrated_ev": -0.1983,
         "model_rank": null,
         "control_rank": null,
         "full_model": false,
         "reasons": [
-          "Expected return is -7.5%, below the model's 2.5% minimum."
+          "Expected return is -19.8%, below the model's 2.5% minimum."
         ],
         "warnings": [],
         "risks": [
-          "After calibration, the expected return is -7.5%. The apparent edge may be gone."
+          "After calibration, the expected return is -19.8%. The apparent edge may be gone."
         ],
         "signals": [],
         "other_models": "",
@@ -3362,24 +3622,74 @@
           "injury reports",
           "starting goalie reports"
         ],
-        "value": -0.0749,
-        "value_label": "-7.5% value",
+        "value": -0.1983,
+        "value_label": "-19.8% value",
         "thin": false,
-        "summary": "Expected return is -7.5%, below the model's 2.5% minimum.",
+        "summary": "Expected return is -19.8%, below the model's 2.5% minimum.",
         "details": [
-          "After adjusting for past results, the value is -7.5%."
+          "After adjusting for past results, the value is -19.8%."
         ],
-        "model_order": 39,
-        "control_order": 39
+        "model_order": 44,
+        "control_order": 44
+      },
+      {
+        "sport": "NHL",
+        "game": "New Jersey Devils at Anaheim Ducks",
+        "tip_time": "2027-01-01T21:00:00Z",
+        "selection": "Anaheim Ducks +1.5",
+        "market": "Puck line",
+        "price": "-180",
+        "book": "DraftKings",
+        "qualified": false,
+        "label": "Skip",
+        "control_qualified": false,
+        "primary": false,
+        "negative_value": true,
+        "score": null,
+        "confidence": "",
+        "model_probability": 0.6229,
+        "market_probability": 0.5,
+        "blended_probability": 0.5123,
+        "calibrated_probability": 0.5123,
+        "ev": -0.2031,
+        "calibrated_ev": -0.2031,
+        "model_rank": null,
+        "control_rank": null,
+        "full_model": false,
+        "reasons": [
+          "Expected return is -20.3%, below the model's 2.5% minimum."
+        ],
+        "warnings": [],
+        "risks": [
+          "After calibration, the expected return is -20.3%. The apparent edge may be gone."
+        ],
+        "signals": [],
+        "other_models": "",
+        "kenpom": "",
+        "sources": [
+          "locksAI projections",
+          "sportsbook lines",
+          "injury reports",
+          "starting goalie reports"
+        ],
+        "value": -0.2031,
+        "value_label": "-20.3% value",
+        "thin": false,
+        "summary": "Expected return is -20.3%, below the model's 2.5% minimum.",
+        "details": [
+          "After adjusting for past results, the value is -20.3%."
+        ],
+        "model_order": 45,
+        "control_order": 45
       },
       {
         "sport": "NHL",
         "game": "Florida Panthers at Nashville Predators",
         "tip_time": "2027-01-01T19:00:00Z",
-        "selection": "Florida Panthers -1.5",
+        "selection": "Nashville Predators +1.5",
         "market": "Puck line",
-        "price": "",
-        "book": "",
+        "price": "-225",
+        "book": "BetMGM",
         "qualified": false,
         "label": "Skip",
         "control_qualified": false,
@@ -3387,21 +3697,21 @@
         "negative_value": true,
         "score": null,
         "confidence": "",
-        "model_probability": 0.2931,
+        "model_probability": 0.7069,
         "market_probability": 0.5,
-        "blended_probability": 0.4793,
-        "calibrated_probability": 0.4793,
-        "ev": -0.085,
-        "calibrated_ev": -0.085,
+        "blended_probability": 0.5207,
+        "calibrated_probability": 0.5207,
+        "ev": -0.2479,
+        "calibrated_ev": -0.2479,
         "model_rank": null,
         "control_rank": null,
         "full_model": false,
         "reasons": [
-          "Expected return is -8.5%, below the model's 2.5% minimum."
+          "Expected return is -24.8%, below the model's 2.5% minimum."
         ],
         "warnings": [],
         "risks": [
-          "After calibration, the expected return is -8.5%. The apparent edge may be gone."
+          "After calibration, the expected return is -24.8%. The apparent edge may be gone."
         ],
         "signals": [],
         "other_models": "",
@@ -3412,15 +3722,65 @@
           "injury reports",
           "starting goalie reports"
         ],
-        "value": -0.085,
-        "value_label": "-8.5% value",
+        "value": -0.2479,
+        "value_label": "-24.8% value",
         "thin": false,
-        "summary": "Expected return is -8.5%, below the model's 2.5% minimum.",
+        "summary": "Expected return is -24.8%, below the model's 2.5% minimum.",
         "details": [
-          "After adjusting for past results, the value is -8.5%."
+          "After adjusting for past results, the value is -24.8%."
         ],
-        "model_order": 40,
-        "control_order": 40
+        "model_order": 46,
+        "control_order": 46
+      },
+      {
+        "sport": "NHL",
+        "game": "Philadelphia Flyers at San Jose Sharks",
+        "tip_time": "2027-01-01T21:00:00Z",
+        "selection": "Philadelphia Flyers +1.5",
+        "market": "Puck line",
+        "price": "-265",
+        "book": "BetRivers",
+        "qualified": false,
+        "label": "Skip",
+        "control_qualified": false,
+        "primary": false,
+        "negative_value": true,
+        "score": null,
+        "confidence": "",
+        "model_probability": 0.7008,
+        "market_probability": 0.5,
+        "blended_probability": 0.5201,
+        "calibrated_probability": 0.5201,
+        "ev": -0.2837,
+        "calibrated_ev": -0.2836,
+        "model_rank": null,
+        "control_rank": null,
+        "full_model": false,
+        "reasons": [
+          "Expected return is -28.4%, below the model's 2.5% minimum."
+        ],
+        "warnings": [],
+        "risks": [
+          "After calibration, the expected return is -28.4%. The apparent edge may be gone."
+        ],
+        "signals": [],
+        "other_models": "",
+        "kenpom": "",
+        "sources": [
+          "locksAI projections",
+          "sportsbook lines",
+          "injury reports",
+          "starting goalie reports"
+        ],
+        "value": -0.2836,
+        "value_label": "-28.4% value",
+        "thin": false,
+        "summary": "Expected return is -28.4%, below the model's 2.5% minimum.",
+        "details": [
+          "After adjusting for past results, the value is -28.4%."
+        ],
+        "model_order": 47,
+        "control_order": 47
       }
     ],
     "moneylines": [
