@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T21:01:33Z",
+  "updated_at": "2026-12-31T21:43:36Z",
   "sources": [
     {
       "name": "ESPN scoreboards and scores",
@@ -28,7 +28,7 @@
     {
       "name": "Action Network odds, openers and public splits",
       "status": "ok",
-      "last_ok": "Dec 31, 1:01 PM PT",
+      "last_ok": "Dec 31, 1:43 PM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
@@ -132,7 +132,7 @@
       "name": "BartTorvik NCAAB player stats",
       "status": "degraded",
       "last_ok": "Dec 29, 12:53 PM PT",
-      "note": "Using saved data: BartTorvik player stats refused the request; using the last saved copy. 5216 D-I players across 365 teams, 2026-27 season (year 2027), 18 h cache: minutes %, usage and player performance ratings. Used by the college basketball player injuries trial to price injured NCAAB players by replacement value (previous injury adjustment kept as control). Saved copy is 48 h old. Last error: HTTP 403.",
+      "note": "Using saved data: BartTorvik player stats refused the request; using the last saved copy. 5216 D-I players across 365 teams, 2026-27 season (year 2027), 18 h cache: minutes %, usage and player performance ratings. Used by the college basketball player injuries trial to price injured NCAAB players by replacement value (previous injury adjustment kept as control). Saved copy is 49 h old. Last error: HTTP 403.",
       "status_label": "Using saved data"
     },
     {
@@ -144,23 +144,23 @@
     {
       "name": "Near-close Pinnacle snapshots (free public feed)",
       "status": "ok",
-      "last_ok": "Dec 31, 12:40 PM PT",
-      "note": "Last pregame run Dec 31, 12:40 PM PT: {\"merged_back\": 0, \"sports\": {\"nba\": {\"games\": 1, \"inserted\": 1}, \"ncaab\": {\"games\": 9, \"inserted\": 9}, \"ncaaf\": {\"games\": 1, \"inserted\": 1}}}"
+      "last_ok": "Dec 31, 1:23 PM PT",
+      "note": "Last pregame run Dec 31, 1:23 PM PT: {\"merged_back\": 0, \"sports\": {\"ncaab\": \"skipped: Pinnacle snapshot under 12 min old\"}}"
     },
     {
       "name": "Extra Odds API Pinnacle sweeps (Dec 30-31 trial)",
       "status": "ok",
-      "last_ok": "Dec 31, 12:40 PM PT",
-      "note": "Last pregame run Dec 31, 12:40 PM PT: {\"boost_credits_today\": 51, \"day\": \"2026-12-31\", \"ran\": true, \"remaining\": 230, \"slot\": 750, \"sports\": {\"nba\": \"9 events, cost 3\", \"ncaab\": \"47 events, cost 3\", \"ncaaf\": \"17 events, cost 3\"}}"
+      "last_ok": "Dec 31, 1:23 PM PT",
+      "note": "Last pregame run Dec 31, 1:23 PM PT: {\"note\": \"no boost slot due\", \"ran\": false}"
     }
   ],
   "coverage": {
-    "games_total": 61,
-    "games_with_injury_data": 45,
-    "games_with_opening_line": 47,
-    "games_with_public_split": 38,
+    "games_total": 51,
+    "games_with_injury_data": 44,
+    "games_with_opening_line": 37,
+    "games_with_public_split": 30,
     "games_with_goalie_or_lineup_info": 3,
-    "note": "61 games on the board (today and tomorrow, Pacific). The other counts are how many of those games have each kind of data."
+    "note": "51 games on the board (today and tomorrow, Pacific). The other counts are how many of those games have each kind of data."
   },
   "history": {
     "backtest_games": 11559,
