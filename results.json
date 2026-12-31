@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T08:36:40Z",
+  "updated_at": "2026-12-31T09:02:23Z",
   "record": {
     "wins": 164,
     "losses": 180,
@@ -4450,11 +4450,11 @@
         "started": "2026-12-29",
         "control": "current NBA model without explicit rest-day margin term",
         "rule": "tracking only: compare MAE/ATS after 150+ graded NBA games; never changes live picks",
-        "evidence": "Logged 47 NBA games (26 with rest diff != 0); 2026-27/multi-season backtest (1,777 games): rest diff at least +2 went 55-43 ATS (56.1%) overall, 16-16 (50.0%) in 2026-27",
+        "evidence": "Logged 53 NBA games (31 with rest diff != 0); 2026-27/multi-season backtest (1,777 games): rest diff at least +2 went 55-43 ATS (56.1%) overall, 16-16 (50.0%) in 2026-27",
         "live_test": {
           "games": 12,
-          "logged": 47,
-          "nonzero_rest_logged": 26,
+          "logged": 53,
+          "nonzero_rest_logged": 31,
           "margin_mae_control": 10.83,
           "margin_mae_trial": 10.72
         },
@@ -4467,10 +4467,10 @@
         "started": "2026-12-29",
         "control": "current NBA model without altitude-fade margin term",
         "rule": "tracking only: compare MAE/ATS after 60+ altitude home games; never changes live picks",
-        "evidence": "Logged 4 altitude home games; backtest (57 Denver home games): 26-31 ATS (45.6%, -2.21 ATS margin; 4-9 in 2026-27), testing fade against market altitude premium",
+        "evidence": "Logged 5 altitude home games; backtest (57 Denver home games): 26-31 ATS (45.6%, -2.21 ATS margin; 4-9 in 2026-27), testing fade against market altitude premium",
         "live_test": {
           "games": 1,
-          "logged": 4,
+          "logged": 5,
           "margin_mae_control": 2.2,
           "margin_mae_trial": 1.8
         },
@@ -8642,7 +8642,7 @@
     }
   },
   "pinnacle_anchor": {
-    "updated_at": "2026-12-31T06:04:51Z",
+    "updated_at": "2026-12-31T09:09:50Z",
     "needed_days": 14,
     "days_so_far": 11,
     "games_with_close": 454,
@@ -9395,7 +9395,7 @@
     ]
   },
   "clv_scorecard": {
-    "updated_at": "2026-12-31T08:36:50Z",
+    "updated_at": "2026-12-31T09:02:33Z",
     "note": "Point closing-line value of graded locksAI plays (daily picks, bet alerts, flagged plays) vs the Pinnacle close saved before the start; when no Pinnacle close was saved, the play is compared with the consensus closing line. The unified percent headline (unified_clv_pct.including_fallback) is the consensus no-vig close for every daily pick and flagged play, the same figure as results.clv_ev_pct. unified_clv_pct.pinnacle is the Pinnacle-only subset, and unified_clv_pct.consensus_fallback is the consensus subset with no Pinnacle close. Spread and total CLV in points, moneyline CLV in % at the close. Different bet types are not averaged together; overall and by-sport verdicts use each bet type separately. The beat-close rate excluding ties leaves out unchanged lines. Verdicts need at least 30 graded plays with a Pinnacle close; before that: building sample. Judge a model by CLV over 150-300+ plays, not one week's win rate. Saved data only, no Odds API calls.",
     "min_sample": 30,
     "overall": {
