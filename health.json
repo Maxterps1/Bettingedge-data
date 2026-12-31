@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-30T23:55:09Z",
+  "updated_at": "2026-12-31T01:02:26Z",
   "sources": [
     {
       "name": "ESPN scoreboards and scores",
       "status": "ok",
-      "last_ok": "Dec 30, 3:55 PM PT",
+      "last_ok": "Dec 30, 5:02 PM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
@@ -28,7 +28,7 @@
     {
       "name": "Action Network odds, openers and public splits",
       "status": "ok",
-      "last_ok": "Dec 30, 3:55 PM PT",
+      "last_ok": "Dec 30, 5:02 PM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
@@ -143,21 +143,21 @@
     {
       "name": "Near-close Pinnacle snapshots (free public feed)",
       "status": "ok",
-      "last_ok": "Dec 30, 3:38 PM PT",
-      "note": "Last pregame run Dec 30, 3:38 PM PT: {\"merged_back\": 0, \"sports\": {\"nba\": {\"games\": 2, \"inserted\": 2}, \"ncaab\": {\"games\": 14, \"inserted\": 14}, \"ncaaf\": {\"games\": 1, \"inserted\": 1}, \"nhl\": {\"games\": 2, \"inserted\": 2}}}"
+      "last_ok": "Dec 30, 4:21 PM PT",
+      "note": "Last pregame run Dec 30, 4:21 PM PT: {\"merged_back\": 0, \"sports\": {\"nba\": \"skipped: Pinnacle snapshot under 12 min old\", \"ncaab\": \"skipped: Pinnacle snapshot under 12 min old\", \"ncaaf\": \"skipped: Pinnacle snapshot under 12 min old\", \"nhl\": \"skipped: Pinnacle snapshot under 12 min old\"}}"
     },
     {
       "name": "Extra Odds API Pinnacle sweeps (Dec 30-31 trial)",
       "status": "ok",
-      "last_ok": "Dec 30, 3:38 PM PT",
-      "note": "Last pregame run Dec 30, 3:38 PM PT: {\"note\": \"no boost slot due\", \"ran\": false}"
+      "last_ok": "Dec 30, 4:21 PM PT",
+      "note": "Last pregame run Dec 30, 4:21 PM PT: {\"boost_credits_today\": 48, \"day\": \"2026-12-30\", \"ran\": true, \"remaining\": 293, \"slot\": 975, \"sports\": {\"nba\": \"11 events, cost 3\", \"ncaab\": \"66 events, cost 3\", \"ncaaf\": \"20 events, cost 3\", \"nhl\": \"12 events, cost 3\"}}"
     }
   ],
   "coverage": {
     "games_total": 98,
-    "games_with_injury_data": 90,
-    "games_with_opening_line": 72,
-    "games_with_public_split": 50,
+    "games_with_injury_data": 66,
+    "games_with_opening_line": 60,
+    "games_with_public_split": 38,
     "games_with_goalie_or_lineup_info": 4,
     "note": "98 games on the board (today and tomorrow, Pacific). The other counts are how many of those games have each kind of data."
   },
