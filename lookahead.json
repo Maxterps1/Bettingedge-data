@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T18:03:46Z",
+  "updated_at": "2026-12-31T18:06:20Z",
   "note": "Week-ahead tracking, separate from games.json: games after tomorrow (UFC cards up to four weeks out) with the line when first seen, the opener where Action Network has one, the current line and locksAI's number where the model can make one. Books post NBA, NHL and NCAAB lines only a day or so ahead, so those sports mostly appear only once their lines are up. Information only, not picks. locksAI numbers for games more than a day out leave out injury and goalie news, and the football model has no injury model.",
   "horizon_days": {
     "NFL": "7",
@@ -37,7 +37,7 @@
       "locksai_win_prob_home": "47%",
       "injury_adj": "+0.0",
       "injury_notes": "NCAAF: no usable starting-QB injury data (ESPN college injury list is nearly empty, no depth charts); no injury adjustment",
-      "weather_note": "kickoff forecast 64F, wind 4 mph, precipitation 0.0 mm; Weather: 4 mph wind (gusts 4), 65°F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 65F, wind 4 mph, precipitation 0.0 mm; Weather: 4 mph wind (gusts 4), 65°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: wind spread; shadow control tracked"
     },
     {
@@ -757,7 +757,7 @@
       "locksai_win_prob_home": "62%",
       "injury_adj": "-0.3",
       "injury_notes": "non-QB injury adj -0.3 pts (home view, trial): Detroit Lions non-QB injuries 1.82: Chris Hubbard G Out (snap share 65%, 0.46), Malcolm Rodriguez LB Injured Reserve (snap share 80%, 0.40), Larry Borom OT Questionable (snap share 96%, 0.25) ; Chicago Bears non-QB injuries 2.16: Kyler Gordon CB Doubtful (snap share 57%, 0.49), Coby Bryant S Injured Reserve (snap share 92%, 0.45), Kyle Monangai RB Out (snap share 50%, 0.25)",
-      "weather_note": "kickoff forecast 43F, wind 12 mph, precipitation 0.0 mm; total -0.4 pts; Weather: 12 mph wind (gusts 28), 44°F (outdoor, -2.0 pts total, trial)",
+      "weather_note": "kickoff forecast 44F, wind 12 mph, precipitation 0.0 mm; total -0.2 pts; Weather: 12 mph wind (gusts 28), 44°F (outdoor, -2.0 pts total, trial)",
       "model_trial": "trial adjustments live: QB injury, non-QB injuries; shadow control tracked"
     },
     {
@@ -829,7 +829,7 @@
       "locksai_win_prob_home": "62%",
       "injury_adj": "+1.0",
       "injury_notes": "non-QB injury adj +1.0 pts (home view, trial): Houston Texans non-QB injuries 1.48: Tommy Togiai DT Out (snap share 75%, 0.50), Dylan Horton DE Injured Reserve (snap share 33%, 0.42), Dominique Robinson DE Injured Reserve (snap share 12%, 0.16) ; Green Bay Packers non-QB injuries 0.49: Aaron Banks G Injured Reserve (snap share 29%, 0.21), Brandon Cisse CB Questionable (snap share 56%, 0.16), Kevin Zeitler G Questionable (snap share 80%, 0.12)",
-      "weather_note": "kickoff forecast 43F, wind 21 mph, precipitation 0.2 mm; total +0.6 pts; Weather: 21 mph wind (gusts 41), 43°F (outdoor, -4.4 pts total, trial)",
+      "weather_note": "kickoff forecast 44F, wind 19 mph, precipitation 0.0 mm; total +0.6 pts; Weather: 21 mph wind (gusts 41), 43°F (outdoor, -4.4 pts total, trial)",
       "model_trial": "trial adjustments live: QB injury, non-QB injuries; shadow control tracked"
     }
   ],
