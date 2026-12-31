@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T15:05:02Z",
+  "updated_at": "2026-12-31T17:54:56Z",
   "games": [
     {
       "sport": "NBA",
@@ -487,6 +487,13 @@
       "game": "Pittsburgh Penguins at Ottawa Senators",
       "notes": [
         {
+          "team": "Ottawa Senators",
+          "player": "Linus Ullmark (G)",
+          "status": "Starter Confirmed",
+          "play_prob": "97%",
+          "impact": "+0.17 goals"
+        },
+        {
           "team": "Pittsburgh Penguins",
           "player": "Rickard Rakell",
           "status": "Injured Reserve",
@@ -494,11 +501,11 @@
           "impact": "-0.06 goals"
         },
         {
-          "team": "Ottawa Senators",
-          "player": "Linus Ullmark (G)",
-          "status": "Starter Unconfirmed",
-          "play_prob": "60%",
-          "impact": "+0.11 goals"
+          "team": "Pittsburgh Penguins",
+          "player": "Arturs Silovs (G)",
+          "status": "Starter Confirmed",
+          "play_prob": "97%",
+          "impact": "-0.10 goals"
         },
         {
           "team": "Pittsburgh Penguins",
@@ -510,16 +517,9 @@
         {
           "team": "Pittsburgh Penguins",
           "player": "Samuel Girard",
-          "status": "Injured Reserve",
-          "play_prob": "8%",
-          "impact": "-0.03 goals"
-        },
-        {
-          "team": "Pittsburgh Penguins",
-          "player": "Arturs Silovs (G)",
-          "status": "Starter Unconfirmed",
-          "play_prob": "60%",
-          "impact": "-0.06 goals"
+          "status": "Not on report, missed last 3 games (estimate)",
+          "play_prob": "16%",
+          "impact": "-0.02 goals"
         },
         {
           "team": "Pittsburgh Penguins",
@@ -723,10 +723,10 @@
         },
         {
           "team": "Columbus Blue Jackets",
-          "player": "Jet Greaves (G)",
-          "status": "Starter Unconfirmed",
-          "play_prob": "60%",
-          "impact": "-0.01 goals"
+          "player": "Cam Talbot (G)",
+          "status": "Starter Confirmed",
+          "play_prob": "97%",
+          "impact": "+0.00 goals"
         }
       ]
     },
@@ -895,17 +895,17 @@
         },
         {
           "team": "Calgary Flames",
+          "player": "Dustin Wolf (G)",
+          "status": "Starter Confirmed",
+          "play_prob": "97%",
+          "impact": "+0.02 goals"
+        },
+        {
+          "team": "Calgary Flames",
           "player": "Kevin Bahl",
           "status": "Injured Reserve",
           "play_prob": "8%",
           "impact": "-0.01 goals"
-        },
-        {
-          "team": "Calgary Flames",
-          "player": "Dustin Wolf (G)",
-          "status": "Starter Unconfirmed",
-          "play_prob": "60%",
-          "impact": "+0.01 goals"
         },
         {
           "team": "Winnipeg Jets",
@@ -936,6 +936,13 @@
         },
         {
           "team": "Dallas Stars",
+          "player": "Casey DeSmith (G)",
+          "status": "Starter Confirmed",
+          "play_prob": "97%",
+          "impact": "-0.15 goals"
+        },
+        {
+          "team": "Dallas Stars",
           "player": "Tyler Seguin",
           "status": "Injured Reserve",
           "play_prob": "8%",
@@ -944,8 +951,8 @@
         {
           "team": "New York Rangers",
           "player": "Oliver Bjorkstrand",
-          "status": "Injured Reserve",
-          "play_prob": "8%",
+          "status": "Not on report, missed last 18 games (estimate)",
+          "play_prob": "4%",
           "impact": "-0.02 goals"
         },
         {
@@ -954,13 +961,6 @@
           "status": "Injured Reserve",
           "play_prob": "8%",
           "impact": "-0.01 goals"
-        },
-        {
-          "team": "Dallas Stars",
-          "player": "Jake Oettinger (G)",
-          "status": "Starter Unconfirmed",
-          "play_prob": "60%",
-          "impact": "+0.03 goals"
         },
         {
           "team": "Dallas Stars",
@@ -1914,11 +1914,6 @@
     },
     {
       "sport": "NCAAB",
-      "game": "Utah Tech Trailblazers at Idaho Vandals",
-      "notes": []
-    },
-    {
-      "sport": "NCAAB",
       "game": "Tennessee State Tigers at Southern Indiana Screaming Eagles",
       "notes": [
         {
@@ -1929,6 +1924,11 @@
           "impact": "-0.0 pts"
         }
       ]
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Utah Tech Trailblazers at Idaho Vandals",
+      "notes": []
     },
     {
       "sport": "NCAAB",
@@ -2618,9 +2618,9 @@
         {
           "team": "Pittsburgh Penguins",
           "player": "Samuel Girard",
-          "status": "Injured Reserve",
-          "play_prob": "8%",
-          "impact": "-0.03 goals"
+          "status": "Not on report, missed last 3 games (estimate)",
+          "play_prob": "16%",
+          "impact": "-0.02 goals"
         },
         {
           "team": "Pittsburgh Penguins",
@@ -2854,19 +2854,6 @@
     },
     {
       "sport": "NCAAB",
-      "game": "UIC Flames at Belmont Bruins",
-      "notes": [
-        {
-          "team": "Belmont Bruins",
-          "player": "Cooper Haynes",
-          "status": "Not on report, missed last 1 game (estimate); BartTorvik 26% min, points over replacement per adjusted game +1.5, box plus/minus +1.0",
-          "play_prob": "41%",
-          "impact": "-0.2 pts"
-        }
-      ]
-    },
-    {
-      "sport": "NCAAB",
       "game": "Charleston Southern Buccaneers at Longwood Lancers",
       "notes": [
         {
@@ -2889,6 +2876,19 @@
           "status": "Not on report, missed last 1 game (estimate); BartTorvik 38% min, points over replacement per adjusted game -0.7, box plus/minus -3.9",
           "play_prob": "41%",
           "impact": "-0.0 pts"
+        }
+      ]
+    },
+    {
+      "sport": "NCAAB",
+      "game": "UIC Flames at Belmont Bruins",
+      "notes": [
+        {
+          "team": "Belmont Bruins",
+          "player": "Cooper Haynes",
+          "status": "Not on report, missed last 1 game (estimate); BartTorvik 26% min, points over replacement per adjusted game +1.5, box plus/minus +1.0",
+          "play_prob": "41%",
+          "impact": "-0.2 pts"
         }
       ]
     },
