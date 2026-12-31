@@ -2,111 +2,6 @@
  "updated_at": "2026-12-31T18:06:16Z",
  "games": [
   {
-   "sport": "NCAAF",
-   "game": "Florida Gators at Nebraska Cornhuskers",
-   "tip_time": "2026-12-31T09:00-08:00",
-   "consensus_spread": "Nebraska Cornhuskers +1.5",
-   "consensus_total": "48.5",
-   "spread_range": "1",
-   "total_range": "0",
-   "books_quoted": "8",
-   "lines": [
-    {
-     "book": "DraftKings",
-     "via": "Action Network",
-     "spread": "Nebraska Cornhuskers +1.5",
-     "spread_odds": "-120",
-     "total": "48.5",
-     "over_odds": "-112",
-     "moneyline_home": "-108",
-     "moneyline_away": "-112"
-    },
-    {
-     "book": "FanDuel",
-     "via": "Action Network",
-     "spread": "Nebraska Cornhuskers +1.5",
-     "spread_odds": "-110",
-     "total": "48.5",
-     "over_odds": "-115",
-     "moneyline_home": "-104",
-     "moneyline_away": "-115"
-    },
-    {
-     "book": "BetRivers",
-     "via": "Action Network",
-     "spread": "Nebraska Cornhuskers +0.5",
-     "spread_odds": "-113",
-     "total": "48.5",
-     "over_odds": "-108",
-     "moneyline_home": "-113",
-     "moneyline_away": "-109"
-    },
-    {
-     "book": "BetMGM",
-     "via": "Action Network",
-     "spread": "Nebraska Cornhuskers +1",
-     "spread_odds": "-112",
-     "total": "48.5",
-     "over_odds": "-110",
-     "moneyline_home": "-108",
-     "moneyline_away": "-110"
-    },
-    {
-     "book": "bet365",
-     "via": "Action Network",
-     "spread": "Nebraska Cornhuskers +1.5",
-     "spread_odds": "-119",
-     "total": "48.5",
-     "over_odds": "-113",
-     "moneyline_home": "-105",
-     "moneyline_away": "-115"
-    },
-    {
-     "book": "Caesars",
-     "via": "Action Network",
-     "spread": "Nebraska Cornhuskers +1.5",
-     "spread_odds": "-118",
-     "total": "48.5",
-     "over_odds": "-106",
-     "moneyline_home": "-103",
-     "moneyline_away": "-115"
-    },
-    {
-     "book": "Fanatics",
-     "via": "Action Network",
-     "spread": "Nebraska Cornhuskers +1",
-     "spread_odds": "-110",
-     "total": "48.5",
-     "over_odds": "-110",
-     "moneyline_home": "-105",
-     "moneyline_away": "-115"
-    },
-    {
-     "book": "Bally Bet",
-     "via": "Action Network",
-     "spread": "Nebraska Cornhuskers +0.5",
-     "spread_odds": "-112",
-     "total": "48.5",
-     "over_odds": "-107",
-     "moneyline_home": "-113",
-     "moneyline_away": "-109"
-    }
-   ],
-   "public": [
-    {
-     "source": "ScoresAndOdds",
-     "market": "moneyline",
-     "home_tickets": "17%",
-     "home_money": "48%"
-    }
-   ],
-   "status": "source conflict",
-   "note": "public moneyline tickets differ: Action Network 0% vs ScoresAndOdds 17% on Nebraska Cornhuskers",
-   "reference_lines": [],
-   "pinnacle_no_vig_home": "",
-   "odds_api_matched": true
-  },
-  {
    "sport": "NBA",
    "game": "San Antonio Spurs at Charlotte Hornets",
    "tip_time": "2026-12-31T10:00-08:00",
@@ -788,18 +683,6 @@
      "under_odds": "-120",
      "moneyline_home": "-141",
      "moneyline_away": "+121"
-    },
-    {
-     "book": "Bovada",
-     "via": "Bovada public odds (reference, offshore)",
-     "spread": "James Madison -2.5",
-     "spread_odds": "-110",
-     "total": "164",
-     "over_odds": "-105",
-     "under_odds": "-115",
-     "moneyline_home": "-140",
-     "moneyline_away": "+120",
-     "spread_other_odds": "-110"
     }
    ],
    "pinnacle_no_vig_home": "56%",
@@ -929,15 +812,15 @@
    "reference_lines": [
     {
      "book": "Pinnacle",
-     "via": "The Odds API (Pinnacle, reference only)",
-     "spread": "Queens University Royals -8",
-     "spread_odds": "-106",
-     "spread_other_odds": "-110",
+     "via": "Pinnacle public odds (reference, offshore)",
+     "spread": "Queens -8",
+     "spread_odds": "-105",
      "total": "165",
-     "over_odds": "-109",
-     "under_odds": "-111",
+     "over_odds": "-105",
+     "under_odds": "-115",
      "moneyline_home": "-344",
-     "moneyline_away": "+279"
+     "moneyline_away": "+279",
+     "spread_other_odds": "-111"
     }
    ],
    "pinnacle_no_vig_home": "75%",
@@ -1065,18 +948,6 @@
    "status": "books split",
    "note": "books differ by 1.5 on the spread (limit under 1); Caesars spread UNC Wilmington Seahawks -7 vs consensus UNC Wilmington Seahawks -7.5; Caesars total 153 vs consensus 152.5; books differ on the spread by 1.5 points",
    "reference_lines": [
-    {
-     "book": "Bovada",
-     "via": "Bovada public odds (reference, offshore)",
-     "spread": "UNC Wilmington -6.5",
-     "spread_odds": "-115",
-     "total": "153.5",
-     "over_odds": "-105",
-     "under_odds": "-115",
-     "moneyline_home": "-300",
-     "moneyline_away": "+250",
-     "spread_other_odds": "-105"
-    },
     {
      "book": "Pinnacle",
      "via": "The Odds API (Pinnacle, reference only)",
@@ -1240,18 +1111,6 @@
      "under_odds": "-101",
      "moneyline_home": "-568",
      "moneyline_away": "+431"
-    },
-    {
-     "book": "Bovada",
-     "via": "Bovada public odds (reference, offshore)",
-     "spread": "William & Mary -11",
-     "spread_odds": "-110",
-     "total": "156.5",
-     "over_odds": "-105",
-     "under_odds": "-115",
-     "moneyline_home": "-585",
-     "moneyline_away": "+410",
-     "spread_other_odds": "-110"
     }
    ],
    "pinnacle_no_vig_home": "82%",
@@ -1389,27 +1248,15 @@
    "reference_lines": [
     {
      "book": "Pinnacle",
-     "via": "The Odds API (Pinnacle, reference only)",
-     "spread": "Central Arkansas Bears -7.5",
+     "via": "Pinnacle public odds (reference, offshore)",
+     "spread": "Central Arkansas -7.5",
      "spread_odds": "-112",
-     "spread_other_odds": "-104",
      "total": "154",
      "over_odds": "-112",
      "under_odds": "-108",
      "moneyline_home": "-322",
-     "moneyline_away": "+263"
-    },
-    {
-     "book": "Bovada",
-     "via": "Bovada public odds (reference, offshore)",
-     "spread": "Central Arkansas -7.5",
-     "spread_odds": "-115",
-     "total": "154",
-     "over_odds": "-110",
-     "under_odds": "-110",
-     "moneyline_home": "-320",
-     "moneyline_away": "+260",
-     "spread_other_odds": "-105"
+     "moneyline_away": "+263",
+     "spread_other_odds": "-104"
     }
    ],
    "pinnacle_no_vig_home": "73%",
@@ -1549,27 +1396,15 @@
    "reference_lines": [
     {
      "book": "Pinnacle",
-     "via": "The Odds API (Pinnacle, reference only)",
-     "spread": "Bellarmine Knights -5",
+     "via": "Pinnacle public odds (reference, offshore)",
+     "spread": "Bellarmine -5",
      "spread_odds": "-101",
-     "spread_other_odds": "-116",
      "total": "145",
      "over_odds": "-110",
      "under_odds": "-110",
      "moneyline_home": "-205",
-     "moneyline_away": "+173"
-    },
-    {
-     "book": "Bovada",
-     "via": "Bovada public odds (reference, offshore)",
-     "spread": "Bellarmine -4.5",
-     "spread_odds": "-115",
-     "total": "145",
-     "over_odds": "-115",
-     "under_odds": "-105",
-     "moneyline_home": "-210",
-     "moneyline_away": "+175",
-     "spread_other_odds": "-105"
+     "moneyline_away": "+173",
+     "spread_other_odds": "-116"
     }
    ],
    "pinnacle_no_vig_home": "65%",
@@ -1714,18 +1549,6 @@
      "under_odds": "-113",
      "moneyline_home": "-264",
      "moneyline_away": "+219"
-    },
-    {
-     "book": "Bovada",
-     "via": "Bovada public odds (reference, offshore)",
-     "spread": "Elon -6",
-     "spread_odds": "-115",
-     "total": "144.5",
-     "over_odds": "-115",
-     "under_odds": "-105",
-     "moneyline_home": "-270",
-     "moneyline_away": "+220",
-     "spread_other_odds": "-105"
     }
    ],
    "pinnacle_no_vig_home": "70%",
@@ -1889,18 +1712,6 @@
      "under_odds": "-104",
      "moneyline_home": "-1188",
      "moneyline_away": "+761"
-    },
-    {
-     "book": "Bovada",
-     "via": "Bovada public odds (reference, offshore)",
-     "spread": "Old Dominion -13.5",
-     "spread_odds": "-110",
-     "total": "139.5",
-     "over_odds": "-110",
-     "under_odds": "-110",
-     "moneyline_home": "-1300",
-     "moneyline_away": "+725",
-     "spread_other_odds": "-110"
     }
    ],
    "pinnacle_no_vig_home": "89%",
@@ -2037,18 +1848,6 @@
      "under_odds": "-111",
      "moneyline_home": "-362",
      "moneyline_away": "+287"
-    },
-    {
-     "book": "Bovada",
-     "via": "Bovada public odds (reference, offshore)",
-     "spread": "UCLA (#15) -10",
-     "spread_odds": "-115",
-     "total": "49",
-     "over_odds": "-108",
-     "under_odds": "-112",
-     "moneyline_home": "-360",
-     "moneyline_away": "+285",
-     "spread_other_odds": "-105"
     }
    ],
    "pinnacle_no_vig_home": "75%",
@@ -2196,18 +1995,6 @@
      "under_odds": "-103",
      "moneyline_home": "+237",
      "moneyline_away": "-271"
-    },
-    {
-     "book": "Bovada",
-     "via": "Bovada public odds (reference, offshore)",
-     "spread": "Detroit Red Wings +1.5",
-     "spread_odds": "-112",
-     "total": "6",
-     "over_odds": "-117",
-     "under_odds": "-103",
-     "moneyline_home": "+225",
-     "moneyline_away": "-275",
-     "spread_other_odds": "-108"
     }
    ],
    "pinnacle_no_vig_home": "29%",
@@ -2338,33 +2125,8 @@
    ],
    "status": "agree",
    "note": "books list both sides of the same spread or puck line; consensus uses the more common side",
-   "reference_lines": [
-    {
-     "book": "Pinnacle",
-     "via": "Pinnacle public odds (reference, offshore)",
-     "spread": "Tampa Bay Lightning -1.5",
-     "spread_odds": "+227",
-     "total": "5.5",
-     "over_odds": "-111",
-     "under_odds": "-101",
-     "moneyline_home": "-107",
-     "moneyline_away": "-103",
-     "spread_other_odds": "-266"
-    },
-    {
-     "book": "Bovada",
-     "via": "Bovada public odds (reference, offshore)",
-     "spread": "Tampa Bay Lightning -1.5",
-     "spread_odds": "+225",
-     "total": "5.5",
-     "over_odds": "-115",
-     "under_odds": "-105",
-     "moneyline_home": "-110",
-     "moneyline_away": "-110",
-     "spread_other_odds": "-275"
-    }
-   ],
-   "pinnacle_no_vig_home": "50%",
+   "reference_lines": [],
+   "pinnacle_no_vig_home": "",
    "odds_api_matched": true
   },
   {
@@ -2510,18 +2272,6 @@
      "under_odds": "-101",
      "moneyline_home": "-198",
      "moneyline_away": "+176"
-    },
-    {
-     "book": "Bovada",
-     "via": "Bovada public odds (reference, offshore)",
-     "spread": "Ottawa Senators -1.5",
-     "spread_odds": "+122",
-     "total": "6",
-     "over_odds": "-120",
-     "under_odds": "",
-     "moneyline_home": "-205",
-     "moneyline_away": "+173",
-     "spread_other_odds": "-142"
     }
    ],
    "pinnacle_no_vig_home": "65%",
@@ -2670,18 +2420,6 @@
      "under_odds": "+109",
      "moneyline_home": "+101",
      "moneyline_away": "-112"
-    },
-    {
-     "book": "Bovada",
-     "via": "Bovada public odds (reference, offshore)",
-     "spread": "Columbus Blue Jackets +1.5",
-     "spread_odds": "-250",
-     "total": "6.5",
-     "over_odds": "-122",
-     "under_odds": "+102",
-     "moneyline_home": "-103",
-     "moneyline_away": "-117",
-     "spread_other_odds": "+210"
     }
    ],
    "pinnacle_no_vig_home": "48%",
@@ -2967,30 +2705,30 @@
    "reference_lines": [
     {
      "book": "Pinnacle",
-     "via": "The Odds API (Pinnacle, reference only)",
-     "spread": "Atlanta Hawks -10.5",
-     "spread_odds": "-107",
-     "spread_other_odds": "-103",
+     "via": "Pinnacle public odds (reference, offshore)",
+     "spread": "Atlanta Hawks -11",
+     "spread_odds": "-114",
      "total": "228.5",
-     "over_odds": "-105",
-     "under_odds": "-107",
-     "moneyline_home": "-416",
-     "moneyline_away": "+358"
+     "over_odds": "-106",
+     "under_odds": "-106",
+     "moneyline_home": "-469",
+     "moneyline_away": "+398",
+     "spread_other_odds": "+103"
     },
     {
      "book": "Bovada",
      "via": "Bovada public odds (reference, offshore)",
-     "spread": "Atlanta Hawks -10.5",
+     "spread": "Atlanta Hawks -11.5",
      "spread_odds": "-110",
      "total": "228.5",
      "over_odds": "-110",
      "under_odds": "-110",
-     "moneyline_home": "-450",
-     "moneyline_away": "+335",
+     "moneyline_home": "-510",
+     "moneyline_away": "+370",
      "spread_other_odds": "-110"
     }
    ],
-   "pinnacle_no_vig_home": "79%",
+   "pinnacle_no_vig_home": "80%",
    "odds_api_matched": true
   },
   {
@@ -3124,30 +2862,30 @@
    "reference_lines": [
     {
      "book": "Pinnacle",
-     "via": "The Odds API (Pinnacle, reference only)",
+     "via": "Pinnacle public odds (reference, offshore)",
      "spread": "Indiana Pacers -2",
-     "spread_odds": "-101",
-     "spread_other_odds": "-109",
+     "spread_odds": "+102",
      "total": "216.5",
-     "over_odds": "-113",
-     "under_odds": "+100",
-     "moneyline_home": "-118",
-     "moneyline_away": "+109"
+     "over_odds": "-115",
+     "under_odds": "+102",
+     "moneyline_home": "-114",
+     "moneyline_away": "+105",
+     "spread_other_odds": "-112"
     },
     {
      "book": "Bovada",
      "via": "Bovada public odds (reference, offshore)",
-     "spread": "Indiana Pacers -2",
-     "spread_odds": "-105",
-     "total": "217",
+     "spread": "Indiana Pacers -1.5",
+     "spread_odds": "-110",
+     "total": "217.5",
      "over_odds": "-110",
      "under_odds": "-110",
-     "moneyline_home": "-125",
-     "moneyline_away": "+105",
-     "spread_other_odds": "-115"
+     "moneyline_home": "-120",
+     "moneyline_away": "",
+     "spread_other_odds": "-110"
     }
    ],
-   "pinnacle_no_vig_home": "53%",
+   "pinnacle_no_vig_home": "52%",
    "odds_api_matched": true
   },
   {
@@ -3278,15 +3016,15 @@
    "reference_lines": [
     {
      "book": "Pinnacle",
-     "via": "The Odds API (Pinnacle, reference only)",
-     "spread": "UT Arlington Mavericks -3.5",
-     "spread_odds": "-114",
-     "spread_other_odds": "-103",
+     "via": "Pinnacle public odds (reference, offshore)",
+     "spread": "UT Arlington -3.5",
+     "spread_odds": "-112",
      "total": "152",
      "over_odds": "-104",
      "under_odds": "-116",
-     "moneyline_home": "-170",
-     "moneyline_away": "+145"
+     "moneyline_home": "-167",
+     "moneyline_away": "+142",
+     "spread_other_odds": "-104"
     },
     {
      "book": "Bovada",
@@ -3296,12 +3034,12 @@
      "total": "151.5",
      "over_odds": "-110",
      "under_odds": "-110",
-     "moneyline_home": "-170",
-     "moneyline_away": "+145",
+     "moneyline_home": "-165",
+     "moneyline_away": "+140",
      "spread_other_odds": "-105"
     }
    ],
-   "pinnacle_no_vig_home": "61%",
+   "pinnacle_no_vig_home": "60%",
    "odds_api_matched": true
   },
   {
@@ -3578,22 +3316,22 @@
    "reference_lines": [
     {
      "book": "Pinnacle",
-     "via": "The Odds API (Pinnacle, reference only)",
-     "spread": "Coastal Carolina Chanticleers +1.5",
+     "via": "Pinnacle public odds (reference, offshore)",
+     "spread": "Coastal Carolina +1.5",
      "spread_odds": "-113",
-     "spread_other_odds": "-103",
      "total": "137.5",
-     "over_odds": "-108",
-     "under_odds": "-113",
+     "over_odds": "-120",
+     "under_odds": "-101",
      "moneyline_home": "-102",
-     "moneyline_away": "-114"
+     "moneyline_away": "-114",
+     "spread_other_odds": "-103"
     },
     {
      "book": "Bovada",
      "via": "Bovada public odds (reference, offshore)",
      "spread": "Coastal Carolina +1",
      "spread_odds": "-110",
-     "total": "137.5",
+     "total": "138.5",
      "over_odds": "-110",
      "under_odds": "-110",
      "moneyline_home": "-105",
@@ -3732,22 +3470,22 @@
    "reference_lines": [
     {
      "book": "Pinnacle",
-     "via": "The Odds API (Pinnacle, reference only)",
-     "spread": "Lipscomb Bisons -5.5",
-     "spread_odds": "+101",
-     "spread_other_odds": "-118",
+     "via": "Pinnacle public odds (reference, offshore)",
+     "spread": "Lipscomb -5.5",
+     "spread_odds": "-101",
      "total": "164.5",
-     "over_odds": "-102",
-     "under_odds": "-119",
-     "moneyline_home": "-212",
-     "moneyline_away": "+179"
+     "over_odds": "-100",
+     "under_odds": "-121",
+     "moneyline_home": "-219",
+     "moneyline_away": "+184",
+     "spread_other_odds": "-116"
     },
     {
      "book": "Bovada",
      "via": "Bovada public odds (reference, offshore)",
      "spread": "Lipscomb -5",
      "spread_odds": "-110",
-     "total": "164",
+     "total": "163.5",
      "over_odds": "-105",
      "under_odds": "-115",
      "moneyline_home": "-210",
@@ -3755,7 +3493,7 @@
      "spread_other_odds": "-110"
     }
    ],
-   "pinnacle_no_vig_home": "65%",
+   "pinnacle_no_vig_home": "66%",
    "odds_api_matched": true
   },
   {
@@ -3892,30 +3630,30 @@
    "reference_lines": [
     {
      "book": "Pinnacle",
-     "via": "The Odds API (Pinnacle, reference only)",
+     "via": "Pinnacle public odds (reference, offshore)",
      "spread": "Vegas Golden Knights -1.5",
-     "spread_odds": "+173",
-     "spread_other_odds": "-199",
+     "spread_odds": "+153",
      "total": "6.5",
-     "over_odds": "+102",
-     "under_odds": "-115",
-     "moneyline_home": "-135",
-     "moneyline_away": "+122"
+     "over_odds": "-117",
+     "under_odds": "+104",
+     "moneyline_home": "-160",
+     "moneyline_away": "+144",
+     "spread_other_odds": "-174"
     },
     {
      "book": "Bovada",
      "via": "Bovada public odds (reference, offshore)",
      "spread": "Vegas Golden Knights -1.5",
-     "spread_odds": "+170",
+     "spread_odds": "+153",
      "total": "6.5",
-     "over_odds": "-103",
-     "under_odds": "-117",
-     "moneyline_home": "-140",
-     "moneyline_away": "+120",
-     "spread_other_odds": "-200"
+     "over_odds": "-117",
+     "under_odds": "-103",
+     "moneyline_home": "-168",
+     "moneyline_away": "+142",
+     "spread_other_odds": "-177"
     }
    ],
-   "pinnacle_no_vig_home": "56%",
+   "pinnacle_no_vig_home": "60%",
    "odds_api_matched": true
   },
   {
@@ -4175,14 +3913,14 @@
     {
      "book": "Bovada",
      "via": "Bovada public odds (reference, offshore)",
-     "spread": "Ole Miss (#21) -7.5",
-     "spread_odds": "-115",
+     "spread": "Ole Miss (#21) -8",
+     "spread_odds": "-108",
      "total": "70.5",
-     "over_odds": "-108",
-     "under_odds": "-112",
-     "moneyline_home": "-280",
-     "moneyline_away": "+230",
-     "spread_other_odds": "-105"
+     "over_odds": "-112",
+     "under_odds": "-108",
+     "moneyline_home": "-285",
+     "moneyline_away": "+235",
+     "spread_other_odds": "-112"
     },
     {
      "book": "Pinnacle",
@@ -4332,15 +4070,15 @@
    "reference_lines": [
     {
      "book": "Pinnacle",
-     "via": "The Odds API (Pinnacle, reference only)",
+     "via": "Pinnacle public odds (reference, offshore)",
      "spread": "Minnesota Timberwolves +2",
      "spread_odds": "-106",
-     "spread_other_odds": "-104",
      "total": "230.5",
      "over_odds": "+101",
      "under_odds": "-114",
      "moneyline_home": "+109",
-     "moneyline_away": "-118"
+     "moneyline_away": "-118",
+     "spread_other_odds": "-104"
     },
     {
      "book": "Bovada",
@@ -4486,15 +4224,15 @@
    "reference_lines": [
     {
      "book": "Pinnacle",
-     "via": "The Odds API (Pinnacle, reference only)",
-     "spread": "Utah Valley Wolverines -6",
+     "via": "Pinnacle public odds (reference, offshore)",
+     "spread": "Utah Valley -6",
      "spread_odds": "-112",
-     "spread_other_odds": "-104",
      "total": "153",
      "over_odds": "-103",
      "under_odds": "-117",
      "moneyline_home": "-260",
-     "moneyline_away": "+217"
+     "moneyline_away": "+217",
+     "spread_other_odds": "-104"
     }
    ],
    "pinnacle_no_vig_home": "70%",
@@ -4628,18 +4366,18 @@
    "reference_lines": [
     {
      "book": "Pinnacle",
-     "via": "The Odds API (Pinnacle, reference only)",
-     "spread": "Sacramento State Hornets +1",
-     "spread_odds": "-106",
-     "spread_other_odds": "-110",
+     "via": "Pinnacle public odds (reference, offshore)",
+     "spread": "Sacramento State +2",
+     "spread_odds": "-112",
      "total": "167.5",
      "over_odds": "-114",
      "under_odds": "-106",
-     "moneyline_home": "-101",
-     "moneyline_away": "-116"
+     "moneyline_home": "+109",
+     "moneyline_away": "-127",
+     "spread_other_odds": "-104"
     }
    ],
-   "pinnacle_no_vig_home": "48%",
+   "pinnacle_no_vig_home": "46%",
    "odds_api_matched": true
   },
   {
@@ -4754,15 +4492,15 @@
    "reference_lines": [
     {
      "book": "Pinnacle",
-     "via": "The Odds API (Pinnacle, reference only)",
-     "spread": "West Florida Argonauts -1",
-     "spread_odds": "-108",
-     "spread_other_odds": "-108",
+     "via": "Pinnacle public odds (reference, offshore)",
+     "spread": "West Florida -1",
+     "spread_odds": "-106",
      "total": "148.5",
-     "over_odds": "-107",
+     "over_odds": "-106",
      "under_odds": "-114",
-     "moneyline_home": "-113",
-     "moneyline_away": "-103"
+     "moneyline_home": "-111",
+     "moneyline_away": "-105",
+     "spread_other_odds": "-110"
     },
     {
      "book": "Bovada",
@@ -4770,8 +4508,8 @@
      "spread": "West Florida -1",
      "spread_odds": "-110",
      "total": "148",
-     "over_odds": "-115",
-     "under_odds": "-105",
+     "over_odds": "-110",
+     "under_odds": "-110",
      "moneyline_home": "-115",
      "moneyline_away": "-105",
      "spread_other_odds": "-110"
@@ -4911,22 +4649,22 @@
    "reference_lines": [
     {
      "book": "Pinnacle",
-     "via": "The Odds API (Pinnacle, reference only)",
-     "spread": "New Mexico State Aggies -2.5",
+     "via": "Pinnacle public odds (reference, offshore)",
+     "spread": "New Mexico State -2.5",
      "spread_odds": "-102",
-     "spread_other_odds": "-114",
-     "total": "153",
-     "over_odds": "-108",
-     "under_odds": "-112",
+     "total": "154.5",
+     "over_odds": "-106",
+     "under_odds": "-115",
      "moneyline_home": "-127",
-     "moneyline_away": "+109"
+     "moneyline_away": "+109",
+     "spread_other_odds": "-114"
     },
     {
      "book": "Bovada",
      "via": "Bovada public odds (reference, offshore)",
      "spread": "New Mexico State -2",
      "spread_odds": "-115",
-     "total": "153",
+     "total": "154.5",
      "over_odds": "-110",
      "under_odds": "-110",
      "moneyline_home": "-130",
@@ -5065,15 +4803,15 @@
    "reference_lines": [
     {
      "book": "Pinnacle",
-     "via": "The Odds API (Pinnacle, reference only)",
-     "spread": "Abilene Christian Wildcats -7",
+     "via": "Pinnacle public odds (reference, offshore)",
+     "spread": "Abilene Christian -7",
      "spread_odds": "-109",
-     "spread_other_odds": "-107",
      "total": "162.5",
      "over_odds": "-112",
      "under_odds": "-108",
      "moneyline_home": "-297",
-     "moneyline_away": "+244"
+     "moneyline_away": "+244",
+     "spread_other_odds": "-107"
     },
     {
      "book": "Bovada",
@@ -5366,15 +5104,15 @@
    "reference_lines": [
     {
      "book": "Pinnacle",
-     "via": "The Odds API (Pinnacle, reference only)",
-     "spread": "Weber State Wildcats +5",
+     "via": "Pinnacle public odds (reference, offshore)",
+     "spread": "Weber State +5",
      "spread_odds": "-112",
-     "spread_other_odds": "-104",
      "total": "152",
      "over_odds": "-115",
      "under_odds": "-105",
      "moneyline_home": "+166",
-     "moneyline_away": "-197"
+     "moneyline_away": "-197",
+     "spread_other_odds": "-104"
     },
     {
      "book": "Bovada",
@@ -5524,22 +5262,22 @@
    "reference_lines": [
     {
      "book": "Pinnacle",
-     "via": "The Odds API (Pinnacle, reference only)",
-     "spread": "Montana State Bobcats -7.5",
+     "via": "Pinnacle public odds (reference, offshore)",
+     "spread": "Montana State -7.5",
      "spread_odds": "-111",
-     "spread_other_odds": "-105",
      "total": "151.5",
-     "over_odds": "-105",
-     "under_odds": "-115",
-     "moneyline_home": "-327",
-     "moneyline_away": "+267"
+     "over_odds": "-115",
+     "under_odds": "-105",
+     "moneyline_home": "-328",
+     "moneyline_away": "+267",
+     "spread_other_odds": "-105"
     },
     {
      "book": "Bovada",
      "via": "Bovada public odds (reference, offshore)",
      "spread": "Montana State -7.5",
      "spread_odds": "-115",
-     "total": "151",
+     "total": "152",
      "over_odds": "-110",
      "under_odds": "-110",
      "moneyline_home": "-330",
@@ -5683,15 +5421,15 @@
    "reference_lines": [
     {
      "book": "Pinnacle",
-     "via": "The Odds API (Pinnacle, reference only)",
-     "spread": "Marshall Thundering Herd -8",
-     "spread_odds": "-110",
-     "spread_other_odds": "-106",
-     "total": "146.5",
-     "over_odds": "-119",
-     "under_odds": "-101",
-     "moneyline_home": "-369",
-     "moneyline_away": "+297"
+     "via": "Pinnacle public odds (reference, offshore)",
+     "spread": "Marshall -9",
+     "spread_odds": "-108",
+     "total": "148.5",
+     "over_odds": "-109",
+     "under_odds": "-111",
+     "moneyline_home": "-416",
+     "moneyline_away": "+330",
+     "spread_other_odds": "-108"
     },
     {
      "book": "Bovada",
@@ -5706,7 +5444,7 @@
      "spread_other_odds": "-110"
     }
    ],
-   "pinnacle_no_vig_home": "76%",
+   "pinnacle_no_vig_home": "78%",
    "odds_api_matched": true
   },
   {
@@ -6171,15 +5909,15 @@
    "reference_lines": [
     {
      "book": "Pinnacle",
-     "via": "The Odds API (Pinnacle, reference only)",
-     "spread": "Creighton Bluejays -2.5",
+     "via": "Pinnacle public odds (reference, offshore)",
+     "spread": "Creighton -2.5",
      "spread_odds": "-108",
-     "spread_other_odds": "-108",
      "total": "147.5",
      "over_odds": "-101",
      "under_odds": "-119",
      "moneyline_home": "-146",
-     "moneyline_away": "+125"
+     "moneyline_away": "+125",
+     "spread_other_odds": "-108"
     },
     {
      "book": "Bovada",
@@ -6464,15 +6202,15 @@
    "reference_lines": [
     {
      "book": "Pinnacle",
-     "via": "The Odds API (Pinnacle, reference only)",
-     "spread": "Eastern Washington Eagles -5.5",
+     "via": "Pinnacle public odds (reference, offshore)",
+     "spread": "Eastern Washington -5.5",
      "spread_odds": "-109",
-     "spread_other_odds": "-107",
      "total": "149.5",
      "over_odds": "-106",
      "under_odds": "-114",
      "moneyline_home": "-241",
-     "moneyline_away": "+202"
+     "moneyline_away": "+202",
+     "spread_other_odds": "-107"
     },
     {
      "book": "Bovada",
@@ -6763,15 +6501,15 @@
    "reference_lines": [
     {
      "book": "Pinnacle",
-     "via": "The Odds API (Pinnacle, reference only)",
+     "via": "Pinnacle public odds (reference, offshore)",
      "spread": "Sacramento Kings +5",
      "spread_odds": "-105",
-     "spread_other_odds": "-107",
      "total": "225",
      "over_odds": "-107",
      "under_odds": "-107",
      "moneyline_home": "+166",
-     "moneyline_away": "-190"
+     "moneyline_away": "-190",
+     "spread_other_odds": "-107"
     },
     {
      "book": "Bovada",
@@ -6918,7 +6656,7 @@
      "via": "Bovada public odds (reference, offshore)",
      "spread": "Florida Atlantic +3",
      "spread_odds": "-115",
-     "total": "151",
+     "total": "151.5",
      "over_odds": "-110",
      "under_odds": "-110",
      "moneyline_home": "+130",
@@ -7069,15 +6807,15 @@
    "reference_lines": [
     {
      "book": "Pinnacle",
-     "via": "The Odds API (Pinnacle, reference only)",
-     "spread": "Montana Grizzlies -5.5",
+     "via": "Pinnacle public odds (reference, offshore)",
+     "spread": "Montana -5.5",
      "spread_odds": "-108",
-     "spread_other_odds": "-108",
      "total": "143.5",
      "over_odds": "-119",
      "under_odds": "-102",
      "moneyline_home": "-232",
-     "moneyline_away": "+194"
+     "moneyline_away": "+194",
+     "spread_other_odds": "-108"
     },
     {
      "book": "Bovada",
@@ -7231,9 +6969,9 @@
      "via": "Bovada public odds (reference, offshore)",
      "spread": "Long Beach State +10",
      "spread_odds": "-110",
-     "total": "143.5",
-     "over_odds": "-115",
-     "under_odds": "-105",
+     "total": "144",
+     "over_odds": "-110",
+     "under_odds": "-110",
      "moneyline_home": "+400",
      "moneyline_away": "-575",
      "spread_other_odds": "-110"
@@ -7548,15 +7286,15 @@
    "reference_lines": [
     {
      "book": "Pinnacle",
-     "via": "The Odds API (Pinnacle, reference only)",
+     "via": "Pinnacle public odds (reference, offshore)",
      "spread": "Utah Mammoth +1.5",
      "spread_odds": "-223",
-     "spread_other_odds": "+193",
      "total": "6.5",
      "over_odds": "-115",
      "under_odds": "+102",
      "moneyline_home": "+117",
-     "moneyline_away": "-129"
+     "moneyline_away": "-129",
+     "spread_other_odds": "+193"
     },
     {
      "book": "Bovada",
@@ -7832,30 +7570,30 @@
    "reference_lines": [
     {
      "book": "Pinnacle",
-     "via": "The Odds API (Pinnacle, reference only)",
-     "spread": "Missouri Tigers -3.5",
-     "spread_odds": "-106",
-     "spread_other_odds": "-106",
-     "total": "44.5",
-     "over_odds": "-114",
-     "under_odds": "-103",
-     "moneyline_home": "-166",
-     "moneyline_away": "+149"
+     "via": "Pinnacle public odds (reference, offshore)",
+     "spread": "Missouri -3.5",
+     "spread_odds": "-110",
+     "total": "46",
+     "over_odds": "-115",
+     "under_odds": "-101",
+     "moneyline_home": "-171",
+     "moneyline_away": "+154",
+     "spread_other_odds": "-102"
     },
     {
      "book": "Bovada",
      "via": "Bovada public odds (reference, offshore)",
-     "spread": "Missouri -3.5",
-     "spread_odds": "-105",
-     "total": "45",
-     "over_odds": "-108",
-     "under_odds": "-112",
-     "moneyline_home": "-168",
-     "moneyline_away": "+143",
-     "spread_other_odds": "-115"
+     "spread": "Missouri -4",
+     "spread_odds": "-108",
+     "total": "46.5",
+     "over_odds": "-112",
+     "under_odds": "-108",
+     "moneyline_home": "-175",
+     "moneyline_away": "+150",
+     "spread_other_odds": "-112"
     }
    ],
-   "pinnacle_no_vig_home": "61%",
+   "pinnacle_no_vig_home": "62%",
    "odds_api_matched": true
   },
   {
@@ -7985,30 +7723,30 @@
    "reference_lines": [
     {
      "book": "Pinnacle",
-     "via": "The Odds API (Pinnacle, reference only)",
+     "via": "Pinnacle public odds (reference, offshore)",
      "spread": "New Orleans Pelicans +10.5",
-     "spread_odds": "-110",
-     "spread_other_odds": "-102",
-     "total": "226.5",
-     "over_odds": "-111",
-     "under_odds": "-103",
-     "moneyline_home": "+392",
-     "moneyline_away": "-507"
+     "spread_odds": "-106",
+     "total": "225.5",
+     "over_odds": "-107",
+     "under_odds": "-107",
+     "moneyline_home": "+408",
+     "moneyline_away": "-532",
+     "spread_other_odds": "-106"
     },
     {
      "book": "Bovada",
      "via": "Bovada public odds (reference, offshore)",
      "spread": "New Orleans Pelicans +10.5",
-     "spread_odds": "-115",
-     "total": "227",
+     "spread_odds": "-110",
+     "total": "225.5",
      "over_odds": "-110",
      "under_odds": "-110",
-     "moneyline_home": "+375",
-     "moneyline_away": "-525",
-     "spread_other_odds": "-105"
+     "moneyline_home": "+390",
+     "moneyline_away": "-550",
+     "spread_other_odds": "-110"
     }
    ],
-   "pinnacle_no_vig_home": "20%",
+   "pinnacle_no_vig_home": "19%",
    "odds_api_matched": true
   },
   {
@@ -8144,30 +7882,30 @@
    "reference_lines": [
     {
      "book": "Pinnacle",
-     "via": "The Odds API (Pinnacle, reference only)",
+     "via": "Pinnacle public odds (reference, offshore)",
      "spread": "Oklahoma City Thunder -2.5",
-     "spread_odds": "+101",
-     "spread_other_odds": "-111",
-     "total": "227",
-     "over_odds": "-101",
-     "under_odds": "-111",
-     "moneyline_home": "-123",
-     "moneyline_away": "+111"
+     "spread_odds": "-104",
+     "total": "226",
+     "over_odds": "+100",
+     "under_odds": "-113",
+     "moneyline_home": "-129",
+     "moneyline_away": "+117",
+     "spread_other_odds": "-106"
     },
     {
      "book": "Bovada",
      "via": "Bovada public odds (reference, offshore)",
-     "spread": "Oklahoma City Thunder -2",
-     "spread_odds": "-115",
-     "total": "226.5",
+     "spread": "Oklahoma City Thunder -2.5",
+     "spread_odds": "-110",
+     "total": "225.5",
      "over_odds": "-110",
      "under_odds": "-110",
-     "moneyline_home": "-125",
-     "moneyline_away": "+105",
-     "spread_other_odds": "-105"
+     "moneyline_home": "-135",
+     "moneyline_away": "+115",
+     "spread_other_odds": "-110"
     }
    ],
-   "pinnacle_no_vig_home": "54%",
+   "pinnacle_no_vig_home": "55%",
    "odds_api_matched": true
   },
   {
@@ -8275,15 +8013,15 @@
    "reference_lines": [
     {
      "book": "Pinnacle",
-     "via": "The Odds API (Pinnacle, reference only)",
-     "spread": "Gonzaga Bulldogs -33",
+     "via": "Pinnacle public odds (reference, offshore)",
+     "spread": "Gonzaga -33",
      "spread_odds": "+100",
-     "spread_other_odds": "-117",
      "total": "167",
      "over_odds": "-119",
      "under_odds": "-101",
      "moneyline_home": "",
-     "moneyline_away": ""
+     "moneyline_away": "",
+     "spread_other_odds": "-117"
     },
     {
      "book": "Bovada",
@@ -8429,15 +8167,15 @@
    "reference_lines": [
     {
      "book": "Pinnacle",
-     "via": "The Odds API (Pinnacle, reference only)",
-     "spread": "Wichita State Shockers -9.5",
+     "via": "Pinnacle public odds (reference, offshore)",
+     "spread": "Wichita State -9.5",
      "spread_odds": "-107",
-     "spread_other_odds": "-109",
      "total": "146",
      "over_odds": "-118",
      "under_odds": "-103",
      "moneyline_home": "-489",
-     "moneyline_away": "+380"
+     "moneyline_away": "+380",
+     "spread_other_odds": "-109"
     },
     {
      "book": "Bovada",
@@ -8588,27 +8326,27 @@
    "reference_lines": [
     {
      "book": "Pinnacle",
-     "via": "The Odds API (Pinnacle, reference only)",
+     "via": "Pinnacle public odds (reference, offshore)",
      "spread": "Calgary Flames +1.5",
      "spread_odds": "-213",
-     "spread_other_odds": "+185",
      "total": "6.5",
      "over_odds": "+105",
      "under_odds": "-118",
      "moneyline_home": "+121",
-     "moneyline_away": "-134"
+     "moneyline_away": "-134",
+     "spread_other_odds": "+185"
     },
     {
      "book": "Bovada",
      "via": "Bovada public odds (reference, offshore)",
      "spread": "Calgary Flames +1.5",
-     "spread_odds": "-225",
+     "spread_odds": "-220",
      "total": "6",
      "over_odds": "-117",
      "under_odds": "-103",
      "moneyline_home": "+117",
      "moneyline_away": "-137",
-     "spread_other_odds": "+185"
+     "spread_other_odds": "+180"
     }
    ],
    "pinnacle_no_vig_home": "44%",
@@ -8744,10 +8482,10 @@
      "spread": "Cincinnati Bengals -11.5",
      "spread_odds": "+104",
      "total": "51.5",
-     "over_odds": "-109",
-     "under_odds": "-104",
+     "over_odds": "-106",
+     "under_odds": "-106",
      "moneyline_home": "-512",
-     "moneyline_away": "+412",
+     "moneyline_away": "+413",
      "spread_other_odds": "-115"
     },
     {
@@ -8756,8 +8494,8 @@
      "spread": "Cincinnati Bengals -11",
      "spread_odds": "-108",
      "total": "51.5",
-     "over_odds": "-112",
-     "under_odds": "-108",
+     "over_odds": "-110",
+     "under_odds": "-110",
      "moneyline_home": "-575",
      "moneyline_away": "+425",
      "spread_other_odds": "-112"
@@ -8893,15 +8631,15 @@
    "reference_lines": [
     {
      "book": "Pinnacle",
-     "via": "The Odds API (Pinnacle, reference only)",
-     "spread": "Southern Indiana Screaming Eagles +8.5",
+     "via": "Pinnacle public odds (reference, offshore)",
+     "spread": "Southern Indiana +8.5",
      "spread_odds": "-105",
-     "spread_other_odds": "-111",
      "total": "149.5",
      "over_odds": "-110",
      "under_odds": "-110",
      "moneyline_home": "+332",
-     "moneyline_away": "-418"
+     "moneyline_away": "-418",
+     "spread_other_odds": "-111"
     },
     {
      "book": "Bovada",
@@ -9046,15 +8784,15 @@
    "reference_lines": [
     {
      "book": "Pinnacle",
-     "via": "The Odds API (Pinnacle, reference only)",
+     "via": "Pinnacle public odds (reference, offshore)",
      "spread": "Phoenix Suns +2.5",
      "spread_odds": "-105",
-     "spread_other_odds": "-107",
      "total": "213",
      "over_odds": "-118",
      "under_odds": "+103",
      "moneyline_home": "+121",
-     "moneyline_away": "-136"
+     "moneyline_away": "-136",
+     "spread_other_odds": "-107"
     },
     {
      "book": "Bovada",
@@ -9206,15 +8944,15 @@
    "reference_lines": [
     {
      "book": "Pinnacle",
-     "via": "The Odds API (Pinnacle, reference only)",
-     "spread": "California Baptist Lancers +9.5",
+     "via": "Pinnacle public odds (reference, offshore)",
+     "spread": "California Baptist +9.5",
      "spread_odds": "-115",
-     "spread_other_odds": "-102",
      "total": "140",
      "over_odds": "-104",
      "under_odds": "-117",
      "moneyline_home": "+349",
-     "moneyline_away": "-443"
+     "moneyline_away": "-443",
+     "spread_other_odds": "-102"
     },
     {
      "book": "Bovada",
@@ -9366,15 +9104,15 @@
    "reference_lines": [
     {
      "book": "Pinnacle",
-     "via": "The Odds API (Pinnacle, reference only)",
-     "spread": "Idaho Vandals -6.5",
+     "via": "Pinnacle public odds (reference, offshore)",
+     "spread": "Idaho -6.5",
      "spread_odds": "-102",
-     "spread_other_odds": "-115",
      "total": "155",
      "over_odds": "-110",
      "under_odds": "-110",
      "moneyline_home": "-253",
-     "moneyline_away": "+211"
+     "moneyline_away": "+211",
+     "spread_other_odds": "-115"
     },
     {
      "book": "Bovada",
@@ -9525,15 +9263,15 @@
    "reference_lines": [
     {
      "book": "Pinnacle",
-     "via": "The Odds API (Pinnacle, reference only)",
+     "via": "Pinnacle public odds (reference, offshore)",
      "spread": "Dallas Stars -1.5",
      "spread_odds": "+183",
-     "spread_other_odds": "-211",
      "total": "6",
      "over_odds": "-108",
      "under_odds": "-104",
      "moneyline_home": "-131",
-     "moneyline_away": "+119"
+     "moneyline_away": "+119",
+     "spread_other_odds": "-211"
     },
     {
      "book": "Bovada",
@@ -9673,15 +9411,15 @@
    "reference_lines": [
     {
      "book": "Pinnacle",
-     "via": "The Odds API (Pinnacle, reference only)",
-     "spread": "Notre Dame Fighting Irish -10.5",
+     "via": "Pinnacle public odds (reference, offshore)",
+     "spread": "Notre Dame -10.5",
      "spread_odds": "-104",
-     "spread_other_odds": "-110",
      "total": "43.5",
      "over_odds": "-108",
      "under_odds": "-108",
      "moneyline_home": "-390",
-     "moneyline_away": "+315"
+     "moneyline_away": "+315",
+     "spread_other_odds": "-110"
     },
     {
      "book": "Bovada",
@@ -9998,8 +9736,21 @@
    "public": [],
    "status": "books split",
    "note": "books differ by 0.5 on the total (limit under 0.5); Caesars total 6 vs consensus 6.5; books differ on the total by 0.5 goal",
-   "reference_lines": [],
-   "pinnacle_no_vig_home": "",
+   "reference_lines": [
+    {
+     "book": "Pinnacle",
+     "via": "Pinnacle public odds (reference, offshore)",
+     "spread": "Nashville Predators +1.5",
+     "spread_odds": "-238",
+     "total": "6",
+     "over_odds": "-110",
+     "under_odds": "-104",
+     "moneyline_home": "+111",
+     "moneyline_away": "-122",
+     "spread_other_odds": "+205"
+    }
+   ],
+   "pinnacle_no_vig_home": "46%",
    "odds_api_matched": true
   },
   {
@@ -10124,8 +9875,21 @@
    "public": [],
    "status": "books split",
    "note": "books differ by 0.5 on the total (limit under 0.5); books differ on the total by 0.5 goal",
-   "reference_lines": [],
-   "pinnacle_no_vig_home": "",
+   "reference_lines": [
+    {
+     "book": "Pinnacle",
+     "via": "Pinnacle public odds (reference, offshore)",
+     "spread": "Chicago Blackhawks +1.5",
+     "spread_odds": "-195",
+     "total": "6",
+     "over_odds": "-115",
+     "under_odds": "+100",
+     "moneyline_home": "+133",
+     "moneyline_away": "-148",
+     "spread_other_odds": "+170"
+    }
+   ],
+   "pinnacle_no_vig_home": "42%",
    "odds_api_matched": true
   },
   {
@@ -10313,15 +10077,15 @@
    "reference_lines": [
     {
      "book": "Pinnacle",
-     "via": "The Odds API (Pinnacle, reference only)",
-     "spread": "Georgia Bulldogs -17.5",
+     "via": "Pinnacle public odds (reference, offshore)",
+     "spread": "Georgia -17.5",
      "spread_odds": "-108",
-     "spread_other_odds": "-106",
      "total": "49.5",
      "over_odds": "-115",
      "under_odds": "-102",
      "moneyline_home": "-868",
-     "moneyline_away": "+607"
+     "moneyline_away": "+607",
+     "spread_other_odds": "-106"
     },
     {
      "book": "Bovada",
@@ -10431,8 +10195,21 @@
    "public": [],
    "status": "agree",
    "note": "",
-   "reference_lines": [],
-   "pinnacle_no_vig_home": "",
+   "reference_lines": [
+    {
+     "book": "Pinnacle",
+     "via": "Pinnacle public odds (reference, offshore)",
+     "spread": "Anaheim Ducks +1.5",
+     "spread_odds": "-193",
+     "total": "6.5",
+     "over_odds": "-128",
+     "under_odds": "+111",
+     "moneyline_home": "+128",
+     "moneyline_away": "-141",
+     "spread_other_odds": "+168"
+    }
+   ],
+   "pinnacle_no_vig_home": "43%",
    "odds_api_matched": true
   },
   {
@@ -10867,15 +10644,15 @@
    "reference_lines": [
     {
      "book": "Pinnacle",
-     "via": "The Odds API (Pinnacle, reference only)",
-     "spread": "Wake Forest Demon Deacons +3.5",
+     "via": "Pinnacle public odds (reference, offshore)",
+     "spread": "Wake Forest +3.5",
      "spread_odds": "-109",
-     "spread_other_odds": "-105",
      "total": "44",
      "over_odds": "-107",
      "under_odds": "-109",
      "moneyline_home": "+148",
-     "moneyline_away": "-169"
+     "moneyline_away": "-169",
+     "spread_other_odds": "-105"
     },
     {
      "book": "Bovada",
