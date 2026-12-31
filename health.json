@@ -1,106 +1,107 @@
 {
-  "updated_at": "2026-12-31T19:49:16Z",
+  "updated_at": "2026-12-31T21:01:33Z",
   "sources": [
     {
       "name": "ESPN scoreboards and scores",
       "status": "ok",
-      "last_ok": "Dec 31, 10:53 AM PT",
+      "last_ok": "Dec 31, 1:01 PM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "ESPN injury reports (NBA, NHL, NFL, NCAAF)",
       "status": "ok",
-      "last_ok": "Dec 31, 10:06 AM PT",
+      "last_ok": "Dec 31, 1:01 PM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "ESPN box scores (player minutes)",
       "status": "ok",
-      "last_ok": "Dec 31, 10:06 AM PT",
+      "last_ok": "Dec 31, 1:01 PM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "ESPN game summaries (goalie stats, BPI)",
       "status": "ok",
-      "last_ok": "Dec 31, 10:06 AM PT",
+      "last_ok": "Dec 31, 1:01 PM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "Action Network odds, openers and public splits",
       "status": "ok",
-      "last_ok": "Dec 31, 11:49 AM PT",
+      "last_ok": "Dec 31, 1:01 PM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "Action Network player props page",
       "status": "degraded",
       "last_ok": "Dec 29, 8:03 PM PT",
-      "note": "FanDuel direct is supplying player prop lines (384 lines this run); the Action Network props page did not respond"
+      "note": "FanDuel direct is supplying player prop lines (223 lines this run); the Action Network props page did not respond"
     },
     {
       "name": "Daily Faceoff starting goalies",
       "status": "ok",
-      "last_ok": "Dec 31, 10:06 AM PT",
+      "last_ok": "Dec 31, 1:01 PM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "NHL official API",
       "status": "ok",
-      "last_ok": "Dec 31, 10:06 AM PT",
+      "last_ok": "Dec 31, 1:01 PM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "MoneyPuck expected goals",
       "status": "ok",
-      "last_ok": "Dec 31, 10:06 AM PT",
+      "last_ok": "Dec 31, 1:01 PM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "BartTorvik T-Rank",
-      "status": "degraded",
+      "status": "down",
       "last_ok": "Dec 29, 8:03 PM PT",
-      "note": "Backup ratings active: ESPN BPI + Haslametrics supplied NCAAB game margins for 233 upcoming games because BartTorvik did not respond and its saved T-Rank copy is stale"
+      "note": "BartTorvik T-Rank refused the request; the last saved copy is more than a day old; only older saved data is available"
     },
     {
       "name": "bettingedge.grok.me public pages",
       "status": "ok",
-      "last_ok": "Dec 31, 10:06 AM PT",
+      "last_ok": "Dec 31, 1:01 PM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "FanDuel Sportsbook direct (lines and props)",
       "status": "ok",
-      "last_ok": "Dec 31, 10:06 AM PT",
+      "last_ok": "Dec 31, 1:01 PM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "NBA official injury report",
       "status": "ok",
-      "last_ok": "Dec 31, 10:06 AM PT",
+      "last_ok": "Dec 31, 1:01 PM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "stats.nba.com (NBA pace and efficiency)",
       "status": "degraded",
-      "last_ok": "Dec 31, 10:06 AM PT",
-      "note": "ESPN fallback active: NBA pace and efficiency computed from ESPN box scores (30 teams, 497 games, latest Dec 30; built Dec 31, 10:06 AM PT) while stats.nba.com is not responding"
+      "last_ok": "Dec 31, 1:01 PM PT",
+      "note": "ESPN fallback active: NBA pace and efficiency computed from ESPN box scores (30 teams, 498 games, latest Dec 31; built Dec 31, 1:00 PM PT) while stats.nba.com is not responding"
     },
     {
       "name": "ScoresAndOdds public splits (cross-check)",
       "status": "ok",
-      "last_ok": "Dec 31, 10:06 AM PT",
+      "last_ok": "Dec 31, 1:01 PM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "Open-Meteo weather and geocoding (football)",
-      "status": "ok",
-      "last_ok": "Dec 31, 10:06 AM PT",
-      "note": "cached between runs; refreshed when stale"
+      "status": "degraded",
+      "last_ok": "Dec 31, 1:01 PM PT",
+      "note": "Using saved data: Open-Meteo weather and geocoding was slow; using the last saved copy",
+      "status_label": "Using saved data"
     },
     {
       "name": "ESPN UFC fight cards and results",
       "status": "ok",
-      "last_ok": "Dec 31, 10:06 AM PT",
+      "last_ok": "Dec 31, 1:01 PM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
@@ -118,20 +119,20 @@
     {
       "name": "Covers NCAAB injury report",
       "status": "ok",
-      "last_ok": "Dec 31, 9:54 AM PT",
+      "last_ok": "Dec 31, 12:49 PM PT",
       "note": "175 NCAAB injury listings across 95 teams; used as the NCAAB injury report in the player injury adjustment, the injuries feed and the injury check (stale notes dropped when the player has played since); missed-game estimates fill in otherwise"
     },
     {
       "name": "Open-Meteo outdoor weather",
       "status": "ok",
-      "last_ok": "Dec 31, 9:58 AM PT",
-      "note": "Hourly kickoff forecast (wind, gusts, rain, snow, temperature) for outdoor NFL/NCAAF stadiums, 3 h cache; NFL 16 games: 13 outdoor (13 with a kickoff forecast), 3 indoor, 4 with a weather total adjustment; NCAAF 7 games: 3 outdoor (3 with a kickoff forecast), 4 indoor, 0 with a weather total adjustment. Used by the outdoor weather totals trial (live totals, pre-weather control tracked)."
+      "last_ok": "Dec 31, 12:58 PM PT",
+      "note": "Hourly kickoff forecast (wind, gusts, rain, snow, temperature) for outdoor NFL/NCAAF stadiums, 3 h cache; NFL 16 games: 13 outdoor (13 with a kickoff forecast), 3 indoor, 5 with a weather total adjustment; NCAAF 7 games: 3 outdoor (3 with a kickoff forecast), 4 indoor, 1 with a weather total adjustment. Used by the outdoor weather totals trial (live totals, pre-weather control tracked)."
     },
     {
       "name": "BartTorvik NCAAB player stats",
       "status": "degraded",
       "last_ok": "Dec 29, 12:53 PM PT",
-      "note": "Using saved data: BartTorvik player stats refused the request; using the last saved copy. 5216 D-I players across 365 teams, 2026-27 season (year 2027), 18 h cache: minutes %, usage and player performance ratings. Used by the college basketball player injuries trial to price injured NCAAB players by replacement value (previous injury adjustment kept as control). Saved copy is 47 h old. Last error: HTTP 403.",
+      "note": "Using saved data: BartTorvik player stats refused the request; using the last saved copy. 5216 D-I players across 365 teams, 2026-27 season (year 2027), 18 h cache: minutes %, usage and player performance ratings. Used by the college basketball player injuries trial to price injured NCAAB players by replacement value (previous injury adjustment kept as control). Saved copy is 48 h old. Last error: HTTP 403.",
       "status_label": "Using saved data"
     },
     {
@@ -143,29 +144,29 @@
     {
       "name": "Near-close Pinnacle snapshots (free public feed)",
       "status": "ok",
-      "last_ok": "Dec 31, 11:24 AM PT",
-      "note": "Last pregame run Dec 31, 11:24 AM PT: {\"merged_back\": 0, \"sports\": {\"nba\": {\"games\": 3, \"inserted\": 3}, \"ncaab\": {\"games\": 5, \"inserted\": 5}, \"nhl\": {\"games\": 1, \"inserted\": 1}}}"
+      "last_ok": "Dec 31, 12:40 PM PT",
+      "note": "Last pregame run Dec 31, 12:40 PM PT: {\"merged_back\": 0, \"sports\": {\"nba\": {\"games\": 1, \"inserted\": 1}, \"ncaab\": {\"games\": 9, \"inserted\": 9}, \"ncaaf\": {\"games\": 1, \"inserted\": 1}}}"
     },
     {
       "name": "Extra Odds API Pinnacle sweeps (Dec 30-31 trial)",
       "status": "ok",
-      "last_ok": "Dec 31, 11:24 AM PT",
-      "note": "Last pregame run Dec 31, 11:24 AM PT: {\"note\": \"no boost slot due\", \"ran\": false}"
+      "last_ok": "Dec 31, 12:40 PM PT",
+      "note": "Last pregame run Dec 31, 12:40 PM PT: {\"boost_credits_today\": 51, \"day\": \"2026-12-31\", \"ran\": true, \"remaining\": 230, \"slot\": 750, \"sports\": {\"nba\": \"9 events, cost 3\", \"ncaab\": \"47 events, cost 3\", \"ncaaf\": \"17 events, cost 3\"}}"
     }
   ],
   "coverage": {
-    "games_total": 84,
-    "games_with_injury_data": 63,
-    "games_with_opening_line": 55,
-    "games_with_public_split": 43,
-    "games_with_goalie_or_lineup_info": 8,
-    "note": "84 games on the board (today and tomorrow, Pacific). The other counts are how many of those games have each kind of data."
+    "games_total": 61,
+    "games_with_injury_data": 45,
+    "games_with_opening_line": 47,
+    "games_with_public_split": 38,
+    "games_with_goalie_or_lineup_info": 3,
+    "note": "61 games on the board (today and tomorrow, Pacific). The other counts are how many of those games have each kind of data."
   },
   "history": {
     "backtest_games": 11559,
     "seasons": "2025-26 (tuning) and 2026-27 to date (out-of-sample test)",
     "settled_picks": 345,
-    "settled_moves": 7715
+    "settled_moves": 7722
   },
   "clv": {
     "avg": "spreads +0.25 pts (182); totals -0.64 pts (28); moneylines +0.84% (130)",
