@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T11:46:54Z",
+  "updated_at": "2026-12-31T12:01:40Z",
   "note": "Week-ahead tracking, separate from games.json: games after tomorrow (UFC cards up to four weeks out) with the line when first seen, the opener where Action Network has one, the current line and locksAI's number where the model can make one. Books post NBA, NHL and NCAAB lines only a day or so ahead, so those sports mostly appear only once their lines are up. Information only, not picks. locksAI numbers for games more than a day out leave out injury and goalie news, and the football model has no injury model.",
   "horizon_days": {
     "NFL": "7",
@@ -191,14 +191,14 @@
       "days_ahead": "3",
       "market_spread": "-6",
       "open_spread": "+2.5",
-      "market_total": "40.5",
+      "market_total": "41.5",
       "open_total": "43.5",
       "market_win_prob_home": "70%",
       "open_win_prob_home": "45%",
       "books_quoted": "9",
       "opener_source": "Action Network opener",
       "first_seen": "Dec 29, 7:55 AM PT",
-      "moved": "spread Cleveland Browns +2.5 to Cleveland Browns -6; total 43.5 to 40.5; moneyline Cleveland Browns 45% win chance (no-vig) to Cleveland Browns 70% win chance (no-vig)",
+      "moved": "spread Cleveland Browns +2.5 to Cleveland Browns -6; moneyline Cleveland Browns 45% win chance (no-vig) to Cleveland Browns 70% win chance (no-vig)",
       "locksai_margin": "Cleveland Browns -5.2",
       "locksai_total": "40.8",
       "locksai_win_prob_home": "68%",
@@ -642,7 +642,7 @@
       "to": "Louisiana Tech Bulldogs +10.5",
       "change": "+14 pts toward Memphis Tigers",
       "why": "sharp-money signal (money % well above tickets % on that side)",
-      "public_vs_sharp": "Spread: 59% of tickets and 86% of money on Memphis Tigers (money heavier than tickets: bigger bettors agree)",
+      "public_vs_sharp": "Spread: 57% of tickets and 85% of money on Memphis Tigers (money heavier than tickets: bigger bettors agree)",
       "model_view": "locksAI has Louisiana Tech Bulldogs +2.3 (market +10.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -777,7 +777,7 @@
       "to": "Wisconsin Badgers 43% win chance (no-vig)",
       "change": "Win chance for Wisconsin Badgers rose from 31% to 43%",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Moneyline: 92% of tickets and 53% of money on Oklahoma Sooners (tickets heavier than money: bigger bettors lean Wisconsin Badgers)",
+      "public_vs_sharp": "Moneyline: 91% of tickets and 54% of money on Oklahoma Sooners (tickets heavier than money: bigger bettors lean Wisconsin Badgers)",
       "model_view": "locksAI Wisconsin Badgers 47% vs market 43%; locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -927,7 +927,7 @@
       "to": "Wisconsin Badgers +2.5",
       "change": "-3 pts toward Wisconsin Badgers",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Spread: 77% of tickets and 62% of money on Oklahoma Sooners (tickets heavier than money: bigger bettors lean Wisconsin Badgers)",
+      "public_vs_sharp": "Spread: 76% of tickets and 63% of money on Oklahoma Sooners (tickets heavier than money: bigger bettors lean Wisconsin Badgers)",
       "model_view": "locksAI has Wisconsin Badgers +0.9 (market +2.5); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1069,21 +1069,6 @@
     },
     {
       "sport": "NFL",
-      "game": "Indianapolis Colts at Cleveland Browns",
-      "detected_at": "Dec 29, 7:55 AM PT",
-      "tip_time": "2027-01-03T10:00-08:00",
-      "market": "total",
-      "from": "43.5",
-      "to": "40.5",
-      "change": "-3 pts toward the under",
-      "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Total: 57% of tickets and 70% of money on the over (money heavier than tickets: bigger bettors lean the over)",
-      "model_view": "locksAI total 40.8; it is against the move (over side)",
-      "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
-      "days_ahead": "3"
-    },
-    {
-      "sport": "NFL",
       "game": "New York Giants at Dallas Cowboys",
       "detected_at": "Dec 30, 5:02 PM PT",
       "tip_time": "2027-01-03T10:00-08:00",
@@ -1137,7 +1122,7 @@
       "to": "55.5",
       "change": "-3 pts toward the under",
       "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Total: 48% of tickets and 67% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "public_vs_sharp": "Total: 49% of tickets and 68% of money on the over (money heavier than tickets: bigger bettors lean the over)",
       "model_view": "locksAI total 71.0; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
