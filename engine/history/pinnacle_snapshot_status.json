@@ -1,20 +1,30 @@
 {
  "near_close_free_pinnacle": {
-  "at": "2026-12-31T01:03:23Z",
+  "at": "2026-12-31T01:38:50Z",
   "failed": false,
-  "last_ok": "2026-12-31T01:03:23Z",
+  "last_ok": "2026-12-31T01:38:50Z",
   "result": {
    "merged_back": 0,
    "sports": {
-    "nba": "skipped: Pinnacle snapshot under 12 min old",
-    "ncaab": "skipped: Pinnacle snapshot under 12 min old"
+    "nba": {
+     "games": 2,
+     "inserted": 2
+    },
+    "ncaab": {
+     "games": 3,
+     "inserted": 3
+    },
+    "nhl": {
+     "games": 1,
+     "inserted": 1
+    }
    }
   }
  },
  "odds_api_boost": {
-  "at": "2026-12-31T01:03:23Z",
+  "at": "2026-12-31T01:38:50Z",
   "failed": false,
-  "last_ok": "2026-12-31T01:03:23Z",
+  "last_ok": "2026-12-31T01:38:50Z",
   "result": {
    "note": "no boost slot due",
    "ran": false
