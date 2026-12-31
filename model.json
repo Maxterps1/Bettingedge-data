@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T09:02:06Z",
+  "updated_at": "2026-12-31T11:38:50Z",
   "model": "locksAI",
   "record": {
     "wins": 164,
@@ -12,14 +12,6 @@
     }
   },
   "flags": [
-    {
-      "sport": "NCAAB",
-      "game": "Missouri State Bears @ Sam Houston Bearkats",
-      "model_line": 136.0,
-      "market_line": 144.5,
-      "gap": 8.5,
-      "note": "total: model likes the under; flagged play"
-    },
     {
       "sport": "NCAAB",
       "game": "Cornell Big Red @ Gonzaga Bulldogs",
@@ -70,6 +62,14 @@
     },
     {
       "sport": "NCAAB",
+      "game": "Missouri State Bears @ Sam Houston Bearkats",
+      "model_line": 136.0,
+      "market_line": 143.5,
+      "gap": 7.5,
+      "note": "total: model likes the under; informational only, not a flagged play"
+    },
+    {
+      "sport": "NCAAB",
       "game": "Southern Miss Golden Eagles @ Georgia State Panthers",
       "model_line": 156.0,
       "market_line": 149.5,
@@ -117,12 +117,12 @@
       "note": "total: model likes the under; informational only, not a flagged play"
     },
     {
-      "sport": "NBA",
-      "game": "Denver Nuggets @ Minnesota Timberwolves",
-      "model_line": 226.0,
-      "market_line": 230.5,
-      "gap": 4.5,
-      "note": "total: model likes the under; flagged play"
+      "sport": "NFL",
+      "game": "Kansas City Chiefs @ Los Angeles Chargers",
+      "model_line": 36.5,
+      "market_line": 43.5,
+      "gap": 7.0,
+      "note": "total: model likes the under; informational only, not a flagged play"
     },
     {
       "sport": "NFL",
@@ -134,19 +134,19 @@
     },
     {
       "sport": "NFL",
-      "game": "Kansas City Chiefs @ Los Angeles Chargers",
-      "model_line": 37.3,
-      "market_line": 43.5,
-      "gap": 6.2,
-      "note": "total: model likes the under; informational only, not a flagged play"
-    },
-    {
-      "sport": "NFL",
       "game": "Washington Commanders @ Jacksonville Jaguars",
       "model_line": "-12.1",
       "market_line": "-6.5",
       "gap": 5.6,
       "note": "spread (home view): model likes Jacksonville Jaguars; informational only, not a flagged play"
+    },
+    {
+      "sport": "NFL",
+      "game": "Denver Broncos @ New England Patriots",
+      "model_line": 43.6,
+      "market_line": 38.5,
+      "gap": 5.1,
+      "note": "total: model likes the over; informational only, not a flagged play"
     },
     {
       "sport": "NFL",
@@ -163,14 +163,6 @@
       "market_line": "+7.5",
       "gap": 4.8,
       "note": "spread (home view): model likes Kansas City Chiefs; informational only, not a flagged play"
-    },
-    {
-      "sport": "NFL",
-      "game": "Denver Broncos @ New England Patriots",
-      "model_line": 43.1,
-      "market_line": 38.5,
-      "gap": 4.6,
-      "note": "total: model likes the over; informational only, not a flagged play"
     },
     {
       "sport": "NFL",
@@ -191,9 +183,9 @@
     {
       "sport": "NCAAF",
       "game": "Texas Longhorns @ Wake Forest Demon Deacons",
-      "model_line": 52.2,
+      "model_line": 52.1,
       "market_line": 43.5,
-      "gap": 8.7,
+      "gap": 8.6,
       "note": "total: model likes the over; informational only, not a flagged play"
     },
     {
@@ -206,19 +198,19 @@
     },
     {
       "sport": "NCAAF",
+      "game": "Ohio Bobcats @ North Dakota State Bison",
+      "model_line": 52.1,
+      "market_line": 44.5,
+      "gap": 7.6,
+      "note": "total: model likes the over; informational only, not a flagged play"
+    },
+    {
+      "sport": "NCAAF",
       "game": "USC Trojans @ Ole Miss Rebels",
       "model_line": 61.0,
       "market_line": 68.5,
       "gap": 7.5,
       "note": "total: model likes the under; informational only, not a flagged play"
-    },
-    {
-      "sport": "NCAAF",
-      "game": "Ohio Bobcats @ North Dakota State Bison",
-      "model_line": 52.0,
-      "market_line": 44.5,
-      "gap": 7.5,
-      "note": "total: model likes the over; informational only, not a flagged play"
     },
     {
       "sport": "NCAAF",
@@ -235,9 +227,31 @@
       "market_line": "-10.0",
       "gap": 6.6,
       "note": "spread (home view): model likes Iowa Hawkeyes; informational only, not a flagged play"
+    },
+    {
+      "sport": "NBA",
+      "game": "Denver Nuggets @ Minnesota Timberwolves",
+      "model_line": 226.0,
+      "market_line": 230.5,
+      "gap": 4.5,
+      "note": "total: model likes the under; flagged play"
     }
   ],
   "totals_leans": [
+    {
+      "sport": "NCAAB",
+      "game": "Missouri State Bears at Sam Houston Bearkats",
+      "tip_time": "2026-12-31T12:30-08:00",
+      "side": "Under",
+      "line": "144.5",
+      "price": "-110",
+      "book": "assumed -110 (under price not in feed)",
+      "model_total": "136.0",
+      "market_total": "144.5",
+      "gap": "8.5",
+      "confidence": "low",
+      "status": "unproven, tracking only"
+    },
     {
       "sport": "NCAAF",
       "game": "USC Trojans at Ole Miss Rebels",
@@ -274,23 +288,9 @@
       "line": "43.5",
       "price": "-110",
       "book": "assumed -110 (under price not in feed)",
-      "model_total": "37.3",
+      "model_total": "36.5",
       "market_total": "43.5",
-      "gap": "6.2",
-      "confidence": "low",
-      "status": "unproven, tracking only"
-    },
-    {
-      "sport": "NFL",
-      "game": "Minnesota Vikings at New York Jets",
-      "tip_time": "2027-01-03T10:00-08:00",
-      "side": "Under",
-      "line": "38.5",
-      "price": "-110",
-      "book": "assumed -110 (under price not in feed)",
-      "model_total": "35.3",
-      "market_total": "38.5",
-      "gap": "3.2",
+      "gap": "7.0",
       "confidence": "low",
       "status": "unproven, tracking only"
     },
