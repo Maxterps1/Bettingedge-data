@@ -1,18 +1,57 @@
 {
- "date": "2026-12-30",
- "card": "9am",
- "candidates": 1,
- "kept": 0,
- "kept_spreads_totals": 0,
- "kept_moneylines": 0,
- "control_passed": 0,
- "trial_passed": 0,
+ "date": "2026-12-31",
+ "card": "midnight",
+ "candidates": 6,
+ "kept": 3,
+ "kept_spreads_totals": 2,
+ "kept_moneylines": 1,
+ "control_passed": 3,
+ "trial_passed": 3,
  "skipped": [
   {
-   "game": "Washington Wizards at Toronto Raptors",
-   "why": "books split"
+   "game": "Northeastern Huskies at Charleston Cougars",
+   "why": "gate other_models: other models side with the market: T-Rank agrees; ESPN BPI sides with market; price: moneyline longshot +300 is longer than +200"
+  },
+  {
+   "game": "Cal State Bakersfield Roadrunners at Utah Valley Wolverines",
+   "why": "gate books: books differ by 1 on the spread (limit under 1); other_models: other models side with the market: T-Rank agrees; ESPN BPI sides with market; price: moneyline longshot +205 is longer than +200"
+  },
+  {
+   "game": "Marquette Golden Eagles at Creighton Bluejays",
+   "why": "gate sport_market: NCAAB soft-market EV +2.6% is under 3.0%"
   }
  ],
- "note": "No play passed every cross-check; the card is empty on purpose (nothing forced).",
- "gates": {}
+ "note": "Only 2 of up to 4 spread/total plays passed every cross-check today, so this card is short on purpose.",
+ "gates": {
+  "UC San Diego Tritons at Cal State Fullerton Titans": {
+   "started": "pass",
+   "books": "pass",
+   "agreement": "pass",
+   "other_models": "pass",
+   "injury": "warn",
+   "goalie": "na",
+   "price": "pass",
+   "learned": "warn"
+  },
+  "Cornell Big Red at Gonzaga Bulldogs": {
+   "started": "pass",
+   "books": "pass",
+   "agreement": "pass",
+   "other_models": "pass",
+   "injury": "pass",
+   "goalie": "na",
+   "price": "pass",
+   "learned": "pass"
+  },
+  "USC Trojans at Ole Miss Rebels": {
+   "started": "pass",
+   "books": "pass",
+   "agreement": "pass",
+   "other_models": "pass",
+   "injury": "pass",
+   "goalie": "na",
+   "price": "pass",
+   "learned": "pass"
+  }
+ }
 }

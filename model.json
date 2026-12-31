@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T06:04:19Z",
+  "updated_at": "2026-12-31T08:35:59Z",
   "model": "locksAI",
   "record": {
     "wins": 164,
@@ -12,6 +12,110 @@
     }
   },
   "flags": [
+    {
+      "sport": "NCAAB",
+      "game": "Missouri State Bears @ Sam Houston Bearkats",
+      "model_line": 136.0,
+      "market_line": 144.5,
+      "gap": 8.5,
+      "note": "total: model likes the under; flagged play"
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Cornell Big Red @ Gonzaga Bulldogs",
+      "model_line": "-24.8",
+      "market_line": "-32.5",
+      "gap": 7.7,
+      "note": "spread (home view): model likes Cornell Big Red; flagged play"
+    },
+    {
+      "sport": "NCAAB",
+      "game": "UC San Diego Tritons @ Cal State Fullerton Titans",
+      "model_line": "-13.1",
+      "market_line": "-5.5",
+      "gap": 7.6,
+      "note": "spread (home view): model likes Cal State Fullerton Titans; flagged play"
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Marquette Golden Eagles @ Creighton Bluejays",
+      "model_line": "+3.5",
+      "market_line": "-1.5",
+      "gap": 5.0,
+      "note": "spread (home view): model likes Marquette Golden Eagles; flagged play"
+    },
+    {
+      "sport": "NBA",
+      "game": "Denver Nuggets @ Minnesota Timberwolves",
+      "model_line": 226.0,
+      "market_line": 230.5,
+      "gap": 4.5,
+      "note": "total: model likes the under; flagged play"
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Campbell Fighting Camels @ UNC Wilmington Seahawks",
+      "model_line": 163.3,
+      "market_line": 152.5,
+      "gap": 10.8,
+      "note": "total: model likes the over; informational only, not a flagged play"
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Louisiana Tech Bulldogs @ Coastal Carolina Chanticleers",
+      "model_line": 127.0,
+      "market_line": 136.5,
+      "gap": 9.5,
+      "note": "total: model likes the under; informational only, not a flagged play"
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Northern Arizona Lumberjacks @ Weber State Wildcats",
+      "model_line": 162.1,
+      "market_line": 153.5,
+      "gap": 8.6,
+      "note": "total: model likes the over; informational only, not a flagged play"
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Southern Miss Golden Eagles @ Georgia State Panthers",
+      "model_line": 156.0,
+      "market_line": 149.5,
+      "gap": 6.5,
+      "note": "total: model likes the over; informational only, not a flagged play"
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Tennessee State Tigers @ Southern Indiana Screaming Eagles",
+      "model_line": 143.2,
+      "market_line": 149.5,
+      "gap": 6.3,
+      "note": "total: model likes the under; informational only, not a flagged play"
+    },
+    {
+      "sport": "NCAAB",
+      "game": "North Texas Mean Green @ Wichita State Shockers",
+      "model_line": 140.3,
+      "market_line": 146.5,
+      "gap": 6.2,
+      "note": "total: model likes the under; informational only, not a flagged play"
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Portland State Vikings @ Montana State Bobcats",
+      "model_line": 143.8,
+      "market_line": 149.5,
+      "gap": 5.7,
+      "note": "total: model likes the under; informational only, not a flagged play"
+    },
+    {
+      "sport": "NCAAB",
+      "game": "Southern Utah Thunderbirds @ Eastern Washington Eagles",
+      "model_line": 145.8,
+      "market_line": 151.5,
+      "gap": 5.7,
+      "note": "total: model likes the under; informational only, not a flagged play"
+    },
     {
       "sport": "NFL",
       "game": "Las Vegas Raiders @ Arizona Cardinals",
@@ -195,20 +299,6 @@
       "gap": "1.6",
       "confidence": "low",
       "status": "trial: spotlight Under (public-overs game), low confidence, not proven; why: popular, public, moved_up"
-    },
-    {
-      "sport": "NBA",
-      "game": "Denver Nuggets at Minnesota Timberwolves",
-      "tip_time": "2026-12-31T13:00-08:00",
-      "side": "Under",
-      "line": "230.5",
-      "price": "-110",
-      "book": "assumed -110 (under price not in feed)",
-      "model_total": "226.0",
-      "market_total": "230.5",
-      "gap": "4.5",
-      "confidence": "low",
-      "status": "trial: spotlight Under (public-overs game), low confidence, not proven; why: popular, national, public"
     }
   ],
   "totals_leans_note": "Totals leans are unproven, tracking only. Rule: NCAAB, Under, locksAI total 4 to 10 points below the market total. Backtest 2025-26 and 2026-27, closing totals, -110: NCAAB Unders with a model gap of 4+ points won 51.9% (635-588, n=1223); out of sample in 2026-27 they won 51.4% (197-186, n=383). Break-even is 52.4%, so no proven edge. NBA showed no usable pattern and NCAAB model Overs lost. Not a bet recommendation; results are tracked as their own category. Rows marked 'trial: spotlight Under' are a separate low-confidence trial (NBA and NCAAB for now): the Under only in select games where the public tends to bet the Over (popular teams, national TV, primetime, heavy public over tickets, a total that rose from the open). Small held-out samples (NBA 37 games, NCAAB 55) looked better than every Under but are not proven; the trial is compared with the broad leans and switched off automatically if it does clearly worse."
