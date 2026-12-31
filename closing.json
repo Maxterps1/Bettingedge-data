@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T16:55:44Z",
+  "updated_at": "2026-12-31T17:21:37Z",
   "note": "Last consensus line and price before the game started. snapshot_at is when we saw it and minutes_before_start how close that was to the start; a close taken more than 30 minutes early is only approximate. Missing numbers are null.",
   "games": [
     {
@@ -2721,6 +2721,23 @@
       "close_ml_home": -157.0,
       "close_ml_away": 133.0,
       "close_win_prob_home": 0.5874
+    },
+    {
+      "sport": "NCAAF",
+      "game": "Florida Gators at Nebraska Cornhuskers",
+      "start_time": "2026-12-31T09:00-08:00",
+      "snapshot_at": "2026-12-31T16:55:40Z",
+      "minutes_before_start": 4,
+      "books_quoted": 8,
+      "close_spread_home": 1.5,
+      "close_spread_odds_home": -110.0,
+      "close_spread_odds_away": -108.0,
+      "close_total": 48.5,
+      "close_over_odds": -112.5,
+      "close_under_odds": -106.0,
+      "close_ml_home": -103.0,
+      "close_ml_away": -118.0,
+      "close_win_prob_home": 0.4862
     }
   ]
 }
