@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T02:20:41Z",
+  "updated_at": "2026-12-31T02:34:19Z",
   "note": "Last consensus line and price before the game started. snapshot_at is when we saw it and minutes_before_start how close that was to the start; a close taken more than 30 minutes early is only approximate. Missing numbers are null.",
   "games": [
     {
@@ -2653,6 +2653,40 @@
       "close_ml_home": -593.0,
       "close_ml_away": 425.0,
       "close_win_prob_home": 0.8182
+    },
+    {
+      "sport": "NCAAB",
+      "game": "East Carolina Pirates at Memphis Tigers",
+      "start_time": "2026-12-30T18:30-08:00",
+      "snapshot_at": "2026-12-31T02:20:34Z",
+      "minutes_before_start": 9,
+      "books_quoted": 9,
+      "close_spread_home": -17.5,
+      "close_spread_odds_home": -105.0,
+      "close_spread_odds_away": -115.0,
+      "close_total": 158.5,
+      "close_over_odds": -110.0,
+      "close_under_odds": -110.0,
+      "close_ml_home": -2500.0,
+      "close_ml_away": 1074.0,
+      "close_win_prob_home": 0.919
+    },
+    {
+      "sport": "NHL",
+      "game": "Seattle Kraken at Vancouver Canucks",
+      "start_time": "2026-12-30T18:30-08:00",
+      "snapshot_at": "2026-12-31T02:20:34Z",
+      "minutes_before_start": 9,
+      "books_quoted": 9,
+      "close_spread_home": 1.5,
+      "close_spread_odds_home": -259.0,
+      "close_spread_odds_away": 205.0,
+      "close_total": 6.5,
+      "close_over_odds": -115,
+      "close_under_odds": -105,
+      "close_ml_home": -103.0,
+      "close_ml_away": -115.0,
+      "close_win_prob_home": 0.4868
     }
   ]
 }
