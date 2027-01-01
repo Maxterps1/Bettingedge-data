@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T10:53:09Z",
+  "updated_at": "2027-01-01T11:37:46Z",
   "note": "Week-ahead tracking, separate from games.json: games after tomorrow (UFC cards up to four weeks out) with the line when first seen, the opener where Action Network has one, the current line and locksAI's number where the model can make one. Books post NBA, NHL and NCAAB lines only a day or so ahead, so those sports mostly appear only once their lines are up. Information only, not picks. locksAI numbers for games more than a day out leave out injury and goalie news, and the football model has no injury model.",
   "horizon_days": {
     "NFL": "7",
@@ -43,7 +43,7 @@
       "tip_time": "2027-01-03T10:00-08:00",
       "lookahead": "yes",
       "days_ahead": "2",
-      "market_spread": "+3.5",
+      "market_spread": "+4",
       "open_spread": "+3.5",
       "market_total": "38.5",
       "open_total": "39.5",
@@ -154,7 +154,7 @@
       "locksai_win_prob_home": "34%",
       "injury_adj": "+0.8",
       "injury_notes": "QB adj +1.3 pts (home view, trial): Pittsburgh Steelers: QB Mason Rudolph out, expected starter Drew Allar (passing value 4.5 vs recent-starter level 5.0 adj. net yds/dropback); -1.3 pts / non-QB injury adj -0.5 pts (home view, trial): Pittsburgh Steelers non-QB injuries 0.96: Donte Kent CB Out (snap share 50%, 0.57), Jamel Dean CB Questionable (snap share 87%, 0.20), Pat Freiermuth TE Questionable (snap share 74%, 0.11) ; Tennessee Titans non-QB injuries 1.48: Alontae Taylor CB Injured Reserve (snap share 63%, 0.72), Cor'Dale Flott CB Questionable (snap share 80%, 0.20), Carnell Tate WR Qu...",
-      "weather_note": "kickoff forecast 58F, wind 7 mph, precipitation 0.0 mm; Weather: 7 mph wind (gusts 12), 58°F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 57F, wind 8 mph, precipitation 0.0 mm; Weather: 7 mph wind (gusts 12), 58°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: QB injury, non-QB injuries; shadow control tracked"
     },
     {
@@ -178,7 +178,7 @@
       "locksai_win_prob_home": "35%",
       "injury_adj": "-0.3",
       "injury_notes": "non-QB injury adj -0.3 pts (home view, trial): Los Angeles Rams non-QB injuries 1.42: Davante Adams WR Injured Reserve (snap share 81%, 0.80), Emmanuel Forbes Jr. CB Questionable (snap share 70%, 0.20), Myles Garrett DE Questionable (snap share 55%, 0.18) ; Tampa Bay Buccaneers non-QB injuries 1.72: Antoine Winfield Jr. S Injured Reserve (snap share 84%, 0.45), Josiah Trotter LB Injured Reserve (snap share 85%, 0.40), Bucky Irving RB Out (snap share 74%, 0.35)",
-      "weather_note": "kickoff forecast 69F, wind 7 mph, precipitation 0.0 mm; Weather: 7 mph wind (gusts 9), 69°F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 68F, wind 8 mph, precipitation 0.0 mm; Weather: 7 mph wind (gusts 9), 69°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: QB injury, non-QB injuries; shadow control tracked"
     },
     {
@@ -263,12 +263,12 @@
       "open_spread": "-1.5",
       "market_total": "39",
       "open_total": "45.5",
-      "market_win_prob_home": "91%",
+      "market_win_prob_home": "90%",
       "open_win_prob_home": "53%",
       "books_quoted": "9",
       "opener_source": "Action Network opener",
       "first_seen": "Dec 29, 7:55 AM PT",
-      "moved": "spread San Francisco 49ers -1.5 to San Francisco 49ers -16; total 45.5 to 39; moneyline San Francisco 49ers 53% win chance (no-vig) to San Francisco 49ers 91% win chance (no-vig)",
+      "moved": "spread San Francisco 49ers -1.5 to San Francisco 49ers -16; total 45.5 to 39; moneyline San Francisco 49ers 53% win chance (no-vig) to San Francisco 49ers 90% win chance (no-vig)",
       "locksai_margin": "San Francisco 49ers -15.8",
       "locksai_total": "45.1",
       "locksai_win_prob_home": "93%",
@@ -793,7 +793,7 @@
       "to": "San Francisco 49ers -16",
       "change": "-14.5 pts toward San Francisco 49ers",
       "why": "crossed key numbers 3 and 7; public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 68% of tickets and 62% of money on San Francisco 49ers",
+      "public_vs_sharp": "Spread: 68% of tickets and 63% of money on San Francisco 49ers",
       "model_view": "locksAI has San Francisco 49ers -15.8 (market -16); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -805,11 +805,11 @@
       "tip_time": "2027-01-03T13:25-08:00",
       "market": "moneyline",
       "from": "San Francisco 49ers 53% win chance (no-vig)",
-      "to": "San Francisco 49ers 91% win chance (no-vig)",
-      "change": "Win chance for San Francisco 49ers rose from 53% to 91%",
+      "to": "San Francisco 49ers 90% win chance (no-vig)",
+      "change": "Win chance for San Francisco 49ers rose from 53% to 90%",
       "why": "public side (most tickets are on the side the line moved toward)",
       "public_vs_sharp": "Moneyline: 98% of tickets and 85% of money on San Francisco 49ers (tickets heavier than money: bigger bettors lean Philadelphia Eagles)",
-      "model_view": "locksAI San Francisco 49ers 93% vs market 91%; locksAI agrees with the move",
+      "model_view": "locksAI San Francisco 49ers 93% vs market 90%; locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
     },
@@ -838,7 +838,7 @@
       "to": "Miami Dolphins +16.5",
       "change": "+9 pts toward Buffalo Bills",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 72% of tickets and 75% of money on Buffalo Bills",
+      "public_vs_sharp": "Spread: 73% of tickets and 75% of money on Buffalo Bills",
       "model_view": "locksAI has Miami Dolphins +15.3 (market +16.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -898,7 +898,7 @@
       "to": "Atlanta Falcons +2.5",
       "change": "+4 pts toward New Orleans Saints",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 64% of tickets and 62% of money on New Orleans Saints",
+      "public_vs_sharp": "Spread: 63% of tickets and 62% of money on New Orleans Saints",
       "model_view": "locksAI has Atlanta Falcons +3.3 (market +2.5); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -913,7 +913,7 @@
       "to": "Chicago Bears -5.5",
       "change": "-4 pts toward Chicago Bears",
       "why": "crossed key number 3; reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Spread: 82% of tickets and 78% of money on Detroit Lions",
+      "public_vs_sharp": "Spread: 83% of tickets and 78% of money on Detroit Lions",
       "model_view": "locksAI has Chicago Bears -2.8 (market -5.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -928,7 +928,7 @@
       "to": "Chicago Bears 69% win chance (no-vig)",
       "change": "Win chance for Chicago Bears rose from 53% to 69%",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 76% of tickets and 46% of money on Chicago Bears (tickets heavier than money: bigger bettors lean Detroit Lions)",
+      "public_vs_sharp": "Moneyline: 76% of tickets and 47% of money on Chicago Bears (tickets heavier than money: bigger bettors lean Detroit Lions)",
       "model_view": "locksAI Chicago Bears 60% vs market 69%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -943,7 +943,7 @@
       "to": "New England Patriots 43% win chance (no-vig)",
       "change": "Win chance for Denver Broncos rose from 45% to 57%",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 89% of tickets and 82% of money on Denver Broncos",
+      "public_vs_sharp": "Moneyline: 89% of tickets and 83% of money on Denver Broncos",
       "model_view": "locksAI New England Patriots 44% vs market 43%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -973,7 +973,7 @@
       "to": "Arizona Cardinals +4.5",
       "change": "+3 pts toward Las Vegas Raiders",
       "why": "crossed key number 3; public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 77% of tickets and 78% of money on Las Vegas Raiders",
+      "public_vs_sharp": "Spread: 77% of tickets and 77% of money on Las Vegas Raiders",
       "model_view": "locksAI has Arizona Cardinals +3.2 (market +4.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1138,7 +1138,7 @@
       "to": "Dallas Cowboys -3",
       "change": "+1.5 pts toward New York Giants",
       "why": "crossed key number 3; No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Spread: 58% of tickets and 59% of money on New York Giants",
+      "public_vs_sharp": "Spread: 57% of tickets and 59% of money on New York Giants",
       "model_view": "locksAI has Dallas Cowboys -2.6 (market -3); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1229,12 +1229,12 @@
       "sport": "NFL",
       "game": "Minnesota Vikings at New York Jets",
       "tip_time": "Sun Jan 3, 10:00 AM PT",
-      "side": "New York Jets +3.5",
+      "side": "New York Jets +4",
       "open_line": "New York Jets +3.5",
-      "current_line": "New York Jets +3.5",
+      "current_line": "New York Jets +4",
       "locksai_line": "New York Jets +0.3",
       "gap": "3.2 pts at the open",
-      "price": "-106",
+      "price": "-110",
       "still_available": "yes",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },

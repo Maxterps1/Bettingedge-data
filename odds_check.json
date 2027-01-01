@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-01T09:07:41Z",
+ "updated_at": "2027-01-01T11:37:42Z",
  "games": [
   {
    "sport": "NCAAF",
@@ -28,8 +28,8 @@
      "spread_odds": "-104",
      "total": "44.5",
      "over_odds": "-104",
-     "moneyline_home": "-410",
-     "moneyline_away": "+315"
+     "moneyline_home": "-450",
+     "moneyline_away": "+340"
     },
     {
      "book": "BetRivers",
@@ -46,8 +46,8 @@
      "via": "Action Network",
      "spread": "Notre Dame Fighting Irish -10.5",
      "spread_odds": "-105",
-     "total": "44.5",
-     "over_odds": "-108",
+     "total": "43.5",
+     "over_odds": "-120",
      "moneyline_home": "-425",
      "moneyline_away": "+333"
     },
@@ -55,9 +55,9 @@
      "book": "bet365",
      "via": "Action Network",
      "spread": "Notre Dame Fighting Irish -10.5",
-     "spread_odds": "-102",
+     "spread_odds": "-104",
      "total": "43.5",
-     "over_odds": "-121",
+     "over_odds": "-119",
      "moneyline_home": "-400",
      "moneyline_away": "+320"
     },
@@ -176,10 +176,10 @@
     {
      "book": "BetRivers",
      "via": "Action Network",
-     "spread": "Marist Red Foxes -10.5",
-     "spread_odds": "-165",
+     "spread": "Marist Red Foxes -12.5",
+     "spread_odds": "-113",
      "total": "131.5",
-     "over_odds": "-113",
+     "over_odds": "-114",
      "moneyline_home": "-1115",
      "moneyline_away": "+650"
     },
@@ -208,7 +208,7 @@
      "via": "Action Network",
      "spread": "Marist Red Foxes -12.5",
      "spread_odds": "-110",
-     "total": "131.5",
+     "total": "131",
      "over_odds": "-110",
      "moneyline_home": "-900",
      "moneyline_away": "+600"
@@ -217,7 +217,7 @@
      "book": "Fanatics",
      "via": "Action Network",
      "spread": "Marist Red Foxes -12.5",
-     "spread_odds": "-115",
+     "spread_odds": "-110",
      "total": "131",
      "over_odds": "-110",
      "moneyline_home": "-900",
@@ -237,19 +237,25 @@
    "public": [
     {
      "source": "Action Network",
+     "market": "spread",
+     "home_tickets": "56%",
+     "home_money": "81%"
+    },
+    {
+     "source": "Action Network",
      "market": "moneyline",
      "home_tickets": "97%",
-     "home_money": "98%"
+     "home_money": "97%"
     },
     {
      "source": "ScoresAndOdds",
      "market": "moneyline",
      "home_tickets": "97%",
-     "home_money": "98%"
+     "home_money": "97%"
     }
    ],
    "status": "books split",
-   "note": "books off the consensus: BetRivers -10.5, Hard Rock -10.5; books differ by 2 on the spread (limit under 1); books differ by 1 on the total (limit under 1); books differ on the spread by 2 points; books differ on the total by 1 point",
+   "note": "books off the consensus: Hard Rock -10.5; books differ by 2 on the spread (limit under 1); books differ by 1 on the total (limit under 1); Caesars total 131 vs consensus 131.5; books differ on the spread by 2 points; books differ on the total by 1 point",
    "reference_lines": [
     {
      "book": "Pinnacle",
@@ -284,7 +290,7 @@
    "game": "Gardner-Webb Runnin' Bulldogs at Winthrop Eagles",
    "tip_time": "2027-01-01T11:00-08:00",
    "consensus_spread": "Winthrop Eagles -5.5",
-   "consensus_total": "157.5",
+   "consensus_total": "156.5",
    "spread_range": "0",
    "total_range": "1.5",
    "books_quoted": "9",
@@ -294,8 +300,8 @@
      "via": "Action Network",
      "spread": "Winthrop Eagles -5.5",
      "spread_odds": "-112",
-     "total": "157.5",
-     "over_odds": "-107",
+     "total": "156.5",
+     "over_odds": "-113",
      "moneyline_home": "-223",
      "moneyline_away": "+182"
     },
@@ -313,19 +319,19 @@
      "book": "BetRivers",
      "via": "Action Network",
      "spread": "Winthrop Eagles -5.5",
-     "spread_odds": "-108",
+     "spread_odds": "-112",
      "total": "157.5",
      "over_odds": "-109",
      "moneyline_home": "-265",
-     "moneyline_away": "+200"
+     "moneyline_away": "+210"
     },
     {
      "book": "BetMGM",
      "via": "Action Network",
      "spread": "Winthrop Eagles -5.5",
      "spread_odds": "-110",
-     "total": "157.5",
-     "over_odds": "-105",
+     "total": "156.5",
+     "over_odds": "-115",
      "moneyline_home": "-225",
      "moneyline_away": "+185"
     },
@@ -344,7 +350,7 @@
      "via": "Action Network",
      "spread": "Winthrop Eagles -5.5",
      "spread_odds": "-110",
-     "total": "157.5",
+     "total": "156.5",
      "over_odds": "-110",
      "moneyline_home": "-225",
      "moneyline_away": "+185"
@@ -363,11 +369,11 @@
      "book": "Bally Bet",
      "via": "Action Network",
      "spread": "Winthrop Eagles -5.5",
-     "spread_odds": "-107",
+     "spread_odds": "-110",
      "total": "157.5",
      "over_odds": "-108",
-     "moneyline_home": "-250",
-     "moneyline_away": "+200"
+     "moneyline_home": "-265",
+     "moneyline_away": "+210"
     },
     {
      "book": "Hard Rock",
@@ -383,8 +389,14 @@
    "public": [
     {
      "source": "Action Network",
+     "market": "spread",
+     "home_tickets": "60%",
+     "home_money": "70%"
+    },
+    {
+     "source": "Action Network",
      "market": "moneyline",
-     "home_tickets": "92%",
+     "home_tickets": "93%",
      "home_money": "98%"
     }
    ],
@@ -410,7 +422,7 @@
    "sport": "NCAAB",
    "game": "Merrimack Warriors at Manhattan Jaspers",
    "tip_time": "2027-01-01T11:00-08:00",
-   "consensus_spread": "Manhattan Jaspers +3.5",
+   "consensus_spread": "Manhattan Jaspers +4.5",
    "consensus_total": "133.5",
    "spread_range": "2",
    "total_range": "1",
@@ -419,12 +431,12 @@
     {
      "book": "DraftKings",
      "via": "Action Network",
-     "spread": "Manhattan Jaspers +3.5",
-     "spread_odds": "-104",
+     "spread": "Manhattan Jaspers +4.5",
+     "spread_odds": "-117",
      "total": "133.5",
      "over_odds": "-114",
-     "moneyline_home": "+141",
-     "moneyline_away": "-171"
+     "moneyline_home": "+147",
+     "moneyline_away": "-179"
     },
     {
      "book": "FanDuel",
@@ -433,18 +445,18 @@
      "spread_odds": "-106",
      "total": "133.5",
      "over_odds": "-110",
-     "moneyline_home": "+138",
-     "moneyline_away": "-166"
+     "moneyline_home": "+142",
+     "moneyline_away": "-170"
     },
     {
      "book": "BetRivers",
      "via": "Action Network",
-     "spread": "Manhattan Jaspers +2.5",
-     "spread_odds": "+112",
+     "spread": "Manhattan Jaspers +3.5",
+     "spread_odds": "-103",
      "total": "134.5",
-     "over_odds": "-110",
-     "moneyline_home": "+148",
-     "moneyline_away": "-186"
+     "over_odds": "-108",
+     "moneyline_home": "+155",
+     "moneyline_away": "-195"
     },
     {
      "book": "BetMGM",
@@ -459,12 +471,12 @@
     {
      "book": "bet365",
      "via": "Action Network",
-     "spread": "Manhattan Jaspers +3.5",
-     "spread_odds": "-105",
+     "spread": "Manhattan Jaspers +4.5",
+     "spread_odds": "-114",
      "total": "134.5",
-     "over_odds": "-106",
-     "moneyline_home": "+145",
-     "moneyline_away": "-170"
+     "over_odds": "-107",
+     "moneyline_home": "+149",
+     "moneyline_away": "-178"
     },
     {
      "book": "Caesars",
@@ -473,8 +485,8 @@
      "spread_odds": "-110",
      "total": "134",
      "over_odds": "-110",
-     "moneyline_home": "+148",
-     "moneyline_away": "-175"
+     "moneyline_home": "+152",
+     "moneyline_away": "-180"
     },
     {
      "book": "Fanatics",
@@ -492,7 +504,7 @@
      "spread": "Manhattan Jaspers +2.5",
      "spread_odds": "+110",
      "total": "134.5",
-     "over_odds": "-115",
+     "over_odds": "-110",
      "moneyline_home": "+150",
      "moneyline_away": "-180"
     }
@@ -500,19 +512,25 @@
    "public": [
     {
      "source": "Action Network",
+     "market": "spread",
+     "home_tickets": "47%",
+     "home_money": "34%"
+    },
+    {
+     "source": "Action Network",
      "market": "moneyline",
      "home_tickets": "15%",
-     "home_money": "21%"
+     "home_money": "19%"
     },
     {
      "source": "ScoresAndOdds",
      "market": "moneyline",
      "home_tickets": "15%",
-     "home_money": "21%"
+     "home_money": "19%"
     }
    ],
    "status": "books split",
-   "note": "books differ by 2 on the spread (limit under 1); books differ by 1 on the total (limit under 1); Caesars spread Manhattan Jaspers +4 vs consensus Manhattan Jaspers +3.5; Caesars total 134 vs consensus 133.5; books differ on the spread by 2 points; books differ on the total by 1 point",
+   "note": "books off the consensus: Hard Rock 2.5; books differ by 2 on the spread (limit under 1); books differ by 1 on the total (limit under 1); Caesars spread Manhattan Jaspers +4 vs consensus Manhattan Jaspers +4.5; Caesars total 134 vs consensus 133.5; books differ on the spread by 2 points; books differ on the total by 1 point",
    "reference_lines": [
     {
      "book": "Pinnacle",
@@ -546,21 +564,21 @@
    "sport": "NCAAB",
    "game": "Niagara Purple Eagles at Sacred Heart Pioneers",
    "tip_time": "2027-01-01T11:00-08:00",
-   "consensus_spread": "Sacred Heart Pioneers -4.5",
+   "consensus_spread": "Sacred Heart Pioneers -5.5",
    "consensus_total": "153.5",
-   "spread_range": "0.5",
-   "total_range": "1",
+   "spread_range": "1",
+   "total_range": "1.5",
    "books_quoted": "8",
    "lines": [
     {
      "book": "DraftKings",
      "via": "Action Network",
-     "spread": "Sacred Heart Pioneers -4.5",
-     "spread_odds": "-115",
+     "spread": "Sacred Heart Pioneers -5.5",
+     "spread_odds": "-106",
      "total": "153.5",
      "over_odds": "-107",
-     "moneyline_home": "-197",
-     "moneyline_away": "+162"
+     "moneyline_home": "-207",
+     "moneyline_away": "+170"
     },
     {
      "book": "FanDuel",
@@ -577,40 +595,40 @@
      "via": "Action Network",
      "spread": "Sacred Heart Pioneers -4.5",
      "spread_odds": "-113",
-     "total": "152.5",
-     "over_odds": "-129",
+     "total": "153.5",
+     "over_odds": "-112",
      "moneyline_home": "-215",
      "moneyline_away": "+170"
     },
     {
      "book": "BetMGM",
      "via": "Action Network",
-     "spread": "Sacred Heart Pioneers -4.5",
-     "spread_odds": "-118",
+     "spread": "Sacred Heart Pioneers -5.5",
+     "spread_odds": "-105",
      "total": "153.5",
      "over_odds": "-110",
-     "moneyline_home": "-200",
-     "moneyline_away": "+165"
+     "moneyline_home": "-210",
+     "moneyline_away": "+170"
     },
     {
      "book": "bet365",
      "via": "Action Network",
-     "spread": "Sacred Heart Pioneers -4.5",
-     "spread_odds": "-115",
+     "spread": "Sacred Heart Pioneers -5.5",
+     "spread_odds": "-105",
      "total": "153.5",
-     "over_odds": "-105",
-     "moneyline_home": "-198",
-     "moneyline_away": "+164"
+     "over_odds": "-108",
+     "moneyline_home": "-200",
+     "moneyline_away": "+165"
     },
     {
      "book": "Caesars",
      "via": "Action Network",
-     "spread": "Sacred Heart Pioneers -5",
+     "spread": "Sacred Heart Pioneers -5.5",
      "spread_odds": "-110",
-     "total": "153",
+     "total": "154",
      "over_odds": "-110",
-     "moneyline_home": "-195",
-     "moneyline_away": "+162"
+     "moneyline_home": "-205",
+     "moneyline_away": "+170"
     },
     {
      "book": "Fanatics",
@@ -627,8 +645,8 @@
      "via": "Action Network",
      "spread": "Sacred Heart Pioneers -4.5",
      "spread_odds": "-110",
-     "total": "152.5",
-     "over_odds": "-125",
+     "total": "153.5",
+     "over_odds": "-110",
      "moneyline_home": "-210",
      "moneyline_away": "+170"
     }
@@ -636,40 +654,46 @@
    "public": [
     {
      "source": "Action Network",
+     "market": "spread",
+     "home_tickets": "49%",
+     "home_money": "65%"
+    },
+    {
+     "source": "Action Network",
      "market": "moneyline",
-     "home_tickets": "93%",
-     "home_money": "90%"
+     "home_tickets": "92%",
+     "home_money": "74%"
     }
    ],
-   "status": "books split",
-   "note": "books differ by 1 on the total (limit under 1); Caesars spread Sacred Heart Pioneers -5 vs consensus Sacred Heart Pioneers -4.5; Caesars total 153 vs consensus 153.5; books differ on the total by 1 point",
+   "status": "source conflict",
+   "note": "books differ by 1 on the spread (limit under 1); books differ by 1.5 on the total (limit under 1); Caesars total 154 vs consensus 153.5; DraftKings spread: -5.5 on Action Network vs -4.5 on ESPN; books differ on the spread by 1 point; books differ on the total by 1.5 points",
    "reference_lines": [
     {
      "book": "Pinnacle",
      "via": "Pinnacle public odds (reference, offshore)",
-     "spread": "Sacred Heart -4.5",
-     "spread_odds": "-114",
+     "spread": "Sacred Heart -5.5",
+     "spread_odds": "-105",
      "total": "152.5",
-     "over_odds": "-114",
-     "under_odds": "-106",
-     "moneyline_home": "-198",
-     "moneyline_away": "+168",
-     "spread_other_odds": "-102"
+     "over_odds": "-116",
+     "under_odds": "-105",
+     "moneyline_home": "-216",
+     "moneyline_away": "+182",
+     "spread_other_odds": "-111"
     },
     {
      "book": "Bovada",
      "via": "Bovada public odds (reference, offshore)",
-     "spread": "Sacred Heart -5",
+     "spread": "Sacred Heart -5.5",
      "spread_odds": "-105",
      "total": "153",
      "over_odds": "-110",
      "under_odds": "-110",
-     "moneyline_home": "-200",
-     "moneyline_away": "+170",
+     "moneyline_home": "-220",
+     "moneyline_away": "+180",
      "spread_other_odds": "-115"
     }
    ],
-   "pinnacle_no_vig_home": "64%",
+   "pinnacle_no_vig_home": "66%",
    "odds_api_matched": true
   },
   {
@@ -707,7 +731,7 @@
    "consensus_spread": "Quinnipiac Bobcats -3.5",
    "consensus_total": "130.5",
    "spread_range": "2",
-   "total_range": "1.5",
+   "total_range": "1",
    "books_quoted": "8",
    "lines": [
     {
@@ -733,10 +757,10 @@
     {
      "book": "BetRivers",
      "via": "Action Network",
-     "spread": "Quinnipiac Bobcats -2.5",
-     "spread_odds": "-134",
-     "total": "131.5",
-     "over_odds": "-115",
+     "spread": "Quinnipiac Bobcats -3.5",
+     "spread_odds": "-112",
+     "total": "130.5",
+     "over_odds": "-113",
      "moneyline_home": "-182",
      "moneyline_away": "+145"
     },
@@ -765,18 +789,18 @@
      "via": "Action Network",
      "spread": "Quinnipiac Bobcats -4.5",
      "spread_odds": "-110",
-     "total": "132",
-     "over_odds": "-110",
+     "total": "130.5",
+     "over_odds": "-115",
      "moneyline_home": "-190",
      "moneyline_away": "+155"
     },
     {
      "book": "Bally Bet",
      "via": "Action Network",
-     "spread": "Quinnipiac Bobcats -2.5",
-     "spread_odds": "-132",
-     "total": "131.5",
-     "over_odds": "-114",
+     "spread": "Quinnipiac Bobcats -3.5",
+     "spread_odds": "-110",
+     "total": "130.5",
+     "over_odds": "-112",
      "moneyline_home": "-180",
      "moneyline_away": "+145"
     },
@@ -794,19 +818,25 @@
    "public": [
     {
      "source": "Action Network",
+     "market": "spread",
+     "home_tickets": "54%",
+     "home_money": "74%"
+    },
+    {
+     "source": "Action Network",
      "market": "moneyline",
-     "home_tickets": "91%",
-     "home_money": "91%"
+     "home_tickets": "90%",
+     "home_money": "93%"
     },
     {
      "source": "ScoresAndOdds",
      "market": "moneyline",
-     "home_tickets": "91%",
-     "home_money": "91%"
+     "home_tickets": "90%",
+     "home_money": "93%"
     }
    ],
    "status": "books split",
-   "note": "books differ by 2 on the spread (limit under 1); books differ by 1.5 on the total (limit under 1); books differ on the spread by 2 points; books differ on the total by 1.5 points",
+   "note": "books differ by 2 on the spread (limit under 1); books differ by 1 on the total (limit under 1); books differ on the spread by 2 points; books differ on the total by 1 point",
    "reference_lines": [
     {
      "book": "Pinnacle",
@@ -908,8 +938,8 @@
      "via": "Action Network",
      "spread": "USC Upstate Spartans -1.5",
      "spread_odds": "-105",
-     "total": "145.5",
-     "over_odds": "-107",
+     "total": "144.5",
+     "over_odds": "-113",
      "moneyline_home": "-120",
      "moneyline_away": "-105"
     },
@@ -929,7 +959,7 @@
      "spread": "USC Upstate Spartans -1.5",
      "spread_odds": "-105",
      "total": "143.5",
-     "over_odds": "-110",
+     "over_odds": "-115",
      "moneyline_home": "-120",
      "moneyline_away": "+100"
     },
@@ -958,8 +988,8 @@
      "via": "Action Network",
      "spread": "USC Upstate Spartans -1.5",
      "spread_odds": "-104",
-     "total": "145.5",
-     "over_odds": "-106",
+     "total": "144.5",
+     "over_odds": "-112",
      "moneyline_home": "-118",
      "moneyline_away": "-104"
     },
@@ -978,18 +1008,18 @@
     {
      "source": "Action Network",
      "market": "moneyline",
-     "home_tickets": "72%",
-     "home_money": "71%"
+     "home_tickets": "71%",
+     "home_money": "69%"
     },
     {
      "source": "ScoresAndOdds",
      "market": "moneyline",
-     "home_tickets": "72%",
-     "home_money": "71%"
+     "home_tickets": "71%",
+     "home_money": "69%"
     }
    ],
    "status": "books split",
-   "note": "books off the consensus: BetRivers 145.5, Bally Bet 145.5, Hard Rock 145.5; books differ by 2 on the total (limit under 1); books differ on the total by 2 points",
+   "note": "books off the consensus: Hard Rock 145.5; books differ by 2 on the total (limit under 1); books differ on the total by 2 points",
    "reference_lines": [
     {
      "book": "Bovada",
@@ -1030,11 +1060,11 @@
      "book": "FanDuel",
      "via": "FanDuel direct",
      "spread": "Nashville Predators +1.5",
-     "spread_odds": "-250",
+     "spread_odds": "-240",
      "total": "6.5",
      "over_odds": "+106",
-     "moneyline_home": "+104",
-     "moneyline_away": "-125"
+     "moneyline_home": "+105",
+     "moneyline_away": "-126"
     },
     {
      "book": "BetRivers",
@@ -1052,7 +1082,7 @@
      "spread": "Nashville Predators +1.5",
      "spread_odds": "-235",
      "total": "6",
-     "over_odds": "-120",
+     "over_odds": "-118",
      "moneyline_home": "+105",
      "moneyline_away": "-125"
     },
@@ -1092,7 +1122,7 @@
      "spread": "Nashville Predators +1.5",
      "spread_odds": "-240",
      "total": "5.5",
-     "over_odds": "-137",
+     "over_odds": "-136",
      "moneyline_home": "+112",
      "moneyline_away": "-130"
     },
@@ -1100,7 +1130,7 @@
      "book": "Hard Rock",
      "via": "Action Network",
      "spread": "Nashville Predators +1.5",
-     "spread_odds": "-250",
+     "spread_odds": "-230",
      "total": "6.5",
      "over_odds": "+105",
      "moneyline_home": "+105",
@@ -1111,20 +1141,20 @@
     {
      "source": "Action Network",
      "market": "spread",
-     "home_tickets": "44%",
-     "home_money": "10%"
+     "home_tickets": "40%",
+     "home_money": "13%"
     },
     {
      "source": "Action Network",
      "market": "moneyline",
      "home_tickets": "15%",
-     "home_money": "40%"
+     "home_money": "38%"
     },
     {
      "source": "ScoresAndOdds",
      "market": "moneyline",
-     "home_tickets": "13%",
-     "home_money": "6%"
+     "home_tickets": "15%",
+     "home_money": "39%"
     }
    ],
    "status": "books split",
@@ -1164,8 +1194,8 @@
    "tip_time": "2027-01-01T12:00-08:00",
    "consensus_spread": "Siena Saints -8.5",
    "consensus_total": "162.5",
-   "spread_range": "2",
-   "total_range": "0.5",
+   "spread_range": "0",
+   "total_range": "1",
    "books_quoted": "8",
    "lines": [
     {
@@ -1191,12 +1221,12 @@
     {
      "book": "BetRivers",
      "via": "Action Network",
-     "spread": "Siena Saints -6.5",
-     "spread_odds": "-148",
+     "spread": "Siena Saints -8.5",
+     "spread_odds": "-110",
      "total": "162.5",
-     "over_odds": "-110",
-     "moneyline_home": "-400",
-     "moneyline_away": "+300"
+     "over_odds": "-109",
+     "moneyline_home": "-435",
+     "moneyline_away": "+320"
     },
     {
      "book": "BetMGM",
@@ -1214,16 +1244,16 @@
      "spread": "Siena Saints -8.5",
      "spread_odds": "-110",
      "total": "162.5",
-     "over_odds": "-110",
+     "over_odds": "-108",
      "moneyline_home": "-380",
      "moneyline_away": "+300"
     },
     {
      "book": "Caesars",
      "via": "Action Network",
-     "spread": "Siena Saints -8",
+     "spread": "Siena Saints -8.5",
      "spread_odds": "-110",
-     "total": "162.5",
+     "total": "162",
      "over_odds": "-110",
      "moneyline_home": "-400",
      "moneyline_away": "+310"
@@ -1241,12 +1271,12 @@
     {
      "book": "Hard Rock",
      "via": "Action Network",
-     "spread": "Siena Saints -6.5",
-     "spread_odds": "-145",
+     "spread": "Siena Saints -8.5",
+     "spread_odds": "-110",
      "total": "162.5",
      "over_odds": "-110",
-     "moneyline_home": "-400",
-     "moneyline_away": "+300"
+     "moneyline_home": "-425",
+     "moneyline_away": "+325"
     }
    ],
    "public": [
@@ -1254,29 +1284,29 @@
      "source": "Action Network",
      "market": "moneyline",
      "home_tickets": "96%",
-     "home_money": "95%"
+     "home_money": "94%"
     },
     {
      "source": "ScoresAndOdds",
      "market": "moneyline",
      "home_tickets": "96%",
-     "home_money": "95%"
+     "home_money": "94%"
     }
    ],
    "status": "books split",
-   "note": "books off the consensus: BetRivers -6.5, Hard Rock -6.5; books differ by 2 on the spread (limit under 1); Caesars spread Siena Saints -8 vs consensus Siena Saints -8.5; books differ on the spread by 2 points",
+   "note": "books differ by 1 on the total (limit under 1); Caesars total 162 vs consensus 162.5; books differ on the total by 1 point",
    "reference_lines": [
     {
      "book": "Pinnacle",
      "via": "Pinnacle public odds (reference, offshore)",
      "spread": "Siena -8",
-     "spread_odds": "-116",
+     "spread_odds": "-117",
      "total": "162.5",
-     "over_odds": "-107",
-     "under_odds": "-113",
-     "moneyline_home": "-376",
-     "moneyline_away": "+302",
-     "spread_other_odds": "-101"
+     "over_odds": "-120",
+     "under_odds": "-101",
+     "moneyline_home": "-377",
+     "moneyline_away": "+303",
+     "spread_other_odds": "-100"
     },
     {
      "book": "Bovada",
@@ -1330,9 +1360,9 @@
      "spread": "Chicago Blackhawks +1.5",
      "spread_odds": "-200",
      "total": "6.5",
-     "over_odds": "+106",
-     "moneyline_home": "+133",
-     "moneyline_away": "-155"
+     "over_odds": "+108",
+     "moneyline_home": "+130",
+     "moneyline_away": "-152"
     },
     {
      "book": "BetMGM",
@@ -1371,8 +1401,8 @@
      "spread_odds": "-205",
      "total": "6.5",
      "over_odds": "+105",
-     "moneyline_home": "+130",
-     "moneyline_away": "-155"
+     "moneyline_home": "+125",
+     "moneyline_away": "-150"
     },
     {
      "book": "Bally Bet",
@@ -1380,9 +1410,9 @@
      "spread": "Chicago Blackhawks +1.5",
      "spread_odds": "-200",
      "total": "6.5",
-     "over_odds": "+106",
-     "moneyline_home": "+133",
-     "moneyline_away": "-155"
+     "over_odds": "+108",
+     "moneyline_home": "+130",
+     "moneyline_away": "-152"
     },
     {
      "book": "Hard Rock",
@@ -1399,20 +1429,20 @@
     {
      "source": "Action Network",
      "market": "spread",
-     "home_tickets": "38%",
+     "home_tickets": "33%",
      "home_money": "1%"
     },
     {
      "source": "Action Network",
      "market": "moneyline",
-     "home_tickets": "10%",
-     "home_money": "3%"
+     "home_tickets": "9%",
+     "home_money": "4%"
     },
     {
      "source": "ScoresAndOdds",
      "market": "moneyline",
      "home_tickets": "10%",
-     "home_money": "12%"
+     "home_money": "3%"
     }
    ],
    "status": "books split",
@@ -1453,7 +1483,7 @@
    "consensus_spread": "Murray State Racers -16.5",
    "consensus_total": "153.5",
    "spread_range": "0.5",
-   "total_range": "1.5",
+   "total_range": "1",
    "books_quoted": "9",
    "lines": [
     {
@@ -1481,10 +1511,10 @@
      "via": "Action Network",
      "spread": "Murray State Racers -16.5",
      "spread_odds": "-105",
-     "total": "152.5",
-     "over_odds": "-121",
-     "moneyline_home": "-2500",
-     "moneyline_away": "+950"
+     "total": "153.5",
+     "over_odds": "-113",
+     "moneyline_home": "-3335",
+     "moneyline_away": "+1000"
     },
     {
      "book": "BetMGM",
@@ -1500,7 +1530,7 @@
      "book": "bet365",
      "via": "Action Network",
      "spread": "Murray State Racers -16.5",
-     "spread_odds": "-106",
+     "spread_odds": "-105",
      "total": "153.5",
      "over_odds": "-113",
      "moneyline_home": "-2000",
@@ -1511,7 +1541,7 @@
      "via": "Action Network",
      "spread": "Murray State Racers -16",
      "spread_odds": "-110",
-     "total": "154",
+     "total": "153.5",
      "over_odds": "-110",
      "moneyline_home": "",
      "moneyline_away": ""
@@ -1530,17 +1560,17 @@
      "book": "Bally Bet",
      "via": "Action Network",
      "spread": "Murray State Racers -16.5",
-     "spread_odds": "-104",
-     "total": "152.5",
-     "over_odds": "-121",
-     "moneyline_home": "-2000",
-     "moneyline_away": "+950"
+     "spread_odds": "-105",
+     "total": "153.5",
+     "over_odds": "-112",
+     "moneyline_home": "-2500",
+     "moneyline_away": "+1000"
     },
     {
      "book": "Hard Rock",
      "via": "Action Network",
      "spread": "Murray State Racers -16.5",
-     "spread_odds": "-105",
+     "spread_odds": "+100",
      "total": "152.5",
      "over_odds": "-120",
      "moneyline_home": "-2000",
@@ -1550,13 +1580,19 @@
    "public": [
     {
      "source": "Action Network",
+     "market": "spread",
+     "home_tickets": "61%",
+     "home_money": "26%"
+    },
+    {
+     "source": "Action Network",
      "market": "moneyline",
-     "home_tickets": "96%",
-     "home_money": "96%"
+     "home_tickets": "97%",
+     "home_money": "95%"
     }
    ],
    "status": "books split",
-   "note": "books differ by 1.5 on the total (limit under 1); Caesars spread Murray State Racers -16 vs consensus Murray State Racers -16.5; Caesars total 154 vs consensus 153.5; books differ on the total by 1.5 points",
+   "note": "books differ by 1 on the total (limit under 1); Caesars spread Murray State Racers -16 vs consensus Murray State Racers -16.5; books differ on the total by 1 point",
    "reference_lines": [
     {
      "book": "Pinnacle",
@@ -1593,7 +1629,7 @@
    "consensus_spread": "Radford Highlanders -1.5",
    "consensus_total": "139.5",
    "spread_range": "1",
-   "total_range": "2",
+   "total_range": "1",
    "books_quoted": "8",
    "lines": [
     {
@@ -1601,10 +1637,10 @@
      "via": "Action Network",
      "spread": "Radford Highlanders -1.5",
      "spread_odds": "-110",
-     "total": "138.5",
-     "over_odds": "-115",
-     "moneyline_home": "-131",
-     "moneyline_away": "+109"
+     "total": "139.5",
+     "over_odds": "-107",
+     "moneyline_home": "-125",
+     "moneyline_away": "+104"
     },
     {
      "book": "FanDuel",
@@ -1614,7 +1650,7 @@
      "total": "139.5",
      "over_odds": "-110",
      "moneyline_home": "-134",
-     "moneyline_away": "+112"
+     "moneyline_away": "+114"
     },
     {
      "book": "BetRivers",
@@ -1632,7 +1668,7 @@
      "spread": "Radford Highlanders -1.5",
      "spread_odds": "-115",
      "total": "139.5",
-     "over_odds": "-110",
+     "over_odds": "-105",
      "moneyline_home": "-135",
      "moneyline_away": "+110"
     },
@@ -1653,8 +1689,8 @@
      "spread_odds": "-110",
      "total": "139.5",
      "over_odds": "-110",
-     "moneyline_home": "-130",
-     "moneyline_away": "+110"
+     "moneyline_home": "-125",
+     "moneyline_away": "+105"
     },
     {
      "book": "Bally Bet",
@@ -1681,12 +1717,12 @@
     {
      "source": "Action Network",
      "market": "moneyline",
-     "home_tickets": "84%",
-     "home_money": "81%"
+     "home_tickets": "85%",
+     "home_money": "77%"
     }
    ],
    "status": "books split",
-   "note": "books differ by 1 on the spread (limit under 1); books differ by 2 on the total (limit under 1); books differ on the spread by 1 point; books differ on the total by 2 points",
+   "note": "books differ by 1 on the spread (limit under 1); books differ by 1 on the total (limit under 1); books differ on the spread by 1 point; books differ on the total by 1 point",
    "reference_lines": [
     {
      "book": "Bovada",
@@ -1696,8 +1732,8 @@
      "total": "139.5",
      "over_odds": "-105",
      "under_odds": "-115",
-     "moneyline_home": "-130",
-     "moneyline_away": "+110",
+     "moneyline_home": "-125",
+     "moneyline_away": "+105",
      "spread_other_odds": "-110"
     }
    ],
@@ -1821,7 +1857,7 @@
      "source": "Action Network",
      "market": "moneyline",
      "home_tickets": "96%",
-     "home_money": "84%"
+     "home_money": "79%"
     },
     {
      "source": "ScoresAndOdds",
@@ -1895,9 +1931,9 @@
      "book": "BetRivers",
      "via": "Action Network",
      "spread": "Anaheim Ducks +1.5",
-     "spread_odds": "-200",
+     "spread_odds": "-205",
      "total": "6.5",
-     "over_odds": "-130",
+     "over_odds": "-136",
      "moneyline_home": "+123",
      "moneyline_away": "-143"
     },
@@ -1918,8 +1954,8 @@
      "spread_odds": "-200",
      "total": "6.5",
      "over_odds": "-128",
-     "moneyline_home": "+122",
-     "moneyline_away": "-144"
+     "moneyline_home": "+120",
+     "moneyline_away": "-140"
     },
     {
      "book": "Caesars",
@@ -1945,9 +1981,9 @@
      "book": "Bally Bet",
      "via": "Action Network",
      "spread": "Anaheim Ducks +1.5",
-     "spread_odds": "-200",
+     "spread_odds": "-205",
      "total": "6.5",
-     "over_odds": "-130",
+     "over_odds": "-136",
      "moneyline_home": "+123",
      "moneyline_away": "-143"
     },
@@ -1955,7 +1991,7 @@
      "book": "Hard Rock",
      "via": "Action Network",
      "spread": "Anaheim Ducks +1.5",
-     "spread_odds": "-185",
+     "spread_odds": "-210",
      "total": "6.5",
      "over_odds": "-130",
      "moneyline_home": "+120",
@@ -1966,20 +2002,20 @@
     {
      "source": "Action Network",
      "market": "spread",
-     "home_tickets": "45%",
+     "home_tickets": "41%",
      "home_money": "30%"
     },
     {
      "source": "Action Network",
      "market": "moneyline",
      "home_tickets": "14%",
-     "home_money": "10%"
+     "home_money": "12%"
     },
     {
      "source": "ScoresAndOdds",
      "market": "moneyline",
-     "home_tickets": "13%",
-     "home_money": "11%"
+     "home_tickets": "14%",
+     "home_money": "12%"
     }
    ],
    "status": "agree",
@@ -2026,8 +2062,8 @@
     {
      "book": "DraftKings",
      "via": "Action Network",
-     "spread": "San Jose Sharks +1.5",
-     "spread_odds": "-290",
+     "spread": "San Jose Sharks -1.5",
+     "spread_odds": "+225",
      "total": "6.5",
      "over_odds": "+105",
      "moneyline_home": "-108",
@@ -2047,17 +2083,17 @@
      "book": "BetRivers",
      "via": "Action Network",
      "spread": "San Jose Sharks -1.5",
-     "spread_odds": "+215",
+     "spread_odds": "+220",
      "total": "6.5",
-     "over_odds": "-103",
-     "moneyline_home": "-114",
-     "moneyline_away": "-105"
+     "over_odds": "-104",
+     "moneyline_home": "-112",
+     "moneyline_away": "-107"
     },
     {
      "book": "BetMGM",
      "via": "Action Network",
-     "spread": "San Jose Sharks +1.5",
-     "spread_odds": "-275",
+     "spread": "San Jose Sharks -1.5",
+     "spread_odds": "+200",
      "total": "6",
      "over_odds": "-120",
      "moneyline_home": "-110",
@@ -2066,8 +2102,8 @@
     {
      "book": "bet365",
      "via": "Action Network",
-     "spread": "San Jose Sharks -1.5",
-     "spread_odds": "+200",
+     "spread": "San Jose Sharks +1.5",
+     "spread_odds": "-265",
      "total": "6.5",
      "over_odds": "+105",
      "moneyline_home": "-109",
@@ -2090,8 +2126,8 @@
      "spread_odds": "+220",
      "total": "6.5",
      "over_odds": "+105",
-     "moneyline_home": "-110",
-     "moneyline_away": "-110"
+     "moneyline_home": "-115",
+     "moneyline_away": "-105"
     },
     {
      "book": "Bally Bet",
@@ -2099,9 +2135,9 @@
      "spread": "San Jose Sharks -1.5",
      "spread_odds": "+220",
      "total": "6.5",
-     "over_odds": "-103",
-     "moneyline_home": "-110",
-     "moneyline_away": "-108"
+     "over_odds": "-104",
+     "moneyline_home": "-112",
+     "moneyline_away": "-107"
     },
     {
      "book": "Hard Rock",
@@ -2110,28 +2146,28 @@
      "spread_odds": "+180",
      "total": "6.5",
      "over_odds": "+105",
-     "moneyline_home": "-115",
-     "moneyline_away": "-105"
+     "moneyline_home": "-110",
+     "moneyline_away": "-110"
     }
    ],
    "public": [
     {
      "source": "Action Network",
      "market": "spread",
-     "home_tickets": "60%",
-     "home_money": "69%"
+     "home_tickets": "64%",
+     "home_money": "74%"
     },
     {
      "source": "Action Network",
      "market": "moneyline",
-     "home_tickets": "66%",
-     "home_money": "56%"
+     "home_tickets": "69%",
+     "home_money": "64%"
     },
     {
      "source": "ScoresAndOdds",
      "market": "moneyline",
-     "home_tickets": "62%",
-     "home_money": "73%"
+     "home_tickets": "69%",
+     "home_money": "64%"
     }
    ],
    "status": "books split",
@@ -2189,9 +2225,9 @@
      "book": "FanDuel",
      "via": "FanDuel direct",
      "spread": "Washington Wizards +12.5",
-     "spread_odds": "-112",
+     "spread_odds": "-106",
      "total": "217.5",
-     "over_odds": "-110",
+     "over_odds": "-114",
      "moneyline_home": "+570",
      "moneyline_away": "-820"
     },
@@ -2199,10 +2235,10 @@
      "book": "BetRivers",
      "via": "Action Network",
      "spread": "Washington Wizards +12.5",
-     "spread_odds": "-115",
+     "spread_odds": "-112",
      "total": "218.5",
      "over_odds": "-108",
-     "moneyline_home": "+525",
+     "moneyline_home": "+540",
      "moneyline_away": "-835"
     },
     {
@@ -2211,7 +2247,7 @@
      "spread": "Washington Wizards +12.5",
      "spread_odds": "-108",
      "total": "217.5",
-     "over_odds": "-110",
+     "over_odds": "-112",
      "moneyline_home": "",
      "moneyline_away": ""
     },
@@ -2219,9 +2255,9 @@
      "book": "bet365",
      "via": "Action Network",
      "spread": "Washington Wizards +12.5",
-     "spread_odds": "-111",
+     "spread_odds": "-108",
      "total": "217.5",
-     "over_odds": "-111",
+     "over_odds": "-113",
      "moneyline_home": "+550",
      "moneyline_away": "-800"
     },
@@ -2249,11 +2285,11 @@
      "book": "Bally Bet",
      "via": "Action Network",
      "spread": "Washington Wizards +12.5",
-     "spread_odds": "-115",
+     "spread_odds": "-112",
      "total": "218.5",
      "over_odds": "-108",
-     "moneyline_home": "+525",
-     "moneyline_away": "-770"
+     "moneyline_home": "+540",
+     "moneyline_away": "-835"
     },
     {
      "book": "Hard Rock",
@@ -2262,22 +2298,22 @@
      "spread_odds": "-110",
      "total": "217.5",
      "over_odds": "-110",
-     "moneyline_home": "+475",
-     "moneyline_away": "-650"
+     "moneyline_home": "+550",
+     "moneyline_away": "-800"
     }
    ],
    "public": [
     {
      "source": "Action Network",
      "market": "spread",
-     "home_tickets": "23%",
-     "home_money": "20%"
+     "home_tickets": "22%",
+     "home_money": "24%"
     },
     {
      "source": "Action Network",
      "market": "moneyline",
      "home_tickets": "4%",
-     "home_money": "5%"
+     "home_money": "4%"
     }
    ],
    "status": "books split",
@@ -2302,119 +2338,119 @@
    "sport": "NCAAB",
    "game": "Charleston Southern Buccaneers at Longwood Lancers",
    "tip_time": "2027-01-01T14:00-08:00",
-   "consensus_spread": "Longwood Lancers -5.5",
-   "consensus_total": "163.5",
-   "spread_range": "1",
-   "total_range": "3",
+   "consensus_spread": "Longwood Lancers -3.5",
+   "consensus_total": "161.5",
+   "spread_range": "3",
+   "total_range": "4",
    "books_quoted": "9",
    "lines": [
     {
      "book": "DraftKings",
      "via": "Action Network",
-     "spread": "Longwood Lancers -5.5",
-     "spread_odds": "-111",
-     "total": "163.5",
-     "over_odds": "-108",
-     "moneyline_home": "-220",
-     "moneyline_away": "+180"
+     "spread": "Longwood Lancers -3.5",
+     "spread_odds": "-103",
+     "total": "161.5",
+     "over_odds": "-112",
+     "moneyline_home": "-170",
+     "moneyline_away": "+141"
     },
     {
      "book": "FanDuel",
      "via": "FanDuel direct",
-     "spread": "Longwood Lancers -5.5",
+     "spread": "Longwood Lancers -3.5",
      "spread_odds": "-110",
-     "total": "162.5",
+     "total": "161.5",
      "over_odds": "-110",
-     "moneyline_home": "-220",
-     "moneyline_away": "+184"
+     "moneyline_home": "-166",
+     "moneyline_away": "+138"
     },
     {
      "book": "BetRivers",
      "via": "Action Network",
-     "spread": "Longwood Lancers -4.5",
-     "spread_odds": "-122",
-     "total": "165.5",
-     "over_odds": "+102",
-     "moneyline_home": "-235",
-     "moneyline_away": "+185"
+     "spread": "Longwood Lancers -5.5",
+     "spread_odds": "+132",
+     "total": "163.5",
+     "over_odds": "-109",
+     "moneyline_home": "-167",
+     "moneyline_away": "+135"
     },
     {
      "book": "BetMGM",
      "via": "Action Network",
-     "spread": "Longwood Lancers -5.5",
-     "spread_odds": "-110",
-     "total": "163.5",
+     "spread": "Longwood Lancers -2.5",
+     "spread_odds": "-118",
+     "total": "161.5",
      "over_odds": "-110",
-     "moneyline_home": "-225",
-     "moneyline_away": "+185"
+     "moneyline_home": "-160",
+     "moneyline_away": "+135"
     },
     {
      "book": "bet365",
      "via": "Action Network",
-     "spread": "Longwood Lancers -5.5",
-     "spread_odds": "-110",
-     "total": "163.5",
+     "spread": "Longwood Lancers -3.5",
+     "spread_odds": "-105",
+     "total": "161.5",
      "over_odds": "-110",
-     "moneyline_home": "-220",
-     "moneyline_away": "+180"
+     "moneyline_home": "-165",
+     "moneyline_away": "+140"
     },
     {
      "book": "Caesars",
      "via": "Action Network",
-     "spread": "Longwood Lancers -5.5",
+     "spread": "Longwood Lancers -3.5",
      "spread_odds": "-110",
-     "total": "163.5",
+     "total": "161.5",
      "over_odds": "-110",
-     "moneyline_home": "-225",
-     "moneyline_away": "+185"
+     "moneyline_home": "-165",
+     "moneyline_away": "+140"
     },
     {
      "book": "Fanatics",
      "via": "Action Network",
-     "spread": "",
-     "spread_odds": "",
-     "total": "164.5",
-     "over_odds": "-115",
-     "moneyline_home": "",
-     "moneyline_away": ""
+     "spread": "Longwood Lancers -3.5",
+     "spread_odds": "-105",
+     "total": "161.5",
+     "over_odds": "-110",
+     "moneyline_home": "-170",
+     "moneyline_away": "+140"
     },
     {
      "book": "Bally Bet",
      "via": "Action Network",
-     "spread": "Longwood Lancers -4.5",
-     "spread_odds": "-122",
-     "total": "165.5",
-     "over_odds": "+104",
-     "moneyline_home": "-235",
-     "moneyline_away": "+185"
+     "spread": "Longwood Lancers -5.5",
+     "spread_odds": "+132",
+     "total": "163.5",
+     "over_odds": "-108",
+     "moneyline_home": "-167",
+     "moneyline_away": "+135"
     },
     {
      "book": "Hard Rock",
      "via": "Action Network",
-     "spread": "Longwood Lancers -4.5",
-     "spread_odds": "-120",
+     "spread": "Longwood Lancers -5.5",
+     "spread_odds": "+130",
      "total": "165.5",
      "over_odds": "+105",
-     "moneyline_home": "-230",
-     "moneyline_away": "+185"
+     "moneyline_home": "-165",
+     "moneyline_away": "+135"
     }
    ],
    "public": [
     {
      "source": "Action Network",
      "market": "moneyline",
-     "home_tickets": "94%",
-     "home_money": "98%"
+     "home_tickets": "95%",
+     "home_money": "99%"
     },
     {
      "source": "ScoresAndOdds",
      "market": "moneyline",
-     "home_tickets": "94%",
-     "home_money": "98%"
+     "home_tickets": "95%",
+     "home_money": "99%"
     }
    ],
-   "status": "books split",
-   "note": "books off the consensus: BetRivers 165.5, Bally Bet 165.5, Hard Rock 165.5; books differ by 1 on the spread (limit under 1); books differ by 3 on the total (limit under 1); books differ on the spread by 1 point; books differ on the total by 3 points",
+   "status": "source conflict",
+   "note": "books off the consensus: BetRivers -5.5, BetRivers 163.5, Bally Bet -5.5, Bally Bet 163.5, Hard Rock -5.5, Hard Rock 165.5; books differ by 3 on the spread (limit under 1); books differ by 4 on the total (limit under 1); DraftKings spread: -3.5 on Action Network vs -2.5 on ESPN; books differ on the spread by 3 points; books differ on the total by 4 points",
    "reference_lines": [
     {
      "book": "Bovada",
@@ -2465,11 +2501,11 @@
      "book": "BetRivers",
      "via": "Action Network",
      "spread": "Belmont Bruins -1.5",
-     "spread_odds": "+100",
+     "spread_odds": "+104",
      "total": "136.5",
-     "over_odds": "-112",
-     "moneyline_home": "-114",
-     "moneyline_away": "-109"
+     "over_odds": "-110",
+     "moneyline_home": "-109",
+     "moneyline_away": "-113"
     },
     {
      "book": "BetMGM",
@@ -2505,17 +2541,17 @@
      "book": "Bally Bet",
      "via": "Action Network",
      "spread": "Belmont Bruins -1.5",
-     "spread_odds": "+100",
+     "spread_odds": "+105",
      "total": "136.5",
-     "over_odds": "-110",
-     "moneyline_home": "-113",
-     "moneyline_away": "-108"
+     "over_odds": "-109",
+     "moneyline_home": "-109",
+     "moneyline_away": "-112"
     },
     {
      "book": "Hard Rock",
      "via": "Action Network",
      "spread": "Belmont Bruins -1.5",
-     "spread_odds": "+100",
+     "spread_odds": "+105",
      "total": "136.5",
      "over_odds": "-110",
      "moneyline_home": "-110",
@@ -2576,9 +2612,9 @@
      "book": "BetRivers",
      "via": "Action Network",
      "spread": "Pittsburgh Penguins +1.5",
-     "spread_odds": "-143",
+     "spread_odds": "-141",
      "total": "6.5",
-     "over_odds": "-114",
+     "over_odds": "-109",
      "moneyline_home": "+175",
      "moneyline_away": "-210"
     },
@@ -2609,18 +2645,18 @@
      "spread_odds": "",
      "total": "6.5",
      "over_odds": "-108",
-     "moneyline_home": "+164",
-     "moneyline_away": "-197"
+     "moneyline_home": "+170",
+     "moneyline_away": "-205"
     },
     {
      "book": "Fanatics",
      "via": "Action Network",
      "spread": "Pittsburgh Penguins +1.5",
-     "spread_odds": "-150",
+     "spread_odds": "-145",
      "total": "6.5",
      "over_odds": "-110",
-     "moneyline_home": "+165",
-     "moneyline_away": "-200"
+     "moneyline_home": "+170",
+     "moneyline_away": "-205"
     },
     {
      "book": "Bally Bet",
@@ -2628,7 +2664,7 @@
      "spread": "Pittsburgh Penguins +1.5",
      "spread_odds": "-143",
      "total": "6.5",
-     "over_odds": "-114",
+     "over_odds": "-109",
      "moneyline_home": "+175",
      "moneyline_away": "-210"
     },
@@ -2647,8 +2683,8 @@
     {
      "source": "Action Network",
      "market": "spread",
-     "home_tickets": "34%",
-     "home_money": "10%"
+     "home_tickets": "31%",
+     "home_money": "7%"
     },
     {
      "source": "Action Network",
@@ -2700,7 +2736,7 @@
    "tip_time": "2027-01-01T16:00-08:00",
    "consensus_spread": "Rider Broncs +9.5",
    "consensus_total": "139.5",
-   "spread_range": "2",
+   "spread_range": "0.5",
    "total_range": "0.5",
    "books_quoted": "8",
    "lines": [
@@ -2727,12 +2763,12 @@
     {
      "book": "BetRivers",
      "via": "Action Network",
-     "spread": "Rider Broncs +7.5",
-     "spread_odds": "+110",
+     "spread": "Rider Broncs +9.5",
+     "spread_odds": "-110",
      "total": "139.5",
-     "over_odds": "-110",
-     "moneyline_home": "+370",
-     "moneyline_away": "-530"
+     "over_odds": "-109",
+     "moneyline_home": "+390",
+     "moneyline_away": "-560"
     },
     {
      "book": "BetMGM",
@@ -2747,7 +2783,7 @@
     {
      "book": "Caesars",
      "via": "Action Network",
-     "spread": "Rider Broncs +9.5",
+     "spread": "Rider Broncs +9",
      "spread_odds": "-110",
      "total": "139.5",
      "over_odds": "-110",
@@ -2767,22 +2803,22 @@
     {
      "book": "Bally Bet",
      "via": "Action Network",
-     "spread": "Rider Broncs +7.5",
-     "spread_odds": "+110",
+     "spread": "Rider Broncs +9.5",
+     "spread_odds": "-109",
      "total": "139.5",
-     "over_odds": "-109",
-     "moneyline_home": "+370",
-     "moneyline_away": "-500"
+     "over_odds": "-108",
+     "moneyline_home": "+390",
+     "moneyline_away": "-560"
     },
     {
      "book": "Hard Rock",
      "via": "Action Network",
-     "spread": "Rider Broncs +7.5",
-     "spread_odds": "+110",
+     "spread": "Rider Broncs +9.5",
+     "spread_odds": "-110",
      "total": "139.5",
      "over_odds": "-110",
-     "moneyline_home": "+375",
-     "moneyline_away": "-500"
+     "moneyline_home": "+400",
+     "moneyline_away": "-600"
     }
    ],
    "public": [
@@ -2790,17 +2826,17 @@
      "source": "Action Network",
      "market": "moneyline",
      "home_tickets": "3%",
-     "home_money": "4%"
+     "home_money": "7%"
     },
     {
      "source": "ScoresAndOdds",
      "market": "moneyline",
      "home_tickets": "3%",
-     "home_money": "4%"
+     "home_money": "7%"
     }
    ],
-   "status": "books split",
-   "note": "books off the consensus: BetRivers 7.5, Bally Bet 7.5, Hard Rock 7.5; books differ by 2 on the spread (limit under 1); books differ on the spread by 2 points",
+   "status": "agree",
+   "note": "Caesars spread Rider Broncs +9 vs consensus Rider Broncs +9.5",
    "reference_lines": [
     {
      "book": "Pinnacle",
@@ -2886,9 +2922,9 @@
      "spread": "Toronto Raptors -8.5",
      "spread_odds": "-110",
      "total": "217.5",
-     "over_odds": "-110",
-     "moneyline_home": "-330",
-     "moneyline_away": "+265"
+     "over_odds": "-109",
+     "moneyline_home": "-340",
+     "moneyline_away": "+270"
     },
     {
      "book": "Caesars",
@@ -2907,8 +2943,8 @@
      "spread_odds": "-110",
      "total": "217.5",
      "over_odds": "-110",
-     "moneyline_home": "-340",
-     "moneyline_away": "+265"
+     "moneyline_home": "-330",
+     "moneyline_away": "+260"
     },
     {
      "book": "Bally Bet",
@@ -2935,14 +2971,14 @@
     {
      "source": "Action Network",
      "market": "spread",
-     "home_tickets": "56%",
-     "home_money": "59%"
+     "home_tickets": "55%",
+     "home_money": "60%"
     },
     {
      "source": "Action Network",
      "market": "moneyline",
      "home_tickets": "91%",
-     "home_money": "88%"
+     "home_money": "87%"
     }
    ],
    "status": "books split",
@@ -2954,10 +2990,10 @@
    "sport": "NBA",
    "game": "Orlando Magic at Detroit Pistons",
    "tip_time": "2027-01-01T16:30-08:00",
-   "consensus_spread": "Detroit Pistons -6.5",
-   "consensus_total": "209.5",
+   "consensus_spread": "Detroit Pistons -7.5",
+   "consensus_total": "210.5",
    "spread_range": "1",
-   "total_range": "1",
+   "total_range": "2",
    "books_quoted": "9",
    "lines": [
     {
@@ -2965,17 +3001,17 @@
      "via": "Action Network",
      "spread": "Detroit Pistons -7.5",
      "spread_odds": "-105",
-     "total": "210.5",
-     "over_odds": "-110",
-     "moneyline_home": "-239",
-     "moneyline_away": "+197"
+     "total": "211.5",
+     "over_odds": "-108",
+     "moneyline_home": "-246",
+     "moneyline_away": "+203"
     },
     {
      "book": "FanDuel",
      "via": "FanDuel direct",
      "spread": "Detroit Pistons -6.5",
      "spread_odds": "-114",
-     "total": "209.5",
+     "total": "210.5",
      "over_odds": "-110",
      "moneyline_home": "-260",
      "moneyline_away": "+215"
@@ -2984,11 +3020,11 @@
      "book": "BetRivers",
      "via": "Action Network",
      "spread": "Detroit Pistons -6.5",
-     "spread_odds": "-112",
+     "spread_odds": "-108",
      "total": "209.5",
-     "over_odds": "-108",
+     "over_odds": "-107",
      "moneyline_home": "-265",
-     "moneyline_away": "+205"
+     "moneyline_away": "+210"
     },
     {
      "book": "BetMGM",
@@ -2996,7 +3032,7 @@
      "spread": "Detroit Pistons -7.5",
      "spread_odds": "-105",
      "total": "210.5",
-     "over_odds": "-108",
+     "over_odds": "-110",
      "moneyline_home": "",
      "moneyline_away": ""
     },
@@ -3004,29 +3040,29 @@
      "book": "bet365",
      "via": "Action Network",
      "spread": "Detroit Pistons -6.5",
-     "spread_odds": "-114",
-     "total": "209.5",
+     "spread_odds": "-118",
+     "total": "210.5",
      "over_odds": "-110",
-     "moneyline_home": "-245",
-     "moneyline_away": "+200"
+     "moneyline_home": "-250",
+     "moneyline_away": "+205"
     },
     {
      "book": "Caesars",
      "via": "Action Network",
-     "spread": "Detroit Pistons -6.5",
-     "spread_odds": "-115",
+     "spread": "Detroit Pistons -7.5",
+     "spread_odds": "-103",
      "total": "210.5",
      "over_odds": "-109",
      "moneyline_home": "-250",
-     "moneyline_away": "+200"
+     "moneyline_away": "+205"
     },
     {
      "book": "Fanatics",
      "via": "Action Network",
      "spread": "Detroit Pistons -7",
      "spread_odds": "-110",
-     "total": "210",
-     "over_odds": "-110",
+     "total": "210.5",
+     "over_odds": "-115",
      "moneyline_home": "-245",
      "moneyline_away": "+200"
     },
@@ -3034,11 +3070,11 @@
      "book": "Bally Bet",
      "via": "Action Network",
      "spread": "Detroit Pistons -6.5",
-     "spread_odds": "-112",
+     "spread_odds": "-108",
      "total": "209.5",
-     "over_odds": "-108",
-     "moneyline_home": "-250",
-     "moneyline_away": "+205"
+     "over_odds": "-107",
+     "moneyline_home": "-265",
+     "moneyline_away": "+210"
     },
     {
      "book": "Hard Rock",
@@ -3055,18 +3091,18 @@
     {
      "source": "Action Network",
      "market": "spread",
-     "home_tickets": "53%",
-     "home_money": "55%"
+     "home_tickets": "55%",
+     "home_money": "56%"
     },
     {
      "source": "Action Network",
      "market": "moneyline",
      "home_tickets": "85%",
-     "home_money": "49%"
+     "home_money": "53%"
     }
    ],
-   "status": "books split",
-   "note": "books differ by 1 on the spread (limit under 1); books differ by 1 on the total (limit under 1); Caesars total 210.5 vs consensus 209.5; books differ on the spread by 1 point; books differ on the total by 1 point",
+   "status": "source conflict",
+   "note": "books differ by 1 on the spread (limit under 1); books differ by 2 on the total (limit under 1); FanDuel total: 209.5 on Action Network vs 210.5 on FanDuel direct; books differ on the spread by 1 point; books differ on the total by 2 points",
    "reference_lines": [
     {
      "book": "Bovada",
@@ -3090,7 +3126,7 @@
    "consensus_spread": "Milwaukee Bucks +11.5",
    "consensus_total": "226.5",
    "spread_range": "1",
-   "total_range": "1",
+   "total_range": "0",
    "books_quoted": "9",
    "lines": [
     {
@@ -3117,11 +3153,11 @@
      "book": "BetRivers",
      "via": "Action Network",
      "spread": "Milwaukee Bucks +10.5",
-     "spread_odds": "-104",
-     "total": "225.5",
-     "over_odds": "-110",
-     "moneyline_home": "+370",
-     "moneyline_away": "-530"
+     "spread_odds": "-106",
+     "total": "226.5",
+     "over_odds": "-109",
+     "moneyline_home": "+390",
+     "moneyline_away": "-560"
     },
     {
      "book": "BetMGM",
@@ -3167,11 +3203,11 @@
      "book": "Bally Bet",
      "via": "Action Network",
      "spread": "Milwaukee Bucks +10.5",
-     "spread_odds": "-105",
-     "total": "225.5",
-     "over_odds": "-110",
-     "moneyline_home": "+370",
-     "moneyline_away": "-530"
+     "spread_odds": "-106",
+     "total": "226.5",
+     "over_odds": "-109",
+     "moneyline_home": "+400",
+     "moneyline_away": "-560"
     },
     {
      "book": "Hard Rock",
@@ -3199,7 +3235,7 @@
     }
    ],
    "status": "books split",
-   "note": "books differ by 1 on the spread (limit under 1); books differ by 1 on the total (limit under 1); books differ on the spread by 1 point; books differ on the total by 1 point",
+   "note": "books differ by 1 on the spread (limit under 1); books differ on the spread by 1 point",
    "reference_lines": [
     {
      "book": "Bovada",
@@ -3260,9 +3296,9 @@
      "book": "BetMGM",
      "via": "Action Network",
      "spread": "Wake Forest Demon Deacons +3.5",
-     "spread_odds": "-112",
+     "spread_odds": "-110",
      "total": "43.5",
-     "over_odds": "-115",
+     "over_odds": "-112",
      "moneyline_home": "+145",
      "moneyline_away": "-175"
     },
@@ -3312,13 +3348,13 @@
      "source": "Action Network",
      "market": "spread",
      "home_tickets": "69%",
-     "home_money": "48%"
+     "home_money": "47%"
     },
     {
      "source": "Action Network",
      "market": "moneyline",
-     "home_tickets": "18%",
-     "home_money": "19%"
+     "home_tickets": "19%",
+     "home_money": "18%"
     }
    ],
    "status": "agree",
@@ -3388,8 +3424,8 @@
      "spread": "Houston Rockets -14.5",
      "spread_odds": "-115",
      "total": "220.5",
-     "over_odds": "-113",
-     "moneyline_home": "-1115",
+     "over_odds": "-115",
+     "moneyline_home": "-1250",
      "moneyline_away": "+650"
     },
     {
@@ -3406,7 +3442,7 @@
      "book": "bet365",
      "via": "Action Network",
      "spread": "Houston Rockets -14.5",
-     "spread_odds": "-110",
+     "spread_odds": "-111",
      "total": "220.5",
      "over_odds": "-111",
      "moneyline_home": "-900",
@@ -3438,7 +3474,7 @@
      "spread": "Houston Rockets -14.5",
      "spread_odds": "-115",
      "total": "220.5",
-     "over_odds": "-113",
+     "over_odds": "-115",
      "moneyline_home": "-1115",
      "moneyline_away": "+650"
     },
@@ -3457,13 +3493,13 @@
     {
      "source": "Action Network",
      "market": "spread",
-     "home_tickets": "20%",
-     "home_money": "16%"
+     "home_tickets": "22%",
+     "home_money": "21%"
     },
     {
      "source": "Action Network",
      "market": "moneyline",
-     "home_tickets": "74%",
+     "home_tickets": "76%",
      "home_money": "32%"
     }
    ],
@@ -3476,10 +3512,10 @@
      "spread": "Houston Rockets -15",
      "spread_odds": "+102",
      "total": "221",
-     "over_odds": "-107",
-     "under_odds": "-107",
-     "moneyline_home": "-808",
-     "moneyline_away": "+572",
+     "over_odds": "-109",
+     "under_odds": "-105",
+     "moneyline_home": "-806",
+     "moneyline_away": "+571",
      "spread_other_odds": "-115"
     },
     {
@@ -3533,8 +3569,8 @@
      "spread": "Utah Jazz +8.5",
      "spread_odds": "-114",
      "total": "225.5",
-     "over_odds": "-110",
-     "moneyline_home": "+265",
+     "over_odds": "-113",
+     "moneyline_home": "+270",
      "moneyline_away": "-360"
     },
     {
@@ -3571,7 +3607,7 @@
      "book": "Fanatics",
      "via": "Action Network",
      "spread": "Utah Jazz +8.5",
-     "spread_odds": "-110",
+     "spread_odds": "-105",
      "total": "225.5",
      "over_odds": "-110",
      "moneyline_home": "+275",
@@ -3583,9 +3619,9 @@
      "spread": "Utah Jazz +8.5",
      "spread_odds": "-114",
      "total": "225.5",
-     "over_odds": "-110",
-     "moneyline_home": "+265",
-     "moneyline_away": "-345"
+     "over_odds": "-113",
+     "moneyline_home": "+275",
+     "moneyline_away": "-360"
     },
     {
      "book": "Hard Rock",
@@ -3602,14 +3638,14 @@
     {
      "source": "Action Network",
      "market": "spread",
-     "home_tickets": "19%",
-     "home_money": "25%"
+     "home_tickets": "21%",
+     "home_money": "23%"
     },
     {
      "source": "Action Network",
      "market": "moneyline",
      "home_tickets": "4%",
-     "home_money": "2%"
+     "home_money": "3%"
     }
    ],
    "status": "books split",
@@ -3881,8 +3917,8 @@
     {
      "source": "Action Network",
      "market": "spread",
-     "home_tickets": "26%",
-     "home_money": "15%"
+     "home_tickets": "25%",
+     "home_money": "14%"
     },
     {
      "source": "Action Network",
@@ -4967,7 +5003,7 @@
     {
      "source": "Action Network",
      "market": "spread",
-     "home_tickets": "46%",
+     "home_tickets": "45%",
      "home_money": "16%"
     },
     {
@@ -5542,7 +5578,7 @@
      "source": "Action Network",
      "market": "spread",
      "home_tickets": "58%",
-     "home_money": "74%"
+     "home_money": "75%"
     },
     {
      "source": "Action Network",
@@ -5605,8 +5641,8 @@
      "spread_odds": "-110",
      "total": "43.5",
      "over_odds": "-107",
-     "moneyline_home": "-314",
-     "moneyline_away": "+255"
+     "moneyline_home": "-296",
+     "moneyline_away": "+241"
     },
     {
      "book": "FanDuel",
@@ -5622,11 +5658,11 @@
      "book": "BetRivers",
      "via": "Action Network",
      "spread": "Jacksonville Jaguars -7.5",
-     "spread_odds": "+100",
+     "spread_odds": "+110",
      "total": "44.5",
      "over_odds": "-103",
-     "moneyline_home": "-345",
-     "moneyline_away": "+270"
+     "moneyline_home": "-315",
+     "moneyline_away": "+245"
     },
     {
      "book": "BetMGM",
@@ -5636,7 +5672,7 @@
      "total": "43.5",
      "over_odds": "-108",
      "moneyline_home": "-300",
-     "moneyline_away": "+250"
+     "moneyline_away": "+240"
     },
     {
      "book": "bet365",
@@ -5672,11 +5708,11 @@
      "book": "Bally Bet",
      "via": "Action Network",
      "spread": "Jacksonville Jaguars -7.5",
-     "spread_odds": "+100",
+     "spread_odds": "+110",
      "total": "44.5",
      "over_odds": "-103",
-     "moneyline_home": "-345",
-     "moneyline_away": "+270"
+     "moneyline_home": "-315",
+     "moneyline_away": "+245"
     },
     {
      "book": "Hard Rock",
@@ -6528,7 +6564,7 @@
     {
      "source": "Action Network",
      "market": "spread",
-     "home_tickets": "65%",
+     "home_tickets": "66%",
      "home_money": "87%"
     },
     {
@@ -6830,8 +6866,8 @@
      "via": "Action Network",
      "spread": "Los Angeles Chargers +7.5",
      "spread_odds": "-117",
-     "total": "44.5",
-     "over_odds": "-102",
+     "total": "43.5",
+     "over_odds": "-123",
      "moneyline_home": "+322",
      "moneyline_away": "-409"
     },
@@ -6912,8 +6948,8 @@
      "spread_odds": "-110",
      "total": "44",
      "over_odds": "-110",
-     "moneyline_home": "+325",
-     "moneyline_away": "-425"
+     "moneyline_home": "+300",
+     "moneyline_away": "-400"
     }
    ],
    "public": [
@@ -6921,7 +6957,7 @@
      "source": "Action Network",
      "market": "spread",
      "home_tickets": "17%",
-     "home_money": "23%"
+     "home_money": "22%"
     },
     {
      "source": "Action Network",

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T10:53:09Z",
+  "updated_at": "2027-01-01T11:37:46Z",
   "moves": [
     {
       "sport": "NCAAF",
@@ -95,7 +95,7 @@
       "to": "6.5",
       "change": "+1 goal toward the over",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Total: 83% of tickets and 86% of money on the over",
+      "public_vs_sharp": "Total: 84% of tickets and 78% of money on the over",
       "model_view": "locksAI total 6.5; it agrees with the move (over side)",
       "play_note": "Playbook (total move, public side): following won 51.3% and fading 48.7% (n=275); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
@@ -164,7 +164,7 @@
       "from": "165.5",
       "to": "161.5",
       "change": "-4 pts toward the under",
-      "why": "sharp-money signal (money % well above tickets % on that side); steam (3 or more books moved together within an hour)",
+      "why": "sharp-money signal (money % well above tickets % on that side)",
       "public_vs_sharp": "Total: 49% of tickets and 39% of money on the over (tickets heavier than money: bigger bettors lean the under)",
       "model_view": "locksAI total 164.2; it is against the move (over side)",
       "play_note": "Playbook (total move, sharp money): following won 52.2% and fading 47.8% (n=406); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
@@ -241,6 +241,20 @@
     },
     {
       "sport": "NCAAB",
+      "game": "Niagara Purple Eagles at Sacred Heart Pioneers",
+      "detected_at": "Jan 1, 3:34 AM PT",
+      "tip_time": "2027-01-01T11:00-08:00",
+      "market": "spread",
+      "from": "Sacred Heart Pioneers -3.5",
+      "to": "Sacred Heart Pioneers -5.5",
+      "change": "-2 pts toward Sacred Heart Pioneers",
+      "why": "sharp-money signal (money % well above tickets % on that side)",
+      "public_vs_sharp": "Spread: 51% of tickets and 35% of money on Niagara Purple Eagles (tickets heavier than money: bigger bettors lean Sacred Heart Pioneers)",
+      "model_view": "locksAI has Sacred Heart Pioneers -4.2 (market -5.5); locksAI is against the move",
+      "play_note": "Playbook (spread move, sharp money): fading at the new number won 52.7% (n=533), a small historical lean to fade. Not a guarantee."
+    },
+    {
+      "sport": "NCAAB",
       "game": "Canisius Golden Griffins at Marist Red Foxes",
       "detected_at": "Dec 31, 11:17 PM PT",
       "tip_time": "2027-01-01T11:00-08:00",
@@ -250,7 +264,7 @@
       "change": "-2 pts toward Marist Red Foxes",
       "why": "sharp-money signal (money % well above tickets % on that side)",
       "public_vs_sharp": "Spread: 56% of tickets and 81% of money on Marist Red Foxes (money heavier than tickets: bigger bettors agree)",
-      "model_view": "locksAI has Marist Red Foxes -10.7 (market -12.5); locksAI is against the move",
+      "model_view": "locksAI has Marist Red Foxes -10.8 (market -12.5); locksAI is against the move",
       "play_note": "Playbook (spread move, sharp money): fading at the new number won 52.7% (n=533), a small historical lean to fade. Not a guarantee."
     },
     {
@@ -264,7 +278,7 @@
       "change": "+2 pts toward Charleston Southern Buccaneers",
       "why": "No clear cause found (no injury or public-money explanation)",
       "public_vs_sharp": "No public split for the spread",
-      "model_view": "locksAI has Longwood Lancers -5.2 (market -3.5); locksAI is against the move",
+      "model_view": "locksAI has Longwood Lancers -5.1 (market -3.5); locksAI is against the move",
       "play_note": "Playbook (spread move, all): following won 48.1% and fading 51.9% (n=2028); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     }
   ],
