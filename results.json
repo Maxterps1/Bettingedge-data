@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T11:51:04Z",
+  "updated_at": "2027-01-01T15:02:13Z",
   "record": {
     "wins": 167,
     "losses": 201,
@@ -3860,35 +3860,35 @@
         "started": "2026-12-22",
         "control": "all other graded NCAAB spread / moneyline plays",
         "rule": "shadow-only (never changes picks or bet size): worth a live trial only if, over 30+ graded plays, its ROI beats the other plays by 2+ points and it beats the close more than 52% of the time",
-        "evidence": "tracked graded plays so far: matched 8 (3-5-0, -2.21 units, -27.7% ROI, beat the close 25%) vs other plays 225 (107-118-0, +7.87 units, +3.5% ROI, beat the close 41%); 17 plays could not be checked (needed line or schedule data missing). Shadow-only, added Dec 22, 2026.",
+        "evidence": "tracked graded plays so far: matched 8 (3-5-0, -2.19 units, -27.3% ROI, beat the close 25%) vs other plays 227 (107-120-0, +5.84 units, +2.6% ROI, beat the close 41%); 15 plays could not be checked (needed line or schedule data missing). Shadow-only, added Dec 22, 2026.",
         "control_rec": {
-          "plays": 225,
+          "plays": 227,
           "wins": 107,
-          "losses": 118,
+          "losses": 120,
           "pushes": 0,
-          "units": "+7.87",
-          "roi": "+3.5%",
+          "units": "+5.84",
+          "roi": "+2.6%",
           "clv_pct": "41%",
-          "clv_plays": 222,
-          "clv_pct_excl_ties": "73%",
+          "clv_plays": 224,
+          "clv_pct_excl_ties": "72%",
           "clv_unchanged": 98,
-          "avg_clv_ev_pct": 0.06,
-          "units_sized": "+12.19",
-          "staked_sized": "154.50"
+          "avg_clv_ev_pct": 0.01,
+          "units_sized": "+11.41",
+          "staked_sized": "155.25"
         },
         "trial_rec": {
           "plays": 8,
           "wins": 3,
           "losses": 5,
           "pushes": 0,
-          "units": "-2.21",
-          "roi": "-27.7%",
+          "units": "-2.19",
+          "roi": "-27.3%",
           "clv_pct": "25%",
           "clv_plays": 8,
           "clv_pct_excl_ties": "67%",
           "clv_unchanged": 5,
-          "avg_clv_ev_pct": -1.64,
-          "units_sized": "-2.22",
+          "avg_clv_ev_pct": -1.47,
+          "units_sized": "-2.20",
           "staked_sized": "8.00"
         },
         "ready_to_graduate": false
@@ -4493,10 +4493,10 @@
         "started": "2026-12-29",
         "control": "current NBA model total without prior-crew referee residual",
         "rule": "tracking only: log crew chief/referee/umpire pre-game and test shrunk expanding O/U residual vs total line over 150+ games",
-        "evidence": "Logged 19 games with official crews from official.nba.com/referee-assignments/; scoring strictly-prior crew O/U residual (shrunk k=10) vs closing total line",
+        "evidence": "Logged 25 games with official crews from official.nba.com/referee-assignments/; scoring strictly-prior crew O/U residual (shrunk k=10) vs closing total line",
         "live_test": {
           "games": 19,
-          "logged": 19,
+          "logged": 25,
           "unique_crews": 17,
           "avg_total_points": 226.7,
           "avg_total_vs_line": 4.13,
@@ -9417,7 +9417,7 @@
     ]
   },
   "clv_scorecard": {
-    "updated_at": "2027-01-01T11:51:13Z",
+    "updated_at": "2027-01-01T15:02:21Z",
     "note": "Point closing-line value of graded locksAI plays (daily picks, bet alerts, flagged plays) vs the Pinnacle close saved before the start; when no Pinnacle close was saved, the play is compared with the consensus closing line. The unified percent headline (unified_clv_pct.including_fallback) is the consensus no-vig close for every daily pick and flagged play, the same figure as results.clv_ev_pct. unified_clv_pct.pinnacle is the Pinnacle-only subset, and unified_clv_pct.consensus_fallback is the consensus subset with no Pinnacle close. Spread and total CLV in points, moneyline CLV in % at the close. Different bet types are not averaged together; overall and by-sport verdicts use each bet type separately. The beat-close rate excluding ties leaves out unchanged lines. Verdicts need at least 30 graded plays with a Pinnacle close; before that: building sample. Judge a model by CLV over 150-300+ plays, not one week's win rate. Saved data only, no Odds API calls.",
     "min_sample": 30,
     "overall": {
@@ -12487,8 +12487,8 @@
       }
     },
     "odds_api_tracking": {
-      "games": 645,
-      "games_with_pinnacle_close": 635,
+      "games": 652,
+      "games_with_pinnacle_close": 642,
       "graded_plays_with_pinnacle_close": 178,
       "avg_clv_ev_pct_vs_pinnacle_close": -0.04,
       "pinnacle_clv_plays": 174,
