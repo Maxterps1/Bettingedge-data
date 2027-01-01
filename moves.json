@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T03:59:46Z",
+  "updated_at": "2027-01-01T05:15:52Z",
   "moves": [
     {
       "sport": "NCAAF",
@@ -11,8 +11,8 @@
       "to": "43.5",
       "change": "-8 pts toward the under",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 61% of tickets and 36% of money on the over (tickets heavier than money: bigger bettors lean the under)",
-      "model_view": "locksAI total 54.0; it is against the move (over side)",
+      "public_vs_sharp": "Total: 62% of tickets and 37% of money on the over (tickets heavier than money: bigger bettors lean the under)",
+      "model_view": "locksAI total 53.9; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     },
     {
@@ -24,10 +24,10 @@
       "from": "5.5",
       "to": "6.5",
       "change": "+1 goal toward the over",
-      "why": "sharp-money signal (money % well above tickets % on that side); public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Total: 75% of tickets and 86% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "why": "public side (most tickets are on the side the line moved toward)",
+      "public_vs_sharp": "Total: 78% of tickets and 87% of money on the over",
       "model_view": "locksAI total 6.5; it agrees with the move (over side)",
-      "play_note": "Playbook (total move, sharp money): fading at the new number won 59.2% (n=49), a small historical lean to fade. Not a guarantee."
+      "play_note": "Playbook (total move, public side): following won 51.3% and fading 48.7% (n=275); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
     {
       "sport": "NHL",
@@ -39,7 +39,7 @@
       "to": "Pittsburgh Penguins 36% win chance (no-vig)",
       "change": "Win chance for Minnesota Wild rose from 53% to 64%",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 93% of tickets and 97% of money on Minnesota Wild",
+      "public_vs_sharp": "Moneyline: 93% of tickets and 98% of money on Minnesota Wild",
       "model_view": "locksAI Pittsburgh Penguins 40% vs market 36%; locksAI is against the move",
       "play_note": "Playbook (moneyline move, public side): won 59.7% straight up; followed side's average closing no-vig chance 61.8%. Not a guarantee."
     },
@@ -53,8 +53,8 @@
       "to": "Houston Rockets -15.5",
       "change": "-2 pts toward Houston Rockets",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Spread: 85% of tickets and 87% of money on Dallas Mavericks",
-      "model_view": "locksAI has Houston Rockets +3.0 (market -15.5); locksAI is against the move",
+      "public_vs_sharp": "Spread: 84% of tickets and 84% of money on Dallas Mavericks",
+      "model_view": "locksAI has Houston Rockets +3.1 (market -15.5); locksAI is against the move",
       "play_note": "Playbook (spread move, reverse line movement): following at the new number won 53.2% (n=201), a small historical lean to follow. Not a guarantee."
     },
     {
@@ -67,7 +67,7 @@
       "to": "220.5",
       "change": "-3 pts toward the under",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 74% of tickets and 50% of money on the over (tickets heavier than money: bigger bettors lean the under)",
+      "public_vs_sharp": "Total: 78% of tickets and 59% of money on the over (tickets heavier than money: bigger bettors lean the under)",
       "model_view": "locksAI total 225.5; it is against the move (over side)",
       "play_note": "Playbook (total move, sharp money): fading at the new number won 54.8% (n=31), a small historical lean to fade. Not a guarantee."
     },
@@ -94,9 +94,9 @@
       "side": "Dallas Mavericks +15.5",
       "open_line": "Houston Rockets -13.5",
       "current_line": "Houston Rockets -15.5",
-      "locksai_line": "Houston Rockets +3.0",
-      "gap": "16.5 pts at the open",
-      "price": "-110",
+      "locksai_line": "Houston Rockets +3.1",
+      "gap": "16.6 pts at the open",
+      "price": "-114",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
@@ -109,7 +109,7 @@
       "current_line": "Notre Dame Fighting Irish -10.5",
       "locksai_line": "Notre Dame Fighting Irish -2.6",
       "gap": "7.9 pts at the open",
-      "price": "-116",
+      "price": "-115",
       "still_available": "yes",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
@@ -135,7 +135,7 @@
       "current_line": "Utah Jazz +7.5",
       "locksai_line": "Utah Jazz +11.1",
       "gap": "5.1 pts at the open",
-      "price": "-108",
+      "price": "-110",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
@@ -146,9 +146,9 @@
       "side": "Washington Wizards +12.5",
       "open_line": "Washington Wizards +12.5",
       "current_line": "Washington Wizards +12.5",
-      "locksai_line": "Washington Wizards +8.5",
-      "gap": "4.0 pts at the open",
-      "price": "-108",
+      "locksai_line": "Washington Wizards +8.3",
+      "gap": "4.2 pts at the open",
+      "price": "-109",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
