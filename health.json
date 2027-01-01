@@ -1,58 +1,58 @@
 {
-  "updated_at": "2027-01-01T22:42:42Z",
+  "updated_at": "2027-01-01T23:50:49Z",
   "sources": [
     {
       "name": "ESPN scoreboards and scores",
       "status": "ok",
-      "last_ok": "Jan 1, 12:57 PM PT",
+      "last_ok": "Jan 1, 3:50 PM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "ESPN injury reports (NBA, NHL, NFL, NCAAF)",
       "status": "ok",
-      "last_ok": "Jan 1, 12:57 PM PT",
+      "last_ok": "Jan 1, 3:50 PM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "ESPN box scores (player minutes)",
       "status": "ok",
-      "last_ok": "Jan 1, 12:57 PM PT",
+      "last_ok": "Jan 1, 3:50 PM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "ESPN game summaries (goalie stats, BPI)",
       "status": "ok",
-      "last_ok": "Jan 1, 12:57 PM PT",
+      "last_ok": "Jan 1, 3:50 PM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "Action Network odds, openers and public splits",
       "status": "ok",
-      "last_ok": "Jan 1, 2:42 PM PT",
+      "last_ok": "Jan 1, 3:50 PM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "Action Network player props page",
       "status": "degraded",
       "last_ok": "Jan 1, 3:37 AM PT",
-      "note": "FanDuel direct is supplying player prop lines (325 lines this run); the Action Network props page did not respond"
+      "note": "FanDuel direct is supplying player prop lines (333 lines this run); the Action Network props page did not respond"
     },
     {
       "name": "Daily Faceoff starting goalies",
       "status": "ok",
-      "last_ok": "Jan 1, 12:57 PM PT",
+      "last_ok": "Jan 1, 3:50 PM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "NHL official API",
       "status": "ok",
-      "last_ok": "Jan 1, 12:57 PM PT",
+      "last_ok": "Jan 1, 3:50 PM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "MoneyPuck expected goals",
       "status": "ok",
-      "last_ok": "Jan 1, 12:57 PM PT",
+      "last_ok": "Jan 1, 3:50 PM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
@@ -65,43 +65,43 @@
     {
       "name": "bettingedge.grok.me public pages",
       "status": "ok",
-      "last_ok": "Jan 1, 12:57 PM PT",
+      "last_ok": "Jan 1, 3:50 PM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "FanDuel Sportsbook direct (lines and props)",
       "status": "ok",
-      "last_ok": "Jan 1, 12:57 PM PT",
+      "last_ok": "Jan 1, 3:50 PM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "NBA official injury report",
       "status": "ok",
-      "last_ok": "Jan 1, 12:57 PM PT",
+      "last_ok": "Jan 1, 3:50 PM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "stats.nba.com (NBA pace and efficiency)",
       "status": "degraded",
-      "last_ok": "Jan 1, 12:57 PM PT",
-      "note": "ESPN fallback active: NBA pace and efficiency computed from ESPN box scores (30 teams, 506 games, latest Dec 31; built Jan 1, 12:57 PM PT) while stats.nba.com is not responding"
+      "last_ok": "Jan 1, 3:50 PM PT",
+      "note": "ESPN fallback active: NBA pace and efficiency computed from ESPN box scores (30 teams, 506 games, latest Dec 31; built Jan 1, 3:50 PM PT) while stats.nba.com is not responding"
     },
     {
       "name": "ScoresAndOdds public splits (cross-check)",
       "status": "ok",
-      "last_ok": "Jan 1, 12:57 PM PT",
+      "last_ok": "Jan 1, 3:50 PM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "Open-Meteo weather and geocoding (football)",
       "status": "ok",
-      "last_ok": "Jan 1, 12:57 PM PT",
+      "last_ok": "Jan 1, 3:50 PM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "ESPN UFC fight cards and results",
       "status": "ok",
-      "last_ok": "Jan 1, 12:57 PM PT",
+      "last_ok": "Jan 1, 3:50 PM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
@@ -113,21 +113,20 @@
     {
       "name": "The Odds API (Pinnacle + US books)",
       "status": "ok",
-      "last_ok": "Dec 31, 3:47 PM PT",
-      "note": "54 games fetched (NBA 5, NCAAB 25, NHL 8, NFL 16); 38 with Pinnacle lines. Free tier: 194 of 500 monthly requests left; budget guard 0/15 credits used today, reserve floor 40"
+      "last_ok": "Jan 1, 3:50 PM PT",
+      "note": "135 games fetched (NBA 8, NCAAB 103, NHL 8, NFL 16); 30 with Pinnacle lines. Free tier: 494 of 500 monthly requests left; budget guard 6/15 credits used today, reserve floor 40"
     },
     {
       "name": "Covers NCAAB injury report",
       "status": "ok",
-      "last_ok": "Jan 1, 12:49 PM PT",
+      "last_ok": "Jan 1, 3:43 PM PT",
       "note": "175 NCAAB injury listings across 95 teams; used as the NCAAB injury report in the player injury adjustment, the injuries feed and the injury check (stale notes dropped when the player has played since); missed-game estimates fill in otherwise"
     },
     {
       "name": "Open-Meteo outdoor weather",
-      "status": "degraded",
-      "last_ok": "Jan 1, 12:52 PM PT",
-      "note": "Using saved data: Open-Meteo was slow; using the last saved copy. Hourly kickoff forecast (wind, gusts, rain, snow, temperature) for outdoor NFL/NCAAF stadiums, 3 h cache; NFL 2 games: 2 outdoor (2 with a kickoff forecast), 0 indoor, 0 with a weather total adjustment; NCAAF 7 games: 5 outdoor (5 with a kickoff forecast), 2 indoor, 3 with a weather total adjustment. Used by the outdoor weather totals trial (live totals, pre-weather control tracked).",
-      "status_label": "Using saved data"
+      "status": "ok",
+      "last_ok": "Jan 1, 3:47 PM PT",
+      "note": "Hourly kickoff forecast (wind, gusts, rain, snow, temperature) for outdoor NFL/NCAAF stadiums, 3 h cache; NFL 2 games: 2 outdoor (2 with a kickoff forecast), 0 indoor, 0 with a weather total adjustment; NCAAF 6 games: 5 outdoor (5 with a kickoff forecast), 1 indoor, 3 with a weather total adjustment. Used by the outdoor weather totals trial (live totals, pre-weather control tracked)."
     },
     {
       "name": "BartTorvik NCAAB player stats",
@@ -144,8 +143,8 @@
     {
       "name": "Near-close Pinnacle snapshots (free public feed)",
       "status": "ok",
-      "last_ok": "Jan 1, 2:20 PM PT",
-      "note": "Last pregame run Jan 1, 2:20 PM PT: {\"merged_back\": 0, \"sports\": {\"nhl\": \"skipped: Pinnacle snapshot under 12 min old\"}}"
+      "last_ok": "Jan 1, 3:10 PM PT",
+      "note": "Last pregame run Jan 1, 3:10 PM PT: {\"merged_back\": 0, \"sports\": {\"ncaab\": \"skipped: Pinnacle snapshot under 12 min old\"}}"
     },
     {
       "name": "Extra Odds API Pinnacle sweeps (Dec 30-31 trial)",
@@ -155,23 +154,23 @@
     }
   ],
   "coverage": {
-    "games_total": 178,
-    "games_with_injury_data": 150,
-    "games_with_opening_line": 67,
-    "games_with_public_split": 46,
-    "games_with_goalie_or_lineup_info": 1,
-    "note": "178 games on the board (today and tomorrow, Pacific). The other counts are how many of those games have each kind of data."
+    "games_total": 174,
+    "games_with_injury_data": 149,
+    "games_with_opening_line": 103,
+    "games_with_public_split": 58,
+    "games_with_goalie_or_lineup_info": 0,
+    "note": "174 games on the board (today and tomorrow, Pacific). The other counts are how many of those games have each kind of data."
   },
   "history": {
     "backtest_games": 11559,
     "seasons": "2025-26 (tuning) and 2026-27 to date (out-of-sample test)",
-    "settled_picks": 369,
-    "settled_moves": 8258
+    "settled_picks": 371,
+    "settled_moves": 8271
   },
   "clv": {
-    "avg": "spreads +0.23 pts (194); totals -0.42 pts (31); moneylines +0.51% (139)",
-    "samples": 364,
-    "note": "Average closing line value by bet type: spreads and totals in points, moneylines in percent. Got a better number than the close on 59% of 229 plays whose line changed; 135 unchanged."
+    "avg": "spreads +0.23 pts (195); totals -0.42 pts (31); moneylines +0.49% (140)",
+    "samples": 366,
+    "note": "Average closing line value by bet type: spreads and totals in points, moneylines in percent. Got a better number than the close on 59% of 230 plays whose line changed; 136 unchanged."
   },
   "changes": [
     {
