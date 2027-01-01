@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T03:11:25Z",
+  "updated_at": "2027-01-01T03:59:46Z",
   "sources": [
     {
       "name": "ESPN scoreboards and scores",
@@ -28,7 +28,7 @@
     {
       "name": "Action Network odds, openers and public splits",
       "status": "ok",
-      "last_ok": "Dec 31, 7:11 PM PT",
+      "last_ok": "Dec 31, 7:59 PM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
@@ -107,7 +107,7 @@
       "name": "KenPom",
       "status": "ok",
       "last_ok": "Dec 31, 6:02 AM PT",
-      "note": "KenPom ratings cached: 365 D-I teams (public ratings table, no login needed); used in the NCAAB rating blend trial (KenPom 35%, BartTorvik 35%, ESPN BPI 15%, Haslametrics 15%); saved copy is 13 hours old"
+      "note": "KenPom ratings cached: 365 D-I teams (public ratings table, no login needed); used in the NCAAB rating blend trial (KenPom 35%, BartTorvik 35%, ESPN BPI 15%, Haslametrics 15%); saved copy is 14 hours old"
     },
     {
       "name": "The Odds API (Pinnacle + US books)",
@@ -131,7 +131,7 @@
       "name": "BartTorvik NCAAB player stats",
       "status": "degraded",
       "last_ok": "Dec 29, 12:53 PM PT",
-      "note": "Using saved data: BartTorvik player stats refused the request; using the last saved copy. 5216 D-I players across 365 teams, 2026-27 season (year 2027), 18 h cache: minutes %, usage and player performance ratings. Used by the college basketball player injuries trial to price injured NCAAB players by replacement value (previous injury adjustment kept as control). Saved copy is 54 h old. Last error: HTTP 403.",
+      "note": "Using saved data: BartTorvik player stats refused the request; using the last saved copy. 5216 D-I players across 365 teams, 2026-27 season (year 2027), 18 h cache: minutes %, usage and player performance ratings. Used by the college basketball player injuries trial to price injured NCAAB players by replacement value (previous injury adjustment kept as control). Saved copy is 55 h old. Last error: HTTP 403.",
       "status_label": "Using saved data"
     },
     {
@@ -149,14 +149,14 @@
     {
       "name": "Extra Odds API Pinnacle sweeps (Dec 30-31 trial)",
       "status": "ok",
-      "last_ok": "Dec 31, 6:37 PM PT",
-      "note": "Last pregame run Dec 31, 6:37 PM PT: {\"note\": \"no boost slot due\", \"ran\": false}"
+      "last_ok": "Dec 31, 7:40 PM PT",
+      "note": "Last pregame run Dec 31, 7:40 PM PT: {\"note\": \"no boost slot due\", \"ran\": false}"
     }
   ],
   "coverage": {
     "games_total": 26,
     "games_with_injury_data": 22,
-    "games_with_opening_line": 21,
+    "games_with_opening_line": 23,
     "games_with_public_split": 17,
     "games_with_goalie_or_lineup_info": 0,
     "note": "26 games on the board (today and tomorrow, Pacific). The other counts are how many of those games have each kind of data."
