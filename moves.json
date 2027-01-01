@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T15:10:06Z",
+  "updated_at": "2027-01-01T15:53:38Z",
   "moves": [
     {
       "sport": "NCAAF",
@@ -11,7 +11,7 @@
       "to": "Louisiana Tech Bulldogs +11.5",
       "change": "+15 pts toward Memphis Tigers",
       "why": "sharp-money signal (money % well above tickets % on that side)",
-      "public_vs_sharp": "Spread: 55% of tickets and 84% of money on Memphis Tigers (money heavier than tickets: bigger bettors agree)",
+      "public_vs_sharp": "Spread: 56% of tickets and 84% of money on Memphis Tigers (money heavier than tickets: bigger bettors agree)",
       "model_view": "locksAI has Louisiana Tech Bulldogs +0.9 (market +11.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     },
@@ -25,7 +25,7 @@
       "to": "Louisiana Tech Bulldogs 22% win chance (no-vig)",
       "change": "Win chance for Memphis Tigers rose from 41% to 78%",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 96% of tickets and 83% of money on Memphis Tigers (tickets heavier than money: bigger bettors lean Louisiana Tech Bulldogs)",
+      "public_vs_sharp": "Moneyline: 96% of tickets and 85% of money on Memphis Tigers (tickets heavier than money: bigger bettors lean Louisiana Tech Bulldogs)",
       "model_view": "locksAI Louisiana Tech Bulldogs 47% vs market 22%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     },
@@ -81,7 +81,7 @@
       "to": "44.5",
       "change": "-7 pts toward the under",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 65% of tickets and 47% of money on the over (tickets heavier than money: bigger bettors lean the under)",
+      "public_vs_sharp": "Total: 65% of tickets and 50% of money on the over (tickets heavier than money: bigger bettors lean the under)",
       "model_view": "locksAI total 53.8; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     },
@@ -95,9 +95,23 @@
       "to": "6.5",
       "change": "+1 goal toward the over",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Total: 82% of tickets and 84% of money on the over",
+      "public_vs_sharp": "Total: 82% of tickets and 79% of money on the over",
       "model_view": "locksAI total 6.5; it agrees with the move (over side)",
       "play_note": "Playbook (total move, public side): following won 51.3% and fading 48.7% (n=275); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
+    },
+    {
+      "sport": "NBA",
+      "game": "Dallas Mavericks at Houston Rockets",
+      "detected_at": "Jan 1, 5:59 AM PT",
+      "tip_time": "2027-01-01T17:30-08:00",
+      "market": "moneyline",
+      "from": "Houston Rockets 88% win chance (no-vig)",
+      "to": "Houston Rockets 85% win chance (no-vig)",
+      "change": "Win chance for Dallas Mavericks rose from 12% to 15%",
+      "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
+      "public_vs_sharp": "Moneyline: 78% of tickets and 35% of money on Houston Rockets (tickets heavier than money: bigger bettors lean Dallas Mavericks)",
+      "model_view": "locksAI Houston Rockets 56% vs market 85%; locksAI agrees with the move",
+      "play_note": "Playbook (moneyline move, sharp money): won 41.4% straight up; followed side's average closing no-vig chance 40.4%. Not a guarantee."
     },
     {
       "sport": "NFL",
@@ -112,20 +126,6 @@
       "public_vs_sharp": "Total: 60% of tickets and 69% of money on the over",
       "model_view": "locksAI total 42.4; it agrees with the move (under side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
-    },
-    {
-      "sport": "NBA",
-      "game": "Dallas Mavericks at Houston Rockets",
-      "detected_at": "Jan 1, 5:59 AM PT",
-      "tip_time": "2027-01-01T17:30-08:00",
-      "market": "moneyline",
-      "from": "Houston Rockets 88% win chance (no-vig)",
-      "to": "Houston Rockets 85% win chance (no-vig)",
-      "change": "Win chance for Dallas Mavericks rose from 12% to 15%",
-      "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Moneyline: 77% of tickets and 34% of money on Houston Rockets (tickets heavier than money: bigger bettors lean Dallas Mavericks)",
-      "model_view": "locksAI Houston Rockets 56% vs market 85%; locksAI agrees with the move",
-      "play_note": "Playbook (moneyline move, sharp money): won 41.4% straight up; followed side's average closing no-vig chance 40.4%. Not a guarantee."
     },
     {
       "sport": "NHL",
@@ -151,7 +151,7 @@
       "to": "Marist Red Foxes -13.5",
       "change": "-3 pts toward Marist Red Foxes",
       "why": "sharp-money signal (money % well above tickets % on that side)",
-      "public_vs_sharp": "Spread: 57% of tickets and 79% of money on Marist Red Foxes (money heavier than tickets: bigger bettors agree)",
+      "public_vs_sharp": "Spread: 56% of tickets and 79% of money on Marist Red Foxes (money heavier than tickets: bigger bettors agree)",
       "model_view": "locksAI has Marist Red Foxes -10.8 (market -13.5); locksAI is against the move",
       "play_note": "Playbook (spread move, sharp money): fading at the new number won 52.7% (n=533), a small historical lean to fade. Not a guarantee."
     },
@@ -165,7 +165,7 @@
       "to": "Jacksonville Jaguars -6.5",
       "change": "-3 pts toward Jacksonville Jaguars",
       "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Spread: 58% of tickets and 49% of money on Jacksonville Jaguars",
+      "public_vs_sharp": "Spread: 57% of tickets and 48% of money on Jacksonville Jaguars",
       "model_view": "locksAI has Jacksonville Jaguars -11.7 (market -6.5); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     },
@@ -184,6 +184,20 @@
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     },
     {
+      "sport": "NBA",
+      "game": "San Antonio Spurs at Washington Wizards",
+      "detected_at": "Jan 1, 4:58 AM PT",
+      "tip_time": "2027-01-01T14:00-08:00",
+      "market": "moneyline",
+      "from": "Washington Wizards 13% win chance (no-vig)",
+      "to": "Washington Wizards 16% win chance (no-vig)",
+      "change": "Win chance for Washington Wizards rose from 13% to 16%",
+      "why": "reverse line movement (line moved against the side most tickets are on)",
+      "public_vs_sharp": "Moneyline: 96% of tickets and 96% of money on San Antonio Spurs",
+      "model_view": "locksAI Washington Wizards 19% vs market 16%; locksAI agrees with the move",
+      "play_note": "Playbook (moneyline move, reverse line movement): won 38.0% straight up; followed side's average closing no-vig chance 33.2%. Not a guarantee."
+    },
+    {
       "sport": "NCAAB",
       "game": "Drake Bulldogs at Murray State Racers",
       "detected_at": "Jan 1, 7:01 AM PT",
@@ -193,23 +207,9 @@
       "to": "155.5",
       "change": "+4 pts toward the over",
       "why": "sharp-money signal (money % well above tickets % on that side); public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Total: 78% of tickets and 90% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "public_vs_sharp": "Total: 78% of tickets and 89% of money on the over (money heavier than tickets: bigger bettors lean the over)",
       "model_view": "locksAI total 153.7; it is against the move (under side)",
       "play_note": "Playbook (total move, sharp money): following won 52.2% and fading 47.8% (n=406); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Charleston Southern Buccaneers at Longwood Lancers",
-      "detected_at": "Jan 1, 2:52 AM PT",
-      "tip_time": "2027-01-01T14:00-08:00",
-      "market": "total",
-      "from": "165.5",
-      "to": "161.5",
-      "change": "-4 pts toward the under",
-      "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 64% of tickets and 65% of money on the over",
-      "model_view": "locksAI total 164.2; it is against the move (over side)",
-      "play_note": "Playbook (total move, reverse line movement): following won 51.3% and fading 48.7% (n=1007); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
     {
       "sport": "NCAAF",
@@ -221,7 +221,7 @@
       "to": "54.5",
       "change": "-4 pts toward the under",
       "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Total: 48% of tickets and 63% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "public_vs_sharp": "Total: 48% of tickets and 62% of money on the over (money heavier than tickets: bigger bettors lean the over)",
       "model_view": "locksAI total 70.7; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     },
@@ -235,37 +235,9 @@
       "to": "Utah Jazz +8.5",
       "change": "+2.5 pts toward Boston Celtics",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 77% of tickets and 76% of money on Boston Celtics",
+      "public_vs_sharp": "Spread: 76% of tickets and 74% of money on Boston Celtics",
       "model_view": "locksAI has Utah Jazz +11.5 (market +8.5); locksAI agrees with the move",
       "play_note": "Playbook (spread move, public side): following won 49.7% and fading 50.3% (n=185); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
-    },
-    {
-      "sport": "NBA",
-      "game": "San Antonio Spurs at Washington Wizards",
-      "detected_at": "Jan 1, 4:58 AM PT",
-      "tip_time": "2027-01-01T14:00-08:00",
-      "market": "moneyline",
-      "from": "Washington Wizards 13% win chance (no-vig)",
-      "to": "Washington Wizards 15% win chance (no-vig)",
-      "change": "Win chance for Washington Wizards rose from 13% to 15%",
-      "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Moneyline: 96% of tickets and 94% of money on San Antonio Spurs",
-      "model_view": "locksAI Washington Wizards 19% vs market 15%; locksAI agrees with the move",
-      "play_note": "Playbook (moneyline move, reverse line movement): won 38.0% straight up; followed side's average closing no-vig chance 33.2%. Not a guarantee."
-    },
-    {
-      "sport": "NCAAB",
-      "game": "Charleston Southern Buccaneers at Longwood Lancers",
-      "detected_at": "Jan 1, 1:54 AM PT",
-      "tip_time": "2027-01-01T14:00-08:00",
-      "market": "moneyline",
-      "from": "Longwood Lancers 66% win chance (no-vig)",
-      "to": "Longwood Lancers 60% win chance (no-vig)",
-      "change": "Win chance for Charleston Southern Buccaneers rose from 34% to 40%",
-      "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Moneyline: 94% of tickets and 98% of money on Longwood Lancers",
-      "model_view": "locksAI Longwood Lancers 68% vs market 60%; locksAI is against the move",
-      "play_note": "Playbook (moneyline move, reverse line movement): won 20.6% straight up; followed side's average closing no-vig chance 21.0%. Not a guarantee."
     },
     {
       "sport": "NFL",
@@ -291,7 +263,7 @@
       "to": "Milwaukee Bucks +12.5",
       "change": "+2 pts toward Philadelphia 76ers",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 70% of tickets and 72% of money on Philadelphia 76ers",
+      "public_vs_sharp": "Spread: 70% of tickets and 69% of money on Philadelphia 76ers",
       "model_view": "locksAI has Milwaukee Bucks +10.1 (market +12.5); locksAI is against the move",
       "play_note": "Playbook (spread move, public side): following won 49.7% and fading 50.3% (n=185); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
@@ -305,7 +277,7 @@
       "to": "228.5",
       "change": "+3 pts toward the over",
       "why": "sharp-money signal (money % well above tickets % on that side); public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Total: 60% of tickets and 74% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "public_vs_sharp": "Total: 61% of tickets and 74% of money on the over (money heavier than tickets: bigger bettors lean the over)",
       "model_view": "locksAI total 225.9; it is against the move (under side)",
       "play_note": "Playbook (total move, sharp money): fading at the new number won 54.8% (n=31), a small historical lean to fade. Not a guarantee."
     },
@@ -319,7 +291,7 @@
       "to": "220.5",
       "change": "-3 pts toward the under",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 72% of tickets and 82% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "public_vs_sharp": "Total: 73% of tickets and 82% of money on the over",
       "model_view": "locksAI total 225.5; it is against the move (over side)",
       "play_note": "Playbook (total move, reverse line movement): following won 52.1% and fading 47.9% (n=386); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
@@ -333,7 +305,7 @@
       "to": "Sacred Heart Pioneers -5.5",
       "change": "-2 pts toward Sacred Heart Pioneers",
       "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Spread: 52% of tickets and 48% of money on Niagara Purple Eagles",
+      "public_vs_sharp": "Spread: 53% of tickets and 49% of money on Niagara Purple Eagles",
       "model_view": "locksAI has Sacred Heart Pioneers -4.2 (market -5.5); locksAI is against the move",
       "play_note": "Playbook (spread move, all): following won 48.1% and fading 51.9% (n=2028); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
@@ -347,23 +319,23 @@
       "to": "165.5",
       "change": "+3 pts toward the over",
       "why": "sharp-money signal (money % well above tickets % on that side)",
-      "public_vs_sharp": "Total: 46% of tickets and 83% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "public_vs_sharp": "Total: 47% of tickets and 81% of money on the over (money heavier than tickets: bigger bettors lean the over)",
       "model_view": "locksAI total 164.1; it is against the move (under side)",
       "play_note": "Playbook (total move, sharp money): following won 52.2% and fading 47.8% (n=406); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
     {
       "sport": "NCAAB",
       "game": "Charleston Southern Buccaneers at Longwood Lancers",
-      "detected_at": "Jan 1, 1:54 AM PT",
+      "detected_at": "Jan 1, 2:52 AM PT",
       "tip_time": "2027-01-01T14:00-08:00",
-      "market": "spread",
-      "from": "Longwood Lancers -5.5",
-      "to": "Longwood Lancers -3.5",
-      "change": "+2 pts toward Charleston Southern Buccaneers",
-      "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Spread: 56% of tickets and 59% of money on Charleston Southern Buccaneers",
-      "model_view": "locksAI has Longwood Lancers -5.1 (market -3.5); locksAI is against the move",
-      "play_note": "Playbook (spread move, all): following won 48.1% and fading 51.9% (n=2028); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
+      "market": "total",
+      "from": "165.5",
+      "to": "162.5",
+      "change": "-3 pts toward the under",
+      "why": "reverse line movement (line moved against the side most tickets are on)",
+      "public_vs_sharp": "Total: 65% of tickets and 66% of money on the over",
+      "model_view": "locksAI total 164.2; it is against the move (over side)",
+      "play_note": "Playbook (total move, reverse line movement): following won 51.3% and fading 48.7% (n=1007); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     }
   ],
   "opening_value": [
@@ -389,7 +361,7 @@
       "current_line": "Houston Rockets -13.5",
       "locksai_line": "Houston Rockets -1.8",
       "gap": "11.7 pts at the open",
-      "price": "-110",
+      "price": "-111",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
@@ -415,7 +387,7 @@
       "current_line": "Notre Dame Fighting Irish -10.5",
       "locksai_line": "Notre Dame Fighting Irish -2.6",
       "gap": "7.9 pts at the open",
-      "price": "-122",
+      "price": "-112",
       "still_available": "yes",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
@@ -451,10 +423,10 @@
       "tip_time": "Fri Jan 1, 1:00 PM PT",
       "side": "Philadelphia Flyers moneyline",
       "open_line": "San Jose Sharks 53% (no-vig)",
-      "current_line": "San Jose Sharks 51%",
+      "current_line": "San Jose Sharks 52%",
       "locksai_line": "San Jose Sharks 48%",
       "gap": "5.3 pct pts",
-      "price": "-105",
+      "price": "-102",
       "still_available": "no, the market has moved toward locksAI",
       "note": "NHL opening-value signal is untested in the backtest. Estimate only."
     },
@@ -464,11 +436,11 @@
       "tip_time": "Fri Jan 1, 12:00 PM PT",
       "side": "Chicago Blackhawks moneyline",
       "open_line": "Chicago Blackhawks 42% (no-vig)",
-      "current_line": "Chicago Blackhawks 42%",
+      "current_line": "Chicago Blackhawks 43%",
       "locksai_line": "Chicago Blackhawks 46%",
       "gap": "4.8 pct pts",
-      "price": "+126",
-      "still_available": "yes",
+      "price": "+120",
+      "still_available": "no, the market has moved toward locksAI",
       "note": "NHL opening-value signal is untested in the backtest. Estimate only."
     },
     {
@@ -477,10 +449,10 @@
       "tip_time": "Fri Jan 1, 11:00 AM PT",
       "side": "Nashville Predators moneyline",
       "open_line": "Nashville Predators 49% (no-vig)",
-      "current_line": "Nashville Predators 47%",
+      "current_line": "Nashville Predators 46%",
       "locksai_line": "Nashville Predators 54%",
       "gap": "4.7 pct pts",
-      "price": "+105",
+      "price": "+107",
       "still_available": "yes",
       "note": "NHL opening-value signal is untested in the backtest. Estimate only."
     },
