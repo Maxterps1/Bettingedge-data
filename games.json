@@ -2,57 +2,6 @@
   "updated_at": "2027-01-01T20:52:53Z",
   "games": [
     {
-      "sport": "NCAAB",
-      "game": "Charleston Southern Buccaneers at Longwood Lancers",
-      "tip_time": "2027-01-01T14:00-08:00",
-      "locksai_margin": "Longwood Lancers -5.2",
-      "locksai_total": "164.2",
-      "locksai_win_prob_home": "68%",
-      "market_spread": "-4.5",
-      "market_total": "162.5",
-      "agreement": "agree",
-      "edge_rank": 5,
-      "edge_score": 19,
-      "edge_market": "spread",
-      "edge_side": "Longwood -4.5",
-      "edge_points": 0.7,
-      "edge_note": "locksAI is 0.7 points from the market spread on Longwood -4.5 (raw 52% vs market 50%); no reliability concerns found."
-    },
-    {
-      "sport": "NCAAB",
-      "game": "UIC Flames at Belmont Bruins",
-      "tip_time": "2027-01-01T14:00-08:00",
-      "locksai_margin": "Belmont Bruins -1.2",
-      "locksai_total": "131.7",
-      "locksai_win_prob_home": "54%",
-      "market_spread": "+1.5",
-      "market_total": "136.5",
-      "agreement": "lean",
-      "edge_rank": 1,
-      "edge_score": 71,
-      "edge_market": "spread",
-      "edge_side": "Belmont +1.5",
-      "edge_points": 2.7,
-      "edge_note": "locksAI is 2.7 points from the market spread on Belmont +1.5 (raw 60% vs market 50%); no reliability concerns found."
-    },
-    {
-      "sport": "NBA",
-      "game": "San Antonio Spurs at Washington Wizards",
-      "tip_time": "2027-01-01T14:00-08:00",
-      "locksai_margin": "Washington Wizards +12.3",
-      "locksai_total": "217.4",
-      "locksai_win_prob_home": "17%",
-      "market_spread": "+11.5",
-      "market_total": "216.5",
-      "agreement": "agree",
-      "edge_rank": 10,
-      "edge_score": 8,
-      "edge_market": "spread",
-      "edge_side": "Spurs -11.5",
-      "edge_points": 0.8,
-      "edge_note": "locksAI is 0.8 points from the market spread on Spurs -11.5 (raw 53% vs market 50%); score cut for uncertain injury news."
-    },
-    {
       "sport": "NHL",
       "game": "Minnesota Wild at Pittsburgh Penguins",
       "tip_time": "2027-01-01T15:00-08:00",
@@ -62,7 +11,7 @@
       "market_spread": "+1.5",
       "market_total": "6.5",
       "agreement": "disagree",
-      "edge_rank": 2,
+      "edge_rank": 1,
       "edge_score": 40,
       "edge_market": "spread",
       "edge_side": "Penguins +1.5",
@@ -79,7 +28,7 @@
       "market_spread": "+9.5",
       "market_total": "138.5",
       "agreement": "agree",
-      "edge_rank": 7,
+      "edge_rank": 5,
       "edge_score": 11,
       "edge_market": "spread",
       "edge_side": "Rider +9.5",
@@ -96,7 +45,7 @@
       "market_spread": "-9.5",
       "market_total": "218.5",
       "agreement": "agree",
-      "edge_rank": 9,
+      "edge_rank": 7,
       "edge_score": 8,
       "edge_market": "total",
       "edge_side": "Over 218.5",
@@ -113,7 +62,7 @@
       "market_spread": "-6.5",
       "market_total": "212.5",
       "agreement": "agree",
-      "edge_rank": 8,
+      "edge_rank": 6,
       "edge_score": 9,
       "edge_market": "total",
       "edge_side": "Under 212.5",
@@ -130,7 +79,7 @@
       "market_spread": "+12.5",
       "market_total": "229.5",
       "agreement": "lean",
-      "edge_rank": 3,
+      "edge_rank": 2,
       "edge_score": 26,
       "edge_market": "spread",
       "edge_side": "Bucks +12.5",
@@ -147,7 +96,7 @@
       "market_spread": "-13.5",
       "market_total": "219.5",
       "agreement": "disagree",
-      "edge_rank": 4,
+      "edge_rank": 3,
       "edge_score": 24,
       "edge_market": "spread",
       "edge_side": "Mavericks +13.5",
@@ -164,7 +113,7 @@
       "market_spread": "+7.5",
       "market_total": "224.5",
       "agreement": "disagree",
-      "edge_rank": 6,
+      "edge_rank": 4,
       "edge_score": 15,
       "edge_market": "spread",
       "edge_side": "Celtics -7.5",
@@ -2394,67 +2343,11 @@
   ],
   "top10": {
     "version": 1,
-    "updated_at": "2027-01-01T21:42:23Z",
+    "updated_at": "2027-01-01T22:42:48Z",
     "status": "ok",
     "stale": false,
     "notice": "",
     "plays": [
-      {
-        "sport": "NCAAB",
-        "game": "UIC Flames at Belmont Bruins",
-        "tip_time": "2027-01-01T22:00:00Z",
-        "selection": "UIC Flames -1.5",
-        "market": "Spread",
-        "price": "+105",
-        "book": "Hard Rock",
-        "qualified": false,
-        "label": "Skip",
-        "control_qualified": false,
-        "primary": false,
-        "negative_value": true,
-        "score": null,
-        "confidence": "",
-        "model_probability": 0.4045,
-        "market_probability": 0.5,
-        "blended_probability": 0.4857,
-        "calibrated_probability": 0.4986,
-        "ev": -0.0044,
-        "calibrated_ev": 0.0221,
-        "model_rank": null,
-        "control_rank": null,
-        "full_model": true,
-        "reasons": [
-          "Expected return is -0.4%, below the model's 2.5% minimum."
-        ],
-        "warnings": [],
-        "risks": [
-          "The expected return at this price is not positive."
-        ],
-        "signals": [],
-        "other_models": "T-Rank sides with market; ESPN BPI sides with market",
-        "kenpom": "KenPom favors Belmont Bruins by 0.7 points and projects 138.1 total points. KenPom does not support this spread.",
-        "sources": [
-          "locksAI projections",
-          "sportsbook lines",
-          "BartTorvik T-Rank",
-          "ESPN",
-          "BartTorvik player stats",
-          "player data",
-          "injury reports",
-          "KenPom"
-        ],
-        "value": 0.0221,
-        "value_label": "+2.2% value",
-        "thin": false,
-        "summary": "Expected return is -0.4%, below the model's 2.5% minimum.",
-        "details": [
-          "The expected return at this price is not positive.",
-          "Other rating systems: T-Rank sides with the market; ESPN BPI sides with the market.",
-          "KenPom favors Belmont Bruins by 0.7 points and projects 138.1 total points. KenPom does not support this spread."
-        ],
-        "model_order": 1,
-        "control_order": 1
-      },
       {
         "sport": "NBA",
         "game": "Dallas Mavericks at Houston Rockets",
@@ -2519,8 +2412,8 @@
           "Line expected to move toward this side.",
           "Other rating systems: ESPN BPI agrees."
         ],
-        "model_order": 2,
-        "control_order": 2
+        "model_order": 1,
+        "control_order": 1
       },
       {
         "sport": "NCAAB",
@@ -2570,8 +2463,8 @@
           "After adjusting for past results, the value is -0.0%.",
           "KenPom favors DePaul Blue Demons by 3.7 points and projects 132.6 total points. KenPom supports this spread."
         ],
-        "model_order": 3,
-        "control_order": 3
+        "model_order": 2,
+        "control_order": 2
       },
       {
         "sport": "NHL",
@@ -2620,8 +2513,8 @@
         "details": [
           "After adjusting for past results, the value is -0.8%."
         ],
-        "model_order": 4,
-        "control_order": 4
+        "model_order": 3,
+        "control_order": 3
       },
       {
         "sport": "NCAAB",
@@ -2671,8 +2564,8 @@
           "After adjusting for past results, the value is -1.0%.",
           "KenPom favors Campbell Fighting Camels by 1.4 points and projects 142.5 total points. KenPom does not support this spread."
         ],
-        "model_order": 5,
-        "control_order": 5
+        "model_order": 4,
+        "control_order": 4
       },
       {
         "sport": "NHL",
@@ -2721,8 +2614,8 @@
         "details": [
           "After adjusting for past results, the value is -1.3%."
         ],
-        "model_order": 6,
-        "control_order": 6
+        "model_order": 5,
+        "control_order": 5
       },
       {
         "sport": "NHL",
@@ -2771,8 +2664,8 @@
         "details": [
           "After adjusting for past results, the value is -1.4%."
         ],
-        "model_order": 7,
-        "control_order": 7
+        "model_order": 6,
+        "control_order": 6
       },
       {
         "sport": "NHL",
@@ -2821,8 +2714,8 @@
         "details": [
           "After adjusting for past results, the value is -1.6%."
         ],
-        "model_order": 8,
-        "control_order": 8
+        "model_order": 7,
+        "control_order": 7
       },
       {
         "sport": "NCAAB",
@@ -2872,8 +2765,8 @@
           "After adjusting for past results, the value is -2.0%.",
           "KenPom favors Houston Cougars by 13.3 points and projects 148.8 total points. KenPom does not support this spread."
         ],
-        "model_order": 9,
-        "control_order": 9
+        "model_order": 8,
+        "control_order": 8
       },
       {
         "sport": "NHL",
@@ -2922,8 +2815,8 @@
         "details": [
           "After adjusting for past results, the value is -2.1%."
         ],
-        "model_order": 10,
-        "control_order": 10
+        "model_order": 9,
+        "control_order": 9
       },
       {
         "sport": "NHL",
@@ -2972,64 +2865,8 @@
         "details": [
           "After adjusting for past results, the value is -2.2%."
         ],
-        "model_order": 11,
-        "control_order": 11
-      },
-      {
-        "sport": "NCAAB",
-        "game": "Charleston Southern Buccaneers at Longwood Lancers",
-        "tip_time": "2027-01-01T22:00:00Z",
-        "selection": "Longwood Lancers -4.5",
-        "market": "Spread",
-        "price": "-105",
-        "book": "Hard Rock",
-        "qualified": false,
-        "label": "Skip",
-        "control_qualified": false,
-        "primary": false,
-        "negative_value": true,
-        "score": null,
-        "confidence": "",
-        "model_probability": 0.523,
-        "market_probability": 0.5,
-        "blended_probability": 0.5035,
-        "calibrated_probability": 0.5003,
-        "ev": -0.0171,
-        "calibrated_ev": -0.0231,
-        "model_rank": null,
-        "control_rank": null,
-        "full_model": true,
-        "reasons": [
-          "Expected return is -1.7%, below the model's 2.5% minimum."
-        ],
-        "warnings": [],
-        "risks": [
-          "After calibration, the expected return is -2.3%. The apparent edge may be gone."
-        ],
-        "signals": [],
-        "other_models": "T-Rank agrees; ESPN BPI agrees",
-        "kenpom": "KenPom favors Longwood Lancers by 4.8 points and projects 156.9 total points. KenPom supports this spread.",
-        "sources": [
-          "locksAI projections",
-          "sportsbook lines",
-          "BartTorvik T-Rank",
-          "ESPN",
-          "BartTorvik player stats",
-          "player data",
-          "injury reports",
-          "KenPom"
-        ],
-        "value": -0.0231,
-        "value_label": "-2.3% value",
-        "thin": false,
-        "summary": "Expected return is -1.7%, below the model's 2.5% minimum.",
-        "details": [
-          "After adjusting for past results, the value is -2.3%.",
-          "Other rating systems: T-Rank agrees; ESPN BPI agrees.",
-          "KenPom favors Longwood Lancers by 4.8 points and projects 156.9 total points. KenPom supports this spread."
-        ],
-        "model_order": 12,
-        "control_order": 12
+        "model_order": 10,
+        "control_order": 10
       },
       {
         "sport": "NCAAF",
@@ -3077,8 +2914,8 @@
         "details": [
           "After adjusting for past results, the value is -2.3%."
         ],
-        "model_order": 13,
-        "control_order": 13
+        "model_order": 11,
+        "control_order": 11
       },
       {
         "sport": "NCAAB",
@@ -3128,8 +2965,8 @@
           "After adjusting for past results, the value is -2.3%.",
           "KenPom favors Texas Longhorns by 2.9 points and projects 155.0 total points. KenPom supports this spread."
         ],
-        "model_order": 14,
-        "control_order": 14
+        "model_order": 12,
+        "control_order": 12
       },
       {
         "sport": "NBA",
@@ -3180,8 +3017,8 @@
           "After adjusting for past results, the value is -2.4%.",
           "Other rating systems: ESPN BPI agrees."
         ],
-        "model_order": 15,
-        "control_order": 15
+        "model_order": 13,
+        "control_order": 13
       },
       {
         "sport": "NCAAB",
@@ -3236,8 +3073,8 @@
           "Other rating systems: T-Rank agrees; ESPN BPI agrees.",
           "KenPom favors Fairfield Stags by 6.9 points and projects 140.2 total points. KenPom supports this spread."
         ],
-        "model_order": 16,
-        "control_order": 16
+        "model_order": 14,
+        "control_order": 14
       },
       {
         "sport": "NCAAB",
@@ -3287,8 +3124,8 @@
           "After adjusting for past results, the value is -2.5%.",
           "KenPom favors Iowa Hawkeyes by 3.0 points and projects 151.7 total points. KenPom does not support this spread."
         ],
-        "model_order": 17,
-        "control_order": 17
+        "model_order": 15,
+        "control_order": 15
       },
       {
         "sport": "NCAAB",
@@ -3338,8 +3175,8 @@
           "After adjusting for past results, the value is -2.5%.",
           "KenPom favors Santa Clara Broncos by 3.7 points and projects 149.7 total points. KenPom supports this spread."
         ],
-        "model_order": 18,
-        "control_order": 18
+        "model_order": 16,
+        "control_order": 16
       },
       {
         "sport": "NCAAB",
@@ -3389,8 +3226,8 @@
           "After adjusting for past results, the value is -2.5%.",
           "KenPom favors Seattle U Redhawks by 12.5 points and projects 140.3 total points. KenPom is level with this spread."
         ],
-        "model_order": 19,
-        "control_order": 19
+        "model_order": 17,
+        "control_order": 17
       },
       {
         "sport": "NCAAB",
@@ -3440,8 +3277,8 @@
           "After adjusting for past results, the value is -2.6%.",
           "KenPom favors UCF Knights by 15.6 points and projects 149.9 total points. KenPom supports this spread."
         ],
-        "model_order": 20,
-        "control_order": 20
+        "model_order": 18,
+        "control_order": 18
       },
       {
         "sport": "NHL",
@@ -3490,8 +3327,8 @@
         "details": [
           "After adjusting for past results, the value is -2.8%."
         ],
-        "model_order": 21,
-        "control_order": 21
+        "model_order": 19,
+        "control_order": 19
       },
       {
         "sport": "NHL",
@@ -3540,8 +3377,8 @@
         "details": [
           "After adjusting for past results, the value is -2.9%."
         ],
-        "model_order": 22,
-        "control_order": 22
+        "model_order": 20,
+        "control_order": 20
       },
       {
         "sport": "NCAAB",
@@ -3591,8 +3428,8 @@
           "After adjusting for past results, the value is -2.9%.",
           "KenPom favors Louisville Cardinals by 10.4 points and projects 138.5 total points. KenPom does not support this spread."
         ],
-        "model_order": 23,
-        "control_order": 23
+        "model_order": 21,
+        "control_order": 21
       },
       {
         "sport": "NBA",
@@ -3643,8 +3480,8 @@
           "After adjusting for past results, the value is -2.9%.",
           "Other rating systems: ESPN BPI sides with the market."
         ],
-        "model_order": 24,
-        "control_order": 24
+        "model_order": 22,
+        "control_order": 22
       },
       {
         "sport": "NBA",
@@ -3695,8 +3532,8 @@
           "After adjusting for past results, the value is -3.0%.",
           "Other rating systems: ESPN BPI agrees."
         ],
-        "model_order": 25,
-        "control_order": 25
+        "model_order": 23,
+        "control_order": 23
       },
       {
         "sport": "NBA",
@@ -3747,60 +3584,8 @@
           "After adjusting for past results, the value is -3.2%.",
           "Other rating systems: ESPN BPI sides with the market."
         ],
-        "model_order": 26,
-        "control_order": 26
-      },
-      {
-        "sport": "NBA",
-        "game": "San Antonio Spurs at Washington Wizards",
-        "tip_time": "2027-01-01T22:00:00Z",
-        "selection": "San Antonio Spurs -11.5",
-        "market": "Spread",
-        "price": "-110",
-        "book": "BetRivers",
-        "qualified": false,
-        "label": "Skip",
-        "control_qualified": false,
-        "primary": false,
-        "negative_value": true,
-        "score": null,
-        "confidence": "",
-        "model_probability": 0.5245,
-        "market_probability": 0.5065,
-        "blended_probability": 0.5083,
-        "calibrated_probability": 0.507,
-        "ev": -0.0296,
-        "calibrated_ev": -0.032,
-        "model_rank": null,
-        "control_rank": null,
-        "full_model": true,
-        "reasons": [
-          "Expected return is -3.0%, below the model's 2.5% minimum."
-        ],
-        "warnings": [],
-        "risks": [
-          "After calibration, the expected return is -3.2%. The apparent edge may be gone."
-        ],
-        "signals": [],
-        "other_models": "ESPN BPI agrees",
-        "kenpom": "",
-        "sources": [
-          "locksAI projections",
-          "sportsbook lines",
-          "ESPN",
-          "player data",
-          "injury reports"
-        ],
-        "value": -0.032,
-        "value_label": "-3.2% value",
-        "thin": false,
-        "summary": "Expected return is -3.0%, below the model's 2.5% minimum.",
-        "details": [
-          "After adjusting for past results, the value is -3.2%.",
-          "Other rating systems: ESPN BPI agrees."
-        ],
-        "model_order": 27,
-        "control_order": 27
+        "model_order": 24,
+        "control_order": 24
       },
       {
         "sport": "NFL",
@@ -3848,8 +3633,8 @@
         "details": [
           "After adjusting for past results, the value is -3.3%."
         ],
-        "model_order": 28,
-        "control_order": 28
+        "model_order": 25,
+        "control_order": 25
       },
       {
         "sport": "NCAAF",
@@ -3897,8 +3682,8 @@
         "details": [
           "After adjusting for past results, the value is -3.6%."
         ],
-        "model_order": 29,
-        "control_order": 29
+        "model_order": 26,
+        "control_order": 26
       },
       {
         "sport": "NCAAF",
@@ -3946,8 +3731,8 @@
         "details": [
           "After adjusting for past results, the value is -3.6%."
         ],
-        "model_order": 30,
-        "control_order": 30
+        "model_order": 27,
+        "control_order": 27
       },
       {
         "sport": "NCAAB",
@@ -3997,8 +3782,8 @@
           "After adjusting for past results, the value is -3.6%.",
           "KenPom favors Syracuse Orange by 14.5 points and projects 149.7 total points. KenPom does not support this spread."
         ],
-        "model_order": 31,
-        "control_order": 31
+        "model_order": 28,
+        "control_order": 28
       },
       {
         "sport": "NHL",
@@ -4047,8 +3832,8 @@
         "details": [
           "After adjusting for past results, the value is -4.2%."
         ],
-        "model_order": 32,
-        "control_order": 32
+        "model_order": 29,
+        "control_order": 29
       },
       {
         "sport": "NHL",
@@ -4097,8 +3882,8 @@
         "details": [
           "After adjusting for past results, the value is -4.2%."
         ],
-        "model_order": 33,
-        "control_order": 33
+        "model_order": 30,
+        "control_order": 30
       },
       {
         "sport": "NFL",
@@ -4146,8 +3931,8 @@
         "details": [
           "After adjusting for past results, the value is -4.5%."
         ],
-        "model_order": 34,
-        "control_order": 34
+        "model_order": 31,
+        "control_order": 31
       },
       {
         "sport": "NHL",
@@ -4196,8 +3981,8 @@
         "details": [
           "After adjusting for past results, the value is -5.4%."
         ],
-        "model_order": 35,
-        "control_order": 35
+        "model_order": 32,
+        "control_order": 32
       },
       {
         "sport": "NCAAF",
@@ -4245,8 +4030,8 @@
         "details": [
           "After adjusting for past results, the value is -6.5%."
         ],
-        "model_order": 36,
-        "control_order": 36
+        "model_order": 33,
+        "control_order": 33
       }
     ],
     "moneylines": [
