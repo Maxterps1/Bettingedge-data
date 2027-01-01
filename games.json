@@ -2319,7 +2319,7 @@
   ],
   "top10": {
     "version": 1,
-    "updated_at": "2027-01-01T11:56:04Z",
+    "updated_at": "2027-01-01T12:58:17Z",
     "status": "ok",
     "stale": false,
     "notice": "",
@@ -2340,11 +2340,11 @@
         "score": null,
         "confidence": "",
         "model_probability": 0.5066,
-        "market_probability": 0.4968,
+        "market_probability": 0.4967,
         "blended_probability": 0.4977,
-        "calibrated_probability": 0.4968,
+        "calibrated_probability": 0.4967,
         "ev": -0.0045,
-        "calibrated_ev": -0.0064,
+        "calibrated_ev": -0.0066,
         "model_rank": null,
         "control_rank": null,
         "full_model": true,
@@ -2353,7 +2353,7 @@
         ],
         "warnings": [],
         "risks": [
-          "After calibration, the expected return is -0.6%. The apparent edge may be gone."
+          "After calibration, the expected return is -0.7%. The apparent edge may be gone."
         ],
         "signals": [],
         "other_models": "ESPN FPI agrees",
@@ -2364,66 +2364,16 @@
           "ESPN",
           "injury reports"
         ],
-        "value": -0.0064,
-        "value_label": "-0.6% value",
+        "value": -0.0066,
+        "value_label": "-0.7% value",
         "thin": false,
         "summary": "Expected return is -0.4%, below the model's 2.5% minimum.",
         "details": [
-          "After adjusting for past results, the value is -0.6%.",
+          "After adjusting for past results, the value is -0.7%.",
           "Other rating systems: ESPN FPI agrees."
         ],
         "model_order": 1,
         "control_order": 1
-      },
-      {
-        "sport": "NHL",
-        "game": "Philadelphia Flyers at San Jose Sharks",
-        "tip_time": "2027-01-01T21:00:00Z",
-        "selection": "Philadelphia Flyers +1.5",
-        "market": "Puck line",
-        "price": "-250",
-        "book": "BetMGM",
-        "qualified": false,
-        "label": "Skip",
-        "control_qualified": false,
-        "primary": false,
-        "negative_value": true,
-        "score": null,
-        "confidence": "",
-        "model_probability": 0.7086,
-        "market_probability": 0.7018,
-        "blended_probability": 0.7025,
-        "calibrated_probability": 0.7025,
-        "ev": -0.0165,
-        "calibrated_ev": -0.0165,
-        "model_rank": null,
-        "control_rank": null,
-        "full_model": true,
-        "reasons": [
-          "Expected return is -1.7%, below the model's 2.5% minimum."
-        ],
-        "warnings": [],
-        "risks": [
-          "After calibration, the expected return is -1.7%. The apparent edge may be gone."
-        ],
-        "signals": [],
-        "other_models": "",
-        "kenpom": "",
-        "sources": [
-          "locksAI projections",
-          "sportsbook lines",
-          "injury reports",
-          "starting goalie reports"
-        ],
-        "value": -0.0165,
-        "value_label": "-1.7% value",
-        "thin": false,
-        "summary": "Expected return is -1.7%, below the model's 2.5% minimum.",
-        "details": [
-          "After adjusting for past results, the value is -1.7%."
-        ],
-        "model_order": 2,
-        "control_order": 2
       },
       {
         "sport": "NBA",
@@ -2474,8 +2424,8 @@
           "After adjusting for past results, the value is -2.0%.",
           "Other rating systems: ESPN BPI agrees."
         ],
-        "model_order": 3,
-        "control_order": 3
+        "model_order": 2,
+        "control_order": 2
       },
       {
         "sport": "NHL",
@@ -2524,8 +2474,8 @@
         "details": [
           "After adjusting for past results, the value is -2.0%."
         ],
-        "model_order": 4,
-        "control_order": 4
+        "model_order": 3,
+        "control_order": 3
       },
       {
         "sport": "NBA",
@@ -2576,8 +2526,8 @@
           "After adjusting for past results, the value is -2.1%.",
           "Other rating systems: ESPN BPI agrees."
         ],
-        "model_order": 5,
-        "control_order": 5
+        "model_order": 4,
+        "control_order": 4
       },
       {
         "sport": "NCAAB",
@@ -2612,7 +2562,7 @@
         ],
         "signals": [],
         "other_models": "T-Rank agrees; ESPN BPI agrees",
-        "kenpom": "KenPom favors South Carolina Upstate Spartans by 0.5 points and projects 140.9 total points. KenPom supports this spread. This comparison uses saved KenPom ratings from 0.9 days ago.",
+        "kenpom": "KenPom favors South Carolina Upstate Spartans by 0.5 points and projects 140.9 total points. KenPom supports this spread. This comparison uses saved KenPom ratings from 1.0 days ago.",
         "sources": [
           "locksAI projections",
           "sportsbook lines",
@@ -2630,8 +2580,8 @@
           "Other rating systems: T-Rank agrees; ESPN BPI agrees.",
           "KenPom favors South Carolina Upstate Spartans by 0.5 points and projects 140.9 total points. KenPom supports this spread. KenPom ratings are from 1 days ago."
         ],
-        "model_order": 6,
-        "control_order": 6
+        "model_order": 5,
+        "control_order": 5
       },
       {
         "sport": "NCAAB",
@@ -2666,7 +2616,7 @@
         ],
         "signals": [],
         "other_models": "T-Rank agrees; ESPN BPI agrees",
-        "kenpom": "KenPom favors Belmont Bruins by 0.7 points and projects 137.9 total points. KenPom supports this spread. This comparison uses saved KenPom ratings from 0.9 days ago.",
+        "kenpom": "KenPom favors Belmont Bruins by 0.7 points and projects 137.9 total points. KenPom supports this spread. This comparison uses saved KenPom ratings from 1.0 days ago.",
         "sources": [
           "locksAI projections",
           "sportsbook lines",
@@ -2686,8 +2636,8 @@
           "Other rating systems: T-Rank agrees; ESPN BPI agrees.",
           "KenPom favors Belmont Bruins by 0.7 points and projects 137.9 total points. KenPom supports this spread. KenPom ratings are from 1 days ago."
         ],
-        "model_order": 7,
-        "control_order": 7
+        "model_order": 6,
+        "control_order": 6
       },
       {
         "sport": "NCAAF",
@@ -2735,8 +2685,8 @@
         "details": [
           "After adjusting for past results, the value is -2.3%."
         ],
-        "model_order": 8,
-        "control_order": 8
+        "model_order": 7,
+        "control_order": 7
       },
       {
         "sport": "NBA",
@@ -2787,6 +2737,62 @@
           "After adjusting for past results, the value is -2.3%.",
           "Other rating systems: ESPN BPI sides with the market."
         ],
+        "model_order": 8,
+        "control_order": 8
+      },
+      {
+        "sport": "NCAAB",
+        "game": "Charleston Southern Buccaneers at Longwood Lancers",
+        "tip_time": "2027-01-01T22:00:00Z",
+        "selection": "Longwood Lancers -3.5",
+        "market": "Spread",
+        "price": "-103",
+        "book": "DraftKings",
+        "qualified": false,
+        "label": "Skip",
+        "control_qualified": false,
+        "primary": false,
+        "negative_value": true,
+        "score": null,
+        "confidence": "",
+        "model_probability": 0.5585,
+        "market_probability": 0.4946,
+        "blended_probability": 0.5042,
+        "calibrated_probability": 0.4956,
+        "ev": -0.0064,
+        "calibrated_ev": -0.0233,
+        "model_rank": null,
+        "control_rank": null,
+        "full_model": true,
+        "reasons": [
+          "Expected return is -0.6%, below the model's 2.5% minimum."
+        ],
+        "warnings": [],
+        "risks": [
+          "After calibration, the expected return is -2.3%. The apparent edge may be gone."
+        ],
+        "signals": [],
+        "other_models": "T-Rank agrees; ESPN BPI agrees",
+        "kenpom": "KenPom favors Longwood Lancers by 4.9 points and projects 157.0 total points. KenPom supports this spread. This comparison uses saved KenPom ratings from 1.0 days ago.",
+        "sources": [
+          "locksAI projections",
+          "sportsbook lines",
+          "BartTorvik T-Rank",
+          "ESPN",
+          "BartTorvik player stats",
+          "player data",
+          "injury reports",
+          "KenPom saved ratings"
+        ],
+        "value": -0.0233,
+        "value_label": "-2.3% value",
+        "thin": false,
+        "summary": "Expected return is -0.6%, below the model's 2.5% minimum.",
+        "details": [
+          "After adjusting for past results, the value is -2.3%.",
+          "Other rating systems: T-Rank agrees; ESPN BPI agrees.",
+          "KenPom favors Longwood Lancers by 4.9 points and projects 157.0 total points. KenPom supports this spread. KenPom ratings are from 1 days ago."
+        ],
         "model_order": 9,
         "control_order": 9
       },
@@ -2823,7 +2829,7 @@
         ],
         "signals": [],
         "other_models": "T-Rank agrees; ESPN BPI sides with market",
-        "kenpom": "KenPom favors Siena Saints by 7.8 points and projects 153.8 total points. KenPom does not support this spread. This comparison uses saved KenPom ratings from 0.9 days ago.",
+        "kenpom": "KenPom favors Siena Saints by 7.8 points and projects 153.8 total points. KenPom does not support this spread. This comparison uses saved KenPom ratings from 1.0 days ago.",
         "sources": [
           "locksAI projections",
           "sportsbook lines",
@@ -2879,7 +2885,7 @@
         ],
         "signals": [],
         "other_models": "T-Rank agrees; ESPN BPI agrees",
-        "kenpom": "KenPom favors Winthrop Eagles by 7.2 points and projects 157.8 total points. KenPom supports this spread. This comparison uses saved KenPom ratings from 0.9 days ago.",
+        "kenpom": "KenPom favors Winthrop Eagles by 7.2 points and projects 157.8 total points. KenPom supports this spread. This comparison uses saved KenPom ratings from 1.0 days ago.",
         "sources": [
           "locksAI projections",
           "sportsbook lines",
@@ -2918,11 +2924,11 @@
         "score": null,
         "confidence": "",
         "model_probability": 0.5198,
-        "market_probability": 0.4871,
-        "blended_probability": 0.492,
-        "calibrated_probability": 0.4876,
-        "ev": -0.016,
-        "calibrated_ev": -0.0248,
+        "market_probability": 0.4872,
+        "blended_probability": 0.4921,
+        "calibrated_probability": 0.4877,
+        "ev": -0.0159,
+        "calibrated_ev": -0.0246,
         "model_rank": null,
         "control_rank": null,
         "full_model": true,
@@ -2935,7 +2941,7 @@
         ],
         "signals": [],
         "other_models": "T-Rank agrees; ESPN BPI sides with market",
-        "kenpom": "KenPom favors Murray State Racers by 18.7 points and projects 150.0 total points. KenPom supports this spread. This comparison uses saved KenPom ratings from 0.9 days ago.",
+        "kenpom": "KenPom favors Murray State Racers by 18.7 points and projects 150.0 total points. KenPom supports this spread. This comparison uses saved KenPom ratings from 1.0 days ago.",
         "sources": [
           "locksAI projections",
           "sportsbook lines",
@@ -2946,7 +2952,7 @@
           "injury reports",
           "KenPom saved ratings"
         ],
-        "value": -0.0248,
+        "value": -0.0246,
         "value_label": "-2.5% value",
         "thin": false,
         "summary": "Expected return is -1.6%, below the model's 2.5% minimum.",
@@ -2991,7 +2997,7 @@
         ],
         "signals": [],
         "other_models": "T-Rank agrees; ESPN BPI sides with market",
-        "kenpom": "KenPom favors Marist Red Foxes by 9.7 points and projects 133.8 total points. KenPom supports this spread. This comparison uses saved KenPom ratings from 0.9 days ago.",
+        "kenpom": "KenPom favors Marist Red Foxes by 9.7 points and projects 133.8 total points. KenPom supports this spread. This comparison uses saved KenPom ratings from 1.0 days ago.",
         "sources": [
           "locksAI projections",
           "sportsbook lines",
@@ -3013,108 +3019,6 @@
         ],
         "model_order": 13,
         "control_order": 13
-      },
-      {
-        "sport": "NBA",
-        "game": "San Antonio Spurs at Washington Wizards",
-        "tip_time": "2027-01-01T22:00:00Z",
-        "selection": "Washington Wizards +12.5",
-        "market": "Spread",
-        "price": "-106",
-        "book": "FanDuel",
-        "qualified": false,
-        "label": "Skip",
-        "control_qualified": false,
-        "primary": false,
-        "negative_value": true,
-        "score": null,
-        "confidence": "",
-        "model_probability": 0.5362,
-        "market_probability": 0.5,
-        "blended_probability": 0.5036,
-        "calibrated_probability": 0.5011,
-        "ev": -0.0213,
-        "calibrated_ev": -0.0262,
-        "model_rank": null,
-        "control_rank": null,
-        "full_model": true,
-        "reasons": [
-          "Expected return is -2.1%, below the model's 2.5% minimum."
-        ],
-        "warnings": [],
-        "risks": [
-          "After calibration, the expected return is -2.6%. The apparent edge may be gone."
-        ],
-        "signals": [],
-        "other_models": "ESPN BPI sides with market",
-        "kenpom": "",
-        "sources": [
-          "locksAI projections",
-          "sportsbook lines",
-          "ESPN",
-          "player data",
-          "injury reports"
-        ],
-        "value": -0.0262,
-        "value_label": "-2.6% value",
-        "thin": false,
-        "summary": "Expected return is -2.1%, below the model's 2.5% minimum.",
-        "details": [
-          "After adjusting for past results, the value is -2.6%.",
-          "Other rating systems: ESPN BPI sides with the market."
-        ],
-        "model_order": 14,
-        "control_order": 14
-      },
-      {
-        "sport": "NHL",
-        "game": "Minnesota Wild at Pittsburgh Penguins",
-        "tip_time": "2027-01-01T23:00:00Z",
-        "selection": "Minnesota Wild -1.5",
-        "market": "Puck line",
-        "price": "+124",
-        "book": "FanDuel",
-        "qualified": false,
-        "label": "Skip",
-        "control_qualified": false,
-        "primary": false,
-        "negative_value": true,
-        "score": null,
-        "confidence": "",
-        "model_probability": 0.4267,
-        "market_probability": 0.4355,
-        "blended_probability": 0.4346,
-        "calibrated_probability": 0.4346,
-        "ev": -0.0266,
-        "calibrated_ev": -0.0265,
-        "model_rank": null,
-        "control_rank": null,
-        "full_model": true,
-        "reasons": [
-          "Expected return is -2.7%, below the model's 2.5% minimum."
-        ],
-        "warnings": [],
-        "risks": [
-          "After calibration, the expected return is -2.6%. The apparent edge may be gone."
-        ],
-        "signals": [],
-        "other_models": "",
-        "kenpom": "",
-        "sources": [
-          "locksAI projections",
-          "sportsbook lines",
-          "injury reports",
-          "starting goalie reports"
-        ],
-        "value": -0.0265,
-        "value_label": "-2.6% value",
-        "thin": false,
-        "summary": "Expected return is -2.7%, below the model's 2.5% minimum.",
-        "details": [
-          "After adjusting for past results, the value is -2.6%."
-        ],
-        "model_order": 15,
-        "control_order": 15
       },
       {
         "sport": "NBA",
@@ -3165,8 +3069,64 @@
           "After adjusting for past results, the value is -2.7%.",
           "Other rating systems: ESPN BPI agrees."
         ],
-        "model_order": 16,
-        "control_order": 16
+        "model_order": 14,
+        "control_order": 14
+      },
+      {
+        "sport": "NCAAB",
+        "game": "Fairfield Stags at Rider Broncs",
+        "tip_time": "2027-01-02T00:00:00Z",
+        "selection": "Rider Broncs +9.5",
+        "market": "Spread",
+        "price": "-109",
+        "book": "Bally Bet",
+        "qualified": false,
+        "label": "Skip",
+        "control_qualified": false,
+        "primary": false,
+        "negative_value": true,
+        "score": null,
+        "confidence": "",
+        "model_probability": 0.528,
+        "market_probability": 0.5065,
+        "blended_probability": 0.5097,
+        "calibrated_probability": 0.5068,
+        "ev": -0.0226,
+        "calibrated_ev": -0.0282,
+        "model_rank": null,
+        "control_rank": null,
+        "full_model": true,
+        "reasons": [
+          "Expected return is -2.3%, below the model's 2.5% minimum."
+        ],
+        "warnings": [],
+        "risks": [
+          "After calibration, the expected return is -2.8%. The apparent edge may be gone."
+        ],
+        "signals": [],
+        "other_models": "T-Rank agrees; ESPN BPI agrees",
+        "kenpom": "KenPom favors Fairfield Stags by 7.0 points and projects 140.1 total points. KenPom supports this spread. This comparison uses saved KenPom ratings from 1.0 days ago.",
+        "sources": [
+          "locksAI projections",
+          "sportsbook lines",
+          "BartTorvik T-Rank",
+          "ESPN",
+          "BartTorvik player stats",
+          "player data",
+          "injury reports",
+          "KenPom saved ratings"
+        ],
+        "value": -0.0282,
+        "value_label": "-2.8% value",
+        "thin": false,
+        "summary": "Expected return is -2.3%, below the model's 2.5% minimum.",
+        "details": [
+          "After adjusting for past results, the value is -2.8%.",
+          "Other rating systems: T-Rank agrees; ESPN BPI agrees.",
+          "KenPom favors Fairfield Stags by 7.0 points and projects 140.1 total points. KenPom supports this spread. KenPom ratings are from 1 days ago."
+        ],
+        "model_order": 15,
+        "control_order": 15
       },
       {
         "sport": "NHL",
@@ -3215,8 +3175,8 @@
         "details": [
           "After adjusting for past results, the value is -2.9%."
         ],
-        "model_order": 17,
-        "control_order": 17
+        "model_order": 16,
+        "control_order": 16
       },
       {
         "sport": "NCAAF",
@@ -3266,8 +3226,8 @@
           "After adjusting for past results, the value is -3.0%.",
           "Other rating systems: ESPN FPI sides with the market."
         ],
-        "model_order": 18,
-        "control_order": 18
+        "model_order": 17,
+        "control_order": 17
       },
       {
         "sport": "NCAAF",
@@ -3275,8 +3235,8 @@
         "tip_time": "2027-01-01T17:00:00Z",
         "selection": "Iowa Hawkeyes +10.5",
         "market": "Spread",
-        "price": "-112",
-        "book": "BetMGM",
+        "price": "-114",
+        "book": "Caesars",
         "qualified": false,
         "label": "Skip",
         "control_qualified": false,
@@ -3285,16 +3245,16 @@
         "score": null,
         "confidence": "",
         "model_probability": 0.7227,
-        "market_probability": 0.5119,
-        "blended_probability": 0.533,
-        "calibrated_probability": 0.5119,
-        "ev": 0.0089,
+        "market_probability": 0.5162,
+        "blended_probability": 0.5368,
+        "calibrated_probability": 0.5162,
+        "ev": 0.0077,
         "calibrated_ev": -0.031,
         "model_rank": null,
         "control_rank": null,
         "full_model": true,
         "reasons": [
-          "Expected return is +0.9%, below the model's 2.5% minimum."
+          "Expected return is +0.8%, below the model's 2.5% minimum."
         ],
         "warnings": [],
         "risks": [
@@ -3312,13 +3272,13 @@
         "value": -0.031,
         "value_label": "-3.1% value",
         "thin": false,
-        "summary": "Expected return is +0.9%, below the model's 2.5% minimum.",
+        "summary": "Expected return is +0.8%, below the model's 2.5% minimum.",
         "details": [
           "After adjusting for past results, the value is -3.1%.",
           "Other rating systems: ESPN FPI agrees."
         ],
-        "model_order": 19,
-        "control_order": 19
+        "model_order": 18,
+        "control_order": 18
       },
       {
         "sport": "NHL",
@@ -3367,8 +3327,8 @@
         "details": [
           "After adjusting for past results, the value is -3.2%."
         ],
-        "model_order": 20,
-        "control_order": 20
+        "model_order": 19,
+        "control_order": 19
       },
       {
         "sport": "NFL",
@@ -3416,16 +3376,16 @@
         "details": [
           "After adjusting for past results, the value is -3.3%."
         ],
-        "model_order": 21,
-        "control_order": 21
+        "model_order": 20,
+        "control_order": 20
       },
       {
-        "sport": "NCAAB",
-        "game": "Charleston Southern Buccaneers at Longwood Lancers",
-        "tip_time": "2027-01-01T22:00:00Z",
-        "selection": "Longwood Lancers -3.5",
-        "market": "Spread",
-        "price": "-103",
+        "sport": "NHL",
+        "game": "Philadelphia Flyers at San Jose Sharks",
+        "tip_time": "2027-01-01T21:00:00Z",
+        "selection": "San Jose Sharks -1.5",
+        "market": "Puck line",
+        "price": "+225",
         "book": "DraftKings",
         "qualified": false,
         "label": "Skip",
@@ -3434,55 +3394,49 @@
         "negative_value": true,
         "score": null,
         "confidence": "",
-        "model_probability": 0.5585,
-        "market_probability": 0.4892,
-        "blended_probability": 0.4996,
-        "calibrated_probability": 0.4902,
-        "ev": -0.0154,
-        "calibrated_ev": -0.0338,
+        "model_probability": 0.2914,
+        "market_probability": 0.2982,
+        "blended_probability": 0.2975,
+        "calibrated_probability": 0.2975,
+        "ev": -0.033,
+        "calibrated_ev": -0.0331,
         "model_rank": null,
         "control_rank": null,
         "full_model": true,
         "reasons": [
-          "Expected return is -1.5%, below the model's 2.5% minimum."
+          "Expected return is -3.3%, below the model's 2.5% minimum."
         ],
         "warnings": [],
         "risks": [
-          "After calibration, the expected return is -3.4%. The apparent edge may be gone."
+          "After calibration, the expected return is -3.3%. The apparent edge may be gone."
         ],
         "signals": [],
-        "other_models": "T-Rank agrees; ESPN BPI agrees",
-        "kenpom": "KenPom favors Longwood Lancers by 4.9 points and projects 157.0 total points. KenPom supports this spread. This comparison uses saved KenPom ratings from 0.9 days ago.",
+        "other_models": "",
+        "kenpom": "",
         "sources": [
           "locksAI projections",
           "sportsbook lines",
-          "BartTorvik T-Rank",
-          "ESPN",
-          "BartTorvik player stats",
-          "player data",
           "injury reports",
-          "KenPom saved ratings"
+          "starting goalie reports"
         ],
-        "value": -0.0338,
-        "value_label": "-3.4% value",
+        "value": -0.0331,
+        "value_label": "-3.3% value",
         "thin": false,
-        "summary": "Expected return is -1.5%, below the model's 2.5% minimum.",
+        "summary": "Expected return is -3.3%, below the model's 2.5% minimum.",
         "details": [
-          "After adjusting for past results, the value is -3.4%.",
-          "Other rating systems: T-Rank agrees; ESPN BPI agrees.",
-          "KenPom favors Longwood Lancers by 4.9 points and projects 157.0 total points. KenPom supports this spread. KenPom ratings are from 1 days ago."
+          "After adjusting for past results, the value is -3.3%."
         ],
-        "model_order": 22,
-        "control_order": 22
+        "model_order": 21,
+        "control_order": 21
       },
       {
-        "sport": "NCAAB",
-        "game": "Fairfield Stags at Rider Broncs",
-        "tip_time": "2027-01-02T00:00:00Z",
-        "selection": "Rider Broncs +9.5",
-        "market": "Spread",
-        "price": "-109",
-        "book": "Bally Bet",
+        "sport": "NHL",
+        "game": "Minnesota Wild at Pittsburgh Penguins",
+        "tip_time": "2027-01-01T23:00:00Z",
+        "selection": "Pittsburgh Penguins +1.5",
+        "market": "Puck line",
+        "price": "-141",
+        "book": "BetRivers",
         "qualified": false,
         "label": "Skip",
         "control_qualified": false,
@@ -3490,46 +3444,40 @@
         "negative_value": true,
         "score": null,
         "confidence": "",
-        "model_probability": 0.528,
-        "market_probability": 0.5032,
-        "blended_probability": 0.507,
-        "calibrated_probability": 0.5036,
-        "ev": -0.0279,
-        "calibrated_ev": -0.0344,
+        "model_probability": 0.5733,
+        "market_probability": 0.5645,
+        "blended_probability": 0.5654,
+        "calibrated_probability": 0.5654,
+        "ev": -0.0336,
+        "calibrated_ev": -0.0336,
         "model_rank": null,
         "control_rank": null,
         "full_model": true,
         "reasons": [
-          "Expected return is -2.8%, below the model's 2.5% minimum."
+          "Expected return is -3.4%, below the model's 2.5% minimum."
         ],
         "warnings": [],
         "risks": [
           "After calibration, the expected return is -3.4%. The apparent edge may be gone."
         ],
         "signals": [],
-        "other_models": "T-Rank agrees; ESPN BPI agrees",
-        "kenpom": "KenPom favors Fairfield Stags by 7.0 points and projects 140.1 total points. KenPom supports this spread. This comparison uses saved KenPom ratings from 0.9 days ago.",
+        "other_models": "",
+        "kenpom": "",
         "sources": [
           "locksAI projections",
           "sportsbook lines",
-          "BartTorvik T-Rank",
-          "ESPN",
-          "BartTorvik player stats",
-          "player data",
           "injury reports",
-          "KenPom saved ratings"
+          "starting goalie reports"
         ],
-        "value": -0.0344,
+        "value": -0.0336,
         "value_label": "-3.4% value",
         "thin": false,
-        "summary": "Expected return is -2.8%, below the model's 2.5% minimum.",
+        "summary": "Expected return is -3.4%, below the model's 2.5% minimum.",
         "details": [
-          "After adjusting for past results, the value is -3.4%.",
-          "Other rating systems: T-Rank agrees; ESPN BPI agrees.",
-          "KenPom favors Fairfield Stags by 7.0 points and projects 140.1 total points. KenPom supports this spread. KenPom ratings are from 1 days ago."
+          "After adjusting for past results, the value is -3.4%."
         ],
-        "model_order": 23,
-        "control_order": 23
+        "model_order": 22,
+        "control_order": 22
       },
       {
         "sport": "NCAAF",
@@ -3576,6 +3524,58 @@
         "summary": "Expected return is -2.5%, below the model's 2.5% minimum.",
         "details": [
           "After adjusting for past results, the value is -3.6%."
+        ],
+        "model_order": 23,
+        "control_order": 23
+      },
+      {
+        "sport": "NBA",
+        "game": "San Antonio Spurs at Washington Wizards",
+        "tip_time": "2027-01-01T22:00:00Z",
+        "selection": "Washington Wizards +12.5",
+        "market": "Spread",
+        "price": "-105",
+        "book": "DraftKings",
+        "qualified": false,
+        "label": "Skip",
+        "control_qualified": false,
+        "primary": false,
+        "negative_value": true,
+        "score": null,
+        "confidence": "",
+        "model_probability": 0.5362,
+        "market_probability": 0.4923,
+        "blended_probability": 0.4966,
+        "calibrated_probability": 0.4936,
+        "ev": -0.0304,
+        "calibrated_ev": -0.0363,
+        "model_rank": null,
+        "control_rank": null,
+        "full_model": true,
+        "reasons": [
+          "Expected return is -3.0%, below the model's 2.5% minimum."
+        ],
+        "warnings": [],
+        "risks": [
+          "After calibration, the expected return is -3.6%. The apparent edge may be gone."
+        ],
+        "signals": [],
+        "other_models": "ESPN BPI sides with market",
+        "kenpom": "",
+        "sources": [
+          "locksAI projections",
+          "sportsbook lines",
+          "ESPN",
+          "player data",
+          "injury reports"
+        ],
+        "value": -0.0363,
+        "value_label": "-3.6% value",
+        "thin": false,
+        "summary": "Expected return is -3.0%, below the model's 2.5% minimum.",
+        "details": [
+          "After adjusting for past results, the value is -3.6%.",
+          "Other rating systems: ESPN BPI sides with the market."
         ],
         "model_order": 24,
         "control_order": 24
@@ -3665,7 +3665,7 @@
         ],
         "signals": [],
         "other_models": "T-Rank sides with market; ESPN BPI sides with market",
-        "kenpom": "KenPom favors Merrimack Warriors by 1.9 points and projects 139.3 total points. KenPom does not support this spread. This comparison uses saved KenPom ratings from 0.9 days ago.",
+        "kenpom": "KenPom favors Merrimack Warriors by 1.9 points and projects 139.3 total points. KenPom does not support this spread. This comparison uses saved KenPom ratings from 1.0 days ago.",
         "sources": [
           "locksAI projections",
           "sportsbook lines",
@@ -3721,7 +3721,7 @@
         ],
         "signals": [],
         "other_models": "T-Rank sides with market; ESPN BPI sides with market",
-        "kenpom": "KenPom favors Quinnipiac Bobcats by 5.6 points and projects 132.9 total points. KenPom does not support this spread. This comparison uses saved KenPom ratings from 0.9 days ago.",
+        "kenpom": "KenPom favors Quinnipiac Bobcats by 5.6 points and projects 132.9 total points. KenPom does not support this spread. This comparison uses saved KenPom ratings from 1.0 days ago.",
         "sources": [
           "locksAI projections",
           "sportsbook lines",
@@ -3777,7 +3777,7 @@
         ],
         "signals": [],
         "other_models": "",
-        "kenpom": "KenPom favors Texas Longhorns by 2.9 points and projects 155.1 total points. KenPom supports this spread. This comparison uses saved KenPom ratings from 0.9 days ago.",
+        "kenpom": "KenPom favors Texas Longhorns by 2.9 points and projects 155.1 total points. KenPom supports this spread. This comparison uses saved KenPom ratings from 1.0 days ago.",
         "sources": [
           "locksAI projections",
           "sportsbook lines",
