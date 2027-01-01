@@ -1,106 +1,107 @@
 {
-  "updated_at": "2027-01-01T11:37:46Z",
+  "updated_at": "2027-01-01T11:55:58Z",
   "sources": [
     {
       "name": "ESPN scoreboards and scores",
       "status": "ok",
-      "last_ok": "Jan 1, 3:37 AM PT",
+      "last_ok": "Jan 1, 3:55 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "ESPN injury reports (NBA, NHL, NFL, NCAAF)",
       "status": "ok",
-      "last_ok": "Jan 1, 3:37 AM PT",
+      "last_ok": "Jan 1, 3:55 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "ESPN box scores (player minutes)",
       "status": "ok",
-      "last_ok": "Jan 1, 3:37 AM PT",
+      "last_ok": "Jan 1, 3:55 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "ESPN game summaries (goalie stats, BPI)",
       "status": "ok",
-      "last_ok": "Jan 1, 3:37 AM PT",
+      "last_ok": "Jan 1, 3:55 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "Action Network odds, openers and public splits",
       "status": "ok",
-      "last_ok": "Jan 1, 3:37 AM PT",
+      "last_ok": "Jan 1, 3:55 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "Action Network player props page",
-      "status": "ok",
+      "status": "degraded",
       "last_ok": "Jan 1, 3:37 AM PT",
-      "note": "Action Network is supplying player prop lines; some later dates have not posted lines yet"
+      "note": "FanDuel direct is supplying player prop lines (418 lines this run); the Action Network props page did not respond"
     },
     {
       "name": "Daily Faceoff starting goalies",
       "status": "ok",
-      "last_ok": "Jan 1, 3:37 AM PT",
+      "last_ok": "Jan 1, 3:55 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "NHL official API",
       "status": "ok",
-      "last_ok": "Jan 1, 3:37 AM PT",
+      "last_ok": "Jan 1, 3:55 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "MoneyPuck expected goals",
       "status": "ok",
-      "last_ok": "Jan 1, 3:37 AM PT",
+      "last_ok": "Jan 1, 3:55 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "BartTorvik T-Rank",
-      "status": "ok",
+      "status": "degraded",
       "last_ok": "Jan 1, 3:37 AM PT",
-      "note": "cached between runs; refreshed when stale"
+      "note": "Using saved data: BartTorvik T-Rank refused the request; using the last saved copy",
+      "status_label": "Using saved data"
     },
     {
       "name": "bettingedge.grok.me public pages",
       "status": "ok",
-      "last_ok": "Jan 1, 3:37 AM PT",
+      "last_ok": "Jan 1, 3:55 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "FanDuel Sportsbook direct (lines and props)",
       "status": "ok",
-      "last_ok": "Jan 1, 3:37 AM PT",
+      "last_ok": "Jan 1, 3:55 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "NBA official injury report",
       "status": "ok",
-      "last_ok": "Jan 1, 3:37 AM PT",
+      "last_ok": "Jan 1, 3:55 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "stats.nba.com (NBA pace and efficiency)",
       "status": "degraded",
-      "last_ok": "Jan 1, 3:37 AM PT",
-      "note": "ESPN fallback active: NBA pace and efficiency computed from ESPN box scores (30 teams, 506 games, latest Dec 31; built Jan 1, 3:37 AM PT) while stats.nba.com is not responding"
+      "last_ok": "Jan 1, 3:55 AM PT",
+      "note": "ESPN fallback active: NBA pace and efficiency computed from ESPN box scores (30 teams, 506 games, latest Dec 31; built Jan 1, 3:55 AM PT) while stats.nba.com is not responding"
     },
     {
       "name": "ScoresAndOdds public splits (cross-check)",
       "status": "ok",
-      "last_ok": "Jan 1, 3:37 AM PT",
+      "last_ok": "Jan 1, 3:55 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "Open-Meteo weather and geocoding (football)",
       "status": "ok",
-      "last_ok": "Jan 1, 3:37 AM PT",
+      "last_ok": "Jan 1, 3:55 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "ESPN UFC fight cards and results",
       "status": "ok",
-      "last_ok": "Jan 1, 3:37 AM PT",
+      "last_ok": "Jan 1, 3:55 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
@@ -124,7 +125,7 @@
     {
       "name": "Open-Meteo outdoor weather",
       "status": "ok",
-      "last_ok": "Jan 1, 1:03 AM PT",
+      "last_ok": "Jan 1, 3:52 AM PT",
       "note": "Hourly kickoff forecast (wind, gusts, rain, snow, temperature) for outdoor NFL/NCAAF stadiums, 3 h cache; NFL 2 games: 2 outdoor (2 with a kickoff forecast), 0 indoor, 0 with a weather total adjustment; NCAAF 7 games: 5 outdoor (5 with a kickoff forecast), 2 indoor, 2 with a weather total adjustment. Used by the outdoor weather totals trial (live totals, pre-weather control tracked)."
     },
     {
