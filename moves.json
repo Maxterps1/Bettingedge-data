@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T06:01:01Z",
+  "updated_at": "2027-01-01T07:17:21Z",
   "moves": [
     {
       "sport": "NCAAF",
@@ -11,7 +11,7 @@
       "to": "43.5",
       "change": "-8 pts toward the under",
       "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 63% of tickets and 39% of money on the over (tickets heavier than money: bigger bettors lean the under)",
+      "public_vs_sharp": "Total: 63% of tickets and 41% of money on the over (tickets heavier than money: bigger bettors lean the under)",
       "model_view": "locksAI total 53.9; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only."
     },
@@ -25,7 +25,7 @@
       "to": "6.5",
       "change": "+1 goal toward the over",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Total: 78% of tickets and 87% of money on the over",
+      "public_vs_sharp": "Total: 80% of tickets and 87% of money on the over",
       "model_view": "locksAI total 6.5; it agrees with the move (over side)",
       "play_note": "Playbook (total move, public side): following won 51.3% and fading 48.7% (n=275); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
@@ -45,17 +45,17 @@
     },
     {
       "sport": "NBA",
-      "game": "Dallas Mavericks at Houston Rockets",
-      "detected_at": "Dec 31, 5:11 PM PT",
-      "tip_time": "2027-01-01T17:30-08:00",
+      "game": "Boston Celtics at Utah Jazz",
+      "detected_at": "Dec 31, 11:17 PM PT",
+      "tip_time": "2027-01-01T18:30-08:00",
       "market": "spread",
-      "from": "Houston Rockets -13.5",
-      "to": "Houston Rockets -15.5",
-      "change": "-2 pts toward Houston Rockets",
-      "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Spread: 82% of tickets and 85% of money on Dallas Mavericks",
-      "model_view": "locksAI has Houston Rockets +3.1 (market -15.5); locksAI is against the move",
-      "play_note": "Playbook (spread move, reverse line movement): following at the new number won 53.2% (n=201), a small historical lean to follow. Not a guarantee."
+      "from": "Utah Jazz +6",
+      "to": "Utah Jazz +8.5",
+      "change": "+2.5 pts toward Boston Celtics",
+      "why": "public side (most tickets are on the side the line moved toward); steam (3 or more books moved together within an hour)",
+      "public_vs_sharp": "Spread: 82% of tickets and 76% of money on Boston Celtics",
+      "model_view": "locksAI has Utah Jazz +11.1 (market +8.5); locksAI agrees with the move",
+      "play_note": "Playbook (spread move, public side): following won 49.7% and fading 50.3% (n=185); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
     {
       "sport": "NBA",
@@ -66,24 +66,24 @@
       "from": "223.5",
       "to": "220.5",
       "change": "-3 pts toward the under",
-      "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 83% of tickets and 78% of money on the over",
+      "why": "reverse line movement (line moved against the side most tickets are on); steam (3 or more books moved together within an hour)",
+      "public_vs_sharp": "Total: 84% of tickets and 80% of money on the over",
       "model_view": "locksAI total 225.5; it is against the move (over side)",
       "play_note": "Playbook (total move, reverse line movement): following won 52.1% and fading 47.9% (n=386); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
     {
       "sport": "NCAAB",
       "game": "Canisius Golden Griffins at Marist Red Foxes",
-      "detected_at": "Dec 31, 7:02 PM PT",
+      "detected_at": "Dec 31, 11:17 PM PT",
       "tip_time": "2027-01-01T11:00-08:00",
-      "market": "total",
-      "from": "133.5",
-      "to": "130.5",
-      "change": "-3 pts toward the under",
-      "why": "sharp-money signal (money % well above tickets % on that side); reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 89% of tickets and 72% of money on the over (tickets heavier than money: bigger bettors lean the under)",
-      "model_view": "locksAI total 124.5; it agrees with the move (under side)",
-      "play_note": "Playbook (total move, sharp money): following won 52.2% and fading 47.8% (n=406); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
+      "market": "spread",
+      "from": "Marist Red Foxes -10.5",
+      "to": "Marist Red Foxes -12.5",
+      "change": "-2 pts toward Marist Red Foxes",
+      "why": "steam (3 or more books moved together within an hour)",
+      "public_vs_sharp": "No public split for the spread",
+      "model_view": "locksAI has Marist Red Foxes -9.9 (market -12.5); locksAI is against the move",
+      "play_note": "Playbook (spread move, all): following won 48.1% and fading 51.9% (n=2028); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     }
   ],
   "opening_value": [
@@ -91,12 +91,12 @@
       "sport": "NBA",
       "game": "Dallas Mavericks at Houston Rockets",
       "tip_time": "Fri Jan 1, 5:30 PM PT",
-      "side": "Dallas Mavericks +15.5",
+      "side": "Dallas Mavericks +14.5",
       "open_line": "Houston Rockets -13.5",
-      "current_line": "Houston Rockets -15.5",
+      "current_line": "Houston Rockets -14.5",
       "locksai_line": "Houston Rockets +3.1",
       "gap": "16.6 pts at the open",
-      "price": "-114",
+      "price": "-106",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
@@ -109,7 +109,7 @@
       "current_line": "Notre Dame Fighting Irish -10.5",
       "locksai_line": "Notre Dame Fighting Irish -2.6",
       "gap": "7.9 pts at the open",
-      "price": "-115",
+      "price": "-114",
       "still_available": "yes",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
@@ -122,7 +122,7 @@
       "current_line": "Pittsburgh Penguins 36%",
       "locksai_line": "Pittsburgh Penguins 40%",
       "gap": "7.1 pct pts",
-      "price": "-198",
+      "price": "-200",
       "still_available": "no, the market has moved toward locksAI",
       "note": "NHL opening-value signal is untested in the backtest. Estimate only."
     },
@@ -130,13 +130,13 @@
       "sport": "NBA",
       "game": "Boston Celtics at Utah Jazz",
       "tip_time": "Fri Jan 1, 6:30 PM PT",
-      "side": "Boston Celtics -7.5",
+      "side": "Boston Celtics -8.5",
       "open_line": "Utah Jazz +6",
-      "current_line": "Utah Jazz +7.5",
+      "current_line": "Utah Jazz +8.5",
       "locksai_line": "Utah Jazz +11.1",
       "gap": "5.1 pts at the open",
-      "price": "-110",
-      "still_available": "yes",
+      "price": "-104",
+      "still_available": "no, the line has moved toward locksAI",
       "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
     {
@@ -148,7 +148,7 @@
       "current_line": "Washington Wizards +12.5",
       "locksai_line": "Washington Wizards +8.3",
       "gap": "4.2 pts at the open",
-      "price": "-109",
+      "price": "-110",
       "still_available": "yes",
       "note": "Backtest at openers with a 4+ pt gap: 52.9% ATS (n=104) in NBA; the line moved toward locksAI 58-77% of the time. Small edge at best, estimate only."
     },
