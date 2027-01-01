@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T08:45:52Z",
+  "updated_at": "2027-01-01T09:07:46Z",
   "note": "Week-ahead tracking, separate from games.json: games after tomorrow (UFC cards up to four weeks out) with the line when first seen, the opener where Action Network has one, the current line and locksAI's number where the model can make one. Books post NBA, NHL and NCAAB lines only a day or so ahead, so those sports mostly appear only once their lines are up. Information only, not picks. locksAI numbers for games more than a day out leave out injury and goalie news, and the football model has no injury model.",
   "horizon_days": {
     "NFL": "7",
@@ -34,7 +34,7 @@
       "locksai_win_prob_home": "64%",
       "injury_adj": "-0.9",
       "injury_notes": "non-QB injury adj -0.9 pts (home view, trial): Indianapolis Colts non-QB injuries 1.73: Bernhard Raimann OT Injured Reserve (snap share 92%, 1.00), CJ Allen LB Injured Reserve (snap share 85%, 0.40), Justin Walley CB Questionable (snap share 79%, 0.20) ; Cleveland Browns non-QB injuries 2.63: Tyson Campbell CB Doubtful (snap share 89%, 0.60), Maliek Collins DT Injured Reserve (snap share 66%, 0.47), Tytus Howard OT Questionable (snap share 88%, 0.25)",
-      "weather_note": "kickoff forecast 42F, wind 5 mph, precipitation 0.0 mm; total -1.0 pts; Weather: 5 mph wind (gusts 8), 42°F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 41F, wind 5 mph, precipitation 0.0 mm; total -1.0 pts; Weather: 5 mph wind (gusts 8), 42°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: QB injury, non-QB injuries; shadow control tracked"
     },
     {
@@ -274,7 +274,7 @@
       "locksai_win_prob_home": "93%",
       "injury_adj": "-0.8",
       "injury_notes": "non-QB injury adj -0.8 pts (home view, trial): Philadelphia Eagles non-QB injuries 2.22: Marcus Epps S Injured Reserve (snap share 63%, 0.41), Jeremiah Trotter Jr. LB Injured Reserve (snap share 65%, 0.37), Jordan Mailata OT Questionable (snap share 94%, 0.25) ; San Francisco 49ers non-QB injuries 2.98: Romello Height DE Injured Reserve (snap share 45%, 0.58), De'Zhaun Stribling WR Injured Reserve (snap share 32%, 0.37), Sam Okuayinonu DT Injured Reserve (snap share 50%, 0.36)",
-      "weather_note": "kickoff forecast 52F, wind 6 mph, precipitation 0.0 mm; Weather: 11 mph wind (gusts 24), 57°F, rain 0.06 in/h (outdoor, -1.4 pts total, trial)",
+      "weather_note": "kickoff forecast 57F, wind 11 mph, precipitation 0.8 mm; total -1.5 pts; Weather: 11 mph wind (gusts 24), 57°F, rain 0.06 in/h (outdoor, -1.4 pts total, trial)",
       "model_trial": "trial adjustments live: QB injury, non-QB injuries; shadow control tracked"
     },
     {
@@ -298,7 +298,7 @@
       "locksai_win_prob_home": "44%",
       "injury_adj": "+0.6",
       "injury_notes": "QB adj -0.3 pts (home view, trial): New England Patriots: QB Tommy DeVito questionable, expected starter Behren Morton (passing value 4.6 vs recent-starter level 5.1 adj. net yds/dropback), 25% weight; -0.3 pts / non-QB injury adj +1.0 pts (home view, trial): Denver Broncos non-QB injuries 1.72: Sai'vion Jones DE Injured Reserve (snap share 32%, 0.41), Alex Singleton LB Out (snap share 78%, 0.40), Nick Gargiulo G Out (snap share 50%, 0.36) ; New England Patriots non-QB injuries 0.76: Morgan Moses OT Questionable (snap share 94%, 0.25), TreVeyon Henderson RB Injured Reserve (snap share 25%,...",
-      "weather_note": "kickoff forecast 29F, wind 5 mph, precipitation 0.0 mm; total -4.5 pts; Weather: 8 mph wind (gusts 25), 30°F (outdoor, -1.4 pts total, trial)",
+      "weather_note": "kickoff forecast 30F, wind 8 mph, precipitation 0.0 mm; total -4.1 pts; Weather: 8 mph wind (gusts 25), 30°F (outdoor, -1.4 pts total, trial)",
       "model_trial": "trial adjustments live: QB injury, non-QB injuries; shadow control tracked"
     },
     {
@@ -322,7 +322,7 @@
       "locksai_win_prob_home": "62%",
       "injury_adj": "+1.0",
       "injury_notes": "non-QB injury adj +1.0 pts (home view, trial): Houston Texans non-QB injuries 1.56: Tommy Togiai DT Out (snap share 75%, 0.50), Dylan Horton DE Injured Reserve (snap share 33%, 0.42), Tank Dell WR Questionable (snap share 44%, 0.13) ; Green Bay Packers non-QB injuries 0.57: Aaron Banks G Injured Reserve (snap share 29%, 0.21), Brandon Cisse CB Questionable (snap share 56%, 0.16), Kevin Zeitler G Questionable (snap share 80%, 0.12)",
-      "weather_note": "kickoff forecast 46F, wind 18 mph, precipitation 0.0 mm; total +0.8 pts; Weather: 17 mph wind (gusts 35), 43°F (outdoor, -3.3 pts total, trial)",
+      "weather_note": "kickoff forecast 44F, wind 17 mph, precipitation 0.0 mm; total +0.3 pts; Weather: 17 mph wind (gusts 35), 43°F (outdoor, -3.3 pts total, trial)",
       "model_trial": "trial adjustments live: QB injury, non-QB injuries; shadow control tracked"
     },
     {
@@ -846,7 +846,7 @@
     {
       "sport": "NFL",
       "game": "Indianapolis Colts at Cleveland Browns",
-      "detected_at": "Dec 29, 7:55 AM PT",
+      "detected_at": "Jan 1, 1:01 AM PT",
       "tip_time": "2027-01-03T10:00-08:00",
       "market": "moneyline",
       "from": "Cleveland Browns 45% win chance (no-vig)",
