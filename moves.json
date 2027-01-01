@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T17:48:58Z",
+  "updated_at": "2027-01-01T17:51:24Z",
   "moves": [
     {
       "sport": "NCAAF",
@@ -74,7 +74,7 @@
     {
       "sport": "NBA",
       "game": "San Antonio Spurs at Washington Wizards",
-      "detected_at": "Jan 1, 9:44 AM PT",
+      "detected_at": "Jan 1, 9:46 AM PT",
       "tip_time": "2027-01-01T14:00-08:00",
       "market": "moneyline",
       "from": "Washington Wizards 13% win chance (no-vig)",
@@ -291,7 +291,7 @@
       "to": "155.5",
       "change": "+4 pts toward the over",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Total: 81% of tickets and 89% of money on the over",
+      "public_vs_sharp": "Total: 83% of tickets and 89% of money on the over",
       "model_view": "locksAI total 153.7; it is against the move (under side)",
       "play_note": "Playbook (total move, public side): following won 49.6% and fading 50.4% (n=847); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     },
@@ -361,7 +361,7 @@
       "to": "162.5",
       "change": "-3 pts toward the under",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 80% of tickets and 80% of money on the over",
+      "public_vs_sharp": "Total: 82% of tickets and 83% of money on the over",
       "model_view": "locksAI total 164.2; it is against the move (over side)",
       "play_note": "Playbook (total move, reverse line movement): following won 51.3% and fading 48.7% (n=1007); neither beats the 52.4% needed at -110, so the edge was in betting before the move. Not a guarantee."
     }
@@ -413,8 +413,8 @@
       "side": "Buffalo Sabres moneyline",
       "open_line": "Tampa Bay Lightning 60% (no-vig)",
       "current_line": "Tampa Bay Lightning 54%",
-      "locksai_line": "Tampa Bay Lightning 53%",
-      "gap": "7.4 pct pts",
+      "locksai_line": "Tampa Bay Lightning 52%",
+      "gap": "7.8 pct pts",
       "price": "+110",
       "still_available": "no, the market has moved toward locksAI",
       "note": "NHL opening-value signal is untested in the backtest. Estimate only."
@@ -447,6 +447,19 @@
     },
     {
       "sport": "NHL",
+      "game": "Montreal Canadiens at Florida Panthers",
+      "tip_time": "Sat Jan 2, 10:00 AM PT",
+      "side": "Montreal Canadiens moneyline",
+      "open_line": "Florida Panthers 55% (no-vig)",
+      "current_line": "Florida Panthers 54%",
+      "locksai_line": "Florida Panthers 48%",
+      "gap": "7.0 pct pts",
+      "price": "+110",
+      "still_available": "yes",
+      "note": "NHL opening-value signal is untested in the backtest. Estimate only."
+    },
+    {
+      "sport": "NHL",
       "game": "Edmonton Oilers at Detroit Red Wings",
       "tip_time": "Sat Jan 2, 12:30 PM PT",
       "side": "Detroit Red Wings moneyline",
@@ -472,19 +485,6 @@
       "note": "NHL opening-value signal is untested in the backtest. Estimate only."
     },
     {
-      "sport": "NHL",
-      "game": "Montreal Canadiens at Florida Panthers",
-      "tip_time": "Sat Jan 2, 10:00 AM PT",
-      "side": "Montreal Canadiens moneyline",
-      "open_line": "Florida Panthers 55% (no-vig)",
-      "current_line": "Florida Panthers 54%",
-      "locksai_line": "Florida Panthers 49%",
-      "gap": "6.5 pct pts",
-      "price": "+110",
-      "still_available": "yes",
-      "note": "NHL opening-value signal is untested in the backtest. Estimate only."
-    },
-    {
       "sport": "NCAAF",
       "game": "Iowa State Cyclones at LSU Tigers",
       "tip_time": "Sat Jan 2, 4:30 PM PT",
@@ -505,8 +505,8 @@
       "open_line": "Nashville Predators 49% (no-vig)",
       "current_line": "Nashville Predators 44%",
       "locksai_line": "Nashville Predators 54%",
-      "gap": "5.6 pct pts",
-      "price": "+118",
+      "gap": "5.5 pct pts",
+      "price": "+119",
       "still_available": "yes",
       "note": "NHL opening-value signal is untested in the backtest. Estimate only."
     },
@@ -530,8 +530,8 @@
       "side": "Chicago Blackhawks moneyline",
       "open_line": "Chicago Blackhawks 42% (no-vig)",
       "current_line": "Chicago Blackhawks 44%",
-      "locksai_line": "Chicago Blackhawks 47%",
-      "gap": "4.9 pct pts",
+      "locksai_line": "Chicago Blackhawks 46%",
+      "gap": "4.8 pct pts",
       "price": "+116",
       "still_available": "no, the market has moved toward locksAI",
       "note": "NHL opening-value signal is untested in the backtest. Estimate only."
