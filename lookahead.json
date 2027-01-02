@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T03:53:05Z",
+  "updated_at": "2027-01-02T04:53:09Z",
   "note": "Week-ahead tracking, separate from games.json: games after tomorrow (UFC cards up to four weeks out) with the line when first seen, the opener where Action Network has one, the current line and locksAI's number where the model can make one. Books post NBA, NHL and NCAAB lines only a day or so ahead, so those sports mostly appear only once their lines are up. Information only, not picks. locksAI numbers for games more than a day out leave out injury and goalie news, and the football model has no injury model.",
   "horizon_days": {
     "NFL": "7",
@@ -24,12 +24,12 @@
       "open_spread": "+2.5",
       "market_total": "41.5",
       "open_total": "43.5",
-      "market_win_prob_home": "71%",
+      "market_win_prob_home": "72%",
       "open_win_prob_home": "45%",
       "books_quoted": "9",
       "opener_source": "Action Network opener",
       "first_seen": "Dec 29, 7:55 AM PT",
-      "moved": "spread Cleveland Browns +2.5 to Cleveland Browns -6.5; moneyline Cleveland Browns 45% win chance (no-vig) to Cleveland Browns 71% win chance (no-vig)",
+      "moved": "spread Cleveland Browns +2.5 to Cleveland Browns -6.5; moneyline Cleveland Browns 45% win chance (no-vig) to Cleveland Browns 72% win chance (no-vig)",
       "locksai_margin": "Cleveland Browns -4.7",
       "locksai_total": "40.6",
       "locksai_win_prob_home": "67%",
@@ -767,7 +767,7 @@
       "to": "Miami Dolphins +16.5",
       "change": "+9 pts toward Buffalo Bills",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 71% of tickets and 72% of money on Buffalo Bills",
+      "public_vs_sharp": "Spread: 72% of tickets and 73% of money on Buffalo Bills",
       "model_view": "locksAI has Miami Dolphins +15.1 (market +16.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -779,11 +779,11 @@
       "tip_time": "2027-01-03T10:00-08:00",
       "market": "moneyline",
       "from": "Cleveland Browns 45% win chance (no-vig)",
-      "to": "Cleveland Browns 71% win chance (no-vig)",
-      "change": "Win chance for Cleveland Browns rose from 45% to 71%",
+      "to": "Cleveland Browns 72% win chance (no-vig)",
+      "change": "Win chance for Cleveland Browns rose from 45% to 72%",
       "why": "public side (most tickets are on the side the line moved toward)",
       "public_vs_sharp": "Moneyline: 96% of tickets and 96% of money on Cleveland Browns",
-      "model_view": "locksAI Cleveland Browns 67% vs market 71%; locksAI is against the move",
+      "model_view": "locksAI Cleveland Browns 67% vs market 72%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
     },
@@ -797,7 +797,7 @@
       "to": "40.5",
       "change": "-8 pts toward the under",
       "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Total: 58% of tickets and 73% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "public_vs_sharp": "Total: 58% of tickets and 74% of money on the over (money heavier than tickets: bigger bettors lean the over)",
       "model_view": "locksAI total 41.0; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -902,7 +902,7 @@
       "to": "Arizona Cardinals +4.5",
       "change": "+3 pts toward Las Vegas Raiders",
       "why": "crossed key number 3; public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 78% of tickets and 79% of money on Las Vegas Raiders",
+      "public_vs_sharp": "Spread: 78% of tickets and 80% of money on Las Vegas Raiders",
       "model_view": "locksAI has Arizona Cardinals +2.2 (market +4.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -962,7 +962,7 @@
       "to": "38.5",
       "change": "-4 pts toward the under",
       "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Total: 49% of tickets and 44% of money on the over",
+      "public_vs_sharp": "Total: 49% of tickets and 45% of money on the over",
       "model_view": "locksAI total 43.1; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1052,7 +1052,7 @@
       "to": "Carolina Panthers +3.5",
       "change": "-2 pts toward Carolina Panthers",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 61% of tickets and 52% of money on Carolina Panthers",
+      "public_vs_sharp": "Spread: 62% of tickets and 52% of money on Carolina Panthers (tickets heavier than money: bigger bettors lean Seattle Seahawks)",
       "model_view": "locksAI has Carolina Panthers +5.2 (market +3.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1067,7 +1067,7 @@
       "to": "45.5",
       "change": "+3 pts toward the over",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Total: 73% of tickets and 73% of money on the over",
+      "public_vs_sharp": "Total: 73% of tickets and 74% of money on the over",
       "model_view": "locksAI total 45.8; it agrees with the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1082,7 +1082,7 @@
       "to": "Green Bay Packers -3.5",
       "change": "-1 pt toward Green Bay Packers",
       "why": "crossed key number 3; public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 70% of tickets and 69% of money on Green Bay Packers",
+      "public_vs_sharp": "Spread: 70% of tickets and 68% of money on Green Bay Packers",
       "model_view": "locksAI has Green Bay Packers -3.0 (market -3.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
@@ -1176,7 +1176,7 @@
       "current_line": "Chicago Bears -5.5",
       "locksai_line": "Chicago Bears -4.6",
       "gap": "3.1 pts at the open",
-      "price": "-114",
+      "price": "-113",
       "still_available": "no, the line has moved toward locksAI",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
     },
