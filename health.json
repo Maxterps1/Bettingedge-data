@@ -1,106 +1,106 @@
 {
-  "updated_at": "2027-01-02T08:35:24Z",
+  "updated_at": "2027-01-02T08:57:09Z",
   "sources": [
     {
       "name": "ESPN scoreboards and scores",
       "status": "ok",
-      "last_ok": "Jan 2, 12:35 AM PT",
+      "last_ok": "Jan 2, 12:57 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "ESPN injury reports (NBA, NHL, NFL, NCAAF)",
       "status": "ok",
-      "last_ok": "Jan 2, 12:35 AM PT",
+      "last_ok": "Jan 2, 12:57 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "ESPN box scores (player minutes)",
       "status": "ok",
-      "last_ok": "Jan 2, 12:35 AM PT",
+      "last_ok": "Jan 2, 12:57 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "ESPN game summaries (goalie stats, BPI)",
       "status": "ok",
-      "last_ok": "Jan 2, 12:35 AM PT",
+      "last_ok": "Jan 2, 12:57 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "Action Network odds, openers and public splits",
       "status": "ok",
-      "last_ok": "Jan 2, 12:35 AM PT",
+      "last_ok": "Jan 2, 12:57 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "Action Network player props page",
       "status": "degraded",
-      "last_ok": "Jan 1, 3:37 AM PT",
-      "note": "FanDuel direct is supplying player prop lines (493 lines this run); the Action Network props page did not respond"
+      "last_ok": "Jan 2, 12:57 AM PT",
+      "note": "FanDuel direct is supplying player prop lines (986 lines this run); the Action Network props page did not respond"
     },
     {
       "name": "Daily Faceoff starting goalies",
       "status": "ok",
-      "last_ok": "Jan 2, 12:35 AM PT",
+      "last_ok": "Jan 2, 12:57 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "NHL official API",
       "status": "ok",
-      "last_ok": "Jan 2, 12:35 AM PT",
+      "last_ok": "Jan 2, 12:57 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "MoneyPuck expected goals",
       "status": "ok",
-      "last_ok": "Jan 2, 12:35 AM PT",
+      "last_ok": "Jan 2, 12:57 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "BartTorvik T-Rank",
-      "status": "degraded",
-      "last_ok": "Jan 1, 3:37 AM PT",
-      "note": "Backup ratings active: ESPN BPI + Haslametrics supplied NCAAB game margins for 274 upcoming games because BartTorvik did not respond and its saved T-Rank copy is stale"
+      "status": "ok",
+      "last_ok": "Jan 2, 12:57 AM PT",
+      "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "bettingedge.grok.me public pages",
       "status": "ok",
-      "last_ok": "Jan 2, 12:35 AM PT",
+      "last_ok": "Jan 2, 12:57 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "FanDuel Sportsbook direct (lines and props)",
       "status": "ok",
-      "last_ok": "Jan 2, 12:35 AM PT",
+      "last_ok": "Jan 2, 12:57 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "NBA official injury report",
       "status": "ok",
-      "last_ok": "Jan 2, 12:35 AM PT",
+      "last_ok": "Jan 2, 12:57 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "stats.nba.com (NBA pace and efficiency)",
       "status": "degraded",
-      "last_ok": "Jan 2, 12:35 AM PT",
-      "note": "ESPN fallback active: NBA pace and efficiency computed from ESPN box scores (30 teams, 512 games, latest Jan 1; built Jan 2, 12:35 AM PT) while stats.nba.com is not responding"
+      "last_ok": "Jan 2, 12:57 AM PT",
+      "note": "ESPN fallback active: NBA pace and efficiency computed from ESPN box scores (30 teams, 512 games, latest Jan 1; built Jan 2, 12:56 AM PT) while stats.nba.com is not responding"
     },
     {
       "name": "ScoresAndOdds public splits (cross-check)",
       "status": "ok",
-      "last_ok": "Jan 2, 12:35 AM PT",
+      "last_ok": "Jan 2, 12:57 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "Open-Meteo weather and geocoding (football)",
       "status": "ok",
-      "last_ok": "Jan 2, 12:35 AM PT",
+      "last_ok": "Jan 2, 12:57 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
       "name": "ESPN UFC fight cards and results",
       "status": "ok",
-      "last_ok": "Jan 2, 12:35 AM PT",
+      "last_ok": "Jan 2, 12:57 AM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
@@ -118,7 +118,7 @@
     {
       "name": "Covers NCAAB injury report",
       "status": "ok",
-      "last_ok": "Jan 2, 12:22 AM PT",
+      "last_ok": "Jan 2, 12:52 AM PT",
       "note": "175 NCAAB injury listings across 95 teams; used as the NCAAB injury report in the player injury adjustment, the injuries feed and the injury check (stale notes dropped when the player has played since); missed-game estimates fill in otherwise"
     },
     {
@@ -129,10 +129,9 @@
     },
     {
       "name": "BartTorvik NCAAB player stats",
-      "status": "degraded",
-      "last_ok": "Jan 1, 3:34 AM PT",
-      "note": "Using saved data: BartTorvik player stats refused the request; using the last saved copy. 5241 D-I players across 365 teams, 2026-27 season (year 2027), 18 h cache: minutes %, usage and player performance ratings. Used by the college basketball player injuries trial to price injured NCAAB players by replacement value (previous injury adjustment kept as control).",
-      "status_label": "Using saved data"
+      "status": "ok",
+      "last_ok": "Jan 2, 12:52 AM PT",
+      "note": "5243 D-I players across 365 teams, 2026-27 season (year 2027), 18 h cache: minutes %, usage and player performance ratings. Used by the college basketball player injuries trial to price injured NCAAB players by replacement value (previous injury adjustment kept as control)."
     },
     {
       "name": "Record integrity check",
@@ -157,7 +156,7 @@
     "games_total": 218,
     "games_with_injury_data": 190,
     "games_with_opening_line": 150,
-    "games_with_public_split": 117,
+    "games_with_public_split": 120,
     "games_with_goalie_or_lineup_info": 14,
     "note": "218 games on the board (today and tomorrow, Pacific). The other counts are how many of those games have each kind of data."
   },

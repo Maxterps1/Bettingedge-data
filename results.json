@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T08:27:22Z",
+  "updated_at": "2027-01-02T08:54:00Z",
   "record": {
     "wins": 171,
     "losses": 202,
@@ -4461,11 +4461,11 @@
         "started": "2026-12-29",
         "control": "current NBA model without explicit rest-day margin term",
         "rule": "tracking only: compare MAE/ATS after 150+ graded NBA games; never changes live picks",
-        "evidence": "Logged 62 NBA games (35 with rest diff != 0); 2026-27/multi-season backtest (1,777 games): rest diff at least +2 went 55-43 ATS (56.1%) overall, 16-16 (50.0%) in 2026-27",
+        "evidence": "Logged 67 NBA games (38 with rest diff != 0); 2026-27/multi-season backtest (1,777 games): rest diff at least +2 went 55-43 ATS (56.1%) overall, 16-16 (50.0%) in 2026-27",
         "live_test": {
           "games": 27,
-          "logged": 62,
-          "nonzero_rest_logged": 35,
+          "logged": 67,
+          "nonzero_rest_logged": 38,
           "margin_mae_control": 10.86,
           "margin_mae_trial": 10.76
         },
@@ -9418,7 +9418,7 @@
     ]
   },
   "clv_scorecard": {
-    "updated_at": "2027-01-02T08:27:33Z",
+    "updated_at": "2027-01-02T08:54:08Z",
     "note": "Point closing-line value of graded locksAI plays (daily picks, bet alerts, flagged plays) vs the Pinnacle close saved before the start; when no Pinnacle close was saved, the play is compared with the consensus closing line. The unified percent headline (unified_clv_pct.including_fallback) is the consensus no-vig close for every daily pick and flagged play, the same figure as results.clv_ev_pct. unified_clv_pct.pinnacle is the Pinnacle-only subset, and unified_clv_pct.consensus_fallback is the consensus subset with no Pinnacle close. Spread and total CLV in points, moneyline CLV in % at the close. Different bet types are not averaged together; overall and by-sport verdicts use each bet type separately. The beat-close rate excluding ties leaves out unchanged lines. Verdicts need at least 30 graded plays with a Pinnacle close; before that: building sample. Judge a model by CLV over 150-300+ plays, not one week's win rate. Saved data only, no Odds API calls.",
     "min_sample": 30,
     "overall": {
