@@ -1,13 +1,13 @@
 {
- "updated_at": "2027-01-01T11:34:50Z",
+ "updated_at": "2027-01-02T08:27:34Z",
  "note": "From saved Odds API rows only (no API calls). Pinnacle close = last Pinnacle quote saved before the start. Moves need 2+ saved snapshots.",
- "games": 644,
- "games_with_pinnacle_close": 634,
- "games_with_us_books": 393,
- "games_with_2plus_snapshots": 560,
- "graded_plays_with_pinnacle_close": 178,
- "avg_spread_total_clv_vs_pinnacle_close": 0.14,
- "avg_clv_ev_pct_vs_pinnacle_close": -0.1,
+ "games": 716,
+ "games_with_pinnacle_close": 683,
+ "games_with_us_books": 436,
+ "games_with_2plus_snapshots": 602,
+ "graded_plays_with_pinnacle_close": 183,
+ "avg_spread_total_clv_vs_pinnacle_close": 0.15,
+ "avg_clv_ev_pct_vs_pinnacle_close": -0.15,
  "plays": [
   {
    "date": "2026-12-20",
@@ -2322,6 +2322,71 @@
    "consensus_clv": 0.0,
    "clv_vs_pinnacle_close": 0.5,
    "clv_ev_pct_vs_pinnacle_close": -2.56
+  },
+  {
+   "date": "2027-01-01",
+   "sport": "nba",
+   "game": "Dallas Mavericks at Houston Rockets",
+   "market": "spread",
+   "toward": "away",
+   "line": 14.5,
+   "price": -105.0,
+   "result": "W",
+   "consensus_clv": 1.0,
+   "clv_vs_pinnacle_close": 1.0,
+   "clv_ev_pct_vs_pinnacle_close": 0.68
+  },
+  {
+   "date": "2027-01-01",
+   "sport": "nhl",
+   "game": "Minnesota Wild at Pittsburgh Penguins",
+   "market": "moneyline",
+   "toward": "home",
+   "line": null,
+   "price": 190.0,
+   "result": "L",
+   "consensus_clv": -8.76,
+   "clv_vs_pinnacle_close": -6.81,
+   "clv_ev_pct_vs_pinnacle_close": -6.81
+  },
+  {
+   "date": "2027-01-01",
+   "sport": "nba",
+   "game": "Dallas Mavericks at Houston Rockets",
+   "market": "spread",
+   "toward": "away",
+   "line": 13.5,
+   "price": -105.0,
+   "result": "W",
+   "consensus_clv": 0.0,
+   "clv_vs_pinnacle_close": 0.0,
+   "clv_ev_pct_vs_pinnacle_close": -5.55
+  },
+  {
+   "date": "2027-01-01",
+   "sport": "nhl",
+   "game": "Florida Panthers at Nashville Predators",
+   "market": "moneyline",
+   "toward": "home",
+   "line": null,
+   "price": 142.0,
+   "result": "W",
+   "consensus_clv": -1.87,
+   "clv_vs_pinnacle_close": 5.01,
+   "clv_ev_pct_vs_pinnacle_close": 5.01
+  },
+  {
+   "date": "2027-01-01",
+   "sport": "ncaab",
+   "game": "Drake Bulldogs at Murray State Racers",
+   "market": "spread",
+   "toward": "home",
+   "line": -15.5,
+   "price": -104.0,
+   "result": "W",
+   "consensus_clv": 0.0,
+   "clv_vs_pinnacle_close": 0.0,
+   "clv_ev_pct_vs_pinnacle_close": -2.8
   }
  ],
  "game_rows": [
@@ -61503,6 +61568,2016 @@
    }
   },
   {
+   "sport": "ncaaf",
+   "event_id": "366e07cb355b054b5747aa173e789f93",
+   "home": "Notre Dame Fighting Irish",
+   "away": "Iowa Hawkeyes",
+   "start": "2027-01-01T17:00:00Z",
+   "snapshots": 11,
+   "pinnacle_close": {
+    "spread_home": -10.5,
+    "spread_odds": "-109",
+    "spread_other_odds": "-101",
+    "total": 45.5,
+    "over_odds": "-103",
+    "under_odds": "-109",
+    "ml_home": "-410",
+    "ml_away": "+353",
+    "snapshot_at": "2027-01-01T16:52:41Z",
+    "source": "free_pinnacle_feed",
+    "minutes_before_start": 7
+   },
+   "pinnacle_first": {
+    "spread_home": -10.0,
+    "spread_odds": "-114",
+    "spread_other_odds": "+100",
+    "total": 43.5,
+    "over_odds": "-106",
+    "under_odds": "-110",
+    "ml_home": "-393",
+    "ml_away": "+317",
+    "snapshot_at": "2026-12-30T16:26:09Z"
+   },
+   "pinnacle_spread_move": -0.5,
+   "pinnacle_total_move": 0.0,
+   "us_books": {
+    "DraftKings": {
+     "first": {
+      "spread_home": -10.0,
+      "spread_odds": "-115",
+      "spread_other_odds": "-105",
+      "total": 43.5,
+      "over_odds": "-118",
+      "under_odds": "-102",
+      "ml_home": "-395",
+      "ml_away": "+310",
+      "snapshot_at": "2026-12-30T16:26:09Z"
+     },
+     "last": {
+      "spread_home": -10.5,
+      "spread_odds": "-105",
+      "spread_other_odds": "-115",
+      "total": 43.5,
+      "over_odds": "-118",
+      "under_odds": "-102",
+      "ml_home": "-395",
+      "ml_away": "+310",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": -0.5,
+     "total_move": 0.0
+    },
+    "FanDuel": {
+     "first": {
+      "spread_home": -9.5,
+      "spread_odds": "-124",
+      "spread_other_odds": "+104",
+      "total": 44.5,
+      "over_odds": "-104",
+      "under_odds": "-116",
+      "ml_home": "-450",
+      "ml_away": "+340",
+      "snapshot_at": "2026-12-30T16:26:09Z"
+     },
+     "last": {
+      "spread_home": -10.5,
+      "spread_odds": "+100",
+      "spread_other_odds": "-120",
+      "total": 44.5,
+      "over_odds": "-104",
+      "under_odds": "-116",
+      "ml_home": "-420",
+      "ml_away": "+320",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": -1.0,
+     "total_move": 0.0
+    },
+    "BetMGM": {
+     "first": {
+      "spread_home": -10.0,
+      "spread_odds": "-110",
+      "spread_other_odds": "-108",
+      "total": 44.5,
+      "over_odds": "-102",
+      "under_odds": "-118",
+      "ml_home": "-400",
+      "ml_away": "+320",
+      "snapshot_at": "2026-12-30T16:26:09Z"
+     },
+     "last": {
+      "spread_home": -10.0,
+      "spread_odds": "-110",
+      "spread_other_odds": "-108",
+      "total": 44.5,
+      "over_odds": "-102",
+      "under_odds": "-118",
+      "ml_home": "-400",
+      "ml_away": "+320",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetRivers": {
+     "first": {
+      "spread_home": -10.5,
+      "spread_odds": "-112",
+      "spread_other_odds": "-112",
+      "total": 44.5,
+      "over_odds": "-107",
+      "under_odds": "-115",
+      "ml_home": "-480",
+      "ml_away": "+340",
+      "snapshot_at": "2026-12-30T16:26:09Z"
+     },
+     "last": {
+      "spread_home": -10.0,
+      "spread_odds": "-109",
+      "spread_other_odds": "-113",
+      "total": 43.5,
+      "over_odds": "-112",
+      "under_odds": "-112",
+      "ml_home": "-455",
+      "ml_away": "+325",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": 0.5,
+     "total_move": -1.0
+    }
+   },
+   "odds_api_close_replaced": {
+    "snapshot_at": "2026-12-31T23:54:34Z",
+    "minutes_before_start": 1025
+   }
+  },
+  {
+   "sport": "ncaaf",
+   "event_id": "free:Notre Dame|Iowa|2027-01-01T17:00:00Z",
+   "home": "Notre Dame",
+   "away": "Iowa",
+   "start": "2027-01-01T17:00:00Z",
+   "snapshots": 1,
+   "pinnacle_close": {
+    "spread_home": -10.5,
+    "spread_odds": "-110",
+    "spread_other_odds": "-100",
+    "total": 44.5,
+    "over_odds": "-106",
+    "under_odds": "-106",
+    "ml_home": "-437",
+    "ml_away": "+374",
+    "snapshot_at": "2027-01-01T16:23:04Z",
+    "source": "free_pinnacle_feed",
+    "minutes_before_start": 37
+   }
+  },
+  {
+   "sport": "ncaab",
+   "event_id": "8c4029dc5c2b1627434fddf5d274ec73",
+   "home": "Marist Red Foxes",
+   "away": "Canisius Golden Griffins",
+   "start": "2027-01-01T19:00:00Z",
+   "snapshots": 8,
+   "us_books": {
+    "DraftKings": {
+     "first": {
+      "spread_home": -12.5,
+      "spread_odds": "-105",
+      "spread_other_odds": "-115",
+      "total": 133.5,
+      "over_odds": "-110",
+      "under_odds": "-109",
+      "ml_home": null,
+      "ml_away": null,
+      "snapshot_at": "2026-12-31T19:50:01Z"
+     },
+     "last": {
+      "spread_home": -11.5,
+      "spread_odds": "-111",
+      "spread_other_odds": "-109",
+      "total": 131.5,
+      "over_odds": "-111",
+      "under_odds": "-109",
+      "ml_home": "-720",
+      "ml_away": "+533",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": 1.0,
+     "total_move": -2.0
+    },
+    "FanDuel": {
+     "first": {
+      "spread_home": -10.5,
+      "spread_odds": "-120",
+      "spread_other_odds": "-102",
+      "total": 133.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
+      "ml_home": "-630",
+      "ml_away": "+460",
+      "snapshot_at": "2026-12-31T18:47:33Z"
+     },
+     "last": {
+      "spread_home": -11.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 131.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
+      "ml_home": "-720",
+      "ml_away": "+530",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": -1.0,
+     "total_move": -2.0
+    },
+    "BetMGM": {
+     "first": {
+      "spread_home": -11.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 131.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-750",
+      "ml_away": "+525",
+      "snapshot_at": "2026-12-31T23:47:35Z"
+     },
+     "last": {
+      "spread_home": -11.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 131.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-750",
+      "ml_away": "+525",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetRivers": {
+     "first": {
+      "spread_home": -10.5,
+      "spread_odds": "-120",
+      "spread_other_odds": "-105",
+      "total": 131.5,
+      "over_odds": "-113",
+      "under_odds": "-110",
+      "ml_home": "-835",
+      "ml_away": "+510",
+      "snapshot_at": "2026-12-31T22:46:33Z"
+     },
+     "last": {
+      "spread_home": -10.5,
+      "spread_odds": "-120",
+      "spread_other_odds": "-105",
+      "total": 131.5,
+      "over_odds": "-113",
+      "under_odds": "-110",
+      "ml_home": "-835",
+      "ml_away": "+510",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    }
+   },
+   "pinnacle_close": {
+    "spread_home": -13.5,
+    "spread_odds": "-108",
+    "spread_other_odds": "-108",
+    "total": 133.5,
+    "over_odds": "-105",
+    "under_odds": "-115",
+    "ml_home": "-903",
+    "ml_away": "+624",
+    "snapshot_at": "2027-01-01T18:54:24Z",
+    "source": "free_pinnacle_feed",
+    "minutes_before_start": 6
+   },
+   "pinnacle_close_backup_used": true
+  },
+  {
+   "sport": "ncaab",
+   "event_id": "7d65fa032a7a74195bb104295a1f07c5",
+   "home": "Manhattan Jaspers",
+   "away": "Merrimack Warriors",
+   "start": "2027-01-01T19:00:00Z",
+   "snapshots": 8,
+   "us_books": {
+    "DraftKings": {
+     "first": {
+      "spread_home": 3.5,
+      "spread_odds": "-107",
+      "spread_other_odds": "-113",
+      "total": 135.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "+136",
+      "ml_away": "-165",
+      "snapshot_at": "2026-12-31T19:50:01Z"
+     },
+     "last": {
+      "spread_home": 3.5,
+      "spread_odds": "-107",
+      "spread_other_odds": "-113",
+      "total": 134.5,
+      "over_odds": "-116",
+      "under_odds": "-104",
+      "ml_home": "+136",
+      "ml_away": "-165",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": 0.0,
+     "total_move": -1.0
+    },
+    "FanDuel": {
+     "first": {
+      "spread_home": 3.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 135.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
+      "ml_home": "+132",
+      "ml_away": "-160",
+      "snapshot_at": "2026-12-31T18:47:33Z"
+     },
+     "last": {
+      "spread_home": 3.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 135.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
+      "ml_home": "+132",
+      "ml_away": "-160",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetMGM": {
+     "first": {
+      "spread_home": 3.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 135.5,
+      "over_odds": "-105",
+      "under_odds": "-115",
+      "ml_home": "+135",
+      "ml_away": "-165",
+      "snapshot_at": "2026-12-31T23:47:35Z"
+     },
+     "last": {
+      "spread_home": 3.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 135.5,
+      "over_odds": "-105",
+      "under_odds": "-115",
+      "ml_home": "+135",
+      "ml_away": "-165",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetRivers": {
+     "first": {
+      "spread_home": 4.5,
+      "spread_odds": "-124",
+      "spread_other_odds": "+100",
+      "total": 136.5,
+      "over_odds": "-109",
+      "under_odds": "-114",
+      "ml_home": "+155",
+      "ml_away": "-195",
+      "snapshot_at": "2026-12-31T21:44:29Z"
+     },
+     "last": {
+      "spread_home": 4.5,
+      "spread_odds": "-124",
+      "spread_other_odds": "+100",
+      "total": 136.5,
+      "over_odds": "-109",
+      "under_odds": "-114",
+      "ml_home": "+155",
+      "ml_away": "-195",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    }
+   },
+   "pinnacle_close": {
+    "spread_home": 4.5,
+    "spread_odds": "-108",
+    "spread_other_odds": "-108",
+    "total": 133.5,
+    "over_odds": "-108",
+    "under_odds": "-112",
+    "ml_home": "+164",
+    "ml_away": "-194",
+    "snapshot_at": "2027-01-01T18:54:24Z",
+    "source": "free_pinnacle_feed",
+    "minutes_before_start": 6
+   },
+   "pinnacle_close_backup_used": true
+  },
+  {
+   "sport": "ncaab",
+   "event_id": "8ac5a8398bd1a495f71ebd50357ecf93",
+   "home": "Sacred Heart Pioneers",
+   "away": "Niagara Purple Eagles",
+   "start": "2027-01-01T19:00:00Z",
+   "snapshots": 8,
+   "us_books": {
+    "DraftKings": {
+     "first": {
+      "spread_home": -4.5,
+      "spread_odds": "-106",
+      "spread_other_odds": "-114",
+      "total": 153.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-189",
+      "ml_away": "+155",
+      "snapshot_at": "2026-12-31T19:50:01Z"
+     },
+     "last": {
+      "spread_home": -4.5,
+      "spread_odds": "-111",
+      "spread_other_odds": "-109",
+      "total": 154.5,
+      "over_odds": "-109",
+      "under_odds": "-111",
+      "ml_home": "-197",
+      "ml_away": "+162",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 1.0
+    },
+    "FanDuel": {
+     "first": {
+      "spread_home": -3.5,
+      "spread_odds": "-120",
+      "spread_other_odds": "-102",
+      "total": 153.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-176",
+      "ml_away": "+142",
+      "snapshot_at": "2026-12-31T18:47:33Z"
+     },
+     "last": {
+      "spread_home": -4.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 153.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
+      "ml_home": "-192",
+      "ml_away": "+160",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": -1.0,
+     "total_move": 0.0
+    },
+    "BetMGM": {
+     "first": {
+      "spread_home": -4.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 154.5,
+      "over_odds": "-105",
+      "under_odds": "-115",
+      "ml_home": "-200",
+      "ml_away": "+165",
+      "snapshot_at": "2026-12-31T23:47:35Z"
+     },
+     "last": {
+      "spread_home": -4.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 154.5,
+      "over_odds": "-105",
+      "under_odds": "-115",
+      "ml_home": "-200",
+      "ml_away": "+165",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetRivers": {
+     "first": {
+      "spread_home": -4.5,
+      "spread_odds": "-122",
+      "spread_other_odds": "+100",
+      "total": 152.5,
+      "over_odds": "-115",
+      "under_odds": "-108",
+      "ml_home": "-235",
+      "ml_away": "+185",
+      "snapshot_at": "2026-12-31T21:44:29Z"
+     },
+     "last": {
+      "spread_home": -4.5,
+      "spread_odds": "-122",
+      "spread_other_odds": "+100",
+      "total": 152.5,
+      "over_odds": "-115",
+      "under_odds": "-108",
+      "ml_home": "-235",
+      "ml_away": "+185",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    }
+   },
+   "pinnacle_close": {
+    "spread_home": -6.0,
+    "spread_odds": "-106",
+    "spread_other_odds": "-110",
+    "total": 153.0,
+    "over_odds": "-120",
+    "under_odds": "-101",
+    "ml_home": "-237",
+    "ml_away": "+199",
+    "snapshot_at": "2027-01-01T18:54:24Z",
+    "source": "free_pinnacle_feed",
+    "minutes_before_start": 6
+   },
+   "pinnacle_close_backup_used": true
+  },
+  {
+   "sport": "ncaab",
+   "event_id": "f46cf046471187472bcfddb6cfd70b0b",
+   "home": "Quinnipiac Bobcats",
+   "away": "Saint Peter's Peacocks",
+   "start": "2027-01-01T19:00:00Z",
+   "snapshots": 8,
+   "us_books": {
+    "DraftKings": {
+     "first": {
+      "spread_home": -4.5,
+      "spread_odds": "-109",
+      "spread_other_odds": "-111",
+      "total": 133.5,
+      "over_odds": "-106",
+      "under_odds": "-114",
+      "ml_home": "-190",
+      "ml_away": "+157",
+      "snapshot_at": "2026-12-31T19:50:01Z"
+     },
+     "last": {
+      "spread_home": -3.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-109",
+      "total": 131.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-179",
+      "ml_away": "+147",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": 1.0,
+     "total_move": -2.0
+    },
+    "FanDuel": {
+     "first": {
+      "spread_home": -3.5,
+      "spread_odds": "-120",
+      "spread_other_odds": "-102",
+      "total": 133.5,
+      "over_odds": "-105",
+      "under_odds": "-115",
+      "ml_home": "-172",
+      "ml_away": "+142",
+      "snapshot_at": "2026-12-31T18:47:33Z"
+     },
+     "last": {
+      "spread_home": -3.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 131.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
+      "ml_home": "-160",
+      "ml_away": "+132",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": 0.0,
+     "total_move": -2.0
+    },
+    "BetMGM": {
+     "first": {
+      "spread_home": -3.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 131.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
+      "ml_home": "-170",
+      "ml_away": "+140",
+      "snapshot_at": "2026-12-31T23:47:35Z"
+     },
+     "last": {
+      "spread_home": -3.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 131.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
+      "ml_home": "-170",
+      "ml_away": "+140",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetRivers": {
+     "first": {
+      "spread_home": -2.5,
+      "spread_odds": "-134",
+      "spread_other_odds": "+108",
+      "total": 131.5,
+      "over_odds": "-115",
+      "under_odds": "-108",
+      "ml_home": "-182",
+      "ml_away": "+145",
+      "snapshot_at": "2026-12-31T22:46:33Z"
+     },
+     "last": {
+      "spread_home": -2.5,
+      "spread_odds": "-134",
+      "spread_other_odds": "+108",
+      "total": 131.5,
+      "over_odds": "-115",
+      "under_odds": "-108",
+      "ml_home": "-182",
+      "ml_away": "+145",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    }
+   },
+   "pinnacle_close": {
+    "spread_home": -4.0,
+    "spread_odds": "-111",
+    "spread_other_odds": "-105",
+    "total": 131.5,
+    "over_odds": "-108",
+    "under_odds": "-112",
+    "ml_home": "-185",
+    "ml_away": "+157",
+    "snapshot_at": "2027-01-01T18:54:24Z",
+    "source": "free_pinnacle_feed",
+    "minutes_before_start": 6
+   },
+   "pinnacle_close_backup_used": true
+  },
+  {
+   "sport": "ncaab",
+   "event_id": "free:Winthrop Eagles|Gardner-Webb Runnin' Bulldogs|2027-01-01T19:00:00Z",
+   "home": "Winthrop Eagles",
+   "away": "Gardner-Webb Runnin' Bulldogs",
+   "start": "2027-01-01T19:00:00Z",
+   "snapshots": 5,
+   "pinnacle_close": {
+    "spread_home": -6.0,
+    "spread_odds": "+101",
+    "spread_other_odds": "-118",
+    "total": 156.5,
+    "over_odds": "-114",
+    "under_odds": "-106",
+    "ml_home": "-229",
+    "ml_away": "+192",
+    "snapshot_at": "2027-01-01T18:54:24Z",
+    "source": "free_pinnacle_feed",
+    "minutes_before_start": 6
+   }
+  },
+  {
+   "sport": "ncaab",
+   "event_id": "free:Sacred Heart|Niagara|2027-01-01T19:00:00Z",
+   "home": "Sacred Heart",
+   "away": "Niagara",
+   "start": "2027-01-01T19:00:00Z",
+   "snapshots": 2,
+   "pinnacle_close": {
+    "spread_home": -6.0,
+    "spread_odds": "-106",
+    "spread_other_odds": "-110",
+    "total": 153.0,
+    "over_odds": "-120",
+    "under_odds": "-101",
+    "ml_home": "-237",
+    "ml_away": "+199",
+    "snapshot_at": "2027-01-01T18:46:25Z",
+    "source": "free_pinnacle_feed",
+    "minutes_before_start": 14
+   }
+  },
+  {
+   "sport": "ncaab",
+   "event_id": "free:Quinnipiac|St. Peter's|2027-01-01T19:00:00Z",
+   "home": "Quinnipiac",
+   "away": "St. Peter's",
+   "start": "2027-01-01T19:00:00Z",
+   "snapshots": 2,
+   "pinnacle_close": {
+    "spread_home": -4.0,
+    "spread_odds": "-111",
+    "spread_other_odds": "-105",
+    "total": 131.5,
+    "over_odds": "-108",
+    "under_odds": "-112",
+    "ml_home": "-185",
+    "ml_away": "+157",
+    "snapshot_at": "2027-01-01T18:46:25Z",
+    "source": "free_pinnacle_feed",
+    "minutes_before_start": 14
+   }
+  },
+  {
+   "sport": "ncaab",
+   "event_id": "free:Winthrop|Gardner Webb|2027-01-01T19:00:00Z",
+   "home": "Winthrop",
+   "away": "Gardner Webb",
+   "start": "2027-01-01T19:00:00Z",
+   "snapshots": 2,
+   "pinnacle_close": {
+    "spread_home": -6.0,
+    "spread_odds": "+101",
+    "spread_other_odds": "-118",
+    "total": 156.5,
+    "over_odds": "-114",
+    "under_odds": "-106",
+    "ml_home": "-229",
+    "ml_away": "+192",
+    "snapshot_at": "2027-01-01T18:46:25Z",
+    "source": "free_pinnacle_feed",
+    "minutes_before_start": 14
+   }
+  },
+  {
+   "sport": "ncaab",
+   "event_id": "free:USC Upstate|NC Asheville|2027-01-01T19:00:00Z",
+   "home": "USC Upstate",
+   "away": "NC Asheville",
+   "start": "2027-01-01T19:00:00Z",
+   "snapshots": 2,
+   "pinnacle_close": {
+    "spread_home": 1.0,
+    "spread_odds": "-108",
+    "spread_other_odds": "-108",
+    "total": 144.5,
+    "over_odds": "-106",
+    "under_odds": "-115",
+    "ml_home": "-103",
+    "ml_away": "-113",
+    "snapshot_at": "2027-01-01T18:46:25Z",
+    "source": "free_pinnacle_feed",
+    "minutes_before_start": 14
+   }
+  },
+  {
+   "sport": "ncaab",
+   "event_id": "free:Marist|Canisius|2027-01-01T19:00:00Z",
+   "home": "Marist",
+   "away": "Canisius",
+   "start": "2027-01-01T19:00:00Z",
+   "snapshots": 2,
+   "pinnacle_close": {
+    "spread_home": -13.5,
+    "spread_odds": "-108",
+    "spread_other_odds": "-108",
+    "total": 133.5,
+    "over_odds": "-105",
+    "under_odds": "-115",
+    "ml_home": "-903",
+    "ml_away": "+624",
+    "snapshot_at": "2027-01-01T18:46:25Z",
+    "source": "free_pinnacle_feed",
+    "minutes_before_start": 14
+   }
+  },
+  {
+   "sport": "ncaab",
+   "event_id": "free:Manhattan|Merrimack|2027-01-01T19:00:00Z",
+   "home": "Manhattan",
+   "away": "Merrimack",
+   "start": "2027-01-01T19:00:00Z",
+   "snapshots": 2,
+   "pinnacle_close": {
+    "spread_home": 4.5,
+    "spread_odds": "-108",
+    "spread_other_odds": "-108",
+    "total": 133.5,
+    "over_odds": "-108",
+    "under_odds": "-112",
+    "ml_home": "+164",
+    "ml_away": "-194",
+    "snapshot_at": "2027-01-01T18:46:25Z",
+    "source": "free_pinnacle_feed",
+    "minutes_before_start": 14
+   }
+  },
+  {
+   "sport": "nhl",
+   "event_id": "free:Home Goals (5 Games)|Away Goals (5 Games)|2027-01-01T19:06:00Z",
+   "home": "Home Goals (5 Games)",
+   "away": "Away Goals (5 Games)",
+   "start": "2027-01-01T19:06:00Z",
+   "snapshots": 2,
+   "pinnacle_close": {
+    "spread_home": null,
+    "spread_odds": null,
+    "spread_other_odds": null,
+    "total": 31.5,
+    "over_odds": "-125",
+    "under_odds": "+107",
+    "ml_home": "+160",
+    "ml_away": "-189",
+    "snapshot_at": "2027-01-01T18:46:25Z",
+    "source": "free_pinnacle_feed",
+    "minutes_before_start": 20
+   }
+  },
+  {
+   "sport": "nhl",
+   "event_id": "free:Nashville Predators|Florida Panthers|2027-01-01T19:07:00Z",
+   "home": "Nashville Predators",
+   "away": "Florida Panthers",
+   "start": "2027-01-01T19:07:00Z",
+   "snapshots": 2,
+   "pinnacle_close": {
+    "spread_home": 1.5,
+    "spread_odds": "-195",
+    "spread_other_odds": "+170",
+    "total": 6.5,
+    "over_odds": "-117",
+    "under_odds": "+104",
+    "ml_home": "+125",
+    "ml_away": "-138",
+    "snapshot_at": "2027-01-01T18:46:25Z",
+    "source": "free_pinnacle_feed",
+    "minutes_before_start": 21
+   }
+  },
+  {
+   "sport": "nhl",
+   "event_id": "f40f7bd395573df6789eb2a286f9ea4f",
+   "home": "Nashville Predators",
+   "away": "Florida Panthers",
+   "start": "2027-01-01T19:10:00Z",
+   "snapshots": 6,
+   "pinnacle_close": {
+    "spread_home": 1.5,
+    "spread_odds": "-195",
+    "spread_other_odds": "+170",
+    "total": 6.5,
+    "over_odds": "-117",
+    "under_odds": "+104",
+    "ml_home": "+125",
+    "ml_away": "-138",
+    "snapshot_at": "2027-01-01T18:54:24Z",
+    "source": "free_pinnacle_feed",
+    "minutes_before_start": 6
+   },
+   "pinnacle_first": {
+    "spread_home": 1.5,
+    "spread_odds": "-238",
+    "spread_other_odds": "+205",
+    "total": 6.0,
+    "over_odds": "-110",
+    "under_odds": "-104",
+    "ml_home": "+111",
+    "ml_away": "-122",
+    "snapshot_at": "2026-12-31T19:50:01Z"
+   },
+   "pinnacle_spread_move": 0.0,
+   "pinnacle_total_move": 0.0,
+   "us_books": {
+    "DraftKings": {
+     "first": {
+      "spread_home": 1.5,
+      "spread_odds": "-230",
+      "spread_other_odds": "+190",
+      "total": 6.5,
+      "over_odds": "+105",
+      "under_odds": "-125",
+      "ml_home": "+105",
+      "ml_away": "-125",
+      "snapshot_at": "2026-12-31T18:47:34Z"
+     },
+     "last": {
+      "spread_home": 1.5,
+      "spread_odds": "-238",
+      "spread_other_odds": "+195",
+      "total": 6.5,
+      "over_odds": "+110",
+      "under_odds": "-130",
+      "ml_home": "+105",
+      "ml_away": "-125",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "FanDuel": {
+     "first": {
+      "spread_home": 1.5,
+      "spread_odds": "-230",
+      "spread_other_odds": "+184",
+      "total": 6.5,
+      "over_odds": "+106",
+      "under_odds": "-130",
+      "ml_home": "+112",
+      "ml_away": "-134",
+      "snapshot_at": "2026-12-31T18:47:34Z"
+     },
+     "last": {
+      "spread_home": 1.5,
+      "spread_odds": "-250",
+      "spread_other_odds": "+198",
+      "total": 6.5,
+      "over_odds": "+104",
+      "under_odds": "-128",
+      "ml_home": "+100",
+      "ml_away": "-120",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetMGM": {
+     "first": {
+      "spread_home": 1.5,
+      "spread_odds": "-225",
+      "spread_other_odds": "+185",
+      "total": 6.0,
+      "over_odds": "-120",
+      "under_odds": "+100",
+      "ml_home": "+105",
+      "ml_away": "-125",
+      "snapshot_at": "2026-12-31T18:47:34Z"
+     },
+     "last": {
+      "spread_home": 1.5,
+      "spread_odds": "-250",
+      "spread_other_odds": "+200",
+      "total": 6.0,
+      "over_odds": "-120",
+      "under_odds": "+100",
+      "ml_home": "+105",
+      "ml_away": "-130",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetRivers": {
+     "first": {
+      "spread_home": 1.5,
+      "spread_odds": "-240",
+      "spread_other_odds": "+185",
+      "total": 5.5,
+      "over_odds": "-136",
+      "under_odds": "+108",
+      "ml_home": "+112",
+      "ml_away": "-134",
+      "snapshot_at": "2026-12-31T18:47:34Z"
+     },
+     "last": {
+      "spread_home": 1.5,
+      "spread_odds": "-240",
+      "spread_other_odds": "+188",
+      "total": 5.5,
+      "over_odds": "-137",
+      "under_odds": "+110",
+      "ml_home": "+112",
+      "ml_away": "-134",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    }
+   },
+   "odds_api_close_replaced": {
+    "snapshot_at": "2026-12-31T23:54:34Z",
+    "minutes_before_start": 1155
+   }
+  },
+  {
+   "sport": "ncaab",
+   "event_id": "706ddd597f8bd6c7e362ef0d510b126f",
+   "home": "Siena Saints",
+   "away": "Iona Gaels",
+   "start": "2027-01-01T20:00:00Z",
+   "snapshots": 8,
+   "us_books": {
+    "DraftKings": {
+     "first": {
+      "spread_home": -8.5,
+      "spread_odds": "-113",
+      "spread_other_odds": "-107",
+      "total": 162.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-332",
+      "ml_away": "+266",
+      "snapshot_at": "2026-12-31T19:50:01Z"
+     },
+     "last": {
+      "spread_home": -8.5,
+      "spread_odds": "-109",
+      "spread_other_odds": "-111",
+      "total": 162.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-332",
+      "ml_away": "+266",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "FanDuel": {
+     "first": {
+      "spread_home": -7.5,
+      "spread_odds": "-120",
+      "spread_other_odds": "-102",
+      "total": 162.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-345",
+      "ml_away": "+275",
+      "snapshot_at": "2026-12-31T18:47:33Z"
+     },
+     "last": {
+      "spread_home": -7.5,
+      "spread_odds": "-120",
+      "spread_other_odds": "-102",
+      "total": 162.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-345",
+      "ml_away": "+275",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetMGM": {
+     "first": {
+      "spread_home": -8.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 162.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-350",
+      "ml_away": "+280",
+      "snapshot_at": "2026-12-31T23:47:35Z"
+     },
+     "last": {
+      "spread_home": -8.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 162.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-350",
+      "ml_away": "+280",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetRivers": {
+     "first": {
+      "spread_home": -6.5,
+      "spread_odds": "-121",
+      "spread_other_odds": "-104",
+      "total": 162.5,
+      "over_odds": "-110",
+      "under_odds": "-113",
+      "ml_home": "-335",
+      "ml_away": "+255",
+      "snapshot_at": "2026-12-31T22:46:33Z"
+     },
+     "last": {
+      "spread_home": -6.5,
+      "spread_odds": "-121",
+      "spread_other_odds": "-104",
+      "total": 162.5,
+      "over_odds": "-110",
+      "under_odds": "-113",
+      "ml_home": "-335",
+      "ml_away": "+255",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    }
+   },
+   "pinnacle_close": {
+    "spread_home": -8.0,
+    "spread_odds": "-104",
+    "spread_other_odds": "-113",
+    "total": 164.5,
+    "over_odds": "-117",
+    "under_odds": "-104",
+    "ml_home": "-340",
+    "ml_away": "+277",
+    "snapshot_at": "2027-01-01T19:50:00Z",
+    "source": "free_pinnacle_feed",
+    "minutes_before_start": 10
+   },
+   "pinnacle_close_backup_used": true
+  },
+  {
+   "sport": "ncaab",
+   "event_id": "free:Siena|Iona|2027-01-01T20:00:00Z",
+   "home": "Siena",
+   "away": "Iona",
+   "start": "2027-01-01T20:00:00Z",
+   "snapshots": 2,
+   "pinnacle_close": {
+    "spread_home": -8.0,
+    "spread_odds": "-103",
+    "spread_other_odds": "-113",
+    "total": 164.5,
+    "over_odds": "-114",
+    "under_odds": "-106",
+    "ml_home": "-340",
+    "ml_away": "+276",
+    "snapshot_at": "2027-01-01T19:24:47Z",
+    "source": "free_pinnacle_feed",
+    "minutes_before_start": 35
+   }
+  },
+  {
+   "sport": "nhl",
+   "event_id": "free:Chicago Blackhawks|Boston Bruins|2027-01-01T20:07:00Z",
+   "home": "Chicago Blackhawks",
+   "away": "Boston Bruins",
+   "start": "2027-01-01T20:07:00Z",
+   "snapshots": 1,
+   "pinnacle_close": {
+    "spread_home": 1.5,
+    "spread_odds": "-213",
+    "spread_other_odds": "+185",
+    "total": 6.5,
+    "over_odds": "+102",
+    "under_odds": "-115",
+    "ml_home": "+116",
+    "ml_away": "-128",
+    "snapshot_at": "2027-01-01T19:24:47Z",
+    "source": "free_pinnacle_feed",
+    "minutes_before_start": 42
+   }
+  },
+  {
+   "sport": "nhl",
+   "event_id": "b602c18b40d6e46d9e9b4f1dff9b4d03",
+   "home": "Chicago Blackhawks",
+   "away": "Boston Bruins",
+   "start": "2027-01-01T20:10:00Z",
+   "snapshots": 6,
+   "pinnacle_close": {
+    "spread_home": 1.5,
+    "spread_odds": "-233",
+    "spread_other_odds": "+201",
+    "total": 6.5,
+    "over_odds": "-105",
+    "under_odds": "-107",
+    "ml_home": "+106",
+    "ml_away": "-117",
+    "snapshot_at": "2027-01-01T19:50:00Z",
+    "source": "free_pinnacle_feed",
+    "minutes_before_start": 10
+   },
+   "pinnacle_first": {
+    "spread_home": 1.5,
+    "spread_odds": "-195",
+    "spread_other_odds": "+170",
+    "total": 6.0,
+    "over_odds": "-115",
+    "under_odds": "+100",
+    "ml_home": "+133",
+    "ml_away": "-148",
+    "snapshot_at": "2026-12-31T19:50:01Z"
+   },
+   "pinnacle_spread_move": 0.0,
+   "pinnacle_total_move": 0.0,
+   "us_books": {
+    "DraftKings": {
+     "first": {
+      "spread_home": 1.5,
+      "spread_odds": "-180",
+      "spread_other_odds": "+150",
+      "total": 6.5,
+      "over_odds": "+102",
+      "under_odds": "-122",
+      "ml_home": "+130",
+      "ml_away": "-155",
+      "snapshot_at": "2026-12-31T18:47:34Z"
+     },
+     "last": {
+      "spread_home": 1.5,
+      "spread_odds": "-192",
+      "spread_other_odds": "+160",
+      "total": 6.5,
+      "over_odds": "+105",
+      "under_odds": "-125",
+      "ml_home": "+130",
+      "ml_away": "-155",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "FanDuel": {
+     "first": {
+      "spread_home": 1.5,
+      "spread_odds": "-194",
+      "spread_other_odds": "+156",
+      "total": 6.5,
+      "over_odds": "+108",
+      "under_odds": "-132",
+      "ml_home": "+134",
+      "ml_away": "-162",
+      "snapshot_at": "2026-12-31T18:47:34Z"
+     },
+     "last": {
+      "spread_home": 1.5,
+      "spread_odds": "-196",
+      "spread_other_odds": "+158",
+      "total": 6.5,
+      "over_odds": "+106",
+      "under_odds": "-130",
+      "ml_home": "+130",
+      "ml_away": "-156",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetMGM": {
+     "first": {
+      "spread_home": 1.5,
+      "spread_odds": "-190",
+      "spread_other_odds": "+154",
+      "total": 6.0,
+      "over_odds": "-118",
+      "under_odds": "-102",
+      "ml_home": "+135",
+      "ml_away": "-160",
+      "snapshot_at": "2026-12-31T18:47:34Z"
+     },
+     "last": {
+      "spread_home": 1.5,
+      "spread_odds": "-190",
+      "spread_other_odds": "+155",
+      "total": 6.0,
+      "over_odds": "-125",
+      "under_odds": "+105",
+      "ml_home": "+125",
+      "ml_away": "-155",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetRivers": {
+     "first": {
+      "spread_home": 1.5,
+      "spread_odds": "-200",
+      "spread_other_odds": "+155",
+      "total": 6.5,
+      "over_odds": "-105",
+      "under_odds": "-120",
+      "ml_home": "+130",
+      "ml_away": "-155",
+      "snapshot_at": "2026-12-31T18:47:34Z"
+     },
+     "last": {
+      "spread_home": 1.5,
+      "spread_odds": "-200",
+      "spread_other_odds": "+155",
+      "total": 6.5,
+      "over_odds": "-103",
+      "under_odds": "-121",
+      "ml_home": "+130",
+      "ml_away": "-155",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    }
+   },
+   "odds_api_close_replaced": {
+    "snapshot_at": "2026-12-31T23:54:34Z",
+    "minutes_before_start": 1215
+   }
+  },
+  {
+   "sport": "ncaaf",
+   "event_id": "876cebe00ff18f156e21963b04d2db57",
+   "home": "Georgia Bulldogs",
+   "away": "BYU Cougars",
+   "start": "2027-01-01T21:00:00Z",
+   "snapshots": 11,
+   "pinnacle_close": {
+    "spread_home": -17.5,
+    "spread_odds": "-122",
+    "spread_other_odds": "+111",
+    "total": 48.5,
+    "over_odds": "-108",
+    "under_odds": "-104",
+    "ml_home": "-1018",
+    "ml_away": "+775",
+    "snapshot_at": "2027-01-01T20:57:51Z",
+    "source": "free_pinnacle_feed",
+    "minutes_before_start": 2
+   },
+   "pinnacle_first": {
+    "spread_home": -17.5,
+    "spread_odds": "-108",
+    "spread_other_odds": "-106",
+    "total": 49.5,
+    "over_odds": "-115",
+    "under_odds": "-102",
+    "ml_home": "-868",
+    "ml_away": "+607",
+    "snapshot_at": "2026-12-30T16:26:09Z"
+   },
+   "pinnacle_spread_move": 0.0,
+   "pinnacle_total_move": 0.0,
+   "us_books": {
+    "DraftKings": {
+     "first": {
+      "spread_home": -17.5,
+      "spread_odds": "-105",
+      "spread_other_odds": "-115",
+      "total": 49.5,
+      "over_odds": "-112",
+      "under_odds": "-108",
+      "ml_home": "-900",
+      "ml_away": "+600",
+      "snapshot_at": "2026-12-30T16:26:09Z"
+     },
+     "last": {
+      "spread_home": -17.5,
+      "spread_odds": "-105",
+      "spread_other_odds": "-115",
+      "total": 49.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
+      "ml_home": "-900",
+      "ml_away": "+600",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "FanDuel": {
+     "first": {
+      "spread_home": -17.5,
+      "spread_odds": "-108",
+      "spread_other_odds": "-112",
+      "total": 49.5,
+      "over_odds": "-116",
+      "under_odds": "-104",
+      "ml_home": "-1050",
+      "ml_away": "+660",
+      "snapshot_at": "2026-12-30T16:26:09Z"
+     },
+     "last": {
+      "spread_home": -17.5,
+      "spread_odds": "-108",
+      "spread_other_odds": "-112",
+      "total": 49.5,
+      "over_odds": "-116",
+      "under_odds": "-104",
+      "ml_home": "-1050",
+      "ml_away": "+660",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetMGM": {
+     "first": {
+      "spread_home": -17.5,
+      "spread_odds": "-108",
+      "spread_other_odds": "-110",
+      "total": 49.5,
+      "over_odds": "-112",
+      "under_odds": "-105",
+      "ml_home": "-900",
+      "ml_away": "+650",
+      "snapshot_at": "2026-12-30T16:26:09Z"
+     },
+     "last": {
+      "spread_home": -17.5,
+      "spread_odds": "-108",
+      "spread_other_odds": "-110",
+      "total": 49.5,
+      "over_odds": "-112",
+      "under_odds": "-105",
+      "ml_home": "-900",
+      "ml_away": "+650",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetRivers": {
+     "first": {
+      "spread_home": -18.0,
+      "spread_odds": "-113",
+      "spread_other_odds": "-109",
+      "total": 49.5,
+      "over_odds": "-115",
+      "under_odds": "-108",
+      "ml_home": "-1430",
+      "ml_away": "+750",
+      "snapshot_at": "2026-12-30T16:26:09Z"
+     },
+     "last": {
+      "spread_home": -17.0,
+      "spread_odds": "-112",
+      "spread_other_odds": "-110",
+      "total": 49.5,
+      "over_odds": "-112",
+      "under_odds": "-112",
+      "ml_home": "-1115",
+      "ml_away": "+650",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": 1.0,
+     "total_move": 0.0
+    }
+   },
+   "odds_api_close_replaced": {
+    "snapshot_at": "2026-12-31T23:54:34Z",
+    "minutes_before_start": 1265
+   }
+  },
+  {
+   "sport": "ncaab",
+   "event_id": "9eb85c17dc63339be5ac93ef340d328c",
+   "home": "Murray St Racers",
+   "away": "Drake Bulldogs",
+   "start": "2027-01-01T21:00:00Z",
+   "snapshots": 8,
+   "us_books": {
+    "DraftKings": {
+     "first": {
+      "spread_home": -15.5,
+      "spread_odds": "-116",
+      "spread_other_odds": "-104",
+      "total": 151.5,
+      "over_odds": "-111",
+      "under_odds": "-109",
+      "ml_home": null,
+      "ml_away": null,
+      "snapshot_at": "2026-12-31T19:50:01Z"
+     },
+     "last": {
+      "spread_home": -16.5,
+      "spread_odds": "-115",
+      "spread_other_odds": "-105",
+      "total": 153.5,
+      "over_odds": "-114",
+      "under_odds": "-106",
+      "ml_home": "-1960",
+      "ml_away": "+1180",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": -1.0,
+     "total_move": 2.0
+    },
+    "FanDuel": {
+     "first": {
+      "spread_home": -15.5,
+      "spread_odds": "-115",
+      "spread_other_odds": "-105",
+      "total": 151.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
+      "ml_home": "-2000",
+      "ml_away": "+1060",
+      "snapshot_at": "2026-12-31T18:47:33Z"
+     },
+     "last": {
+      "spread_home": -16.5,
+      "spread_odds": "-106",
+      "spread_other_odds": "-114",
+      "total": 152.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
+      "ml_home": "-2300",
+      "ml_away": "+1100",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": -1.0,
+     "total_move": 1.0
+    },
+    "BetMGM": {
+     "first": {
+      "spread_home": -16.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 153.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-2000",
+      "ml_away": "+950",
+      "snapshot_at": "2026-12-31T23:47:35Z"
+     },
+     "last": {
+      "spread_home": -16.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 153.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-2000",
+      "ml_away": "+950",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetRivers": {
+     "first": {
+      "spread_home": -13.5,
+      "spread_odds": "-137",
+      "spread_other_odds": "+110",
+      "total": 151.5,
+      "over_odds": "-122",
+      "under_odds": "+100",
+      "ml_home": "-1667",
+      "ml_away": "+800",
+      "snapshot_at": "2026-12-31T22:46:33Z"
+     },
+     "last": {
+      "spread_home": -13.5,
+      "spread_odds": "-137",
+      "spread_other_odds": "+110",
+      "total": 151.5,
+      "over_odds": "-122",
+      "under_odds": "+100",
+      "ml_home": "-1667",
+      "ml_away": "+800",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    }
+   },
+   "pinnacle_close": {
+    "spread_home": -15.5,
+    "spread_odds": "-106",
+    "spread_other_odds": "-110",
+    "total": 155.5,
+    "over_odds": "-113",
+    "under_odds": "-107",
+    "ml_home": "-1663",
+    "ml_away": "+951",
+    "snapshot_at": "2027-01-01T20:57:51Z",
+    "source": "free_pinnacle_feed",
+    "minutes_before_start": 2
+   },
+   "pinnacle_close_backup_used": true
+  },
+  {
+   "sport": "ncaab",
+   "event_id": "free:Radford Highlanders|Presbyterian Blue Hose|2027-01-01T21:00:00Z",
+   "home": "Radford Highlanders",
+   "away": "Presbyterian Blue Hose",
+   "start": "2027-01-01T21:00:00Z",
+   "snapshots": 7,
+   "pinnacle_close": {
+    "spread_home": -1.0,
+    "spread_odds": "-112",
+    "spread_other_odds": "-104",
+    "total": 139.0,
+    "over_odds": "-109",
+    "under_odds": "-111",
+    "ml_home": "-118",
+    "ml_away": "+101",
+    "snapshot_at": "2027-01-01T20:57:51Z",
+    "source": "free_pinnacle_feed",
+    "minutes_before_start": 2
+   }
+  },
+  {
+   "sport": "ncaab",
+   "event_id": "free:Radford|Presbyterian|2027-01-01T21:00:00Z",
+   "home": "Radford",
+   "away": "Presbyterian",
+   "start": "2027-01-01T21:00:00Z",
+   "snapshots": 2,
+   "pinnacle_close": {
+    "spread_home": -1.0,
+    "spread_odds": "-112",
+    "spread_other_odds": "-104",
+    "total": 139.0,
+    "over_odds": "-109",
+    "under_odds": "-111",
+    "ml_home": "-118",
+    "ml_away": "+101",
+    "snapshot_at": "2027-01-01T20:57:42Z",
+    "source": "free_pinnacle_feed",
+    "minutes_before_start": 2
+   }
+  },
+  {
+   "sport": "ncaab",
+   "event_id": "free:Murray State|Drake|2027-01-01T21:00:00Z",
+   "home": "Murray State",
+   "away": "Drake",
+   "start": "2027-01-01T21:00:00Z",
+   "snapshots": 2,
+   "pinnacle_close": {
+    "spread_home": -15.5,
+    "spread_odds": "-106",
+    "spread_other_odds": "-110",
+    "total": 155.5,
+    "over_odds": "-113",
+    "under_odds": "-107",
+    "ml_home": "-1663",
+    "ml_away": "+951",
+    "snapshot_at": "2027-01-01T20:57:42Z",
+    "source": "free_pinnacle_feed",
+    "minutes_before_start": 2
+   }
+  },
+  {
+   "sport": "ncaaf",
+   "event_id": "free:Georgia|BYU|2027-01-01T21:00:00Z",
+   "home": "Georgia",
+   "away": "BYU",
+   "start": "2027-01-01T21:00:00Z",
+   "snapshots": 2,
+   "pinnacle_close": {
+    "spread_home": -17.5,
+    "spread_odds": "-122",
+    "spread_other_odds": "+111",
+    "total": 48.5,
+    "over_odds": "-108",
+    "under_odds": "-104",
+    "ml_home": "-1018",
+    "ml_away": "+775",
+    "snapshot_at": "2027-01-01T20:57:42Z",
+    "source": "free_pinnacle_feed",
+    "minutes_before_start": 2
+   }
+  },
+  {
+   "sport": "nhl",
+   "event_id": "free:Anaheim Ducks|New Jersey Devils|2027-01-01T21:07:00Z",
+   "home": "Anaheim Ducks",
+   "away": "New Jersey Devils",
+   "start": "2027-01-01T21:07:00Z",
+   "snapshots": 2,
+   "pinnacle_close": {
+    "spread_home": 1.5,
+    "spread_odds": "-192",
+    "spread_other_odds": "+168",
+    "total": 6.5,
+    "over_odds": "-134",
+    "under_odds": "+119",
+    "ml_home": "+125",
+    "ml_away": "-138",
+    "snapshot_at": "2027-01-01T20:57:42Z",
+    "source": "free_pinnacle_feed",
+    "minutes_before_start": 9
+   }
+  },
+  {
+   "sport": "nhl",
+   "event_id": "free:San Jose Sharks|Philadelphia Flyers|2027-01-01T21:07:00Z",
+   "home": "San Jose Sharks",
+   "away": "Philadelphia Flyers",
+   "start": "2027-01-01T21:07:00Z",
+   "snapshots": 2,
+   "pinnacle_close": {
+    "spread_home": -1.5,
+    "spread_odds": "+210",
+    "spread_other_odds": "-244",
+    "total": 6.0,
+    "over_odds": "-118",
+    "under_odds": "+105",
+    "ml_home": "-116",
+    "ml_away": "+105",
+    "snapshot_at": "2027-01-01T20:57:42Z",
+    "source": "free_pinnacle_feed",
+    "minutes_before_start": 9
+   }
+  },
+  {
+   "sport": "nhl",
+   "event_id": "5ee4c90ae3b0e36645afdfc5b4e6ce29",
+   "home": "Anaheim Ducks",
+   "away": "New Jersey Devils",
+   "start": "2027-01-01T21:10:00Z",
+   "snapshots": 6,
+   "pinnacle_close": {
+    "spread_home": 1.5,
+    "spread_odds": "-192",
+    "spread_other_odds": "+168",
+    "total": 6.5,
+    "over_odds": "-134",
+    "under_odds": "+119",
+    "ml_home": "+125",
+    "ml_away": "-138",
+    "snapshot_at": "2027-01-01T20:57:51Z",
+    "source": "free_pinnacle_feed",
+    "minutes_before_start": 2
+   },
+   "pinnacle_first": {
+    "spread_home": 1.5,
+    "spread_odds": "-193",
+    "spread_other_odds": "+168",
+    "total": 6.5,
+    "over_odds": "-128",
+    "under_odds": "+111",
+    "ml_home": "+128",
+    "ml_away": "-141",
+    "snapshot_at": "2026-12-31T19:50:01Z"
+   },
+   "pinnacle_spread_move": 0.0,
+   "pinnacle_total_move": 0.0,
+   "us_books": {
+    "DraftKings": {
+     "first": {
+      "spread_home": 1.5,
+      "spread_odds": "-180",
+      "spread_other_odds": "+150",
+      "total": 6.5,
+      "over_odds": "-130",
+      "under_odds": "+110",
+      "ml_home": "+124",
+      "ml_away": "-148",
+      "snapshot_at": "2026-12-31T18:47:34Z"
+     },
+     "last": {
+      "spread_home": 1.5,
+      "spread_odds": "-192",
+      "spread_other_odds": "+160",
+      "total": 6.5,
+      "over_odds": "-130",
+      "under_odds": "+110",
+      "ml_home": "+124",
+      "ml_away": "-148",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "FanDuel": {
+     "first": {
+      "spread_home": 1.5,
+      "spread_odds": "-188",
+      "spread_other_odds": "+152",
+      "total": 6.5,
+      "over_odds": "-122",
+      "under_odds": "+100",
+      "ml_home": "+130",
+      "ml_away": "-156",
+      "snapshot_at": "2026-12-31T18:47:34Z"
+     },
+     "last": {
+      "spread_home": 1.5,
+      "spread_odds": "-196",
+      "spread_other_odds": "+158",
+      "total": 6.5,
+      "over_odds": "-128",
+      "under_odds": "+104",
+      "ml_home": "+120",
+      "ml_away": "-144",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetMGM": {
+     "first": {
+      "spread_home": 1.5,
+      "spread_odds": "-185",
+      "spread_other_odds": "+150",
+      "total": 6.5,
+      "over_odds": "-130",
+      "under_odds": "+105",
+      "ml_home": "+125",
+      "ml_away": "-150",
+      "snapshot_at": "2026-12-31T18:47:34Z"
+     },
+     "last": {
+      "spread_home": 1.5,
+      "spread_odds": "-190",
+      "spread_other_odds": "+154",
+      "total": 6.5,
+      "over_odds": "-130",
+      "under_odds": "+105",
+      "ml_home": "+120",
+      "ml_away": "-145",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetRivers": {
+     "first": {
+      "spread_home": 1.5,
+      "spread_odds": "-205",
+      "spread_other_odds": "+163",
+      "total": 6.5,
+      "over_odds": "-130",
+      "under_odds": "+105",
+      "ml_home": "+120",
+      "ml_away": "-143",
+      "snapshot_at": "2026-12-31T18:47:34Z"
+     },
+     "last": {
+      "spread_home": 1.5,
+      "spread_odds": "-200",
+      "spread_other_odds": "+160",
+      "total": 6.5,
+      "over_odds": "-132",
+      "under_odds": "+106",
+      "ml_home": "+123",
+      "ml_away": "-143",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    }
+   },
+   "odds_api_close_replaced": {
+    "snapshot_at": "2026-12-31T23:54:34Z",
+    "minutes_before_start": 1275
+   }
+  },
+  {
+   "sport": "nhl",
+   "event_id": "641e60c8f48f57a221fc315cb5330534",
+   "home": "San Jose Sharks",
+   "away": "Philadelphia Flyers",
+   "start": "2027-01-01T21:10:00Z",
+   "snapshots": 6,
+   "pinnacle_close": {
+    "spread_home": -1.5,
+    "spread_odds": "+210",
+    "spread_other_odds": "-244",
+    "total": 6.0,
+    "over_odds": "-118",
+    "under_odds": "+105",
+    "ml_home": "-116",
+    "ml_away": "+105",
+    "snapshot_at": "2027-01-01T20:57:51Z",
+    "source": "free_pinnacle_feed",
+    "minutes_before_start": 2
+   },
+   "pinnacle_first": {
+    "spread_home": -1.5,
+    "spread_odds": "+228",
+    "spread_other_odds": "-275",
+    "total": 6.0,
+    "over_odds": "-117",
+    "under_odds": "+104",
+    "ml_home": "-105",
+    "ml_away": "-105",
+    "snapshot_at": "2026-12-31T21:44:29Z"
+   },
+   "pinnacle_spread_move": 0.0,
+   "pinnacle_total_move": 0.0,
+   "us_books": {
+    "DraftKings": {
+     "first": {
+      "spread_home": 1.5,
+      "spread_odds": "-258",
+      "spread_other_odds": "+210",
+      "total": 6.5,
+      "over_odds": "+105",
+      "under_odds": "-125",
+      "ml_home": "-108",
+      "ml_away": "-112",
+      "snapshot_at": "2026-12-31T18:47:34Z"
+     },
+     "last": {
+      "spread_home": -1.5,
+      "spread_odds": "+220",
+      "spread_other_odds": "-270",
+      "total": 6.5,
+      "over_odds": "+105",
+      "under_odds": "-125",
+      "ml_home": "-108",
+      "ml_away": "-112",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": -3.0,
+     "total_move": 0.0
+    },
+    "FanDuel": {
+     "first": {
+      "spread_home": 1.5,
+      "spread_odds": "-265",
+      "spread_other_odds": "+210",
+      "total": 6.5,
+      "over_odds": "+106",
+      "under_odds": "-130",
+      "ml_home": "-105",
+      "ml_away": "-114",
+      "snapshot_at": "2026-12-31T18:47:34Z"
+     },
+     "last": {
+      "spread_home": 1.5,
+      "spread_odds": "-290",
+      "spread_other_odds": "+225",
+      "total": 6.5,
+      "over_odds": "+108",
+      "under_odds": "-132",
+      "ml_home": "-108",
+      "ml_away": "-111",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetMGM": {
+     "first": {
+      "spread_home": -1.5,
+      "spread_odds": "+220",
+      "spread_other_odds": "-275",
+      "total": 6.0,
+      "over_odds": "-120",
+      "under_odds": "+100",
+      "ml_home": "-105",
+      "ml_away": "-115",
+      "snapshot_at": "2026-12-31T18:47:34Z"
+     },
+     "last": {
+      "spread_home": -1.5,
+      "spread_odds": "+200",
+      "spread_other_odds": "-250",
+      "total": 6.0,
+      "over_odds": "-120",
+      "under_odds": "+100",
+      "ml_home": "-110",
+      "ml_away": "-110",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetRivers": {
+     "first": {
+      "spread_home": -1.5,
+      "spread_odds": "+205",
+      "spread_other_odds": "-265",
+      "total": 6.5,
+      "over_odds": "-103",
+      "under_odds": "-122",
+      "ml_home": "-118",
+      "ml_away": "+100",
+      "snapshot_at": "2026-12-31T18:47:34Z"
+     },
+     "last": {
+      "spread_home": -1.5,
+      "spread_odds": "+210",
+      "spread_other_odds": "-275",
+      "total": 6.5,
+      "over_odds": "-103",
+      "under_odds": "-122",
+      "ml_home": "-118",
+      "ml_away": "+100",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    }
+   },
+   "odds_api_close_replaced": {
+    "snapshot_at": "2026-12-31T23:54:34Z",
+    "minutes_before_start": 1275
+   }
+  },
+  {
    "sport": "ncaab",
    "event_id": "be0c477711bf07b464662259c000e141",
    "home": "Belmont Bruins",
@@ -61610,6 +63685,3013 @@
       "ml_home": "-114",
       "ml_away": "-109",
       "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    }
+   }
+  },
+  {
+   "sport": "nba",
+   "event_id": "free:Washington Wizards|San Antonio Spurs|2027-01-01T22:00:00Z",
+   "home": "Washington Wizards",
+   "away": "San Antonio Spurs",
+   "start": "2027-01-01T22:00:00Z",
+   "snapshots": 10,
+   "pinnacle_close": {
+    "spread_home": 12.0,
+    "spread_odds": "-106",
+    "spread_other_odds": "-104",
+    "total": 216.0,
+    "over_odds": "-108",
+    "under_odds": "-104",
+    "ml_home": "+411",
+    "ml_away": "-511",
+    "snapshot_at": "2027-01-01T21:42:20Z",
+    "source": "free_pinnacle_feed",
+    "minutes_before_start": 18
+   }
+  },
+  {
+   "sport": "ncaab",
+   "event_id": "free:Longwood Lancers|Charleston Southern Buccaneers|2027-01-01T22:00:00Z",
+   "home": "Longwood Lancers",
+   "away": "Charleston Southern Buccaneers",
+   "start": "2027-01-01T22:00:00Z",
+   "snapshots": 8,
+   "pinnacle_close": {
+    "spread_home": -4.5,
+    "spread_odds": "-110",
+    "spread_other_odds": "-106",
+    "total": 162.5,
+    "over_odds": "-108",
+    "under_odds": "-112",
+    "ml_home": "-191",
+    "ml_away": "+162",
+    "snapshot_at": "2027-01-01T21:42:20Z",
+    "source": "free_pinnacle_feed",
+    "minutes_before_start": 18
+   }
+  },
+  {
+   "sport": "ncaab",
+   "event_id": "free:Belmont|Illinois Chicago|2027-01-01T22:00:00Z",
+   "home": "Belmont",
+   "away": "Illinois Chicago",
+   "start": "2027-01-01T22:00:00Z",
+   "snapshots": 3,
+   "pinnacle_close": {
+    "spread_home": 2.0,
+    "spread_odds": "-117",
+    "spread_other_odds": "+100",
+    "total": 134.0,
+    "over_odds": "-111",
+    "under_odds": "-109",
+    "ml_home": "+105",
+    "ml_away": "-122",
+    "snapshot_at": "2027-01-01T21:36:48Z",
+    "source": "free_pinnacle_feed",
+    "minutes_before_start": 23
+   }
+  },
+  {
+   "sport": "ncaab",
+   "event_id": "free:Longwood|Charleston Southern|2027-01-01T22:00:00Z",
+   "home": "Longwood",
+   "away": "Charleston Southern",
+   "start": "2027-01-01T22:00:00Z",
+   "snapshots": 3,
+   "pinnacle_close": {
+    "spread_home": -4.5,
+    "spread_odds": "-108",
+    "spread_other_odds": "-108",
+    "total": 162.5,
+    "over_odds": "-108",
+    "under_odds": "-112",
+    "ml_home": "-188",
+    "ml_away": "+159",
+    "snapshot_at": "2027-01-01T21:36:48Z",
+    "source": "free_pinnacle_feed",
+    "minutes_before_start": 23
+   }
+  },
+  {
+   "sport": "nba",
+   "event_id": "free:Washington Wizards|San Antonio Spurs|2027-01-01T22:10:00Z",
+   "home": "Washington Wizards",
+   "away": "San Antonio Spurs",
+   "start": "2027-01-01T22:10:00Z",
+   "snapshots": 3,
+   "pinnacle_close": {
+    "spread_home": 12.0,
+    "spread_odds": "-106",
+    "spread_other_odds": "-104",
+    "total": 216.0,
+    "over_odds": "-108",
+    "under_odds": "-104",
+    "ml_home": "+411",
+    "ml_away": "-511",
+    "snapshot_at": "2027-01-01T21:36:48Z",
+    "source": "free_pinnacle_feed",
+    "minutes_before_start": 33
+   }
+  },
+  {
+   "sport": "nhl",
+   "event_id": "free:Pittsburgh Penguins|Minnesota Wild|2027-01-01T23:07:00Z",
+   "home": "Pittsburgh Penguins",
+   "away": "Minnesota Wild",
+   "start": "2027-01-01T23:07:00Z",
+   "snapshots": 1,
+   "pinnacle_close": {
+    "spread_home": 1.5,
+    "spread_odds": "-127",
+    "spread_other_odds": "+112",
+    "total": 6.5,
+    "over_odds": "+102",
+    "under_odds": "-115",
+    "ml_home": "+203",
+    "ml_away": "-230",
+    "snapshot_at": "2027-01-01T22:13:01Z",
+    "source": "free_pinnacle_feed",
+    "minutes_before_start": 54
+   }
+  },
+  {
+   "sport": "nhl",
+   "event_id": "ea45dd769f60f2e0e0770554f0f1d3fe",
+   "home": "Pittsburgh Penguins",
+   "away": "Minnesota Wild",
+   "start": "2027-01-01T23:10:00Z",
+   "snapshots": 6,
+   "us_books": {
+    "DraftKings": {
+     "first": {
+      "spread_home": 1.5,
+      "spread_odds": "-142",
+      "spread_other_odds": "+120",
+      "total": 6.5,
+      "over_odds": "-108",
+      "under_odds": "-112",
+      "ml_home": "+160",
+      "ml_away": "-192",
+      "snapshot_at": "2026-12-31T18:47:34Z"
+     },
+     "last": {
+      "spread_home": 1.5,
+      "spread_odds": "-142",
+      "spread_other_odds": "+120",
+      "total": 6.5,
+      "over_odds": "-108",
+      "under_odds": "-112",
+      "ml_home": "+160",
+      "ml_away": "-192",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "FanDuel": {
+     "first": {
+      "spread_home": 1.5,
+      "spread_odds": "-142",
+      "spread_other_odds": "+116",
+      "total": 6.5,
+      "over_odds": "-105",
+      "under_odds": "-115",
+      "ml_home": "+180",
+      "ml_away": "-220",
+      "snapshot_at": "2026-12-31T18:47:34Z"
+     },
+     "last": {
+      "spread_home": 1.5,
+      "spread_odds": "-152",
+      "spread_other_odds": "+124",
+      "total": 6.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "+168",
+      "ml_away": "-205",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetMGM": {
+     "first": {
+      "spread_home": 1.5,
+      "spread_odds": "-145",
+      "spread_other_odds": "+118",
+      "total": 6.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "+170",
+      "ml_away": "-210",
+      "snapshot_at": "2026-12-31T18:47:34Z"
+     },
+     "last": {
+      "spread_home": 1.5,
+      "spread_odds": "-150",
+      "spread_other_odds": "+125",
+      "total": 6.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "+165",
+      "ml_away": "-200",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetRivers": {
+     "first": {
+      "spread_home": 1.5,
+      "spread_odds": "-165",
+      "spread_other_odds": "+132",
+      "total": 6.5,
+      "over_odds": "-112",
+      "under_odds": "-112",
+      "ml_home": "+155",
+      "ml_away": "-186",
+      "snapshot_at": "2026-12-31T18:47:34Z"
+     },
+     "last": {
+      "spread_home": 1.5,
+      "spread_odds": "-165",
+      "spread_other_odds": "+133",
+      "total": 6.5,
+      "over_odds": "-114",
+      "under_odds": "-109",
+      "ml_home": "+155",
+      "ml_away": "-186",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    }
+   },
+   "pinnacle_close": {
+    "spread_home": 1.5,
+    "spread_odds": "-125",
+    "spread_other_odds": "+111",
+    "total": 6.5,
+    "over_odds": "+101",
+    "under_odds": "-114",
+    "ml_home": "+206",
+    "ml_away": "-233",
+    "snapshot_at": "2027-01-01T22:42:46Z",
+    "source": "free_pinnacle_feed",
+    "minutes_before_start": 17
+   },
+   "pinnacle_close_backup_used": true
+  },
+  {
+   "sport": "ncaab",
+   "event_id": "ccf526641364c7061383bd004a3f12f7",
+   "home": "Rider Broncs",
+   "away": "Fairfield Stags",
+   "start": "2027-01-02T00:00:00Z",
+   "snapshots": 8,
+   "pinnacle_close": {
+    "spread_home": 9.0,
+    "spread_odds": "-101",
+    "spread_other_odds": "-115",
+    "total": 138.5,
+    "over_odds": "-106",
+    "under_odds": "-114",
+    "ml_home": "+388",
+    "ml_away": "-501",
+    "snapshot_at": "2027-01-01T23:45:27Z",
+    "source": "odds_api",
+    "minutes_before_start": 15
+   },
+   "pinnacle_first": {
+    "spread_home": 9.0,
+    "spread_odds": "-101",
+    "spread_other_odds": "-115",
+    "total": 138.5,
+    "over_odds": "-106",
+    "under_odds": "-114",
+    "ml_home": "+388",
+    "ml_away": "-501",
+    "snapshot_at": "2027-01-01T23:45:27Z"
+   },
+   "pinnacle_spread_move": 0.0,
+   "pinnacle_total_move": 0.0,
+   "us_books": {
+    "DraftKings": {
+     "first": {
+      "spread_home": 9.5,
+      "spread_odds": "-107",
+      "spread_other_odds": "-113",
+      "total": 140.5,
+      "over_odds": "-114",
+      "under_odds": "-106",
+      "ml_home": "+326",
+      "ml_away": "-415",
+      "snapshot_at": "2026-12-31T19:50:01Z"
+     },
+     "last": {
+      "spread_home": 9.5,
+      "spread_odds": "-116",
+      "spread_other_odds": "-104",
+      "total": 137.5,
+      "over_odds": "-116",
+      "under_odds": "-105",
+      "ml_home": "+351",
+      "ml_away": "-450",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": -3.0
+    },
+    "FanDuel": {
+     "first": {
+      "spread_home": 9.5,
+      "spread_odds": "-114",
+      "spread_other_odds": "-106",
+      "total": 140.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "+340",
+      "ml_away": "-450",
+      "snapshot_at": "2026-12-31T19:50:01Z"
+     },
+     "last": {
+      "spread_home": 9.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 138.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "+340",
+      "ml_away": "-450",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": -2.0
+    },
+    "BetMGM": {
+     "first": {
+      "spread_home": 9.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 139.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
+      "ml_home": "+333",
+      "ml_away": "-450",
+      "snapshot_at": "2026-12-31T23:47:35Z"
+     },
+     "last": {
+      "spread_home": 9.5,
+      "spread_odds": "-115",
+      "spread_other_odds": "-105",
+      "total": 138.5,
+      "over_odds": "-105",
+      "under_odds": "-115",
+      "ml_home": "+350",
+      "ml_away": "-475",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": -1.0
+    },
+    "BetRivers": {
+     "first": {
+      "spread_home": 7.5,
+      "spread_odds": "-109",
+      "spread_other_odds": "-114",
+      "total": 140.5,
+      "over_odds": "-110",
+      "under_odds": "-112",
+      "ml_home": "+320",
+      "ml_away": "-435",
+      "snapshot_at": "2026-12-31T23:13:43Z"
+     },
+     "last": {
+      "spread_home": 9.5,
+      "spread_odds": "-114",
+      "spread_other_odds": "-108",
+      "total": 138.5,
+      "over_odds": "-112",
+      "under_odds": "-110",
+      "ml_home": "+390",
+      "ml_away": "-560",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 2.0,
+     "total_move": -2.0
+    }
+   }
+  },
+  {
+   "sport": "ncaab",
+   "event_id": "free:Rider|Fairfield|2027-01-02T00:00:00Z",
+   "home": "Rider",
+   "away": "Fairfield",
+   "start": "2027-01-02T00:00:00Z",
+   "snapshots": 1,
+   "pinnacle_close": {
+    "spread_home": 9.0,
+    "spread_odds": "-101",
+    "spread_other_odds": "-116",
+    "total": 138.5,
+    "over_odds": "-111",
+    "under_odds": "-109",
+    "ml_home": "+389",
+    "ml_away": "-502",
+    "snapshot_at": "2027-01-01T23:08:00Z",
+    "source": "free_pinnacle_feed",
+    "minutes_before_start": 52
+   }
+  },
+  {
+   "sport": "nba",
+   "event_id": "fd7f1e2627194d4c3aac56e52b2313f2",
+   "home": "Detroit Pistons",
+   "away": "Orlando Magic",
+   "start": "2027-01-02T00:40:00Z",
+   "snapshots": 1,
+   "pinnacle_close": {
+    "spread_home": -6.5,
+    "spread_odds": "-108",
+    "spread_other_odds": "-102",
+    "total": 212.0,
+    "over_odds": "-109",
+    "under_odds": "-103",
+    "ml_home": "-246",
+    "ml_away": "+215",
+    "snapshot_at": "2027-01-01T23:50:49Z",
+    "source": "odds_api",
+    "minutes_before_start": 49
+   },
+   "pinnacle_first": {
+    "spread_home": -6.5,
+    "spread_odds": "-108",
+    "spread_other_odds": "-102",
+    "total": 212.0,
+    "over_odds": "-109",
+    "under_odds": "-103",
+    "ml_home": "-246",
+    "ml_away": "+215",
+    "snapshot_at": "2027-01-01T23:50:49Z"
+   },
+   "pinnacle_spread_move": 0.0,
+   "pinnacle_total_move": 0.0,
+   "us_books": {
+    "DraftKings": {
+     "first": {
+      "spread_home": -6.5,
+      "spread_odds": "-112",
+      "spread_other_odds": "-108",
+      "total": 213.5,
+      "over_odds": "-107",
+      "under_odds": "-113",
+      "ml_home": "-259",
+      "ml_away": "+212",
+      "snapshot_at": "2027-01-01T23:50:49Z"
+     },
+     "last": {
+      "spread_home": -6.5,
+      "spread_odds": "-112",
+      "spread_other_odds": "-108",
+      "total": 213.5,
+      "over_odds": "-107",
+      "under_odds": "-113",
+      "ml_home": "-259",
+      "ml_away": "+212",
+      "snapshot_at": "2027-01-01T23:50:49Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "FanDuel": {
+     "first": {
+      "spread_home": -6.5,
+      "spread_odds": "-112",
+      "spread_other_odds": "-108",
+      "total": 213.5,
+      "over_odds": "-105",
+      "under_odds": "-115",
+      "ml_home": "-255",
+      "ml_away": "+210",
+      "snapshot_at": "2027-01-01T23:50:49Z"
+     },
+     "last": {
+      "spread_home": -6.5,
+      "spread_odds": "-112",
+      "spread_other_odds": "-108",
+      "total": 213.5,
+      "over_odds": "-105",
+      "under_odds": "-115",
+      "ml_home": "-255",
+      "ml_away": "+210",
+      "snapshot_at": "2027-01-01T23:50:49Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetMGM": {
+     "first": {
+      "spread_home": -6.5,
+      "spread_odds": "-112",
+      "spread_other_odds": "-105",
+      "total": 212.5,
+      "over_odds": "-110",
+      "under_odds": "-108",
+      "ml_home": "-250",
+      "ml_away": "+210",
+      "snapshot_at": "2027-01-01T23:50:49Z"
+     },
+     "last": {
+      "spread_home": -6.5,
+      "spread_odds": "-112",
+      "spread_other_odds": "-105",
+      "total": 212.5,
+      "over_odds": "-110",
+      "under_odds": "-108",
+      "ml_home": "-250",
+      "ml_away": "+210",
+      "snapshot_at": "2027-01-01T23:50:49Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetRivers": {
+     "first": {
+      "spread_home": -6.5,
+      "spread_odds": "-114",
+      "spread_other_odds": "-108",
+      "total": 213.5,
+      "over_odds": "-108",
+      "under_odds": "-114",
+      "ml_home": "-278",
+      "ml_away": "+220",
+      "snapshot_at": "2027-01-01T23:50:49Z"
+     },
+     "last": {
+      "spread_home": -6.5,
+      "spread_odds": "-114",
+      "spread_other_odds": "-108",
+      "total": 213.5,
+      "over_odds": "-108",
+      "under_odds": "-114",
+      "ml_home": "-278",
+      "ml_away": "+220",
+      "snapshot_at": "2027-01-01T23:50:49Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    }
+   }
+  },
+  {
+   "sport": "nba",
+   "event_id": "4bf3ad85e25b0ca7e0a5a6931312fc6c",
+   "home": "Toronto Raptors",
+   "away": "Los Angeles Clippers",
+   "start": "2027-01-02T00:40:00Z",
+   "snapshots": 1,
+   "pinnacle_close": {
+    "spread_home": -9.5,
+    "spread_odds": "-103",
+    "spread_other_odds": "-107",
+    "total": 218.0,
+    "over_odds": "-115",
+    "under_odds": "+102",
+    "ml_home": "-374",
+    "ml_away": "+314",
+    "snapshot_at": "2027-01-01T23:50:49Z",
+    "source": "odds_api",
+    "minutes_before_start": 49
+   },
+   "pinnacle_first": {
+    "spread_home": -9.5,
+    "spread_odds": "-103",
+    "spread_other_odds": "-107",
+    "total": 218.0,
+    "over_odds": "-115",
+    "under_odds": "+102",
+    "ml_home": "-374",
+    "ml_away": "+314",
+    "snapshot_at": "2027-01-01T23:50:49Z"
+   },
+   "pinnacle_spread_move": 0.0,
+   "pinnacle_total_move": 0.0,
+   "us_books": {
+    "DraftKings": {
+     "first": {
+      "spread_home": -9.5,
+      "spread_odds": "-109",
+      "spread_other_odds": "-111",
+      "total": 218.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-392",
+      "ml_away": "+310",
+      "snapshot_at": "2027-01-01T23:50:49Z"
+     },
+     "last": {
+      "spread_home": -9.5,
+      "spread_odds": "-109",
+      "spread_other_odds": "-111",
+      "total": 218.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-392",
+      "ml_away": "+310",
+      "snapshot_at": "2027-01-01T23:50:49Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "FanDuel": {
+     "first": {
+      "spread_home": -9.5,
+      "spread_odds": "-115",
+      "spread_other_odds": "-105",
+      "total": 218.5,
+      "over_odds": "-112",
+      "under_odds": "-108",
+      "ml_home": "-390",
+      "ml_away": "+310",
+      "snapshot_at": "2027-01-01T23:50:49Z"
+     },
+     "last": {
+      "spread_home": -9.5,
+      "spread_odds": "-115",
+      "spread_other_odds": "-105",
+      "total": 218.5,
+      "over_odds": "-112",
+      "under_odds": "-108",
+      "ml_home": "-390",
+      "ml_away": "+310",
+      "snapshot_at": "2027-01-01T23:50:49Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetMGM": {
+     "first": {
+      "spread_home": -9.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 218.5,
+      "over_odds": "-110",
+      "under_odds": "-108",
+      "ml_home": "-400",
+      "ml_away": "+310",
+      "snapshot_at": "2027-01-01T23:50:49Z"
+     },
+     "last": {
+      "spread_home": -9.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 218.5,
+      "over_odds": "-110",
+      "under_odds": "-108",
+      "ml_home": "-400",
+      "ml_away": "+310",
+      "snapshot_at": "2027-01-01T23:50:49Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetRivers": {
+     "first": {
+      "spread_home": -9.5,
+      "spread_odds": "-108",
+      "spread_other_odds": "-114",
+      "total": 218.5,
+      "over_odds": "-114",
+      "under_odds": "-108",
+      "ml_home": "-385",
+      "ml_away": "+290",
+      "snapshot_at": "2027-01-01T23:50:49Z"
+     },
+     "last": {
+      "spread_home": -9.5,
+      "spread_odds": "-108",
+      "spread_other_odds": "-114",
+      "total": 218.5,
+      "over_odds": "-114",
+      "under_odds": "-108",
+      "ml_home": "-385",
+      "ml_away": "+290",
+      "snapshot_at": "2027-01-01T23:50:49Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    }
+   }
+  },
+  {
+   "sport": "nba",
+   "event_id": "free:Detroit Pistons|Orlando Magic|2027-01-02T00:40:00Z",
+   "home": "Detroit Pistons",
+   "away": "Orlando Magic",
+   "start": "2027-01-02T00:40:00Z",
+   "snapshots": 1,
+   "pinnacle_close": {
+    "spread_home": -6.5,
+    "spread_odds": "-108",
+    "spread_other_odds": "-102",
+    "total": 212.0,
+    "over_odds": "-109",
+    "under_odds": "-103",
+    "ml_home": "-246",
+    "ml_away": "+215",
+    "snapshot_at": "2027-01-02T00:08:53Z",
+    "source": "free_pinnacle_feed",
+    "minutes_before_start": 31
+   }
+  },
+  {
+   "sport": "ncaaf",
+   "event_id": "5baeead62b33b3045724e68cfa228992",
+   "home": "Wake Forest Demon Deacons",
+   "away": "Texas Longhorns",
+   "start": "2027-01-02T01:00:00Z",
+   "snapshots": 11,
+   "pinnacle_close": {
+    "spread_home": 3.0,
+    "spread_odds": "-100",
+    "spread_other_odds": "-114",
+    "total": 49.5,
+    "over_odds": "-107",
+    "under_odds": "-109",
+    "ml_home": "+142",
+    "ml_away": "-162",
+    "snapshot_at": "2027-01-01T19:50:00Z",
+    "source": "free_pinnacle_feed",
+    "minutes_before_start": 310
+   },
+   "pinnacle_first": {
+    "spread_home": 3.0,
+    "spread_odds": "+101",
+    "spread_other_odds": "-116",
+    "total": 44.5,
+    "over_odds": "+101",
+    "under_odds": "-118",
+    "ml_home": "+143",
+    "ml_away": "-162",
+    "snapshot_at": "2026-12-30T16:26:09Z"
+   },
+   "pinnacle_spread_move": 0.5,
+   "pinnacle_total_move": -0.5,
+   "us_books": {
+    "DraftKings": {
+     "first": {
+      "spread_home": 3.5,
+      "spread_odds": "-115",
+      "spread_other_odds": "-105",
+      "total": 43.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
+      "ml_home": "+145",
+      "ml_away": "-175",
+      "snapshot_at": "2026-12-30T16:26:09Z"
+     },
+     "last": {
+      "spread_home": 3.5,
+      "spread_odds": "-115",
+      "spread_other_odds": "-105",
+      "total": 43.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
+      "ml_home": "+145",
+      "ml_away": "-175",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "FanDuel": {
+     "first": {
+      "spread_home": 3.5,
+      "spread_odds": "-116",
+      "spread_other_odds": "-104",
+      "total": 43.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "+140",
+      "ml_away": "-170",
+      "snapshot_at": "2026-12-30T16:26:09Z"
+     },
+     "last": {
+      "spread_home": 3.5,
+      "spread_odds": "-115",
+      "spread_other_odds": "-105",
+      "total": 43.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "+134",
+      "ml_away": "-162",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetMGM": {
+     "first": {
+      "spread_home": 3.5,
+      "spread_odds": "-115",
+      "spread_other_odds": "-102",
+      "total": 43.5,
+      "over_odds": "-112",
+      "under_odds": "-105",
+      "ml_home": "+140",
+      "ml_away": "-165",
+      "snapshot_at": "2026-12-30T16:26:09Z"
+     },
+     "last": {
+      "spread_home": 3.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-108",
+      "total": 43.5,
+      "over_odds": "-112",
+      "under_odds": "-105",
+      "ml_home": "+140",
+      "ml_away": "-165",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetRivers": {
+     "first": {
+      "spread_home": 3.5,
+      "spread_odds": "-109",
+      "spread_other_odds": "-114",
+      "total": 43.5,
+      "over_odds": "-112",
+      "under_odds": "-112",
+      "ml_home": "+155",
+      "ml_away": "-195",
+      "snapshot_at": "2026-12-30T16:26:09Z"
+     },
+     "last": {
+      "spread_home": 4.0,
+      "spread_odds": "-113",
+      "spread_other_odds": "-110",
+      "total": 43.5,
+      "over_odds": "-113",
+      "under_odds": "-110",
+      "ml_home": "+160",
+      "ml_away": "-200",
+      "snapshot_at": "2026-12-31T23:54:34Z"
+     },
+     "spread_move": 0.5,
+     "total_move": 0.0
+    }
+   },
+   "odds_api_close_replaced": {
+    "snapshot_at": "2026-12-31T23:54:34Z",
+    "minutes_before_start": 1505
+   }
+  },
+  {
+   "sport": "nba",
+   "event_id": "8e77ce35933c6111ecd32e5cfd7bf93f",
+   "home": "Milwaukee Bucks",
+   "away": "Philadelphia 76ers",
+   "start": "2027-01-02T01:10:00Z",
+   "snapshots": 2,
+   "pinnacle_close": {
+    "spread_home": 11.5,
+    "spread_odds": "-105",
+    "spread_other_odds": "-107",
+    "total": 229.0,
+    "over_odds": "-112",
+    "under_odds": "+100",
+    "ml_home": "+407",
+    "ml_away": "-504",
+    "snapshot_at": "2027-01-02T01:02:54Z",
+    "source": "odds_api",
+    "minutes_before_start": 7
+   },
+   "pinnacle_first": {
+    "spread_home": 11.5,
+    "spread_odds": "-112",
+    "spread_other_odds": "+100",
+    "total": 229.0,
+    "over_odds": "-111",
+    "under_odds": "-103",
+    "ml_home": "+383",
+    "ml_away": "-492",
+    "snapshot_at": "2027-01-01T23:50:49Z"
+   },
+   "pinnacle_spread_move": 0.0,
+   "pinnacle_total_move": 0.0,
+   "us_books": {
+    "DraftKings": {
+     "first": {
+      "spread_home": 11.5,
+      "spread_odds": "-106",
+      "spread_other_odds": "-114",
+      "total": 230.5,
+      "over_odds": "-105",
+      "under_odds": "-115",
+      "ml_home": "+402",
+      "ml_away": "-532",
+      "snapshot_at": "2027-01-01T23:50:49Z"
+     },
+     "last": {
+      "spread_home": 11.5,
+      "spread_odds": "-105",
+      "spread_other_odds": "-115",
+      "total": 230.5,
+      "over_odds": "-107",
+      "under_odds": "-113",
+      "ml_home": "+402",
+      "ml_away": "-532",
+      "snapshot_at": "2027-01-02T01:02:54Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "FanDuel": {
+     "first": {
+      "spread_home": 11.5,
+      "spread_odds": "-108",
+      "spread_other_odds": "-112",
+      "total": 229.5,
+      "over_odds": "-112",
+      "under_odds": "-108",
+      "ml_home": "+420",
+      "ml_away": "-560",
+      "snapshot_at": "2027-01-01T23:50:49Z"
+     },
+     "last": {
+      "spread_home": 11.5,
+      "spread_odds": "-106",
+      "spread_other_odds": "-114",
+      "total": 229.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "+430",
+      "ml_away": "-590",
+      "snapshot_at": "2027-01-02T01:02:54Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetMGM": {
+     "first": {
+      "spread_home": 11.5,
+      "spread_odds": "-105",
+      "spread_other_odds": "-115",
+      "total": 229.5,
+      "over_odds": "-112",
+      "under_odds": "-105",
+      "ml_home": "+425",
+      "ml_away": "-550",
+      "snapshot_at": "2027-01-01T23:50:49Z"
+     },
+     "last": {
+      "spread_home": 11.5,
+      "spread_odds": "-105",
+      "spread_other_odds": "-112",
+      "total": 229.5,
+      "over_odds": "-110",
+      "under_odds": "-108",
+      "ml_home": "+425",
+      "ml_away": "-550",
+      "snapshot_at": "2027-01-02T01:02:54Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetRivers": {
+     "first": {
+      "spread_home": 11.5,
+      "spread_odds": "-109",
+      "spread_other_odds": "-113",
+      "total": 229.5,
+      "over_odds": "-110",
+      "under_odds": "-112",
+      "ml_home": "+410",
+      "ml_away": "-560",
+      "snapshot_at": "2027-01-01T23:50:49Z"
+     },
+     "last": {
+      "spread_home": 11.5,
+      "spread_odds": "-108",
+      "spread_other_odds": "-114",
+      "total": 231.5,
+      "over_odds": "-109",
+      "under_odds": "-113",
+      "ml_home": "+400",
+      "ml_away": "-560",
+      "snapshot_at": "2027-01-02T01:02:54Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 2.0
+    }
+   }
+  },
+  {
+   "sport": "nba",
+   "event_id": "free:Milwaukee Bucks|Philadelphia 76ers|2027-01-02T01:10:00Z",
+   "home": "Milwaukee Bucks",
+   "away": "Philadelphia 76ers",
+   "start": "2027-01-02T01:10:00Z",
+   "snapshots": 2,
+   "pinnacle_close": {
+    "spread_home": 11.5,
+    "spread_odds": "-105",
+    "spread_other_odds": "-107",
+    "total": 229.0,
+    "over_odds": "-112",
+    "under_odds": "-100",
+    "ml_home": "+407",
+    "ml_away": "-504",
+    "snapshot_at": "2027-01-02T00:56:24Z",
+    "source": "free_pinnacle_feed",
+    "minutes_before_start": 14
+   }
+  },
+  {
+   "sport": "nba",
+   "event_id": "73848306120bddb1683f27c1ce84357a",
+   "home": "Houston Rockets",
+   "away": "Dallas Mavericks",
+   "start": "2027-01-02T01:40:00Z",
+   "snapshots": 2,
+   "pinnacle_close": {
+    "spread_home": -13.5,
+    "spread_odds": "-112",
+    "spread_other_odds": "+102",
+    "total": 220.0,
+    "over_odds": "-106",
+    "under_odds": "-106",
+    "ml_home": "-745",
+    "ml_away": "+565",
+    "snapshot_at": "2027-01-02T01:02:54Z",
+    "source": "odds_api",
+    "minutes_before_start": 37
+   },
+   "pinnacle_first": {
+    "spread_home": -13.5,
+    "spread_odds": "-105",
+    "spread_other_odds": "-105",
+    "total": 219.0,
+    "over_odds": "-114",
+    "under_odds": "+102",
+    "ml_home": "-702",
+    "ml_away": "+538",
+    "snapshot_at": "2027-01-01T23:50:49Z"
+   },
+   "pinnacle_spread_move": 0.0,
+   "pinnacle_total_move": 1.0,
+   "us_books": {
+    "DraftKings": {
+     "first": {
+      "spread_home": -13.5,
+      "spread_odds": "-108",
+      "spread_other_odds": "-112",
+      "total": 219.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-750",
+      "ml_away": "+532",
+      "snapshot_at": "2027-01-01T23:50:49Z"
+     },
+     "last": {
+      "spread_home": -13.5,
+      "spread_odds": "-113",
+      "spread_other_odds": "-107",
+      "total": 219.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-750",
+      "ml_away": "+530",
+      "snapshot_at": "2027-01-02T01:02:54Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "FanDuel": {
+     "first": {
+      "spread_home": -13.5,
+      "spread_odds": "-106",
+      "spread_other_odds": "-114",
+      "total": 219.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-720",
+      "ml_away": "+520",
+      "snapshot_at": "2027-01-01T23:50:49Z"
+     },
+     "last": {
+      "spread_home": -13.5,
+      "spread_odds": "-106",
+      "spread_other_odds": "-114",
+      "total": 219.5,
+      "over_odds": "-106",
+      "under_odds": "-114",
+      "ml_home": "-670",
+      "ml_away": "+490",
+      "snapshot_at": "2027-01-02T01:02:54Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetMGM": {
+     "first": {
+      "spread_home": -13.5,
+      "spread_odds": "-108",
+      "spread_other_odds": "-110",
+      "total": 219.5,
+      "over_odds": "-110",
+      "under_odds": "-108",
+      "ml_home": "-700",
+      "ml_away": "+550",
+      "snapshot_at": "2027-01-01T23:50:49Z"
+     },
+     "last": {
+      "spread_home": -13.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-108",
+      "total": 219.5,
+      "over_odds": "-110",
+      "under_odds": "-108",
+      "ml_home": "-700",
+      "ml_away": "+550",
+      "snapshot_at": "2027-01-02T01:02:54Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetRivers": {
+     "first": {
+      "spread_home": -13.5,
+      "spread_odds": "-107",
+      "spread_other_odds": "-115",
+      "total": 220.5,
+      "over_odds": "-109",
+      "under_odds": "-113",
+      "ml_home": "-835",
+      "ml_away": "+550",
+      "snapshot_at": "2027-01-01T23:50:49Z"
+     },
+     "last": {
+      "spread_home": -13.5,
+      "spread_odds": "-115",
+      "spread_other_odds": "-108",
+      "total": 218.5,
+      "over_odds": "-115",
+      "under_odds": "-107",
+      "ml_home": "-910",
+      "ml_away": "+600",
+      "snapshot_at": "2027-01-02T01:02:54Z"
+     },
+     "spread_move": 0.0,
+     "total_move": -2.0
+    }
+   }
+  },
+  {
+   "sport": "nba",
+   "event_id": "free:Houston Rockets|Dallas Mavericks|2027-01-02T01:40:00Z",
+   "home": "Houston Rockets",
+   "away": "Dallas Mavericks",
+   "start": "2027-01-02T01:40:00Z",
+   "snapshots": 2,
+   "pinnacle_close": {
+    "spread_home": -14.5,
+    "spread_odds": "-104",
+    "spread_other_odds": "-106",
+    "total": 220.0,
+    "over_odds": "-105",
+    "under_odds": "-107",
+    "ml_home": "-791",
+    "ml_away": "+594",
+    "snapshot_at": "2027-01-02T01:39:20Z",
+    "source": "free_pinnacle_feed",
+    "minutes_before_start": 1
+   }
+  },
+  {
+   "sport": "nba",
+   "event_id": "1ab2241c43e97bc22420e000a1521e9e",
+   "home": "Utah Jazz",
+   "away": "Boston Celtics",
+   "start": "2027-01-02T02:40:00Z",
+   "snapshots": 2,
+   "pinnacle_close": {
+    "spread_home": 8.5,
+    "spread_odds": "-101",
+    "spread_other_odds": "-109",
+    "total": 224.0,
+    "over_odds": "-103",
+    "under_odds": "-110",
+    "ml_home": "+278",
+    "ml_away": "-326",
+    "snapshot_at": "2027-01-02T01:59:40Z",
+    "source": "free_pinnacle_feed",
+    "minutes_before_start": 30
+   },
+   "pinnacle_first": {
+    "spread_home": 8.5,
+    "spread_odds": "-102",
+    "spread_other_odds": "-108",
+    "total": 224.0,
+    "over_odds": "+100",
+    "under_odds": "-113",
+    "ml_home": "+276",
+    "ml_away": "-324",
+    "snapshot_at": "2027-01-01T23:50:49Z"
+   },
+   "pinnacle_spread_move": 0.0,
+   "pinnacle_total_move": -1.0,
+   "us_books": {
+    "DraftKings": {
+     "first": {
+      "spread_home": 8.5,
+      "spread_odds": "-109",
+      "spread_other_odds": "-111",
+      "total": 223.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "+261",
+      "ml_away": "-324",
+      "snapshot_at": "2027-01-01T23:50:49Z"
+     },
+     "last": {
+      "spread_home": 8.5,
+      "spread_odds": "-109",
+      "spread_other_odds": "-111",
+      "total": 223.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "+270",
+      "ml_away": "-336",
+      "snapshot_at": "2027-01-02T01:02:54Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "FanDuel": {
+     "first": {
+      "spread_home": 8.5,
+      "spread_odds": "-115",
+      "spread_other_odds": "-105",
+      "total": 223.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "+295",
+      "ml_away": "-370",
+      "snapshot_at": "2027-01-01T23:50:49Z"
+     },
+     "last": {
+      "spread_home": 8.5,
+      "spread_odds": "-115",
+      "spread_other_odds": "-105",
+      "total": 223.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "+285",
+      "ml_away": "-355",
+      "snapshot_at": "2027-01-02T01:02:54Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetMGM": {
+     "first": {
+      "spread_home": 8.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-108",
+      "total": 223.5,
+      "over_odds": "-105",
+      "under_odds": "-112",
+      "ml_home": "+275",
+      "ml_away": "-350",
+      "snapshot_at": "2027-01-01T23:50:49Z"
+     },
+     "last": {
+      "spread_home": 8.5,
+      "spread_odds": "-108",
+      "spread_other_odds": "-110",
+      "total": 223.5,
+      "over_odds": "-110",
+      "under_odds": "-108",
+      "ml_home": "+275",
+      "ml_away": "-350",
+      "snapshot_at": "2027-01-02T01:02:54Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetRivers": {
+     "first": {
+      "spread_home": 8.5,
+      "spread_odds": "-120",
+      "spread_other_odds": "-104",
+      "total": 222.5,
+      "over_odds": "-115",
+      "under_odds": "-108",
+      "ml_home": "+265",
+      "ml_away": "-335",
+      "snapshot_at": "2027-01-01T23:50:49Z"
+     },
+     "last": {
+      "spread_home": 8.5,
+      "spread_odds": "-120",
+      "spread_other_odds": "-104",
+      "total": 222.5,
+      "over_odds": "-115",
+      "under_odds": "-108",
+      "ml_home": "+265",
+      "ml_away": "-335",
+      "snapshot_at": "2027-01-02T01:02:54Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    }
+   },
+   "odds_api_close_replaced": {
+    "snapshot_at": "2027-01-02T01:02:54Z",
+    "minutes_before_start": 97
+   }
+  },
+  {
+   "sport": "nba",
+   "event_id": "free:Utah Jazz|Boston Celtics|2027-01-02T02:40:00Z",
+   "home": "Utah Jazz",
+   "away": "Boston Celtics",
+   "start": "2027-01-02T02:40:00Z",
+   "snapshots": 3,
+   "pinnacle_close": {
+    "spread_home": 8.5,
+    "spread_odds": "-102",
+    "spread_other_odds": "-108",
+    "total": 224.0,
+    "over_odds": "-115",
+    "under_odds": "+102",
+    "ml_home": "+275",
+    "ml_away": "-322",
+    "snapshot_at": "2027-01-02T02:25:33Z",
+    "source": "free_pinnacle_feed",
+    "minutes_before_start": 14
+   }
+  },
+  {
+   "sport": "ncaab",
+   "event_id": "d49279669b2b5b78b0cf974c3efb4647",
+   "home": "VCU Rams",
+   "away": "Duquesne Dukes",
+   "start": "2027-01-02T17:30:00Z",
+   "snapshots": 1,
+   "us_books": {
+    "DraftKings": {
+     "first": {
+      "spread_home": -14.5,
+      "spread_odds": "-112",
+      "spread_other_odds": "-108",
+      "total": 142.5,
+      "over_odds": "-108",
+      "under_odds": "-112",
+      "ml_home": null,
+      "ml_away": null,
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": -14.5,
+      "spread_odds": "-112",
+      "spread_other_odds": "-108",
+      "total": 142.5,
+      "over_odds": "-108",
+      "under_odds": "-112",
+      "ml_home": null,
+      "ml_away": null,
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "FanDuel": {
+     "first": {
+      "spread_home": -13.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 143.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-1100",
+      "ml_away": "+720",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": -13.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 143.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-1100",
+      "ml_away": "+720",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetMGM": {
+     "first": {
+      "spread_home": -14.5,
+      "spread_odds": "-105",
+      "spread_other_odds": "-115",
+      "total": 142.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
+      "ml_home": "-1100",
+      "ml_away": "+700",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": -14.5,
+      "spread_odds": "-105",
+      "spread_other_odds": "-115",
+      "total": 142.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
+      "ml_home": "-1100",
+      "ml_away": "+700",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetRivers": {
+     "first": {
+      "spread_home": -14.5,
+      "spread_odds": "-112",
+      "spread_other_odds": "-112",
+      "total": 142.5,
+      "over_odds": "-114",
+      "under_odds": "-109",
+      "ml_home": "-2500",
+      "ml_away": "+950",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": -14.5,
+      "spread_odds": "-112",
+      "spread_other_odds": "-112",
+      "total": 142.5,
+      "over_odds": "-114",
+      "under_odds": "-109",
+      "ml_home": "-2500",
+      "ml_away": "+950",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    }
+   }
+  },
+  {
+   "sport": "ncaab",
+   "event_id": "c614a41e308002b27a03636bff985481",
+   "home": "Appalachian St Mountaineers",
+   "away": "South Alabama Jaguars",
+   "start": "2027-01-02T18:00:00Z",
+   "snapshots": 1,
+   "us_books": {
+    "DraftKings": {
+     "first": {
+      "spread_home": -5.5,
+      "spread_odds": "-112",
+      "spread_other_odds": "-108",
+      "total": 135.5,
+      "over_odds": "-104",
+      "under_odds": "-116",
+      "ml_home": "-247",
+      "ml_away": "+201",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": -5.5,
+      "spread_odds": "-112",
+      "spread_other_odds": "-108",
+      "total": 135.5,
+      "over_odds": "-104",
+      "under_odds": "-116",
+      "ml_home": "-247",
+      "ml_away": "+201",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "FanDuel": {
+     "first": {
+      "spread_home": -5.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 134.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-215",
+      "ml_away": "+180",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": -5.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 134.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-215",
+      "ml_away": "+180",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetMGM": {
+     "first": {
+      "spread_home": -5.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 134.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
+      "ml_home": "-225",
+      "ml_away": "+185",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": -5.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 134.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
+      "ml_home": "-225",
+      "ml_away": "+185",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetRivers": {
+     "first": {
+      "spread_home": -5.5,
+      "spread_odds": "-121",
+      "spread_other_odds": "-103",
+      "total": 135.5,
+      "over_odds": "-109",
+      "under_odds": "-114",
+      "ml_home": "-286",
+      "ml_away": "+220",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": -5.5,
+      "spread_odds": "-121",
+      "spread_other_odds": "-103",
+      "total": 135.5,
+      "over_odds": "-109",
+      "under_odds": "-114",
+      "ml_home": "-286",
+      "ml_away": "+220",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    }
+   }
+  },
+  {
+   "sport": "ncaab",
+   "event_id": "036407d4d14118ccc3abb7b63231dd6e",
+   "home": "Ole Miss Rebels",
+   "away": "Georgia Bulldogs",
+   "start": "2027-01-02T18:00:00Z",
+   "snapshots": 1,
+   "us_books": {
+    "DraftKings": {
+     "first": {
+      "spread_home": -9.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 150.5,
+      "over_odds": "-109",
+      "under_odds": "-110",
+      "ml_home": "-398",
+      "ml_away": "+314",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": -9.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 150.5,
+      "over_odds": "-109",
+      "under_odds": "-110",
+      "ml_home": "-398",
+      "ml_away": "+314",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "FanDuel": {
+     "first": {
+      "spread_home": -8.5,
+      "spread_odds": "-120",
+      "spread_other_odds": "-102",
+      "total": 149.5,
+      "over_odds": "-112",
+      "under_odds": "-108",
+      "ml_home": "-410",
+      "ml_away": "+320",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": -8.5,
+      "spread_odds": "-120",
+      "spread_other_odds": "-102",
+      "total": 149.5,
+      "over_odds": "-112",
+      "under_odds": "-108",
+      "ml_home": "-410",
+      "ml_away": "+320",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetMGM": {
+     "first": {
+      "spread_home": -9.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 150.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-425",
+      "ml_away": "+320",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": -9.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 150.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-425",
+      "ml_away": "+320",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetRivers": {
+     "first": {
+      "spread_home": -8.5,
+      "spread_odds": "-112",
+      "spread_other_odds": "-112",
+      "total": 148.5,
+      "over_odds": "-112",
+      "under_odds": "-112",
+      "ml_home": "-455",
+      "ml_away": "+330",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": -8.5,
+      "spread_odds": "-112",
+      "spread_other_odds": "-112",
+      "total": 148.5,
+      "over_odds": "-112",
+      "under_odds": "-112",
+      "ml_home": "-455",
+      "ml_away": "+330",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    }
+   }
+  },
+  {
+   "sport": "ncaab",
+   "event_id": "8554dc4cf599ef421e009e7db2f1ff72",
+   "home": "Georgia St Panthers",
+   "away": "Louisiana Ragin' Cajuns",
+   "start": "2027-01-02T18:00:00Z",
+   "snapshots": 1,
+   "us_books": {
+    "DraftKings": {
+     "first": {
+      "spread_home": -5.5,
+      "spread_odds": "-111",
+      "spread_other_odds": "-108",
+      "total": 130.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-256",
+      "ml_away": "+208",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": -5.5,
+      "spread_odds": "-111",
+      "spread_other_odds": "-108",
+      "total": 130.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-256",
+      "ml_away": "+208",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "FanDuel": {
+     "first": {
+      "spread_home": -6.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 131.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-265",
+      "ml_away": "+215",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": -6.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 131.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-265",
+      "ml_away": "+215",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetMGM": {
+     "first": {
+      "spread_home": -5.5,
+      "spread_odds": "-118",
+      "spread_other_odds": "-102",
+      "total": 130.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
+      "ml_home": "-275",
+      "ml_away": "+220",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": -5.5,
+      "spread_odds": "-118",
+      "spread_other_odds": "-102",
+      "total": 130.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
+      "ml_home": "-275",
+      "ml_away": "+220",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetRivers": {
+     "first": {
+      "spread_home": -5.5,
+      "spread_odds": "-108",
+      "spread_other_odds": "-115",
+      "total": 130.5,
+      "over_odds": "-113",
+      "under_odds": "-109",
+      "ml_home": "-265",
+      "ml_away": "+205",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": -5.5,
+      "spread_odds": "-108",
+      "spread_other_odds": "-115",
+      "total": 130.5,
+      "over_odds": "-113",
+      "under_odds": "-109",
+      "ml_home": "-265",
+      "ml_away": "+205",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    }
+   }
+  },
+  {
+   "sport": "ncaab",
+   "event_id": "7b528599a75118f917f35b41fec53640",
+   "home": "Miami (OH) RedHawks",
+   "away": "Eastern Michigan Eagles",
+   "start": "2027-01-02T19:00:00Z",
+   "snapshots": 1,
+   "us_books": {
+    "DraftKings": {
+     "first": {
+      "spread_home": -7.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 144.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-326",
+      "ml_away": "+261",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": -7.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 144.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-326",
+      "ml_away": "+261",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "FanDuel": {
+     "first": {
+      "spread_home": -7.5,
+      "spread_odds": "-120",
+      "spread_other_odds": "-102",
+      "total": 143.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-335",
+      "ml_away": "+275",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": -7.5,
+      "spread_odds": "-120",
+      "spread_other_odds": "-102",
+      "total": 143.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-335",
+      "ml_away": "+275",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    }
+   }
+  },
+  {
+   "sport": "ncaab",
+   "event_id": "30a059557a50285df549ecb3548a7b92",
+   "home": "Kennesaw St Owls",
+   "away": "Middle Tennessee Blue Raiders",
+   "start": "2027-01-02T19:00:00Z",
+   "snapshots": 1,
+   "us_books": {
+    "DraftKings": {
+     "first": {
+      "spread_home": -4.5,
+      "spread_odds": "-109",
+      "spread_other_odds": "-111",
+      "total": 147.5,
+      "over_odds": "-108",
+      "under_odds": "-112",
+      "ml_home": "-224",
+      "ml_away": "+183",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": -4.5,
+      "spread_odds": "-109",
+      "spread_other_odds": "-111",
+      "total": 147.5,
+      "over_odds": "-108",
+      "under_odds": "-112",
+      "ml_home": "-224",
+      "ml_away": "+183",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "FanDuel": {
+     "first": {
+      "spread_home": -4.5,
+      "spread_odds": "-120",
+      "spread_other_odds": "-102",
+      "total": 146.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-210",
+      "ml_away": "+172",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": -4.5,
+      "spread_odds": "-120",
+      "spread_other_odds": "-102",
+      "total": 146.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-210",
+      "ml_away": "+172",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetMGM": {
+     "first": {
+      "spread_home": -4.5,
+      "spread_odds": "-115",
+      "spread_other_odds": "-105",
+      "total": 147.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-220",
+      "ml_away": "+180",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": -4.5,
+      "spread_odds": "-115",
+      "spread_other_odds": "-105",
+      "total": 147.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-220",
+      "ml_away": "+180",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetRivers": {
+     "first": {
+      "spread_home": -4.5,
+      "spread_odds": "-117",
+      "spread_other_odds": "-107",
+      "total": 146.5,
+      "over_odds": "-109",
+      "under_odds": "-114",
+      "ml_home": "-220",
+      "ml_away": "+175",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": -4.5,
+      "spread_odds": "-117",
+      "spread_other_odds": "-107",
+      "total": 146.5,
+      "over_odds": "-109",
+      "under_odds": "-114",
+      "ml_home": "-220",
+      "ml_away": "+175",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    }
+   }
+  },
+  {
+   "sport": "ncaab",
+   "event_id": "dd4c69807089784556c3138f4d80c32f",
+   "home": "Pittsburgh Panthers",
+   "away": "Miami Hurricanes",
+   "start": "2027-01-02T19:00:00Z",
+   "snapshots": 1,
+   "us_books": {
+    "DraftKings": {
+     "first": {
+      "spread_home": 6.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 151.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "+206",
+      "ml_away": "-254",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": 6.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 151.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "+206",
+      "ml_away": "-254",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "FanDuel": {
+     "first": {
+      "spread_home": 5.5,
+      "spread_odds": "-105",
+      "spread_other_odds": "-115",
+      "total": 151.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "+195",
+      "ml_away": "-235",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": 5.5,
+      "spread_odds": "-105",
+      "spread_other_odds": "-115",
+      "total": 151.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "+195",
+      "ml_away": "-235",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetMGM": {
+     "first": {
+      "spread_home": 6.5,
+      "spread_odds": "-118",
+      "spread_other_odds": "-102",
+      "total": 151.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "+200",
+      "ml_away": "-250",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": 6.5,
+      "spread_odds": "-118",
+      "spread_other_odds": "-102",
+      "total": 151.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "+200",
+      "ml_away": "-250",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetRivers": {
+     "first": {
+      "spread_home": 5.5,
+      "spread_odds": "-107",
+      "spread_other_odds": "-117",
+      "total": 151.5,
+      "over_odds": "-113",
+      "under_odds": "-110",
+      "ml_home": "+215",
+      "ml_away": "-278",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": 5.5,
+      "spread_odds": "-107",
+      "spread_other_odds": "-117",
+      "total": 151.5,
+      "over_odds": "-113",
+      "under_odds": "-110",
+      "ml_home": "+215",
+      "ml_away": "-278",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    }
+   }
+  },
+  {
+   "sport": "ncaab",
+   "event_id": "039c792c1441d6699e59dfb56e26f3f8",
+   "home": "Temple Owls",
+   "away": "UTSA Roadrunners",
+   "start": "2027-01-02T19:00:00Z",
+   "snapshots": 1,
+   "us_books": {
+    "DraftKings": {
+     "first": {
+      "spread_home": -11.5,
+      "spread_odds": "-112",
+      "spread_other_odds": "-108",
+      "total": 152.5,
+      "over_odds": "-106",
+      "under_odds": "-114",
+      "ml_home": null,
+      "ml_away": null,
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": -11.5,
+      "spread_odds": "-112",
+      "spread_other_odds": "-108",
+      "total": 152.5,
+      "over_odds": "-106",
+      "under_odds": "-114",
+      "ml_home": null,
+      "ml_away": null,
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "FanDuel": {
+     "first": {
+      "spread_home": -10.5,
+      "spread_odds": "-120",
+      "spread_other_odds": "-102",
+      "total": 151.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-650",
+      "ml_away": "+470",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": -10.5,
+      "spread_odds": "-120",
+      "spread_other_odds": "-102",
+      "total": 151.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-650",
+      "ml_away": "+470",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    }
+   }
+  },
+  {
+   "sport": "ncaab",
+   "event_id": "b2b8391bc85864f828c1e503ca1953e8",
+   "home": "UNC Greensboro Spartans",
+   "away": "Wofford Terriers",
+   "start": "2027-01-02T19:00:00Z",
+   "snapshots": 1,
+   "us_books": {
+    "DraftKings": {
+     "first": {
+      "spread_home": -1.5,
+      "spread_odds": "-101",
+      "spread_other_odds": "-120",
+      "total": 150.5,
+      "over_odds": "-106",
+      "under_odds": "-114",
+      "ml_home": "-110",
+      "ml_away": "-109",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": -1.5,
+      "spread_odds": "-101",
+      "spread_other_odds": "-120",
+      "total": 150.5,
+      "over_odds": "-106",
+      "under_odds": "-114",
+      "ml_home": "-110",
+      "ml_away": "-109",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "FanDuel": {
+     "first": {
+      "spread_home": -1.5,
+      "spread_odds": "+100",
+      "spread_other_odds": "-122",
+      "total": 149.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
+      "ml_home": "-111",
+      "ml_away": "-108",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": -1.5,
+      "spread_odds": "+100",
+      "spread_other_odds": "-122",
+      "total": 149.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
+      "ml_home": "-111",
+      "ml_away": "-108",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetMGM": {
+     "first": {
+      "spread_home": -1.5,
+      "spread_odds": "+100",
+      "spread_other_odds": "-120",
+      "total": 150.5,
+      "over_odds": "-105",
+      "under_odds": "-115",
+      "ml_home": "-110",
+      "ml_away": "-110",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": -1.5,
+      "spread_odds": "+100",
+      "spread_other_odds": "-120",
+      "total": 150.5,
+      "over_odds": "-105",
+      "under_odds": "-115",
+      "ml_home": "-110",
+      "ml_away": "-110",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    }
+   }
+  },
+  {
+   "sport": "ncaab",
+   "event_id": "9a8189937c0e36b3af5dc2bebefcbd48",
+   "home": "Sam Houston St Bearkats",
+   "away": "Florida Int'l Golden Panthers",
+   "start": "2027-01-02T20:30:00Z",
+   "snapshots": 1,
+   "us_books": {
+    "DraftKings": {
+     "first": {
+      "spread_home": -2.5,
+      "spread_odds": "-111",
+      "spread_other_odds": "-109",
+      "total": 163.5,
+      "over_odds": "-113",
+      "under_odds": "-107",
+      "ml_home": null,
+      "ml_away": null,
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": -2.5,
+      "spread_odds": "-111",
+      "spread_other_odds": "-109",
+      "total": 163.5,
+      "over_odds": "-113",
+      "under_odds": "-107",
+      "ml_home": null,
+      "ml_away": null,
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "FanDuel": {
+     "first": {
+      "spread_home": -2.5,
+      "spread_odds": "-120",
+      "spread_other_odds": "-102",
+      "total": 162.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
+      "ml_home": "-152",
+      "ml_away": "+128",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": -2.5,
+      "spread_odds": "-120",
+      "spread_other_odds": "-102",
+      "total": 162.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
+      "ml_home": "-152",
+      "ml_away": "+128",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    }
+   }
+  },
+  {
+   "sport": "ncaab",
+   "event_id": "b9a0b2f114df51dbac13f7a26ca9afd5",
+   "home": "Utah Valley Wolverines",
+   "away": "CSU Northridge Matadors",
+   "start": "2027-01-02T21:00:00Z",
+   "snapshots": 1,
+   "us_books": {
+    "FanDuel": {
+     "first": {
+      "spread_home": -3.5,
+      "spread_odds": "-120",
+      "spread_other_odds": "-102",
+      "total": 159.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-176",
+      "ml_away": "+146",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": -3.5,
+      "spread_odds": "-120",
+      "spread_other_odds": "-102",
+      "total": 159.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-176",
+      "ml_away": "+146",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    }
+   }
+  },
+  {
+   "sport": "ncaab",
+   "event_id": "fe8048f45c0310f3101015b0016a55f3",
+   "home": "Charleston Cougars",
+   "away": "North Carolina A&T Aggies",
+   "start": "2027-01-02T21:00:00Z",
+   "snapshots": 1,
+   "us_books": {
+    "FanDuel": {
+     "first": {
+      "spread_home": -12.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 156.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-900",
+      "ml_away": "+610",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": -12.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 156.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-900",
+      "ml_away": "+610",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    }
+   }
+  },
+  {
+   "sport": "ncaab",
+   "event_id": "32faa680ca94e0008fc7bd9dfd522aa6",
+   "home": "GW Revolutionaries",
+   "away": "Saint Joseph's Hawks",
+   "start": "2027-01-02T21:00:00Z",
+   "snapshots": 1,
+   "us_books": {
+    "FanDuel": {
+     "first": {
+      "spread_home": -8.5,
+      "spread_odds": "-115",
+      "spread_other_odds": "-105",
+      "total": 146.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
+      "ml_home": "-410",
+      "ml_away": "+320",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": -8.5,
+      "spread_odds": "-115",
+      "spread_other_odds": "-105",
+      "total": 146.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
+      "ml_home": "-410",
+      "ml_away": "+320",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    }
+   }
+  },
+  {
+   "sport": "ncaab",
+   "event_id": "49e12550230f4a583c3896c73f071953",
+   "home": "UC Riverside Highlanders",
+   "away": "UC Santa Barbara Gauchos",
+   "start": "2027-01-02T21:00:00Z",
+   "snapshots": 1,
+   "us_books": {
+    "FanDuel": {
+     "first": {
+      "spread_home": 7.5,
+      "spread_odds": "-120",
+      "spread_other_odds": "-102",
+      "total": 141.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "+240",
+      "ml_away": "-295",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": 7.5,
+      "spread_odds": "-120",
+      "spread_other_odds": "-102",
+      "total": 141.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "+240",
+      "ml_away": "-295",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    }
+   }
+  },
+  {
+   "sport": "ncaab",
+   "event_id": "556a9716c939ffd1e78fe7b76cf1c805",
+   "home": "UCF Knights",
+   "away": "Utah Utes",
+   "start": "2027-01-02T21:00:00Z",
+   "snapshots": 1,
+   "us_books": {
+    "DraftKings": {
+     "first": {
+      "spread_home": -10.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 149.5,
+      "over_odds": "-107",
+      "under_odds": "-113",
+      "ml_home": "-780",
+      "ml_away": "+568",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": -10.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 149.5,
+      "over_odds": "-107",
+      "under_odds": "-113",
+      "ml_home": "-780",
+      "ml_away": "+568",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "FanDuel": {
+     "first": {
+      "spread_home": -10.5,
+      "spread_odds": "-115",
+      "spread_other_odds": "-105",
+      "total": 148.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-600",
+      "ml_away": "+450",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": -10.5,
+      "spread_odds": "-115",
+      "spread_other_odds": "-105",
+      "total": 148.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-600",
+      "ml_away": "+450",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetMGM": {
+     "first": {
+      "spread_home": -10.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 149.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-625",
+      "ml_away": "+450",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": -10.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 149.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-625",
+      "ml_away": "+450",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetRivers": {
+     "first": {
+      "spread_home": -12.5,
+      "spread_odds": "+102",
+      "spread_other_odds": "-125",
+      "total": 148.5,
+      "over_odds": "-112",
+      "under_odds": "-112",
+      "ml_home": "-910",
+      "ml_away": "+550",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": -12.5,
+      "spread_odds": "+102",
+      "spread_other_odds": "-125",
+      "total": 148.5,
+      "over_odds": "-112",
+      "under_odds": "-112",
+      "ml_home": "-910",
+      "ml_away": "+550",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    }
+   }
+  },
+  {
+   "sport": "ncaab",
+   "event_id": "1245f5a1b7951a9ed1de1621cf9dd63e",
+   "home": "Lindenwood Lions",
+   "away": "Tenn-Martin Skyhawks",
+   "start": "2027-01-02T21:30:00Z",
+   "snapshots": 1,
+   "us_books": {
+    "FanDuel": {
+     "first": {
+      "spread_home": 6.5,
+      "spread_odds": "-105",
+      "spread_other_odds": "-115",
+      "total": 145.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "+225",
+      "ml_away": "-275",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": 6.5,
+      "spread_odds": "-105",
+      "spread_other_odds": "-115",
+      "total": 145.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "+225",
+      "ml_away": "-275",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    }
+   }
+  },
+  {
+   "sport": "ncaab",
+   "event_id": "67bbb84a0b08bb0bfd95135f9e562cc2",
+   "home": "SE Missouri St Redhawks",
+   "away": "Southern Indiana Screaming Eagles",
+   "start": "2027-01-02T21:30:00Z",
+   "snapshots": 1,
+   "us_books": {
+    "DraftKings": {
+     "first": {
+      "spread_home": -8.5,
+      "spread_odds": "-114",
+      "spread_other_odds": "-106",
+      "total": 147.5,
+      "over_odds": "-114",
+      "under_odds": "-106",
+      "ml_home": null,
+      "ml_away": null,
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": -8.5,
+      "spread_odds": "-114",
+      "spread_other_odds": "-106",
+      "total": 147.5,
+      "over_odds": "-114",
+      "under_odds": "-106",
+      "ml_home": null,
+      "ml_away": null,
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "FanDuel": {
+     "first": {
+      "spread_home": -8.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 146.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-385",
+      "ml_away": "+310",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": -8.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 146.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-385",
+      "ml_away": "+310",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    }
+   }
+  },
+  {
+   "sport": "ncaab",
+   "event_id": "45de3fb04f92f1f867218ad27512ce82",
+   "home": "Samford Bulldogs",
+   "away": "East Tennessee St Buccaneers",
+   "start": "2027-01-02T22:00:00Z",
+   "snapshots": 1,
+   "us_books": {
+    "FanDuel": {
+     "first": {
+      "spread_home": 1.5,
+      "spread_odds": "-122",
+      "spread_other_odds": "+100",
+      "total": 145.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-108",
+      "ml_away": "-111",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": 1.5,
+      "spread_odds": "-122",
+      "spread_other_odds": "+100",
+      "total": 145.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-108",
+      "ml_away": "-111",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    }
+   }
+  },
+  {
+   "sport": "ncaab",
+   "event_id": "0efd92f2b73699430fb881f4e35d91f2",
+   "home": "San Jos\u00e9 St Spartans",
+   "away": "Hawai'i Rainbow Warriors",
+   "start": "2027-01-02T22:00:00Z",
+   "snapshots": 1,
+   "us_books": {
+    "DraftKings": {
+     "first": {
+      "spread_home": -1.5,
+      "spread_odds": "-108",
+      "spread_other_odds": "-112",
+      "total": 145.5,
+      "over_odds": "-113",
+      "under_odds": "-107",
+      "ml_home": "-153",
+      "ml_away": "+127",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": -1.5,
+      "spread_odds": "-108",
+      "spread_other_odds": "-112",
+      "total": 145.5,
+      "over_odds": "-113",
+      "under_odds": "-107",
+      "ml_home": "-153",
+      "ml_away": "+127",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "FanDuel": {
+     "first": {
+      "spread_home": -3.5,
+      "spread_odds": "-102",
+      "spread_other_odds": "-120",
+      "total": 146.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
+      "ml_home": "-152",
+      "ml_away": "+128",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": -3.5,
+      "spread_odds": "-102",
+      "spread_other_odds": "-120",
+      "total": 146.5,
+      "over_odds": "-115",
+      "under_odds": "-105",
+      "ml_home": "-152",
+      "ml_away": "+128",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetMGM": {
+     "first": {
+      "spread_home": -1.5,
+      "spread_odds": "-105",
+      "spread_other_odds": "-115",
+      "total": 145.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-125",
+      "ml_away": "+105",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": -1.5,
+      "spread_odds": "-105",
+      "spread_other_odds": "-115",
+      "total": 145.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-125",
+      "ml_away": "+105",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    }
+   }
+  },
+  {
+   "sport": "ncaab",
+   "event_id": "0d3840ec5394278159ce1badaf5ffe9d",
+   "home": "CSU Fullerton Titans",
+   "away": "UC Irvine Anteaters",
+   "start": "2027-01-03T00:00:00Z",
+   "snapshots": 1,
+   "us_books": {
+    "FanDuel": {
+     "first": {
+      "spread_home": 4.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 158.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "+158",
+      "ml_away": "-188",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": 4.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 158.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "+158",
+      "ml_away": "-188",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    }
+   }
+  },
+  {
+   "sport": "ncaab",
+   "event_id": "e5191981b3b81d5d05f188fbe603d593",
+   "home": "UNC Wilmington Seahawks",
+   "away": "Northeastern Huskies",
+   "start": "2027-01-03T00:00:00Z",
+   "snapshots": 1,
+   "us_books": {
+    "DraftKings": {
+     "first": {
+      "spread_home": -12.5,
+      "spread_odds": "-109",
+      "spread_other_odds": "-111",
+      "total": 154.5,
+      "over_odds": "-111",
+      "under_odds": "-109",
+      "ml_home": null,
+      "ml_away": null,
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": -12.5,
+      "spread_odds": "-109",
+      "spread_other_odds": "-111",
+      "total": 154.5,
+      "over_odds": "-111",
+      "under_odds": "-109",
+      "ml_home": null,
+      "ml_away": null,
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "FanDuel": {
+     "first": {
+      "spread_home": -11.5,
+      "spread_odds": "-120",
+      "spread_other_odds": "-102",
+      "total": 155.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-780",
+      "ml_away": "+550",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": -11.5,
+      "spread_odds": "-120",
+      "spread_other_odds": "-102",
+      "total": 155.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-780",
+      "ml_away": "+550",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    }
+   }
+  },
+  {
+   "sport": "ncaab",
+   "event_id": "66da7828922a51ecf7cbfafb81ec5671",
+   "home": "Cal Baptist Lancers",
+   "away": "Cal Poly Mustangs",
+   "start": "2027-01-03T01:00:00Z",
+   "snapshots": 1,
+   "us_books": {
+    "FanDuel": {
+     "first": {
+      "spread_home": 1.5,
+      "spread_odds": "-122",
+      "spread_other_odds": "+100",
+      "total": 155.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-108",
+      "ml_away": "-113",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": 1.5,
+      "spread_odds": "-122",
+      "spread_other_odds": "+100",
+      "total": 155.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-108",
+      "ml_away": "-113",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    }
+   }
+  },
+  {
+   "sport": "ncaab",
+   "event_id": "da0d9cea49ca019f2b1e1cb7e6c111bb",
+   "home": "Saint Mary's Gaels",
+   "away": "San Diego Toreros",
+   "start": "2027-01-03T03:00:00Z",
+   "snapshots": 1,
+   "us_books": {
+    "DraftKings": {
+     "first": {
+      "spread_home": -11.5,
+      "spread_odds": "-107",
+      "spread_other_odds": "-113",
+      "total": 150.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": null,
+      "ml_away": null,
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": -11.5,
+      "spread_odds": "-107",
+      "spread_other_odds": "-113",
+      "total": 150.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": null,
+      "ml_away": null,
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "FanDuel": {
+     "first": {
+      "spread_home": -10.5,
+      "spread_odds": "-118",
+      "spread_other_odds": "-104",
+      "total": 152.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-650",
+      "ml_away": "+470",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": -10.5,
+      "spread_odds": "-118",
+      "spread_other_odds": "-104",
+      "total": 152.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-650",
+      "ml_away": "+470",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "spread_move": 0.0,
+     "total_move": 0.0
+    },
+    "BetMGM": {
+     "first": {
+      "spread_home": -11.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 150.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-650",
+      "ml_away": "+475",
+      "snapshot_at": "2027-01-01T23:45:27Z"
+     },
+     "last": {
+      "spread_home": -11.5,
+      "spread_odds": "-110",
+      "spread_other_odds": "-110",
+      "total": 150.5,
+      "over_odds": "-110",
+      "under_odds": "-110",
+      "ml_home": "-650",
+      "ml_away": "+475",
+      "snapshot_at": "2027-01-01T23:45:27Z"
      },
      "spread_move": 0.0,
      "total_move": 0.0
@@ -62114,40 +67196,40 @@
   }
  ],
  "clv_scorecard": {
-  "updated_at": "2027-01-01T11:34:50Z",
+  "updated_at": "2027-01-02T08:27:34Z",
   "note": "Point closing-line value of graded locksAI plays (daily picks, bet alerts, flagged plays) vs the Pinnacle close saved before the start; when no Pinnacle close was saved, the play is compared with the consensus closing line. The unified percent headline (unified_clv_pct.including_fallback) is the consensus no-vig close for every daily pick and flagged play, the same figure as results.clv_ev_pct. unified_clv_pct.pinnacle is the Pinnacle-only subset, and unified_clv_pct.consensus_fallback is the consensus subset with no Pinnacle close. Spread and total CLV in points, moneyline CLV in % at the close. Different bet types are not averaged together; overall and by-sport verdicts use each bet type separately. The beat-close rate excluding ties leaves out unchanged lines. Verdicts need at least 30 graded plays with a Pinnacle close; before that: building sample. Judge a model by CLV over 150-300+ plays, not one week's win rate. Saved data only, no Odds API calls.",
   "min_sample": 30,
   "overall": {
-   "graded": 375,
-   "wins": 171,
-   "losses": 203,
+   "graded": 380,
+   "wins": 175,
+   "losses": 204,
    "pushes": 1,
-   "record": "171-203-1",
-   "graded_with_pinnacle_close": 178,
+   "record": "175-204-1",
+   "graded_with_pinnacle_close": 183,
    "avg_clv_vs_pinnacle_close": null,
    "consensus_fallback_count": 192,
    "avg_consensus_clv_fallback": null,
-   "clv_plays": 370,
+   "clv_plays": 375,
    "avg_clv_pts_or_prob": null,
    "beat_pinnacle_close_pct": 40.4,
    "beat_close_pct": 39.5,
    "status": "mixed",
-   "verdict": "mixed results by bet type; spreads +0.20 pts (median +0.00 pts, 101 with a Pinnacle close: flat); totals -0.22 pts (median +0.00 pts, 16 with a Pinnacle close: building sample); moneylines +1.19% (median +0.93%, 61 with a Pinnacle close: positive edge)",
+   "verdict": "mixed results by bet type; spreads +0.20 pts (median +0.00 pts, 104 with a Pinnacle close: flat); totals -0.22 pts (median +0.00 pts, 16 with a Pinnacle close: building sample); moneylines +1.12% (median +0.93%, 63 with a Pinnacle close: positive edge)",
    "clv_unit": "mixed",
    "median_clv_vs_pinnacle_close": null,
    "median_consensus_clv_fallback": null,
    "median_clv": null,
-   "beat_pinnacle_close_pct_excluding_ties": 55.0,
-   "beat_close_pct_excluding_ties": 57.9,
+   "beat_pinnacle_close_pct_excluding_ties": 55.2,
+   "beat_close_pct_excluding_ties": 58.0,
    "pinnacle_clv": {
-    "plays": 178,
+    "plays": 183,
     "unit": "mixed",
     "average": null,
     "median": null,
-    "beat": 72,
-    "worse": 59,
-    "unchanged": 47,
-    "beat_close_pct_excluding_ties": 55.0
+    "beat": 74,
+    "worse": 60,
+    "unchanged": 49,
+    "beat_close_pct_excluding_ties": 55.2
    },
    "consensus_fallback_clv": {
     "plays": 192,
@@ -62160,26 +67242,26 @@
     "beat_close_pct_excluding_ties": 61.2
    },
    "including_fallback_clv": {
-    "plays": 370,
+    "plays": 375,
     "unit": "mixed",
     "average": null,
     "median": null,
-    "beat": 146,
-    "worse": 106,
-    "unchanged": 118,
-    "beat_close_pct_excluding_ties": 57.9
+    "beat": 148,
+    "worse": 107,
+    "unchanged": 120,
+    "beat_close_pct_excluding_ties": 58.0
    },
    "unified_clv_pct": {
     "unit": "%",
     "scale_note": "EV % vs no-vig close (unchanged -110 line is -4.55%, break-even 0.0%, pro target +1.5% to +3.0%)",
     "unchanged_minus110_baseline_pct": -4.55,
     "pinnacle": {
-     "plays": 174,
+     "plays": 179,
      "unit": "%",
-     "average": -0.04,
-     "median": -0.57,
-     "beat": 72,
-     "worse": 101,
+     "average": -0.09,
+     "median": -0.6,
+     "beat": 74,
+     "worse": 104,
      "unchanged": 1,
      "beat_close_pct_excluding_ties": 41.6
     },
@@ -62194,14 +67276,14 @@
      "beat_close_pct_excluding_ties": 43.3
     },
     "including_fallback": {
-     "plays": 362,
+     "plays": 367,
      "unit": "%",
-     "average": -0.46,
+     "average": -0.49,
      "median": -0.93,
-     "beat": 154,
-     "worse": 204,
+     "beat": 155,
+     "worse": 208,
      "unchanged": 4,
-     "beat_close_pct_excluding_ties": 43.0
+     "beat_close_pct_excluding_ties": 42.7
     },
     "headline": "including_fallback",
     "headline_method": "consensus no-vig close for every daily pick and flagged play",
@@ -62215,16 +67297,16 @@
    "by_market": {
     "spread": {
      "unit": "points",
-     "graded": 200,
+     "graded": 203,
      "pinnacle": {
-      "plays": 101,
+      "plays": 104,
       "unit": "points",
       "average": 0.2,
       "median": 0.0,
-      "beat": 37,
+      "beat": 38,
       "worse": 23,
-      "unchanged": 41,
-      "beat_close_pct_excluding_ties": 61.7
+      "unchanged": 43,
+      "beat_close_pct_excluding_ties": 62.3
      },
      "consensus_fallback": {
       "plays": 98,
@@ -62237,14 +67319,14 @@
       "beat_close_pct_excluding_ties": 68.6
      },
      "including_fallback": {
-      "plays": 199,
+      "plays": 202,
       "unit": "points",
       "average": 0.24,
       "median": 0.0,
-      "beat": 61,
+      "beat": 62,
       "worse": 34,
-      "unchanged": 104,
-      "beat_close_pct_excluding_ties": 64.2
+      "unchanged": 106,
+      "beat_close_pct_excluding_ties": 64.6
      },
      "status": "flat",
      "verdict": "flat: keep watching"
@@ -62287,16 +67369,16 @@
     },
     "moneyline": {
      "unit": "%",
-     "graded": 142,
+     "graded": 144,
      "pinnacle": {
-      "plays": 61,
+      "plays": 63,
       "unit": "%",
-      "average": 1.19,
+      "average": 1.12,
       "median": 0.93,
-      "beat": 32,
-      "worse": 29,
+      "beat": 33,
+      "worse": 30,
       "unchanged": 0,
-      "beat_close_pct_excluding_ties": 52.5
+      "beat_close_pct_excluding_ties": 52.4
      },
      "consensus_fallback": {
       "plays": 78,
@@ -62309,14 +67391,14 @@
       "beat_close_pct_excluding_ties": 61.5
      },
      "including_fallback": {
-      "plays": 139,
+      "plays": 141,
       "unit": "%",
-      "average": 0.87,
+      "average": 0.85,
       "median": 1.22,
-      "beat": 80,
-      "worse": 59,
+      "beat": 81,
+      "worse": 60,
       "unchanged": 0,
-      "beat_close_pct_excluding_ties": 57.6
+      "beat_close_pct_excluding_ties": 57.4
      },
      "status": "positive edge",
      "verdict": "keep: positive CLV"
@@ -62325,21 +67407,21 @@
   },
   "by_sport": {
    "ncaab": {
-    "graded": 277,
-    "wins": 127,
+    "graded": 278,
+    "wins": 128,
     "losses": 150,
     "pushes": 0,
-    "record": "127-150-0",
-    "graded_with_pinnacle_close": 127,
+    "record": "128-150-0",
+    "graded_with_pinnacle_close": 128,
     "avg_clv_vs_pinnacle_close": null,
     "consensus_fallback_count": 146,
     "avg_consensus_clv_fallback": null,
-    "clv_plays": 273,
+    "clv_plays": 274,
     "avg_clv_pts_or_prob": null,
-    "beat_pinnacle_close_pct": 44.1,
-    "beat_close_pct": 40.3,
+    "beat_pinnacle_close_pct": 43.8,
+    "beat_close_pct": 40.1,
     "status": "building sample",
-    "verdict": "building sample by bet type; spreads +0.23 pts (median +0.00 pts, 86 with a Pinnacle close: flat); totals -0.25 pts (median -0.25 pts, 12 with a Pinnacle close: building sample); moneylines +3.76% (median +3.30%, 29 with a Pinnacle close: building sample)",
+    "verdict": "building sample by bet type; spreads +0.23 pts (median +0.00 pts, 87 with a Pinnacle close: flat); totals -0.25 pts (median -0.25 pts, 12 with a Pinnacle close: building sample); moneylines +3.76% (median +3.30%, 29 with a Pinnacle close: building sample)",
     "clv_unit": "mixed",
     "median_clv_vs_pinnacle_close": null,
     "median_consensus_clv_fallback": null,
@@ -62347,13 +67429,13 @@
     "beat_pinnacle_close_pct_excluding_ties": 62.2,
     "beat_close_pct_excluding_ties": 63.6,
     "pinnacle_clv": {
-     "plays": 127,
+     "plays": 128,
      "unit": "mixed",
      "average": null,
      "median": null,
      "beat": 56,
      "worse": 34,
-     "unchanged": 37,
+     "unchanged": 38,
      "beat_close_pct_excluding_ties": 62.2
     },
     "consensus_fallback_clv": {
@@ -62367,13 +67449,13 @@
      "beat_close_pct_excluding_ties": 65.1
     },
     "including_fallback_clv": {
-     "plays": 273,
+     "plays": 274,
      "unit": "mixed",
      "average": null,
      "median": null,
      "beat": 110,
      "worse": 63,
-     "unchanged": 100,
+     "unchanged": 101,
      "beat_close_pct_excluding_ties": 63.6
     },
     "unified_clv_pct": {
@@ -62381,14 +67463,14 @@
      "scale_note": "EV % vs no-vig close (unchanged -110 line is -4.55%, break-even 0.0%, pro target +1.5% to +3.0%)",
      "unchanged_minus110_baseline_pct": -4.55,
      "pinnacle": {
-      "plays": 123,
+      "plays": 124,
       "unit": "%",
-      "average": 0.29,
-      "median": -0.54,
+      "average": 0.26,
+      "median": -0.57,
       "beat": 53,
-      "worse": 69,
+      "worse": 70,
       "unchanged": 1,
-      "beat_close_pct_excluding_ties": 43.4
+      "beat_close_pct_excluding_ties": 43.1
      },
      "consensus_fallback": {
       "plays": 144,
@@ -62401,14 +67483,14 @@
       "beat_close_pct_excluding_ties": 41.3
      },
      "including_fallback": {
-      "plays": 267,
+      "plays": 268,
       "unit": "%",
       "average": -0.3,
       "median": -0.98,
       "beat": 112,
-      "worse": 152,
+      "worse": 153,
       "unchanged": 3,
-      "beat_close_pct_excluding_ties": 42.4
+      "beat_close_pct_excluding_ties": 42.3
      },
      "headline": "including_fallback",
      "headline_method": "consensus no-vig close for every daily pick and flagged play",
@@ -62417,20 +67499,20 @@
      "consensus_fallback_label": "Consensus close, plays with no Pinnacle close",
      "play_set": "daily picks and flagged plays",
      "status": "building sample",
-     "verdict": "building sample (n=123 of 150 with a Pinnacle close)"
+     "verdict": "building sample (n=124 of 150 with a Pinnacle close)"
     },
     "by_market": {
      "spread": {
       "unit": "points",
-      "graded": 174,
+      "graded": 175,
       "pinnacle": {
-       "plays": 86,
+       "plays": 87,
        "unit": "points",
        "average": 0.23,
        "median": 0.0,
        "beat": 33,
        "worse": 19,
-       "unchanged": 34,
+       "unchanged": 35,
        "beat_close_pct_excluding_ties": 63.5
       },
       "consensus_fallback": {
@@ -62444,13 +67526,13 @@
        "beat_close_pct_excluding_ties": 71.0
       },
       "including_fallback": {
-       "plays": 173,
+       "plays": 174,
        "unit": "points",
        "average": 0.25,
        "median": 0.0,
        "beat": 55,
        "worse": 28,
-       "unchanged": 90,
+       "unchanged": 91,
        "beat_close_pct_excluding_ties": 66.3
       },
       "status": "flat",
@@ -62531,36 +67613,36 @@
     }
    },
    "nba": {
-    "graded": 32,
-    "wins": 15,
+    "graded": 34,
+    "wins": 17,
     "losses": 17,
     "pushes": 0,
-    "record": "15-17-0",
-    "graded_with_pinnacle_close": 15,
+    "record": "17-17-0",
+    "graded_with_pinnacle_close": 17,
     "avg_clv_vs_pinnacle_close": null,
     "consensus_fallback_count": 16,
     "avg_consensus_clv_fallback": null,
-    "clv_plays": 31,
+    "clv_plays": 33,
     "avg_clv_pts_or_prob": null,
-    "beat_pinnacle_close_pct": 53.3,
-    "beat_close_pct": 54.8,
+    "beat_pinnacle_close_pct": 52.9,
+    "beat_close_pct": 54.5,
     "status": "building sample",
-    "verdict": "building sample by bet type; spreads +3.00 pts (median +3.00 pts, 1 with a Pinnacle close: building sample); totals +0.00 pts (median +0.00 pts, 1 with a Pinnacle close: building sample); moneylines +4.55% (median +2.04%, 13 with a Pinnacle close: building sample)",
+    "verdict": "building sample by bet type; spreads +1.33 pts (median +1.00 pts, 3 with a Pinnacle close: building sample); totals +0.00 pts (median +0.00 pts, 1 with a Pinnacle close: building sample); moneylines +4.55% (median +2.04%, 13 with a Pinnacle close: building sample)",
     "clv_unit": "mixed",
     "median_clv_vs_pinnacle_close": null,
     "median_consensus_clv_fallback": null,
     "median_clv": null,
-    "beat_pinnacle_close_pct_excluding_ties": 57.1,
-    "beat_close_pct_excluding_ties": 60.7,
+    "beat_pinnacle_close_pct_excluding_ties": 60.0,
+    "beat_close_pct_excluding_ties": 62.1,
     "pinnacle_clv": {
-     "plays": 15,
+     "plays": 17,
      "unit": "mixed",
      "average": null,
      "median": null,
-     "beat": 8,
+     "beat": 9,
      "worse": 6,
-     "unchanged": 1,
-     "beat_close_pct_excluding_ties": 57.1
+     "unchanged": 2,
+     "beat_close_pct_excluding_ties": 60.0
     },
     "consensus_fallback_clv": {
      "plays": 16,
@@ -62573,28 +67655,28 @@
      "beat_close_pct_excluding_ties": 64.3
     },
     "including_fallback_clv": {
-     "plays": 31,
+     "plays": 33,
      "unit": "mixed",
      "average": null,
      "median": null,
-     "beat": 17,
+     "beat": 18,
      "worse": 11,
-     "unchanged": 3,
-     "beat_close_pct_excluding_ties": 60.7
+     "unchanged": 4,
+     "beat_close_pct_excluding_ties": 62.1
     },
     "unified_clv_pct": {
      "unit": "%",
      "scale_note": "EV % vs no-vig close (unchanged -110 line is -4.55%, break-even 0.0%, pro target +1.5% to +3.0%)",
      "unchanged_minus110_baseline_pct": -4.55,
      "pinnacle": {
-      "plays": 15,
+      "plays": 17,
       "unit": "%",
-      "average": 5.37,
-      "median": 2.52,
-      "beat": 9,
-      "worse": 6,
+      "average": 4.46,
+      "median": 2.04,
+      "beat": 10,
+      "worse": 7,
       "unchanged": 0,
-      "beat_close_pct_excluding_ties": 60.0
+      "beat_close_pct_excluding_ties": 58.8
      },
      "consensus_fallback": {
       "plays": 16,
@@ -62607,14 +67689,14 @@
       "beat_close_pct_excluding_ties": 62.5
      },
      "including_fallback": {
-      "plays": 31,
+      "plays": 33,
       "unit": "%",
-      "average": 2.43,
+      "average": 2.25,
       "median": 1.67,
-      "beat": 17,
-      "worse": 14,
+      "beat": 18,
+      "worse": 15,
       "unchanged": 0,
-      "beat_close_pct_excluding_ties": 54.8
+      "beat_close_pct_excluding_ties": 54.5
      },
      "headline": "including_fallback",
      "headline_method": "consensus no-vig close for every daily pick and flagged play",
@@ -62623,20 +67705,20 @@
      "consensus_fallback_label": "Consensus close, plays with no Pinnacle close",
      "play_set": "daily picks and flagged plays",
      "status": "building sample",
-     "verdict": "building sample (n=15 of 150 with a Pinnacle close)"
+     "verdict": "building sample (n=17 of 150 with a Pinnacle close)"
     },
     "by_market": {
      "spread": {
       "unit": "points",
-      "graded": 4,
+      "graded": 6,
       "pinnacle": {
-       "plays": 1,
+       "plays": 3,
        "unit": "points",
-       "average": 3.0,
-       "median": 3.0,
-       "beat": 1,
+       "average": 1.33,
+       "median": 1.0,
+       "beat": 2,
        "worse": 0,
-       "unchanged": 0,
+       "unchanged": 1,
        "beat_close_pct_excluding_ties": 100.0
       },
       "consensus_fallback": {
@@ -62650,17 +67732,17 @@
        "beat_close_pct_excluding_ties": 100.0
       },
       "including_fallback": {
-       "plays": 4,
+       "plays": 6,
        "unit": "points",
-       "average": 2.5,
-       "median": 2.0,
-       "beat": 3,
+       "average": 1.83,
+       "median": 1.0,
+       "beat": 4,
        "worse": 0,
-       "unchanged": 1,
+       "unchanged": 2,
        "beat_close_pct_excluding_ties": 100.0
       },
       "status": "building sample",
-      "verdict": "building sample (n=1 of 30 with a Pinnacle close)"
+      "verdict": "building sample (n=3 of 30 with a Pinnacle close)"
      },
      "total": {
       "unit": "points",
@@ -62737,36 +67819,36 @@
     }
    },
    "nhl": {
-    "graded": 33,
-    "wins": 15,
-    "losses": 18,
+    "graded": 35,
+    "wins": 16,
+    "losses": 19,
     "pushes": 0,
-    "record": "15-18-0",
-    "graded_with_pinnacle_close": 15,
+    "record": "16-19-0",
+    "graded_with_pinnacle_close": 17,
     "avg_clv_vs_pinnacle_close": null,
     "consensus_fallback_count": 18,
     "avg_consensus_clv_fallback": null,
-    "clv_plays": 33,
+    "clv_plays": 35,
     "avg_clv_pts_or_prob": null,
-    "beat_pinnacle_close_pct": 13.3,
-    "beat_close_pct": 30.3,
+    "beat_pinnacle_close_pct": 17.6,
+    "beat_close_pct": 31.4,
     "status": "building sample",
-    "verdict": "building sample by bet type; spreads +0.00 pts (median +0.00 pts, 4 with a Pinnacle close: building sample); totals +0.00 pts (median +0.00 pts, 1 with a Pinnacle close: building sample); moneylines -1.87% (median -1.19%, 10 with a Pinnacle close: building sample)",
+    "verdict": "building sample by bet type; spreads +0.00 pts (median +0.00 pts, 4 with a Pinnacle close: building sample); totals +0.00 pts (median +0.00 pts, 1 with a Pinnacle close: building sample); moneylines -1.71% (median -1.19%, 12 with a Pinnacle close: building sample)",
     "clv_unit": "mixed",
     "median_clv_vs_pinnacle_close": null,
     "median_consensus_clv_fallback": null,
     "median_clv": null,
-    "beat_pinnacle_close_pct_excluding_ties": 20.0,
-    "beat_close_pct_excluding_ties": 40.0,
+    "beat_pinnacle_close_pct_excluding_ties": 25.0,
+    "beat_close_pct_excluding_ties": 40.7,
     "pinnacle_clv": {
-     "plays": 15,
+     "plays": 17,
      "unit": "mixed",
      "average": null,
      "median": null,
-     "beat": 2,
-     "worse": 8,
+     "beat": 3,
+     "worse": 9,
      "unchanged": 5,
-     "beat_close_pct_excluding_ties": 20.0
+     "beat_close_pct_excluding_ties": 25.0
     },
     "consensus_fallback_clv": {
      "plays": 18,
@@ -62779,28 +67861,28 @@
      "beat_close_pct_excluding_ties": 53.3
     },
     "including_fallback_clv": {
-     "plays": 33,
+     "plays": 35,
      "unit": "mixed",
      "average": null,
      "median": null,
-     "beat": 10,
-     "worse": 15,
+     "beat": 11,
+     "worse": 16,
      "unchanged": 8,
-     "beat_close_pct_excluding_ties": 40.0
+     "beat_close_pct_excluding_ties": 40.7
     },
     "unified_clv_pct": {
      "unit": "%",
      "scale_note": "EV % vs no-vig close (unchanged -110 line is -4.55%, break-even 0.0%, pro target +1.5% to +3.0%)",
      "unchanged_minus110_baseline_pct": -4.55,
      "pinnacle": {
-      "plays": 15,
+      "plays": 17,
       "unit": "%",
-      "average": -0.33,
+      "average": -0.4,
       "median": -0.34,
-      "beat": 6,
-      "worse": 9,
+      "beat": 7,
+      "worse": 10,
       "unchanged": 0,
-      "beat_close_pct_excluding_ties": 40.0
+      "beat_close_pct_excluding_ties": 41.2
      },
      "consensus_fallback": {
       "plays": 16,
@@ -62813,14 +67895,14 @@
       "beat_close_pct_excluding_ties": 56.2
      },
      "including_fallback": {
-      "plays": 31,
+      "plays": 33,
       "unit": "%",
-      "average": 0.05,
-      "median": 0.56,
+      "average": -0.27,
+      "median": 0.19,
       "beat": 17,
-      "worse": 14,
+      "worse": 16,
       "unchanged": 0,
-      "beat_close_pct_excluding_ties": 54.8
+      "beat_close_pct_excluding_ties": 51.5
      },
      "headline": "including_fallback",
      "headline_method": "consensus no-vig close for every daily pick and flagged play",
@@ -62829,7 +67911,7 @@
      "consensus_fallback_label": "Consensus close, plays with no Pinnacle close",
      "play_set": "daily picks and flagged plays",
      "status": "building sample",
-     "verdict": "building sample (n=15 of 150 with a Pinnacle close)"
+     "verdict": "building sample (n=17 of 150 with a Pinnacle close)"
     },
     "by_market": {
      "spread": {
@@ -62906,16 +67988,16 @@
      },
      "moneyline": {
       "unit": "%",
-      "graded": 25,
+      "graded": 27,
       "pinnacle": {
-       "plays": 10,
+       "plays": 12,
        "unit": "%",
-       "average": -1.87,
+       "average": -1.71,
        "median": -1.19,
-       "beat": 2,
-       "worse": 8,
+       "beat": 3,
+       "worse": 9,
        "unchanged": 0,
-       "beat_close_pct_excluding_ties": 20.0
+       "beat_close_pct_excluding_ties": 25.0
       },
       "consensus_fallback": {
        "plays": 15,
@@ -62928,17 +68010,17 @@
        "beat_close_pct_excluding_ties": 53.3
       },
       "including_fallback": {
-       "plays": 25,
+       "plays": 27,
        "unit": "%",
-       "average": 0.12,
+       "average": 0.04,
        "median": -0.34,
-       "beat": 10,
-       "worse": 15,
+       "beat": 11,
+       "worse": 16,
        "unchanged": 0,
-       "beat_close_pct_excluding_ties": 40.0
+       "beat_close_pct_excluding_ties": 40.7
       },
       "status": "building sample",
-      "verdict": "building sample (n=10 of 30 with a Pinnacle close)"
+      "verdict": "building sample (n=12 of 30 with a Pinnacle close)"
      }
     }
    },
@@ -63453,18 +68535,18 @@
   },
   "by_market": {
    "spread": {
-    "graded": 200,
-    "wins": 101,
+    "graded": 203,
+    "wins": 104,
     "losses": 99,
     "pushes": 0,
-    "record": "101-99-0",
-    "graded_with_pinnacle_close": 101,
+    "record": "104-99-0",
+    "graded_with_pinnacle_close": 104,
     "avg_clv_vs_pinnacle_close": 0.2,
     "consensus_fallback_count": 98,
     "avg_consensus_clv_fallback": 0.29,
-    "clv_plays": 199,
+    "clv_plays": 202,
     "avg_clv_pts_or_prob": 0.24,
-    "beat_pinnacle_close_pct": 36.6,
+    "beat_pinnacle_close_pct": 36.5,
     "beat_close_pct": 30.7,
     "status": "flat",
     "verdict": "flat: keep watching",
@@ -63472,17 +68554,17 @@
     "median_clv_vs_pinnacle_close": 0.0,
     "median_consensus_clv_fallback": 0.0,
     "median_clv": 0.0,
-    "beat_pinnacle_close_pct_excluding_ties": 61.7,
-    "beat_close_pct_excluding_ties": 64.2,
+    "beat_pinnacle_close_pct_excluding_ties": 62.3,
+    "beat_close_pct_excluding_ties": 64.6,
     "pinnacle_clv": {
-     "plays": 101,
+     "plays": 104,
      "unit": "points",
      "average": 0.2,
      "median": 0.0,
-     "beat": 37,
+     "beat": 38,
      "worse": 23,
-     "unchanged": 41,
-     "beat_close_pct_excluding_ties": 61.7
+     "unchanged": 43,
+     "beat_close_pct_excluding_ties": 62.3
     },
     "consensus_fallback_clv": {
      "plays": 98,
@@ -63495,28 +68577,28 @@
      "beat_close_pct_excluding_ties": 68.6
     },
     "including_fallback_clv": {
-     "plays": 199,
+     "plays": 202,
      "unit": "points",
      "average": 0.24,
      "median": 0.0,
-     "beat": 61,
+     "beat": 62,
      "worse": 34,
-     "unchanged": 104,
-     "beat_close_pct_excluding_ties": 64.2
+     "unchanged": 106,
+     "beat_close_pct_excluding_ties": 64.6
     },
     "unified_clv_pct": {
      "unit": "%",
      "scale_note": "EV % vs no-vig close (unchanged -110 line is -4.55%, break-even 0.0%, pro target +1.5% to +3.0%)",
      "unchanged_minus110_baseline_pct": -4.55,
      "pinnacle": {
-      "plays": 98,
+      "plays": 101,
       "unit": "%",
-      "average": -0.4,
-      "median": -0.96,
-      "beat": 35,
-      "worse": 62,
+      "average": -0.46,
+      "median": -0.98,
+      "beat": 36,
+      "worse": 64,
       "unchanged": 1,
-      "beat_close_pct_excluding_ties": 36.1
+      "beat_close_pct_excluding_ties": 36.0
      },
      "consensus_fallback": {
       "plays": 94,
@@ -63529,12 +68611,12 @@
       "beat_close_pct_excluding_ties": 33.3
      },
      "including_fallback": {
-      "plays": 192,
+      "plays": 195,
       "unit": "%",
       "average": -0.54,
-      "median": -1.71,
-      "beat": 65,
-      "worse": 125,
+      "median": -1.67,
+      "beat": 66,
+      "worse": 127,
       "unchanged": 2,
       "beat_close_pct_excluding_ties": 34.2
      },
@@ -63545,7 +68627,7 @@
      "consensus_fallback_label": "Consensus close, plays with no Pinnacle close",
      "play_set": "daily picks and flagged plays",
      "status": "building sample",
-     "verdict": "building sample (n=98 of 150 with a Pinnacle close)"
+     "verdict": "building sample (n=101 of 150 with a Pinnacle close)"
     }
    },
    "total": {
@@ -63645,36 +68727,36 @@
     }
    },
    "moneyline": {
-    "graded": 142,
-    "wins": 56,
-    "losses": 85,
+    "graded": 144,
+    "wins": 57,
+    "losses": 86,
     "pushes": 1,
-    "record": "56-85-1",
-    "graded_with_pinnacle_close": 61,
-    "avg_clv_vs_pinnacle_close": 1.19,
+    "record": "57-86-1",
+    "graded_with_pinnacle_close": 63,
+    "avg_clv_vs_pinnacle_close": 1.12,
     "consensus_fallback_count": 78,
     "avg_consensus_clv_fallback": 0.62,
-    "clv_plays": 139,
-    "avg_clv_pts_or_prob": 0.87,
-    "beat_pinnacle_close_pct": 52.5,
-    "beat_close_pct": 57.6,
+    "clv_plays": 141,
+    "avg_clv_pts_or_prob": 0.85,
+    "beat_pinnacle_close_pct": 52.4,
+    "beat_close_pct": 57.4,
     "status": "positive edge",
     "verdict": "keep: positive CLV",
     "clv_unit": "%",
     "median_clv_vs_pinnacle_close": 0.93,
     "median_consensus_clv_fallback": 1.39,
     "median_clv": 1.22,
-    "beat_pinnacle_close_pct_excluding_ties": 52.5,
-    "beat_close_pct_excluding_ties": 57.6,
+    "beat_pinnacle_close_pct_excluding_ties": 52.4,
+    "beat_close_pct_excluding_ties": 57.4,
     "pinnacle_clv": {
-     "plays": 61,
+     "plays": 63,
      "unit": "%",
-     "average": 1.19,
+     "average": 1.12,
      "median": 0.93,
-     "beat": 32,
-     "worse": 29,
+     "beat": 33,
+     "worse": 30,
      "unchanged": 0,
-     "beat_close_pct_excluding_ties": 52.5
+     "beat_close_pct_excluding_ties": 52.4
     },
     "consensus_fallback_clv": {
      "plays": 78,
@@ -63687,28 +68769,28 @@
      "beat_close_pct_excluding_ties": 61.5
     },
     "including_fallback_clv": {
-     "plays": 139,
+     "plays": 141,
      "unit": "%",
-     "average": 0.87,
+     "average": 0.85,
      "median": 1.22,
-     "beat": 80,
-     "worse": 59,
+     "beat": 81,
+     "worse": 60,
      "unchanged": 0,
-     "beat_close_pct_excluding_ties": 57.6
+     "beat_close_pct_excluding_ties": 57.4
     },
     "unified_clv_pct": {
      "unit": "%",
      "scale_note": "EV % vs no-vig close (unchanged -110 line is -4.55%, break-even 0.0%, pro target +1.5% to +3.0%)",
      "unchanged_minus110_baseline_pct": -4.55,
      "pinnacle": {
-      "plays": 61,
+      "plays": 63,
       "unit": "%",
-      "average": 1.19,
+      "average": 1.12,
       "median": 0.93,
-      "beat": 32,
-      "worse": 29,
+      "beat": 33,
+      "worse": 30,
       "unchanged": 0,
-      "beat_close_pct_excluding_ties": 52.5
+      "beat_close_pct_excluding_ties": 52.4
      },
      "consensus_fallback": {
       "plays": 78,
@@ -63721,14 +68803,14 @@
       "beat_close_pct_excluding_ties": 61.5
      },
      "including_fallback": {
-      "plays": 139,
+      "plays": 141,
       "unit": "%",
-      "average": 0.51,
-      "median": 1.22,
+      "average": 0.42,
+      "median": 1.16,
       "beat": 84,
-      "worse": 54,
+      "worse": 56,
       "unchanged": 1,
-      "beat_close_pct_excluding_ties": 60.9
+      "beat_close_pct_excluding_ties": 60.0
      },
      "headline": "including_fallback",
      "headline_method": "consensus no-vig close for every daily pick and flagged play",
@@ -63737,25 +68819,25 @@
      "consensus_fallback_label": "Consensus close, plays with no Pinnacle close",
      "play_set": "daily picks and flagged plays",
      "status": "building sample",
-     "verdict": "building sample (n=61 of 150 with a Pinnacle close)"
+     "verdict": "building sample (n=63 of 150 with a Pinnacle close)"
     }
    }
   },
   "by_sport_market": {
    "ncaab spread": {
-    "graded": 174,
-    "wins": 88,
+    "graded": 175,
+    "wins": 89,
     "losses": 86,
     "pushes": 0,
-    "record": "88-86-0",
-    "graded_with_pinnacle_close": 86,
+    "record": "89-86-0",
+    "graded_with_pinnacle_close": 87,
     "avg_clv_vs_pinnacle_close": 0.23,
     "consensus_fallback_count": 87,
     "avg_consensus_clv_fallback": 0.26,
-    "clv_plays": 173,
+    "clv_plays": 174,
     "avg_clv_pts_or_prob": 0.25,
-    "beat_pinnacle_close_pct": 38.4,
-    "beat_close_pct": 31.8,
+    "beat_pinnacle_close_pct": 37.9,
+    "beat_close_pct": 31.6,
     "status": "flat",
     "verdict": "flat: keep watching",
     "clv_unit": "points",
@@ -63765,13 +68847,13 @@
     "beat_pinnacle_close_pct_excluding_ties": 63.5,
     "beat_close_pct_excluding_ties": 66.3,
     "pinnacle_clv": {
-     "plays": 86,
+     "plays": 87,
      "unit": "points",
      "average": 0.23,
      "median": 0.0,
      "beat": 33,
      "worse": 19,
-     "unchanged": 34,
+     "unchanged": 35,
      "beat_close_pct_excluding_ties": 63.5
     },
     "consensus_fallback_clv": {
@@ -63785,13 +68867,13 @@
      "beat_close_pct_excluding_ties": 71.0
     },
     "including_fallback_clv": {
-     "plays": 173,
+     "plays": 174,
      "unit": "points",
      "average": 0.25,
      "median": 0.0,
      "beat": 55,
      "worse": 28,
-     "unchanged": 90,
+     "unchanged": 91,
      "beat_close_pct_excluding_ties": 66.3
     },
     "unified_clv_pct": {
@@ -63799,14 +68881,14 @@
      "scale_note": "EV % vs no-vig close (unchanged -110 line is -4.55%, break-even 0.0%, pro target +1.5% to +3.0%)",
      "unchanged_minus110_baseline_pct": -4.55,
      "pinnacle": {
-      "plays": 83,
+      "plays": 84,
       "unit": "%",
-      "average": -0.43,
-      "median": -1.22,
+      "average": -0.46,
+      "median": -1.34,
       "beat": 30,
-      "worse": 52,
+      "worse": 53,
       "unchanged": 1,
-      "beat_close_pct_excluding_ties": 36.6
+      "beat_close_pct_excluding_ties": 36.1
      },
      "consensus_fallback": {
       "plays": 85,
@@ -63819,14 +68901,14 @@
       "beat_close_pct_excluding_ties": 32.1
      },
      "including_fallback": {
-      "plays": 168,
+      "plays": 169,
       "unit": "%",
       "average": -0.49,
-      "median": -1.71,
+      "median": -1.67,
       "beat": 56,
-      "worse": 110,
+      "worse": 111,
       "unchanged": 2,
-      "beat_close_pct_excluding_ties": 33.7
+      "beat_close_pct_excluding_ties": 33.5
      },
      "headline": "including_fallback",
      "headline_method": "consensus no-vig close for every daily pick and flagged play",
@@ -63835,7 +68917,7 @@
      "consensus_fallback_label": "Consensus close, plays with no Pinnacle close",
      "play_set": "daily picks and flagged plays",
      "status": "building sample",
-     "verdict": "building sample (n=83 of 150 with a Pinnacle close)"
+     "verdict": "building sample (n=84 of 150 with a Pinnacle close)"
     }
    },
    "ncaab total": {
@@ -64031,35 +69113,35 @@
     }
    },
    "nba spread": {
-    "graded": 4,
-    "wins": 2,
+    "graded": 6,
+    "wins": 4,
     "losses": 2,
     "pushes": 0,
-    "record": "2-2-0",
-    "graded_with_pinnacle_close": 1,
-    "avg_clv_vs_pinnacle_close": 3.0,
+    "record": "4-2-0",
+    "graded_with_pinnacle_close": 3,
+    "avg_clv_vs_pinnacle_close": 1.33,
     "consensus_fallback_count": 3,
     "avg_consensus_clv_fallback": 2.33,
-    "clv_plays": 4,
-    "avg_clv_pts_or_prob": 2.5,
-    "beat_pinnacle_close_pct": 100.0,
-    "beat_close_pct": 75.0,
+    "clv_plays": 6,
+    "avg_clv_pts_or_prob": 1.83,
+    "beat_pinnacle_close_pct": 66.7,
+    "beat_close_pct": 66.7,
     "status": "building sample",
-    "verdict": "building sample (n=1 of 30 with a Pinnacle close)",
+    "verdict": "building sample (n=3 of 30 with a Pinnacle close)",
     "clv_unit": "points",
-    "median_clv_vs_pinnacle_close": 3.0,
+    "median_clv_vs_pinnacle_close": 1.0,
     "median_consensus_clv_fallback": 1.0,
-    "median_clv": 2.0,
+    "median_clv": 1.0,
     "beat_pinnacle_close_pct_excluding_ties": 100.0,
     "beat_close_pct_excluding_ties": 100.0,
     "pinnacle_clv": {
-     "plays": 1,
+     "plays": 3,
      "unit": "points",
-     "average": 3.0,
-     "median": 3.0,
-     "beat": 1,
+     "average": 1.33,
+     "median": 1.0,
+     "beat": 2,
      "worse": 0,
-     "unchanged": 0,
+     "unchanged": 1,
      "beat_close_pct_excluding_ties": 100.0
     },
     "consensus_fallback_clv": {
@@ -64073,13 +69155,13 @@
      "beat_close_pct_excluding_ties": 100.0
     },
     "including_fallback_clv": {
-     "plays": 4,
+     "plays": 6,
      "unit": "points",
-     "average": 2.5,
-     "median": 2.0,
-     "beat": 3,
+     "average": 1.83,
+     "median": 1.0,
+     "beat": 4,
      "worse": 0,
-     "unchanged": 1,
+     "unchanged": 2,
      "beat_close_pct_excluding_ties": 100.0
     },
     "unified_clv_pct": {
@@ -64087,14 +69169,14 @@
      "scale_note": "EV % vs no-vig close (unchanged -110 line is -4.55%, break-even 0.0%, pro target +1.5% to +3.0%)",
      "unchanged_minus110_baseline_pct": -4.55,
      "pinnacle": {
-      "plays": 1,
+      "plays": 3,
       "unit": "%",
-      "average": 16.57,
-      "median": 16.57,
-      "beat": 1,
-      "worse": 0,
+      "average": 3.9,
+      "median": 0.68,
+      "beat": 2,
+      "worse": 1,
       "unchanged": 0,
-      "beat_close_pct_excluding_ties": 100.0
+      "beat_close_pct_excluding_ties": 66.7
      },
      "consensus_fallback": {
       "plays": 3,
@@ -64107,14 +69189,14 @@
       "beat_close_pct_excluding_ties": 100.0
      },
      "including_fallback": {
-      "plays": 4,
+      "plays": 6,
       "unit": "%",
-      "average": 13.52,
-      "median": 8.9,
-      "beat": 4,
-      "worse": 0,
+      "average": 8.84,
+      "median": 2.13,
+      "beat": 5,
+      "worse": 1,
       "unchanged": 0,
-      "beat_close_pct_excluding_ties": 100.0
+      "beat_close_pct_excluding_ties": 83.3
      },
      "headline": "including_fallback",
      "headline_method": "consensus no-vig close for every daily pick and flagged play",
@@ -64123,7 +69205,7 @@
      "consensus_fallback_label": "Consensus close, plays with no Pinnacle close",
      "play_set": "daily picks and flagged plays",
      "status": "building sample",
-     "verdict": "building sample (n=1 of 150 with a Pinnacle close)"
+     "verdict": "building sample (n=3 of 150 with a Pinnacle close)"
     }
    },
    "nba total": {
@@ -64511,36 +69593,36 @@
     }
    },
    "nhl moneyline": {
-    "graded": 25,
-    "wins": 10,
-    "losses": 15,
+    "graded": 27,
+    "wins": 11,
+    "losses": 16,
     "pushes": 0,
-    "record": "10-15-0",
-    "graded_with_pinnacle_close": 10,
-    "avg_clv_vs_pinnacle_close": -1.87,
+    "record": "11-16-0",
+    "graded_with_pinnacle_close": 12,
+    "avg_clv_vs_pinnacle_close": -1.71,
     "consensus_fallback_count": 15,
     "avg_consensus_clv_fallback": 1.45,
-    "clv_plays": 25,
-    "avg_clv_pts_or_prob": 0.12,
-    "beat_pinnacle_close_pct": 20.0,
-    "beat_close_pct": 40.0,
+    "clv_plays": 27,
+    "avg_clv_pts_or_prob": 0.04,
+    "beat_pinnacle_close_pct": 25.0,
+    "beat_close_pct": 40.7,
     "status": "building sample",
-    "verdict": "building sample (n=10 of 30 with a Pinnacle close)",
+    "verdict": "building sample (n=12 of 30 with a Pinnacle close)",
     "clv_unit": "%",
     "median_clv_vs_pinnacle_close": -1.19,
     "median_consensus_clv_fallback": 0.2,
     "median_clv": -0.34,
-    "beat_pinnacle_close_pct_excluding_ties": 20.0,
-    "beat_close_pct_excluding_ties": 40.0,
+    "beat_pinnacle_close_pct_excluding_ties": 25.0,
+    "beat_close_pct_excluding_ties": 40.7,
     "pinnacle_clv": {
-     "plays": 10,
+     "plays": 12,
      "unit": "%",
-     "average": -1.87,
+     "average": -1.71,
      "median": -1.19,
-     "beat": 2,
-     "worse": 8,
+     "beat": 3,
+     "worse": 9,
      "unchanged": 0,
-     "beat_close_pct_excluding_ties": 20.0
+     "beat_close_pct_excluding_ties": 25.0
     },
     "consensus_fallback_clv": {
      "plays": 15,
@@ -64553,28 +69635,28 @@
      "beat_close_pct_excluding_ties": 53.3
     },
     "including_fallback_clv": {
-     "plays": 25,
+     "plays": 27,
      "unit": "%",
-     "average": 0.12,
+     "average": 0.04,
      "median": -0.34,
-     "beat": 10,
-     "worse": 15,
+     "beat": 11,
+     "worse": 16,
      "unchanged": 0,
-     "beat_close_pct_excluding_ties": 40.0
+     "beat_close_pct_excluding_ties": 40.7
     },
     "unified_clv_pct": {
      "unit": "%",
      "scale_note": "EV % vs no-vig close (unchanged -110 line is -4.55%, break-even 0.0%, pro target +1.5% to +3.0%)",
      "unchanged_minus110_baseline_pct": -4.55,
      "pinnacle": {
-      "plays": 10,
+      "plays": 12,
       "unit": "%",
-      "average": -1.87,
+      "average": -1.71,
       "median": -1.19,
-      "beat": 2,
-      "worse": 8,
+      "beat": 3,
+      "worse": 9,
       "unchanged": 0,
-      "beat_close_pct_excluding_ties": 20.0
+      "beat_close_pct_excluding_ties": 25.0
      },
      "consensus_fallback": {
       "plays": 15,
@@ -64587,14 +69669,14 @@
       "beat_close_pct_excluding_ties": 53.3
      },
      "including_fallback": {
-      "plays": 25,
+      "plays": 27,
       "unit": "%",
-      "average": 0.78,
-      "median": 0.19,
+      "average": 0.33,
+      "median": -0.17,
       "beat": 13,
-      "worse": 12,
+      "worse": 14,
       "unchanged": 0,
-      "beat_close_pct_excluding_ties": 52.0
+      "beat_close_pct_excluding_ties": 48.1
      },
      "headline": "including_fallback",
      "headline_method": "consensus no-vig close for every daily pick and flagged play",
@@ -64603,7 +69685,7 @@
      "consensus_fallback_label": "Consensus close, plays with no Pinnacle close",
      "play_set": "daily picks and flagged plays",
      "status": "building sample",
-     "verdict": "building sample (n=10 of 150 with a Pinnacle close)"
+     "verdict": "building sample (n=12 of 150 with a Pinnacle close)"
     }
    },
    "nfl spread": {
@@ -65184,11 +70266,11 @@
    }
   },
   "odds_api_tracking": {
-   "games": 644,
-   "games_with_pinnacle_close": 634,
-   "graded_plays_with_pinnacle_close": 178,
-   "avg_clv_ev_pct_vs_pinnacle_close": -0.04,
-   "pinnacle_clv_plays": 174,
+   "games": 716,
+   "games_with_pinnacle_close": 683,
+   "graded_plays_with_pinnacle_close": 183,
+   "avg_clv_ev_pct_vs_pinnacle_close": -0.09,
+   "pinnacle_clv_plays": 179,
    "avg_clv_ev_pct_note": "Same Pinnacle-only unified percent as overall.unified_clv_pct.pinnacle, on daily picks and flagged plays. graded_plays_with_pinnacle_close also counts bet alerts."
   },
   "staking": {
