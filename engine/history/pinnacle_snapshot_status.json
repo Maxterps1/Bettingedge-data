@@ -1,23 +1,14 @@
 {
  "near_close_free_pinnacle": {
-  "at": "2027-01-02T17:09:11Z",
+  "at": "2027-01-02T17:53:40Z",
   "failed": false,
-  "last_ok": "2027-01-02T17:09:11Z",
+  "last_ok": "2027-01-02T17:53:40Z",
   "result": {
    "merged_back": 0,
    "sports": {
-    "nba": {
-     "games": 1,
-     "inserted": 1
-    },
-    "ncaab": {
-     "games": 12,
-     "inserted": 12
-    },
-    "nhl": {
-     "games": 2,
-     "inserted": 2
-    }
+    "nba": "skipped: Pinnacle snapshot under 12 min old",
+    "ncaab": "skipped: Pinnacle snapshot under 12 min old",
+    "nhl": "skipped: Pinnacle snapshot under 12 min old"
    }
   }
  },
