@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T04:53:09Z",
+  "updated_at": "2027-01-02T06:02:25Z",
   "note": "Week-ahead tracking, separate from games.json: games after tomorrow (UFC cards up to four weeks out) with the line when first seen, the opener where Action Network has one, the current line and locksAI's number where the model can make one. Books post NBA, NHL and NCAAB lines only a day or so ahead, so those sports mostly appear only once their lines are up. Information only, not picks. locksAI numbers for games more than a day out leave out injury and goalie news, and the football model has no injury model.",
   "horizon_days": {
     "NFL": "7",
@@ -155,7 +155,7 @@
       "locksai_win_prob_home": "30%",
       "injury_adj": "-0.4",
       "injury_notes": "QB adj +1.3 pts (home view, trial): Pittsburgh Steelers: QB Mason Rudolph out, expected starter Drew Allar (passing value 4.5 vs recent-starter level 5.0 adj. net yds/dropback); -1.3 pts / non-QB injury adj -1.7 pts (home view, trial): Pittsburgh Steelers non-QB injuries 0.77: Donte Kent CB Out (snap share 50%, 0.57), Jamel Dean CB Questionable (snap share 87%, 0.20) ; Tennessee Titans non-QB injuries 2.52: Cor'Dale Flott CB Out (snap share 80%, 0.80), Carnell Tate WR Out (snap share 68%, 0.78), Alontae Taylor CB Injured Reserve (snap share 63%, 0.72)",
-      "weather_note": "kickoff forecast 54F, wind 8 mph, precipitation 0.0 mm; Weather: 8 mph wind (gusts 16), 53°F (outdoor, no total adjustment)",
+      "weather_note": "kickoff forecast 52F, wind 8 mph, precipitation 0.0 mm; Weather: 8 mph wind (gusts 16), 53°F (outdoor, no total adjustment)",
       "model_trial": "trial adjustments live: QB injury, non-QB injuries; shadow control tracked"
     },
     {
@@ -246,11 +246,11 @@
       "opener_source": "Action Network opener",
       "first_seen": "Dec 29, 7:55 AM PT",
       "moved": "spread Chicago Bears -1.5 to Chicago Bears -5.5; moneyline Chicago Bears 53% win chance (no-vig) to Chicago Bears 68% win chance (no-vig)",
-      "locksai_margin": "Chicago Bears -4.6",
+      "locksai_margin": "Chicago Bears -5.3",
       "locksai_total": "48.3",
-      "locksai_win_prob_home": "67%",
-      "injury_adj": "+1.0",
-      "injury_notes": "non-QB injury adj +1.0 pts (home view, trial): Detroit Lions non-QB injuries 3.08: Kelvin Beachum OT Out (snap share 34%, 0.48), Chris Hubbard G Out (snap share 65%, 0.46), Kerby Joseph S Out (snap share 84%, 0.45) ; Chicago Bears non-QB injuries 2.05: Kyler Gordon CB Out (snap share 57%, 0.65), Coby Bryant S Injured Reserve (snap share 92%, 0.45), Sam Roush TE Out (snap share 85%, 0.45)",
+      "locksai_win_prob_home": "69%",
+      "injury_adj": "+1.8",
+      "injury_notes": "non-QB injury adj +1.8 pts (home view, trial): Detroit Lions non-QB injuries 3.82: Kelvin Beachum OT Out (snap share 34%, 0.48), Chris Hubbard G Out (snap share 65%, 0.46), Kerby Joseph S Out (snap share 84%, 0.45) ; Chicago Bears non-QB injuries 2.05: Kyler Gordon CB Out (snap share 57%, 0.65), Coby Bryant S Injured Reserve (snap share 92%, 0.45), Sam Roush TE Out (snap share 85%, 0.45)",
       "weather_note": "kickoff forecast 43F, wind 12 mph, precipitation 0.0 mm; total -0.4 pts; Weather: 16 mph wind (gusts 31), 43°F (outdoor, -2.6 pts total, trial)",
       "model_trial": "trial adjustments live: QB injury, non-QB injuries; shadow control tracked"
     },
@@ -722,7 +722,7 @@
       "to": "San Francisco 49ers -16",
       "change": "-14.5 pts toward San Francisco 49ers",
       "why": "crossed key numbers 3 and 7; public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 70% of tickets and 66% of money on San Francisco 49ers",
+      "public_vs_sharp": "Spread: 70% of tickets and 67% of money on San Francisco 49ers",
       "model_view": "locksAI has San Francisco 49ers -16.4 (market -16); locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -752,7 +752,7 @@
       "to": "Cleveland Browns -6.5",
       "change": "-9 pts toward Cleveland Browns",
       "why": "crossed key number 3; public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 71% of tickets and 77% of money on Cleveland Browns",
+      "public_vs_sharp": "Spread: 71% of tickets and 78% of money on Cleveland Browns",
       "model_view": "locksAI has Cleveland Browns -4.7 (market -6.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -842,8 +842,8 @@
       "to": "Chicago Bears -5.5",
       "change": "-4 pts toward Chicago Bears",
       "why": "crossed key number 3; reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Spread: 84% of tickets and 78% of money on Detroit Lions",
-      "model_view": "locksAI has Chicago Bears -4.6 (market -5.5); locksAI is against the move",
+      "public_vs_sharp": "Spread: 83% of tickets and 78% of money on Detroit Lions",
+      "model_view": "locksAI has Chicago Bears -5.3 (market -5.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
     },
@@ -858,7 +858,7 @@
       "change": "Win chance for Chicago Bears rose from 53% to 68%",
       "why": "public side (most tickets are on the side the line moved toward)",
       "public_vs_sharp": "Moneyline: 77% of tickets and 50% of money on Chicago Bears (tickets heavier than money: bigger bettors lean Detroit Lions)",
-      "model_view": "locksAI Chicago Bears 67% vs market 68%; locksAI is against the move",
+      "model_view": "locksAI Chicago Bears 69% vs market 68%; locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
     },
@@ -917,7 +917,7 @@
       "to": "Dallas Cowboys 58% win chance (no-vig)",
       "change": "Win chance for New York Giants rose from 34% to 42%",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Moneyline: 69% of tickets and 62% of money on Dallas Cowboys",
+      "public_vs_sharp": "Moneyline: 69% of tickets and 66% of money on Dallas Cowboys",
       "model_view": "locksAI Dallas Cowboys 60% vs market 58%; locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -932,7 +932,7 @@
       "to": "38.5",
       "change": "-4 pts toward the under",
       "why": "reverse line movement (line moved against the side most tickets are on)",
-      "public_vs_sharp": "Total: 73% of tickets and 67% of money on the over",
+      "public_vs_sharp": "Total: 72% of tickets and 67% of money on the over",
       "model_view": "locksAI total 37.7; it agrees with the move (under side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -962,7 +962,7 @@
       "to": "38.5",
       "change": "-4 pts toward the under",
       "why": "No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Total: 49% of tickets and 45% of money on the over",
+      "public_vs_sharp": "Total: 50% of tickets and 45% of money on the over",
       "model_view": "locksAI total 43.1; it is against the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -991,8 +991,8 @@
       "from": "49.5",
       "to": "53",
       "change": "+3.5 pts toward the over",
-      "why": "sharp-money signal (money % well above tickets % on that side)",
-      "public_vs_sharp": "Total: 59% of tickets and 75% of money on the over (money heavier than tickets: bigger bettors lean the over)",
+      "why": "sharp-money signal (money % well above tickets % on that side); public side (most tickets are on the side the line moved toward)",
+      "public_vs_sharp": "Total: 60% of tickets and 75% of money on the over (money heavier than tickets: bigger bettors lean the over)",
       "model_view": "locksAI total 56.7; it agrees with the move (over side)",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1007,7 +1007,7 @@
       "to": "Atlanta Falcons 45% win chance (no-vig)",
       "change": "Win chance for New Orleans Saints rose from 47% to 55%",
       "why": "public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Moneyline: 80% of tickets and 80% of money on New Orleans Saints",
+      "public_vs_sharp": "Moneyline: 80% of tickets and 81% of money on New Orleans Saints",
       "model_view": "locksAI Atlanta Falcons 39% vs market 45%; locksAI agrees with the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1022,7 +1022,7 @@
       "to": "Dallas Cowboys -2.5",
       "change": "+2 pts toward New York Giants",
       "why": "crossed key number 3; No clear cause found (no injury or public-money explanation)",
-      "public_vs_sharp": "Spread: 59% of tickets and 62% of money on New York Giants",
+      "public_vs_sharp": "Spread: 59% of tickets and 61% of money on New York Giants",
       "model_view": "locksAI has Dallas Cowboys -2.8 (market -2.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "2"
@@ -1082,7 +1082,7 @@
       "to": "Green Bay Packers -3.5",
       "change": "-1 pt toward Green Bay Packers",
       "why": "crossed key number 3; public side (most tickets are on the side the line moved toward)",
-      "public_vs_sharp": "Spread: 70% of tickets and 68% of money on Green Bay Packers",
+      "public_vs_sharp": "Spread: 70% of tickets and 69% of money on Green Bay Packers",
       "model_view": "locksAI has Green Bay Packers -3.0 (market -3.5); locksAI is against the move",
       "play_note": "No playbook history for this kind of move yet. Treat it as information only.",
       "days_ahead": "3"
@@ -1174,8 +1174,8 @@
       "side": "Chicago Bears -5.5",
       "open_line": "Chicago Bears -1.5",
       "current_line": "Chicago Bears -5.5",
-      "locksai_line": "Chicago Bears -4.6",
-      "gap": "3.1 pts at the open",
+      "locksai_line": "Chicago Bears -5.3",
+      "gap": "3.8 pts at the open",
       "price": "-113",
       "still_available": "no, the line has moved toward locksAI",
       "note": "Football opening gaps have not been backtested and the football model has no injury model. Estimate only."
