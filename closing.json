@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T18:20:09Z",
+  "updated_at": "2027-01-02T18:34:43Z",
   "note": "Last consensus line and price before the game started. snapshot_at is when we saw it and minutes_before_start how close that was to the start; a close taken more than 30 minutes early is only approximate. Missing numbers are null.",
   "games": [
     {
@@ -2653,6 +2653,23 @@
       "close_ml_home": -162.0,
       "close_ml_away": 134.0,
       "close_win_prob_home": 0.5913
+    },
+    {
+      "sport": "NCAAB",
+      "game": "West Virginia Mountaineers at Kansas Jayhawks",
+      "start_time": "2027-01-02T10:30-08:00",
+      "snapshot_at": "2027-01-02T18:20:01Z",
+      "minutes_before_start": 10,
+      "books_quoted": 9,
+      "close_spread_home": -8.5,
+      "close_spread_odds_home": -110.5,
+      "close_spread_odds_away": -108.0,
+      "close_total": 147.5,
+      "close_over_odds": -108,
+      "close_under_odds": -112,
+      "close_ml_home": -400.0,
+      "close_ml_away": 310.0,
+      "close_win_prob_home": 0.7664
     }
   ]
 }
