@@ -1,10 +1,10 @@
 {
-  "updated_at": "2027-01-01T23:50:49Z",
+  "updated_at": "2027-01-02T01:02:55Z",
   "sources": [
     {
       "name": "ESPN scoreboards and scores",
       "status": "ok",
-      "last_ok": "Jan 1, 3:50 PM PT",
+      "last_ok": "Jan 1, 5:02 PM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
@@ -28,7 +28,7 @@
     {
       "name": "Action Network odds, openers and public splits",
       "status": "ok",
-      "last_ok": "Jan 1, 3:50 PM PT",
+      "last_ok": "Jan 1, 5:02 PM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
@@ -113,8 +113,8 @@
     {
       "name": "The Odds API (Pinnacle + US books)",
       "status": "ok",
-      "last_ok": "Jan 1, 3:50 PM PT",
-      "note": "135 games fetched (NBA 8, NCAAB 103, NHL 8, NFL 16); 30 with Pinnacle lines. Free tier: 494 of 500 monthly requests left; budget guard 6/15 credits used today, reserve floor 40"
+      "last_ok": "Jan 1, 5:02 PM PT",
+      "note": "138 games fetched (NBA 11, NCAAB 103, NHL 8, NFL 16); 29 with Pinnacle lines. Free tier: 491 of 500 monthly requests left; budget guard 9/15 credits used today, reserve floor 40"
     },
     {
       "name": "Covers NCAAB injury report",
@@ -143,8 +143,8 @@
     {
       "name": "Near-close Pinnacle snapshots (free public feed)",
       "status": "ok",
-      "last_ok": "Jan 1, 3:10 PM PT",
-      "note": "Last pregame run Jan 1, 3:10 PM PT: {\"merged_back\": 0, \"sports\": {\"ncaab\": \"skipped: Pinnacle snapshot under 12 min old\"}}"
+      "last_ok": "Jan 1, 4:56 PM PT",
+      "note": "Last pregame run Jan 1, 4:56 PM PT: {\"merged_back\": 0, \"sports\": {\"nba\": {\"games\": 2, \"inserted\": 2}}}"
     },
     {
       "name": "Extra Odds API Pinnacle sweeps (Dec 30-31 trial)",
@@ -155,9 +155,9 @@
   ],
   "coverage": {
     "games_total": 174,
-    "games_with_injury_data": 149,
-    "games_with_opening_line": 103,
-    "games_with_public_split": 58,
+    "games_with_injury_data": 145,
+    "games_with_opening_line": 114,
+    "games_with_public_split": 68,
     "games_with_goalie_or_lineup_info": 0,
     "note": "174 games on the board (today and tomorrow, Pacific). The other counts are how many of those games have each kind of data."
   },
