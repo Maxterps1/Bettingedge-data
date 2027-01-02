@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T01:02:55Z",
+  "updated_at": "2027-01-02T01:59:36Z",
   "sources": [
     {
       "name": "ESPN scoreboards and scores",
@@ -28,7 +28,7 @@
     {
       "name": "Action Network odds, openers and public splits",
       "status": "ok",
-      "last_ok": "Jan 1, 5:02 PM PT",
+      "last_ok": "Jan 1, 5:59 PM PT",
       "note": "cached between runs; refreshed when stale"
     },
     {
@@ -108,7 +108,7 @@
       "name": "KenPom",
       "status": "ok",
       "last_ok": "Jan 1, 5:59 AM PT",
-      "note": "KenPom ratings cached: 365 D-I teams (public ratings table, no login needed); used in the NCAAB rating blend trial (KenPom 35%, BartTorvik 35%, ESPN BPI 15%, Haslametrics 15%)"
+      "note": "KenPom ratings cached: 365 D-I teams (public ratings table, no login needed); used in the NCAAB rating blend trial (KenPom 35%, BartTorvik 35%, ESPN BPI 15%, Haslametrics 15%); saved copy is 12 hours old"
     },
     {
       "name": "The Odds API (Pinnacle + US books)",
@@ -143,8 +143,8 @@
     {
       "name": "Near-close Pinnacle snapshots (free public feed)",
       "status": "ok",
-      "last_ok": "Jan 1, 4:56 PM PT",
-      "note": "Last pregame run Jan 1, 4:56 PM PT: {\"merged_back\": 0, \"sports\": {\"nba\": {\"games\": 2, \"inserted\": 2}}}"
+      "last_ok": "Jan 1, 5:55 PM PT",
+      "note": "Last pregame run Jan 1, 5:55 PM PT: {\"merged_back\": 0, \"sports\": {\"nba\": {\"games\": 1, \"inserted\": 1}}}"
     },
     {
       "name": "Extra Odds API Pinnacle sweeps (Dec 30-31 trial)",
@@ -154,12 +154,12 @@
     }
   ],
   "coverage": {
-    "games_total": 174,
-    "games_with_injury_data": 145,
-    "games_with_opening_line": 114,
-    "games_with_public_split": 68,
+    "games_total": 170,
+    "games_with_injury_data": 144,
+    "games_with_opening_line": 113,
+    "games_with_public_split": 74,
     "games_with_goalie_or_lineup_info": 0,
-    "note": "174 games on the board (today and tomorrow, Pacific). The other counts are how many of those games have each kind of data."
+    "note": "170 games on the board (today and tomorrow, Pacific). The other counts are how many of those games have each kind of data."
   },
   "history": {
     "backtest_games": 11559,
