@@ -1,16 +1,16 @@
 {
- "generated_at": "2027-01-02T11:49:00Z",
- "updated_at": "2027-01-02T11:49:00Z",
+ "generated_at": "2027-01-02T17:09:11Z",
+ "updated_at": "2027-01-02T17:09:11Z",
  "note": "Poll this file; refetch a feed only when its version changes. Ages are as of generated_at. A feed becomes stale after stale_after_minutes, which allows for delayed updates.",
  "feeds": [
   {
    "file": "closing.json",
-   "updated_at": "2027-01-02T11:43:24Z",
-   "version": "63d032b1ae29",
-   "bytes": 80099,
-   "rows": 146,
+   "updated_at": "2027-01-02T17:09:10Z",
+   "version": "8328007a90cc",
+   "bytes": 78476,
+   "rows": 143,
    "expected_refresh_minutes": 1440,
-   "age_minutes_at_generation": 6,
+   "age_minutes_at_generation": 0,
    "status": "fresh",
    "stale_after_minutes": 2880,
    "grace_minutes": 1440,
@@ -23,7 +23,7 @@
    "bytes": 275,
    "rows": null,
    "expected_refresh_minutes": null,
-   "age_minutes_at_generation": 26289,
+   "age_minutes_at_generation": 26609,
    "status": "fresh",
    "stale_after_minutes": null,
    "grace_minutes": null,
@@ -36,11 +36,11 @@
    "bytes": 21312,
    "rows": 20,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 3,
+   "age_minutes_at_generation": 324,
    "status": "fresh",
    "stale_after_minutes": 360,
    "grace_minutes": 180,
-   "freshness_note": "On time: expected every 180 minutes; stale after 360 minutes"
+   "freshness_note": "Refresh delayed but still within the allowed 360 minutes (expected every 180 minutes)"
   },
   {
    "file": "games.json",
@@ -49,11 +49,11 @@
    "bytes": 242030,
    "rows": 218,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 5,
+   "age_minutes_at_generation": 326,
    "status": "fresh",
    "stale_after_minutes": 360,
    "grace_minutes": 180,
-   "freshness_note": "On time: expected every 180 minutes; stale after 360 minutes"
+   "freshness_note": "Refresh delayed but still within the allowed 360 minutes (expected every 180 minutes)"
   },
   {
    "file": "health.json",
@@ -62,11 +62,11 @@
    "bytes": 13301,
    "rows": 25,
    "expected_refresh_minutes": 60,
-   "age_minutes_at_generation": 0,
-   "status": "fresh",
+   "age_minutes_at_generation": 320,
+   "status": "stale",
    "stale_after_minutes": 150,
    "grace_minutes": 90,
-   "freshness_note": "On time: expected every 60 minutes; stale after 150 minutes"
+   "freshness_note": "Stale: older than 150 minutes (expected every 60 minutes, plus 90 minutes of grace)"
   },
   {
    "file": "injuries.json",
@@ -75,11 +75,11 @@
    "bytes": 230755,
    "rows": 218,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 6,
+   "age_minutes_at_generation": 326,
    "status": "fresh",
    "stale_after_minutes": 360,
    "grace_minutes": 180,
-   "freshness_note": "On time: expected every 180 minutes; stale after 360 minutes"
+   "freshness_note": "Refresh delayed but still within the allowed 360 minutes (expected every 180 minutes)"
   },
   {
    "file": "lookahead.json",
@@ -88,7 +88,7 @@
    "bytes": 15354,
    "rows": 17,
    "expected_refresh_minutes": 360,
-   "age_minutes_at_generation": 0,
+   "age_minutes_at_generation": 320,
    "status": "fresh",
    "stale_after_minutes": 720,
    "grace_minutes": 360,
@@ -101,11 +101,11 @@
    "bytes": 17767,
    "rows": null,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 6,
+   "age_minutes_at_generation": 326,
    "status": "fresh",
    "stale_after_minutes": 360,
    "grace_minutes": 180,
-   "freshness_note": "On time: expected every 180 minutes; stale after 360 minutes"
+   "freshness_note": "Refresh delayed but still within the allowed 360 minutes (expected every 180 minutes)"
   },
   {
    "file": "moves.json",
@@ -114,11 +114,11 @@
    "bytes": 41522,
    "rows": 40,
    "expected_refresh_minutes": 60,
-   "age_minutes_at_generation": 0,
-   "status": "fresh",
+   "age_minutes_at_generation": 320,
+   "status": "stale",
    "stale_after_minutes": 150,
    "grace_minutes": 90,
-   "freshness_note": "On time: expected every 60 minutes; stale after 150 minutes"
+   "freshness_note": "Stale: older than 150 minutes (expected every 60 minutes, plus 90 minutes of grace)"
   },
   {
    "file": "odds_check.json",
@@ -127,11 +127,11 @@
    "bytes": 628197,
    "rows": 227,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 0,
+   "age_minutes_at_generation": 320,
    "status": "fresh",
    "stale_after_minutes": 360,
    "grace_minutes": 180,
-   "freshness_note": "On time: expected every 180 minutes; stale after 360 minutes"
+   "freshness_note": "Refresh delayed but still within the allowed 360 minutes (expected every 180 minutes)"
   },
   {
    "file": "picks.json",
@@ -140,7 +140,7 @@
    "bytes": 4711,
    "rows": 2,
    "expected_refresh_minutes": 1440,
-   "age_minutes_at_generation": 194,
+   "age_minutes_at_generation": 514,
    "status": "fresh",
    "stale_after_minutes": 2880,
    "grace_minutes": 1440,
@@ -153,11 +153,11 @@
    "bytes": 277890,
    "rows": 477,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 6,
+   "age_minutes_at_generation": 326,
    "status": "fresh",
    "stale_after_minutes": 360,
    "grace_minutes": 180,
-   "freshness_note": "On time: expected every 180 minutes; stale after 360 minutes"
+   "freshness_note": "Refresh delayed but still within the allowed 360 minutes (expected every 180 minutes)"
   },
   {
    "file": "pregame.json",
@@ -166,7 +166,7 @@
    "bytes": 57,
    "rows": 0,
    "expected_refresh_minutes": 1440,
-   "age_minutes_at_generation": 208,
+   "age_minutes_at_generation": 528,
    "status": "fresh",
    "stale_after_minutes": null,
    "grace_minutes": null,
@@ -179,11 +179,11 @@
    "bytes": 61010,
    "rows": 127,
    "expected_refresh_minutes": 60,
-   "age_minutes_at_generation": 0,
-   "status": "fresh",
+   "age_minutes_at_generation": 320,
+   "status": "stale",
    "stale_after_minutes": 150,
    "grace_minutes": 90,
-   "freshness_note": "On time: expected every 60 minutes; stale after 150 minutes"
+   "freshness_note": "Stale: older than 150 minutes (expected every 60 minutes, plus 90 minutes of grace)"
   },
   {
    "file": "results.json",
@@ -192,11 +192,11 @@
    "bytes": 396962,
    "rows": null,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 6,
+   "age_minutes_at_generation": 326,
    "status": "fresh",
    "stale_after_minutes": 360,
    "grace_minutes": 180,
-   "freshness_note": "On time: expected every 180 minutes; stale after 360 minutes"
+   "freshness_note": "Refresh delayed but still within the allowed 360 minutes (expected every 180 minutes)"
   },
   {
    "file": "status.json",
@@ -205,7 +205,7 @@
    "bytes": 149,
    "rows": null,
    "expected_refresh_minutes": 1440,
-   "age_minutes_at_generation": 0,
+   "age_minutes_at_generation": 320,
    "status": "fresh",
    "stale_after_minutes": 2880,
    "grace_minutes": 1440,
@@ -218,11 +218,11 @@
    "bytes": 1086,
    "rows": 0,
    "expected_refresh_minutes": 180,
-   "age_minutes_at_generation": 6,
+   "age_minutes_at_generation": 326,
    "status": "fresh",
    "stale_after_minutes": 360,
    "grace_minutes": 180,
-   "freshness_note": "On time: expected every 180 minutes; stale after 360 minutes"
+   "freshness_note": "Refresh delayed but still within the allowed 360 minutes (expected every 180 minutes)"
   }
  ]
 }
